@@ -1,6 +1,6 @@
 # GitHub 이슈 생성 시 (기능 요청 / 버그 리포트 / 기타 작업 템플릿):
 #  1) Jira 티켓 생성 (JEV 프로젝트, 상위 에픽·레이블 포함, GitHub 이슈 링크 첨부)
-#  2) develop에서 `<type>/JEV-번호-<브랜치 이름>` 브랜치 생성
+#  2) develop에서 `<type>/JEV-번호-<브랜치명>` 브랜치 생성
 #  3) 이슈 제목 끝에 `(JEV-번호)` 추가
 #  4) 이슈에 Jira 링크·브랜치·커밋/PR 제목 예시 댓글 작성
 # 제목에 이미 JEV-번호가 있으면 (Jira 티켓을 먼저 만든 경우) 아무것도 하지 않음.
@@ -18,7 +18,7 @@ permissions:
 jobs:
   create:
     runs-on: ubuntu-latest
-    if: contains(github.event.issue.body, '### 브랜치 이름')
+    if: contains(github.event.issue.body, '브랜치명')
     steps:
       - uses: actions/github-script@v7
         env:
@@ -56,15 +56,19 @@ jobs:
             const sections = [];
             for (const sec of (issue.body || '').split(/^### /m).slice(1)) {
               const nl = sec.indexOf('\n');
-              const label = (nl < 0 ? sec : sec.slice(0, nl)).trim();
+              // 라벨 앞 이모지 제거 ("⚡ 이슈 유형" → "이슈 유형")
+              const label = (nl < 0 ? sec : sec.slice(0, nl)).replace(/^[^\p{L}\p{N}]+/u, '').trim();
               const raw = nl < 0 ? '' : sec.slice(nl + 1).trim();
-              sections.push({ label, value: raw === '_No response_' ? '' : raw });
+              sections.push({ label, value: raw === '_No response_' || raw === 'None' ? '' : raw });
             }
             const field = l => (sections.find(s => s.label === l) || {}).value || '';
-            const slug = field('브랜치 이름').toLowerCase()
+            const slug = field('브랜치명').toLowerCase()
               .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || `issue-${issue.number}`;
             const epic = (field('상위 에픽').match(keyRe) || [])[0];
-            const bodySections = sections.filter(s => !['브랜치 이름', '상위 에픽'].includes(s.label) && s.value);
+            const jiraType = field('이슈 유형') || (type === 'feat' ? '스토리' : '작업');
+            const pickedLabels = field('레이블').split(',').map(s => s.trim()).filter(Boolean);
+            const META = ['이슈 유형', '상위 에픽', '레이블', '브랜치명'];
+            const bodySections = sections.filter(s => !META.includes(s.label) && s.value);
 
             // --- Jira 호출 헬퍼 ---
             const auth = 'Basic ' + Buffer.from(`${env.JIRA_EMAIL}:${env.JIRA_API_TOKEN}`).toString('base64');
@@ -82,10 +86,10 @@ jobs:
             // --- 1) Jira 티켓 생성 ---
             const para = t => ({ type: 'paragraph', content: t ? [{ type: 'text', text: t }] : [] });
             const heading = t => ({ type: 'heading', attrs: { level: 3 }, content: [{ type: 'text', text: t }] });
-            const labels = [env.JIRA_LABEL, type, scope].filter(Boolean).map(s => s.replace(/\s+/g, '-'));
+            const labels = [...(pickedLabels.length ? pickedLabels : [env.JIRA_LABEL]), type, scope].filter(Boolean).map(s => s.replace(/\s+/g, '-'));
             const fields = {
               project: { key: env.JIRA_PROJECT },
-              issuetype: { name: type === 'feat' ? '스토리' : '작업' },
+              issuetype: { name: jiraType },
               summary: `${env.SUMMARY_PREFIX}${subject}`.slice(0, 250),
               labels: [...new Set(labels)],
               description: {
