@@ -1,0 +1,141 @@
+# GitHub 이슈 생성 시 (기능 요청 / 버그 리포트 / 기타 작업 템플릿):
+#  1) Jira 티켓 생성 (JEV 프로젝트, 상위 에픽·레이블 포함, GitHub 이슈 링크 첨부)
+#  2) develop에서 `<type>/JEV-번호-<브랜치 이름>` 브랜치 생성
+#  3) 이슈 제목 끝에 `(JEV-번호)` 추가
+#  4) 이슈에 Jira 링크·브랜치·커밋/PR 제목 예시 댓글 작성
+# 제목에 이미 JEV-번호가 있으면 (Jira 티켓을 먼저 만든 경우) 아무것도 하지 않음.
+# 필요한 Secrets: JIRA_EMAIL, JIRA_API_TOKEN
+name: Jira - Create issue
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.body, '### 브랜치 이름')
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          JIRA_BASE: https://jevra.atlassian.net
+          JIRA_PROJECT: JEV
+          SUMMARY_PREFIX: '[AI] '
+          JIRA_LABEL: ai
+          BASE_BRANCH: develop
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const { owner, repo } = context.repo;
+            const env = process.env;
+            const keyRe = new RegExp(`\\b${env.JIRA_PROJECT}-\\d+\\b`);
+            if (keyRe.test(issue.title)) {
+              core.info('제목에 이미 Jira 키가 있어 건너뜁니다.');
+              return;
+            }
+            if (!env.JIRA_EMAIL || !env.JIRA_API_TOKEN) {
+              core.setFailed('JIRA_EMAIL / JIRA_API_TOKEN 시크릿이 없습니다.');
+              return;
+            }
+
+            // --- 제목 파싱: type(scope): subject ---
+            const TYPES = ['feat', 'fix', 'docs', 'chore', 'refactor', 'style', 'test', 'perf'];
+            const m = issue.title.match(/^(\w+)(?:\(([^)]*)\))?!?:\s*(.+)$/);
+            const labelType = (issue.labels || []).map(l => l.name).find(n => TYPES.includes(n));
+            const type = m && TYPES.includes(m[1]) ? m[1] : (labelType || 'chore');
+            const scope = m && m[2] && m[2] !== 'scope' ? m[2].trim() : '';
+            const subject = (m ? m[3] : issue.title).trim();
+
+            // --- 이슈 폼 본문 파싱 ("### 라벨\n\n값") ---
+            const sections = [];
+            for (const sec of (issue.body || '').split(/^### /m).slice(1)) {
+              const nl = sec.indexOf('\n');
+              const label = (nl < 0 ? sec : sec.slice(0, nl)).trim();
+              const raw = nl < 0 ? '' : sec.slice(nl + 1).trim();
+              sections.push({ label, value: raw === '_No response_' ? '' : raw });
+            }
+            const field = l => (sections.find(s => s.label === l) || {}).value || '';
+            const slug = field('브랜치 이름').toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || `issue-${issue.number}`;
+            const epic = (field('상위 에픽').match(keyRe) || [])[0];
+            const bodySections = sections.filter(s => !['브랜치 이름', '상위 에픽'].includes(s.label) && s.value);
+
+            // --- Jira 호출 헬퍼 ---
+            const auth = 'Basic ' + Buffer.from(`${env.JIRA_EMAIL}:${env.JIRA_API_TOKEN}`).toString('base64');
+            const jira = async (method, path, body) => {
+              const res = await fetch(`${env.JIRA_BASE}/rest/api/3${path}`, {
+                method,
+                headers: { Authorization: auth, Accept: 'application/json', 'Content-Type': 'application/json' },
+                body: body ? JSON.stringify(body) : undefined,
+              });
+              const text = await res.text();
+              if (!res.ok) throw new Error(`Jira ${method} ${path} 실패 (${res.status}): ${text}`);
+              return text ? JSON.parse(text) : {};
+            };
+
+            // --- 1) Jira 티켓 생성 ---
+            const para = t => ({ type: 'paragraph', content: t ? [{ type: 'text', text: t }] : [] });
+            const heading = t => ({ type: 'heading', attrs: { level: 3 }, content: [{ type: 'text', text: t }] });
+            const labels = [env.JIRA_LABEL, type, scope].filter(Boolean).map(s => s.replace(/\s+/g, '-'));
+            const fields = {
+              project: { key: env.JIRA_PROJECT },
+              issuetype: { name: type === 'feat' ? '스토리' : '작업' },
+              summary: `${env.SUMMARY_PREFIX}${subject}`.slice(0, 250),
+              labels: [...new Set(labels)],
+              description: {
+                type: 'doc', version: 1,
+                content: [
+                  ...bodySections.flatMap(s => [heading(s.label), ...s.value.split(/\n{2,}/).map(para)]),
+                  heading('GitHub'),
+                  { type: 'paragraph', content: [{ type: 'text', text: `${owner}/${repo}#${issue.number}`,
+                    marks: [{ type: 'link', attrs: { href: issue.html_url } }] }] },
+                ],
+              },
+            };
+            if (epic) fields.parent = { key: epic };
+            const { key } = await jira('POST', '/issue', { fields });
+            core.info(`Jira 티켓 생성: ${key}`);
+
+            try {
+              await jira('POST', `/issue/${key}/remotelink`, {
+                object: { url: issue.html_url, title: `GitHub #${issue.number} ${issue.title}` },
+              });
+            } catch (e) { core.warning(e.message); }
+
+            // --- 2) 브랜치 생성 ---
+            const branch = `${type}/${key}-${slug}`;
+            let branchNote = `\`${branch}\` (from \`${env.BASE_BRANCH}\`)`;
+            try {
+              const { data: base } = await github.rest.git.getRef({ owner, repo, ref: `heads/${env.BASE_BRANCH}` });
+              await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${branch}`, sha: base.object.sha });
+            } catch (e) {
+              core.warning(`브랜치 생성 실패: ${e.message}`);
+              branchNote = `\`${branch}\` — 자동 생성 실패, 직접 만들어 주세요`;
+            }
+
+            // --- 3) 이슈 제목에 키 추가 ---
+            await github.rest.issues.update({ owner, repo, issue_number: issue.number, title: `${issue.title} (${key})` });
+
+            // --- 4) 안내 댓글 ---
+            const prTitle = `${type}${scope ? `(${scope})` : ''}: ${subject} (#${issue.number}, ${key})`;
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: issue.number,
+              body: [
+                `| Jira | [${key}](${env.JIRA_BASE}/browse/${key}) |`,
+                '|---|---|',
+                `| 유형 | ${fields.issuetype.name}${epic ? ` · 상위 에픽 [${epic}](${env.JIRA_BASE}/browse/${epic})` : ''} |`,
+                `| 브랜치 | ${branchNote} |`,
+                `| 커밋·PR 제목 | \`${prTitle}\` |`,
+                '',
+                '```bash',
+                `git fetch origin && git switch ${branch}`,
+                '```',
+                `PR 본문에 \`Closes #${issue.number}\`를 넣으면 머지 시 이 이슈가 닫히고 Jira 티켓이 완료로 바뀝니다.`,
+              ].join('\n'),
+            });
