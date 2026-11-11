@@ -40,11 +40,11 @@ Jira 티켓은 이슈를 만들면 **자동으로 생성**되므로 Jira에서 �
 
 ## 3. 작업 흐름 (Issue ➔ Branch ➔ Commit ➔ PR)
 
-1. **이슈 발행**: GitHub에서 이슈 템플릿(`기능 요청` / `버그 리포트` / `기타 작업`)을 골라 이슈를 생성합니다.
-   - 제목은 `<type>(<scope>): <subject>`로 쓰고, `브랜치 이름`(영문 short-name)과 `상위 에픽`(선택)을 입력합니다.
+1. **이슈 발행**: GitHub에서 이슈 템플릿(`✨ 기능 요청` / `🐞 버그 리포트` / `🛠️ 기타 작업`)을 골라 이슈를 생성합니다.
+   - 제목은 `<type>(<scope>): <subject>`로 쓰고, `이슈 유형`(`작업`/`스토리`), `상위 에픽`(선택), `레이블`, `브랜치명`(영문 short-name)을 입력합니다.
 2. **자동 처리 (GitHub Actions `Jira - Create issue`)**: 이슈를 만들면 아래가 자동으로 실행됩니다.
-   - Jira 티켓 생성 (`feat` → 스토리, 그 외 → 작업 / 요약 `[AI] <subject>` / 상위 에픽·레이블 연결)
-   - `develop`에서 `<type>/JEV-<번호>-<브랜치 이름>` 브랜치 생성
+   - Jira 티켓 생성 (선택한 이슈 유형 / 요약 `[AI] <subject>` / 상위 에픽·레이블 연결)
+   - `develop`에서 `<type>/JEV-<번호>-<브랜치명>` 브랜치 생성
    - 이슈 제목 끝에 `(JEV-<번호>)` 추가, Jira 링크·브랜치·커밋 제목 예시를 댓글로 안내
    - 이미 Jira 티켓이 있다면 이슈 제목 끝에 `(JEV-<번호>)`를 직접 적으면 자동 생성을 건너뜁니다. 이때 브랜치는 직접 만듭니다.
 3. **브랜치 받기**:
@@ -82,6 +82,6 @@ git fetch origin && git switch <type>/JEV-<jira번호>-<short-name>
 | `priority: high` / `medium` / `low` | 작업 우선순위 표시 (선택) |
 
 ### 자주 쓰는 `scope` 예시
-- **ZevRa-Server**: `server`, `profile`, `entity`, `graph`, `search`, `review`, `auth`, `infra`, `db`
-- **ZevRa-Client**: `client`, `upload`, `graph`, `search`, `review`, `pm`, `dashboard`
-- **ZevRA-AI**: `agent`, `parser`, `preprocess`, `jev`, `search`, `eval`
+- **JevRa-Server**: `server`, `profile`, `entity`, `graph`, `search`, `review`, `auth`, `infra`, `db`
+- **JevRa-Client**: `client`, `upload`, `graph`, `search`, `review`, `pm`, `dashboard`
+- **JevRA-AI**: `agent`, `parser`, `preprocess`, `jev`, `search`, `eval`

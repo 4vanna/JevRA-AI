@@ -19,7 +19,7 @@ Jira: JEV-
 ## 참고 사항
 <!-- 리뷰어가 알아야 할 내용, API/화면 변경 스크린샷 등 (없으면 삭제) -->
 <!-- 패키지를 바꿨다면 머지 후 팀원이 실행할 명령을 적는다.
-- ZevRa-Client: 패키지 업데이트 필요: `npm ci`
-- ZevRa-Server: 패키지 업데이트 필요: `./gradlew build` (IDE는 Gradle 새로고침)
-- ZevRA-AI: 패키지 업데이트 필요: `uv pip sync requirements.txt` (또는 `uv sync`)
+- JevRa-Client: 패키지 업데이트 필요: `npm ci`
+- JevRa-Server: 패키지 업데이트 필요: `./gradlew build` (IDE는 Gradle 새로고침)
+- JevRA-AI: 패키지 업데이트 필요: `uv pip sync requirements.txt` (또는 `uv sync`)
 -->
