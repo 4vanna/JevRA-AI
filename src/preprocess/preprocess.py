@@ -1,0 +1,795 @@
+"""P2·P3. 전처리: 파싱된 행 → 칸마다 원문 · 정리값 · 비교용 키 → mention
+
+P2 공통 정리: HTML 엔티티 복원, 복수 값 분리, 자리표시 값 → 빈 값, 비교용 키
+P3 칸별 정리: 고객사 법인·관리 꼬리표 분리, 프로젝트 연도·차수·사업 유형·접미 추출,
+              역할 핵심어·상세·직책 분리, 기술 버전 분리, 날짜 YYYY-MM-DD 통일과 오류 표시
+
+칸 구분은 데이터 정리 문서의 색을 따른다.
+  Jev 판정(빨강): 프로젝트·고객사·역할·기술(프로젝트 행)·자격명·발급기관 → mention
+  전처리만(노랑): 날짜·경력·목록 쪼개기
+  그대로(초록): 닫힌 값. 원문 그대로 저장
+  DB 저장 X(회색): 고객커버범위·버전·발령 이력 수행업무·병합 프로젝트 → 출력하지 않음
+
+원문은 절대 덮어쓰지 않는다. 판단이 필요한 것은 표시만 하고 Jev 단계로 넘긴다.
+"""
+from __future__ import annotations
+
+import functools
+import html
+import os
+import re
+import unicodedata
+from datetime import date
+
+import yaml
+
+from parser import ASSIGNMENT_COLUMNS, PROJECT_COLUMNS, PROJECT_PERIODS, ParsedProfile, TableRow
+
+# 저장소 구조: src/preprocess/preprocess.py → config/standard.yml (환경변수 STANDARD_PATH로 바꿀 수 있음)
+STANDARD_PATH = os.environ.get(
+    "STANDARD_PATH",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "config", "standard.yml"),
+)
+
+
+@functools.lru_cache(maxsize=None)
+def _standard() -> dict:
+    """standard.yml 전체. 없으면 바로 오류 (조용히 내장 규칙으로 돌면 역할·기술 이름이 잘못 쪼개진다)."""
+    if not os.path.exists(STANDARD_PATH):
+        raise FileNotFoundError(f"standard.yml 없음: {os.path.normpath(STANDARD_PATH)} (STANDARD_PATH로 지정)")
+    with open(STANDARD_PATH, encoding="utf-8") as f:
+        return yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+
+
+def standard_names(section: str) -> tuple[str, ...]:
+    return tuple(x["name"] for x in _standard().get(section) or [] if isinstance(x, dict) and x.get("name"))
+
+
+@functools.lru_cache(maxsize=None)
+def _id_map(section: str, key: str) -> dict:
+    return {x[key]: x["id"] for x in _standard().get(section) or [] if isinstance(x, dict) and "id" in x}
+
+
+def standard_id(section: str, value: str | None, key: str = "name") -> str | None:
+    """닫힌 값 → standard.yml ID (완전 일치만). 없으면 None = 표준 목록에 없는 값."""
+    return _id_map(section, key).get(value) if value else None
+
+# ---------------------------------------------------------------------------
+# P2. 공통 정리
+# ---------------------------------------------------------------------------
+
+PLACEHOLDERS = {
+    "", "-", "–", "—", ".", "n/a", "na", "null", "none",
+    "해당사항 없음", "해당사항없음", "해당 없음", "해당없음", "없음", "미기재", "미정", "비대상",
+}
+
+QUOTE_MAP = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "`": "'"})
+
+
+def clean_text(value: str) -> str:
+    """HTML 엔티티 복원, 유니코드 정규화(NFKC), 따옴표 통일, 공백 정리."""
+    v = html.unescape(value or "")
+    v = unicodedata.normalize("NFKC", v).translate(QUOTE_MAP)
+    v = re.sub(r"\s+", " ", v).strip()
+    return v
+
+
+def is_placeholder(value: str) -> bool:
+    return clean_text(value).lower() in PLACEHOLDERS
+
+
+def make_key(value: str) -> str:
+    """비교용 키: 소문자, 공백·꾸밈 기호 제거.
+    이름의 일부인 기호는 남긴다: `+` `#` (C++ / C#), `&` (SKC&C), `.` (Vue.js, .NET).
+    양 끝의 `.`은 문장부호로 보고 지운다."""
+    v = clean_text(value).lower()
+    return re.sub(r"[^0-9a-z가-힣+#&.]", "", v).strip(".")
+
+
+# 구분자 숨기기: 예외 이름(TCP/IP, Weights & Biases)과 괄호 안은 쪼개지 않는다
+_HIDE = str.maketrans({"/": "\0", "&": "\1", ",": "\2"})
+_SHOW = str.maketrans({"\0": "/", "\1": "&", "\2": ","})
+
+
+def hide_separators(text: str, keep: list[str]) -> str:
+    hide = lambda m: m.group(0).translate(_HIDE)
+    for kw in sorted(keep, key=len, reverse=True):
+        text = re.sub(rf"(?<![A-Za-z]){re.escape(kw)}(?![A-Za-z])", hide, text, flags=re.I)
+    return re.sub(r"\([^)]*\)", hide, text)
+
+
+def show_separators(text: str) -> str:
+    return text.translate(_SHOW)
+
+
+def text_list(value: str) -> list[str] | None:
+    """`• 줄<br>• 줄` 같은 목록 칸 → 줄 목록 (글머리표 제거). 비면 None."""
+    items = [re.sub(r"^[•\-·*]\s*", "", clean_text(x)) for x in split_lines(value)]
+    items = [x for x in items if not is_placeholder(x)]
+    return items or None
+
+
+def split_lines(value: str) -> list[str]:
+    """셀 안 줄바꿈(<br>)으로 나누기."""
+    return [p for p in re.split(r"<br\s*/?>", value or "", flags=re.I)]
+
+
+def split_multi(value: str, seps: str) -> list[str]:
+    """복수 값 분리. seps는 정규식. <br>은 항상 구분자로 본다."""
+    parts: list[str] = []
+    for chunk in split_lines(value):
+        parts.extend(re.split(seps, chunk))
+    return [p.strip() for p in parts if not is_placeholder(p)]
+
+
+def base_item(raw: str) -> dict:
+    return {"raw": raw, "clean": clean_text(raw), "key": make_key(raw)}
+
+
+def dedupe(items: list[dict]) -> list[dict]:
+    seen, out = set(), []
+    for it in items:
+        if it["key"] and it["key"] not in seen:
+            seen.add(it["key"])
+            out.append(it)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# P3. 칸별 정리
+# ---------------------------------------------------------------------------
+
+# 고객사 ------------------------------------------------------------------
+
+LEGAL_FORMS = [
+    (r"\(\s*주\s*\)|㈜", "주식회사"),
+    (r"주식회사", "주식회사"),
+    (r"\(\s*유\s*\)|유한회사", "유한회사"),
+    (r"\(\s*사\s*\)|사단법인", "사단법인"),
+    (r"\(\s*재\s*\)|재단법인", "재단법인"),
+    (r"\bco\.?,?\s*ltd\.?|\binc\.?(?=\s|$)|\bcorp\.?(?=\s|$)", "주식회사(영문)"),
+]
+ADMIN_TAGS = r"\(\s*사용금지[^)]*\)|[-_\s]*사용금지(?:_?폐업)?|\(\s*폐업\s*\)"
+
+
+def preprocess_client(raw: str) -> dict:
+    item = base_item(raw)
+    name = item["clean"]
+
+    admin = re.findall(ADMIN_TAGS, name)
+    name = re.sub(ADMIN_TAGS, " ", name)
+
+    legal = None
+    for pattern, label in LEGAL_FORMS:
+        if re.search(pattern, name, flags=re.I):
+            legal = legal or label
+            name = re.sub(pattern, " ", name, flags=re.I)
+    name = clean_text(name)
+
+    item.update({
+        "name": name,                                   # 법인 표기·관리 꼬리표를 뺀 이름
+        "legal_form": legal,                            # 주식회사 / 사단법인 ...
+        "admin_tags": [clean_text(a).strip("-_ ") for a in admin],  # 사용금지·폐업 등
+        "key": make_key(name),                          # 조회 키는 이름 기준
+    })
+    return item
+
+
+# 사내 프로젝트 판별: 원문에 수행사 칸이 없다. 수행사 = 직원의 소속사이므로 고객사가 자사면 사내.
+OWN_COMPANY = ["SK AX", "SKAX", "에스케이에이엑스", "에스케이씨앤씨", "SK C&C", "SKC&C", "SKCC"]   # SK AX = standard C80 (구 SK C&C)
+# 자사인지 원문만으로 못 가르는 표기 → HR 검토
+#   고객사 공통: 특정 고객이 없는 공통 과제
+#   SK(주)는 standard에서 일반 고객사(C01)라 외부로 본다 (자사는 C80 SK AX)
+INTERNAL_UNCLEAR = ["고객사 공통", "공통고객사"]
+
+
+def internal_status(clients: list[dict]) -> bool | None:
+    """True = 사내, False = 외부, None = HR 검토."""
+    if not clients:
+        return None
+    own = {make_key(x) for x in OWN_COMPANY}
+    unclear = {make_key(x) for x in INTERNAL_UNCLEAR}
+    keys = {c["key"] for c in clients}
+    if keys & unclear:
+        return None
+    if keys <= own:
+        return True
+    return None if keys & own else False      # 자사 + 외부 고객사가 같이 있으면 HR
+
+
+def preprocess_clients(raw: str) -> list[dict]:
+    # 고객사 칸의 복수 값은 " / " (앞뒤 공백 있는 슬래시)로 구분된다
+    return dedupe([preprocess_client(p) for p in split_multi(raw, r"\s+/\s+")])
+
+
+# 프로젝트 ---------------------------------------------------------------
+
+YEAR_PATTERNS = [
+    r"(?<!\d)((?:19|20)\d{2})(?!\d)년?",    # 2009, 2024년
+    r"'(\d{2})(?!\d)년?",                    # '17, '24년
+    r"(?<![\d'])(\d{2})년",                 # 24년, 08년
+]
+STAGE_PATTERNS = [
+    r"(?<!\d)(\d{1,2})\s*차(?![년세기])",                     # 1차, _2차 (차년도·차세대·차기 제외)
+    r"(?<!\d)(\d{1,2})\s*단계",                               # 2단계
+    r"(?<![A-Za-z])Ph(?:ase)?\s*[-.]?\s*(\d+|[IVX]+)(?![A-Za-z])",  # Phase II, Ph2
+]
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10}
+# 사업 유형어 패턴 → standard.yml project.business_type (구축 / 운영 / 고도화).
+# 여러 개면 이름에서 가장 뒤에 나온 말이 사업 유형 (`고도화 시스템 유지보수` → 운영, `구축 기반 기능 개선` → 고도화).
+# 공백은 복합어 안에서만 허용한다 (`안전 환경`의 `전환` 오탐 방지).
+# None = standard에 대응 유형 없음 (구매·사용료 계약 등) → business_type null, Jev가 문맥으로 판단
+PROJECT_TYPES = {
+    r"차세대": "구축", r"구축": "구축", r"전환": "구축", r"이관": "구축", r"마이그레이션": "구축",
+    r"PoC": "구축", r"개발(?!자)": "구축",
+    r"고도화": "고도화", r"개선": "고도화", r"증설": "고도화",
+    r"운영": "운영", r"(?<![A-Za-z])ITO(?![A-Za-z])": "운영", r"유지\s*보수": "운영", r"유지\s*관리": "운영", r"기술\s*지원": "운영",
+    r"컨설팅": None, r"구매": None, r"사용료": None, r"상면": None,
+}
+
+
+def _find_types(name: str) -> list[tuple[int, str, str | None]]:
+    """(끝 위치, 유형어, standard 유형) 목록, 이름 속 순서대로."""
+    found = [(m.end(), re.sub(r"\s+", "", m.group(0)), label)
+             for p, label in PROJECT_TYPES.items() for m in re.finditer(p, name, flags=re.I)]
+    return sorted(found)
+PROJECT_CODE = r"[_\s]?\d{6,}$"             # 이름 끝 사업 코드 (예: _20031141)
+# 이름 끝 `_분석설계`, `-WF1팀`, `_SFDC` 같은 짧은 꼬리. 키는 그대로 두고 판정 문맥으로만 쓴다.
+# ponytail: 12자 이하·괄호 없음·사업 유형어 없음만 보는 휴리스틱, 오탐이 문제되면 접미 사전으로
+PROJECT_SUFFIX = r"(?:_|\s*-\s*)([^_\-()]{1,12})$"
+
+
+def _to_year(token: str) -> int:
+    y = int(token)
+    if y < 100:
+        y += 2000 if y <= 50 else 1900
+    return y
+
+
+def _find_stage(name: str) -> tuple[int | None, str | None]:
+    """차수. 여러 개면 가장 뒤의 것 (`09년 4차 AFE 스토리지 2차` → 2, 앞의 4차는 투자 회차)."""
+    found = [m for p in STAGE_PATTERNS for m in re.finditer(p, name, flags=re.I)]
+    if not found:
+        return None, None
+    m = max(found, key=lambda x: x.start())
+    tok = m.group(1).upper()
+    return (int(tok) if tok.isdigit() else ROMAN.get(tok)), m.group(0).strip()
+
+
+def _find_suffix(name: str) -> str | None:
+    m = re.search(PROJECT_SUFFIX, name)
+    if not m or not name[: m.start()].strip():
+        return None
+    suffix = m.group(1).strip()
+    if (not suffix or re.search(r"[\[\]]", suffix)
+            or _find_types(suffix)
+            or _find_stage(suffix)[1] == suffix                    # `_2차`는 stage로 간다
+            or re.match(r"[A-Za-z]-[a-z]", name[m.start() - 1: m.start() + 2])):  # Front-end 같은 합성어
+        return None
+    return suffix
+
+
+def preprocess_project(raw: str) -> dict:
+    item = base_item(raw)
+    name = item["clean"]
+
+    code = re.search(PROJECT_CODE, name)
+    if code:
+        name = name[: code.start()].strip()
+
+    year = None
+    name_wo_year = name
+    for pattern in YEAR_PATTERNS:
+        m = re.search(pattern, name)
+        if m:
+            year = _to_year(m.group(1))
+            name_wo_year = clean_text(name[: m.start()] + " " + name[m.end():]).strip("_ ")
+            break
+
+    stage, stage_raw = _find_stage(name)
+    suffix = _find_suffix(name)
+    found = _find_types(name)
+    types = list(dict.fromkeys(t for _, t, _ in found))
+    labels = {label for _, _, label in found if label}
+    business_type = found[-1][2] if found else None
+
+    # program 비교용 이름: 사업 유형·연도·차수를 모두 뺀다 (program = 같은 고객사 + 이 키가 같음)
+    program_name = name
+    # ponytail: 부분 문자열 제거라 `개발자`류 오탐 가능, `개발(?!자)`만 막아 둠
+    for pattern in YEAR_PATTERNS + STAGE_PATTERNS + list(PROJECT_TYPES):
+        program_name = re.sub(pattern, " ", program_name, flags=re.I)
+
+    # 하위 모듈·과제 꼬리를 뺀 이름 (같은 엔티티 후보 비교용, 원문·정리값·suffix는 그대로)
+    name_wo_suffix = name[: len(name) - len(suffix)].rstrip("_- ") if suffix else name
+
+    item.update({
+        "name": name,
+        "year": year,                                   # 이름에서 뽑은 연도 (없으면 null)
+        "name_without_year": name_wo_year,
+        "stage": stage,                                 # 차수 (1차·2단계·Phase II → 정수). 다르면 다른 ID
+        "stage_raw": stage_raw,
+        "suffix": suffix,                               # 이름 끝 꼬리. 원문·정리값·키에서 지우지 않고 문맥으로만
+        "project_types": types,                         # 이름 속 유형어 원문 (판정 문맥용)
+        "business_type": business_type,                 # standard 값 (구축/운영/고도화) 또는 null
+        "business_type_ambiguous": len(labels) > 1,     # 서로 다른 standard 유형이 같이 있음 → Jev 확정
+        "project_code": code.group(0).strip("_ ") if code else None,
+        "key": make_key(name),
+        "key_without_year": make_key(name_wo_year),
+        "key_without_suffix": make_key(name_wo_suffix),
+        "program_name_key": make_key(program_name),     # 고객사 ID와 합쳐 program_key가 된다
+    })
+    return item
+
+
+# 역할 -------------------------------------------------------------------
+
+ROLE_SLASH_KEEP = ["UI/UX", "AI/ML"]   # 역할 이름 속 `/` (standard.yml 역할 이름에 있는 것도 자동 추가)
+
+ROLE_CORES = [  # 긴 것부터 검사. 영문 풀이는 약어로. standard.yml 역할 이름이 이보다 먼저 검사된다.
+    # standard 역할의 영문·한글 다른 표기 → standard 역할 이름
+    ("Backend Developer", "백엔드 개발자"), ("Back-end Developer", "백엔드 개발자"),
+    ("Frontend Developer", "프론트엔드 개발자"), ("Front-end Developer", "프론트엔드 개발자"),
+    ("Mobile Developer", "모바일 개발자"), ("Data Engineer", "데이터 엔지니어"),
+    ("Data Analyst", "데이터 분석가"), ("AI Engineer", "AI/ML 엔지니어"), ("ML Engineer", "AI/ML 엔지니어"),
+    ("DevOps Engineer", "DevOps 엔지니어"), ("데브옵스 엔지니어", "DevOps 엔지니어"),
+    ("Infrastructure Engineer", "인프라 엔지니어"), ("Infra Engineer", "인프라 엔지니어"),
+    ("Security Engineer", "보안 엔지니어"), ("QA Engineer", "QA/테스트 엔지니어"),
+    ("Test Engineer", "QA/테스트 엔지니어"), ("UI/UX Designer", "UI/UX 디자이너"),
+    ("Operations Engineer", "운영 엔지니어"), ("Technical Support Engineer", "기술지원 엔지니어"),
+    ("Business Analyst", "BA"), ("Database Administrator", "DBA"),
+    ("Project Management Officer", "PMO"), ("Project Manager", "PM"),
+    ("Project Leader", "PL"), ("Project Lead", "PL"),
+    ("Application Architect", "AA"), ("Technical Architect", "TA"), ("Data Architect", "DA"),
+    ("Quality Assurance", "QA"),
+    ("사업관리자", "사업관리"), ("사업관리", "사업관리"), ("사업 관리", "사업관리"),
+    ("PMO", "PMO"), ("PM", "PM"), ("PL", "PL"),
+    ("DBA", "DBA"), ("AA", "AA"), ("TA", "TA"), ("DA", "DA"), ("QA", "QA"),
+    ("SA", "SA"), ("BA", "BA"),
+    ("Architect", "Architect"), ("아키텍트", "Architect"),
+    ("컨설턴트", "컨설턴트"), ("개발리더", "개발리더"), ("개발자", "개발자"),
+    ("Engineer", "엔지니어"), ("엔지니어", "엔지니어"),
+    # 동의어: 바로 풀리는 것만. 역할 약어가 같이 있으면 위에서 먼저 잡힌다 (`개발 PL` → PL)
+    ("품질관리", "QA"), ("개발", "개발자"), ("운영", "운영자"),
+]
+# 역할 칸에 들어온 사업 서술문: 연도·기간·규모 표현이 있거나 너무 길면
+# ponytail: 연도 패턴 + 25자 휴리스틱, 오탐이 보이면 기준 조정
+DESCRIPTION = r"(?:19|20)\d{2}\s*~|\d{2,4}\s*년|규모"
+DESCRIPTION_LEN = 25
+# 직책·직급: 역할이 아니므로 떼어 title에 둔다
+TITLES = ["본부장", "실장", "팀장", "파트장", "그룹장", "수석", "책임", "선임", "부장", "차장", "과장", "대리", "사원"]
+
+
+def preprocess_role(part: str, extra: str | None = None) -> dict:
+    """part: 역할 하나, extra: `;` 뒤 상세 (같은 줄의 역할 모두에 붙는다)."""
+    raw = f"{part}; {extra}" if extra else part
+    item = base_item(raw)
+    text = clean_text(part)
+
+    titles = [t for t in TITLES if t in text]
+    for t in titles:
+        text = clean_text(text.replace(t, " "))
+
+    title_only = bool(titles) and not text   # 팀장·수석처럼 직책만 → 정책상 역할 아님 (EXCLUDED)
+    core, detail = None, text
+    for token, label in role_cores():
+        # 영문 약어만 단어 경계를 본다 (`DB컨설턴트`의 컨설턴트는 잡혀야 함)
+        pat = rf"(?<![A-Za-z]){re.escape(token)}(?![A-Za-z])" if token.isascii() else re.escape(token)
+        m = re.search(pat, text, flags=re.I)
+        if m:
+            core = label
+            detail = clean_text(text[: m.start()] + " " + text[m.end():]).strip("() ")
+            break
+    detail = "; ".join(d for d in (detail, clean_text(extra or "")) if d) or None
+
+    item.update({
+        "role_core": core,          # 역할 핵심어 (없으면 null → 정규화에서 판단)
+        "detail": detail,           # 총괄·운영·인프라 등 범위
+        "titles": titles,           # 떼어 낸 직책·직급 (판정에 쓰지 않음)
+        "title_only": title_only,   # 직책만 있음 (팀장) ↔ 핵심어 없는 새 역할 (SQL튜너) 구분용
+        "is_description": False,
+    })
+    return item
+
+
+@functools.lru_cache(maxsize=None)
+def role_cores() -> list[tuple[str, str]]:
+    """standard.yml 역할 이름(긴 것부터) → 내장 동의어 순으로 검사."""
+    std = sorted(standard_names("role"), key=len, reverse=True)
+    return [(n, n) for n in std] + ROLE_CORES
+
+
+def _is_description(text: str) -> bool:
+    return bool(re.search(DESCRIPTION, text)) or len(clean_text(text)) >= DESCRIPTION_LEN
+
+
+def description_item(raw: str) -> dict:
+    """사업 서술문은 쪼개거나 핵심어를 찾지 않고 통째로 넘긴다."""
+    return {**base_item(raw), "role_core": None, "detail": None, "titles": [],
+            "title_only": False, "is_description": True}
+
+
+def preprocess_roles(raw: str) -> list[dict]:
+    items = []
+    for line in split_lines(raw):
+        head, _, extra = (clean_text(x) for x in line.partition(";"))   # `;` 뒤는 역할이 아니라 상세
+        if re.search(DESCRIPTION, head):        # 줄 전체가 사업 서술문 → 쪼개지 않는다
+            items.append(description_item(line.strip()))
+            continue
+        if extra and _is_description(extra):   # `PM, PL; 2018~2024 SKT …` → 역할 + 서술문 따로
+            items.append(description_item(extra))
+            extra = ""
+        keep = ROLE_SLASH_KEEP + [n for n in standard_names("role") if "/" in n]
+        for part in re.split(r"\s*[,/]\s*", hide_separators(head, keep)):
+            part = show_separators(part)
+            if is_placeholder(part):
+                continue
+            items.append(description_item(part) if _is_description(part)
+                         else preprocess_role(part, extra or None))
+    return merge_same_core(dedupe(items))
+
+
+def merge_same_core(items: list[dict]) -> list[dict]:
+    """같은 핵심어는 한 조각으로 (`운영 PM<br>PM` → PM 하나, 상세 `운영`).
+    participation_role의 (참여, 역할) 유일 제약 때문. 합쳐진 원문은 merged_raws에 남긴다."""
+    out, by_core = [], {}
+    for it in items:
+        first = by_core.get(it["role_core"]) if it["role_core"] else None
+        if first is None:
+            out.append({**it, "merged_raws": []})
+            if it["role_core"]:
+                by_core[it["role_core"]] = out[-1]
+            continue
+        first["merged_raws"].append(it["raw"])
+        details = [d for d in (first["detail"], it["detail"]) if d]
+        first["detail"] = "; ".join(dict.fromkeys(details)) or None
+        first["titles"] = list(dict.fromkeys(first["titles"] + it["titles"]))
+    return out
+
+
+# 도메인 (닫힌 값: 정규화 X, 쪼개기만) --------------------------------------
+
+def preprocess_domains(raw: str) -> list[str]:
+    # "유통/물류/서비스"는 값 하나, "미디어/콘텐츠 / 통신"은 공백 있는 슬래시로 나뉜 두 값
+    return list(dict.fromkeys(p for p in split_multi(raw, r"\s+/\s+")))
+
+
+# 기술 --------------------------------------------------------------------
+
+# 이름 속 `/` `&` (standard.yml 기술 이름에 구분자가 있으면 자동 추가)
+SKILL_KEEP = ["TCP/IP", "F/W", "S/W", "H/W", "G/W", "UI/UX", "I/O", "A/S", "CI/CD", "PL/SQL"]
+SKILL_SEPARATORS = r"\s*[,;·/]\s*|\s+&\s+"         # `&`는 앞뒤 공백 있을 때만 (SKC&C 보호)
+SKILL_VERSION = r"\s+v?(\d+(?:\.\d+)*[a-z]?)$"     # Java 8, Oracle 19c, Python 3.11
+
+
+def preprocess_skill(raw: str) -> dict:
+    """버전은 키에서만 뗀다 (버전은 DB 저장 X)."""
+    item = base_item(raw)
+    m = re.search(SKILL_VERSION, item["clean"], flags=re.I)
+    name = item["clean"][: m.start()].strip() if m else item["clean"]
+    item.update({"name": name, "key": make_key(name)})
+    return item
+
+
+def preprocess_skills(raw: str) -> list[dict]:
+    """칸 구분: `,` `/` `&` `<br>` (+ `;` `·`). 예외 이름과 괄호 안(SDDC(SDN/SDC))은 유지."""
+    keep = SKILL_KEEP + [n for n in standard_names("skill") if re.search(r"[/&,]", n)]
+    parts = []
+    for line in split_lines(raw):
+        parts += [show_separators(p).strip() for p in re.split(SKILL_SEPARATORS, hide_separators(line, keep))]
+    return dedupe([preprocess_skill(p) for p in parts if not is_placeholder(p)])
+
+
+# 기간 -------------------------------------------------------------------
+
+ONGOING = {"현재", "진행중", "진행 중", "재직중", "present", "now"}
+DATE_PATTERNS = [
+    (r"(\d{4})[-./](\d{1,2})[-./](\d{1,2})", "day"),
+    (r"(\d{4})(\d{2})(\d{2})", "day"),
+    (r"(\d{4})[-./](\d{1,2})", "month"),
+    (r"(\d{4})(\d{2})", "month"),
+    (r"(\d{4})", "year"),
+]
+DURATION = r"(?:(\d+)\s*년)?\s*(?:(\d+)\s*개월)?"
+
+
+def preprocess_date(raw: str) -> dict:
+    """값은 `YYYY-MM-DD` (date 타입). 월·연도만 있으면 1일·1월 1일로 채우고 precision에 남긴다."""
+    v = clean_text(raw)
+    out = {"raw": raw, "value": None, "precision": None, "ongoing": False,
+           "duration_months": None, "error": None}
+    if is_placeholder(v):
+        return out
+    if v.lower() in ONGOING:
+        out["ongoing"] = True
+        return out
+    for pattern, precision in DATE_PATTERNS:
+        m = re.fullmatch(pattern, v)
+        if m:
+            parts = [int(x) for x in m.groups()] + [1, 1]
+            try:
+                out["value"] = date(parts[0], parts[1], parts[2]).isoformat()
+                out["precision"] = precision
+            except ValueError:
+                out["error"] = "날짜 값 오류"
+            return out
+    m = re.fullmatch(DURATION, v)
+    if m and any(m.groups()):               # "1년 3개월": 기간만 있고 날짜 없음
+        out["duration_months"] = int(m.group(1) or 0) * 12 + int(m.group(2) or 0)
+        return out
+    out["error"] = "날짜 형식 오류"
+    return out
+
+
+def check_period(start: dict, end: dict) -> list[str]:
+    errors = []
+    for label, d in (("시작일", start), ("종료일", end)):
+        if d["error"]:
+            errors.append(f"{label} {d['error']}")
+    if start["value"] is None and not start["error"] and start["duration_months"] is None:
+        errors.append("시작일 빈 값")
+    if start["value"] and end["value"] and start["value"] > end["value"]:
+        errors.append("시작일이 종료일보다 늦음")
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# 프로젝트 수행이력 행
+# ---------------------------------------------------------------------------
+
+MERGED_TAG = r"\[동일 기간 병합 프로젝트\]"   # 병합 프로젝트 줄은 DB 저장 X → 주요성과에서 뺀다
+
+
+def preprocess_career_row(row: TableRow) -> dict:
+    c = {PROJECT_COLUMNS.get(k, k): v for k, v in row.cells.items()}
+
+    # 주요성과(그대로): 병합 줄만 빼고 원문 줄 유지
+    lines = [x for x in split_lines(c.get("achievement", "")) if not re.search(MERGED_TAG, x)]
+    achievement = "<br>".join(lines).strip() if any(not is_placeholder(x) for x in lines) else None
+
+    start = preprocess_date(c.get("start_date", ""))
+    end = preprocess_date(c.get("end_date", ""))
+    project_raw = c.get("project", "")
+    errors = check_period(start, end)
+    if is_placeholder(project_raw):
+        errors.append("프로젝트명 빈 값")
+    clients = preprocess_clients(c.get("client", ""))
+    roles = preprocess_roles(c.get("role", ""))
+    project = None if is_placeholder(project_raw) else preprocess_project(project_raw)
+    internal = internal_status(clients)
+
+    return {
+        "row_id": row.source_ref,                       # 원문 위치 (파일 ID:줄 번호)
+        "file_id": row.file_id,
+        "line": row.line,
+        "period_group": PROJECT_PERIODS.get(row.subsection or "", row.subsection),
+        "project": project,
+        "domains": preprocess_domains(c.get("domain", "")),
+        "domain_ids": [standard_id("domain", x) for x in preprocess_domains(c.get("domain", ""))],
+        "clients": clients,
+        "roles": roles,
+        "skills": preprocess_skills(c.get("skills", "")),
+        "achievement": achievement,
+        "start_date": start,
+        "end_date": end,
+        "is_internal": internal,        # True면 고객사 관계를 만들지 않는다
+        "flags": {
+            "internal_unclear": internal is None,
+            "business_type_ambiguous": bool(project) and project["business_type_ambiguous"],
+            "multi_client": len(clients) > 1,
+            "duration_only": start["duration_months"] is not None,   # 시작일 칸에 `N년 M개월` (형식 6%, 오류 아님)
+            "role_unresolved": any(r["role_core"] is None and not r["is_description"] and not r["title_only"]
+                                   for r in roles),
+            "role_title_only": any(r["title_only"] for r in roles),         # 직책만 (팀장)
+            "role_is_description": any(r["is_description"] for r in roles),  # 역할 칸에 사업 서술문
+        },
+        "errors": errors,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 발령 이력 (수행업무 및 조직 맥락 칸은 DB 저장 X)
+# ---------------------------------------------------------------------------
+
+def preprocess_assignment_row(row: TableRow) -> dict:
+    c = {ASSIGNMENT_COLUMNS.get(k, k): v for k, v in row.cells.items()}
+    start = preprocess_date(c.get("start_date", ""))
+    end = preprocess_date(c.get("end_date", ""))
+    return {
+        "row_id": row.source_ref,
+        "team": _raw(row, "팀 이름"),
+        "team_id": standard_id("team", _raw(row, "팀 이름")),
+        "start_date": start,
+        "end_date": end,                # 현재 → value None, ongoing True
+        "is_current": end["ongoing"],
+        "errors": check_period(start, end),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 프로필 · 보유역량 (닫힌 값은 그대로 + standard ID, 날짜·경력·목록만 전처리)
+# ---------------------------------------------------------------------------
+
+def _job_ids(job: str | None, grade: str | None, skillset: str | None) -> dict:
+    return {"job_id": standard_id("job", job), "job_grade_id": standard_id("job_grade", grade),
+            "skillset_id": standard_id("skillset", skillset)}
+
+
+def _level(value: str) -> int | None:
+    m = re.search(r"\d+", clean_text(value))
+    return int(m.group(0)) if m else None
+
+
+def _years(value: str) -> float | None:
+    """`27.0년` → 27.0"""
+    m = re.search(r"\d+(?:\.\d+)?", clean_text(value))
+    return float(m.group(0)) if m else None
+
+
+def _months(value: str) -> int | None:
+    """`15년 0개월` → 180"""
+    m = re.fullmatch(DURATION, clean_text(value))
+    return int(m.group(1) or 0) * 12 + int(m.group(2) or 0) if m and any(m.groups()) else None
+
+
+def _raw(row: TableRow, *names: str) -> str | None:
+    """초록 칸: 원문 그대로 (앞뒤 공백만 제거). 머리글 이름이 표마다 달라 후보를 여러 개 받는다."""
+    for n in names:
+        if n in row.cells:
+            v = row.cells[n].strip()
+            return None if is_placeholder(v) else v
+    return None
+
+
+def preprocess_profile_career(rows: list[TableRow]) -> dict | None:
+    if not rows:
+        return None
+    r = rows[0]
+    return {"row_id": r.source_ref, "total_years": _years(r.cells.get("전체 경력", "")),
+            "tenure_years": _years(r.cells.get("근속연수", ""))}
+
+
+def preprocess_profile_job(r: TableRow) -> dict:
+    career = _raw(r, "직무별 경력")
+    job, grade, skillset = _raw(r, "직무"), _raw(r, "직무등급"), _raw(r, "스킬셋")
+    return {"row_id": r.source_ref, "job": job, "job_grade": grade, "skillset": skillset,
+            **_job_ids(job, grade, skillset), "level": _level(r.cells.get("스킬셋 수준", "")),
+            "career": career, "career_months": _months(career or ""),
+            "granted_date": preprocess_date(r.cells.get("스킬셋 부여일", "")),
+            "job_definition": _raw(r, "직무 표준 정의"), "skillset_scope": _raw(r, "스킬셋 표준 역할 범위")}
+
+
+def preprocess_member_job(r: TableRow) -> dict:
+    career = _raw(r, "경력")
+    job, grade, skillset = _raw(r, "직무"), _raw(r, "직무등급"), _raw(r, "스킬셋")
+    return {"row_id": r.source_ref, "job": job, "job_grade": grade, "skillset": skillset,
+            **_job_ids(job, grade, skillset), "level": _level(r.cells.get("스킬셋레벨", "")),
+            "career": career, "career_months": _months(career or ""),
+            "description": text_list(r.cells.get("설명", "")),
+            "level_reason": text_list(r.cells.get("레벨사유", ""))}
+
+
+def preprocess_member_skill(r: TableRow) -> dict:
+    category, proficiency = _raw(r, "분류"), _raw(r, "숙련도")
+    return {"row_id": r.source_ref, "category": category, "skill": _raw(r, "기술"), "proficiency": proficiency,
+            "category_id": standard_id("tech_category", category, key="category"),
+            "proficiency_id": standard_id("proficiency", proficiency)}
+
+
+# ---------------------------------------------------------------------------
+# 자격 및 전문활동
+# ---------------------------------------------------------------------------
+
+def preprocess_certification(r: TableRow) -> dict:
+    """자격명·발급기관은 Jev 판정 대상. 발급기관은 고객사와 같은 법인 표기 정리를 쓴다."""
+    name, issuer = r.cells.get("자격명", ""), r.cells.get("발급기관", "")
+    return {"row_id": r.source_ref,
+            "name": None if is_placeholder(name) else base_item(name),
+            "cert_type": _raw(r, "구분"),
+            "cert_type_id": standard_id("cert_type", _raw(r, "구분")),
+            "issuer": None if is_placeholder(issuer) else preprocess_client(issuer),
+            "acquired_date": preprocess_date(r.cells.get("취득일", ""))}
+
+
+def preprocess_activity(file_id: str, a: dict) -> dict:
+    """괄호 안: `사내 전문가 활동 · 강의 · 2026-04-10~2026-04-10`"""
+    parts = [clean_text(p) for p in a["meta"].split("·")]
+    scope = next((s for s in standard_names("expert_scope") or ("사내", "대외") if parts[0].startswith(s)), None)
+    start_raw, _, end_raw = (parts[2] if len(parts) > 2 else "").partition("~")
+    start, end = preprocess_date(start_raw), preprocess_date(end_raw)
+    return {"row_id": f"{file_id}:{a['line']}", "title": a["title"], "scope": scope,
+            "activity_type": parts[1] if len(parts) > 1 else None,
+            "scope_id": standard_id("expert_scope", scope),
+            "activity_type_id": standard_id("expert_activity_type", parts[1] if len(parts) > 1 else None),
+            "start_date": start, "end_date": end,
+            "description": "\n".join(a["description"]) or None,
+            "errors": check_period(start, end) + ([] if scope else ["사내/대외 구분 없음"])}
+
+
+AWARD_HEAD = r"(.+?)\s*\((\d{4}[-./]\d{1,2}[-./]\d{1,2})(?:\s*/\s*(.+))?\)\s*$"   # 제목 (날짜 / 수여자)
+
+
+def preprocess_award(file_id: str, a: dict) -> dict:
+    m = re.match(AWARD_HEAD, a["head"])
+    return {"row_id": f"{file_id}:{a['line']}",
+            "title": (m.group(1) if m else a["head"]).strip(),          # standard 값 그대로 (㈜ 유지)
+            "award_date": preprocess_date(m.group(2) if m else ""),
+            "awarded_by": m.group(3).strip() if m and m.group(3) else None,
+            "reason": "\n".join(a["reasons"]) or None,
+            "errors": [] if m else ["제목 (날짜 / 수여자) 형식 아님"]}
+
+
+# ---------------------------------------------------------------------------
+# mention: Jev가 판정할 값 하나하나 (유형, 원문, 정리값, 키, 문맥)
+# ---------------------------------------------------------------------------
+
+def _mention(kind, row_id, field, idx, item, context) -> dict:
+    return {"mention_id": f"{row_id}:{field}:{idx}", "type": kind, "row_id": row_id,
+            "source_field": field, "fragment_index": idx,
+            "raw": item["raw"], "clean": item["clean"], "key": item["key"],
+            "attrs": {k: v for k, v in item.items() if k not in ("raw", "clean", "key")},
+            "context": context}
+
+
+def build_mentions(career_rows: list[dict], certifications: list[dict]) -> list[dict]:
+    """조각 하나 = mention 하나. 위치는 (row_id, source_field, fragment_index), fragment_index는 칸 안 순번(0부터)."""
+    mentions = []
+    for r in career_rows:
+        context = {  # 같은 행의 다른 칸 = 판정 문맥
+            "project": r["project"]["clean"] if r["project"] else None,
+            "clients": [c["name"] for c in r["clients"]],
+            "domains": r["domains"],
+            "start": r["start_date"]["value"],
+            "end": r["end_date"]["value"],
+            "period_group": r["period_group"],
+        }
+        fields = [
+            ("PROJECT", "project", [r["project"]] if r["project"] else []),
+            ("CLIENT", "client", r["clients"]),
+            # 사업 서술문·직책만 있는 조각은 역할 판정 대상이 아니다 (career_rows에는 남음)
+            ("ROLE", "role", [x for x in r["roles"] if not x["is_description"] and not x["title_only"]]),
+            ("SKILL", "skills", r["skills"]),
+        ]
+        for kind, field, items in fields:
+            mentions += [_mention(kind, r["row_id"], field, i, it, context) for i, it in enumerate(items)]
+    for c in certifications:
+        context = {"cert_type": c["cert_type"], "acquired": c["acquired_date"]["value"],
+                   "name": c["name"]["clean"] if c["name"] else None,
+                   "issuer": c["issuer"]["clean"] if c["issuer"] else None}
+        if c["name"]:
+            mentions.append(_mention("CERT_NAME", c["row_id"], "cert_name", 0, c["name"], context))
+        if c["issuer"]:
+            mentions.append(_mention("CERT_ISSUER", c["row_id"], "issuer", 0, c["issuer"], context))
+    return mentions
+
+
+def source_rows(p: ParsedProfile) -> list[dict]:
+    """source_row 테이블 그대로: 파싱한 모든 표 행의 원문 칸."""
+    rows = (p.projects + p.assignments + p.formal_skills + p.job_skillsets
+            + p.career_summary + p.profile_jobs + p.certifications)
+    return [{"id": r.source_ref, "member_id": p.person_id, "file_id": r.file_id,
+             "line": r.line, "section": r.section, "subsection": r.subsection, "cells": r.cells}
+            for r in sorted(rows, key=lambda r: r.line)]
+
+
+def preprocess_profile(p: ParsedProfile) -> dict:
+    """출력 키 = 데이터 정리 문서의 테이블 이름 (+ source_rows, mentions)."""
+    project = [preprocess_career_row(r) for r in p.projects]
+    certification = [preprocess_certification(r) for r in p.certifications]
+    return {
+        "file_id": p.file_id,
+        "member_id": p.person_id,
+        "source_rows": source_rows(p),
+        "profile_career": preprocess_profile_career(p.career_summary),
+        "profile_job": [preprocess_profile_job(r) for r in p.profile_jobs],
+        "assignment": [preprocess_assignment_row(r) for r in p.assignments],
+        "project": project,
+        "core_competency": [{"row_id": f"{p.file_id}:{c['line']}", "sentence": clean_text(c["text"])}
+                            for c in p.competencies],
+        "member_job": [preprocess_member_job(r) for r in p.job_skillsets],
+        "member_skill": [preprocess_member_skill(r) for r in p.formal_skills],
+        "certification": certification,
+        "expert_activity": [preprocess_activity(p.file_id, a) for a in p.activities],
+        "award": [preprocess_award(p.file_id, a) for a in p.awards],
+        "mentions": build_mentions(project, certification),
+        "warnings": p.warnings,
+    }
