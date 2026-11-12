@@ -1,0 +1,510 @@
+# =====================================================================
+# variant_rules.yml  (v0.5)
+# 가상 프로필을 만들 때 표기를 어떻게 바꿀지 정한 규칙
+#
+# - 생성 전용: 시스템과 별칭 테이블에는 넣지 않는다.
+# - 같은 ID 안의 변형만 만든다. 다른 엔티티의 표기와 같아지면 버린다.
+# - 변형할 때마다 gold_normalize.jsonl에 원문 표기 · 정답 ID · 규칙 ID · 난이도를 남긴다.
+# - 다른 ID인데 비슷해 보이는 함정 엔티티는 standard.yml에 넣는다.
+#
+# 규칙 칸: id · rule · prob · level(easy/medium/hard) · source
+# 출처:   과제 = 과제 규칙표·생성 지시 / 사전 = 데이터 사전 / 샘플 = P01~P10 / 정책 = normalization_policy.md
+#         추정 = 샘플에는 없지만 흔히 생기는 표기 차이
+#
+# 정답(gold): 기본은 standard.yml ID. 고객사 시스템(Nexcore·Tango-PF)은 skill ID(owner_client_id 있음),
+#         자격명은 certification ID(CE…), 발급기관은 cert_issuer ID(CI…)로 채점한다.
+# ID를 줄 수 없을 때만 아래 라벨을 쓴다.
+#         EXCLUDED               정규화 대상이 아님 (업무 서술, 직책 등). 사람이 볼 필요 없음
+#         HR_REVIEW:UNDECIDABLE  HR 검토: 판단 불가 (후보 2개 이상, 정보 부족, 동일성 근거 충돌, 계약 주체 ≠ 고객사)
+#         HR_REVIEW:NEW          HR 검토: 신규 생성 (대상은 분명한데 표준 목록에 없음, 예: SQL튜너)
+#         왜 못 정했는지는 정답지에 함께 남는 규칙 ID로 구분한다
+#
+# 확률 적용 (A 방식): 규칙마다 따로 prob로 적용 여부를 정한다. 그래서 섹션 합이 1일 필요가 없다.
+#         - 하나도 안 걸리면 원래 표기 그대로
+#         - max_rules_per_value보다 많이 걸리면 걸린 것 중 무작위로 그 수만큼만 적용
+#         - when 조건 규칙은 조건이 맞을 때만 굴리고, 개수 제한에 세지 않는다
+# 숫자 우선순위: 과제에 숫자가 있으면 과제 값(개발 DB 3,309명), 없을 때만 샘플(P01~P10)·추정 값
+#
+# 제외:   기간 한정어(상반기·하반기·연장계약·추가(2분기))는 변형 규칙으로 쓰지 않는다.
+# =====================================================================
+
+meta:
+  version: 0.5
+  seed: 20261109
+  max_rules_per_value: 2    # 값 하나에 겹쳐 적용할 수 있는 규칙 수
+
+
+# ---------------------------------------------------------------------
+# 엔티티당 표기 수 (과제 생성 지시)
+# ---------------------------------------------------------------------
+forms:
+  client:         {min: 1, max: 4, target: 150}    # 60곳 (standard 80곳 중)
+  project_shared: {min: 1, max: 5, target: 700}    # 공동 250개
+  project_solo:   {min: 1, max: 1, target: 800}    # 단독 800개
+  skill:          {min: 1, max: 4, target: 350}    # 150개 (standard 프로젝트에 연결된 기술은 122개)
+  role:           {target: 120}                    # 20개
+  # 아래는 과제 지시에 수치가 없어 target 미정
+  cert_name:      {min: 1, max: 3}                 # 자격명
+  cert_issuer:    {min: 1, max: 3}                 # 발급기관
+
+
+# ---------------------------------------------------------------------
+# 고객사
+# 사명 변경·합병 전 이름(ADT캡스 ↔ 에스케이쉴더스)은 정책상 다른 ID라 변형이 아니다.
+# → standard.yml 함정 엔티티로 넣는다 (v0.4 CL-RENAME 삭제)
+# ---------------------------------------------------------------------
+client:
+  - id: CL-LEGAL
+    rule: 법인 표기 붙이기·빼기 ((주), 주식회사, ㈜)
+    prob: 0.45
+    level: easy
+    source: 과제
+
+  - id: CL-ABBR
+    rule: 영문 약칭 (english_abbreviation 있는 고객사만, standard 80곳 중 18곳)
+    prob: 0.25
+    level: medium
+    source: 과제
+
+  - id: CL-SPACE
+    rule: 띄어쓰기 추가·제거
+    prob: 0.20
+    level: easy
+    source: 과제
+
+  - id: CL-LANG
+    rule: 한영 혼용·한자
+    prob: 0.10
+    level: medium
+    source: 샘플
+
+  - id: CL-PAREN
+    rule: 괄호 위치·형태
+    prob: 0.05
+    level: easy
+    source: 샘플
+
+  - id: CL-SITE
+    rule: 사업장·부서·브랜드 붙이기·대신 쓰기 (멜론 → 로엔엔터테인먼트, 11번가 → 커머스플래닛, SKT성수) (정답은 법인)
+    prob: 0.08
+    level: hard
+    source: 샘플
+
+
+# ---------------------------------------------------------------------
+# 프로젝트
+# ---------------------------------------------------------------------
+project:
+  - id: PJ-YEAR-PREFIX
+    rule: 연도 접두 붙이기 (이름에 연도가 없을 때만. standard 프로젝트 68%는 이미 연도 있음)
+    prob: 0.50
+    level: medium
+    source: 과제
+
+  - id: PJ-YEAR-FORMAT
+    rule: 연도 표기 바꾸기 (2023년 / 23년 / '23년 / ‘23년)
+    prob: 0.30
+    level: easy
+    source: 샘플
+
+  - id: PJ-CLIENT-ABBR
+    rule: 고객사명을 영문 약칭으로 (english_abbreviation 있는 고객사만)
+    prob: 0.25
+    level: easy
+    source: 과제
+
+  - id: PJ-SUFFIX
+    rule: 단계·팀·모듈 접미 (_분석설계, -WF1팀, _SFDC)
+    prob: 0.35
+    level: medium
+    source: 과제
+
+  - id: PJ-ORDER
+    rule: 순서 바꾸기·괄호
+    prob: 0.20
+    level: medium
+    source: 과제
+
+  - id: PJ-SPACE
+    rule: 띄어쓰기·괄호·대소문자
+    prob: 0.20
+    level: easy
+    source: 과제
+
+  - id: PJ-SLANG
+    rule: 약어·구어 (차세대 PJT)
+    prob: 0.15
+    level: medium
+    source: 과제
+
+  - id: PJ-LANG
+    rule: 단어 한영 혼용 (오퍼링 ↔ Offering)
+    prob: 0.10
+    level: medium
+    source: 과제
+
+  - id: PJ-TYPE-SYNONYM
+    rule: 사업 유형 동의어 (유지보수 ↔ MA)
+    prob: 0.08
+    level: medium
+    source: 샘플
+
+  - id: PJ-YEAR-DROP
+    rule: 연도 생략
+    prob: 0.08
+    level: hard
+    source: 샘플
+    gold: 같은 이름의 다른 연도 프로젝트가 있으면 HR_REVIEW:UNDECIDABLE (연도별 운영 계약은 다른 ID)
+
+  - id: PJ-PARTIAL
+    rule: 부분 표기 (핵심 단어만)
+    prob: 0.05
+    level: hard
+    source: 정책
+
+  - id: PJ-CODE
+    rule: 사업 코드 붙이기 (_20031141)
+    prob: 0.03
+    level: easy
+    source: 샘플
+
+  - id: PJ-TYPE-DROP
+    rule: 사업 유형 생략
+    prob: 0.03
+    level: hard
+    source: 정책
+    gold: 같은 이름의 다른 사업 유형이 있으면 HR_REVIEW:UNDECIDABLE
+
+  - id: PJ-CONTRACT-WORD
+    rule: 계약 단어 붙이기·빼기 (유지보수 ↔ 유지보수 용역계약, 기술지원 ↔ 기술지원용역)
+    prob: 0.15
+    level: medium
+    source: 샘플
+
+  - id: PJ-STAGE-FORMAT
+    rule: 같은 차수의 표기 바꾸기 (2차 / 2단계 / Ph2 / Phase II)
+    prob: 0.10
+    level: medium
+    source: 샘플
+    gold: 차수 숫자가 같을 때만 같은 ID. 다른 차수는 standard.yml 함정 엔티티
+
+  - id: PJ-EXPAND
+    rule: 약어 뒤에 풀네임 괄호 병기 (MMS(Mobile Message Service))
+    prob: 0.03
+    level: medium
+    source: 샘플
+
+  - id: PJ-DUP-WORD
+    rule: 단어 중복 (SKT 17년 17년 IT PMO)
+    prob: 0.02
+    level: easy
+    source: 샘플
+
+  - id: PJ-TYPO
+    rule: 오타·붙여쓰기·슬래시 삽입 (네트웍크, SKT성수, 부가/문자음성)
+    prob: 0.05
+    level: hard
+    source: 샘플
+
+  - id: PJ-YEARLY-OPS
+    rule: 연도별 운영 계약을 코드형 이름으로 쓰기 ({year}년_{system}운영_{code})
+    prob: 0.13                # 샘플: 운영 프로젝트 157개 중 21개
+    level: hard
+    source: 샘플
+    note: 연도별로 다른 ID를 만드는 일(과제 1.00)은 standard.yml 몫. 여기서는 표기만 바꾼다
+    when: 운영·유지보수 프로젝트
+
+
+# ---------------------------------------------------------------------
+# 기술 (프로젝트 행의 보유기술 칸)
+# 회사 이름만 적기(SAP ERP → SAP)는 넣지 않는다: 정책상 VENDOR는 다른 엔티티
+# ---------------------------------------------------------------------
+skill:
+  - id: SK-CASE
+    rule: 대소문자·약어 (K8S, k8s, JAVA)
+    prob: 0.40
+    level: easy
+    source: 과제
+
+  - id: SK-SHORT
+    rule: 분류어·풀네임 (Oracle DBMS, AWS ↔ Amazon Web Services)
+    prob: 0.20
+    level: easy
+    source: 샘플
+
+  - id: SK-JOIN
+    rule: 붙여쓰기·하이픈 (springboot, mssql)
+    prob: 0.20
+    level: easy
+    source: 과제
+
+  - id: SK-LANG
+    rule: 한글 표기·다른 이름 (자바, 오라클, 방화벽 ↔ F/W)
+    prob: 0.10
+    level: medium
+    source: 사전
+
+  - id: SK-VERSION
+    rule: 버전 붙이기 (Java 8)
+    prob: 0.08
+    level: easy
+    source: 정책
+
+  - id: SK-SYMBOL
+    rule: 기호 띄어쓰기 (C ++)
+    prob: 0.05
+    level: medium
+    source: 샘플
+
+  - id: SK-ENCODING
+    rule: 인코딩 깨짐 (C# → c&#35)
+    prob: 0.02
+    level: hard
+    source: 과제
+
+  - id: SK-PAREN
+    rule: 풀네임(약어)·약어(풀네임) (Amazon Web Services(AWS), SDN (Software-Defined Networking))
+    prob: 0.10
+    level: easy
+    source: 샘플
+
+  - id: SK-TYPO
+    rule: 오타 (Architectue, Rsik)
+    prob: 0.03
+    level: hard
+    source: 샘플
+
+  - id: SK-TRUNC
+    rule: 이름 일부 잘림 (RabbitMQ → Rabbit)
+    prob: 0.03
+    level: hard
+    source: 샘플
+
+skill_cell:
+  count: {min: 1, max: 7, median: 3}
+  separators: {", ": 0.33, "/": 0.22, " / ": 0.17, "<br>": 0.17, " & ": 0.055, " , ": 0.055}
+  duplicate: 0.05
+  noise:                      # 기술이 아닌 값 (T1 판정용)
+    work_description: {prob: 0.04, gold: EXCLUDED}       # 사업제안, 컨설팅
+    role_name:        {prob: 0.01, gold: EXCLUDED}       # PM, 사업관리
+    internal_system:  {prob: 0.05, gold: standard.yml 고객사 시스템 ID}  # Nexcore, Tango-PF (skill 중 owner_client_id 있는 것, 샘플 38행)
+
+
+# ---------------------------------------------------------------------
+# 역할
+# ---------------------------------------------------------------------
+role:
+  - id: RL-MODIFIER
+    rule: 수식어 붙이기·붙여쓰기 (총괄 PM, 운영 PM, 총괄PM, Infra PM, 운영 DBA)
+    prob: 0.15
+    level: easy
+    source: 샘플
+
+  - id: RL-DETAIL
+    rule: 역할; 상세 (PM; 인프라)
+    prob: 0.10
+    level: easy
+    source: 사전
+
+  - id: RL-ENGLISH
+    rule: 영문 풀이·한영 혼용 (Project Manager, Database Administrator, 데이터 엔지니어 ↔ Data Engineer)
+    prob: 0.08
+    level: medium
+    source: 과제
+
+  - id: RL-CASE
+    rule: 대소문자 (Pm, pm)
+    prob: 0.05
+    level: easy
+    source: 샘플
+
+  - id: RL-SUFFIX
+    rule: 접미사 (PM담당, DBA 역할)
+    prob: 0.05
+    level: easy
+    source: 샘플
+
+  - id: RL-COMBO
+    rule: 조합 표기 (PM, PL, AA / PL<br>PM)
+    prob: 0.05
+    level: medium
+    source: 과제
+
+  - id: RL-RANK
+    rule: 직급 붙이기 (수석 PM)
+    prob: 0.03
+    level: easy
+    source: 정책
+
+  - id: RL-FREE
+    rule: 핵심어 없는 자유 서술 (테스트 담당)
+    prob: 0.02
+    level: hard
+    source: 샘플
+
+  - id: RL-DESCRIPTION
+    rule: 기간·규모가 든 사업 서술문에 역할이 섞임 (2018~2024 SKT TANGO-OIPF 유지보수 사업 수행 / PM / 매년 30억 이상 규모)
+    prob: 0.02
+    level: hard
+    source: 샘플
+    gold: 서술문 속 역할(PM)만 정답, 나머지는 EXCLUDED
+
+  - id: RL-RANK-ONLY
+    rule: 역할 없이 직급·직책만 (팀장, 수석)
+    prob: 0.01
+    level: hard
+    source: 샘플
+    gold: EXCLUDED (정책상 직책은 역할 엔티티에서 제외)
+
+  - id: RL-UNKNOWN
+    rule: 표준 목록에 없는 역할 (SQL튜너)
+    prob: 0.01
+    level: hard
+    source: 샘플
+    gold: HR_REVIEW:NEW (표준 목록에 없는 새 역할)
+
+
+# ---------------------------------------------------------------------
+# 자격증 · 자격명
+# 버전이 다른 자격(OCP-DBA 8i ↔ 9i)과 등급이 다른 자격(ASP ↔ APP)은 다른 ID → standard.yml 함정
+# 같은 자격을 다시 딴 행(AWS SAA 2021·2024)은 같은 ID
+# ---------------------------------------------------------------------
+# prob 출처: 추정 (근거 없음, 회사 목록·샘플로 교체 예정)
+cert_name:
+  - id: CT-ABBR
+    rule: 약어·풀네임 (PMP ↔ Project Management Professional, AWS Certified Solutions Architect - Associate ↔ AWS SAA)
+    prob: 0.15
+    level: medium
+    source: 샘플
+
+  - id: CT-SPACE
+    rule: 띄어쓰기·기호 주변 공백 (AIS - ProLiant+Windows ↔ AIS-ProLiant + Windows, 정보처리기사 ↔ 정보처리 기사)
+    prob: 0.10
+    level: easy
+    source: 샘플
+
+  - id: CT-PAREN
+    rule: 괄호 풀이 붙이기·빼기 (소프트웨어기술능력검정시험(TOSTEC) ↔ TOSTEC, ASE (accredited systems engineer) ↔ ASE)
+    prob: 0.07
+    level: medium
+    source: 샘플
+
+  - id: CT-CASE
+    rule: 대소문자 (CSA (certified systems administrator) ↔ Certified Systems Administrator, ccna)
+    prob: 0.07
+    level: easy
+    source: 샘플
+
+  - id: CT-LANG
+    rule: 한글 표기 (PMP ↔ 프로젝트관리전문가, Azure Fundamentals ↔ 애저 기초)
+    prob: 0.05
+    level: medium
+    source: 추정
+
+  - id: CT-VERSION-FORMAT
+    rule: 같은 버전의 표기 바꾸기 (OCP-DBA 9i ↔ OCP DBA 9i ↔ OCP(9i))
+    prob: 0.03
+    level: medium
+    source: 샘플
+    gold: 버전이 같을 때만 같은 ID
+
+  - id: CT-TYPO
+    rule: 오타·단복수 (Solution ↔ Solutions, Certificate ↔ Certification)
+    prob: 0.03
+    level: hard
+    source: 샘플
+
+# prob 출처: 추정 (근거 없음, 회사 목록·샘플로 교체 예정)
+cert_issuer:
+  - id: IS-ABBR
+    rule: 약어·풀네임 (Amazon Web Services ↔ AWS, Office of Government Commerce ↔ OGC, 한국산업인력공단 ↔ 산업인력공단)
+    prob: 0.20
+    level: medium
+    source: 샘플
+
+  - id: IS-LANG
+    rule: 한영 혼용 (Microsoft ↔ 마이크로소프트, Oracle ↔ 오라클)
+    prob: 0.15
+    level: medium
+    source: 추정
+
+  - id: IS-CASE
+    rule: 대소문자 (NVIDIA ↔ Nvidia, CompTIA ↔ COMPTIA)
+    prob: 0.10
+    level: easy
+    source: 추정
+
+  - id: IS-LEGAL
+    rule: 법인 표기 붙이기·빼기 (Cisco ↔ Cisco Systems, 동아일보사 ↔ (주)동아일보사)
+    prob: 0.05
+    level: easy
+    source: 추정
+
+
+# ---------------------------------------------------------------------
+# 행 단위 함정 (정답은 정책을 따른다)
+# ---------------------------------------------------------------------
+row:
+  - id: ROW-CONTRACT
+    rule: 고객사 칸에 계약 주체(지주사)만 기입 (project_client에 CONTRACTING_PARTY가 있는 86개, ROW-MULTI-CLIENT보다 먼저 적용)
+    prob: 0.10
+    source: 과제
+    gold: HR_REVIEW:UNDECIDABLE
+
+  - id: ROW-MULTI-CLIENT
+    rule: 최종 고객 + 계약 주체 프로젝트(ROW-CONTRACT가 안 걸린 경우)는 'A / B'
+    prob: 1.00
+    source: 샘플
+    gold: 두 고객사 모두
+
+  - id: ROW-CLIENT-MISMATCH
+    rule: 프로젝트명 약칭과 고객사 칸이 다른 계열사
+    prob: 0.02
+    source: 샘플
+    gold: HR_REVIEW:UNDECIDABLE
+
+  - id: ROW-YEAR-CONFLICT
+    rule: 이름 속 연도가 수행 기간에 아예 포함되지 않음
+    prob: 0.01
+    source: 과제
+    gold: HR_REVIEW:UNDECIDABLE
+
+  - id: ROW-INTERNAL
+    rule: 사내 프로젝트(is_internal, 16개)는 고객사 칸에 수행사 (C80 SK AX)
+    prob: 1.00
+    source: 정책
+    gold: EXCLUDED
+
+
+# ---------------------------------------------------------------------
+# 빈칸 · 기간
+# ---------------------------------------------------------------------
+blanks:
+  client: 0.036
+  project: 0.097
+  skill: 0.12                 # 과제 (v0.4 샘플 값: 0.37)
+  role: 0.036
+  placeholder_share: 0.25     # 과제: 기술 빈칸 440행 중 약 110행은 자리표시(N/A·해당없음·-), 나머지는 진짜 빈칸
+  # 자리표시 종류별 비율은 과제에 숫자가 없어 샘플 값 (해당사항 없음 84% · 해당없음 13% · - 2%) + 과제 표기
+  placeholders: {"해당사항 없음": 0.40, "해당없음": 0.15, ".": 0.12, "N/A": 0.10, "-": 0.10, "비대상": 0.08, "없음": 0.05}
+
+dates:
+  columns: [시작일, 종료일]    # 과제 예시 프로필도 두 칸
+  formats: {"YYYYMMDD": 0.94, "N년 M개월": 0.06}   # 과제 (개발 DB 기간 21,692칸). v0.4 샘플 값: YYYY-MM-DD 99.6%
+  # N년 M개월(예: 1년 0개월)은 과제 예시처럼 시작일 칸에 쓰고 종료일 칸은 비운다
+  ongoing: 현재
+  # 값은 standard 프로젝트 기간을 따른다. contract_start·end가 YYYY-MM이라 일자(DD)는 생성할 때 채운다
+
+
+# ---------------------------------------------------------------------
+# standard.yml ID 확정 후 채울 것
+# ---------------------------------------------------------------------
+client_weights: {}            # 상위 15곳 합계 0.60
+
+variant_seeds:                # 규칙으로 못 만드는 변형, 유형별 5~10개
+  client: {}                  # C02: [T사, …]
+  project: {}
+  skill: {}                   # S104: [오라클, ORACLE DB]
+  role: {}                    # R19: [테스트 담당]
+  cert_name: {}               # CE040: [PMP, Project Management Professional]
+  cert_issuer: {}             # CI09: [Project Management Institute]
