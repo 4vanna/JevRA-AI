@@ -1,10 +1,11 @@
 """가상 프로필 생성: standard.yml + variant_rules.yml + variant_seeds.yml → V001.md ~
 
 재생성 (저장소 루트에서):
-    python generator/generate.py --count 200 --out data/generated --trace out/gold_trace.jsonl
+    python generator/generate.py --count 200 --out data/generated --gold data/gold/gold_normalize.jsonl
 
 - 난수는 variant_rules.yml의 meta.seed로 고정한다. 입력 파일과 --count가 같으면 결과도 같다.
-- --trace에는 표기마다 원문 위치·정답 ID·적용 규칙·난이도를 남긴다 (정답지 형식 확정 전 중간 산출물).
+- 정답지는 생성한 프로필을 src/preprocess로 다시 처리해 mention_id마다 정답 ID·적용 규칙·난이도를 붙인다.
+  전처리가 mention으로 만들지 않는 조각(사업 서술문 속 역할, 직책만 있는 칸)은 mention_id 없이 남긴다.
 - 생성 기준은 Confluence 「데이터 정리」 페이지와 generator/생성기준.md를 따른다.
 """
 from __future__ import annotations
@@ -27,7 +28,13 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-from preprocess import make_key  # noqa: E402  (비교용 키는 전처리와 같은 함수를 쓴다)
+from parser import parse_profile  # noqa: E402
+from preprocess import base_item, make_key, preprocess_client, preprocess_profile, preprocess_project, preprocess_skill  # noqa: E402
+
+# 정답지를 mention에 맞출 때 쓰는 칸별 비교 키: 전처리가 mention key를 만드는 함수와 같게
+# (기술은 버전을, 고객사·발급기관은 법인 표기를, 프로젝트는 사업 코드를 키에서 뺀다)
+MENTION_KEY = {"project": lambda r: preprocess_project(r)["key"], "skills": lambda r: preprocess_skill(r)["key"], "client": lambda r: preprocess_client(r)["key"],
+               "cert_issuer": lambda r: preprocess_client(r)["key"]}
 
 BASE_DATE = date(2026, 10, 31)          # 기준일: 기준 연도 2026년, 진행 중인 이력의 끝
 BASE_MONTH = BASE_DATE.strftime("%Y-%m")
@@ -37,6 +44,8 @@ SEED_RULE = "SEED"
 # 같은 값에서 다른 규칙보다 먼저 적용해야 하는 규칙 (표기 전체를 바꾸는 것)
 REPLACE_FIRST = {"CL-ABBR", "CL-LANG", "SK-SHORT", "SK-LANG", "SK-TRUNC", "RL-ENGLISH", "RL-FREE",
                  "CT-ABBR", "CT-LANG", "CT-PAREN", "IS-ABBR", "IS-LANG", "PJ-YEARLY-OPS"}
+# 전처리가 칸 안 값을 나누는 구분자 (src/preprocess/preprocess.py와 같게)
+CELL_SEPARATORS = {"skill": r"[,;·/]|\s&\s", "client": r"\s/\s", "role": r"[,/;]"}
 # 역할 칸 전체에 적용하는 규칙. 표기 변형 단계에서는 뽑지 않는다
 ROLE_CELL_RULES = {"RL-COMBO", "RL-DETAIL", "RL-DESCRIPTION", "RL-RANK-ONLY", "RL-UNKNOWN"}
 PERIOD_GROUPS = [("최근 5년", 2021), ("5~10년 전", 2016), ("10년 이전", 0)]
@@ -512,6 +521,8 @@ class Variants:
         for a in seeds["aliases"]:
             self.seeds[(a["entity_type"], a["standard_id"])][a.get("rule") or SEED_RULE].append(nfc(a["alias"]))
         self.forms: dict[tuple, list[Form]] = {}
+        self.names = {etype: {r["id"]: r["name"] for r in std[etype]}
+                      for etype in ("client", "project", "skill", "role", "certification", "cert_issuer")}
         self.taken: dict[str, dict[str, str]] = collections.defaultdict(dict)   # etype → 비교 키 → ID
         for etype in ("client", "project", "skill", "role", "certification", "cert_issuer"):
             for r in std[etype]:
@@ -565,7 +576,11 @@ class Variants:
         return Form(text, tuple(applied), ctx["gold"])
 
     def _usable(self, etype: str, form: Form, sid: str) -> bool:
+        """다른 ID의 표기와 겹치거나, 전처리가 칸을 쪼개는 구분자가 새로 생기면 버린다 (oraclepl/sql)."""
         owner = self.taken[etype].get(make_key(form.text))
+        sep = CELL_SEPARATORS.get(etype)
+        if sep and re.search(sep, form.text) and not re.search(sep, self.names[etype][sid]):
+            return False
         return bool(make_key(form.text)) and owner in (None, sid)
 
     def forms_for(self, etype: str, rec: dict, n_range: tuple[int, int]) -> list[Form]:
@@ -844,15 +859,17 @@ class Writer:
         forms = [self.v.pick("role", r, (1, 6)) for r in roles]
         combo = ["RL-COMBO"] if len(forms) > 1 else []
         golds = [(f.text, f.gold, list(f.rules) + combo) for f in forms]
-        text = rng.choice([", ", " / ", "<br>"]).join(f.text for f in forms)
         if rng.random() < prob["RL-DESCRIPTION"]:
             y = rng.randint(2010, 2020)
-            text = f"{y}~{y + rng.randint(1, 6)} {rng.choice(['SKT TANGO', 'ERP', 'NMS'])} 유지보수 사업 수행 / {text} / 매년 {rng.randint(3, 40)}억 이상 규모"
-            golds = [(g[0], g[1], g[2] + ["RL-DESCRIPTION"]) for g in golds]
-        elif rng.random() < prob["RL-DETAIL"]:
-            text = f"{text}; {rng.choice(['인프라', '개발', '운영', '품질', 'DB', '사업관리'])}"
-            golds = [(g[0], g[1], g[2] + ["RL-DETAIL"]) for g in golds]
-        return text, golds
+            joined = rng.choice([", ", " / "]).join(f.text for f in forms)
+            text = f"{y}~{y + rng.randint(1, 6)} {rng.choice(['SKT TANGO', 'ERP', 'NMS'])} 유지보수 사업 수행 / {joined} / 매년 {rng.randint(3, 40)}억 이상 규모"
+            return text, [(g[0], g[1], g[2] + ["RL-DESCRIPTION"]) for g in golds]
+        if rng.random() < prob["RL-DETAIL"]:
+            # `;` 뒤 상세는 같은 줄의 역할 모두에 붙는다 → 한 줄로 잇고, 원문도 `역할; 상세`로 기록
+            detail = rng.choice(["인프라", "개발", "운영", "품질", "DB", "사업관리"])
+            text = f"{rng.choice([', ', ' / ']).join(f.text for f in forms)}; {detail}"
+            return text, [(f"{g[0]}; {detail}", g[1], g[2] + ["RL-DETAIL"]) for g in golds]
+        return rng.choice([", ", " / ", "<br>"]).join(f.text for f in forms), golds
 
     def skill_cell(self, project: dict) -> tuple[str, list]:
         rng, cell = self.rng, self.rules["skill_cell"]
@@ -1115,12 +1132,51 @@ def summarize(people: list[Person], shared: set[str], solo: set[str], top_client
     print("  규칙 적용 상위: " + ", ".join(f"{k} {v}" for k, v in by_rule.most_common(12)))
 
 
+def build_gold(out_dir: str, file_ids: list[str], trace: list[dict], path: str) -> None:
+    """생성 기록을 전처리 mention에 맞춘다. 같은 칸에서 비교용 키가 같은 조각끼리 잇는다
+    (전처리의 중복 제거·같은 역할 합치기로 생성 조각 여러 개가 mention 하나가 될 수 있다)."""
+    by_cell = collections.defaultdict(list)
+    for t in trace:
+        by_cell[(t["file_id"], t["line"], t["field"])].append(t)
+    records, used, problems = [], set(), collections.Counter()
+    for file_id in file_ids:
+        result = preprocess_profile(parse_profile(os.path.join(out_dir, f"{file_id}.md")))
+        for m in result["mentions"]:
+            fid, line = m["row_id"].rsplit(":", 1)
+            key_of = MENTION_KEY.get(m["source_field"], lambda r: base_item(r)["key"])
+            keys = {m["key"]} | {key_of(r) for r in m["attrs"].get("merged_raws", [])}
+            hits = [t for t in by_cell[(fid, int(line), m["source_field"])] if key_of(t["raw"]) in keys]
+            used.update(id(t) for t in hits)
+            golds = list(dict.fromkeys(t["gold"] for t in hits))
+            if not golds:
+                problems["정답 없는 mention"] += 1
+            elif len(golds) > 1:
+                problems["정답이 둘 이상인 mention"] += 1
+            levels = [t["level"] for t in hits if t["level"]]
+            records.append({"mention_id": m["mention_id"], "file_id": fid, "line": int(line),
+                            "field": m["source_field"], "raw": m["raw"],
+                            "gold": golds[0] if len(golds) == 1 else (golds or None),
+                            "rules": list(dict.fromkeys(r for t in hits for r in t["rules"])),
+                            "level": max(levels, key=LEVEL_RANK.get) if levels else None})
+    unmatched = [t for t in trace if id(t) not in used]
+    for t in unmatched:
+        records.append({"mention_id": None, "file_id": t["file_id"], "line": t["line"], "field": t["field"],
+                        "raw": t["raw"], "gold": t["gold"], "rules": t["rules"], "level": t["level"]})
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        for r in records:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"정답지 {len(records)}건: mention {len(records) - len(unmatched)}, mention 없음 {len(unmatched)} "
+          f"({dict(collections.Counter(r for t in unmatched for r in t['rules'] if r.startswith(('RL-', 'ROW-'))))})")
+    for k, v in problems.items():
+        print(f"  확인 필요 · {k}: {v}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="가상 프로필 생성")
     ap.add_argument("--count", type=int, default=200, help="구성원 수")
     ap.add_argument("--out", default=os.path.join(ROOT, "data", "generated"))
-    ap.add_argument("--trace", default=os.path.join(ROOT, "out", "gold_trace.jsonl"),
-                    help="표기별 정답 기록 (정답지 형식 확정 전 중간 산출물)")
+    ap.add_argument("--gold", default=os.path.join(ROOT, "data", "gold", "gold_normalize.jsonl"))
     args = ap.parse_args()
 
     std = load_yaml("config", "standard.yml")
@@ -1155,13 +1211,9 @@ def main() -> None:
             f.write(text)
         trace_all.extend(trace)
 
-    if args.trace:
-        os.makedirs(os.path.dirname(os.path.abspath(args.trace)), exist_ok=True)
-        with open(args.trace, "w", encoding="utf-8") as f:
-            for t in trace_all:
-                f.write(json.dumps(t, ensure_ascii=False) + "\n")
     summarize(people, shared, solo, top_clients, trace_all, stats)
-    print(f"→ {args.out}" + (f", {args.trace}" if args.trace else ""))
+    build_gold(args.out, [p.pid for p in people], trace_all, args.gold)
+    print(f"→ {args.out}, {args.gold}")
 
 
 if __name__ == "__main__":
