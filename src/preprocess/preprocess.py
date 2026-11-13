@@ -409,6 +409,8 @@ def description_item(raw: str) -> dict:
 
 
 def preprocess_roles(raw: str) -> list[dict]:
+    if is_placeholder(raw):                  # `N/A`를 `/`에서 쪼개기 전에 칸 전체로 본다
+        return []
     items = []
     for line in split_lines(raw):
         head, _, extra = (clean_text(x) for x in line.partition(";"))   # `;` 뒤는 역할이 아니라 상세
@@ -472,6 +474,8 @@ def preprocess_skill(raw: str) -> dict:
 
 def preprocess_skills(raw: str) -> list[dict]:
     """칸 구분: `,` `/` `&` `<br>` (+ `;` `·`). 예외 이름과 괄호 안(SDDC(SDN/SDC))은 유지."""
+    if is_placeholder(raw):                  # `N/A`를 `/`에서 쪼개기 전에 칸 전체로 본다
+        return []
     keep = SKILL_KEEP + [n for n in standard_names("skill") if re.search(r"[/&,]", n)]
     parts = []
     for line in split_lines(raw):
@@ -758,7 +762,7 @@ def build_mentions(career_rows: list[dict], certifications: list[dict]) -> list[
         if c["name"]:
             mentions.append(_mention("CERT_NAME", c["row_id"], "cert_name", 0, c["name"], context))
         if c["issuer"]:
-            mentions.append(_mention("CERT_ISSUER", c["row_id"], "issuer", 0, c["issuer"], context))
+            mentions.append(_mention("CERT_ISSUER", c["row_id"], "cert_issuer", 0, c["issuer"], context))
     return mentions
 
 
