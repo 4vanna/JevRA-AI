@@ -1,0 +1,147 @@
+# =====================================================================
+# entity_types.yml
+# Jev 판정 설정: 무엇을 물을지 (모든 모델 공통)
+#
+# - 기준: docs/normalization_policy.md (문서가 바뀌면 criteria도 같이 바꾼다)
+# - 입력: 전처리 mention (src/preprocess/preprocess.py build_mentions)
+#     type     = 아래 types의 키
+#     context  = 같은 행의 다른 칸 (이름은 build_mentions와 같아야 한다)
+#     attrs    = 전처리가 뽑은 값 (연도·차수·법인 표기 등)
+# - 모델 이름·API·기준값(0.9 / 0.6)은 여기 두지 않는다 → models.yml (모델별)
+#
+# 칸 설명
+#   candidates        standard.yml에서 정답을 고를 섹션
+#   candidate_fields  후보를 보여줄 칸 (*_id는 이름으로 바꿔 보여준다)
+#   match_fields      키 완전 일치를 볼 칸 (전처리 make_key와 같은 방식으로 비교)
+#   context           같은 행에서 함께 줄 칸
+#   attrs             mention.attrs 중 함께 줄 값
+#   rules             Jev를 부르기 전에 규칙으로 끝내는 경우 (위에서부터 검사)
+#   criteria          질문에 넣을 판정 기준 문장
+# =====================================================================
+
+decisions:
+  STANDARD_ID: 표준 목록의 항목과 같음
+  EXCLUDED: 그 칸의 대상이 아님. 사람이 볼 필요 없음
+  HR_REVIEW:UNDECIDABLE: 기존 후보를 하나로 못 고름 (후보 2개 이상, 정보 부족, 동일성 근거 충돌, 계약 주체 ≠ 고객사)
+  HR_REVIEW:NEW: 대상은 분명한데 표준 목록에 없음
+
+common_criteria:
+  - 대소문자·공백·인코딩 차이는 같은 엔티티 (c&#35 = C#)
+  - 이름에 포함된 기호는 이름의 일부로 본다
+  - 비슷한 후보가 2개 이상이거나 문맥으로 고를 수 없으면 HR_REVIEW:UNDECIDABLE
+  - 대상은 분명한데 후보에 없으면 HR_REVIEW:NEW, 정보가 부족해 못 고르면 HR_REVIEW:UNDECIDABLE
+
+
+types:
+
+  # -------------------------------------------------------------------
+  PROJECT:
+    candidates: project
+    candidate_fields: [name, business_type, stage, project_year, contract_start, contract_end, domain_id]
+    match_fields: [name]
+    context: [clients, domains, start, end, period_group]
+    attrs: [year, stage, suffix, business_type, project_code, name_without_year]
+    rules:
+      # standard에 같은 이름이 고객사만 다른 프로젝트가 35쌍 있어 이름만으로는 확정하지 않는다
+      - {when: 이름 키가 같고 고객사도 같은 후보가 1개, then: STANDARD_ID}
+    criteria:
+      - 사업 유형(구축 / 운영 / 고도화)이 다르면 다른 프로젝트
+      - 사업 유형 동의어는 같은 유형 (유지보수·유지관리·MA → 운영, 개선·증설 → 고도화, 차세대 → 구축)
+      - 연도별 운영 계약은 연도가 다르면 다른 프로젝트
+      - 차수 숫자가 같으면 같은 프로젝트, 다르면 다른 프로젝트 (2차 = 2단계 = Phase II)
+      - 이름이 같아도 고객사가 다르면 다른 프로젝트
+      - 이름이 조금 달라도 고객사·기간이 같으면 같은 프로젝트 후보
+      - 하위 모듈·과제가 붙은 이름은 같은 프로젝트 (_분석설계, -WF1팀)
+      - 계약 단어 차이는 같은 프로젝트 (유지보수 = 유지보수 용역계약)
+      - 이름 끝 사업 코드(_20031141)는 무시하고 문맥으로만 쓴다
+      - 연도나 사업 유형이 빠진 이름은 같은 이름의 다른 연도·유형 후보가 있으면 HR_REVIEW:UNDECIDABLE
+      - 이름 속 연도가 수행 기간에 아예 포함되지 않으면 HR_REVIEW:UNDECIDABLE
+      - 실적·정산 사업은 이름 속 연도가 기간 1년 전이어도 충돌이 아니다
+      - 프로젝트명 속 고객사와 고객사 칸이 다른 계열사면 HR_REVIEW:UNDECIDABLE
+      - 구매·사용료·상면비 계약도 프로젝트
+      - 성과노트는 프로젝트가 아니다 → EXCLUDED
+
+  # -------------------------------------------------------------------
+  CLIENT:
+    candidates: client
+    candidate_fields: [name, legal_name, english_abbreviation, group_name]
+    match_fields: [name, legal_name, english_abbreviation]
+    context: [project, domains, start, end]
+    attrs: [name, legal_form, admin_tags]
+    rules:
+      - {when: 자사 (C80 SK AX), then: EXCLUDED}
+      - {when: 키가 후보 1개와 같음, then: STANDARD_ID}
+    criteria:
+      - 같은 법인의 다른 표기는 같은 엔티티 (법인 표기·약칭·영문·한자, (주)세스코 = 세스코)
+      - 계열사는 다른 엔티티 (에스케이텔레콤 ≠ 에스케이브로드밴드)
+      - 사명 변경 전후, 합병·분할 전후는 다른 엔티티 (ADT캡스 ≠ 에스케이쉴더스)
+      - 사업장·부서·브랜드가 붙거나 대신 쓰인 표기는 법인으로 (SKT성수 → 에스케이텔레콤, 멜론 → 로엔엔터테인먼트)
+      - 최종 고객 없이 계약 주체(지주사)만 적혀 있으면 HR_REVIEW:UNDECIDABLE
+
+  # -------------------------------------------------------------------
+  ROLE:
+    candidates: role
+    candidate_fields: [name]
+    match_fields: [name]
+    context: [project, clients]
+    attrs: [role_core, detail, titles]
+    rules:
+      - {when: role_core가 standard 역할 이름, then: STANDARD_ID}
+    criteria:
+      - 수식어·접미사가 붙어도 역할이 같으면 같은 엔티티 (총괄 PM = 운영 PM = PM담당 = PM)
+      - 영문 풀이·한영 표기는 같은 엔티티 (Project Manager = PM, Data Engineer = 데이터 엔지니어)
+      - ; 뒤는 상세라 판정하지 않는다
+      - 핵심어가 없는 자유 서술(테스트 담당)은 표준 역할 중에서 고르고, 애매하면 HR_REVIEW:UNDECIDABLE
+      - 대상은 역할인데 표준에 없으면 HR_REVIEW:NEW (SQL튜너)
+      - 직책·직급만 있으면 EXCLUDED (팀장, 수석)
+
+  # -------------------------------------------------------------------
+  SKILL:
+    candidates: skill
+    candidate_fields: [name, kind, vendor_skill_id, owner_client_id]
+    match_fields: [name]
+    context: [project, clients, domains]
+    attrs: [name]
+    rules:
+      - {when: 키(버전 뺀 이름)가 후보 1개와 같음, then: STANDARD_ID}
+    criteria:
+      - 버전 차이는 같은 엔티티 (Java 8 = Java 17)
+      - 대소문자·한글 표기·약어는 같은 엔티티, 공식명은 영문 제품명 (자바 = JAVA = Java)
+      - 분류어·풀네임 차이는 무시 (Oracle DBMS = Oracle, Amazon Web Services = AWS)
+      - 관련 기술·같은 회사의 다른 제품은 다른 엔티티 (Spring ≠ Spring Boot, SAP ERP ≠ SAP BTP)
+      - 회사 이름만 있으면 회사 단위 항목으로 (SAP)
+      - 범주를 뜻하는 일반 용어는 일반 항목으로 (DBMS, NW)
+      - 고객사 시스템 이름은 고객사(owner_client_id)가 있는 항목으로 (Nexcore, ERUM)
+      - 업무 역량·작업 내용은 EXCLUDED (사업제안, 컨설팅)
+      - 역할 이름은 EXCLUDED (PM, 사업관리)
+
+  # -------------------------------------------------------------------
+  CERT_NAME:
+    candidates: certification
+    candidate_fields: [name, cert_type_id, issuer_id]
+    match_fields: [name]
+    context: [cert_type, issuer, acquired]
+    attrs: []
+    rules:
+      - {when: 키가 후보 1개와 같음, then: STANDARD_ID}
+    criteria:
+      - 약어·풀네임·괄호 풀이는 같은 자격 (PMP = Project Management Professional, TOSTEC = 소프트웨어기술능력검정시험(TOSTEC))
+      - 한글 표기는 같은 자격 (PMP = 프로젝트관리전문가)
+      - 버전·등급이 다르면 다른 자격 (OCP-DBA 8i ≠ 9i, HP ASP ≠ APP)
+      - 같은 버전의 다른 표기는 같은 자격 (OCP-DBA 9i = OCP DBA 9i = OCP(9i))
+      - 오타·단복수는 같은 자격 (Solution = Solutions)
+      - 같은 자격을 다시 딴 것은 같은 자격 (AWS SAA 2021 = 2024)
+
+  # -------------------------------------------------------------------
+  CERT_ISSUER:
+    candidates: cert_issuer
+    candidate_fields: [name]
+    match_fields: [name]
+    context: [name, cert_type]
+    attrs: [name, legal_form]
+    rules:
+      - {when: 키가 후보 1개와 같음, then: STANDARD_ID}
+    criteria:
+      - 약어·풀네임은 같은 기관 (Amazon Web Services = AWS, 한국산업인력공단 = 산업인력공단)
+      - 한영 표기는 같은 기관 (Oracle = 오라클)
+      - 법인 표기 차이는 같은 기관 (Cisco = Cisco Systems, 동아일보사 = (주)동아일보사)
