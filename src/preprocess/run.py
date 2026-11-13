@@ -1,10 +1,15 @@
-"""프로필 파일 → 파싱·전처리 JSON + 요약
+"""프로필 파일 → 1차 파싱 JSON → 2차 전처리 JSON + 요약
 
 사용법 (저장소 루트에서):
-    python src/preprocess/run.py data/samples/*.md --out out
+    python src/preprocess/run.py data/generated/*.md --out out
+
+출력:
+    out/parsed/<파일ID>.json        1차: 파싱 결과 (원문 그대로 표 행으로 나눈 것)
+    out/preprocessed/<파일ID>.json  2차: 전처리 결과 (정리값·비교용 키·mention)
 """
 import argparse
 import collections
+import dataclasses
 import json
 import os
 
@@ -12,19 +17,26 @@ from parser import parse_profile
 from preprocess import preprocess_profile
 
 
+def save_json(data, out_dir: str, file_id: str) -> str:
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"{file_id}.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    return path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")
     ap.add_argument("--out", default="out")
     args = ap.parse_args()
-    os.makedirs(args.out, exist_ok=True)
 
     stats = collections.Counter()
     for path in sorted(args.files):
-        result = preprocess_profile(parse_profile(path))
-        out_path = os.path.join(args.out, f"{result['file_id']}.json")
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(result, f, ensure_ascii=False, indent=2)
+        parsed = parse_profile(path)
+        parsed_path = save_json(dataclasses.asdict(parsed), os.path.join(args.out, "parsed"), parsed.file_id)
+        result = preprocess_profile(parsed)
+        out_path = save_json(result, os.path.join(args.out, "preprocessed"), result["file_id"])
 
         rows = result["project"]
         stats["파일"] += 1
@@ -35,9 +47,11 @@ def main():
         stats["역할 핵심어 없음 행"] += sum(r["flags"]["role_unresolved"] for r in rows)
         stats["역할 직책만 행"] += sum(r["flags"]["role_title_only"] for r in rows)
         stats["기간만 있는 행"] += sum(r["flags"]["duration_only"] for r in rows)
-        stats["기간 오류 행"] += sum(bool(r["errors"]) for r in rows)
+        for r in rows:                           # 오류 종류별 행 수 (한 행에 여러 종류면 각각 센다)
+            for e in set(r["errors"]):
+                stats[f"오류 행: {e}"] += 1
         stats["경고"] += len(result["warnings"])
-        print(f"{result['file_id']}: 프로젝트 {len(rows)}행, 자격증 {len(result['certification'])}행 → {out_path}")
+        print(f"{result['file_id']}: 프로젝트 {len(rows)}행, 자격증 {len(result['certification'])}행 → {parsed_path}, {out_path}")
         for w in result["warnings"]:
             print("  경고:", w)
 
