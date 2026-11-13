@@ -1,0 +1,12 @@
+# 누구에게 물을지 (모델별). 무엇을 물을지는 entity_types.yml (모든 모델 공통)
+default: jev
+
+models:
+  jev:
+    endpoint: https://api.typesafe.ai/v1/systemone
+    model: jev-1.13.0            # 버전 고정 (latest는 바뀔 수 있어 기준값이 어긋난다)
+    api_key_env: TYPESAFE_API_KEY
+    timeout_s: 60
+    # 확신도 기준값: 가상 프로필 + 정답지로 측정해 정한다 (미측정)
+    #   auto 이상 → 자동 확정, review 미만 → HR 검토
+    thresholds: {auto: null, review: null}
