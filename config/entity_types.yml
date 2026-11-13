@@ -43,7 +43,7 @@ types:
     attrs: [year, stage, suffix, business_type, project_code, name_without_year]
     rules:
       # standard에 같은 이름이 고객사만 다른 프로젝트가 35쌍 있어 이름만으로는 확정하지 않는다
-      - {when: 이름 키가 같고 고객사도 같은 후보가 1개, then: STANDARD_ID}
+      - {when: 이름 키가 같고 고객사도 같은 후보가 1개 (이름 속 연도가 기간에 없으면 제외), then: STANDARD_ID}
     criteria:
       - 사업 유형(구축 / 운영 / 고도화)이 다르면 다른 프로젝트
       - 사업 유형 동의어는 같은 유형 (유지보수·유지관리·MA → 운영, 개선·증설 → 고도화, 차세대 → 구축)
