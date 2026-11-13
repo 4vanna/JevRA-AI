@@ -39,7 +39,7 @@ types:
     candidates: project
     candidate_fields: [name, business_type, stage, project_year, contract_start, contract_end, domain_id]
     match_fields: [name]
-    context: [clients, domains, start, end, period_group]
+    context: [clients, domains, start, end, ongoing, duration_months, period_group]
     attrs: [year, stage, suffix, business_type, project_code, name_without_year]
     rules:
       # standard에 같은 이름이 고객사만 다른 프로젝트가 35쌍 있어 이름만으로는 확정하지 않는다
@@ -60,17 +60,21 @@ types:
       - 프로젝트명 속 고객사와 고객사 칸이 다른 계열사면 HR_REVIEW:UNDECIDABLE
       - 구매·사용료·상면비 계약도 프로젝트
       - 성과노트는 프로젝트가 아니다 → EXCLUDED
+      - 기간은 월 단위로 비교한다 (후보 계약 기간은 YYYY-MM)
+      - 후보의 계약 종료가 비어 있으면 진행 중인 프로젝트
+      - 시작일 없이 기간(duration_months)만 있으면 기간 길이를 근거로 쓴다
 
   # -------------------------------------------------------------------
   CLIENT:
     candidates: client
     candidate_fields: [name, legal_name, english_abbreviation, group_name]
     match_fields: [name, legal_name, english_abbreviation]
-    context: [project, domains, start, end]
+    context: [project, domains, start, end, ongoing, duration_months]
     attrs: [name, legal_form, admin_tags]
     rules:
-      - {when: 자사 (C80 SK AX), then: EXCLUDED}
-      - {when: 키가 후보 1개와 같음, then: STANDARD_ID}
+      # 프로젝트명 속 고객사와 고객사 칸이 다르면(ROW-CLIENT-MISMATCH) 이름이 같아도 규칙으로 끝내지 않고 Jev로 넘긴다
+      - {when: 자사 (C80 SK AX)이고 프로젝트명 속 고객사와 충돌 없음, then: EXCLUDED}
+      - {when: 키가 후보 1개와 같고 프로젝트명 속 고객사와 충돌 없음, then: STANDARD_ID}
     criteria:
       - 같은 법인의 다른 표기는 같은 엔티티 (법인 표기·약칭·영문·한자, (주)세스코 = 세스코)
       - 계열사는 다른 엔티티 (에스케이텔레콤 ≠ 에스케이브로드밴드)

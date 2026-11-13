@@ -414,19 +414,23 @@ def preprocess_roles(raw: str) -> list[dict]:
     items = []
     for line in split_lines(raw):
         head, _, extra = (clean_text(x) for x in line.partition(";"))   # `;` 뒤는 역할이 아니라 상세
-        if re.search(DESCRIPTION, head):        # 줄 전체가 사업 서술문 → 쪼개지 않는다
-            items.append(description_item(line.strip()))
-            continue
         if extra and _is_description(extra):   # `PM, PL; 2018~2024 SKT …` → 역할 + 서술문 따로
             items.append(description_item(extra))
             extra = ""
+        # 서술문이 섞인 줄은 ` / `로 먼저 나눈다: `2018~2024 SKT … 수행 / PM / 매년 30억 이상 규모` → 서술문 · PM · 서술문
+        # 서술문 조각은 쉼표로 쪼개지 않는다 (`SKT, KT 사업 수행`)
+        mixed = bool(re.search(DESCRIPTION, head))
         keep = ROLE_SLASH_KEEP + [n for n in standard_names("role") if "/" in n]
-        for part in re.split(r"\s*[,/]\s*", hide_separators(head, keep)):
-            part = show_separators(part)
-            if is_placeholder(part):
+        for chunk in (re.split(r"\s+/\s+", head) if mixed else [head]):
+            if mixed and _is_description(chunk):
+                items.append(description_item(chunk))
                 continue
-            items.append(description_item(part) if _is_description(part)
-                         else preprocess_role(part, extra or None))
+            for part in re.split(r"\s*[,/]\s*", hide_separators(chunk, keep)):
+                part = show_separators(part)
+                if is_placeholder(part):
+                    continue
+                items.append(description_item(part) if _is_description(part)
+                             else preprocess_role(part, extra or None))
     return merge_same_core(dedupe(items))
 
 
@@ -734,6 +738,12 @@ def _mention(kind, row_id, field, idx, item, context) -> dict:
             "context": context}
 
 
+def _context_date(d: dict) -> str | None:
+    """문맥용 날짜: 원문 정밀도 그대로 (`2022-12` → 2022-12, 1일로 채운 값을 넘기지 않음)."""
+    v = d["value"]
+    return v[:7] if v and d["precision"] == "month" else v[:4] if v and d["precision"] == "year" else v
+
+
 def build_mentions(career_rows: list[dict], certifications: list[dict]) -> list[dict]:
     """조각 하나 = mention 하나. 위치는 (row_id, source_field, fragment_index), fragment_index는 칸 안 순번(0부터)."""
     mentions = []
@@ -742,8 +752,10 @@ def build_mentions(career_rows: list[dict], certifications: list[dict]) -> list[
             "project": r["project"]["clean"] if r["project"] else None,
             "clients": [c["name"] for c in r["clients"]],
             "domains": r["domains"],
-            "start": r["start_date"]["value"],
-            "end": r["end_date"]["value"],
+            "start": _context_date(r["start_date"]),
+            "end": _context_date(r["end_date"]),
+            "ongoing": r["end_date"]["ongoing"],                     # 종료일 `현재` (end가 null인 빈칸과 구분)
+            "duration_months": r["start_date"]["duration_months"],   # 시작일 칸에 `N년 M개월`만 있는 행
             "period_group": r["period_group"],
         }
         fields = [

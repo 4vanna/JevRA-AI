@@ -5,7 +5,7 @@
 
 - 난수는 variant_rules.yml의 meta.seed로 고정한다. 입력 파일과 --count가 같으면 결과도 같다.
 - 정답지는 생성한 프로필을 src/preprocess로 다시 처리해 mention_id마다 정답 ID·적용 규칙·난이도를 붙인다.
-  전처리가 mention으로 만들지 않는 조각(사업 서술문 속 역할, 직책만 있는 칸)은 mention_id 없이 남긴다.
+  전처리가 mention으로 만들지 않는 조각(직책만 있는 칸)은 mention_id 없이 남긴다.
 - 생성 기준은 Confluence 「데이터 정리」 페이지와 generator/생성기준.md를 따른다.
 """
 from __future__ import annotations
