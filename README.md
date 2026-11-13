@@ -33,6 +33,12 @@ python src/preprocess/run.py 폼입력.json --out out              # 직접 입�
          → out/preprocessed/<파일ID>.json  2차: 전처리 (정리값·비교용 키·mention)
 ```
 
+## 정규화 평가
+
+```bash
+python eval/candidates.py   # 호출 전 규칙 정확도·후보 적중률 (정답지 대조)
+```
+
 ## API 서버 실행
 
 ```bash
@@ -81,10 +87,14 @@ JevRA-AI/
 │  ├─ 생성기준.md              # 생성기 작성 기준
 │  └─ generate.py             # 가상 프로필·정답지 생성 스크립트
 ├─ src/                       # 시스템 코드
-│  └─ preprocess/
-│     ├─ parser.py            # P1 파싱: 프로필 Markdown → 표 행
-│     ├─ preprocess.py        # P2·P3 전처리: 정리값·비교용 키·mention
-│     └─ run.py               # 실행 진입점
+│  ├─ preprocess/
+│  │  ├─ parser.py            # P1 파싱: 프로필 Markdown → 표 행
+│  │  ├─ preprocess.py        # P2·P3 전처리: 정리값·비교용 키·mention
+│  │  └─ run.py               # 실행 진입점
+│  └─ normalize/
+│     └─ candidates.py        # Jev 호출 전 규칙·후보 찾기
+├─ eval/                      # 정답지 대조 평가 (시스템은 안 읽음)
+│  └─ candidates.py           # 규칙 정확도·후보 적중률
 └─ data/
    ├─ generated/              # 가상 프로필 V001.md ~ V200.md
    └─ gold/                   # 정답지 gold_normalize.jsonl
