@@ -24,7 +24,12 @@ python -m pip install -r requirements.txt
 ## 프로필 전처리 실행
 
 ```bash
-python src/preprocess/run.py <프로필.md> --out out
+python src/preprocess/run.py data/generated/*.md --out out
+```
+
+```text
+프로필.md → out/parsed/<파일ID>.json        1차: 파싱 (원문 그대로 표 행으로 나눔)
+         → out/preprocessed/<파일ID>.json  2차: 전처리 (정리값·비교용 키·mention)
 ```
 
 ## API 서버 실행
@@ -71,8 +76,9 @@ JevRA-AI/
 │  └─ entity_types.yml        # Jev 판정 설정 (유형별 후보·문맥·기준)
 ├─ generator/                 # 가상 데이터 생성 전용 (시스템은 안 읽음)
 │  ├─ variant_rules.yml       # 표기 변형 규칙
-│  ├─ variant_seeds.yml       # 별칭 파일 (작업 중)
-│  └─ generate.py             # 가상 프로필 생성 스크립트 (작업 중)
+│  ├─ variant_seeds.yml       # 규칙으로 못 만드는 표기 변형 seed
+│  ├─ 생성기준.md              # 생성기 작성 기준
+│  └─ generate.py             # 가상 프로필·정답지 생성 스크립트
 ├─ src/                       # 시스템 코드
 │  └─ preprocess/
 │     ├─ parser.py            # P1 파싱: 프로필 Markdown → 표 행
