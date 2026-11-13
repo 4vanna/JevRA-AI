@@ -1,0 +1,221 @@
+"""Jev 판정: 규칙으로 못 끝낸 mention을 Jev(TypeSafe AI)의 choice 질문으로 판정한다.
+
+요청 하나 = 원문 행 하나 (state = 행 문맥, questions = 그 행의 mention들)
+보기 = 후보(candidates.py) + EXCLUDED · HR_REVIEW 라벨 (질문당 255개 이하)
+기술은 standard가 530개라 2단계: 종류(15개) 고르기 → 그 종류 기술 + 글자 유사 후보 중 고르기
+
+결과 (mention 하나):
+    {"mention_id", "decision", "by": "rule" | "jev", "confidence", "probabilities"(상위 3), "reason"}
+"""
+from __future__ import annotations
+
+import collections
+import functools
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+
+import yaml
+
+from candidates import ROOT, _standard, entity_types, index, resolve
+
+LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
+MAX_OPTIONS = 255
+TYPE_NAMES = {"PROJECT": "프로젝트", "CLIENT": "고객사", "ROLE": "역할", "SKILL": "기술",
+              "CERT_NAME": "자격증", "CERT_ISSUER": "자격증 발급기관"}
+
+
+# ---------------------------------------------------------------------------
+# 설정
+# ---------------------------------------------------------------------------
+
+@functools.lru_cache(maxsize=None)
+def model_config() -> dict:
+    with open(os.path.join(ROOT, "config", "models.yml"), encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    return cfg["models"][cfg["default"]]
+
+
+@functools.lru_cache(maxsize=None)
+def api_key() -> str:
+    """환경 변수 → 없으면 저장소 루트 .env에서 읽는다."""
+    name = model_config()["api_key_env"]
+    if os.environ.get(name):
+        return os.environ[name]
+    path = os.path.join(ROOT, ".env")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith(f"{name}="):
+                    return line.split("=", 1)[1].strip()
+    raise RuntimeError(f"{name}이 없습니다 (.env 또는 환경 변수)")
+
+
+@functools.lru_cache(maxsize=None)
+def decisions() -> dict:
+    with open(os.path.join(ROOT, "config", "entity_types.yml"), encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+# ---------------------------------------------------------------------------
+# 보기 설명: 후보 ID → standard 칸 (candidate_fields, *_id는 이름으로)
+# ---------------------------------------------------------------------------
+
+@functools.lru_cache(maxsize=None)
+def _by_id() -> dict:
+    return {x["id"]: x for s in ("project", "client", "skill", "role", "certification", "cert_issuer", "domain")
+            for x in _standard()[s] if isinstance(x, dict) and "id" in x}
+
+
+@functools.lru_cache(maxsize=None)
+def _cert_types() -> dict:
+    return {x["id"]: x["name"] for x in _standard()["cert_type"]}
+
+
+def describe(kind: str, cid: str) -> str:
+    item = _by_id()[cid]
+    parts = []
+    for f in entity_types()[kind]["candidate_fields"]:
+        v = item.get(f)
+        if v in (None, "", []):
+            continue
+        if f.endswith("_id"):
+            v = _cert_types().get(v) or _by_id().get(v, {}).get("name", v)
+        parts.append(v if f == "name" else f"{f}: {v}")
+    return " / ".join(str(p) for p in parts)
+
+
+def options(kind: str, candidate_ids: list[str]) -> dict[str, str]:
+    labels = decisions()["decisions"]
+    opts = {cid: describe(kind, cid) for cid in candidate_ids[: MAX_OPTIONS - len(LABELS)]}
+    opts.update({lb: labels[lb] for lb in LABELS})
+    return opts
+
+
+# ---------------------------------------------------------------------------
+# 질문
+# ---------------------------------------------------------------------------
+
+def state_text(ctx: dict) -> str:
+    """행 문맥 (요청의 state). 값이 있는 칸만."""
+    names = {"project": "프로젝트", "clients": "고객사", "domains": "도메인", "start": "시작", "end": "종료",
+             "ongoing": "진행 중", "duration_months": "기간(개월)", "period_group": "기간 구분",
+             "cert_type": "자격 구분", "acquired": "취득일", "name": "자격명", "issuer": "발급기관"}
+    parts = []
+    for k, label in names.items():
+        v = ctx.get(k)
+        if v in (None, "", [], False):
+            continue
+        parts.append(f"{label}: {', '.join(v) if isinstance(v, list) else v}")
+    return " / ".join(parts)
+
+
+def instructions(m: dict, extra: str = "") -> str:
+    kind = m["type"]
+    spec = entity_types()[kind]
+    attrs = {k: m["attrs"].get(k) for k in spec.get("attrs", []) if m["attrs"].get(k) not in (None, "", [])}
+    lines = [f"원문 {TYPE_NAMES[kind]} \"{m['raw']}\"이(가) 어느 보기에 해당하는지 고른다.{extra}"]
+    if attrs:
+        lines.append("전처리 값: " + ", ".join(f"{k}={v}" for k, v in attrs.items()))
+    lines += ["기준:"] + [f"- {c}" for c in decisions()["common_criteria"] + spec["criteria"]]
+    return "\n".join(lines)
+
+
+@functools.lru_cache(maxsize=None)
+def skill_kinds() -> dict[str, list[str]]:
+    kinds = collections.defaultdict(list)
+    for s in _standard()["skill"]:
+        kinds[s["kind"]].append(s["id"])
+    return dict(kinds)
+
+
+KIND_TOP = 2    # 2단계 후보: 확률 상위 종류 2개의 기술 (종류가 애매한 경우 대비, 49+49+10 < 255)
+
+
+def kind_question(m: dict) -> dict:
+    """기술 1단계: 종류 고르기. 라벨(EXCLUDED·HR 검토)은 넣지 않는다.
+    낯선 표기가 종류 단계에서 멈추거나 EXCLUDED(사람이 안 봄)로 빠지지 않게, 판정은 모두 2단계에서."""
+    criteria = {k: f"{k} (예: {', '.join(_by_id()[i]['name'] for i in ids[:5])})" for k, ids in skill_kinds().items()}
+    return {"type": "choice", "criteria": criteria,
+            "instructions": instructions(m, " 먼저 기술의 종류를 고른다. 표기가 낯설어도 가장 가까운 종류를 고른다.")}
+
+
+def item_question(m: dict, candidate_ids: list[str]) -> dict:
+    return {"type": "choice", "instructions": instructions(m), "criteria": options(m["type"], candidate_ids)}
+
+
+# ---------------------------------------------------------------------------
+# 호출
+# ---------------------------------------------------------------------------
+
+def call(state: str, questions: dict, retries: int = 4) -> dict:
+    cfg = model_config()
+    body = json.dumps({"model": cfg["model"], "state": state, "questions": questions}).encode()
+    req = urllib.request.Request(cfg["endpoint"], data=body, method="POST", headers={
+        "Authorization": f"Bearer {api_key()}", "Content-Type": "application/json"})
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=cfg["timeout_s"]) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries:   # 제한 초과·서버 오류만 재시도
+                time.sleep(2 ** attempt)
+                continue
+            raise RuntimeError(f"Jev HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from e
+
+
+def _result(m: dict, answer: dict, kind_answer: dict | None = None) -> dict:
+    probs = sorted(answer["probabilities"].items(), key=lambda x: -x[1])[:3]
+    name = lambda c: _by_id().get(c, {}).get("name", c)
+    reason = f"{name(answer['choice'])} 선택 (확률 {probs[0][1]:.2f}"
+    if len(probs) > 1 and probs[1][1] > 0:
+        reason += f", 2순위 {name(probs[1][0])} {probs[1][1]:.2f}"
+    reason += ")"
+    if kind_answer:
+        reason = f"종류 {kind_answer['choice']} → " + reason
+    return {"mention_id": m["mention_id"], "decision": answer["choice"], "by": "jev",
+            "confidence": answer["confidence"], "probabilities": dict(probs), "reason": reason}
+
+
+def judge_row(mentions: list[dict]) -> tuple[list[dict], dict]:
+    """같은 행의 mention들 → 판정 결과. 규칙으로 끝나는 건 Jev를 부르지 않는다. (결과, 토큰 사용량)"""
+    usage = collections.Counter()
+    results, pending, skills = [], {}, {}
+    for i, m in enumerate(mentions):
+        r = resolve(m)
+        if r["decision"] is not None:
+            results.append({"mention_id": m["mention_id"], "decision": r["decision"], "by": "rule",
+                            "confidence": 1.0, "probabilities": {}, "reason": f"규칙: {r['rule']}"})
+        elif m["type"] == "SKILL":
+            skills[f"q{i}"] = (m, r["candidates"])
+        else:
+            pending[f"q{i}"] = (m, r["candidates"])
+    if not pending and not skills:
+        return results, usage
+
+    state = state_text(mentions[0]["context"])
+    # 1차: 기술 외 판정 + 기술 종류
+    questions = {q: item_question(m, [c for c, _ in cands]) for q, (m, cands) in pending.items()}
+    questions.update({q: kind_question(m) for q, (m, _) in skills.items()})
+    resp = call(state, questions)
+    usage.update(resp.get("usage", {}))
+    answers = resp["answers"]
+    results += [_result(m, answers[q]) for q, (m, _) in pending.items()]
+
+    # 2차: 기술 — 확률 상위 종류의 기술 + 글자 유사 후보
+    second, kinds = {}, {}
+    for q, (m, cands) in skills.items():
+        a = answers[q]
+        if a["choice"] in LABELS:
+            results.append(_result(m, a))
+            continue
+        top = [k for k, _ in sorted(a["probabilities"].items(), key=lambda x: -x[1]) if k in skill_kinds()][:KIND_TOP]
+        ids = list(dict.fromkeys([c for c, _ in cands] + [i for k in top for i in skill_kinds()[k]]))
+        second[q], kinds[q] = item_question(m, ids), a
+    if second:
+        resp = call(state, second)
+        usage.update(resp.get("usage", {}))
+        results += [_result(skills[q][0], resp["answers"][q], kinds[q]) for q in second]
+    return results, usage

@@ -36,7 +36,8 @@ python src/preprocess/run.py 폼입력.json --out out              # 직접 입�
 ## 정규화 평가
 
 ```bash
-python eval/candidates.py   # 호출 전 규칙 정확도·후보 적중률 (정답지 대조)
+python eval/candidates.py               # 호출 전 규칙 정확도·후보 적중률 (정답지 대조)
+python eval/judge.py --target 100       # Jev 판정 소량 시험 (API 호출, .env의 TYPESAFE_API_KEY 필요)
 ```
 
 ## API 서버 실행
@@ -80,7 +81,8 @@ JevRA-AI/
 │  └─ normalization_policy.md # 정규화 기준
 ├─ config/                    # 시스템이 읽는 것
 │  ├─ standard.yml            # 표준 목록
-│  └─ entity_types.yml        # Jev 판정 설정 (유형별 후보·문맥·기준)
+│  ├─ entity_types.yml        # Jev 판정 설정: 무엇을 물을지 (유형별 후보·문맥·기준)
+│  └─ models.yml              # 판정 모델 설정: 누구에게 물을지 (모델 버전·확신도 기준값)
 ├─ generator/                 # 가상 데이터 생성 전용 (시스템은 안 읽음)
 │  ├─ variant_rules.yml       # 표기 변형 규칙
 │  ├─ variant_seeds.yml       # 규칙으로 못 만드는 표기 변형 seed
@@ -92,9 +94,11 @@ JevRA-AI/
 │  │  ├─ preprocess.py        # P2·P3 전처리: 정리값·비교용 키·mention
 │  │  └─ run.py               # 실행 진입점
 │  └─ normalize/
-│     └─ candidates.py        # Jev 호출 전 규칙·후보 찾기
+│     ├─ candidates.py        # Jev 호출 전 규칙·후보 찾기
+│     └─ judge.py             # Jev 판정 호출 (행 단위 요청, 기술은 종류 → 기술 2단계)
 ├─ eval/                      # 정답지 대조 평가 (시스템은 안 읽음)
-│  └─ candidates.py           # 규칙 정확도·후보 적중률
+│  ├─ candidates.py           # 규칙 정확도·후보 적중률
+│  └─ judge.py                # Jev 판정 소량 시험 (정답률·확신도 구간·토큰)
 └─ data/
    ├─ generated/              # 가상 프로필 V001.md ~ V200.md
    └─ gold/                   # 정답지 gold_normalize.jsonl
