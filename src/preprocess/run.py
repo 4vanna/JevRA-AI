@@ -2,6 +2,7 @@
 
 사용법 (저장소 루트에서):
     python src/preprocess/run.py data/generated/*.md --out out
+    python src/preprocess/run.py 폼입력.json --out out      # 폼 입력: 파싱 후 JSON 모양 → 파싱 건너뜀
 
 출력:
     out/parsed/<파일ID>.json        1차: 파싱 결과 (원문 그대로 표 행으로 나눈 것)
@@ -13,7 +14,7 @@ import dataclasses
 import json
 import os
 
-from parser import parse_profile
+from parser import load_parsed, parse_profile
 from preprocess import preprocess_profile
 
 
@@ -33,7 +34,11 @@ def main():
 
     stats = collections.Counter()
     for path in sorted(args.files):
-        parsed = parse_profile(path)
+        if path.endswith(".json"):              # 폼 입력
+            with open(path, encoding="utf-8") as f:
+                parsed = load_parsed(json.load(f))
+        else:
+            parsed = parse_profile(path)
         parsed_path = save_json(dataclasses.asdict(parsed), os.path.join(args.out, "parsed"), parsed.file_id)
         result = preprocess_profile(parsed)
         out_path = save_json(result, os.path.join(args.out, "preprocessed"), result["file_id"])

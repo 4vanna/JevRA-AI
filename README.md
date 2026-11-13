@@ -24,7 +24,8 @@ python -m pip install -r requirements.txt
 ## 프로필 전처리 실행
 
 ```bash
-python src/preprocess/run.py data/generated/*.md --out out
+python src/preprocess/run.py data/generated/*.md --out out     # MD 업로드
+python src/preprocess/run.py 폼입력.json --out out              # 직접 입력(폼): 파싱 후 JSON 모양, 파싱 건너뜀
 ```
 
 ```text

@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import itertools
 import os
 import re
 from dataclasses import dataclass, field
@@ -158,4 +159,27 @@ def parse_profile(path: str, file_id: str | None = None) -> ParsedProfile:
 
     if not profile.projects:
         profile.warnings.append(f"{file_id}: 프로젝트 수행이력 행이 없음")
+    return profile
+
+
+# 폼 입력 ------------------------------------------------------------------
+TABLE_SECTIONS = ("projects", "assignments", "formal_skills", "job_skillsets",
+                  "career_summary", "profile_jobs", "certifications")
+LIST_SECTIONS = {"competencies": {"text": ""}, "activities": {"title": "", "meta": "", "description": []},
+                 "awards": {"head": "", "reasons": []}}
+
+
+def load_parsed(data: dict) -> ParsedProfile:
+    """파싱 후 JSON 모양의 입력(폼 입력 포함) → ParsedProfile. 파싱을 건너뛰고 바로 전처리할 때 쓴다.
+    줄 번호(line)가 없으면 입력 순서대로 매긴다 (row_id·mention_id가 겹치지 않게)."""
+    file_id = data["file_id"]
+    numbers = itertools.count(1)
+    profile = ParsedProfile(file_id=file_id, person_id=data.get("person_id"),
+                            warnings=list(data.get("warnings", [])))
+    for name in TABLE_SECTIONS:
+        setattr(profile, name, [TableRow(file_id, r.get("line") or next(numbers), r.get("section", ""),
+                                         r.get("subsection"), r["cells"]) for r in data.get(name, [])])
+    for name, defaults in LIST_SECTIONS.items():
+        setattr(profile, name, [{**defaults, **x, "line": x.get("line") or next(numbers)}
+                                for x in data.get(name, [])])
     return profile

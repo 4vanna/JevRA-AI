@@ -78,6 +78,18 @@ def is_placeholder(value: str) -> bool:
     return clean_text(value).lower() in PLACEHOLDERS
 
 
+def tidy(value: str) -> str | None:
+    """그대로 저장하는 자유 입력 칸: HTML 엔티티·공백만 정리. 빈 값이면 None.
+    clean_text와 달리 NFKC를 하지 않는다 (standard 표기 `SK㈜` 등이 바뀌지 않게)."""
+    v = re.sub(r"\s+", " ", html.unescape(value or "")).strip()
+    return None if is_placeholder(v) else v
+
+
+def given_values(values: list) -> list[str]:
+    """폼 입력의 배열 칸: 항목 하나 = 값 하나 (구분자로 쪼개지 않음). 빈 값은 뺀다."""
+    return [str(v).strip() for v in values if v is not None and not is_placeholder(str(v))]
+
+
 def make_key(value: str) -> str:
     """비교용 키: 소문자, 공백·꾸밈 기호 제거.
     이름의 일부인 기호는 남긴다: `+` `#` (C++ / C#), `&` (SKC&C), `.` (Vue.js, .NET).
@@ -197,9 +209,10 @@ def internal_status(clients: list[dict]) -> bool | None:
     return None if keys & own else False      # 자사 + 외부 고객사가 같이 있으면 HR
 
 
-def preprocess_clients(raw: str) -> list[dict]:
-    # 고객사 칸의 복수 값은 " / " (앞뒤 공백 있는 슬래시)로 구분된다
-    return dedupe([preprocess_client(p) for p in split_multi(raw, r"\s+/\s+")])
+def preprocess_clients(raw: str | list) -> list[dict]:
+    # 고객사 칸의 복수 값은 " / " (앞뒤 공백 있는 슬래시)로 구분된다. 폼 입력(배열)은 그대로
+    parts = given_values(raw) if isinstance(raw, list) else split_multi(raw, r"\s+/\s+")
+    return dedupe([preprocess_client(p) for p in parts])
 
 
 # 프로젝트 ---------------------------------------------------------------
@@ -408,7 +421,14 @@ def description_item(raw: str) -> dict:
             "title_only": False, "is_description": True}
 
 
-def preprocess_roles(raw: str) -> list[dict]:
+def preprocess_roles(raw: str | list) -> list[dict]:
+    if isinstance(raw, list):                # 폼 입력: 항목 하나 = 역할 하나 (`,` `/`로 쪼개지 않음, `;` 뒤는 상세)
+        items = []
+        for value in given_values(raw):
+            head, _, extra = (clean_text(x) for x in value.partition(";"))
+            items.append(description_item(value) if _is_description(head)
+                         else preprocess_role(head, extra or None))
+        return merge_same_core(dedupe(items))
     if is_placeholder(raw):                  # `N/A`를 `/`에서 쪼개기 전에 칸 전체로 본다
         return []
     items = []
@@ -454,9 +474,10 @@ def merge_same_core(items: list[dict]) -> list[dict]:
 
 # 도메인 (닫힌 값: 정규화 X, 쪼개기만) --------------------------------------
 
-def preprocess_domains(raw: str) -> list[str]:
-    # "유통/물류/서비스"는 값 하나, "미디어/콘텐츠 / 통신"은 공백 있는 슬래시로 나뉜 두 값
-    return list(dict.fromkeys(p for p in split_multi(raw, r"\s+/\s+")))
+def preprocess_domains(raw: str | list) -> list[str]:
+    # "유통/물류/서비스"는 값 하나, "미디어/콘텐츠 / 통신"은 공백 있는 슬래시로 나뉜 두 값. 폼 입력(배열)은 그대로
+    parts = given_values(raw) if isinstance(raw, list) else split_multi(raw, r"\s+/\s+")
+    return list(dict.fromkeys(parts))
 
 
 # 기술 --------------------------------------------------------------------
@@ -476,8 +497,10 @@ def preprocess_skill(raw: str) -> dict:
     return item
 
 
-def preprocess_skills(raw: str) -> list[dict]:
-    """칸 구분: `,` `/` `&` `<br>` (+ `;` `·`). 예외 이름과 괄호 안(SDDC(SDN/SDC))은 유지."""
+def preprocess_skills(raw: str | list) -> list[dict]:
+    """칸 구분: `,` `/` `&` `<br>` (+ `;` `·`). 예외 이름과 괄호 안(SDDC(SDN/SDC))은 유지. 폼 입력(배열)은 그대로."""
+    if isinstance(raw, list):
+        return dedupe([preprocess_skill(p) for p in given_values(raw)])
     if is_placeholder(raw):                  # `N/A`를 `/`에서 쪼개기 전에 칸 전체로 본다
         return []
     keep = SKILL_KEEP + [n for n in standard_names("skill") if re.search(r"[/&,]", n)]
@@ -550,9 +573,9 @@ MERGED_TAG = r"\[동일 기간 병합 프로젝트\]"   # 병합 프로젝트 �
 def preprocess_career_row(row: TableRow) -> dict:
     c = {PROJECT_COLUMNS.get(k, k): v for k, v in row.cells.items()}
 
-    # 주요성과(그대로): 병합 줄만 빼고 원문 줄 유지
-    lines = [x for x in split_lines(c.get("achievement", "")) if not re.search(MERGED_TAG, x)]
-    achievement = "<br>".join(lines).strip() if any(not is_placeholder(x) for x in lines) else None
+    # 주요성과(자유 입력, 판정 X): 줄마다 공백·엔티티 정리, 빈 줄·병합 줄은 뺀다
+    lines = [tidy(x) for x in split_lines(c.get("achievement", "")) if not re.search(MERGED_TAG, x)]
+    achievement = "<br>".join(x for x in lines if x) or None
 
     start = preprocess_date(c.get("start_date", ""))
     end = preprocess_date(c.get("end_date", ""))
@@ -704,13 +727,18 @@ def preprocess_activity(file_id: str, a: dict) -> dict:
     scope = next((s for s in standard_names("expert_scope") or ("사내", "대외") if parts[0].startswith(s)), None)
     start_raw, _, end_raw = (parts[2] if len(parts) > 2 else "").partition("~")
     start, end = preprocess_date(start_raw), preprocess_date(end_raw)
-    return {"row_id": f"{file_id}:{a['line']}", "title": a["title"], "scope": scope,
+    return {"row_id": f"{file_id}:{a['line']}", "title": tidy(a["title"]), "scope": scope,
             "activity_type": parts[1] if len(parts) > 1 else None,
             "scope_id": standard_id("expert_scope", scope),
             "activity_type_id": standard_id("expert_activity_type", parts[1] if len(parts) > 1 else None),
             "start_date": start, "end_date": end,
-            "description": "\n".join(a["description"]) or None,
+            "description": _joined(a["description"]),
             "errors": check_period(start, end) + ([] if scope else ["사내/대외 구분 없음"])}
+
+
+def _joined(lines: list[str]) -> str | None:
+    """자유 입력 여러 줄: 줄마다 정리, 빈 줄 빼고 줄바꿈으로 잇는다."""
+    return "\n".join(x for x in map(tidy, lines) if x) or None
 
 
 AWARD_HEAD = r"(.+?)\s*\((\d{4}[-./]\d{1,2}[-./]\d{1,2})(?:\s*/\s*(.+))?\)\s*$"   # 제목 (날짜 / 수여자)
@@ -719,10 +747,10 @@ AWARD_HEAD = r"(.+?)\s*\((\d{4}[-./]\d{1,2}[-./]\d{1,2})(?:\s*/\s*(.+))?\)\s*$" 
 def preprocess_award(file_id: str, a: dict) -> dict:
     m = re.match(AWARD_HEAD, a["head"])
     return {"row_id": f"{file_id}:{a['line']}",
-            "title": (m.group(1) if m else a["head"]).strip(),          # standard 값 그대로 (㈜ 유지)
+            "title": tidy(m.group(1) if m else a["head"]),              # tidy는 ㈜ 등 standard 표기를 유지
             "award_date": preprocess_date(m.group(2) if m else ""),
-            "awarded_by": m.group(3).strip() if m and m.group(3) else None,
-            "reason": "\n".join(a["reasons"]) or None,
+            "awarded_by": tidy(m.group(3)) if m and m.group(3) else None,
+            "reason": _joined(a["reasons"]),
             "errors": [] if m else ["제목 (날짜 / 수여자) 형식 아님"]}
 
 
