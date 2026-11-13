@@ -44,7 +44,7 @@ forms:
   skill:          {min: 1, max: 4, target: 350}    # 150개 (standard 프로젝트에 연결된 기술은 122개)
   role:           {target: 120}                    # 20개
   # 아래는 과제 지시에 수치가 없어 target 미정
-  cert_name:      {min: 1, max: 3}                 # 자격명
+  certification:  {min: 1, max: 3}                 # 자격명
   cert_issuer:    {min: 1, max: 3}                 # 발급기관
 
 
@@ -370,7 +370,7 @@ role:
 # 같은 자격을 다시 딴 행(AWS SAA 2021·2024)은 같은 ID
 # ---------------------------------------------------------------------
 # prob 출처: 추정 (근거 없음, 회사 목록·샘플로 교체 예정)
-cert_name:
+certification:
   - id: CT-ABBR
     rule: 약어·풀네임 (PMP ↔ Project Management Professional, AWS Certified Solutions Architect - Associate ↔ AWS SAA)
     prob: 0.15
@@ -506,5 +506,5 @@ variant_seeds:                # 규칙으로 못 만드는 변형, 유형별 5~1
   project: {}
   skill: {}                   # S104: [오라클, ORACLE DB]
   role: {}                    # R19: [테스트 담당]
-  cert_name: {}               # CE040: [PMP, Project Management Professional]
+  certification: {}               # CE040: [PMP, Project Management Professional]
   cert_issuer: {}             # CI09: [Project Management Institute]

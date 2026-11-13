@@ -1,0 +1,2045 @@
+schema_version: 1
+aliases:
+  - entity_type: client
+    standard_id: C01
+    alias: 'SK지주'
+  - entity_type: client
+    standard_id: C01
+    alias: 'SKHoldCo'
+  - entity_type: client
+    standard_id: C01
+    alias: 'SK지주사'
+  - entity_type: client
+    standard_id: C02
+    alias: 'SK텔'
+  - entity_type: client
+    standard_id: C02
+    alias: 'SKTele'
+  - entity_type: client
+    standard_id: C02
+    alias: 'SKTelco'
+  - entity_type: client
+    standard_id: C03
+    alias: 'SK브밴'
+  - entity_type: client
+    standard_id: C03
+    alias: 'SK브로드'
+  - entity_type: client
+    standard_id: C03
+    alias: 'SKBroad'
+  - entity_type: client
+    standard_id: C04
+    alias: 'SKHy'
+  - entity_type: client
+    standard_id: C04
+    alias: '하이닉스'
+  - entity_type: client
+    standard_id: C04
+    alias: 'SKHyn'
+  - entity_type: client
+    standard_id: C05
+    alias: 'SK이노'
+  - entity_type: client
+    standard_id: C05
+    alias: 'SK이노베'
+  - entity_type: client
+    standard_id: C05
+    alias: 'SKInno'
+  - entity_type: client
+    standard_id: C06
+    alias: 'SKP'
+  - entity_type: client
+    standard_id: C06
+    alias: 'SK플랫'
+  - entity_type: client
+    standard_id: C06
+    alias: 'SKPlanetCo'
+  - entity_type: client
+    standard_id: C07
+    alias: 'SK스퀘'
+  - entity_type: client
+    standard_id: C07
+    alias: 'SKSq'
+  - entity_type: client
+    standard_id: C07
+    alias: 'SKSqr'
+  - entity_type: client
+    standard_id: C08
+    alias: 'SKG'
+  - entity_type: client
+    standard_id: C08
+    alias: 'SK가스코'
+  - entity_type: client
+    standard_id: C08
+    alias: 'SKGasCorp'
+  - entity_type: client
+    standard_id: C09
+    alias: 'NVR'
+  - entity_type: client
+    standard_id: C09
+    alias: 'NvrCorp'
+  - entity_type: client
+    standard_id: C09
+    alias: 'NaverCo'
+  - entity_type: client
+    standard_id: C10
+    alias: 'NCP'
+  - entity_type: client
+    standard_id: C10
+    alias: '네클'
+  - entity_type: client
+    standard_id: C10
+    alias: 'NCloud'
+  - entity_type: client
+    standard_id: C11
+    alias: 'KKO'
+  - entity_type: client
+    standard_id: C11
+    alias: '카카오코'
+  - entity_type: client
+    standard_id: C11
+    alias: '카카'
+  - entity_type: client
+    standard_id: C12
+    alias: 'KKP'
+  - entity_type: client
+    standard_id: C12
+    alias: '카페이'
+  - entity_type: client
+    standard_id: C12
+    alias: 'KPayCo'
+  - entity_type: client
+    standard_id: C13
+    alias: 'KKB'
+  - entity_type: client
+    standard_id: C13
+    alias: '카뱅'
+  - entity_type: client
+    standard_id: C13
+    alias: 'KakaoBk'
+  - entity_type: client
+    standard_id: C14
+    alias: '국연공'
+  - entity_type: client
+    standard_id: C14
+    alias: '국민연금'
+  - entity_type: client
+    standard_id: C14
+    alias: 'NatPen'
+  - entity_type: client
+    standard_id: C15
+    alias: '건보공단'
+  - entity_type: client
+    standard_id: C15
+    alias: '건보'
+  - entity_type: client
+    standard_id: C15
+    alias: 'NHIns'
+  - entity_type: client
+    standard_id: C16
+    alias: '심평원'
+  - entity_type: client
+    standard_id: C16
+    alias: '심사평가원'
+  - entity_type: client
+    standard_id: C16
+    alias: '건보심평원'
+  - entity_type: client
+    standard_id: C17
+    alias: '도공'
+  - entity_type: client
+    standard_id: C17
+    alias: '도로공사'
+  - entity_type: client
+    standard_id: C17
+    alias: 'KExpwy'
+  - entity_type: client
+    standard_id: C18
+    alias: '철도공사'
+  - entity_type: client
+    standard_id: C18
+    alias: '철도공'
+  - entity_type: client
+    standard_id: C18
+    alias: 'KRailCo'
+  - entity_type: client
+    standard_id: C19
+    alias: '토지주택공사'
+  - entity_type: client
+    standard_id: C19
+    alias: '토주공'
+  - entity_type: client
+    standard_id: C19
+    alias: 'LandHousing'
+  - entity_type: client
+    standard_id: C20
+    alias: 'KSH'
+  - entity_type: client
+    standard_id: C20
+    alias: '경신코'
+  - entity_type: client
+    standard_id: C20
+    alias: 'KyungShinCo'
+  - entity_type: client
+    standard_id: C21
+    alias: '유라코퍼'
+  - entity_type: client
+    standard_id: C21
+    alias: '유라코'
+  - entity_type: client
+    standard_id: C21
+    alias: 'YuraCorp'
+  - entity_type: client
+    standard_id: C22
+    alias: '성우하텍'
+  - entity_type: client
+    standard_id: C22
+    alias: '성우HT'
+  - entity_type: client
+    standard_id: C22
+    alias: 'SWHiTech'
+  - entity_type: client
+    standard_id: C23
+    alias: 'SLCorp'
+  - entity_type: client
+    standard_id: C23
+    alias: '에스엘코'
+  - entity_type: client
+    standard_id: C23
+    alias: '에셀'
+  - entity_type: client
+    standard_id: C24
+    alias: '주성엔지'
+  - entity_type: client
+    standard_id: C24
+    alias: '주성엔'
+  - entity_type: client
+    standard_id: C24
+    alias: 'JSEng'
+  - entity_type: client
+    standard_id: C25
+    alias: '유진T'
+  - entity_type: client
+    standard_id: C25
+    alias: '유진텍'
+  - entity_type: client
+    standard_id: C25
+    alias: 'EugTech'
+  - entity_type: client
+    standard_id: C26
+    alias: '피에스'
+  - entity_type: client
+    standard_id: C26
+    alias: 'PSKCorp'
+  - entity_type: client
+    standard_id: C26
+    alias: '피에스케이코'
+  - entity_type: client
+    standard_id: C27
+    alias: '한미반도'
+  - entity_type: client
+    standard_id: C27
+    alias: '한미반'
+  - entity_type: client
+    standard_id: C27
+    alias: 'HMSemi'
+  - entity_type: client
+    standard_id: C28
+    alias: '고영테크'
+  - entity_type: client
+    standard_id: C28
+    alias: '고영'
+  - entity_type: client
+    standard_id: C28
+    alias: 'KYTech'
+  - entity_type: client
+    standard_id: C29
+    alias: '파크시스'
+  - entity_type: client
+    standard_id: C29
+    alias: '파크Sys'
+  - entity_type: client
+    standard_id: C29
+    alias: 'ParkSys'
+  - entity_type: client
+    standard_id: C30
+    alias: '코맥'
+  - entity_type: client
+    standard_id: C30
+    alias: '코스맥'
+  - entity_type: client
+    standard_id: C30
+    alias: 'CosmaxCo'
+  - entity_type: client
+    standard_id: C31
+    alias: '한콜마'
+  - entity_type: client
+    standard_id: C31
+    alias: '콜마코'
+  - entity_type: client
+    standard_id: C31
+    alias: 'KolmarK'
+  - entity_type: client
+    standard_id: C32
+    alias: '서울시'
+  - entity_type: client
+    standard_id: C32
+    alias: '서울특별'
+  - entity_type: client
+    standard_id: C32
+    alias: 'SeoulMetroGov'
+  - entity_type: client
+    standard_id: C33
+    alias: '부산시'
+  - entity_type: client
+    standard_id: C33
+    alias: '부산광역'
+  - entity_type: client
+    standard_id: C33
+    alias: 'BusanMetroGov'
+  - entity_type: client
+    standard_id: C34
+    alias: '대전시'
+  - entity_type: client
+    standard_id: C34
+    alias: '대전광역'
+  - entity_type: client
+    standard_id: C34
+    alias: 'DaejeonMetroGov'
+  - entity_type: client
+    standard_id: C35
+    alias: '경기Gov'
+  - entity_type: client
+    standard_id: C35
+    alias: 'GGProv'
+  - entity_type: client
+    standard_id: C35
+    alias: 'GyeonggiProv'
+  - entity_type: client
+    standard_id: C36
+    alias: '제주자치도'
+  - entity_type: client
+    standard_id: C36
+    alias: '제주특자도'
+  - entity_type: client
+    standard_id: C36
+    alias: 'JejuProv'
+  - entity_type: client
+    standard_id: C37
+    alias: '근복공단'
+  - entity_type: client
+    standard_id: C37
+    alias: '근복'
+  - entity_type: client
+    standard_id: C37
+    alias: 'COMWEL'
+  - entity_type: client
+    standard_id: C38
+    alias: '산인공'
+  - entity_type: client
+    standard_id: C38
+    alias: '산업인력공단'
+  - entity_type: client
+    standard_id: C38
+    alias: 'HRDK'
+  - entity_type: client
+    standard_id: C39
+    alias: '안전보건공단'
+  - entity_type: client
+    standard_id: C39
+    alias: '산안공'
+  - entity_type: client
+    standard_id: C39
+    alias: 'KOSHA'
+  - entity_type: client
+    standard_id: C40
+    alias: '장애인고용공단'
+  - entity_type: client
+    standard_id: C40
+    alias: '장애인공단'
+  - entity_type: client
+    standard_id: C40
+    alias: 'KEAD'
+  - entity_type: client
+    standard_id: C41
+    alias: 'KEIS'
+  - entity_type: client
+    standard_id: C41
+    alias: '고용정보원'
+  - entity_type: client
+    standard_id: C41
+    alias: '고정원'
+  - entity_type: client
+    standard_id: C42
+    alias: 'KOSAF'
+  - entity_type: client
+    standard_id: C42
+    alias: '장학재단'
+  - entity_type: client
+    standard_id: C42
+    alias: '한장재'
+  - entity_type: client
+    standard_id: C43
+    alias: 'KERIS'
+  - entity_type: client
+    standard_id: C43
+    alias: '교육학술정보원'
+  - entity_type: client
+    standard_id: C43
+    alias: '교학원'
+  - entity_type: client
+    standard_id: C44
+    alias: 'KICE'
+  - entity_type: client
+    standard_id: C44
+    alias: '교육과정평가원'
+  - entity_type: client
+    standard_id: C44
+    alias: '교과평'
+  - entity_type: client
+    standard_id: C45
+    alias: 'NRF'
+  - entity_type: client
+    standard_id: C45
+    alias: '연구재단'
+  - entity_type: client
+    standard_id: C45
+    alias: '한연재'
+  - entity_type: client
+    standard_id: C46
+    alias: '환경공단'
+  - entity_type: client
+    standard_id: C46
+    alias: '한환공'
+  - entity_type: client
+    standard_id: C46
+    alias: 'Keco'
+  - entity_type: client
+    standard_id: C47
+    alias: '환기원'
+  - entity_type: client
+    standard_id: C47
+    alias: '환경산업기술원'
+  - entity_type: client
+    standard_id: C47
+    alias: 'KEITI'
+  - entity_type: client
+    standard_id: C48
+    alias: 'KNPS'
+  - entity_type: client
+    standard_id: C48
+    alias: '국립공원공'
+  - entity_type: client
+    standard_id: C48
+    alias: '국공공단'
+  - entity_type: client
+    standard_id: C49
+    alias: '모두T'
+  - entity_type: client
+    standard_id: C49
+    alias: '모투'
+  - entity_type: client
+    standard_id: C49
+    alias: 'ModuTr'
+  - entity_type: client
+    standard_id: C50
+    alias: '노풍'
+  - entity_type: client
+    standard_id: C50
+    alias: '노랑풍'
+  - entity_type: client
+    standard_id: C50
+    alias: 'YBTravel'
+  - entity_type: client
+    standard_id: C51
+    alias: '참여행'
+  - entity_type: client
+    standard_id: C51
+    alias: '참좋은트래블'
+  - entity_type: client
+    standard_id: C51
+    alias: 'VGoodTravel'
+  - entity_type: client
+    standard_id: C52
+    alias: '동방로지'
+  - entity_type: client
+    standard_id: C52
+    alias: '동방운송'
+  - entity_type: client
+    standard_id: C52
+    alias: 'DongbangLogi'
+  - entity_type: client
+    standard_id: C53
+    alias: '선광로지'
+  - entity_type: client
+    standard_id: C53
+    alias: '선광항만'
+  - entity_type: client
+    standard_id: C53
+    alias: 'SunKwangLogi'
+  - entity_type: client
+    standard_id: C54
+    alias: '태웅로직'
+  - entity_type: client
+    standard_id: C54
+    alias: '태웅로지'
+  - entity_type: client
+    standard_id: C54
+    alias: 'TWLogi'
+  - entity_type: client
+    standard_id: C55
+    alias: '메가교육'
+  - entity_type: client
+    standard_id: C55
+    alias: '메가스터디Edu'
+  - entity_type: client
+    standard_id: C55
+    alias: 'MegaEdu'
+  - entity_type: client
+    standard_id: C56
+    alias: '디대'
+  - entity_type: client
+    standard_id: C56
+    alias: '디지털DS'
+  - entity_type: client
+    standard_id: C56
+    alias: 'DigiDaesung'
+  - entity_type: client
+    standard_id: C57
+    alias: '크레버'
+  - entity_type: client
+    standard_id: C57
+    alias: '크레버코'
+  - entity_type: client
+    standard_id: C57
+    alias: 'CrevCorp'
+  - entity_type: client
+    standard_id: C58
+    alias: '예스이사'
+  - entity_type: client
+    standard_id: C58
+    alias: 'Y24'
+  - entity_type: client
+    standard_id: C58
+    alias: '예스24코'
+  - entity_type: client
+    standard_id: C59
+    alias: '뉴엔터'
+  - entity_type: client
+    standard_id: C59
+    alias: 'NEWEnt'
+  - entity_type: client
+    standard_id: C59
+    alias: 'NEWStudioCo'
+  - entity_type: client
+    standard_id: C60
+    alias: '쇼박'
+  - entity_type: client
+    standard_id: C60
+    alias: '쇼박스픽처스'
+  - entity_type: client
+    standard_id: C60
+    alias: 'Showbx'
+  - entity_type: client
+    standard_id: C61
+    alias: '세스'
+  - entity_type: client
+    standard_id: C61
+    alias: 'CescoSvc'
+  - entity_type: client
+    standard_id: C61
+    alias: '세스코코'
+  - entity_type: client
+    standard_id: C62
+    alias: '철도시설공단'
+  - entity_type: client
+    standard_id: C62
+    alias: '철시공'
+  - entity_type: client
+    standard_id: C62
+    alias: 'KRailInfra'
+  - entity_type: client
+    standard_id: C63
+    alias: '대구지하철건설본부'
+  - entity_type: client
+    standard_id: C63
+    alias: '대구지건본'
+  - entity_type: client
+    standard_id: C63
+    alias: 'DaeguSubwayHQ'
+  - entity_type: client
+    standard_id: C64
+    alias: '한투증권'
+  - entity_type: client
+    standard_id: C64
+    alias: '한투'
+  - entity_type: client
+    standard_id: C64
+    alias: 'KIS'
+  - entity_type: client
+    standard_id: C65
+    alias: '신한뱅크'
+  - entity_type: client
+    standard_id: C65
+    alias: '신한B'
+  - entity_type: client
+    standard_id: C65
+    alias: 'ShinhanBk'
+  - entity_type: client
+    standard_id: C66
+    alias: 'SK텔링'
+  - entity_type: client
+    standard_id: C66
+    alias: 'SKTL'
+  - entity_type: client
+    standard_id: C66
+    alias: 'SKTLink'
+  - entity_type: client
+    standard_id: C67
+    alias: '로엔엔터'
+  - entity_type: client
+    standard_id: C67
+    alias: '로엔Ent'
+  - entity_type: client
+    standard_id: C67
+    alias: 'LoenEnt'
+  - entity_type: client
+    standard_id: C68
+    alias: '한국휴팩'
+  - entity_type: client
+    standard_id: C68
+    alias: 'KHP'
+  - entity_type: client
+    standard_id: C68
+    alias: 'HP코리아'
+  - entity_type: client
+    standard_id: C69
+    alias: 'EMT'
+  - entity_type: client
+    standard_id: C69
+    alias: 'EMartRetail'
+  - entity_type: client
+    standard_id: C69
+    alias: 'EmartCo'
+  - entity_type: client
+    standard_id: C70
+    alias: 'SK컴즈'
+  - entity_type: client
+    standard_id: C70
+    alias: 'SK커뮤'
+  - entity_type: client
+    standard_id: C70
+    alias: 'SKComms'
+  - entity_type: client
+    standard_id: C71
+    alias: 'SKTX'
+  - entity_type: client
+    standard_id: C71
+    alias: '테크엑스'
+  - entity_type: client
+    standard_id: C71
+    alias: 'SKTeX'
+  - entity_type: client
+    standard_id: C72
+    alias: '국방Min'
+  - entity_type: client
+    standard_id: C72
+    alias: 'DefMin'
+  - entity_type: client
+    standard_id: C72
+    alias: 'DefenseMin'
+  - entity_type: client
+    standard_id: C73
+    alias: '농심코'
+  - entity_type: client
+    standard_id: C73
+    alias: '농심푸드'
+  - entity_type: client
+    standard_id: C73
+    alias: 'NongshimCo'
+  - entity_type: client
+    standard_id: C74
+    alias: 'KT통신'
+  - entity_type: client
+    standard_id: C74
+    alias: 'KTeleCo'
+  - entity_type: client
+    standard_id: C74
+    alias: 'KTele'
+  - entity_type: client
+    standard_id: C75
+    alias: '아이센'
+  - entity_type: client
+    standard_id: C75
+    alias: 'ISCent'
+  - entity_type: client
+    standard_id: C75
+    alias: '아이센트코'
+  - entity_type: client
+    standard_id: C76
+    alias: '인교공'
+  - entity_type: client
+    standard_id: C76
+    alias: '인천교공'
+  - entity_type: client
+    standard_id: C76
+    alias: 'ICTR'
+  - entity_type: client
+    standard_id: C77
+    alias: '한전'
+  - entity_type: client
+    standard_id: C77
+    alias: '전력공사'
+  - entity_type: client
+    standard_id: C77
+    alias: '한전공'
+  - entity_type: client
+    standard_id: C78
+    alias: '현해'
+  - entity_type: client
+    standard_id: C78
+    alias: '현해상'
+  - entity_type: client
+    standard_id: C78
+    alias: 'HyundaiMarine'
+  - entity_type: client
+    standard_id: C79
+    alias: '엘화'
+  - entity_type: client
+    standard_id: C79
+    alias: 'LG켐'
+  - entity_type: client
+    standard_id: C79
+    alias: 'LGChemCo'
+  - entity_type: client
+    standard_id: C80
+    alias: '에스케이AX코'
+  - entity_type: client
+    standard_id: C80
+    alias: 'SK에이엑'
+  - entity_type: client
+    standard_id: C80
+    alias: 'SKAXCo'
+  - entity_type: skill
+    standard_id: S001
+    alias: '자바'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S002
+    alias: '파이썬'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S003
+    alias: 'js'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S003
+    alias: '자바스크립트'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S005
+    alias: 'C언어'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S006
+    alias: '씨쁠쁠'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S006
+    alias: 'CPP'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S007
+    alias: '씨샵'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S007
+    alias: 'CSharp'
+  - entity_type: skill
+    standard_id: S025
+    alias: 'ANSI SQL'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S026
+    alias: 'Oracle PL/SQL'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S027
+    alias: 'T-SQL'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S028
+    alias: 'Bash 스크립트'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S029
+    alias: '파워쉘'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S030
+    alias: 'HyperText Markup Language'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S031
+    alias: 'Cascading Style Sheets'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S033
+    alias: 'React.js'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S033
+    alias: '리액트'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S034
+    alias: 'Vue'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S034
+    alias: '뷰'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S070
+    alias: 'Spring'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S070
+    alias: '스프링'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S071
+    alias: '스프링부트'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S073
+    alias: '스프링 시큐리티'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S078
+    alias: '마이바티스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S079
+    alias: 'Java EE'
+  - entity_type: skill
+    standard_id: S079
+    alias: 'J2EE'
+  - entity_type: skill
+    standard_id: S083
+    alias: 'eGovFrame'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S083
+    alias: '전자정부프레임워크'
+  - entity_type: skill
+    standard_id: S087
+    alias: '닷넷'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S087
+    alias: 'dotnet'
+  - entity_type: skill
+    standard_id: S092
+    alias: '플라스크'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S093
+    alias: '패스트API'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S104
+    alias: '오라클DB'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S104
+    alias: 'Oracle DB'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S105
+    alias: 'Postgres'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S105
+    alias: '포스트그레스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S106
+    alias: '마이에스큐엘'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S108
+    alias: 'MS-SQL'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S108
+    alias: 'MS SQL'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S110
+    alias: '티베로'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S121
+    alias: '레디스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S130
+    alias: '엘라스틱서치'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S146
+    alias: 'Spark'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S146
+    alias: '스파크'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S155
+    alias: 'Airflow'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S155
+    alias: '에어플로우'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S156
+    alias: 'NiFi'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S156
+    alias: '나이파이'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S157
+    alias: '카프카 커넥트'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S161
+    alias: '플루언트빗'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S172
+    alias: '태블로'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S179
+    alias: '넘파이'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S180
+    alias: '판다스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S186
+    alias: '주피터랩'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S187
+    alias: '파이토치'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S188
+    alias: '텐서플로'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S190
+    alias: 'sklearn'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S190
+    alias: '사이킷런'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S195
+    alias: 'ORT'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S204
+    alias: 'HF Transformers'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S205
+    alias: 'SBERT'
+  - entity_type: skill
+    standard_id: S207
+    alias: '랭그래프'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S225
+    alias: '오픈CV'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S270
+    alias: '리눅스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S278
+    alias: '윈도우 서버'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S279
+    alias: 'IBM AIX'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S280
+    alias: 'HP UNIX'
+  - entity_type: skill
+    standard_id: S281
+    alias: '솔라리스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S281
+    alias: 'Sun Solaris'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S282
+    alias: '도커'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S285
+    alias: 'K8S'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S285
+    alias: '쿠버네티스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S287
+    alias: '헬름'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S290
+    alias: 'vSphere'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S290
+    alias: '브이스피어'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S299
+    alias: '깃'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S303
+    alias: '젠킨스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S306
+    alias: '아르고CD'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S310
+    alias: '테라폼'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S314
+    alias: '앤서블'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S318
+    alias: 'maven'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S318
+    alias: '메이븐'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S327
+    alias: '누겟'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S331
+    alias: 'Nexus'
+    rule: SK-TRUNC
+  - entity_type: skill
+    standard_id: S336
+    alias: 'Transport Layer Security'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S347
+    alias: 'OAuth'
+    rule: SK-TRUNC
+  - entity_type: skill
+    standard_id: S348
+    alias: 'OIDC'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S352
+    alias: '키클록'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S355
+    alias: 'Vault'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S362
+    alias: 'ZAP'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S363
+    alias: '트리비'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S375
+    alias: '제이유닛'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S377
+    alias: '모키토'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S378
+    alias: 'py.test'
+  - entity_type: skill
+    standard_id: S380
+    alias: '제스트'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S382
+    alias: '모카'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S392
+    alias: '포스트맨'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S394
+    alias: 'JMeter'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S394
+    alias: '제이미터'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S399
+    alias: 'Sonar'
+    rule: SK-TRUNC
+  - entity_type: skill
+    standard_id: S399
+    alias: '소나큐브'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S410
+    alias: '프로메테우스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S411
+    alias: '그라파나'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S424
+    alias: '자빅스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S433
+    alias: '엔진엑스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S435
+    alias: 'Tomcat'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S435
+    alias: '톰캣'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S436
+    alias: 'WebLogic'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S436
+    alias: '웹로직'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S440
+    alias: '제우스'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S440
+    alias: 'Tmax JEUS'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S442
+    alias: 'IIS'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S443
+    alias: 'Kafka'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S443
+    alias: '카프카'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S444
+    alias: '래빗MQ'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S446
+    alias: 'WebSphere MQ'
+  - entity_type: skill
+    standard_id: S455
+    alias: 'SAP ECC'
+  - entity_type: skill
+    standard_id: S484
+    alias: '디비버'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S511
+    alias: 'Network Management System'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S512
+    alias: 'Element Management System'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S513
+    alias: 'LTE 장비'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S514
+    alias: 'WCDMA 장비'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S516
+    alias: 'Multi-Service Provisioning Platform'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S517
+    alias: 'Cable Modem Termination System'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S518
+    alias: '라우터'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S519
+    alias: '스위치'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S520
+    alias: '넥스코어'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S520
+    alias: 'NEXCORE J2EE'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S520
+    alias: 'NEXCORE J2EE 프레임워크'
+    rule: SK-SHORT
+  - entity_type: skill
+    standard_id: S521
+    alias: '프로프레임'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S522
+    alias: 'SKT 내부 프레임워크'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S523
+    alias: '탱고PF'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S525
+    alias: '마이플랫폼'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S526
+    alias: '엑스인터넷'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S527
+    alias: 'PB'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S527
+    alias: '파워빌더'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S528
+    alias: '델파이'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S529
+    alias: 'VB'
+    rule: SK-CASE
+  - entity_type: skill
+    standard_id: S529
+    alias: '비주얼베이직'
+    rule: SK-LANG
+  - entity_type: skill
+    standard_id: S530
+    alias: 'Oracle Pro*C'
+    rule: SK-SHORT
+  - entity_type: role
+    standard_id: R01
+    alias: '프로젝트 PM'
+    rule: RL-MODIFIER
+  - entity_type: role
+    standard_id: R01
+    alias: '프로젝트 매니저'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R01
+    alias: '수행 PM'
+    rule: RL-MODIFIER
+  - entity_type: role
+    standard_id: R02
+    alias: 'Project Leader'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R02
+    alias: '개발 PL'
+    rule: RL-MODIFIER
+  - entity_type: role
+    standard_id: R02
+    alias: '인프라 PL'
+    rule: RL-MODIFIER
+  - entity_type: role
+    standard_id: R03
+    alias: 'Project Management Office'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R04
+    alias: 'Business Analyst'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R04
+    alias: '업무분석가'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R05
+    alias: 'System Architect'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R05
+    alias: '시스템 아키텍트'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R06
+    alias: 'Application Architect'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R07
+    alias: 'Technical Architect'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R07
+    alias: 'BigData TA'
+    rule: RL-MODIFIER
+  - entity_type: role
+    standard_id: R07
+    alias: 'Cloud TA'
+    rule: RL-MODIFIER
+  - entity_type: role
+    standard_id: R08
+    alias: 'Data Architect'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R08
+    alias: '데이터 아키텍트'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R09
+    alias: 'Database Administrator'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R09
+    alias: 'DB관리자'
+  - entity_type: role
+    standard_id: R10
+    alias: 'Backend Developer'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R10
+    alias: '서버 개발자'
+  - entity_type: role
+    standard_id: R11
+    alias: 'Frontend Developer'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R11
+    alias: '화면 개발'
+  - entity_type: role
+    standard_id: R12
+    alias: 'Mobile Developer'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R12
+    alias: '모바일 앱 개발'
+  - entity_type: role
+    standard_id: R13
+    alias: 'Data Engineer'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R14
+    alias: 'Data Analyst'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R15
+    alias: 'ML Engineer'
+  - entity_type: role
+    standard_id: R15
+    alias: 'AI 엔지니어'
+  - entity_type: role
+    standard_id: R16
+    alias: 'DevOps'
+  - entity_type: role
+    standard_id: R16
+    alias: '데브옵스 엔지니어'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R17
+    alias: 'Infra Engineer'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R17
+    alias: '시스템 엔지니어'
+  - entity_type: role
+    standard_id: R18
+    alias: 'Security Engineer'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R18
+    alias: '보안 담당'
+  - entity_type: role
+    standard_id: R19
+    alias: '테스트 담당'
+    rule: RL-FREE
+  - entity_type: role
+    standard_id: R19
+    alias: 'QA'
+  - entity_type: role
+    standard_id: R19
+    alias: 'Tester'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R20
+    alias: 'UI Designer'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R20
+    alias: 'UX 디자이너'
+  - entity_type: role
+    standard_id: R21
+    alias: 'Operation Engineer'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R21
+    alias: '운영 담당'
+  - entity_type: role
+    standard_id: R22
+    alias: 'Tech Support'
+    rule: RL-ENGLISH
+  - entity_type: role
+    standard_id: R22
+    alias: '기술지원'
+  - entity_type: role
+    standard_id: R23
+    alias: 'NMS 제안 담당'
+    rule: RL-MODIFIER
+  - entity_type: role
+    standard_id: R23
+    alias: '제안서 작성'
+  - entity_type: certification
+    standard_id: CE001
+    alias: '데이터분석 전문가'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE002
+    alias: '데이터분석 준전문가'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE003
+    alias: '데이터아키텍처 전문가'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE004
+    alias: '데이터아키텍처 준전문가'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE005
+    alias: 'SQL 개발자'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE006
+    alias: 'SQL 전문가'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE007
+    alias: '네관사 1급'
+  - entity_type: certification
+    standard_id: CE008
+    alias: '네관사 2급'
+  - entity_type: certification
+    standard_id: CE009
+    alias: '리마 1급'
+  - entity_type: certification
+    standard_id: CE010
+    alias: '리마 2급'
+  - entity_type: certification
+    standard_id: CE013
+    alias: '빅분기'
+  - entity_type: certification
+    standard_id: CE014
+    alias: '사무자동화 산기'
+  - entity_type: certification
+    standard_id: CE015
+    alias: '산안기'
+  - entity_type: certification
+    standard_id: CE017
+    alias: 'PE(정보관리)'
+  - entity_type: certification
+    standard_id: CE019
+    alias: '정보보안 산기'
+  - entity_type: certification
+    standard_id: CE020
+    alias: '감리사'
+  - entity_type: certification
+    standard_id: CE021
+    alias: '정처기'
+  - entity_type: certification
+    standard_id: CE022
+    alias: '정처산기'
+  - entity_type: certification
+    standard_id: CE024
+    alias: 'PE(정보통신)'
+  - entity_type: certification
+    standard_id: CE025
+    alias: '정보통신 산기'
+  - entity_type: certification
+    standard_id: CE027
+    alias: '컴활 1급'
+  - entity_type: certification
+    standard_id: CE028
+    alias: 'Certified Associate in Project Management'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE029
+    alias: 'Certified Cloud Security Professional'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE030
+    alias: 'Certified Ethical Hacker'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE031
+    alias: 'Certified Information Systems Auditor'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE032
+    alias: 'Certified Information Security Manager'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE033
+    alias: 'Certified Information Systems Security Professional'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE034
+    alias: 'Certified in Risk and Information Systems Control'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE035
+    alias: 'CSM'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE036
+    alias: 'ISO 27001 LA'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE036
+    alias: 'ISO27001 선임심사원'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE037
+    alias: 'ISTQB Foundation Level'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE037
+    alias: 'CTFL'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE038
+    alias: 'ITIL Foundation'
+  - entity_type: certification
+    standard_id: CE039
+    alias: 'Agile Certified Practitioner'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE040
+    alias: 'Project Management Professional'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE040
+    alias: '프로젝트관리전문가'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE041
+    alias: 'Program Management Professional'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE042
+    alias: 'PSM I'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE042
+    alias: 'PSM1'
+  - entity_type: certification
+    standard_id: CE043
+    alias: 'TOGAF 9 Certified 자격'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE044
+    alias: 'NCA-AIIO'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE045
+    alias: 'HP AIS ProLiant Windows'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE046
+    alias: 'APP BCS Multi-OS'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE047
+    alias: 'HP APS Desktops'
+  - entity_type: certification
+    standard_id: CE048
+    alias: 'ASE ProLiant Linux'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE049
+    alias: 'ASE ProLiant Windows'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE050
+    alias: 'ASP BCS Multi-OS'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE051
+    alias: 'AWS CCP'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE051
+    alias: 'AWS 클라우드 실무자'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE052
+    alias: 'AWS DOP'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE053
+    alias: 'AWS DVA'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE054
+    alias: 'AWS MLS'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE055
+    alias: 'AWS SCS'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE056
+    alias: 'AWS SAA'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE056
+    alias: 'AWS 솔루션스 아키텍트 어소시에이트'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE057
+    alias: 'AWS SAP'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE058
+    alias: 'AWS SOA'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE059
+    alias: 'AI-900'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE059
+    alias: '애저 AI 기초'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE060
+    alias: 'AZ-104'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE061
+    alias: 'DP-203'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE063
+    alias: 'AZ-900'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE063
+    alias: '애저 기초'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE065
+    alias: 'Cisco Certified Internetwork Expert'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE066
+    alias: 'Cisco Certified Network Associate'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE067
+    alias: 'Cisco Certified Network Professional'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE068
+    alias: 'HP-UX CSA'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE069
+    alias: 'CKA'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE070
+    alias: 'CKAD'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE071
+    alias: 'CKS'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE072
+    alias: 'Server+'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE073
+    alias: 'Databricks DE Associate'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE074
+    alias: 'GCP ACE'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE075
+    alias: 'GCP PCA'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE076
+    alias: 'GCP PDE'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE077
+    alias: 'Terraform Associate'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE078
+    alias: 'AIX 시스템 관리자'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE080
+    alias: 'Microsoft Certified Database Administrator'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE081
+    alias: 'Microsoft Certified Solutions Developer'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE082
+    alias: 'Microsoft Certified Solutions Expert'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE083
+    alias: 'Oracle Certified Associate'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE084
+    alias: 'Oracle Certified Professional DBA'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE088
+    alias: 'OCPJP'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE089
+    alias: 'Red Hat Certified Engineer'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE090
+    alias: 'Red Hat Certified System Administrator'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE092
+    alias: 'Splunk Core User'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE093
+    alias: 'SCJP'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE093
+    alias: 'Sun 자바 프로그래머'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE094
+    alias: 'SCSA'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE095
+    alias: '태블로 데스크탑 스페셜리스트'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE096
+    alias: 'VMware Certified Professional - Data Center Virtualization'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE097
+    alias: 'CSTS'
+    rule: CT-PAREN
+  - entity_type: certification
+    standard_id: CE097
+    alias: 'SW테스트전문가'
+  - entity_type: certification
+    standard_id: CE098
+    alias: 'ISMS-P 심사원'
+    rule: CT-ABBR
+  - entity_type: certification
+    standard_id: CE099
+    alias: '사내 아키텍트 인증'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE100
+    alias: '사내 데이터 사이언티스트 인증'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE101
+    alias: '사내 PM 자격'
+    rule: CT-LANG
+  - entity_type: certification
+    standard_id: CE102
+    alias: 'TOSTEC'
+    rule: CT-PAREN
+  - entity_type: cert_issuer
+    standard_id: CI00
+    alias: '당사'
+  - entity_type: cert_issuer
+    standard_id: CI01
+    alias: 'K-DATA'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI01
+    alias: '데이터진흥원'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI02
+    alias: 'ICQA'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI03
+    alias: 'KAIT'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI04
+    alias: 'KCA'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI04
+    alias: '전파진흥원'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI05
+    alias: '산업인력공단'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI05
+    alias: 'HRDK'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI06
+    alias: 'KISA'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI07
+    alias: 'NIA'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI08
+    alias: '대한상의'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI08
+    alias: 'KCCI'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI09
+    alias: 'Project Management Institute'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI10
+    alias: 'International Information System Security Certification Consortium'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI11
+    alias: 'International Council of E-Commerce Consultants'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI12
+    alias: 'Information Systems Audit and Control Association'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI13
+    alias: '스크럼 얼라이언스'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI14
+    alias: 'British Standards Institution'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI15
+    alias: 'International Software Testing Qualifications Board'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI16
+    alias: 'OGC'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI18
+    alias: 'Open Group'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI18
+    alias: '오픈그룹'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI19
+    alias: '엔비디아'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI20
+    alias: 'Hewlett-Packard'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI21
+    alias: 'AWS'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI21
+    alias: '아마존웹서비스'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI22
+    alias: 'MS'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI22
+    alias: '마이크로소프트'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI23
+    alias: '시스코'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI24
+    alias: 'Linux Foundation'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI24
+    alias: 'LF'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI25
+    alias: '컴티아'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI26
+    alias: '데이터브릭스'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI27
+    alias: 'GCP'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI27
+    alias: '구글 클라우드'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI28
+    alias: '해시코프'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI29
+    alias: 'International Business Machines'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI30
+    alias: 'Juniper'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI30
+    alias: '주니퍼'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI31
+    alias: '오라클'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI32
+    alias: '레드햇'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI34
+    alias: '스플렁크'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI35
+    alias: 'Sun'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI35
+    alias: '썬마이크로시스템즈'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI36
+    alias: '태블로'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI37
+    alias: '브이엠웨어'
+    rule: IS-LANG
+  - entity_type: cert_issuer
+    standard_id: CI38
+    alias: 'TTA'
+    rule: IS-ABBR
+  - entity_type: cert_issuer
+    standard_id: CI39
+    alias: '동아일보'
+  - entity_type: project
+    standard_id: P0009
+    alias: 'SK 지식검색 AI Platform 구축'
+    rule: PJ-LANG
+  - entity_type: project
+    standard_id: P0037
+    alias: 'SKT 서비스 품질 Data Hub 구축 PJT'
+  - entity_type: project
+    standard_id: P0105
+    alias: 'SK플래닛 실시간 Event Data Hub 구축'
+    rule: PJ-LANG
+  - entity_type: project
+    standard_id: P0126
+    alias: 'SK스퀘어 그룹 경영정보 Portal 고도화'
+    rule: PJ-LANG
+  - entity_type: project
+    standard_id: P0384
+    alias: '에스엘 협력사 품질 Tracking 구축'
+    rule: PJ-LANG
+  - entity_type: project
+    standard_id: P0551
+    alias: '서울시 행정데이터 연계 고도화 PJT'
+  - entity_type: project
+    standard_id: P0955
+    alias: '메가스터디 결제정산 구축 PJT'
+  - entity_type: project
+    standard_id: P1046
+    alias: '쇼박스 Contents 유통정산 고도화 PJT'
