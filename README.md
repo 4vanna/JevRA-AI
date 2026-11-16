@@ -38,6 +38,8 @@ python src/preprocess/run.py 폼입력.json --out out              # 직접 입�
 ```bash
 python eval/candidates.py               # 호출 전 규칙 정확도·후보 적중률 (정답지 대조)
 python eval/judge.py --target 100       # Jev 판정 소량 시험 (API 호출, .env의 TYPESAFE_API_KEY 필요)
+python eval/judge.py --all --model jev  # 개발용 전체 평가: 기준값별 자동화율·자동 정밀도·위험 오류 (약 $1.2)
+python eval/judge.py --report out/judge/all.jsonl   # 저장된 결과로 다시 집계 (호출 X)
 python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
 ```
 
