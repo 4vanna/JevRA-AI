@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import collections
 import functools
+import hashlib
 import json
 import os
 import time
@@ -23,6 +24,7 @@ from candidates import ROOT, _standard, entity_types, index, resolve
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 MAX_OPTIONS = 255
+CACHE_DIR = os.path.join(ROOT, "out", "cache", "judge")   # 같은 요청은 다시 호출하지 않는다
 TYPE_NAMES = {"PROJECT": "프로젝트", "CLIENT": "고객사", "ROLE": "역할", "SKILL": "기술",
               "CERT_NAME": "자격증", "CERT_ISSUER": "자격증 발급기관"}
 
@@ -151,8 +153,23 @@ def item_question(m: dict, candidate_ids: list[str]) -> dict:
 # ---------------------------------------------------------------------------
 
 def call(state: str, questions: dict, retries: int = 4) -> dict:
+    """캐시(요청 내용 해시)에 있으면 그 응답 (usage는 비움: 비용 집계에서 빠지게), 없으면 호출 후 저장."""
+    payload = {"model": model_config()["model"], "state": state, "questions": questions}
+    path = os.path.join(CACHE_DIR, hashlib.sha256(
+        json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest() + ".json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return {**json.load(f), "usage": {}}
+    resp = _post(payload, retries)
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(resp, f, ensure_ascii=False)
+    return resp
+
+
+def _post(payload: dict, retries: int) -> dict:
     cfg = model_config()
-    body = json.dumps({"model": cfg["model"], "state": state, "questions": questions}).encode()
+    body = json.dumps(payload).encode()
     req = urllib.request.Request(cfg["endpoint"], data=body, method="POST", headers={
         "Authorization": f"Bearer {api_key()}", "Content-Type": "application/json"})
     for attempt in range(retries + 1):
