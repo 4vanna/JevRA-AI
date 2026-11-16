@@ -23,7 +23,7 @@ import urllib.request
 
 import yaml
 
-from candidates import ROOT, _standard, entity_types, index, resolve
+from candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 MAX_OPTIONS = 255
@@ -156,6 +156,20 @@ def kind_question(m: dict) -> dict:
             "instructions": instructions(m, " 먼저 기술의 종류를 고른다. 표기가 낯설어도 가장 가까운 종류를 고른다.")}
 
 
+# T1: 기술 조각이 기술인지 따로 묻는다. 확신도 T1_MIN 이상으로 "기술 아님"일 때만 EXCLUDED.
+# #44 결과: 업무 표기(인프라 구축, SW 납품)를 EXCLUDED 대신 HR로 보내던 50건 해결. 기준 없이 쓰면 틀린 EXCLUDED 400건+
+T1_SPLIT = True
+T1_MIN = 0.8
+
+
+def t1_question(m: dict) -> dict:
+    """T1: 기술 칸 조각이 기술인지. 아니면 EXCLUDED (업무·역량·역할 이름)."""
+    return {"type": "choice", "criteria": {
+        "SKILL": "기술 이름이다: 언어·프레임워크·DB·도구·제품·플랫폼 (표기가 낯설거나 오타·한글 표기여도)",
+        "NOT_SKILL": "기술이 아니다: 업무·작업 내용·역량·역할 이름 (사업제안, 컨설팅, PM)"},
+        "instructions": f"원문 기술 칸 조각 \"{m['raw']}\"이(가) 기술 이름인지 고른다."}
+
+
 def item_question(m: dict, candidate_ids: list[str]) -> dict:
     return {"type": "choice", "instructions": instructions(m), "criteria": options(m["type"], candidate_ids)}
 
@@ -240,8 +254,40 @@ def _failed(m: dict, e: Exception) -> dict:
             "confidence": 0.0, "probabilities": {}, "reason": f"판정 모델 호출 실패 → HR 검토: {str(e)[:200]}"}
 
 
-def judge_row(mentions: list[dict]) -> tuple[list[dict], dict]:
-    """같은 행의 mention들 → 판정 결과. 규칙으로 끝나는 건 Jev를 부르지 않는다. (결과, 토큰 사용량)"""
+def _client_conflict(results: list[dict], mentions: list[dict]):
+    """모델이 고른 고객사가 프로젝트명 속 고객사와 다르고, 같은 행 다른 고객사에도 그 고객사가 없으면
+    HR_REVIEW:UNDECIDABLE (계약 주체만 적힌 행 등). 규칙의 충돌 검사와 같은 기준이지만,
+    두 고객사가 같이 적힌 행((주)에스케이 + 최종 고객)은 그대로 둔다. #44 위험 오류 13건 중 10건."""
+    clients = {m["mention_id"]: m for m in mentions if m["type"] == "CLIENT"}
+    if not clients:
+        return
+    named = clients_in_name(next(iter(clients.values()))["context"].get("project"))
+    row = {r["decision"] for r in results if r["mention_id"] in clients}
+    if not named or named & row:
+        return
+    for r in results:
+        if r["mention_id"] in clients and r["by"] != "rule" and r["decision"] not in LABELS:
+            r.update(decision="HR_REVIEW:UNDECIDABLE", reason=f"프로젝트명 고객사와 다름 → HR 검토 ({r['reason']})")
+
+
+NEIGHBOR_MAX = 5
+
+
+def neighbors(profile_mentions: list[dict], row_id: str) -> list[str]:
+    """같은 프로필의 다른 프로젝트 행 중 기간이 겹치거나 고객사 칸이 같은 행의 프로젝트명 (인접 행 문맥)."""
+    rows = {m["row_id"]: m["context"] for m in profile_mentions if m["type"] == "PROJECT"}
+    me = rows.get(row_id)
+    if not me:
+        return []
+    overlap = lambda a, b: bool(a.get("start") and b.get("start")) and \
+        a["start"][:7] <= (b.get("end") or "9999")[:7] and b["start"][:7] <= (a.get("end") or "9999")[:7]
+    same = lambda a, b: bool(set(a.get("clients") or []) & set(b.get("clients") or []))
+    return [c["project"] for r, c in rows.items() if r != row_id and (overlap(me, c) or same(me, c))][:NEIGHBOR_MAX]
+
+
+def judge_row(mentions: list[dict], near: list[str] | None = None) -> tuple[list[dict], dict]:
+    """같은 행의 mention들 → 판정 결과. 규칙으로 끝나는 건 Jev를 부르지 않는다. (결과, 토큰 사용량)
+    near: 인접 행 프로젝트명 (neighbors()), state 끝에 붙인다."""
     usage = collections.Counter()
     results, pending, skills = [], {}, {}
     for i, m in enumerate(mentions):
@@ -257,9 +303,13 @@ def judge_row(mentions: list[dict]) -> tuple[list[dict], dict]:
         return results, usage
 
     state = state_text(mentions[0]["context"])
+    if near:
+        state += " / 같은 사람의 인접 행 프로젝트: " + "; ".join(near)
     # 1차: 기술 외 판정 + 기술 종류
     questions = {q: item_question(m, [c for c, _ in cands]) for q, (m, cands) in pending.items()}
     questions.update({q: kind_question(m) for q, (m, _) in skills.items()})
+    if T1_SPLIT:
+        questions.update({f"{q}_t1": t1_question(m) for q, (m, _) in skills.items()})
     try:
         resp = call(state, questions)
     except JevError as e:
@@ -267,11 +317,16 @@ def judge_row(mentions: list[dict]) -> tuple[list[dict], dict]:
     usage.update(resp.get("usage", {}))
     answers, by = resp["answers"], resp["model"]
     results += [_result(m, answers[q], by) for q, (m, _) in pending.items()]
+    _client_conflict(results, mentions)
 
     # 2차: 기술 — 확률 상위 종류의 기술 + 글자 유사 후보
     second, kinds = {}, {}
     for q, (m, cands) in skills.items():
         a = answers[q]
+        t1 = answers.get(f"{q}_t1")
+        if t1 and t1["choice"] == "NOT_SKILL" and t1["confidence"] >= T1_MIN:
+            results.append(_result(m, {**t1, "choice": "EXCLUDED"}, by))
+            continue
         if a["choice"] in LABELS:
             results.append(_result(m, a, by))
             continue

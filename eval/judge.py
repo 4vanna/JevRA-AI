@@ -11,6 +11,7 @@
     python eval/judge.py --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
     python eval/judge.py --target 300 --seed 5 --no-context --name nocontext   # 행 문맥(state) 빼기
     python eval/judge.py --target 100 --model gemini_decision                 # 다른 모델만으로
+    python eval/judge.py --all --model jev --no-neighbors --name a   # #45 비교: 인접 행 빼기 (--no-t1: 기술 T1 질문 빼기)
     python eval/judge.py --target 1000 --seed 21 --model jev --version jev-preview --name preview   # 버전 비교
 
 출력
@@ -79,11 +80,15 @@ def pick(rows: dict, target: int | None, seed: int) -> list[str]:
     return picked
 
 
-def run(rows: dict, picked: list[str], gold: dict, out_path: str, workers: int) -> tuple[list[dict], collections.Counter]:
+def run(rows: dict, picked: list[str], gold: dict, out_path: str, workers: int, near: bool = True) -> tuple[list[dict], collections.Counter]:
     records, usage = [], collections.Counter()
+    by_file = collections.defaultdict(list)
+    for ms in rows.values():
+        by_file[ms[0]["row_id"].split(":")[0]] += ms
+    near_of = lambda r: judge.neighbors(by_file[r.split(":")[0]], r)
     with open(out_path, "w", encoding="utf-8") as out, \
             concurrent.futures.ThreadPoolExecutor(workers) as pool:
-        for i, (rid, (results, u)) in enumerate(zip(picked, pool.map(lambda r: judge.judge_row(rows[r]), picked)), 1):
+        for i, (rid, (results, u)) in enumerate(zip(picked, pool.map(lambda r: judge.judge_row(rows[r], near_of(r) if near else None), picked)), 1):
             usage.update(u)
             ms = {m["mention_id"]: m for m in rows[rid]}
             for r in results:
@@ -217,6 +222,8 @@ def main():
     ap.add_argument("--no-cache", action="store_true", help="캐시를 읽지 않고 새로 호출 (재현성 시험)")
     ap.add_argument("--no-context", action="store_true", help="행 문맥(state)을 비우고 묻기 (문맥 효과 실험)")
     ap.add_argument("--ko-fields", action="store_true", help="보기 설명 칸 이름을 한국어로만 (언어 실험)")
+    ap.add_argument("--no-neighbors", action="store_true", help="인접 행 프로젝트명 빼기 (비교용)")
+    ap.add_argument("--no-t1", action="store_true", help="기술 조각 T1 질문 끄기 (비교용)")
     ap.add_argument("--report", metavar="JSONL", help="저장된 결과로 집계만 (호출 X)")
     ap.add_argument("--compare", nargs=2, metavar="JSONL", help="두 결과의 답이 같은지 (재현성)")
     args = ap.parse_args()
@@ -241,6 +248,8 @@ def main():
                 text = text.replace(f"{en}: ", f"{k}: ")
             return text
         judge.describe = ko
+    if args.no_t1:
+        judge.T1_SPLIT = False
     if args.no_context:
         judge.state_text = lambda ctx: ""       # 실험 전용: 질문(instructions)은 그대로, 행 문맥만 뺀다
 
@@ -251,7 +260,7 @@ def main():
 
     os.makedirs(os.path.join(ROOT, "out", "judge"), exist_ok=True)
     out_path = os.path.join(ROOT, "out", "judge", f"{args.name or ('all' if args.all else args.seed)}.jsonl")
-    records, usage = run(rows, picked, gold, out_path, args.workers)
+    records, usage = run(rows, picked, gold, out_path, args.workers, not args.no_neighbors)
     report(records, args.show_wrong)
 
     n_model = sum(r["by"] != "rule" for r in records)
