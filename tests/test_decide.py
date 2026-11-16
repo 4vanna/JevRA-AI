@@ -1,0 +1,51 @@
+"""판정 후 분기·출력 (네트워크 없이)
+
+    python -m unittest tests/test_decide.py
+"""
+import os
+import sys
+import unittest
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
+sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
+import decide  # noqa: E402
+
+M = {"mention_id": "V1:10:client:0", "row_id": "V1:10", "type": "CLIENT", "source_field": "client", "raw": "SKT"}
+
+
+def res(decision, conf, by="jev", probs=None):
+    return {"mention_id": M["mention_id"], "decision": decision, "by": by, "confidence": conf,
+            "probabilities": probs or {decision: conf}, "reason": "-"}
+
+
+class DecideTest(unittest.TestCase):
+    def setUp(self):
+        decide.thresholds = lambda: (0.8, 0.5)
+
+    def test_route(self):
+        self.assertEqual(decide.route(res("C02", 1.0, by="rule")), "AUTO")
+        self.assertEqual(decide.route(res("C02", 0.85)), "AUTO")
+        self.assertEqual(decide.route(res("C02", 0.6)), "RETRY")
+        self.assertEqual(decide.route(res("C02", 0.4)), "HR")
+        self.assertEqual(decide.route(res("HR_REVIEW:NEW", 0.95)), "HR")
+        self.assertEqual(decide.route(res("HR_REVIEW:UNDECIDABLE", 0.0, by="error")), "HR")
+
+    def test_output(self):
+        o = decide.output(M, res("C02", 0.9), None)
+        self.assertEqual((o["status"], o["standard_id"], o["hr_reason"]), ("AUTO", "C02", None))
+        self.assertEqual(decide.output(M, res("EXCLUDED", 0.9), None)["status"], "EXCLUDED")
+        # 재질의로 기준값을 넘으면 자동 반영, 못 넘으면 HR + 1순위 제안
+        r = res("C02", 0.6, probs={"C02": 0.6, "C03": 0.3})
+        o = decide.output(M, r, {"choice": "C02", "confidence": 0.85})
+        self.assertEqual((o["status"], o["by"]), ("AUTO", "jev-retry"))
+        o = decide.output(M, r, {"choice": "C02", "confidence": 0.7})
+        self.assertEqual((o["status"], o["hr_reason"]), ("HR", "LOW_CONFIDENCE"))
+        self.assertEqual([s["standard_id"] for s in o["suggestions"]], ["C02", "C03"])
+        # review 미만은 제안 없이, HR 라벨은 사유로
+        self.assertEqual(decide.output(M, res("C02", 0.3), None)["suggestions"], [])
+        self.assertEqual(decide.output(M, res("HR_REVIEW:NEW", 0.9), None)["hr_reason"], "NEW")
+
+
+if __name__ == "__main__":
+    unittest.main()
