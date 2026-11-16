@@ -4,13 +4,17 @@
 보기 = 후보(candidates.py) + EXCLUDED · HR_REVIEW 라벨 (질문당 255개 이하)
 기술은 standard가 530개라 2단계: 종류(15개) 고르기 → 그 종류 기술 + 글자 유사 후보 중 고르기
 
+호출: 캐시(out/cache/judge/) → default 모델 → 실패 시 fallback 모델 (config/models.yml)
+      → 그래도 실패하면 그 호출의 mention은 HR_REVIEW:UNDECIDABLE (by: "error")
+
 결과 (mention 하나):
-    {"mention_id", "decision", "by": "rule" | "jev", "confidence", "probabilities"(상위 3), "reason"}
+    {"mention_id", "decision", "by": "rule" | 모델 키("jev" 등) | "error", "confidence", "probabilities"(상위 3), "reason"}
 """
 from __future__ import annotations
 
 import collections
 import functools
+import hashlib
 import json
 import os
 import time
@@ -23,6 +27,7 @@ from candidates import ROOT, _standard, entity_types, index, resolve
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 MAX_OPTIONS = 255
+CACHE_DIR = os.path.join(ROOT, "out", "cache", "judge")   # 같은 요청은 다시 호출하지 않는다
 TYPE_NAMES = {"PROJECT": "프로젝트", "CLIENT": "고객사", "ROLE": "역할", "SKILL": "기술",
               "CERT_NAME": "자격증", "CERT_ISSUER": "자격증 발급기관"}
 
@@ -31,17 +36,25 @@ TYPE_NAMES = {"PROJECT": "프로젝트", "CLIENT": "고객사", "ROLE": "역할"
 # 설정
 # ---------------------------------------------------------------------------
 
+class JevError(RuntimeError):
+    """판정 모델 호출 실패 (키 없음, 재시도 후에도 HTTP·연결 오류)"""
+
+
 @functools.lru_cache(maxsize=None)
-def model_config() -> dict:
+def models() -> dict:
+    """models.yml 전체. eval에서 default·fallback을 바꿔 쓸 수 있게 dict 그대로 둔다."""
     with open(os.path.join(ROOT, "config", "models.yml"), encoding="utf-8") as f:
-        cfg = yaml.safe_load(f)
-    return cfg["models"][cfg["default"]]
+        return yaml.safe_load(f)
+
+
+def model_config(name: str | None = None) -> dict:
+    return models()["models"][name or models()["default"]]
 
 
 @functools.lru_cache(maxsize=None)
-def api_key() -> str:
+def api_key(model: str | None = None) -> str:
     """환경 변수 → 없으면 저장소 루트 .env에서 읽는다."""
-    name = model_config()["api_key_env"]
+    name = model_config(model)["api_key_env"]
     if os.environ.get(name):
         return os.environ[name]
     path = os.path.join(ROOT, ".env")
@@ -50,7 +63,7 @@ def api_key() -> str:
             for line in f:
                 if line.startswith(f"{name}="):
                     return line.split("=", 1)[1].strip()
-    raise RuntimeError(f"{name}이 없습니다 (.env 또는 환경 변수)")
+    raise JevError(f"{name}이 없습니다 (.env 또는 환경 변수)")
 
 
 @functools.lru_cache(maxsize=None)
@@ -150,23 +163,65 @@ def item_question(m: dict, candidate_ids: list[str]) -> dict:
 # 호출
 # ---------------------------------------------------------------------------
 
+RETRY_HTTP = (429, 500, 502, 503, 504)     # 제한 초과·서버 오류만 재시도 (400 안전 필터 등은 바로 실패)
+
+
 def call(state: str, questions: dict, retries: int = 4) -> dict:
-    cfg = model_config()
-    body = json.dumps({"model": cfg["model"], "state": state, "questions": questions}).encode()
-    req = urllib.request.Request(cfg["endpoint"], data=body, method="POST", headers={
-        "Authorization": f"Bearer {api_key()}", "Content-Type": "application/json"})
+    """default → 실패하면 fallback. 응답에 실제로 쓴 모델 키("model")를 붙인다. 둘 다 실패하면 JevError."""
+    names = [models()["default"]] + ([models()["fallback"]] if models().get("fallback") else [])
+    for name in names:
+        try:
+            return {**_cached(name, state, questions, retries), "model": name}
+        except JevError as e:
+            err = e
+    raise err
+
+
+def _cached(name: str, state: str, questions: dict, retries: int) -> dict:
+    """캐시(요청 내용 해시)에 있으면 그 응답 (usage는 비움: 비용 집계에서 빠지게), 없으면 호출 후 저장."""
+    cfg = model_config(name)
+    payload = {"model": cfg["model"], cfg["context_field"]: state, "questions": questions}
+    path = os.path.join(CACHE_DIR, hashlib.sha256(
+        json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest() + ".json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return {**json.load(f), "usage": {}}
+    resp = _post(name, payload, retries)
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(resp, f, ensure_ascii=False)
+    return resp
+
+
+def _post(name: str, payload: dict, retries: int) -> dict:
+    cfg = model_config(name)
+    key = api_key(name)
+    auth = {"Authorization": f"Bearer {key}"} if cfg["auth"] == "bearer" else {cfg["auth"]: key}
+    req = urllib.request.Request(cfg["endpoint"], data=json.dumps(payload).encode(), method="POST",
+                                 headers={**auth, "Content-Type": "application/json"})
+    # ponytail: 지수 백오프 최대 약 15초. 분당 토큰 한도(Gemini 무료 등급) 429는 못 버틸 수 있음 → 막히면 대기 늘리기
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(req, timeout=cfg["timeout_s"]) as r:
-                return json.loads(r.read())
+                resp = json.loads(r.read())
+            break
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504) and attempt < retries:   # 제한 초과·서버 오류만 재시도
+            if e.code in RETRY_HTTP and attempt < retries:
                 time.sleep(2 ** attempt)
                 continue
-            raise RuntimeError(f"Jev HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from e
+            raise JevError(f"{name} HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from e
+        except (urllib.error.URLError, TimeoutError) as e:      # 연결 실패·타임아웃
+            if attempt < retries:
+                time.sleep(2 ** attempt)
+                continue
+            raise JevError(f"{name} 연결 실패: {e}") from e
+    u = resp.get("usage", {})
+    if "total_input_tokens" in u:                                # Gemini Decision → Jev 키로 통일
+        resp["usage"] = {"input_tokens": u["total_input_tokens"], "output_tokens": u.get("total_output_tokens", 0)}
+    return resp
 
 
-def _result(m: dict, answer: dict, kind_answer: dict | None = None) -> dict:
+def _result(m: dict, answer: dict, by: str, kind_answer: dict | None = None) -> dict:
     probs = sorted(answer["probabilities"].items(), key=lambda x: -x[1])[:3]
     name = lambda c: _by_id().get(c, {}).get("name", c)
     reason = f"{name(answer['choice'])} 선택 (확률 {probs[0][1]:.2f}"
@@ -175,8 +230,13 @@ def _result(m: dict, answer: dict, kind_answer: dict | None = None) -> dict:
     reason += ")"
     if kind_answer:
         reason = f"종류 {kind_answer['choice']} → " + reason
-    return {"mention_id": m["mention_id"], "decision": answer["choice"], "by": "jev",
+    return {"mention_id": m["mention_id"], "decision": answer["choice"], "by": by,
             "confidence": answer["confidence"], "probabilities": dict(probs), "reason": reason}
+
+
+def _failed(m: dict, e: Exception) -> dict:
+    return {"mention_id": m["mention_id"], "decision": "HR_REVIEW:UNDECIDABLE", "by": "error",
+            "confidence": 0.0, "probabilities": {}, "reason": f"판정 모델 호출 실패 → HR 검토: {str(e)[:200]}"}
 
 
 def judge_row(mentions: list[dict]) -> tuple[list[dict], dict]:
@@ -199,23 +259,29 @@ def judge_row(mentions: list[dict]) -> tuple[list[dict], dict]:
     # 1차: 기술 외 판정 + 기술 종류
     questions = {q: item_question(m, [c for c, _ in cands]) for q, (m, cands) in pending.items()}
     questions.update({q: kind_question(m) for q, (m, _) in skills.items()})
-    resp = call(state, questions)
+    try:
+        resp = call(state, questions)
+    except JevError as e:
+        return results + [_failed(m, e) for m, _ in [*pending.values(), *skills.values()]], usage
     usage.update(resp.get("usage", {}))
-    answers = resp["answers"]
-    results += [_result(m, answers[q]) for q, (m, _) in pending.items()]
+    answers, by = resp["answers"], resp["model"]
+    results += [_result(m, answers[q], by) for q, (m, _) in pending.items()]
 
     # 2차: 기술 — 확률 상위 종류의 기술 + 글자 유사 후보
     second, kinds = {}, {}
     for q, (m, cands) in skills.items():
         a = answers[q]
         if a["choice"] in LABELS:
-            results.append(_result(m, a))
+            results.append(_result(m, a, by))
             continue
         top = [k for k, _ in sorted(a["probabilities"].items(), key=lambda x: -x[1]) if k in skill_kinds()][:KIND_TOP]
         ids = list(dict.fromkeys([c for c, _ in cands] + [i for k in top for i in skill_kinds()[k]]))
         second[q], kinds[q] = item_question(m, ids), a
     if second:
-        resp = call(state, second)
+        try:
+            resp = call(state, second)
+        except JevError as e:
+            return results + [_failed(skills[q][0], e) for q in second], usage
         usage.update(resp.get("usage", {}))
-        results += [_result(skills[q][0], resp["answers"][q], kinds[q]) for q in second]
+        results += [_result(skills[q][0], resp["answers"][q], resp["model"], kinds[q]) for q in second]
     return results, usage

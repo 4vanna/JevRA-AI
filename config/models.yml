@@ -1,12 +1,28 @@
 # 누구에게 물을지 (모델별). 무엇을 물을지는 entity_types.yml (모든 모델 공통)
+# 요청 형식이 같은 결정 API만 넣는다 (choice 질문 → choice·probabilities·confidence)
 default: jev
+fallback: gemini_decision     # default 호출 실패 시 교체 호출. 비우면 바로 HR 검토
 
 models:
   jev:
     endpoint: https://api.typesafe.ai/v1/systemone
     model: jev-1.13.0            # 버전 고정 (latest는 바뀔 수 있어 기준값이 어긋난다)
     api_key_env: TYPESAFE_API_KEY
+    auth: bearer                 # Authorization: Bearer <키>
+    context_field: state         # 행 문맥을 담는 요청 칸
     timeout_s: 60
+    price_per_m_input: 0.042     # 달러, 입력 100만 토큰당 (출력 무료)
     # 확신도 기준값: 가상 프로필 + 정답지로 측정해 정한다 (미측정)
     #   auto 이상 → 자동 확정, review 미만 → HR 검토
     thresholds: {auto: null, review: null}
+
+  gemini_decision:
+    # 무료 등급은 보낸 내용을 Google이 학습에 쓴다 → 실제 구성원 프로필은 유료 등급 키로만
+    endpoint: https://generativelanguage.googleapis.com/v1beta/decisions
+    model: gemini-decision-1
+    api_key_env: GEMINI_API_KEY
+    auth: x-goog-api-key
+    context_field: input
+    timeout_s: 60
+    price_per_m_input: 0.10
+    thresholds: {auto: null, review: null}   # 확신도 보정이 Jev와 달라 따로 측정
