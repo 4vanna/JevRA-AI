@@ -4,11 +4,12 @@
 보기 = 후보(candidates.py) + EXCLUDED · HR_REVIEW 라벨 (질문당 255개 이하)
 기술은 standard가 530개라 2단계: 종류(15개) 고르기 → 그 종류 기술 + 글자 유사 후보 중 고르기
 
+판정 순서: HR 별칭 → 호출 전 규칙 → 모델 별칭 → Jev (alias.py). Jev 판정은 별칭으로 저장
 호출: 캐시(out/cache/judge/) → default 모델 → 실패 시 fallback 모델 (config/models.yml)
       → 그래도 실패하면 그 호출의 mention은 HR_REVIEW:UNDECIDABLE (by: "error")
 
 결과 (mention 하나):
-    {"mention_id", "decision", "by": "rule" | 모델 키("jev" 등) | "error", "confidence", "probabilities"(상위 3), "reason"}
+    {"mention_id", "decision", "by": "rule" | "alias" | 모델 키("jev" 등) | "error", "confidence", "probabilities"(상위 3), "reason"}
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ import urllib.request
 
 import yaml
 
+import alias
 from candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
@@ -285,16 +287,38 @@ def neighbors(profile_mentions: list[dict], row_id: str) -> list[str]:
     return [c["project"] for r, c in rows.items() if r != row_id and (overlap(me, c) or same(me, c))][:NEIGHBOR_MAX]
 
 
-def judge_row(mentions: list[dict], near: list[str] | None = None) -> tuple[list[dict], dict]:
-    """같은 행의 mention들 → 판정 결과. 규칙으로 끝나는 건 Jev를 부르지 않는다. (결과, 토큰 사용량)
-    near: 인접 행 프로젝트명 (neighbors()), state 끝에 붙인다."""
+def _from_alias(m: dict, e: dict) -> dict:
+    return {"mention_id": m["mention_id"], "decision": e["decision"], "by": "alias", "confidence": e["confidence"],
+            "probabilities": {}, "reason": f"별칭: {e['source']} 판정 ({e['decided_at']})"}
+
+
+def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bool = True) -> tuple[list[dict], dict]:
+    """같은 행의 mention들 → 판정 결과 (결과, 토큰 사용량). 규칙·별칭으로 끝나는 건 Jev를 부르지 않는다.
+    near: 인접 행 프로젝트명 (neighbors()), state 끝에 붙인다.
+    use_alias=False: 별칭을 읽지도 쓰지도 않는다 (평가용, 외운 답 방지)."""
+    results, usage = _judge(mentions, near, use_alias)
+    if use_alias:
+        ms = {m["mention_id"]: m for m in mentions}
+        for r in results:
+            if r["by"] not in ("rule", "alias", "error"):
+                alias.save(ms[r["mention_id"]], r["decision"], r["by"], r["confidence"])
+    return results, usage
+
+
+def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tuple[list[dict], dict]:
     usage = collections.Counter()
     results, pending, skills = [], {}, {}
     for i, m in enumerate(mentions):
+        a = alias.lookup(m) if use_alias else None
+        if a and a["source"] == "hr":
+            results.append(_from_alias(m, a))
+            continue
         r = resolve(m)
         if r["decision"] is not None:
             results.append({"mention_id": m["mention_id"], "decision": r["decision"], "by": "rule",
                             "confidence": 1.0, "probabilities": {}, "reason": f"규칙: {r['rule']}"})
+        elif a:
+            results.append(_from_alias(m, a))
         elif m["type"] == "SKILL":
             skills[f"q{i}"] = (m, r["candidates"])
         else:
