@@ -8,6 +8,7 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -41,6 +42,31 @@ class JudgeClientTest(unittest.TestCase):
         self.assertEqual(first["usage"]["input_tokens"], 100)
         self.assertEqual(second["usage"], {})
         self.assertEqual(second["answers"], first["answers"])
+
+    def test_fallback_to_gemini(self):
+        gemini = {**ANSWER, "usage": {"total_input_tokens": 70, "total_output_tokens": 0}}
+
+        def urlopen(req, timeout):
+            if "typesafe" in req.full_url:
+                raise urllib.error.URLError("down")
+            self.sent = req
+            return ok(gemini)
+
+        with mock.patch("urllib.request.urlopen", side_effect=urlopen):
+            resp = judge.call("문맥", {"q0": {"type": "choice"}})
+        self.assertEqual(resp["model"], "gemini_decision")
+        self.assertEqual(resp["usage"]["input_tokens"], 70)
+        self.assertEqual(json.loads(self.sent.data)["input"], "문맥")
+        self.assertEqual(self.sent.get_header("X-goog-api-key"), "test-key")
+
+    def test_all_fail_goes_to_hr_review(self):
+        m = {"mention_id": "V001:1:role:0", "type": "ROLE", "raw": "테스트 담당", "key": "테스트담당",
+             "attrs": {}, "context": {}}
+        with mock.patch.object(judge, "resolve", return_value={"decision": None, "candidates": [("R01", 0.5)]}), \
+             mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("down")):
+            results, _ = judge.judge_row([m])
+        self.assertEqual(results[0]["decision"], "HR_REVIEW:UNDECIDABLE")
+        self.assertEqual(results[0]["by"], "error")
 
 
 if __name__ == "__main__":

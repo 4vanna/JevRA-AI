@@ -38,7 +38,12 @@ python src/preprocess/run.py 폼입력.json --out out              # 직접 입�
 ```bash
 python eval/candidates.py               # 호출 전 규칙 정확도·후보 적중률 (정답지 대조)
 python eval/judge.py --target 100       # Jev 판정 소량 시험 (API 호출, .env의 TYPESAFE_API_KEY 필요)
+python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
 ```
+
+- 응답은 `out/cache/judge/`에 저장되어, 같은 질문은 다시 호출하지 않습니다 (다시 돌리면 비용 0).
+- Jev 호출이 실패하면 `config/models.yml`의 `fallback`(Gemini Decision)으로 교체 호출하고, 그래도 실패하면 HR 검토로 넘깁니다.
+- Gemini 무료 등급 키는 보낸 내용이 Google 학습에 쓰이므로 가상 프로필에만 씁니다. 실제 구성원 프로필은 유료 등급 키로만 보냅니다.
 
 ## API 서버 실행
 
