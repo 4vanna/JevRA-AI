@@ -1,0 +1,141 @@
+"""프로필 하나 → 정규화 결과까지 한 번에 (LangGraph)
+
+    parse → preprocess → judge ──(재질의 구간 있음)──→ retry → output
+                                └─(없음)───────────────────────↗
+
+    parse      1단계: MD 파싱 (폼 JSON이면 load_parsed)
+    preprocess 2단계: 정리값·비교용 키·mention, 행별 인접 행 문맥
+    judge      3단계: 별칭 → 호출 전 규칙 → 후보 → Jev 판정 (행 단위, judge_row)
+    retry      4단계: 확신도 중간 구간을 상위 후보로 좁혀 재질의 (decide.retry)
+    output     5단계: 자동 반영·EXCLUDED·HR 분기 + 표준 ID 매핑 (decide.output) — 형식은 docs/normalize_output.md
+
+사용법 (저장소 루트에서):
+    python src/pipeline.py data/generated/V072.md --out out    # → out/parsed, out/preprocessed, out/normalized
+    python src/pipeline.py 폼입력.json --out out
+"""
+from __future__ import annotations
+
+import collections
+import concurrent.futures
+import os
+import sys
+from typing import TypedDict
+
+from langgraph.graph import END, START, StateGraph
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(HERE, "preprocess"), os.path.join(HERE, "normalize")]
+import decide  # noqa: E402
+from judge import judge_row, neighbors  # noqa: E402
+from parser import load_parsed, parse_profile  # noqa: E402
+from preprocess import preprocess_profile  # noqa: E402
+
+WORKERS = 8         # 행 단위 Jev 요청 동시 수
+
+
+class State(TypedDict, total=False):
+    path: str               # 입력: MD 경로
+    form: dict              # 입력: 폼 JSON (파싱 후 모양) — path 대신
+    use_alias: bool         # 평가에서는 False (외운 답 방지)
+    parsed: object
+    pre: dict
+    rows: dict              # row_id → mentions
+    near: dict              # row_id → 인접 행 프로젝트명
+    results: dict           # row_id → 판정 결과
+    again: dict             # mention_id → 재질의 답
+    usage: dict
+    output: dict
+
+
+def _map(fn, items):
+    with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
+        return list(pool.map(fn, items))
+
+
+def parse(s: State) -> State:
+    return {"parsed": load_parsed(s["form"]) if s.get("form") else parse_profile(s["path"])}
+
+
+def preprocess(s: State) -> State:
+    pre = preprocess_profile(s["parsed"])
+    rows = collections.defaultdict(list)
+    for m in pre["mentions"]:
+        rows[m["row_id"]].append(m)
+    return {"pre": pre, "rows": dict(rows), "near": {r: neighbors(pre["mentions"], r) for r in rows}}
+
+
+def judge(s: State) -> State:
+    rids = list(s["rows"])
+    done = _map(lambda r: judge_row(s["rows"][r], s["near"][r], s.get("use_alias", True)), rids)
+    usage = collections.Counter()
+    for _, u in done:
+        usage.update(u)
+    return {"results": {r: res for r, (res, _) in zip(rids, done)}, "usage": dict(usage)}
+
+
+def has_retry(s: State) -> str:
+    return "retry" if any(decide.route(r) == "RETRY" for rs in s["results"].values() for r in rs) else "output"
+
+
+def retry(s: State) -> State:
+    rids = [r for r, rs in s["results"].items() if any(decide.route(x) == "RETRY" for x in rs)]
+    again = {}
+    for a in _map(lambda r: decide.retry(s["rows"][r], s["results"][r], s["near"][r]), rids):
+        again.update(a)
+    return {"again": again}
+
+
+def output(s: State) -> State:
+    again = s.get("again") or {}
+    out = []
+    for rid, ms in s["rows"].items():
+        by_id = {m["mention_id"]: m for m in ms}
+        out += [decide.output(by_id[r["mention_id"]], r, again.get(r["mention_id"])) for r in s["results"][rid]]
+    pre = s["pre"]
+    return {"output": {"file_id": pre["file_id"], "member_id": pre.get("member_id"),
+                       "summary": dict(collections.Counter(o["status"] for o in out)), "mentions": out}}
+
+
+def build():
+    g = StateGraph(State)
+    for name, fn in [("parse", parse), ("preprocess", preprocess), ("judge", judge), ("retry", retry), ("output", output)]:
+        g.add_node(name, fn)
+    g.add_edge(START, "parse")
+    g.add_edge("parse", "preprocess")
+    g.add_edge("preprocess", "judge")
+    g.add_conditional_edges("judge", has_retry, {"retry": "retry", "output": "output"})
+    g.add_edge("retry", "output")
+    g.add_edge("output", END)
+    return g.compile()
+
+
+GRAPH = build()
+
+
+def run(path: str | None = None, form: dict | None = None, use_alias: bool = True) -> State:
+    """프로필 하나 → 최종 State (parsed·pre·output 포함)"""
+    return GRAPH.invoke({"path": path, "form": form, "use_alias": use_alias})
+
+
+if __name__ == "__main__":
+    import argparse
+    import dataclasses
+    import json
+
+    from run import save_json
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("files", nargs="+", help="프로필 MD 또는 폼 JSON")
+    ap.add_argument("--out", default="out")
+    args = ap.parse_args()
+    for path in args.files:
+        if path.endswith(".json"):
+            with open(path, encoding="utf-8") as f:
+                s = run(form=json.load(f))
+        else:
+            s = run(path)
+        fid = s["pre"]["file_id"]
+        save_json(dataclasses.asdict(s["parsed"]), os.path.join(args.out, "parsed"), fid)
+        save_json(s["pre"], os.path.join(args.out, "preprocessed"), fid)
+        dst = save_json(s["output"], os.path.join(args.out, "normalized"), fid)
+        print(dst, s["output"]["summary"])
