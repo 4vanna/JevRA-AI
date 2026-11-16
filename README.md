@@ -64,6 +64,7 @@ python -m unittest discover tests       # 단위 테스트 (네트워크 없이)
 python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
 ```
 
+- `data/test/`(시험용 프로필·정답지)는 최종 평가 1회용입니다. 개발 중에는 돌리지 않습니다. 생성 방법은 `generator/생성기준.md` 「시험용 데이터」.
 - 응답은 `out/cache/judge/`에 저장되어, 같은 질문은 다시 호출하지 않습니다 (다시 돌리면 비용 0).
 - Jev 호출이 실패하면 `config/models.yml`의 `fallback`(Gemini Decision)으로 교체 호출하고, 그래도 실패하면 HR 검토로 넘깁니다.
 - 판정 순서: HR 별칭 → 호출 전 규칙 → 모델 별칭 → Jev. 별칭은 `out/alias/aliases.jsonl`에 쌓입니다 (모델 판정은 그 모델의 자동 확정 기준값 `thresholds.auto` 이상만). `eval/judge.py`는 외운 답을 막으려고 기본으로 별칭을 끄며, `--alias`로 켭니다.
