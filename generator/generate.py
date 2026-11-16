@@ -3,7 +3,12 @@
 재생성 (저장소 루트에서):
     python generator/generate.py --count 200 --out data/generated --gold data/gold/gold_normalize.jsonl
 
-- 난수는 variant_rules.yml의 meta.seed로 고정한다. 입력 파일과 --count가 같으면 결과도 같다.
+시험용 (다른 seed·ID 접두어 T·비공개 별칭 추가, 개발용 정답지에 없던 표기는 unseen: true):
+    python generator/generate.py --count 100 --seed 20261117 --prefix T \
+        --seeds generator/variant_seeds.yml generator/private/variant_seeds_test.yml \
+        --out data/test/profiles --gold data/test/gold_test.jsonl --known-gold data/gold/gold_normalize.jsonl
+
+- 난수는 variant_rules.yml의 meta.seed로 고정한다 (--seed로 바꿈). 입력 파일과 --count가 같으면 결과도 같다.
 - 정답지는 생성한 프로필을 src/preprocess로 다시 처리해 mention_id마다 정답 ID·적용 규칙·난이도를 붙인다.
   전처리가 mention으로 만들지 않는 조각(직책만 있는 칸)은 mention_id 없이 남긴다.
 - 생성 기준은 Confluence 「데이터 정리」 페이지와 generator/생성기준.md를 따른다.
@@ -91,7 +96,7 @@ def validate_seeds(seeds: dict, std: dict, rules: dict) -> None:
         if etype == "skill" and vendors.get(key, sid) != sid:
             errors.append(f"skill {sid} '{alias}': 공급사 {vendors[key]} 이름과 겹침")
     if errors:
-        raise SystemExit("variant_seeds.yml 검증 실패:\n  " + "\n  ".join(errors))
+        raise SystemExit("별칭 파일(--seeds) 검증 실패:\n  " + "\n  ".join(errors))
 
 
 # ---------------------------------------------------------------------------
@@ -1132,9 +1137,10 @@ def summarize(people: list[Person], shared: set[str], solo: set[str], top_client
     print("  규칙 적용 상위: " + ", ".join(f"{k} {v}" for k, v in by_rule.most_common(12)))
 
 
-def build_gold(out_dir: str, file_ids: list[str], trace: list[dict], path: str) -> None:
+def build_gold(out_dir: str, file_ids: list[str], trace: list[dict], path: str, known: set | None = None) -> None:
     """생성 기록을 전처리 mention에 맞춘다. 같은 칸에서 비교용 키가 같은 조각끼리 잇는다
-    (전처리의 중복 제거·같은 역할 합치기로 생성 조각 여러 개가 mention 하나가 될 수 있다)."""
+    (전처리의 중복 제거·같은 역할 합치기로 생성 조각 여러 개가 mention 하나가 될 수 있다).
+    known: 기준 정답지의 (field, 비교용 키) 집합. 주면 레코드마다 처음 보는 표기인지(unseen)를 붙인다."""
     by_cell = collections.defaultdict(list)
     for t in trace:
         by_cell[(t["file_id"], t["line"], t["field"])].append(t)
@@ -1162,6 +1168,11 @@ def build_gold(out_dir: str, file_ids: list[str], trace: list[dict], path: str) 
     for t in unmatched:
         records.append({"mention_id": None, "file_id": t["file_id"], "line": t["line"], "field": t["field"],
                         "raw": t["raw"], "gold": t["gold"], "rules": t["rules"], "level": t["level"]})
+    if known is not None:
+        for r in records:
+            r["unseen"] = (r["field"], make_key(r["raw"])) not in known
+        n = sum(r["unseen"] for r in records)
+        print(f"처음 보는 표기 (기준 정답지에 없음): {n}/{len(records)}건")
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         for r in records:
@@ -1177,18 +1188,29 @@ def main() -> None:
     ap.add_argument("--count", type=int, default=200, help="구성원 수")
     ap.add_argument("--out", default=os.path.join(ROOT, "data", "generated"))
     ap.add_argument("--gold", default=os.path.join(ROOT, "data", "gold", "gold_normalize.jsonl"))
+    ap.add_argument("--seed", type=int, help="난수 seed (기본: variant_rules.yml의 meta.seed)")
+    ap.add_argument("--prefix", default="V", help="파일 ID 접두어 (시험용 T → T001.md)")
+    ap.add_argument("--seeds", nargs="+", default=[os.path.join(ROOT, "generator", "variant_seeds.yml")],
+                    help="별칭 파일들 (합쳐서 검증). 시험용은 개발용 + 비공개 시험용")
+    ap.add_argument("--known-gold", help="이 정답지에 없던 표기를 unseen: true로 표시 (시험용: 개발용 정답지)")
     args = ap.parse_args()
 
     std = load_yaml("config", "standard.yml")
     rules = load_yaml("generator", "variant_rules.yml")
-    seeds = load_yaml("generator", "variant_seeds.yml")
+    seeds = {"schema_version": 1, "aliases": []}
+    for path in args.seeds:
+        with open(path, encoding="utf-8") as f:
+            part = yaml.safe_load(f)
+        if part.get("schema_version") != 1:
+            raise SystemExit(f"{path}: schema_version이 1이 아님")
+        seeds["aliases"] += part.get("aliases") or []
     validate_seeds(seeds, std, rules)
     for sec in ("client", "project", "skill", "role", "certification", "cert_issuer", "row"):
         for r in rules[sec]:
             if r.get("level"):
                 RULE_LEVEL[r["id"]] = r["level"]
 
-    rng = Random(rules["meta"]["seed"])
+    rng = Random(rules["meta"]["seed"] if args.seed is None else args.seed)
     idx = build_index(std)
     variants = Variants(rng, std, rules, seeds)
 
@@ -1197,7 +1219,7 @@ def main() -> None:
     seeded_projects = {a["standard_id"] for a in seeds["aliases"] if a["entity_type"] == "project"}
 
     width = max(3, len(str(args.count)))
-    people = [Person(f"V{i:0{width}d}", _clamp(rng.lognormvariate(math.log(13), 0.857), 3, 200))
+    people = [Person(f"{args.prefix}{i:0{width}d}", _clamp(rng.lognormvariate(math.log(13), 0.857), 3, 200))
               for i in range(1, args.count + 1)]
     shared, solo = assign_projects(rng, std, people, top_clients, seeded_projects, variants.final_client)
 
@@ -1212,7 +1234,11 @@ def main() -> None:
         trace_all.extend(trace)
 
     summarize(people, shared, solo, top_clients, trace_all, stats)
-    build_gold(args.out, [p.pid for p in people], trace_all, args.gold)
+    known = None
+    if args.known_gold:
+        with open(args.known_gold, encoding="utf-8") as f:
+            known = {(g["field"], make_key(g["raw"])) for g in map(json.loads, f)}
+    build_gold(args.out, [p.pid for p in people], trace_all, args.gold, known)
     print(f"→ {args.out}, {args.gold}")
 
 
