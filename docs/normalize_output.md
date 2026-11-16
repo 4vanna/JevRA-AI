@@ -1,0 +1,76 @@
+# 정규화 결과 형식
+
+`src/normalize/decide.py`가 프로필 하나마다 만드는 결과입니다. 전처리 결과(`out/preprocessed/<파일ID>.json`)를 넣으면 `out/normalized/<파일ID>.json`이 나옵니다.
+
+```bash
+python src/normalize/decide.py out/preprocessed/V072.json --out out/normalized
+```
+
+## 분기
+
+| 상태 | 조건 | BE 처리 |
+|---|---|---|
+| `AUTO` | 규칙 판정, 또는 확신도 ≥ 자동 기준값(0.8) | `standard_id`로 바로 연결 |
+| `AUTO` (`by: *-retry`) | 확신도 0.5~0.8 → 상위 후보 3개로 좁혀 다시 물어 0.8 이상 | 위와 같음 |
+| `EXCLUDED` | 그 칸의 대상이 아님 (예: 기술 칸의 "사업지원") | 연결하지 않음, 검토 불필요 |
+| `HR` | 재질의 후에도 0.8 미만, 확신도 0.5 미만, HR 라벨, 호출 실패 | HR 검토 목록에 올림 |
+
+기준값은 `config/models.yml`의 `thresholds`입니다.
+
+## 프로필 단위
+
+```json
+{
+  "file_id": "V072",
+  "member_id": "V072",
+  "summary": {"AUTO": 82, "HR": 13, "EXCLUDED": 1},
+  "mentions": [ ... ]
+}
+```
+
+## mention 단위
+
+| 필드 | 설명 |
+|---|---|
+| `mention_id` | 원문 위치 `파일ID:줄:칸:순번` (전처리 mention과 같은 값) |
+| `row_id` | 원문 행 `파일ID:줄` (같은 행의 프로젝트·고객사·역할·기술을 묶는 키) |
+| `type` | `PROJECT` `CLIENT` `ROLE` `SKILL` `CERT_NAME` `CERT_ISSUER` |
+| `source_field` | 원문 칸 (`project` `client` `role` `skills` `cert_name` `cert_issuer`) |
+| `raw` | 원문 표기 |
+| `status` | `AUTO` / `EXCLUDED` / `HR` |
+| `standard_id`, `standard_name` | `AUTO`일 때만 값, 나머지는 `null` |
+| `hr_reason` | `HR`일 때만: `NEW`(표준에 없음) `UNDECIDABLE`(하나로 못 고름) `LOW_CONFIDENCE`(확신도 부족) `ERROR`(호출 실패) |
+| `suggestions` | `HR`이고 확신도 0.5 이상일 때 후보 제안 `[{standard_id, name, probability}]` (확률 0.1 이상만) |
+| `confidence` | 확신도 0~1 (규칙은 1.0) |
+| `by` | `rule` / `jev` / `jev-retry` / `error` |
+| `reason` | 판정 근거 (사람이 읽는 문장) |
+
+## 예시
+
+```json
+{"mention_id": "V072:76:client:0", "row_id": "V072:76", "type": "CLIENT", "source_field": "client",
+ "raw": "철도공", "status": "AUTO", "standard_id": "C18", "standard_name": "한국철도공사",
+ "hr_reason": null, "suggestions": [], "confidence": 0.99, "by": "jev",
+ "reason": "한국철도공사 선택 (확률 0.99, 2순위 HR_REVIEW:NEW 0.01)"}
+
+{"mention_id": "V072:76:project:0", "row_id": "V072:76", "type": "PROJECT", "source_field": "project",
+ "raw": "한국철도공사 '24년 실적 정산 데이터 전환 2차 구축", "status": "HR", "standard_id": null, "standard_name": null,
+ "hr_reason": "LOW_CONFIDENCE",
+ "suggestions": [{"standard_id": "P2357", "name": "한국철도공사 2024년 실적 정산 데이터 전환 2차 구축", "probability": 0.55}],
+ "confidence": 0.51, "by": "jev", "reason": "... / 재질의 HR_REVIEW:UNDECIDABLE 0.32"}
+
+{"mention_id": "V072:91:skills:0", "row_id": "V072:91", "type": "SKILL", "source_field": "skills",
+ "raw": "사업지원", "status": "EXCLUDED", "standard_id": null, "standard_name": null,
+ "hr_reason": null, "suggestions": [], "confidence": 1.0, "by": "jev", "reason": "EXCLUDED 선택 (확률 1.00)"}
+```
+
+## 개발용 가상 200건 결과 (#46)
+
+| | 건수 |
+|---|---|
+| AUTO | 21,742 (86.1%) |
+| EXCLUDED | 174 (0.7%) |
+| HR | 3,327 (13.2%) — LOW_CONFIDENCE 2,251, NEW 858, UNDECIDABLE 218 |
+
+- 자동 처리(AUTO + EXCLUDED) 정밀도 100.0%, 위험 오류 5건 (4건은 정답지 의심)
+- 재질의로 자동 반영 7건, 모두 정답

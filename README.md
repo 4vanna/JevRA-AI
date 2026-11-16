@@ -33,6 +33,18 @@ python src/preprocess/run.py 폼입력.json --out out              # 직접 입�
          → out/preprocessed/<파일ID>.json  2차: 전처리 (정리값·비교용 키·mention)
 ```
 
+## 정규화 실행
+
+```bash
+python src/normalize/decide.py out/preprocessed/V072.json --out out/normalized   # Jev 호출 (.env 필요)
+```
+
+```text
+out/preprocessed/<파일ID>.json → out/normalized/<파일ID>.json   규칙·Jev 판정 → 자동 반영 / 재질의 / HR 검토
+```
+
+결과 형식과 분기 기준은 [docs/normalize_output.md](docs/normalize_output.md)에 있습니다.
+
 ## 정규화 평가
 
 ```bash
@@ -40,6 +52,8 @@ python eval/candidates.py               # 호출 전 규칙 정확도·후보 �
 python eval/judge.py --target 100       # Jev 판정 소량 시험 (API 호출, .env의 TYPESAFE_API_KEY 필요)
 python eval/judge.py --all --model jev  # 개발용 전체 평가: 기준값별 자동화율·자동 정밀도·위험 오류 (약 $1.2)
 python eval/judge.py --report out/judge/all.jsonl   # 저장된 결과로 다시 집계 (호출 X)
+python eval/decide.py                   # 분기 평가: 상태별 건수·자동 처리 정밀도·재질의 효과·HR 사유
+python -m unittest discover tests       # 단위 테스트 (네트워크 없이)
 python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
 ```
 
@@ -85,7 +99,8 @@ JevRA-AI/
 ├─ Dockerfile                 # API 서버 이미지 빌드·실행 설정
 ├─ .dockerignore              # Docker 빌드 제외 파일
 ├─ docs/
-│  └─ normalization_policy.md # 정규화 기준
+│  ├─ normalization_policy.md # 정규화 기준
+│  └─ normalize_output.md     # 정규화 결과 형식 (BE 공유용)
 ├─ config/                    # 시스템이 읽는 것
 │  ├─ standard.yml            # 표준 목록
 │  ├─ entity_types.yml        # Jev 판정 설정: 무엇을 물을지 (유형별 후보·문맥·기준)
@@ -102,10 +117,13 @@ JevRA-AI/
 │  │  └─ run.py               # 실행 진입점
 │  └─ normalize/
 │     ├─ candidates.py        # Jev 호출 전 규칙·후보 찾기
-│     └─ judge.py             # Jev 판정 호출 (행 단위 요청, 기술은 종류 → 기술 2단계)
+│     ├─ judge.py             # Jev 판정 호출 (행 단위 요청, 기술은 종류 → 기술 2단계)
+│     └─ decide.py            # 판정 후 분기 (자동 반영·재질의·HR) + 결과 출력
 ├─ eval/                      # 정답지 대조 평가 (시스템은 안 읽음)
 │  ├─ candidates.py           # 규칙 정확도·후보 적중률
-│  └─ judge.py                # Jev 판정 소량 시험 (정답률·확신도 구간·토큰)
+│  ├─ judge.py                # Jev 판정 평가 (기준값별 자동화율·위험 오류)
+│  └─ decide.py               # 분기 평가 (상태별 정밀도·재질의 효과)
+├─ tests/                     # 단위 테스트 (Jev 클라이언트, 분기)
 └─ data/
    ├─ generated/              # 가상 프로필 V001.md ~ V200.md
    └─ gold/                   # 정답지 gold_normalize.jsonl
