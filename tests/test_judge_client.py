@@ -14,6 +14,7 @@ from unittest import mock
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
 sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
+import alias  # noqa: E402
 import judge  # noqa: E402
 
 ANSWER = {"answers": {"q0": {"choice": "R01", "probabilities": {"R01": 0.9, "R02": 0.1}, "confidence": 0.9}},
@@ -24,16 +25,23 @@ def ok(body=ANSWER):
     return mock.MagicMock(__enter__=lambda s: io.BytesIO(json.dumps(body).encode()), __exit__=lambda *a: False)
 
 
-class JudgeClientTest(unittest.TestCase):
+class Base(unittest.TestCase):
+    """임시 캐시·별칭 파일, 가짜 키, sleep 없음"""
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        alias._table.cache_clear()
+        self.addCleanup(alias._table.cache_clear)
         for p in (mock.patch.object(judge, "CACHE_DIR", tmp.name),
+                  mock.patch.object(alias, "ALIAS_PATH", os.path.join(tmp.name, "aliases.jsonl")),
                   mock.patch.object(judge, "api_key", lambda *a: "test-key"),
                   mock.patch("time.sleep")):
             p.start()
             self.addCleanup(p.stop)
 
+
+
+class JudgeClientTest(Base):
     def test_cache_hit_skips_api(self):
         with mock.patch("urllib.request.urlopen", return_value=ok()) as urlopen:
             first = judge.call("문맥", {"q0": {"type": "choice"}})
@@ -67,6 +75,59 @@ class JudgeClientTest(unittest.TestCase):
             results, _ = judge.judge_row([m])
         self.assertEqual(results[0]["decision"], "HR_REVIEW:UNDECIDABLE")
         self.assertEqual(results[0]["by"], "error")
+
+
+def mention(kind="ROLE", key="테스트담당", start="2024-01", clients=(), mid="V001:1:x:0"):
+    return {"mention_id": mid, "type": kind, "raw": key, "key": key, "attrs": {},
+            "context": {"start": start, "clients": list(clients)}}
+
+
+def answer(choice, confidence):
+    return {"answers": {"q0": {"choice": choice, "probabilities": {choice: confidence}, "confidence": confidence}},
+            "usage": {"input_tokens": 100, "output_tokens": 0}}
+
+
+NO_RULE = {"decision": None, "candidates": [("R01", 0.5)]}
+
+
+class AliasTest(Base):
+    def test_reuse_without_api(self):
+        with mock.patch.object(judge, "resolve", return_value=NO_RULE), \
+             mock.patch("urllib.request.urlopen", return_value=ok(answer("R01", 0.95))) as urlopen:
+            judge.judge_row([mention(start="2024-01")])
+            # 다른 행(문맥 state가 달라 캐시 미적중)이어도 같은 표기면 별칭으로 끝난다
+            results, _ = judge.judge_row([mention(start="2025-06", mid="V002:9:x:0")])
+        self.assertEqual(urlopen.call_count, 1)
+        self.assertEqual((results[0]["decision"], results[0]["by"]), ("R01", "alias"))
+
+    def test_low_confidence_not_saved(self):
+        with mock.patch.object(judge, "resolve", return_value=NO_RULE), \
+             mock.patch("urllib.request.urlopen", return_value=ok(answer("R01", 0.5))) as urlopen:
+            judge.judge_row([mention(start="2024-01")])
+            judge.judge_row([mention(start="2025-06")])
+        self.assertEqual(urlopen.call_count, 2)
+
+    def test_project_client_change_rejudges(self):
+        nr = {"decision": None, "candidates": [("P0001", 0.5)]}
+        with mock.patch.object(judge, "resolve", return_value=nr), \
+             mock.patch("urllib.request.urlopen", return_value=ok(answer("P0001", 0.95))) as urlopen:
+            judge.judge_row([mention("PROJECT", "차세대", clients=["SK"])])
+            results, _ = judge.judge_row([mention("PROJECT", "차세대", clients=["SK텔레콤"])])
+        self.assertEqual(urlopen.call_count, 2)
+        self.assertEqual(results[0]["by"], "jev")
+
+    def test_hr_beats_rule(self):
+        m = mention()
+        alias.save_hr(m, "R02")
+        with mock.patch.object(judge, "resolve", return_value={"decision": "R01", "rule": "키 일치", "candidates": []}):
+            results, _ = judge.judge_row([m])
+        self.assertEqual((results[0]["decision"], results[0]["by"]), ("R02", "alias"))
+
+    def test_off_for_eval(self):
+        alias.save_hr(mention(), "R02")
+        with mock.patch.object(judge, "resolve", return_value={"decision": "R01", "rule": "키 일치", "candidates": []}):
+            results, _ = judge.judge_row([mention()], use_alias=False)
+        self.assertEqual(results[0]["by"], "rule")
 
 
 if __name__ == "__main__":
