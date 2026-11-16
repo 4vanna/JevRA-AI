@@ -489,8 +489,9 @@ SKILL_VERSION = r"\s+v?(\d+(?:\.\d+)*[a-z]?)$"     # Java 8, Oracle 19c, Python 
 
 
 def preprocess_skill(raw: str) -> dict:
-    """버전은 키에서만 뗀다 (버전은 DB 저장 X)."""
+    """끝의 `등`(`Java 등`, `C/java등`)은 지운다. 버전은 키에서만 뗀다 (버전은 DB 저장 X)."""
     item = base_item(raw)
+    item["clean"] = re.sub(r"\s*등$", "", item["clean"])
     m = re.search(SKILL_VERSION, item["clean"], flags=re.I)
     name = item["clean"][: m.start()].strip() if m else item["clean"]
     item.update({"name": name, "key": make_key(name)})
@@ -507,7 +508,7 @@ def preprocess_skills(raw: str | list) -> list[dict]:
     parts = []
     for line in split_lines(raw):
         parts += [show_separators(p).strip() for p in re.split(SKILL_SEPARATORS, hide_separators(line, keep))]
-    return dedupe([preprocess_skill(p) for p in parts if not is_placeholder(p)])
+    return dedupe([s for p in parts if not is_placeholder(p) and (s := preprocess_skill(p))["key"]])
 
 
 # 기간 -------------------------------------------------------------------

@@ -110,12 +110,22 @@ def client_names() -> list[tuple[str, str]]:
     return sorted((k, i) for k, i in names if len(k) >= 2)
 
 
+@functools.lru_cache(maxsize=None)
+def _name_pattern(key: str) -> re.Pattern:
+    """키 글자 사이 공백 허용 (`sk hynix` = `skhynix`), 영문으로 시작·끝나면 앞뒤에 영문이 붙으면 안 된다."""
+    body = " ?".join(map(re.escape, key))
+    head = r"(?<![a-z])" if key[0].isascii() and key[0].isalpha() else ""
+    tail = r"(?![a-z])" if key[-1].isascii() and key[-1].isalpha() else ""
+    return re.compile(head + body + tail)
+
+
 def clients_in_name(project: str | None) -> set[str]:
-    """프로젝트명에 들어 있는 고객사 ID. 겹치면 긴 이름만 (`SK텔레콤` 안의 `SK`는 버림)."""
+    """프로젝트명에 들어 있는 고객사 ID. 겹치면 긴 이름만 (`SK텔레콤` 안의 `SK`는 버림).
+    영문 끝은 단어 경계를 본다: `SKHy`·`SKP` 속 `SK`는 SK가 아니다. (`SK ERP`·`SK텔레콤`은 SK)"""
     if not project:
         return set()
-    text = make_key(project)
-    spans = [(m.start(), m.start() + len(k), i) for k, i in client_names() for m in re.finditer(re.escape(k), text)]
+    text = " ".join(make_key(w) for w in re.split(r"[\s_]+", project))   # 단어 사이 공백은 남겨 경계로 쓴다
+    spans = [(m.start(), m.end(), i) for k, i in client_names() for m in re.finditer(_name_pattern(k), text)]
     keep = [s for s in spans if not any(o[0] <= s[0] and s[1] <= o[1] and (o[1] - o[0]) > (s[1] - s[0]) for o in spans)]
     return {i for _, _, i in keep}
 
