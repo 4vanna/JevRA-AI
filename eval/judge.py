@@ -1,16 +1,26 @@
-"""Jev 판정 소량 시험 (정답지 대조)
+"""Jev 판정 평가 (정답지 대조) — 개발용 가상 프로필 전용. 시험용 데이터에는 쓰지 않는다.
 
 사용법 (저장소 루트에서):
-    python eval/judge.py --target 100            # Jev 판정 mention이 100건 이상 될 때까지 행을 무작위로 뽑는다
-    python eval/judge.py --target 100 --seed 7   # 다른 표본
-    python eval/judge.py --target 100 --model gemini_decision   # 이 모델만으로 (fallback 끔)
+    python eval/judge.py --target 100                    # 소량: Jev 판정 mention이 100건 이상 될 때까지 행을 무작위로 뽑는다
+    python eval/judge.py --all --model jev               # 전체 평가 (fallback 끔: 모델 하나의 실력만 본다)
+    python eval/judge.py --report out/judge/all.jsonl    # 저장된 결과로 다시 집계만 (호출 X)
+
+    # 추가 실험
+    python eval/judge.py --target 50 --seed 3 --no-cache --name repeat1   # 재현성: 같은 표본 두 번
+    python eval/judge.py --target 50 --seed 3 --no-cache --name repeat2
+    python eval/judge.py --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
+    python eval/judge.py --target 300 --seed 5 --no-context --name nocontext   # 행 문맥(state) 빼기
+    python eval/judge.py --target 100 --model gemini_decision                 # 다른 모델만으로
+    python eval/judge.py --target 1000 --seed 21 --model jev --version jev-preview --name preview   # 버전 비교
 
 출력
-    유형별 정답률 (Jev 판정만 / 규칙 포함), 확신도 구간별 정답률, 토큰·비용, 틀린 예시
-    out/judge/<seed>.jsonl : mention별 판정 결과 + 정답 (다시 보기용)
+    유형별 정답률, 확신도 구간별 정답률, 기준값별 자동화율·자동 확정 정밀도·위험한 오류,
+    난이도·변형 규칙별 정답률, 토큰·비용, 틀린 예시
+    out/judge/<name>.jsonl : mention별 판정 결과 + 정답 (--report로 다시 집계)
 """
 import argparse
 import collections
+import concurrent.futures
 import glob
 import json
 import os
@@ -22,98 +32,233 @@ sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
 sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
 from candidates import resolve  # noqa: E402
 import judge  # noqa: E402
-from judge import judge_row  # noqa: E402
 from parser import parse_profile  # noqa: E402
 from preprocess import preprocess_profile  # noqa: E402
 
-BINS = [(0.9, 1.01), (0.8, 0.9), (0.6, 0.8), (0.0, 0.6)]
+HR = ("HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
+BINS = [(0.9, 1.01), (0.8, 0.9), (0.7, 0.8), (0.6, 0.7), (0.5, 0.6), (0.0, 0.5)]
+# 보기 언어 실험 (--ko-fields): 보기 설명의 칸 이름을 한국어로만
+KO_FIELDS = {"legal_name": "법인명", "english_abbreviation": "영문 약칭", "group_name": "그룹", "business_type": "사업 유형",
+             "stage": "단계", "project_year": "연도", "contract_start": "계약 시작", "contract_end": "계약 종료",
+             "domain_id": "도메인", "kind": "종류", "vendor_skill_id": "벤더 기술", "owner_client_id": "소유 고객사",
+             "cert_type_id": "자격 구분", "issuer_id": "발급기관"}
+THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.99]
 
 
 def pct(a: int, b: int) -> str:
     return f"{a / b:6.1%}" if b else "     -"
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--target", type=int, default=100, help="Jev로 판정할 mention 수 (대략)")
-    ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--profiles", default=os.path.join(ROOT, "data", "generated", "*.md"))
-    ap.add_argument("--gold", default=os.path.join(ROOT, "data", "gold", "gold_normalize.jsonl"))
-    ap.add_argument("--show-wrong", type=int, default=15)
-    ap.add_argument("--model", help="models.yml의 모델 키. 지정하면 그 모델만 쓴다 (fallback 끔)")
-    args = ap.parse_args()
-    if args.model:
-        judge.models().update(default=args.model, fallback=None)
+# ---------------------------------------------------------------------------
+# 판정 실행
+# ---------------------------------------------------------------------------
 
-    with open(args.gold, encoding="utf-8") as f:
-        gold = {g["mention_id"]: g for g in map(json.loads, f) if g["mention_id"]}
-
+def load_rows(profiles: str, gold: dict) -> dict:
     rows = collections.defaultdict(list)
-    for path in sorted(glob.glob(args.profiles)):
+    for path in sorted(glob.glob(profiles)):
         for m in preprocess_profile(parse_profile(path))["mentions"]:
             if m["mention_id"] in gold:
                 rows[m["row_id"]].append(m)
+    return rows
+
+
+def pick(rows: dict, target: int | None, seed: int) -> list[str]:
+    """target 없으면 전체 행 (규칙만으로 끝나는 행 포함: 자동화율 분모). 있으면 Jev로 갈 행을 무작위로."""
+    if target is None:
+        return list(rows)
     order = list(rows)
-    random.Random(args.seed).shuffle(order)
-
-    picked, jev_n = [], 0
-    for rid in order:                      # Jev로 갈 mention이 있는 행만, 목표 수가 찰 때까지
-        n = sum(resolve(m)["decision"] is None for m in rows[rid])
-        if n:
+    random.Random(seed).shuffle(order)
+    picked, n = [], 0
+    for rid in order:
+        k = sum(resolve(m)["decision"] is None for m in rows[rid])
+        if k:
             picked.append(rid)
-            jev_n += n
-        if jev_n >= args.target:
+            n += k
+        if n >= target:
             break
+    return picked
 
-    os.makedirs(os.path.join(ROOT, "out", "judge"), exist_ok=True)
-    out_path = os.path.join(ROOT, "out", "judge", f"{args.seed}.jsonl")
-    s, bins, usage, wrong = collections.defaultdict(collections.Counter), collections.Counter(), collections.Counter(), []
-    by_model = collections.Counter()
-    with open(out_path, "w", encoding="utf-8") as out:
-        for i, rid in enumerate(picked, 1):
-            ms = {m["mention_id"]: m for m in rows[rid]}
-            results, u = judge_row(rows[rid])
+
+def run(rows: dict, picked: list[str], gold: dict, out_path: str, workers: int) -> tuple[list[dict], collections.Counter]:
+    records, usage = [], collections.Counter()
+    with open(out_path, "w", encoding="utf-8") as out, \
+            concurrent.futures.ThreadPoolExecutor(workers) as pool:
+        for i, (rid, (results, u)) in enumerate(zip(picked, pool.map(lambda r: judge.judge_row(rows[r]), picked)), 1):
             usage.update(u)
+            ms = {m["mention_id"]: m for m in rows[rid]}
             for r in results:
                 m, g = ms[r["mention_id"]], gold[r["mention_id"]]
-                ok = r["decision"] == g["gold"]
-                st = s[m["type"]]
-                by = r["by"] if r["by"] in ("rule", "error") else "jev"     # 모델 판정은 모델 이름과 무관하게 한 칸
-                by_model[r["by"]] += 1
-                st[by] += 1
-                st[f"{by} 정답"] += ok
-                if by == "jev":
-                    lo = next(b for b in BINS if b[0] <= r["confidence"] < b[1])
-                    bins[(lo, "n")] += 1
-                    bins[(lo, "ok")] += ok
-                    if not ok:
-                        wrong.append((m["type"], m["raw"], r["decision"], g["gold"], round(r["confidence"], 2), g["rules"]))
-                out.write(json.dumps({**r, "type": m["type"], "raw": m["raw"], "gold": g["gold"],
-                                      "rules": g["rules"], "level": g["level"]}, ensure_ascii=False) + "\n")
+                rec = {**r, "type": m["type"], "raw": m["raw"], "gold": g["gold"], "rules": g["rules"], "level": g["level"]}
+                records.append(rec)
+                out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             print(f"\r{i}/{len(picked)}행", end="", flush=True)
     print()
+    return records, usage
 
+
+# ---------------------------------------------------------------------------
+# 집계
+# ---------------------------------------------------------------------------
+
+def route(r: dict, t: float) -> str:
+    """기준값 t에서 이 판정이 어디로 가는지: auto(자동 확정) / hr(사람 검토)"""
+    if r["by"] == "rule":
+        return "auto"
+    if r["by"] == "error" or r["decision"] in HR or r["confidence"] < t:
+        return "hr"
+    return "auto"
+
+
+def report(records: list[dict], show_wrong: int):
+    model = [r for r in records if r["by"] != "rule"]
+
+    # 1. 유형별
+    s = collections.defaultdict(collections.Counter)
+    for r in records:
+        by = "rule" if r["by"] == "rule" else "model"
+        s[r["type"]][by] += 1
+        s[r["type"]][f"{by} 정답"] += r["decision"] == r["gold"]
     total = collections.Counter()
-    print(f"{'유형':<12}{'모델':>6}{'모델정답':>9}{'규칙':>6}{'규칙정답':>9}{'전체정답':>9}")
+    print(f"{'유형':<12}{'모델':>6}{'모델정답':>9}{'규칙':>7}{'규칙정답':>9}{'전체정답':>9}")
     for t, st in list(s.items()) + [("합계", None)]:
         if st is None:
             st = total
         else:
             total.update(st)
-        print(f"{t:<12}{st['jev']:>6}{pct(st['jev 정답'], st['jev']):>9}{st['rule']:>6}{pct(st['rule 정답'], st['rule']):>9}"
-              f"{pct(st['jev 정답'] + st['rule 정답'], st['jev'] + st['rule']):>9}")
+        print(f"{t:<12}{st['model']:>6}{pct(st['model 정답'], st['model']):>9}{st['rule']:>7}{pct(st['rule 정답'], st['rule']):>9}"
+              f"{pct(st['model 정답'] + st['rule 정답'], st['model'] + st['rule']):>9}")
+    print("판정 주체:", dict(collections.Counter(r["by"] for r in records)))
 
-    print("\n판정 주체:", dict(by_model), f"(호출 실패 → HR 검토 {by_model['error']}건)")
+    # 2. 확신도 구간별 (모델 판정의 1순위가 맞는 비율 → review 기준값 근거)
     print("\n확신도 구간별 (모델 판정):")
-    for b in BINS:
-        print(f"  {b[0]:.1f} 이상 {min(b[1], 1.0):.1f} 미만: {bins[(b, 'n')]:>4}건, 정답 {pct(bins[(b, 'ok')], bins[(b, 'n')])}")
+    for lo, hi in BINS:
+        b = [r for r in model if r["by"] != "error" and lo <= r["confidence"] < hi]
+        print(f"  {lo:.1f} 이상 {min(hi, 1.0):.1f} 미만: {len(b):>5}건, 1순위 정답 {pct(sum(r['decision'] == r['gold'] for r in b), len(b))}")
+
+    # 3. 기준값별 (auto 기준값 근거). 위험한 오류 = 자동 확정했는데 틀림 (틀린 ID·틀린 EXCLUDED → 사람이 못 봄)
+    print("\n기준값별 (auto 이상 자동 확정, 미만·HR 라벨은 사람 검토):")
+    print(f"  {'기준':>5}{'자동화율':>9}{'자동정밀도':>10}{'위험오류':>8}{'|':>3}{'모델 자동':>9}{'모델정밀도':>10}{'HR건수':>8}{'HR 제안정답':>11}")
+    for t in THRESHOLDS:
+        auto = [r for r in records if route(r, t) == "auto"]
+        auto_m = [r for r in model if route(r, t) == "auto"]
+        hr = [r for r in model if route(r, t) == "hr" and r["gold"] not in HR]   # 사람이 고를 표준값이 있는 건
+        bad = sum(r["decision"] != r["gold"] for r in auto)
+        print(f"  {t:>5.2f}{pct(len(auto), len(records)):>9}{pct(len(auto) - bad, len(auto)):>10}{bad:>8}{'|':>3}"
+              f"{pct(len(auto_m), len(model)):>9}{pct(sum(r['decision'] == r['gold'] for r in auto_m), len(auto_m)):>10}"
+              f"{len(hr):>8}{pct(sum(r['decision'] == r['gold'] for r in hr), len(hr)):>11}")
+
+    # 4. 오류 종류 (기준값 없이 모델 답 그대로 쓸 때)
+    kinds = collections.Counter()
+    for r in model:
+        if r["decision"] == r["gold"]:
+            continue
+        if r["decision"] in HR or r["by"] == "error":
+            kinds["안전 (HR로 감)"] += 1
+        elif r["decision"] == "EXCLUDED":
+            kinds["위험 (틀린 EXCLUDED)"] += 1
+        else:
+            kinds["위험 (틀린 ID)"] += 1
+    print("\n모델 오답 종류 (기준값 적용 전):", dict(kinds))
+
+    # 5. 난이도·변형 규칙별 (모델 판정만)
+    lv, rl = collections.Counter(), collections.Counter()
+    for r in model:
+        ok = r["decision"] == r["gold"]
+        lv[(r["level"], "n")] += 1
+        lv[(r["level"], "ok")] += ok
+        for x in r["rules"] or ["(변형 없음)"]:
+            rl[(x, "n")] += 1
+            rl[(x, "ok")] += ok
+    print("\n난이도별 (모델 판정):", ", ".join(f"{k} {pct(lv[(k, 'ok')], lv[(k, 'n')]).strip()} ({lv[(k, 'n')]})"
+                                         for k in sorted({k for k, _ in lv}, key=str)))
+    print("변형 규칙별 (모델 판정, 정답률 낮은 순 15개):")
+    rules = sorted({k for k, _ in rl}, key=lambda k: rl[(k, "ok")] / rl[(k, "n")])
+    for k in rules[:15]:
+        print(f"  {k:<22}{rl[(k, 'n')]:>6}건  {pct(rl[(k, 'ok')], rl[(k, 'n')])}")
+
+    wrong = [r for r in model if r["decision"] != r["gold"]]
+    wrong.sort(key=lambda r: -r["confidence"])          # 확신도 높은 오답부터 (기준값을 깨는 건)
+    print(f"\n틀린 예시 {len(wrong)}건 중 확신도 높은 {min(len(wrong), show_wrong)}건:")
+    for r in wrong[:show_wrong]:
+        print("  ", (r["type"], r["raw"], r["decision"], r["gold"], round(r["confidence"], 2), r["rules"]))
+
+
+def compare(a_path: str, b_path: str):
+    """재현성: 같은 mention의 두 결과가 같은지"""
+    def load(p):
+        with open(p, encoding="utf-8") as f:
+            return {r["mention_id"]: r for r in map(json.loads, f) if r["by"] != "rule"}
+    a, b = load(a_path), load(b_path)
+    both = sorted(a.keys() & b.keys())
+    if not both:
+        return print("겹치는 판정 없음")
+    same = sum(a[k]["decision"] == b[k]["decision"] for k in both)
+    gap = sorted(abs(a[k]["confidence"] - b[k]["confidence"]) for k in both)
+    print(f"모델 판정 {len(both)}건: 같은 답 {pct(same, len(both)).strip()}, "
+          f"확신도 차이 중앙값 {gap[len(gap) // 2]:.3f} / 최대 {gap[-1]:.3f}")
+    for k in both:
+        if a[k]["decision"] != b[k]["decision"]:
+            print("  ", (a[k]["type"], a[k]["raw"], a[k]["decision"], round(a[k]["confidence"], 2),
+                         b[k]["decision"], round(b[k]["confidence"], 2), "정답", a[k]["gold"]))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--target", type=int, default=100, help="Jev로 판정할 mention 수 (대략)")
+    ap.add_argument("--all", action="store_true", help="전체 행 (규칙만으로 끝나는 행 포함)")
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--name", help="결과 파일 이름 (기본: --all이면 all, 아니면 seed)")
+    ap.add_argument("--profiles", default=os.path.join(ROOT, "data", "generated", "*.md"))
+    ap.add_argument("--gold", default=os.path.join(ROOT, "data", "gold", "gold_normalize.jsonl"))
+    ap.add_argument("--show-wrong", type=int, default=15)
+    ap.add_argument("--model", help="models.yml의 모델 키. 지정하면 그 모델만 쓴다 (fallback 끔)")
+    ap.add_argument("--version", help="모델 버전만 바꿔 비교 (예: jev-latest, jev-preview). 기본은 models.yml")
+    ap.add_argument("--workers", type=int, default=8, help="동시 요청 수")
+    ap.add_argument("--no-cache", action="store_true", help="캐시를 읽지 않고 새로 호출 (재현성 시험)")
+    ap.add_argument("--no-context", action="store_true", help="행 문맥(state)을 비우고 묻기 (문맥 효과 실험)")
+    ap.add_argument("--ko-fields", action="store_true", help="보기 설명 칸 이름을 한국어로만 (언어 실험)")
+    ap.add_argument("--report", metavar="JSONL", help="저장된 결과로 집계만 (호출 X)")
+    ap.add_argument("--compare", nargs=2, metavar="JSONL", help="두 결과의 답이 같은지 (재현성)")
+    args = ap.parse_args()
+
+    if args.compare:
+        return compare(*args.compare)
+    if args.report:
+        with open(args.report, encoding="utf-8") as f:
+            return report([json.loads(x) for x in f], args.show_wrong)
+
+    if args.model:
+        judge.models().update(default=args.model, fallback=None)
+    if args.version:
+        judge.model_config()["model"] = args.version
+    if args.no_cache:
+        judge.USE_CACHE = False
+    if args.ko_fields:
+        describe = judge.describe
+        def ko(kind, cid):
+            text = describe(kind, cid)
+            for en, k in KO_FIELDS.items():
+                text = text.replace(f"{en}: ", f"{k}: ")
+            return text
+        judge.describe = ko
+    if args.no_context:
+        judge.state_text = lambda ctx: ""       # 실험 전용: 질문(instructions)은 그대로, 행 문맥만 뺀다
+
+    with open(args.gold, encoding="utf-8") as f:
+        gold = {g["mention_id"]: g for g in map(json.loads, f) if g["mention_id"]}
+    rows = load_rows(args.profiles, gold)
+    picked = pick(rows, None if args.all else args.target, args.seed)
+
+    os.makedirs(os.path.join(ROOT, "out", "judge"), exist_ok=True)
+    out_path = os.path.join(ROOT, "out", "judge", f"{args.name or ('all' if args.all else args.seed)}.jsonl")
+    records, usage = run(rows, picked, gold, out_path, args.workers)
+    report(records, args.show_wrong)
+
+    n_model = sum(r["by"] != "rule" for r in records)
     cost = usage["input_tokens"] / 1e6 * judge.model_config()["price_per_m_input"]   # ponytail: fallback 섞이면 default 단가로 근사
-    print(f"\n토큰: 입력 {usage['input_tokens']:,} / 출력 {usage['output_tokens']:,} → 약 ${cost:.4f}"
-          f" (모델 판정 1건당 입력 {usage['input_tokens'] // max(1, total['jev']):,} 토큰)")
+    print(f"\n토큰(캐시 제외 새 호출만): 입력 {usage['input_tokens']:,} / 출력 {usage['output_tokens']:,} → 약 ${cost:.4f}"
+          f" (모델 판정 1건당 입력 {usage['input_tokens'] // max(1, n_model):,} 토큰)")
     print(f"결과: {out_path}")
-    print(f"\n틀린 예시 {len(wrong)}건 중 {min(len(wrong), args.show_wrong)}건:")
-    for w in wrong[: args.show_wrong]:
-        print("  ", w)
 
 
 if __name__ == "__main__":

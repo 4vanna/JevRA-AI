@@ -81,12 +81,13 @@ class Index:
             hits.update({cid: 0 for cid in self.keys})
             n = len(self.keys)
         scored = []
-        for cid, _ in hits.most_common(n if full else n * 20):
+        ranked = sorted(hits.items(), key=lambda x: (-x[1], x[0]))     # 동점은 ID순 (실행마다 같은 순서 → 같은 질문·캐시 적중)
+        for cid, _ in ranked[: n if full else n * 20]:
             if allowed is not None and cid not in allowed:
                 continue
             best = max(2 * len(q & bigrams(k)) / (len(q) + len(bigrams(k))) for k in self.keys[cid]) if q else 0.0
             scored.append((cid, round(best, 3)))
-        return sorted(scored, key=lambda x: -x[1])[:n]
+        return sorted(scored, key=lambda x: (-x[1], x[0]))[:n]
 
 
 @functools.lru_cache(maxsize=None)

@@ -28,6 +28,7 @@ from candidates import ROOT, _standard, entity_types, index, resolve
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 MAX_OPTIONS = 255
 CACHE_DIR = os.path.join(ROOT, "out", "cache", "judge")   # 같은 요청은 다시 호출하지 않는다
+USE_CACHE = True        # 재현성 시험(같은 질문 두 번 호출)에서만 끈다
 TYPE_NAMES = {"PROJECT": "프로젝트", "CLIENT": "고객사", "ROLE": "역할", "SKILL": "기술",
               "CERT_NAME": "자격증", "CERT_ISSUER": "자격증 발급기관"}
 
@@ -58,7 +59,7 @@ def api_key(model: str | None = None) -> str:
     if os.environ.get(name):
         return os.environ[name]
     path = os.path.join(ROOT, ".env")
-    if os.path.exists(path):
+    if USE_CACHE and os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             for line in f:
                 if line.startswith(f"{name}="):
@@ -183,7 +184,7 @@ def _cached(name: str, state: str, questions: dict, retries: int) -> dict:
     payload = {"model": cfg["model"], cfg["context_field"]: state, "questions": questions}
     path = os.path.join(CACHE_DIR, hashlib.sha256(
         json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest() + ".json")
-    if os.path.exists(path):
+    if USE_CACHE and os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             return {**json.load(f), "usage": {}}
     resp = _post(name, payload, retries)
