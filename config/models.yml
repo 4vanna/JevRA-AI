@@ -2,6 +2,7 @@
 # 요청 형식이 같은 결정 API만 넣는다 (choice 질문 → choice·probabilities·confidence)
 default: jev
 fallback: gemini_decision     # default 호출 실패 시 교체 호출. 비우면 바로 HR 검토
+alias_min_confidence: 0.9     # 이 확신도 이상인 모델 판정만 별칭으로 저장 (#44에서 기준값 측정 후 조정)
 
 models:
   jev:
