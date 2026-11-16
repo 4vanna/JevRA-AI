@@ -45,6 +45,7 @@ python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만�
 
 - 응답은 `out/cache/judge/`에 저장되어, 같은 질문은 다시 호출하지 않습니다 (다시 돌리면 비용 0).
 - Jev 호출이 실패하면 `config/models.yml`의 `fallback`(Gemini Decision)으로 교체 호출하고, 그래도 실패하면 HR 검토로 넘깁니다.
+- 판정 순서: HR 별칭 → 호출 전 규칙 → 모델 별칭 → Jev. 별칭은 `out/alias/aliases.jsonl`에 쌓입니다 (Jev 판정은 확신도 0.9 이상만). `eval/judge.py`는 외운 답을 막으려고 기본으로 별칭을 끄며, `--alias`로 켭니다.
 - Gemini 무료 등급 키는 보낸 내용이 Google 학습에 쓰이므로 가상 프로필에만 씁니다. 실제 구성원 프로필은 유료 등급 키로만 보냅니다.
 
 ## API 서버 실행
