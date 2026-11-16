@@ -1,11 +1,12 @@
-"""판정 후 처리 평가: 분기(자동 반영·재질의·HR) 결과를 정답지와 대조 — 개발용 가상 프로필 전용
+"""통과 테스트: 가상 프로필 전체를 파이프라인(src/pipeline.py)으로 끝까지 돌려 정답지와 대조 — 개발용 전용
 
 사용법 (저장소 루트에서):
-    python eval/decide.py                 # 전체 (Jev 응답은 캐시 사용)
-    python eval/decide.py --no-retry      # 재질의 끄고 비교 (중간 구간은 바로 HR)
+    python eval/pipeline.py                 # 전체 200건 (Jev 응답은 캐시 사용)
+    python eval/pipeline.py --limit 5       # 앞 5건만 (빠른 확인)
+    python eval/pipeline.py --no-retry      # 재질의 끄고 비교 (중간 구간은 바로 HR)
 
 별칭(alias)은 끈다: 이전 실행에서 저장한 답을 다시 읽으면 점수가 부풀려진다.
-출력: 상태별 건수·정밀도, 위험 오류, 재질의 효과, HR 사유별 건수와 제안 정답률
+출력: 흐름 오류(예외·호출 실패) 수, 상태별 건수·정밀도, 위험 오류, 재질의 효과, HR 사유별 건수와 제안 정답률
 """
 import argparse
 import collections
@@ -14,14 +15,12 @@ import glob
 import json
 import os
 import sys
+import traceback
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
-import decide  # noqa: E402
-from judge import neighbors  # noqa: E402
-from parser import parse_profile  # noqa: E402
-from preprocess import preprocess_profile  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "src"))
+import pipeline  # noqa: E402
+import decide  # noqa: E402  (pipeline이 경로를 넣은 뒤)
 
 
 def pct(a, b):
@@ -32,7 +31,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profiles", default=os.path.join(ROOT, "data", "generated", "*.md"))
     ap.add_argument("--gold", default=os.path.join(ROOT, "data", "gold", "gold_normalize.jsonl"))
-    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--limit", type=int, help="앞 N개 프로필만")
+    ap.add_argument("--workers", type=int, default=4, help="동시 프로필 수 (프로필 안에서 행은 pipeline.WORKERS)")
     ap.add_argument("--no-retry", action="store_true")
     args = ap.parse_args()
     if args.no_retry:
@@ -40,21 +40,28 @@ def main():
 
     with open(args.gold, encoding="utf-8") as f:
         gold = {g["mention_id"]: g["gold"] for g in map(json.loads, f) if g["mention_id"]}
-    jobs = []
-    for path in sorted(glob.glob(args.profiles)):
-        ms = [m for m in preprocess_profile(parse_profile(path))["mentions"] if m["mention_id"] in gold]
-        rows = collections.defaultdict(list)
-        for m in ms:
-            rows[m["row_id"]].append(m)
-        jobs += [(rows[r], neighbors(ms, r)) for r in rows]
+    paths = sorted(glob.glob(args.profiles))[: args.limit]
 
-    out = []
+    def one(path):
+        try:
+            return path, pipeline.run(path, use_alias=False)["output"], None
+        except Exception:                                   # 흐름 오류: 어느 프로필 어느 단계인지 남긴다
+            return path, None, traceback.format_exc(limit=3)
+
+    out, failed = [], []
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
-        for i, (o, _) in enumerate(pool.map(lambda j: decide.decide_row(*j, use_alias=False), jobs), 1):
-            out += o
-            if i % 500 == 0:
-                print(f"{i}/{len(jobs)}행", flush=True)
-    print()
+        for i, (path, o, err) in enumerate(pool.map(one, paths), 1):
+            if err:
+                failed.append((path, err))
+            else:
+                out += [m for m in o["mentions"] if m["mention_id"] in gold]
+            if i % 20 == 0:
+                print(f"{i}/{len(paths)}건", flush=True)
+
+    print(f"\n프로필 {len(paths)}건: 성공 {len(paths) - len(failed)}, 흐름 오류 {len(failed)}, "
+          f"호출 실패(HR ERROR) {sum(o['hr_reason'] == 'ERROR' for o in out)}건")
+    for path, err in failed[:5]:
+        print("  ", path, err)
 
     st = collections.Counter(o["status"] for o in out)
     ok = lambda o: (o["standard_id"] if o["status"] == "AUTO" else o["status"]) == gold[o["mention_id"]]

@@ -33,17 +33,24 @@ python src/preprocess/run.py 폼입력.json --out out              # 직접 입�
          → out/preprocessed/<파일ID>.json  2차: 전처리 (정리값·비교용 키·mention)
 ```
 
-## 정규화 실행
+## 정규화 실행 (전체 흐름)
+
+프로필 하나를 넣으면 파싱부터 정규화 결과까지 한 번에 실행합니다 (LangGraph, `src/pipeline.py`).
 
 ```bash
-python src/normalize/decide.py out/preprocessed/V072.json --out out/normalized   # Jev 호출 (.env 필요)
+python src/pipeline.py data/generated/V072.md --out out   # MD 업로드 (Jev 호출, .env 필요)
+python src/pipeline.py 폼입력.json --out out               # 직접 입력(폼)
 ```
 
 ```text
-out/preprocessed/<파일ID>.json → out/normalized/<파일ID>.json   규칙·Jev 판정 → 자동 반영 / 재질의 / HR 검토
+parse → preprocess → judge ─(확신도 0.5~0.8 있음)→ retry → output
+                           └─(없음)──────────────────────↗
+out/parsed/<파일ID>.json · out/preprocessed/<파일ID>.json · out/normalized/<파일ID>.json
 ```
 
-결과 형식과 분기 기준은 [docs/normalize_output.md](docs/normalize_output.md)에 있습니다.
+- judge: 별칭 → 호출 전 규칙 → 후보 → Jev 판정 / retry: 상위 후보로 좁혀 재질의 / output: 자동 반영·EXCLUDED·HR 분기
+- 결과 형식과 분기 기준은 [docs/normalize_output.md](docs/normalize_output.md)에 있습니다.
+- 판정 결과는 별칭(`out/alias/aliases.jsonl`)에 쌓여 같은 표기는 다음부터 Jev를 부르지 않습니다.
 
 ## 정규화 평가
 
@@ -52,7 +59,7 @@ python eval/candidates.py               # 호출 전 규칙 정확도·후보 �
 python eval/judge.py --target 100       # Jev 판정 소량 시험 (API 호출, .env의 TYPESAFE_API_KEY 필요)
 python eval/judge.py --all --model jev  # 개발용 전체 평가: 기준값별 자동화율·자동 정밀도·위험 오류 (약 $1.2)
 python eval/judge.py --report out/judge/all.jsonl   # 저장된 결과로 다시 집계 (호출 X)
-python eval/decide.py                   # 분기 평가: 상태별 건수·자동 처리 정밀도·재질의 효과·HR 사유
+python eval/pipeline.py                 # 통과 테스트: 200건 전체 흐름 → 흐름 오류·자동 처리 정밀도·HR 사유 (별칭 끔)
 python -m unittest discover tests       # 단위 테스트 (네트워크 없이)
 python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
 ```
@@ -112,6 +119,7 @@ JevRA-AI/
 │  ├─ 생성기준.md              # 생성기 작성 기준
 │  └─ generate.py             # 가상 프로필·정답지 생성 스크립트
 ├─ src/                       # 시스템 코드
+│  ├─ pipeline.py             # 전체 흐름 (LangGraph): 파싱 → 전처리 → 판정 → 재질의 → 출력
 │  ├─ preprocess/
 │  │  ├─ parser.py            # P1 파싱: 프로필 Markdown → 표 행
 │  │  ├─ preprocess.py        # P2·P3 전처리: 정리값·비교용 키·mention
@@ -119,12 +127,13 @@ JevRA-AI/
 │  └─ normalize/
 │     ├─ candidates.py        # Jev 호출 전 규칙·후보 찾기
 │     ├─ judge.py             # Jev 판정 호출 (행 단위 요청, 기술은 종류 → 기술 2단계)
-│     └─ decide.py            # 판정 후 분기 (자동 반영·재질의·HR) + 결과 출력
+│     ├─ alias.py             # 별칭: 이전 판정 재사용 (HR 판정 우선)
+│     └─ decide.py            # 판정 후 분기 (자동 반영·재질의·HR) + 결과 형식
 ├─ eval/                      # 정답지 대조 평가 (시스템은 안 읽음)
 │  ├─ candidates.py           # 규칙 정확도·후보 적중률
 │  ├─ judge.py                # Jev 판정 평가 (기준값별 자동화율·위험 오류)
-│  └─ decide.py               # 분기 평가 (상태별 정밀도·재질의 효과)
-├─ tests/                     # 단위 테스트 (Jev 클라이언트, 분기)
+│  └─ pipeline.py             # 통과 테스트 (전체 흐름 + 정답지 대조)
+├─ tests/                     # 단위 테스트 (Jev 클라이언트, 분기, 파이프라인)
 └─ data/
    ├─ generated/              # 가상 프로필 V001.md ~ V200.md
    └─ gold/                   # 정답지 gold_normalize.jsonl
