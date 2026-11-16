@@ -4,6 +4,7 @@
     python eval/decide.py                 # 전체 (Jev 응답은 캐시 사용)
     python eval/decide.py --no-retry      # 재질의 끄고 비교 (중간 구간은 바로 HR)
 
+별칭(alias)은 끈다: 이전 실행에서 저장한 답을 다시 읽으면 점수가 부풀려진다.
 출력: 상태별 건수·정밀도, 위험 오류, 재질의 효과, HR 사유별 건수와 제안 정답률
 """
 import argparse
@@ -49,7 +50,7 @@ def main():
 
     out = []
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
-        for i, (o, _) in enumerate(pool.map(lambda j: decide.decide_row(*j), jobs), 1):
+        for i, (o, _) in enumerate(pool.map(lambda j: decide.decide_row(*j, use_alias=False), jobs), 1):
             out += o
             if i % 500 == 0:
                 print(f"{i}/{len(jobs)}행", flush=True)

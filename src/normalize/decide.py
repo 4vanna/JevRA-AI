@@ -110,27 +110,28 @@ def output(m: dict, r: dict, again: dict | None) -> dict:
         "hr_reason": hr_reason,                             # NEW / UNDECIDABLE / LOW_CONFIDENCE / ERROR
         "suggestions": _suggestions(r["probabilities"]) if show else [],
         "confidence": round(conf, 3),
-        "by": by,                                           # rule / jev / jev-retry / error
+        "by": by,                                           # rule / alias / jev / jev-retry / error
         "reason": reason,
     }
 
 
-def decide_row(mentions: list[dict], near: list[str] | None = None) -> tuple[list[dict], collections.Counter]:
-    """한 행: 판정 → 재질의 → 출력. (출력 목록, 토큰 사용량)"""
-    results, usage = judge_row(mentions, near)
+def decide_row(mentions: list[dict], near: list[str] | None = None,
+               use_alias: bool = True) -> tuple[list[dict], collections.Counter]:
+    """한 행: 판정(별칭·규칙·Jev) → 재질의 → 출력. (출력 목록, 토큰 사용량). 평가에서는 use_alias=False"""
+    results, usage = judge_row(mentions, near, use_alias)
     again = retry(mentions, results, near)
     by_id = {m["mention_id"]: m for m in mentions}
     return [output(by_id[r["mention_id"]], r, again.get(r["mention_id"])) for r in results], usage
 
 
-def normalize_profile(pre: dict) -> dict:
+def normalize_profile(pre: dict, use_alias: bool = True) -> dict:
     """전처리 결과(preprocess_profile) → 정규화 결과 (프로필 하나)"""
     rows = collections.defaultdict(list)
     for m in pre["mentions"]:
         rows[m["row_id"]].append(m)
     out, usage = [], collections.Counter()
     for rid, ms in rows.items():
-        o, u = decide_row(ms, neighbors(pre["mentions"], rid))
+        o, u = decide_row(ms, neighbors(pre["mentions"], rid), use_alias)
         out += o
         usage.update(u)
     return {"file_id": pre["file_id"], "member_id": pre.get("member_id"),

@@ -10,12 +10,16 @@ python src/normalize/decide.py out/preprocessed/V072.json --out out/normalized
 
 | 상태 | 조건 | BE 처리 |
 |---|---|---|
-| `AUTO` | 규칙 판정, 또는 확신도 ≥ 자동 기준값(0.8) | `standard_id`로 바로 연결 |
+| `AUTO` | 규칙·별칭 판정, 또는 확신도 ≥ 자동 기준값(0.8) | `standard_id`로 바로 연결 |
 | `AUTO` (`by: *-retry`) | 확신도 0.5~0.8 → 상위 후보 3개로 좁혀 다시 물어 0.8 이상 | 위와 같음 |
 | `EXCLUDED` | 그 칸의 대상이 아님 (예: 기술 칸의 "사업지원") | 연결하지 않음, 검토 불필요 |
 | `HR` | 재질의 후에도 0.8 미만, 확신도 0.5 미만, HR 라벨, 호출 실패 | HR 검토 목록에 올림 |
 
 기준값은 `config/models.yml`의 `thresholds`입니다.
+
+## HR 확정 결과 받기
+
+HR이 `HR` 건을 확정하면 그 결과를 `alias.save_hr(mention, 표준 ID 또는 라벨)`로 저장합니다. 같은 표기·문맥이 다시 나오면 Jev를 부르지 않고 HR 결과를 씁니다 (`by: alias`). BE에서 HR 확정 결과를 AI로 넘기는 API는 BE 연동 이슈에서 정합니다.
 
 ## 프로필 단위
 
@@ -42,7 +46,7 @@ python src/normalize/decide.py out/preprocessed/V072.json --out out/normalized
 | `hr_reason` | `HR`일 때만: `NEW`(표준에 없음) `UNDECIDABLE`(하나로 못 고름) `LOW_CONFIDENCE`(확신도 부족) `ERROR`(호출 실패) |
 | `suggestions` | `HR`이고 확신도 0.5 이상일 때 후보 제안 `[{standard_id, name, probability}]` (확률 0.1 이상만) |
 | `confidence` | 확신도 0~1 (규칙은 1.0) |
-| `by` | `rule` / `jev` / `jev-retry` / `error` |
+| `by` | `rule` / `alias`(이전 판정 재사용) / `jev` / `jev-retry` / `error` |
 | `reason` | 판정 근거 (사람이 읽는 문장) |
 
 ## 예시
