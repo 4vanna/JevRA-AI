@@ -11,6 +11,7 @@
     python eval/judge.py --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
     python eval/judge.py --target 300 --seed 5 --no-context --name nocontext   # 행 문맥(state) 빼기
     python eval/judge.py --target 100 --model gemini_decision                 # 다른 모델만으로
+    python eval/judge.py --target 1000 --seed 21 --model jev --version jev-preview --name preview   # 버전 비교
 
 출력
     유형별 정답률, 확신도 구간별 정답률, 기준값별 자동화율·자동 확정 정밀도·위험한 오류,
@@ -36,6 +37,11 @@ from preprocess import preprocess_profile  # noqa: E402
 
 HR = ("HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 BINS = [(0.9, 1.01), (0.8, 0.9), (0.7, 0.8), (0.6, 0.7), (0.5, 0.6), (0.0, 0.5)]
+# 보기 언어 실험 (--ko-fields): 보기 설명의 칸 이름을 한국어로만
+KO_FIELDS = {"legal_name": "법인명", "english_abbreviation": "영문 약칭", "group_name": "그룹", "business_type": "사업 유형",
+             "stage": "단계", "project_year": "연도", "contract_start": "계약 시작", "contract_end": "계약 종료",
+             "domain_id": "도메인", "kind": "종류", "vendor_skill_id": "벤더 기술", "owner_client_id": "소유 고객사",
+             "cert_type_id": "자격 구분", "issuer_id": "발급기관"}
 THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.99]
 
 
@@ -206,9 +212,11 @@ def main():
     ap.add_argument("--gold", default=os.path.join(ROOT, "data", "gold", "gold_normalize.jsonl"))
     ap.add_argument("--show-wrong", type=int, default=15)
     ap.add_argument("--model", help="models.yml의 모델 키. 지정하면 그 모델만 쓴다 (fallback 끔)")
+    ap.add_argument("--version", help="모델 버전만 바꿔 비교 (예: jev-latest, jev-preview). 기본은 models.yml")
     ap.add_argument("--workers", type=int, default=8, help="동시 요청 수")
     ap.add_argument("--no-cache", action="store_true", help="캐시를 읽지 않고 새로 호출 (재현성 시험)")
     ap.add_argument("--no-context", action="store_true", help="행 문맥(state)을 비우고 묻기 (문맥 효과 실험)")
+    ap.add_argument("--ko-fields", action="store_true", help="보기 설명 칸 이름을 한국어로만 (언어 실험)")
     ap.add_argument("--report", metavar="JSONL", help="저장된 결과로 집계만 (호출 X)")
     ap.add_argument("--compare", nargs=2, metavar="JSONL", help="두 결과의 답이 같은지 (재현성)")
     args = ap.parse_args()
@@ -221,8 +229,18 @@ def main():
 
     if args.model:
         judge.models().update(default=args.model, fallback=None)
+    if args.version:
+        judge.model_config()["model"] = args.version
     if args.no_cache:
         judge.USE_CACHE = False
+    if args.ko_fields:
+        describe = judge.describe
+        def ko(kind, cid):
+            text = describe(kind, cid)
+            for en, k in KO_FIELDS.items():
+                text = text.replace(f"{en}: ", f"{k}: ")
+            return text
+        judge.describe = ko
     if args.no_context:
         judge.state_text = lambda ctx: ""       # 실험 전용: 질문(instructions)은 그대로, 행 문맥만 뺀다
 
