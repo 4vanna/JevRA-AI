@@ -6,13 +6,12 @@
     확신도 < review, HR_REVIEW 라벨, 호출 실패 → HR (review 이상이면 1순위 제안 포함)
 
 출력 (mention 하나) — 형식은 docs/normalize_output.md
+흐름 연결(판정 → 재질의 → 출력)은 src/pipeline.py
 """
 from __future__ import annotations
 
-import collections
-
 import judge
-from judge import LABELS, JevError, _by_id, call, item_question, judge_row, neighbors, state_text
+from judge import LABELS, JevError, _by_id, call, item_question, state_text
 
 RETRY_TOP = 3       # 재질의 보기: 1차 확률 상위 표준 ID 최대 3개 (+ 라벨)
 SUGGEST_MIN = 0.1   # HR 제안에 넣을 최소 확률 (씨쁠쁠 → C# 0.08 같은 엉뚱한 제안 방지)
@@ -113,46 +112,3 @@ def output(m: dict, r: dict, again: dict | None) -> dict:
         "by": by,                                           # rule / alias / jev / jev-retry / error
         "reason": reason,
     }
-
-
-def decide_row(mentions: list[dict], near: list[str] | None = None,
-               use_alias: bool = True) -> tuple[list[dict], collections.Counter]:
-    """한 행: 판정(별칭·규칙·Jev) → 재질의 → 출력. (출력 목록, 토큰 사용량). 평가에서는 use_alias=False"""
-    results, usage = judge_row(mentions, near, use_alias)
-    again = retry(mentions, results, near)
-    by_id = {m["mention_id"]: m for m in mentions}
-    return [output(by_id[r["mention_id"]], r, again.get(r["mention_id"])) for r in results], usage
-
-
-def normalize_profile(pre: dict, use_alias: bool = True) -> dict:
-    """전처리 결과(preprocess_profile) → 정규화 결과 (프로필 하나)"""
-    rows = collections.defaultdict(list)
-    for m in pre["mentions"]:
-        rows[m["row_id"]].append(m)
-    out, usage = [], collections.Counter()
-    for rid, ms in rows.items():
-        o, u = decide_row(ms, neighbors(pre["mentions"], rid), use_alias)
-        out += o
-        usage.update(u)
-    return {"file_id": pre["file_id"], "member_id": pre.get("member_id"),
-            "summary": dict(collections.Counter(o["status"] for o in out)), "mentions": out}
-
-
-if __name__ == "__main__":
-    # python src/normalize/decide.py out/preprocessed/V072.json --out out/normalized
-    import argparse
-    import json
-    import os
-
-    ap = argparse.ArgumentParser()
-    ap.add_argument("files", nargs="+", help="전처리 결과 JSON (src/preprocess/run.py 출력)")
-    ap.add_argument("--out", default=os.path.join("out", "normalized"))
-    args = ap.parse_args()
-    os.makedirs(args.out, exist_ok=True)
-    for path in args.files:
-        with open(path, encoding="utf-8") as f:
-            result = normalize_profile(json.load(f))
-        dst = os.path.join(args.out, f"{result['file_id']}.json")
-        with open(dst, "w", encoding="utf-8") as f:
-            json.dump(result, f, ensure_ascii=False, indent=2)
-        print(dst, result["summary"])

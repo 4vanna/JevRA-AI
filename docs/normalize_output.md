@@ -1,9 +1,9 @@
 # 정규화 결과 형식
 
-`src/normalize/decide.py`가 프로필 하나마다 만드는 결과입니다. 전처리 결과(`out/preprocessed/<파일ID>.json`)를 넣으면 `out/normalized/<파일ID>.json`이 나옵니다.
+파이프라인(`src/pipeline.py`)이 프로필 하나마다 만드는 결과입니다. 분기·출력 규칙은 `src/normalize/decide.py`에 있습니다.
 
 ```bash
-python src/normalize/decide.py out/preprocessed/V072.json --out out/normalized
+python src/pipeline.py data/generated/V072.md --out out   # → out/normalized/V072.json
 ```
 
 ## 분기
