@@ -1821,200 +1821,6 @@ aliases:
     standard_id: CE102
     alias: 'TOSTEC'
     rule: CT-PAREN
-  - entity_type: cert_issuer
-    standard_id: CI00
-    alias: '당사'
-  - entity_type: cert_issuer
-    standard_id: CI01
-    alias: 'K-DATA'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI01
-    alias: '데이터진흥원'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI02
-    alias: 'ICQA'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI03
-    alias: 'KAIT'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI04
-    alias: 'KCA'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI04
-    alias: '전파진흥원'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI05
-    alias: '산업인력공단'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI05
-    alias: 'HRDK'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI06
-    alias: 'KISA'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI07
-    alias: 'NIA'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI08
-    alias: '대한상의'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI08
-    alias: 'KCCI'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI09
-    alias: 'Project Management Institute'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI10
-    alias: 'International Information System Security Certification Consortium'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI11
-    alias: 'International Council of E-Commerce Consultants'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI12
-    alias: 'Information Systems Audit and Control Association'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI13
-    alias: '스크럼 얼라이언스'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI14
-    alias: 'British Standards Institution'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI15
-    alias: 'International Software Testing Qualifications Board'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI16
-    alias: 'OGC'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI18
-    alias: 'Open Group'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI18
-    alias: '오픈그룹'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI19
-    alias: '엔비디아'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI20
-    alias: 'Hewlett-Packard'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI21
-    alias: 'AWS'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI21
-    alias: '아마존웹서비스'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI22
-    alias: 'MS'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI22
-    alias: '마이크로소프트'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI23
-    alias: '시스코'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI24
-    alias: 'Linux Foundation'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI24
-    alias: 'LF'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI25
-    alias: '컴티아'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI26
-    alias: '데이터브릭스'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI27
-    alias: 'GCP'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI27
-    alias: '구글 클라우드'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI28
-    alias: '해시코프'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI29
-    alias: 'International Business Machines'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI30
-    alias: 'Juniper'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI30
-    alias: '주니퍼'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI31
-    alias: '오라클'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI32
-    alias: '레드햇'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI34
-    alias: '스플렁크'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI35
-    alias: 'Sun'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI35
-    alias: '썬마이크로시스템즈'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI36
-    alias: '태블로'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI37
-    alias: '브이엠웨어'
-    rule: IS-LANG
-  - entity_type: cert_issuer
-    standard_id: CI38
-    alias: 'TTA'
-    rule: IS-ABBR
-  - entity_type: cert_issuer
-    standard_id: CI39
-    alias: '동아일보'
   - entity_type: project
     standard_id: P0009
     alias: 'SK 지식검색 AI Platform 구축'
@@ -2043,3 +1849,188 @@ aliases:
   - entity_type: project
     standard_id: P1046
     alias: '쇼박스 Contents 유통정산 고도화 PJT'
+  - entity_type: job
+    standard_id: J01
+    alias: '프로젝트 관리'
+    rule: JB-LANG
+  - entity_type: job
+    standard_id: J01
+    alias: 'Project Mgmt.'
+    rule: JB-ABBR
+  - entity_type: job
+    standard_id: J02
+    alias: '클라우드/인프라 엔지니어링'
+    rule: JB-LANG
+  - entity_type: job
+    standard_id: J03
+    alias: '아키텍트'
+    rule: JB-LANG
+  - entity_type: job
+    standard_id: J05
+    alias: 'SW개발'
+  - entity_type: job
+    standard_id: J05
+    alias: '소프트웨어 개발'
+    rule: JB-LANG
+  - entity_type: job
+    standard_id: J06
+    alias: 'Business Supporting'
+    rule: JB-ABBR
+  - entity_type: job
+    standard_id: J06
+    alias: '사업지원'
+  - entity_type: job
+    standard_id: J07
+    alias: '도메인 전문가'
+    rule: JB-LANG
+  - entity_type: job
+    standard_id: J08
+    alias: '품질관리'
+    rule: JB-LANG
+  - entity_type: job_grade
+    standard_id: G1
+    alias: '어소시에이트'
+    rule: GR-LANG
+  - entity_type: job_grade
+    standard_id: G2
+    alias: '프로'
+    rule: GR-LANG
+  - entity_type: job_grade
+    standard_id: G3
+    alias: '스페셜리스트'
+    rule: GR-LANG
+  - entity_type: job_grade
+    standard_id: G4
+    alias: '엑스퍼트'
+    rule: GR-LANG
+  - entity_type: job_grade
+    standard_id: G5
+    alias: '마스터'
+    rule: GR-LANG
+  - entity_type: skillset
+    standard_id: SS01
+    alias: '애플리케이션 PM'
+    rule: SS-LANG
+  - entity_type: skillset
+    standard_id: SS01
+    alias: 'AP PM'
+  - entity_type: skillset
+    standard_id: SS05
+    alias: 'MW/DB Engineering'
+    rule: SS-ABBR
+  - entity_type: skillset
+    standard_id: SS07
+    alias: 'System/NW Engineering'
+    rule: SS-ABBR
+  - entity_type: skillset
+    standard_id: SS10
+    alias: 'SW Architect'
+    rule: SS-ABBR
+  - entity_type: skillset
+    standard_id: SS12
+    alias: 'GenAI Development'
+    rule: SS-ABBR
+  - entity_type: skillset
+    standard_id: SS13
+    alias: '백엔드 개발'
+    rule: SS-LANG
+  - entity_type: skillset
+    standard_id: SS14
+    alias: '프론트엔드 개발'
+    rule: SS-LANG
+  - entity_type: skillset
+    standard_id: SS15
+    alias: '모바일 개발'
+    rule: SS-LANG
+  - entity_type: skillset
+    standard_id: SS25
+    alias: 'SQA'
+  - entity_type: team
+    standard_id: T082
+    alias: '정보전략OG'
+  - entity_type: team
+    standard_id: T100
+    alias: '데이터센터2팀'
+    rule: TM-LANG
+  - entity_type: team
+    standard_id: T111
+    alias: '디지털플랫폼3팀'
+    rule: TM-LANG
+  - entity_type: team
+    standard_id: T125
+    alias: '인프라운영2팀'
+    rule: TM-LANG
+  - entity_type: team
+    standard_id: T139
+    alias: '탤런트AX추진팀'
+    rule: TM-LANG
+  - entity_type: team
+    standard_id: T190
+    alias: 'AI/Data Technology그룹'
+    rule: TM-ABBR
+  - entity_type: team
+    standard_id: T195
+    alias: 'Life Care Business팀'
+    rule: TM-ABBR
+  - entity_type: domain
+    standard_id: D01
+    alias: '텔레콤'
+  - entity_type: domain
+    standard_id: D02
+    alias: '제조 대내 하이테크'
+    rule: DM-LANG
+  - entity_type: domain
+    standard_id: D04
+    alias: '제조 대내 프로세스'
+    rule: DM-LANG
+  - entity_type: domain
+    standard_id: D06
+    alias: '공공기관'
+  - entity_type: domain
+    standard_id: D07
+    alias: '1금융권'
+  - entity_type: domain
+    standard_id: D08
+    alias: '2금융권'
+  - entity_type: domain
+    standard_id: D09
+    alias: '미디어/컨텐츠'
+    rule: DM-LANG
+  - entity_type: domain
+    standard_id: D10
+    alias: '글로벌'
+    rule: DM-LANG
+  - entity_type: member_skill
+    standard_id: MS015
+    alias: '프롬프트 엔지니어링'
+    rule: MK-LANG
+  - entity_type: member_skill
+    standard_id: MS023
+    alias: '쿠버네티스'
+    rule: MK-LANG
+  - entity_type: member_skill
+    standard_id: MS026
+    alias: 'AWS'
+    rule: MK-PAREN
+  - entity_type: member_skill
+    standard_id: MS027
+    alias: 'Azure'
+  - entity_type: member_skill
+    standard_id: MS037
+    alias: 'L4/L7 로드밸런서'
+  - entity_type: member_skill
+    standard_id: MS045
+    alias: 'VM/Hypervisor'
+  - entity_type: member_skill
+    standard_id: MS055
+    alias: 'F/W'
+  - entity_type: member_skill
+    standard_id: MS060
+    alias: '무선통신'
+    rule: MK-PAREN
+  - entity_type: member_skill
+    standard_id: MS073
+    alias: 'DB 성능 개선'
+  - entity_type: member_skill
+    standard_id: MS077
+    alias: '자동화 테스트'
