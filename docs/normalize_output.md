@@ -37,9 +37,9 @@ HR이 `HR` 건을 확정하면 그 결과를 `alias.save_hr(mention, 표준 ID �
 | 필드 | 설명 |
 |---|---|
 | `mention_id` | 원문 위치 `파일ID:줄:칸:순번` (전처리 mention과 같은 값) |
-| `row_id` | 원문 행 `파일ID:줄` (같은 행의 프로젝트·고객사·역할·기술을 묶는 키) |
-| `type` | `PROJECT` `CLIENT` `ROLE` `SKILL` `CERT_NAME` |
-| `source_field` | 원문 칸 (`project` `client` `role` `skills` `cert_name`) |
+| `row_id` | 원문 행 `파일ID:줄` (같은 행의 프로젝트·고객사·역할·기술·도메인을 묶는 키) |
+| `type` | `PROJECT` `CLIENT` `ROLE` `SKILL` `DOMAIN` (프로젝트 행), `TEAM` (발령 이력), `JOB` `JOB_GRADE` `SKILLSET` (직무 표 2개), `MEMBER_SKILL` (보유기술 표), `CERT_NAME` (자격증) |
+| `source_field` | 원문 칸 (`project` `client` `role` `skills` `domain` `team` `job` `job_grade` `skillset` `member_skill` `cert_name`) |
 | `raw` | 원문 표기 |
 | `status` | `AUTO` / `EXCLUDED` / `HR` |
 | `standard_id`, `standard_name` | `AUTO`일 때만 값, 나머지는 `null` |

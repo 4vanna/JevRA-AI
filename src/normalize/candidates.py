@@ -4,7 +4,7 @@ mention 하나 → {"decision": 표준 ID·라벨 또는 None, "rule": 적용 �
   decision이 있으면 규칙으로 끝 (Jev 호출 X), None이면 candidates를 Jev에 넘긴다.
 
 후보 섹션·키 비교 칸은 config/entity_types.yml을 따른다.
-키는 전처리와 같은 함수로 만든다 (고객사·발급기관은 법인 표기 제거, 기술은 버전 제거).
+키는 전처리와 같은 함수로 만든다 (고객사는 법인 표기 제거, 기술은 버전 제거, 나머지는 make_key).
 """
 from __future__ import annotations
 
@@ -22,10 +22,10 @@ from preprocess import _standard, make_key, preprocess_client, preprocess_skill 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 OWN_CLIENT = "C80"          # SK AX (자사)
 TOP_N = 10
-# 목록이 이보다 작으면 전체를 후보로 넘긴다 (역할 23·발급기관 40·고객사 80·자격 103).
+# 목록이 이보다 작으면 전체를 후보로 넘긴다 (직무등급 5·직무 8·도메인 10·역할 23·스킬셋 25·고객사 80·자격 103·보유기술 162).
 # 한영·약어 표기(파이썬 → Python, HRDK → 한국산업인력공단)는 글자 유사도로 못 찾아서 Jev가 전체에서 고르게 한다.
-# ponytail: 기술(530)·프로젝트(2,570)는 상위 N개만, 질문 길이가 문제되면 기준을 낮춘다
-FULL_LIST_MAX = 120
+# ponytail: 팀(214)·기술(530)·프로젝트(2,570)는 상위 N개만, 질문 길이가 문제되면 기준을 낮춘다
+FULL_LIST_MAX = 170
 
 # 유형별 키 함수 (mention.key와 같은 방식이어야 완전 일치를 볼 수 있다)
 KEY_FN = {
@@ -92,6 +92,11 @@ class Index:
 @functools.lru_cache(maxsize=None)
 def index(kind: str) -> Index:
     return Index(kind)
+
+
+@functools.lru_cache(maxsize=None)
+def record(kind: str, cid: str) -> dict:
+    return {x["id"]: x for x in _standard()[entity_types()[kind]["candidates"]]}[cid]
 
 
 @functools.lru_cache(maxsize=None)
@@ -169,7 +174,24 @@ def resolve(m: dict) -> dict:
         if len(exact) == 1:
             return _done(exact, "키 일치")
 
-    elif len(exact) == 1:            # SKILL, CERT_NAME
+    elif kind == "TEAM":             # 키가 같은 팀 여러 개 → 발령 시작 연도가 사용 연도 안인 것만
+        year = int(ctx["start"][:4]) if ctx.get("start") else None
+        hit = {t for t in exact if year and record(kind, t)["from_year"] <= year <= (record(kind, t)["to_year"] or 9999)}
+        if len(hit) == 1:
+            return _done(hit, "키+사용 연도 일치")
+
+    elif kind == "MEMBER_SKILL":     # 같은 이름이 두 분류에 → 같은 행 분류로
+        cat = make_key(ctx.get("category") or "")
+        hit = exact if len(exact) == 1 else {s for s in exact if make_key(record(kind, s)["category"]) == cat}
+        if len(hit) == 1:
+            return _done(hit, "키 일치" if len(exact) == 1 else "키+분류 일치")
+
+    elif kind == "SKILLSET":         # 같은 행 직무가 다른 직무로 확정되면 규칙으로 끝내지 않는다
+        jobs = index("JOB").exact.get(make_key(ctx.get("job") or ""), set())
+        if len(exact) == 1 and (len(jobs) != 1 or record(kind, next(iter(exact)))["job_id"] in jobs):
+            return _done(exact, "키 일치")
+
+    elif len(exact) == 1:            # SKILL, CERT_NAME, DOMAIN, JOB, JOB_GRADE
         return _done(exact, "키 일치")
 
     candidates = idx.search(key, allowed) or (idx.search(key) if allowed is not None else [])

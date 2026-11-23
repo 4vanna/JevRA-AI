@@ -1,30 +1,37 @@
-"""가상 프로필 생성: standard.yml + variant_rules.yml + variant_seeds.yml → V001.md ~
+"""가상 프로필 생성: standard.yml + variant_rules.yml + variant_seeds.yml (+ LLM) → V001.md ~
 
-재생성 (저장소 루트에서):
-    python generator/generate.py --count 200 --out data/generated --gold data/gold/gold_normalize.jsonl
+재생성 (저장소 루트에서, LLM 키는 .env의 GENERATOR_LLM_API_KEY):
+    python generator/generate.py --count 200 --llm-typo --out data/generated --gold data/gold/gold_normalize.jsonl
 
-시험용 (다른 seed·ID 접두어 T·비공개 별칭 추가, 개발용 정답지에 없던 표기는 unseen: true):
-    python generator/generate.py --count 100 --seed 20261117 --prefix T \
+시험용 (다른 seed·ID 접두어 T·비공개 별칭·LLM 오타 추가, 개발용 정답지에 없던 표기는 unseen: true):
+    python generator/generate.py --count 100 --seed 20261117 --prefix T --llm-typo \
         --seeds generator/variant_seeds.yml generator/private/variant_seeds_test.yml \
         --out data/test/profiles --gold data/test/gold_test.jsonl --known-gold data/gold/gold_normalize.jsonl
 
 - 난수는 variant_rules.yml의 meta.seed로 고정한다 (--seed로 바꿈). 입력 파일과 --count가 같으면 결과도 같다.
 - 정답지는 생성한 프로필을 src/preprocess로 다시 처리해 mention_id마다 정답 ID·적용 규칙·난이도를 붙인다.
   전처리가 mention으로 만들지 않는 조각(직책만 있는 칸)은 mention_id 없이 남긴다.
-- 생성 기준은 Confluence 「데이터 정리」 페이지와 generator/생성기준.md를 따른다.
+- 생성 기준은 데이터 정리(v 3.0)와 generator/생성기준.md를 따른다.
+  「LLM으로 변형 생성하기」 칸 = 변형 규칙 코드 + seed (정답을 정확히 남기려고 LLM에 맡기지 않는다)
+  「LLM으로 전부 생성하기」 칸 = LLM (구성원 1명당 1회 호출, 키가 없으면 fallback 문장)
 """
 from __future__ import annotations
 
 import argparse
 import calendar
 import collections
+import concurrent.futures
+import hashlib
 import json
 import math
 import os
 import re
 import statistics
 import sys
+import time
 import unicodedata
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from random import Random
@@ -34,12 +41,13 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
 from parser import parse_profile  # noqa: E402
-from preprocess import base_item, make_key, preprocess_client, preprocess_profile, preprocess_project, preprocess_skill  # noqa: E402
+from preprocess import (_standard, base_item, make_key, preprocess_client, preprocess_domains,  # noqa: E402
+                        preprocess_profile, preprocess_project, preprocess_skill, preprocess_skills)
 
 # 정답지를 mention에 맞출 때 쓰는 칸별 비교 키: 전처리가 mention key를 만드는 함수와 같게
 # (기술은 버전을, 고객사·발급기관은 법인 표기를, 프로젝트는 사업 코드를 키에서 뺀다)
-MENTION_KEY = {"project": lambda r: preprocess_project(r)["key"], "skills": lambda r: preprocess_skill(r)["key"], "client": lambda r: preprocess_client(r)["key"],
-               "cert_issuer": lambda r: preprocess_client(r)["key"]}
+MENTION_KEY = {"project": lambda r: preprocess_project(r)["key"], "skills": lambda r: preprocess_skill(r)["key"],
+               "client": lambda r: preprocess_client(r)["key"]}
 
 BASE_DATE = date(2026, 10, 31)          # 기준일: 기준 연도 2026년, 진행 중인 이력의 끝
 BASE_MONTH = BASE_DATE.strftime("%Y-%m")
@@ -48,11 +56,16 @@ SEED_RULE = "SEED"
 
 # 같은 값에서 다른 규칙보다 먼저 적용해야 하는 규칙 (표기 전체를 바꾸는 것)
 REPLACE_FIRST = {"CL-ABBR", "CL-LANG", "SK-SHORT", "SK-LANG", "SK-TRUNC", "RL-ENGLISH", "RL-FREE",
-                 "CT-ABBR", "CT-LANG", "CT-PAREN", "IS-ABBR", "IS-LANG", "PJ-YEARLY-OPS"}
+                 "CT-ABBR", "CT-LANG", "CT-PAREN", "PJ-YEARLY-OPS", "JB-LANG", "JB-ABBR", "GR-LANG",
+                 "SS-LANG", "SS-ABBR", "TM-LANG", "TM-ABBR", "DM-LANG", "MK-LANG", "MK-PAREN"}
 # 전처리가 칸 안 값을 나누는 구분자 (src/preprocess/preprocess.py와 같게)
-CELL_SEPARATORS = {"skill": r"[,;·/]|\s&\s", "client": r"\s/\s", "role": r"[,/;]"}
+CELL_SEPARATORS = {"skill": r"[,;·/]|\s&\s", "client": r"\s/\s", "role": r"[,/;]", "domain": r"\s/\s"}
+SPLITTERS = {"skill": preprocess_skills, "domain": preprocess_domains}
+# 표기 변형 규칙이 있는 standard 섹션 (데이터 정리 v3.0 「LLM으로 변형 생성하기」 칸)
+VARIANT_SECTIONS = ("client", "project", "skill", "role", "certification", "job", "job_grade", "skillset",
+                    "team", "domain", "member_skill")
 # 역할 칸 전체에 적용하는 규칙. 표기 변형 단계에서는 뽑지 않는다
-ROLE_CELL_RULES = {"RL-COMBO", "RL-DETAIL", "RL-DESCRIPTION", "RL-RANK-ONLY", "RL-UNKNOWN"}
+ROLE_CELL_RULES = {"RL-COMBO", "RL-DETAIL", "RL-DESCRIPTION", "RL-VERBOSE", "RL-RANK-ONLY", "RL-UNKNOWN"}
 PERIOD_GROUPS = [("최근 5년", 2021), ("5~10년 전", 2016), ("10년 이전", 0)]
 
 
@@ -74,8 +87,7 @@ def validate_seeds(seeds: dict, std: dict, rules: dict) -> None:
     errors = []
     if seeds.get("schema_version") != 1:
         errors.append("schema_version이 1이 아님")
-    rule_ids = {r["id"] for sec in ("client", "project", "skill", "role", "certification", "cert_issuer")
-                for r in rules[sec]}
+    rule_ids = {r["id"] for sec in VARIANT_SECTIONS for r in rules[sec]}
     vendors = {make_key(s["name"]): s["id"] for s in std["skill"] if s["kind"] == "기술 공급사·제품군"}
     seen: dict[tuple, str] = {}
     for i, a in enumerate(seeds["aliases"]):
@@ -431,7 +443,7 @@ def rl_rank(rng, text, ctx):
     return f"{rng.choice(['수석', '책임', '선임'])} {text}"
 
 
-# 자격명·발급기관 ------------------------------------------------------------
+# 자격명 --------------------------------------------------------------------
 
 def ct_paren(rng, text, ctx):
     seeded = ctx["seeds"].get("CT-PAREN")
@@ -471,24 +483,178 @@ def ct_typo(rng, text, ctx):
     return None
 
 
-def is_case(rng, text, ctx):
-    if not re.search(r"[A-Za-z]{3,}", text):
+# 직무 · 직무등급 · 스킬셋 · 팀 · 도메인 · 보유기술 (닫힌 값의 표기만 바꾼다) -------------------
+
+def _swap_word(rng, text, pairs) -> str | None:
+    """단어 하나를 짝 표기로 바꾼다 (양방향). 영문 단어 안쪽은 건드리지 않는다 (Infra ↛ Infrastructure 속)."""
+    found = []
+    for a, b in pairs:
+        for x, y in ((a, b), (b, a)):
+            pat = rf"(?<![A-Za-z]){re.escape(x)}(?![A-Za-z])"
+            if re.search(pat, text):
+                found.append((pat, y))
+    if not found:
         return None
-    out = rng.choice([text.upper(), text.lower(), text.capitalize()])
+    pat, y = rng.choice(found)
+    return re.sub(pat, lambda _: y, text, count=1)
+
+
+def _seed_or(rule: str, fallback):
+    """seed가 있으면 절반은 seed 표기, 아니면 코드 변형."""
+    def apply(rng, text, ctx):
+        options = ctx["seeds"].get(rule, [])
+        if options and rng.random() < 0.5:
+            return rng.choice(options)
+        return fallback(rng, text, ctx)
+    return apply
+
+
+def _case(rng, text, ctx):
+    if not re.search(r"[A-Za-z]{2,}", text):
+        return None
+    out = rng.choice([text.upper(), text.lower(), text.title()])
     return out if out != text else None
 
 
-# 회사인 발급기관만 법인 표기를 붙인다 (공공기관·협회·재단 제외)
-COMPANY_ISSUERS = {"CI19", "CI20", "CI21", "CI22", "CI23", "CI26", "CI27", "CI28", "CI29", "CI30", "CI31",
-                   "CI32", "CI33", "CI34", "CI35", "CI36", "CI37", "CI39"}
+def _symbol(rng, text, ctx):
+    """슬래시·하이픈·가운뎃점 바꾸기, 없으면 띄어쓰기 하나 빼기."""
+    if "/" in text:
+        return text.replace("/", rng.choice(["·", " / ", ", "]), 1)
+    if "-" in text:
+        return text.replace("-", rng.choice(["", " "]), 1)
+    return _space(rng, text, ctx)
 
 
-def is_legal(rng, text, ctx):
-    if ctx["rec"]["id"] not in COMPANY_ISSUERS:
+def _space(rng, text, ctx):
+    """띄어쓰기 하나 빼기, 없으면 한글·영문·숫자 경계에 하나 넣기."""
+    spaces = [m.start() for m in re.finditer(" ", text)]
+    if spaces:
+        i = rng.choice(spaces)
+        return text[:i] + text[i + 1:]
+    cuts = [m.start() for m in re.finditer(r"(?<=[A-Za-z0-9.])(?=[가-힣])|(?<=[가-힣])(?=[A-Za-z0-9])", text)]
+    if not cuts:
         return None
-    if re.fullmatch(r"[A-Za-z .\-]+", text):
-        return text + rng.choice([" Inc.", " Corporation", " Systems"])
-    return f"(주){text}"
+    i = rng.choice(cuts)
+    return text[:i] + " " + text[i:]
+
+
+WORD_ABBR = [("Management", "Mgmt."), ("Development", "Dev."), ("Software", "SW"), ("Engineering", "Eng."),
+             ("Business", "Biz."), ("Generative AI", "GenAI"), ("Technology", "Tech."), ("Infrastructure", "Infra")]
+
+jb_abbr = _seed_or("JB-ABBR", lambda rng, text, ctx: _swap_word(rng, text, WORD_ABBR))
+
+
+def gr_suffix(rng, text, ctx):
+    return rng.choice([f"{text}급", f"{text} 등급", f"{text} Level"])
+
+
+GRADE_SHORT = {"Associate": "Assoc.", "Specialist": "Spec.", "Expert": "Exp."}
+
+
+def gr_case(rng, text, ctx):
+    if text in GRADE_SHORT and rng.random() < 0.4:
+        return GRADE_SHORT[text]
+    return _case(rng, text, ctx)
+
+
+ss_abbr = _seed_or("SS-ABBR", lambda rng, text, ctx: _swap_word(rng, text, WORD_ABBR))
+
+
+def ss_suffix(rng, text, ctx):
+    return rng.choice([f"{text} 도메인", f"{text} Domain Expert", f"{text} Domain"])
+
+
+TEAM_UNIT = re.compile(r"\s*(팀|그룹|담당)$")
+
+
+def tm_number(rng, text, ctx):
+    m = re.search(r"(\d+)\s*(팀|그룹|담당)$", text)
+    if not m:
+        return None
+    n, unit = m.groups()
+    return text[:m.start()] + rng.choice([f"제{n}{unit}", f"{n}{unit}" if " " in m.group(0) else f"{n} {unit}"])
+
+
+tm_abbr = _seed_or("TM-ABBR", lambda rng, text, ctx: _swap_word(rng, text, [("Biz.", "Business"), ("Tech.", "Technology"),
+                                                                            ("Infra", "Infrastructure"), ("Solution", "Sol.")]))
+
+
+def tm_case(rng, text, ctx):
+    words = re.findall(r"[A-Za-z]{2,}", text)
+    if not words:
+        return None
+    w = rng.choice(words)
+    out = text.replace(w, w.lower() if w != w.lower() else w.upper(), 1)
+    return out if out != text else None
+
+
+def tm_unit_drop(rng, text, ctx):
+    """조직 단위 빼기. 단위만 다른 팀(…팀 / …그룹 / …담당)이 있으면 판단 불가."""
+    m = TEAM_UNIT.search(text)
+    if not m or not text[:m.start()].strip():
+        return None
+    base = text[:m.start()].strip()
+    if len(ctx["team_units"].get(make_key(base), ())) > 1:
+        ctx["gold"] = "HR_REVIEW:UNDECIDABLE"
+    return base
+
+
+def dm_symbol(rng, text, ctx):
+    return text.replace("/", rng.choice(["·", ", ", ","])) if "/" in text else None
+
+
+def dm_paren(rng, text, ctx):
+    words = text.split(" ")
+    if len(words) < 2:
+        return None
+    if rng.random() < 0.5:
+        return f"{words[0]}({words[1]})" + ("".join(" " + w for w in words[2:]))
+    return "_".join(w.replace("-", "") for w in words)
+
+
+def dm_space(rng, text, ctx):
+    m = re.match(r"제(\d)(.+)$", text)
+    if m and rng.random() < 0.6:
+        return rng.choice([f"제{m.group(1)} {m.group(2)}", f"{m.group(1)}{m.group(2)}"])
+    return _space(rng, text, ctx)
+
+
+def mk_case(rng, text, ctx):
+    if "-" in text and re.search(r"[A-Za-z]-[A-Za-z]", text) and rng.random() < 0.5:
+        return text.replace("-", "", 1)
+    return _case(rng, text, ctx)
+
+
+def mk_space(rng, text, ctx):
+    if re.search(r"\s+[,/]|[,/]\s+|\s{2,}", text):
+        return re.sub(r"\s{2,}", " ", re.sub(r"\s*([,/])\s*", lambda m: m.group(1) + (" " if m.group(1) == "," else ""), text))
+    if "/" in text:
+        return text.replace("/", " / ", 1)
+    return None
+
+
+def mk_paren(rng, text, ctx):
+    """약어(풀네임) 꼴만: Amazon Web Services(AWS) → AWS / SDN (Software-Defined Networking) → SDN.
+    설명이 든 괄호(설계 (요구사항 정의, 기능 도출 등))는 다른 뜻이 될 수 있어 건드리지 않는다."""
+    m = re.match(r"^([^(),]+?)\s*\(([^(),]+)\)$", text)
+    if not m:
+        return None
+    outer, inner = m.groups()
+    abbr = next((x for x in (outer, inner) if re.fullmatch(r"[A-Z][A-Z0-9]{1,5}", x)), None)
+    if not abbr:
+        return None
+    full = inner if abbr == outer else outer
+    return abbr if rng.random() < 0.7 else f"{full} ({abbr})" if abbr == inner else f"{full}({abbr})"
+
+
+MK_TYPOS = {"Architectue": "Architecture", "Rsik": "Risk"}       # standard 보유기술 표기 속 오타
+
+
+def mk_typo_fix(rng, text, ctx):
+    for a, b in MK_TYPOS.items():
+        if a in text:
+            return text.replace(a, b)
+    return None
 
 
 TRANSFORMS = {
@@ -507,18 +673,29 @@ TRANSFORMS = {
     "RL-SUFFIX": rl_suffix, "RL-RANK": rl_rank, "RL-FREE": _seed("RL-FREE"),
     "CT-ABBR": _seed("CT-ABBR"), "CT-SPACE": ct_space, "CT-PAREN": ct_paren, "CT-CASE": ct_case,
     "CT-LANG": _seed("CT-LANG"), "CT-VERSION-FORMAT": ct_version_format, "CT-TYPO": ct_typo,
-    "IS-ABBR": _seed("IS-ABBR"), "IS-LANG": _seed("IS-LANG"), "IS-CASE": is_case, "IS-LEGAL": is_legal,
+    "JB-ABBR": jb_abbr, "JB-LANG": _seed("JB-LANG"), "JB-SYMBOL": _symbol, "JB-CASE": _case,
+    "GR-LANG": _seed("GR-LANG"), "GR-SUFFIX": gr_suffix, "GR-CASE": gr_case,
+    "SS-SYMBOL": _symbol, "SS-ABBR": ss_abbr, "SS-LANG": _seed("SS-LANG"), "SS-CASE": _case, "SS-SUFFIX": ss_suffix,
+    "TM-SPACE": _space, "TM-LANG": _seed("TM-LANG"), "TM-NUMBER": tm_number, "TM-ABBR": tm_abbr,
+    "TM-CASE": tm_case, "TM-UNIT-DROP": tm_unit_drop,
+    "DM-SYMBOL": dm_symbol, "DM-PAREN": dm_paren, "DM-SPACE": dm_space, "DM-LANG": _seed("DM-LANG"),
+    "MK-CASE": mk_case, "MK-SPACE": mk_space, "MK-LANG": _seed("MK-LANG"),
+    "MK-PAREN": _seed_or("MK-PAREN", mk_paren), "MK-TYPO-FIX": mk_typo_fix,
 }
 
 # 조건부 규칙(when)의 조건
-WHEN = {"PJ-YEARLY-OPS": lambda ctx: ctx["rec"]["business_type"] == "운영"}
+WHEN = {"PJ-YEARLY-OPS": lambda ctx: ctx["rec"]["business_type"] == "운영",
+        "SS-SUFFIX": lambda ctx: ctx["rec"]["job_id"] == "J07",                       # Domain Expert 스킬셋
+        "MK-TYPO-FIX": lambda ctx: any(t in ctx["rec"]["name"] for t in MK_TYPOS)}
 
 
 class Variants:
     """표준값 하나에 쓸 표기 목록(1~N개)을 만들고, 행마다 그중 하나를 고른다."""
 
-    def __init__(self, rng: Random, std: dict, rules: dict, seeds: dict):
+    def __init__(self, rng: Random, std: dict, rules: dict, seeds: dict, typos: dict | None = None):
         self.rng = rng
+        self.typos = typos or {}                    # (etype, ID) → LLM 오타 표기 (--llm-typo일 때만)
+        self.typo_prob = rules["llm_typo"]["prob"] if typos is not None else 0
         self.std = std
         self.rules = rules
         self.max_rules = rules["meta"]["max_rules_per_value"]
@@ -526,21 +703,20 @@ class Variants:
         for a in seeds["aliases"]:
             self.seeds[(a["entity_type"], a["standard_id"])][a.get("rule") or SEED_RULE].append(nfc(a["alias"]))
         self.forms: dict[tuple, list[Form]] = {}
-        self.names = {etype: {r["id"]: r["name"] for r in std[etype]}
-                      for etype in ("client", "project", "skill", "role", "certification", "cert_issuer")}
-        self.taken: dict[str, dict[str, str]] = collections.defaultdict(dict)   # etype → 비교 키 → ID
-        for etype in ("client", "project", "skill", "role", "certification", "cert_issuer"):
+        self.names = {etype: {r["id"]: r["name"] for r in std[etype]} for etype in VARIANT_SECTIONS}
+        # etype → 비교 키 → ID들. standard 안에서도 키가 같은 항목이 있다 (팀 4묶음, 보유기술 5쌍: 문맥으로 구분)
+        self.taken: dict[str, dict[str, set]] = {etype: collections.defaultdict(set) for etype in VARIANT_SECTIONS}
+        for etype in VARIANT_SECTIONS:
             for r in std[etype]:
-                self.taken[etype][make_key(r["name"])] = r["id"]
-        for s in std["skill"]:
-            if s["kind"] == "기술 공급사·제품군":
-                self.taken["skill"][make_key(s["name"])] = s["id"]
+                self.taken[etype][make_key(r["name"])].add(r["id"])
         self.clients = {c["id"]: c for c in std["client"]}
-        self.final_client = {}
-        for pc in std["project_client"]:
-            if pc["relationship_kind"] == "FINAL_CUSTOMER":
-                self.final_client.setdefault(pc["project_id"], pc["client_id"])
+        self.final_client = {pc["project_id"]: pc["client_id"] for pc in std["project_client"]}   # v3.0: 최종 고객만
         self.project_keys = self._project_keys()
+        self.team_units = collections.defaultdict(set)      # 단위 뺀 팀 이름 → 단위들 (TM-UNIT-DROP 판단 불가)
+        for t in std["team"]:
+            m = TEAM_UNIT.search(t["name"])
+            if m:
+                self.team_units[make_key(t["name"][:m.start()])].add(m.group(1))
 
     def _project_keys(self) -> dict:
         """연도·사업 유형·고객사를 뺀 이름 → 프로젝트 ID들 (빼고 나서 겹치면 판단 불가)."""
@@ -557,7 +733,7 @@ class Variants:
 
     def _ctx(self, etype: str, rec: dict) -> dict:
         ctx = {"rec": rec, "seeds": self.seeds[(etype, rec["id"])], "gold": rec["id"],
-               "project_keys": self.project_keys, "client": None,
+               "project_keys": self.project_keys, "team_units": self.team_units, "client": None,
                "company": "주식회사" in (rec.get("legal_name") or "")}
         if etype == "project":
             ctx["client"] = self.clients.get(self.final_client.get(rec["id"]))
@@ -581,12 +757,17 @@ class Variants:
         return Form(text, tuple(applied), ctx["gold"])
 
     def _usable(self, etype: str, form: Form, sid: str) -> bool:
-        """다른 ID의 표기와 겹치거나, 전처리가 칸을 쪼개는 구분자가 새로 생기면 버린다 (oraclepl/sql)."""
-        owner = self.taken[etype].get(make_key(form.text))
+        """다른 ID의 표기와 겹치거나, 전처리가 칸을 쪼개는 구분자가 새로 생기면 버린다 (oraclepl/sql).
+        standard 표기부터 다른 ID와 키가 같으면(공공사업 1팀 / 공공사업1팀) 그 키는 허용한다 (문맥으로 판정)."""
+        key = make_key(form.text)
         sep = CELL_SEPARATORS.get(etype)
         if sep and re.search(sep, form.text) and not re.search(sep, self.names[etype][sid]):
             return False
-        return bool(make_key(form.text)) and owner in (None, sid)
+        split = SPLITTERS.get(etype)       # 전처리가 표준명보다 더 잘게 쪼개면 버린다 (Oracle PL/SQL → oraclepl / sql)
+        if split and len(split(form.text)) != len(split(self.names[etype][sid])):
+            return False
+        others = self.taken[etype].get(key, set()) - {sid}
+        return bool(key) and (not others or key == make_key(self.names[etype][sid]))
 
     def forms_for(self, etype: str, rec: dict, n_range: tuple[int, int]) -> list[Form]:
         key = (etype, rec["id"])
@@ -605,9 +786,14 @@ class Variants:
         pool = list(candidates.values()) or [Form(rec["name"], (), rec["id"])]
         n = min(len(pool), self.rng.randint(*n_range))
         chosen = self.rng.sample(pool, n)
+        # LLM 오타: prob 확률로 표기 후보 하나를 오타로 바꾼다 (--llm-typo 아니면 난수도 쓰지 않아 기존 결과 그대로)
+        if self.typo_prob and self.rng.random() < self.typo_prob and self.typos.get(key):
+            typo = Form(self.typos[key], (LLM_TYPO,), rec["id"])
+            if typo.text not in candidates and self._usable(etype, typo, rec["id"]):
+                chosen[self.rng.randrange(len(chosen))] = typo
         for f in chosen:
             if f.gold == rec["id"]:
-                self.taken[etype].setdefault(make_key(f.text), rec["id"])
+                self.taken[etype][make_key(f.text)].add(rec["id"])
         self.forms[key] = chosen
         return chosen
 
@@ -659,10 +845,10 @@ def _weighted_order(rng: Random, items: list, weights: list[float]) -> list:
 
 
 def assign_projects(rng: Random, std: dict, people: list[Person], top_clients: set[str],
-                    seeded_projects: set[str], final_client: dict) -> tuple[set[str], set[str]]:
+                    seeded_projects: set[str], final_client: dict, dates: dict) -> tuple[set[str], set[str]]:
     """공동 프로젝트(2~30명, 일부 50명 이상)를 먼저 채우고 남은 행은 단독 프로젝트로 채운다.
     공동:단독 프로젝트 수 비율은 약 24:76, 고객사 행의 60%는 상위 15곳에 배정한다."""
-    projects = [p for p in std["project"] if p["contract_start"] <= BASE_MONTH]
+    projects = [p for p in std["project"] if p["start_date"] <= BASE_MONTH]
     pools = {True: [], False: []}                 # 상위 15곳 프로젝트 / 나머지, 각각 무작위 순서
     for p in rng.sample(projects, len(projects)):
         pools[final_client.get(p["id"]) in top_clients].append(p)
@@ -707,7 +893,7 @@ def assign_projects(rng: Random, std: dict, people: list[Person], top_clients: s
             rows[final_client.get(project["id"]) in top_clients] += len(members)
         else:
             project = next_project(len(members))
-        _place_shared(rng, project, members)
+        _place_shared(rng, project, members, dates)
         shared_ids.add(project["id"])
         shared_rows += len(members)
 
@@ -715,36 +901,44 @@ def assign_projects(rng: Random, std: dict, people: list[Person], top_clients: s
     for person in people:
         while len(person.rows) < person.quota:
             project = next_project(1)
-            person.rows.append(_place(rng, project, None))
+            person.rows.append(_place(rng, project, None, dates))
             solo_ids.add(project["id"])
     return shared_ids, solo_ids - shared_ids
 
 
 def _contract_months(project: dict) -> list[str]:
-    return _months(project["contract_start"], min(project["contract_end"] or BASE_MONTH, BASE_MONTH))
+    """계약 기간의 달 목록. 종료가 비면(진행 중) 기준 달까지, 종료가 미래면 그 달까지 (종료일이 미래인 이력)."""
+    return _months(project["start_date"], project["end_date"] or BASE_MONTH)
 
 
-def _place(rng: Random, project: dict, anchor: str | None) -> Participation:
-    """개인 수행 기간: 계약 기간 안. 공동 프로젝트는 anchor 달을 모두 포함해 기간이 겹친다."""
+def _place(rng: Random, project: dict, anchor: str | None, dates: dict) -> Participation:
+    """개인 수행 기간 (정리: 프로젝트 기간에 종속, 확률적으로 늦게 시작·일찍 종료).
+    기본은 계약 기간 전체. 늦게 시작·일찍 종료는 dates.late_start·early_end의 prob·max_months.
+    시작은 기준 달을 넘지 않고, 공동 프로젝트는 anchor 달을 모두 포함해 참여자끼리 기간이 겹친다."""
     months = _contract_months(project)
-    if anchor is None:
-        i = rng.randrange(len(months))
-        j = rng.randrange(i, len(months))
-    else:
-        a = months.index(anchor)
-        i, j = rng.randint(0, a), rng.randint(a, len(months) - 1)
+    last = len(months) - 1
+    a = months.index(anchor) if anchor else None
+    i, j = 0, last
+    if rng.random() < dates["late_start"]["prob"]:
+        i = rng.randint(1, dates["late_start"]["max_months"])
+    if rng.random() < dates["early_end"]["prob"]:
+        j = last - rng.randint(1, dates["early_end"]["max_months"])
+    now = max(k for k, m in enumerate(months) if m <= BASE_MONTH)
+    i = min(i, now, a if a is not None else last)
+    j = max(j, i, a if a is not None else 0)
     start = _day(rng, months[i])
     end = _day(rng, months[j], last=True)
     if end < start:
         end = start
-    ongoing = project["contract_end"] is None and j == len(months) - 1 and rng.random() < 0.6
+    ongoing = project["end_date"] is None and j == last
     return Participation(project, start, None if ongoing else end)
 
 
-def _place_shared(rng: Random, project: dict, members: list[Person]) -> None:
-    anchor = rng.choice(_contract_months(project))
+def _place_shared(rng: Random, project: dict, members: list[Person], dates: dict) -> None:
+    months = [m for m in _contract_months(project) if m <= BASE_MONTH]
+    anchor = months[len(months) // 2]
     for person in members:
-        person.rows.append(_place(rng, project, anchor))
+        person.rows.append(_place(rng, project, anchor, dates))
 
 
 # ---------------------------------------------------------------------------
@@ -774,7 +968,8 @@ def rand_date(rng: Random, lo: date, hi: date) -> date:
 
 
 class Writer:
-    """구성원 한 명의 Markdown과 정답 기록(trace)을 만든다."""
+    """구성원 한 명의 Markdown과 정답 기록(trace), LLM으로 채울 칸(slots)을 만든다.
+    LLM 칸은 자리표(⟦s3:text⟧)로 써 두고 fill_slots가 나중에 바꾼다. 자리표 하나는 줄 하나 안에만 있어 줄 번호가 안 바뀐다."""
 
     def __init__(self, rng: Random, std: dict, rules: dict, variants: Variants, idx: dict, stats: collections.Counter):
         self.rng, self.std, self.rules, self.v, self.idx, self.stats = rng, std, rules, variants, idx, stats
@@ -785,6 +980,7 @@ class Writer:
         self.placeholders = list(blanks["placeholders"].items())
         self.lines: list[str] = []
         self.trace: list[dict] = []
+        self.slots: list[dict] = []
         self.file_id = ""
 
     # 공통 ----------------------------------------------------------------
@@ -796,6 +992,30 @@ class Writer:
         self.trace.append({"file_id": self.file_id, "line": line, "field": field, "fragment": fragment,
                            "raw": raw, "gold": gold, "rules": list(rules),
                            "level": max(levels, key=LEVEL_RANK.get) if levels else None})
+
+    def pick(self, etype: str, rec: dict) -> Form:
+        f = self.forms[etype]
+        return self.v.pick(etype, rec, (f.get("min", 1), f.get("max", 6)))
+
+    def gold_table(self, header: list[str], rows: list[tuple[list, list]]) -> None:
+        """표 + 정답 기록. rows: (칸들, [(정답 칸 이름, 표기, Form)])"""
+        self.add(row(header), "| " + " | ".join("---" for _ in header) + " |")
+        for cells, golds in rows:
+            line = len(self.lines) + 1
+            self.add(row(cells))
+            for field, form in golds:
+                self.gold(field, line, form.text, form.gold, form.rules)
+        self.add("")
+
+    def slot(self, kind: str, context: dict, fallback: dict[str, str], check: dict | None = None) -> str:
+        """LLM 전부 생성 칸 하나. fallback은 키가 없거나 답이 형식에 안 맞을 때 쓰는 값 (난수 순서를 키와 무관하게 유지)."""
+        sid = f"s{len(self.slots)}"
+        self.slots.append({"id": sid, "kind": kind, "context": context, "fallback": fallback, "check": check or {}})
+        return sid
+
+    @staticmethod
+    def tok(sid: str, field: str = "text") -> str:
+        return f"⟦{sid}:{field}⟧"
 
     def blank(self, column: str) -> str | None:
         """빈칸이면 자리표시(25%) 또는 빈 문자열, 아니면 None."""
@@ -826,21 +1046,20 @@ class Writer:
         return next(r["prob"] for r in self.rules["row"] if r["id"] == rule_id)
 
     def client_cell(self, project: dict) -> tuple[str, list]:
+        """standard v3.0 project_client는 최종 고객만. 계약 주체 SK(C01)는 최종 고객이 SK그룹 계열사일 때 행 규칙으로 넣는다."""
         rng, idx = self.rng, self.idx
         crange = (self.forms["client"]["min"], self.forms["client"]["max"])
         if project["is_internal"]:
             form = self.v.pick("client", idx["client"]["C80"], crange)
             return form.text, [(form.text, "EXCLUDED", list(form.rules) + ["ROW-INTERNAL"])]
-        links = idx["project_client"][project["id"]]
-        final = [c for c, kind in links if kind == "FINAL_CUSTOMER"]
-        contract = [c for c, kind in links if kind == "CONTRACTING_PARTY"]
-        if contract and rng.random() < self._row_prob("ROW-CONTRACT"):
-            form = self.v.pick("client", idx["client"][contract[0]], crange)
+        client = idx["client"][self.v.final_client[project["id"]]]
+        sk_affiliate = client.get("group_name") == "SK그룹" and client["id"] not in ("C01", "C80")
+        if sk_affiliate and rng.random() < self._row_prob("ROW-CONTRACT"):
+            form = self.v.pick("client", idx["client"]["C01"], crange)
             return form.text, [(form.text, "HR_REVIEW:UNDECIDABLE", list(form.rules) + ["ROW-CONTRACT"])]
-        if contract:
-            parts = [self.v.pick("client", idx["client"][c], crange) for c in (final[0], contract[0])]
+        if sk_affiliate and rng.random() < self._row_prob("ROW-MULTI-CLIENT"):
+            parts = [self.v.pick("client", c, crange) for c in (client, idx["client"]["C01"])]
             return " / ".join(p.text for p in parts), [(p.text, p.gold, list(p.rules) + ["ROW-MULTI-CLIENT"]) for p in parts]
-        client = idx["client"][final[0]]
         siblings = [c for c in idx["group"].get(client.get("group_name"), []) if c["id"] != client["id"]]
         if siblings and rng.random() < self._row_prob("ROW-CLIENT-MISMATCH"):
             form = self.v.pick("client", rng.choice(siblings), crange)
@@ -848,8 +1067,12 @@ class Writer:
         form = self.v.pick("client", client, crange)
         return form.text, [(form.text, form.gold, list(form.rules))]
 
-    def role_cell(self) -> tuple[str, list]:
-        """역할 칸: 표기 변형 + 칸 단위 규칙(조합·상세·서술문·직책만·목록 밖 역할)."""
+    def domain_cell(self, project: dict) -> tuple[str, list]:
+        form = self.pick("domain", self.idx["domain"][project["domain_id"]])
+        return form.text, [(form.text, form.gold, list(form.rules))]
+
+    def role_cell(self, project: dict) -> tuple[str, list]:
+        """역할 칸: 표기 변형 + 칸 단위 규칙(조합·상세·서술문·풀어 쓴 문장·직책만·목록 밖 역할)."""
         rng, idx = self.rng, self.idx
         prob = {r["id"]: r["prob"] for r in self.rules["role"]}
         if rng.random() < prob["RL-RANK-ONLY"]:
@@ -862,6 +1085,15 @@ class Writer:
         roles = rng.choices(idx["roles"], idx["role_weights"], k=n * 2)
         roles = list({r["id"]: r for r in roles}.values())[:n]
         forms = [self.v.pick("role", r, (1, 6)) for r in roles]
+        if len(forms) == 1 and rng.random() < prob["RL-VERBOSE"]:
+            # 정리: 사용자가 맡은 일을 문장으로 길게 풀어 씀 (LLM 전부 생성). 정답은 먼저 정한 역할 ID
+            f = forms[0]
+            fallback = rng.choice(VERBOSE_TEMPLATES).format(role=f.text)
+            topic = re.sub(r"\s+", " ", re.sub(r"[\d'‘]+년?|\d+", "", project["name"])).strip()   # 숫자를 쓰지 않게 연도 뺀 이름
+            sid = self.slot("role_verbose", {"role": f.text, "project": topic}, {"text": fallback},
+                            check={"contains": f.text, "forbid": r"[,/;·&\d]|<br>|규모"})
+            text = self.tok(sid)
+            return text, [(text, f.gold, list(f.rules) + ["RL-VERBOSE"])]
         combo = ["RL-COMBO"] if len(forms) > 1 else []
         golds = [(f.text, f.gold, list(f.rules) + combo) for f in forms]
         if rng.random() < prob["RL-DESCRIPTION"]:
@@ -896,9 +1128,9 @@ class Writer:
             t = rng.choice(["PM", "사업관리"])
             items.insert(rng.randint(0, len(items)), (t, "EXCLUDED", ["SKILL-NOISE-ROLE"]))
         if rng.random() < noise["internal_system"]["prob"]:
+            systems = noise["internal_system"]["systems"]           # 고객사 → 그 고객사 시스템 skill ID
             owner = self.v.final_client.get(project["id"])
-            systems = [s for s in self.idx["internal_systems"] if s["owner_client_id"] == owner] or self.idx["internal_systems"]
-            s = rng.choice(systems)
+            s = self.idx["skill"][rng.choice(systems.get(owner) or [i for ids_ in systems.values() for i in ids_])]
             items.append((s["name"], s["id"], ["SKILL-NOISE-SYSTEM"]))
         seps, weights = zip(*cell["separators"].items())
         text = ""
@@ -915,9 +1147,9 @@ class Writer:
         return part.start.strftime("%Y%m%d"), part.end.strftime("%Y%m%d") if part.end else self.rules["dates"]["ongoing"]
 
     # 섹션 ----------------------------------------------------------------
-    def write(self, person: Person, shared_ids: set[str]) -> tuple[str, list[dict]]:
-        rng, std, idx = self.rng, self.std, self.idx
-        self.lines, self.trace, self.file_id = [], [], person.pid
+    def write(self, person: Person, shared_ids: set[str]) -> tuple[str, list[dict], list[dict]]:
+        rng = self.rng
+        self.lines, self.trace, self.slots, self.file_id = [], [], [], person.pid
 
         first = min(p.start for p in person.rows)
         hired = date(first.year, first.month, 1) - timedelta(days=30 * rng.randint(0, 36))
@@ -928,23 +1160,30 @@ class Writer:
         jobs = self._jobs(total_m, hired)
         self.add(f"# 구성원 {person.pid}", "## 프로필", "", "### 경력 및 직무 전문성 요약", "")
         self.add(*table(["전체 경력", "근속연수"], [[f"{total_m / 12:.1f}년", f"{tenure_m / 12:.1f}년"]]), "")
-        self.add(*table(["직무", "직무등급", "스킬셋", "스킬셋 수준", "직무별 경력", "스킬셋 부여일", "직무 표준 정의", "스킬셋 표준 역할 범위"],
-                        [[j["job"]["name"], j["grade"], j["skillset"]["name"], f"Lv.{j['level']}", j["career"],
-                          j["granted"], j["job"]["definition"], j["skillset"]["scope"]] for j in jobs]), "")
+        self.gold_table(["직무", "직무등급", "스킬셋", "스킬셋 수준", "직무별 경력", "스킬셋 부여일", "직무 표준 정의", "스킬셋 표준 역할 범위"],
+                        [self._job_row(j, [f"Lv.{j['level']}", j["career"], j["granted"],
+                                           j["job"]["job_definition"], j["skillset"]["skillset_scope"]]) for j in jobs])
 
         self.add("## 경력 및 이력", "", "### 주요 경력", "", "**입사 후 전체 발령/이동 이력**", "")
-        self.add(*table(["팀 이름", "시작일", "종료일", "수행업무 및 조직 맥락"], self._assignments(hired)), "")
+        self._assignments(hired)
 
         self.add("## 프로젝트 수행이력", "", "_본인이 기술한 프로젝트별 수행역할·주요성과·활용기술 (역량 근거)._", "")
         self._projects(person, shared_ids)
 
         self.add("## 보유역량 및 기술", "", "### 핵심역량", "")
-        self.add(*[f"- {c['sentence']}" for c in rng.sample(std["core_competency"], 3)], "")
+        summary = {"skillsets": [j["skillset"]["name"] for j in jobs]}
+        sid = self.slot("competency", summary, {f"c{i}": s for i, s in
+                                                enumerate(rng.sample(COMPETENCY_FALLBACK, 3), 1)})
+        self.add(*[f"- {self.tok(sid, f'c{i}')}" for i in (1, 2, 3)], "")
         self.add("### 직무 및 스킬셋", "")
-        self.add(*table(["직무", "직무등급", "스킬셋", "스킬셋레벨", "경력", "설명", "레벨사유"],
-                        [[j["job"]["name"], j["grade"], j["skillset"]["name"], f"Lv.{j['level']}", j["career"],
-                          rng.choice(j["skillset"]["descriptions"]),
-                          rng.choice(idx["level_reason"].get(j["skillset"]["id"], ["-"]))] for j in jobs]), "")
+        rows = []
+        for j in jobs:
+            sid = self.slot("job_text", {"job": j["job"]["name"], "skillset": j["skillset"]["name"], "level": j["level"]},
+                            {"description": f"• {j['skillset']['name']} 관련 업무 수행<br>• {j['job']['name']} 직무 역량 보유",
+                             "level_reason": f"• Lv.{j['level']} 수준의 {j['skillset']['name']} 수행 경험"})
+            rows.append(self._job_row(j, [f"Lv.{j['level']}", j["career"], self.tok(sid, "description"),
+                                          self.tok(sid, "level_reason")]))
+        self.gold_table(["직무", "직무등급", "스킬셋", "스킬셋레벨", "경력", "설명", "레벨사유"], rows)
         self.add("### 보유기술", "")
         self._member_skills(jobs)
 
@@ -954,7 +1193,13 @@ class Writer:
         self._activities(hired)
         self.add("### 포상", "")
         self._awards(hired)
-        return "\n".join(self.lines).rstrip() + "\n", self.trace
+        return "\n".join(self.lines).rstrip() + "\n", self.trace, self.slots
+
+    def _job_row(self, j: dict, rest: list) -> tuple[list, list]:
+        """직무·직무등급·스킬셋 세 칸은 표마다 따로 표기를 고른다 (값은 같은 표준, 정리: 1-2와 같음)."""
+        forms = [("job", self.pick("job", j["job"])), ("job_grade", self.pick("job_grade", j["grade"])),
+                 ("skillset", self.pick("skillset", j["skillset"]))]
+        return [f.text for _, f in forms] + rest, forms
 
     def _jobs(self, total_m: int, hired: date) -> list[dict]:
         rng, idx = self.rng, self.idx
@@ -962,13 +1207,15 @@ class Writer:
         out = []
         for ss in rng.sample(self.std["skillset"], n):
             out.append({"skillset": ss, "job": idx["job"][ss["job_id"]],
-                        "grade": rng.choice(self.std["job_grade"])["name"], "level": rng.randint(1, 5),
+                        "grade": rng.choice(self.std["job_grade"]), "level": rng.randint(1, 5),
                         "career": ym_text(rng.randint(12, max(12, total_m)) // 12 * 12),
                         "granted": rand_date(rng, max(hired, date(2015, 1, 1)), BASE_DATE).isoformat()})
         return out
 
-    def _assignments(self, hired: date) -> list[list]:
-        """발령 이력: 입사일~기준일을 n개 구간으로 나누고, 그 연도에 있던 팀을 고른다. 최신순."""
+    def _assignments(self, hired: date) -> None:
+        """발령 이력: 입사일~기준일을 n개 구간으로 나누고, 그 연도에 쓰인 팀을 고른다. 최신순.
+        마지막 발령의 종료는 현재(70%) 또는 미래 날짜(정리: 종료 시점을 과거·현재·미래로).
+        수행업무 칸은 `• 항목 – 역할 [꼬리표]` 한 줄 (역할은 LLM 전부 생성, 항목·꼬리표는 DB 저장 X)."""
         rng = self.rng
         days = (BASE_DATE - hired).days
         n = min(_clamp(rng.triangular(5, 48, 30), 5, 48), max(1, days // 30))
@@ -976,14 +1223,24 @@ class Writer:
         starts = [hired] + [hired + timedelta(days=c) for c in cuts]
         rows = []
         for i, s in enumerate(starts):
-            end = starts[i + 1] - timedelta(days=1) if i + 1 < len(starts) else None
+            if i + 1 < len(starts):
+                end = (starts[i + 1] - timedelta(days=1)).isoformat()
+            else:
+                end = "현재" if rng.random() < 0.7 else rand_date(rng, BASE_DATE + timedelta(days=30), BASE_DATE + timedelta(days=730)).isoformat()
             teams = [t for t in self.std["team"] if t["from_year"] <= s.year <= (t["to_year"] or BASE_DATE.year)]
             team = rng.choice(teams or self.std["team"])
-            rows.append([team["name"], s.isoformat(), end.isoformat() if end else "현재", ""])
-        return rows[::-1]
+            form = self.pick("team", team)
+            work = ""
+            if rng.random() < 0.85:
+                tag = rng.choices(*zip(*ASSIGNMENT_SOURCES.items()))[0]
+                sid = self.slot("assignment", {"team": team["name"], "start": s.isoformat(), "end": end},
+                                {"item": rng.choice(WORK_ITEMS), "role": f"{team['name']} 소속으로 {rng.choice(WORK_ROLES)}"})
+                note = f" · {rng.choice(['PMS 미등록', '증빙 없음', '본인 진술'])}" if tag == "근거 없음" else ""
+                work = f"• {self.tok(sid, 'item')} – {self.tok(sid, 'role')} [{tag}{note}]"
+            rows.append(([form.text, s.isoformat(), end, work], [("team", form)]))
+        self.gold_table(["팀 이름", "시작일", "종료일", "수행업무 및 조직 맥락"], rows[::-1])
 
     def _projects(self, person: Person, shared_ids: set[str]) -> None:
-        rng = self.rng
         grouped = collections.defaultdict(list)
         for part in sorted(person.rows, key=lambda p: p.start, reverse=True):
             title = next(t for t, y in PERIOD_GROUPS if part.start.year >= y)
@@ -999,44 +1256,55 @@ class Writer:
                 project = part.project
                 cells, golds = {}, {}
                 for column, build in (("project", lambda: self.project_cell(part, project["id"] in shared_ids)),
-                                      ("domain", lambda: (self.idx["domain"][project["domain_id"]], [])),
+                                      ("domain", lambda: self.domain_cell(project)),
                                       ("client", lambda: self.client_cell(project)),
-                                      ("role", self.role_cell),
+                                      ("role", lambda: self.role_cell(project)),
                                       ("skills", lambda: self.skill_cell(project))):
                     b = self.blank(column)
                     cells[column], golds[column] = (b, []) if b is not None else build()
+                sid = self.slot("achievement", {"project": project["name"], "business_type": project["business_type"],
+                                                "roles": [self.v.names["role"][g[1]] for g in golds["role"]
+                                                          if g[1] in self.v.names["role"]]},
+                                {"text": "<br>".join(self.rng.sample(ACHIEVEMENT_FALLBACK, self.rng.randint(1, 2)))})
                 start, end = self.date_cells(part)
                 line = len(self.lines) + 1
                 self.add(row([cells["project"], cells["domain"], cells["client"], cells["role"],
-                              project["achievement"], "-", cells["skills"], start, end]))
-                for column in ("project", "client", "role", "skills"):
+                              self.tok(sid), "-", cells["skills"], start, end]))
+                for column in ("project", "domain", "client", "role", "skills"):
                     for i, (raw, gold, rules) in enumerate(golds[column]):
                         self.gold(column, line, raw, gold, rules, i)
                 self.stats["프로젝트 행"] += 1
             self.add("")
 
     def _member_skills(self, jobs: list[dict]) -> None:
+        """보유기술: 분류를 고르고(본인 스킬셋 분류 가중) 그 분류의 standard member_skill에서 고른다.
+        분류는 기술에 종속(standard 값 그대로), 숙련도는 상/중/하 무작위."""
         rng = self.rng
         if rng.random() < 0.10:
             self.add("_(데이터 없음)_", "")
             return
         n = _clamp(rng.lognormvariate(math.log(15), 0.9), 1, 92)
         names = {j["skillset"]["name"] for j in jobs}
-        cats = self.std["tech_category"]
+        cats = self.idx["tech_category"]
         weights = [3 if names & set(c["skillsets"]) else 1 for c in cats]
         rows, seen = [], set()
         for _ in range(n * 3):
             if len(rows) >= n:
                 break
             cat = rng.choices(cats, weights)[0]
-            skill = rng.choice(cat["skills"])
-            if (cat["category"], skill) not in seen:
-                seen.add((cat["category"], skill))
-                rows.append([cat["category"], skill, rng.choice(self.std["proficiency"])["name"]])
-        self.add(*table(["분류", "기술", "숙련도"], rows), "")
+            skills = self.idx["member_skill"].get(cat["category"])
+            if not skills:
+                continue
+            rec = rng.choice(skills)
+            if rec["id"] not in seen:
+                seen.add(rec["id"])
+                form = self.pick("member_skill", rec)
+                rows.append(([rec["category"], form.text, rng.choice(["상", "중", "하"])], [("member_skill", form)]))
+        self.gold_table(["분류", "기술", "숙련도"], rows)
 
     def _certifications(self, hired: date) -> None:
-        rng, idx = self.rng, self.idx
+        """자격명만 표기 변형. 구분·발급기관은 자격명에 종속 (standard 값 그대로, 판정 X)."""
+        rng = self.rng
         if rng.random() < 0.20:
             self.add("_(데이터 없음)_", "")
             return
@@ -1044,38 +1312,251 @@ class Writer:
         certs = rng.sample(self.std["certification"], n)
         if rng.random() < 0.1:
             certs.append(rng.choice(certs))                 # 같은 자격을 다시 딴 행 (같은 ID)
-        self.add(row(["자격명", "구분", "발급기관", "취득일"]), "| --- | --- | --- | --- |")
+        rows = []
         for cert in certs:
-            name = self.v.pick("certification", cert, (self.forms["certification"]["min"], self.forms["certification"]["max"]))
-            issuer = self.v.pick("cert_issuer", idx["cert_issuer"][cert["issuer_id"]],
-                                 (self.forms["cert_issuer"]["min"], self.forms["cert_issuer"]["max"]))
-            line = len(self.lines) + 1
-            self.add(row([name.text, idx["cert_type"][cert["cert_type_id"]], issuer.text,
-                          rand_date(rng, hired - timedelta(days=365 * 3), BASE_DATE).isoformat()]))
-            self.gold("cert_name", line, name.text, name.gold, name.rules)
-            self.gold("cert_issuer", line, issuer.text, issuer.gold, issuer.rules)
-        self.add("")
+            name = self.pick("certification", cert)
+            rows.append(([name.text, cert["cert_type"], cert["issuer"],
+                          rand_date(rng, hired - timedelta(days=365 * 3), BASE_DATE).isoformat()], [("cert_name", name)]))
+        self.gold_table(["자격명", "구분", "발급기관", "취득일"], rows)
 
     def _activities(self, hired: date) -> None:
-        rng, idx = self.rng, self.idx
+        """전문가활동: 구분·유형은 닫힌 값에서 고르고, 제목·설명은 LLM 전부 생성. 기간은 규칙 기반 랜덤."""
+        rng = self.rng
         if rng.random() < 0.70:
             self.add("_(데이터 없음)_", "")
             return
-        for act in rng.sample(self.std["expert_activity"], rng.randint(1, 4)):
+        for _ in range(rng.randint(1, 4)):
+            scope, kind = rng.choice(["사내", "대외"]), rng.choice(["강의", "기술자문", "기타"])
             start = rand_date(rng, hired, BASE_DATE)
             end = min(BASE_DATE, start + timedelta(days=rng.choice([0, 0, 1, 2, 30, 60])))
-            self.add(f"**{act['title']}** _({idx['expert_scope'][act['scope_id']]} 전문가 활동 · "
-                     f"{idx['expert_type'][act['activity_type_id']]} · {start.isoformat()}~{end.isoformat()})_")
-            if act.get("description"):
-                self.add(f"- {act['description']}")
-            self.add("")
+            title, desc = rng.choice(ACTIVITY_FALLBACK)
+            sid = self.slot("activity", {"scope": scope, "type": kind}, {"title": title, "description": desc})
+            self.add(f"**{self.tok(sid, 'title')}** _({scope} 전문가 활동 · {kind} · {start.isoformat()}~{end.isoformat()})_",
+                     f"- {self.tok(sid, 'description')}", "")
 
     def _awards(self, hired: date) -> None:
+        """포상: 제목·수여자·사유는 LLM 전부 생성, 날짜는 규칙 기반 랜덤."""
         rng = self.rng
-        for award in rng.sample(self.std["award"], rng.randint(1, 4)):
+        for _ in range(rng.randint(1, 4)):
             when = rand_date(rng, hired, BASE_DATE)
-            self.add(f"- {award['title']} ({when.isoformat()} / {rng.choice(award['awarded_by'])})",
-                     f"  - {rng.choice(award['reasons'])}")
+            title, by, reason = rng.choice(AWARD_FALLBACK)
+            sid = self.slot("award", {"date": when.isoformat()}, {"title": title, "awarded_by": by, "reason": reason})
+            self.add(f"- {self.tok(sid, 'title')} ({when.isoformat()} / {self.tok(sid, 'awarded_by')})",
+                     f"  - {self.tok(sid, 'reason')}")
+
+
+# ---------------------------------------------------------------------------
+# LLM 전부 생성 칸 (데이터 정리 「LLM으로 전부 생성하기」)
+# 키·모델은 .env: GENERATOR_LLM_API_KEY (필수), GENERATOR_LLM_MODEL, GENERATOR_LLM_URL (OpenAI 호환 chat/completions)
+# 키가 없거나 답이 형식에 안 맞으면 fallback 문장을 쓴다 → 키 없이도 같은 구조의 프로필이 나온다
+# ---------------------------------------------------------------------------
+
+LLM_DEFAULTS = {"GENERATOR_LLM_URL": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+                "GENERATOR_LLM_MODEL": "gemini-2.5-flash"}
+LLM_CACHE = os.path.join(ROOT, "out", "cache", "generate")      # 같은 질문은 다시 부르지 않는다 (재실행 결과 고정)
+
+ASSIGNMENT_SOURCES = {"PMS": 0.5, "SELF_A": 0.15, "SELF_B": 0.1, "PEER": 0.15, "근거 없음": 0.1}   # 추정
+VERBOSE_TEMPLATES = ["프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 {role} 역할 수행",
+                     "요구사항 분석부터 오픈까지 품질과 일정을 챙기는 {role} 역할을 맡음",
+                     "고객사 담당자와 협의하며 업무 범위를 조율하는 {role}로 참여",
+                     "현장 이슈를 정리하고 해결 방안을 마련하는 {role} 업무를 담당함"]
+WORK_ITEMS = ["고객 요구사항 분석", "시스템 운영 지원", "신규 사업 제안", "프로젝트 관리", "품질 점검", "아키텍처 검토"]
+WORK_ROLES = ["담당 업무 수행", "팀 과제 지원", "주요 과제 리딩", "운영 안정화 지원"]
+ACHIEVEMENT_FALLBACK = ["주요 기능 적기 오픈", "운영 안정화 및 장애 감소", "고객 요구사항 반영 및 이슈 해결",
+                        "처리 성능 개선", "품질 점검 체계 정착", "업무 자동화로 운영 부담 감소"]
+COMPETENCY_FALLBACK = ["대규모 프로젝트를 일정과 품질 기준에 맞춰 수행한 경험", "고객 요구를 구조화해 해결 방안으로 연결하는 역량",
+                       "운영 중 장애를 분석하고 재발을 막는 개선 경험", "신기술을 빠르게 익혀 업무에 적용하는 역량",
+                       "여러 조직과 협업해 과제를 조율하는 커뮤니케이션 역량"]
+ACTIVITY_FALLBACK = [("사내 기술 세미나 발표", "담당 기술의 적용 사례를 공유함"), ("신입 구성원 교육", "업무 기초 과정을 강의함"),
+                     ("고객사 기술 자문", "시스템 개선 방향을 자문함")]
+AWARD_FALLBACK = [("우수 제안상", "사업개발부문장", "신규 사업 수주에 기여"), ("프로젝트 공로상", "대표이사", "대형 프로젝트 성공적 완수"),
+                  ("Best Architect상", "Tech센터장", "아키텍처 표준 수립에 기여"), ("고객 만족상", "사업부문장", "고객 만족도 향상에 기여")]
+
+LLM_GUIDE = """너는 IT 서비스 회사(SK AX) 구성원의 가상 인사 프로필에서 자유 서술 칸을 채운다.
+구성원 요약과 slots가 주어진다. slot마다 kind에 맞는 필드를 한국어로 쓴다 (기술 이름은 영문 그대로).
+- 실제 인물 이름은 쓰지 않는다. 주어진 문맥(프로젝트·팀·스킬셋)에 맞게 쓴다
+- '|' 기호와 줄바꿈은 쓰지 않는다. 여러 줄이 필요하면 "<br>"로 잇는다 (아래에서 허용한 칸만)
+- 출력은 JSON 객체 하나만. slot id마다 아래 필드 이름을 그대로 키로 쓴다
+  예: {"s0": {"text": "배치 처리 시간 30% 단축"}, "s1": {"item": "운영 지원", "role": "장애 대응 담당"}}
+
+kind별 필드:
+- achievement: text = 그 프로젝트의 주요성과 1~3개, "<br>"로 잇기 (예: 배치 처리 시간 30% 단축<br>오픈 후 장애 0건)
+- assignment: item = 수행업무 항목 (짧은 명사구), role = 그 팀에서 맡은 역할 한 문장
+- competency: c1, c2, c3 = 서로 다른 핵심역량 문장
+- job_text: description = 스킬셋 설명 1~3개 ("• "로 시작, "<br>"로 잇기), level_reason = 레벨 사유 1~2개 (같은 형식)
+- activity: title = 전문가활동 제목 (scope·type에 맞게), description = 활동 설명 한 문장
+- award: title = 포상명, awarded_by = 수여자 (직책이나 조직명), reason = 수여 사유 한 문장
+- role_verbose: text = 그 프로젝트에서 맡은 일을 길게 풀어 쓴 한 문장.
+  context.role을 대소문자·띄어쓰기까지 글자 그대로 넣는다 (Ta면 Ta). 쉼표·슬래시·세미콜론·숫자(연도 포함)와 "규모"라는 단어는 쓰지 않는다
+"""
+LLM_CHUNK = 25
+LLM_TYPO = "LLM-TYPO"
+TYPO_CHUNK = 20          # 묶음이 크면 이름을 안 바꾸고 그대로 돌려준다 (gpt-4o-mini, 60개 묶음에서 70%)
+TYPO_GUIDE = """아래 항목은 회사 인사 시스템의 표준 이름이다. 각 항목마다 사람이 손으로 입력하다 낼 법한 오타 표기를 1개씩 만든다.
+- 글자 하나 빠짐·바뀜·중복, 이웃 글자 순서 뒤바뀜, 한글 받침 누락, 자판 실수 중 하나만
+- 숫자(연도·차수·번호)와 기호는 그대로 둔다. 단어를 더하거나 빼지 않는다
+- 뜻이 다른 실제 단어가 되지 않게 한다 (PM → PL 금지). 대소문자·띄어쓰기만 바꾸지 않는다
+- 모든 항목을 반드시 원래 표기와 다르게 쓴다. 원래 이름을 그대로 돌려주면 안 된다
+- 출력은 JSON 객체 하나만: {"항목 id": "오타 표기", ...}
+  예: {"skill:S002": "Pyhton", "client:C02": "SK텔레곰", "team:T004": "Netwrok팀"}
+"""
+MULTILINE = {("achievement", "text"), ("job_text", "description"), ("job_text", "level_reason")}
+
+
+def env(name: str) -> str | None:
+    """환경 변수 → 저장소 루트 .env → 기본값."""
+    if os.environ.get(name):
+        return os.environ[name]
+    path = os.path.join(ROOT, ".env")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith(f"{name}=") and line.split("=", 1)[1].strip():
+                    return line.split("=", 1)[1].strip()
+    return LLM_DEFAULTS.get(name)
+
+
+def llm_json(prompt: str, retries: int = 6) -> dict | None:
+    """OpenAI 호환 chat/completions 호출 → 답 속 JSON 객체. 키가 없거나 실패하면 None."""
+    key = env("GENERATOR_LLM_API_KEY")
+    if not key:
+        return None
+    model, url = env("GENERATOR_LLM_MODEL"), env("GENERATOR_LLM_URL")
+    path = os.path.join(LLM_CACHE, hashlib.sha256(f"{model}\n{prompt}".encode()).hexdigest()[:32] + ".json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request(url, data=body, method="POST",
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    # ponytail: 지수 백오프 최대 약 1분. 무료 등급 분당 한도에 자주 걸리면 --llm-workers를 줄인다
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                content = json.loads(r.read())["choices"][0]["message"]["content"]
+            data = json.loads(re.search(r"\{.*\}", content, re.S).group(0))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries:
+                time.sleep(2 ** attempt)
+                continue
+            print(f"\nLLM HTTP {e.code}: {e.read()[:200].decode(errors='replace')}")
+            return None
+        except (urllib.error.URLError, TimeoutError, KeyError, AttributeError, json.JSONDecodeError) as e:
+            if attempt < retries:
+                time.sleep(2 ** attempt)
+                continue
+            print(f"\nLLM 실패: {e}")
+            return None
+    os.makedirs(LLM_CACHE, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+    return data
+
+
+def _clean(kind: str, field: str, value) -> str | None:
+    if not isinstance(value, str):
+        return None
+    v = re.sub(r"\s+", " ", value.replace("|", "/").replace("⟦", "").replace("⟧", "")).strip()
+    if (kind, field) not in MULTILINE:
+        v = re.sub(r"\s*<br\s*/?>\s*", " ", v)
+    elif kind == "job_text":                                    # 목록 칸: 줄마다 `• `
+        v = "<br>".join("• " + re.sub(r"^[•\-·*]\s*", "", x) for x in re.split(r"\s*<br\s*/?>\s*", v) if x.strip())
+    if kind == "activity":
+        v = v.replace("*", "").replace("_(", "(")
+    if kind == "award" and field == "awarded_by":
+        v = re.sub(r"[()]", "", v)
+    return v or None
+
+
+def _edit(a: str, b: str) -> int:
+    """글자 편집 거리 (Levenshtein)."""
+    prev = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        cur = [i]
+        for j, y in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x != y)))
+        prev = cur
+    return prev[-1]
+
+
+def _one_typo(name: str, typo: str, max_edit: int) -> bool:
+    """단어 하나 안의 작은 오타인가: 단어 수 같음, 다른 단어 1개, 그 단어의 편집 거리 max_edit 이하."""
+    a, b = name.split(), typo.split()
+    diff = [(x, y) for x, y in zip(a, b) if x.lower() != y.lower()]
+    return len(a) == len(b) and len(diff) == 1 and _edit(*diff[0]) <= max_edit
+
+
+def build_typos(std: dict, cfg: dict, workers: int) -> dict:
+    """표준명마다 LLM 오타 후보 1개 → 코드 검사를 통과한 것만 {(섹션, ID): 오타}.
+    검사: 숫자 그대로, 비교 키가 다름(대소문자·띄어쓰기만 다른 것 제외), | 줄바꿈 없음,
+          단어 수 그대로이고 바뀐 단어는 하나, 그 단어 안 글자 차이 max_edit 이하 (Platform → Palette, 단어 빠짐 제외).
+    다른 ID와 겹치는지·전처리가 쪼개는지는 쓸 때 Variants._usable이 본다."""
+    items = [(sec, r["id"], r["name"]) for sec in VARIANT_SECTIONS for r in std[sec]
+             if len(make_key(r["name"])) >= cfg["min_key_length"]]
+    ask = lambda part: llm_json(TYPO_GUIDE + "\n" + json.dumps({f"{sec}:{i}": n for sec, i, n in part}, ensure_ascii=False)) or {}
+    answers = {}
+    for _ in range(2):          # 그대로 돌려줬거나 빠진 항목은 한 번 더 묻는다
+        todo = [x for x in items if not isinstance(answers.get(f"{x[0]}:{x[1]}"), str)
+                or make_key(answers[f"{x[0]}:{x[1]}"]) == make_key(x[2])]
+        with concurrent.futures.ThreadPoolExecutor(workers) as pool:
+            for got in pool.map(ask, [todo[i:i + TYPO_CHUNK] for i in range(0, len(todo), TYPO_CHUNK)]):
+                answers.update({k: v for k, v in got.items() if isinstance(v, str) and k in {f"{a}:{b}" for a, b, _ in todo}})
+    out, bad = {}, collections.Counter()
+    for sec, i, name in items:
+        t = answers.get(f"{sec}:{i}")
+        if not isinstance(t, str) or not t.strip() or re.search(r"[|\n⟦⟧]", t):
+            bad["답 없음"] += 1
+            continue
+        t, k, k0 = nfc(t), make_key(t), make_key(name)
+        if k == k0:
+            bad["대소문자·띄어쓰기만 다름"] += 1
+        elif re.findall(r"\d+", t) != re.findall(r"\d+", name):
+            bad["숫자 바뀜"] += 1
+        elif not _one_typo(name, t, cfg["max_edit"]):
+            bad["단어 바뀜·빠짐·여러 곳"] += 1
+        else:
+            out[(sec, i)] = t
+    print(f"LLM 오타 후보: {len(out)}/{len(items)}개 통과 (탈락 {dict(bad)})")
+    return out
+
+
+def _answer(s: dict, answers: dict) -> dict:
+    got = answers.get(s["id"]) if isinstance(answers.get(s["id"]), dict) else {}
+    if isinstance(got.get(s["kind"]), dict):          # {"s0": {"assignment": {...}}}처럼 한 겹 더 감싼 답
+        got = got[s["kind"]]
+    if len(s["fallback"]) == 1 and len(got) == 1:      # 칸이 하나면 키 이름이 달라도 받는다 ({"필드": …})
+        got = {next(iter(s["fallback"])): next(iter(got.values()))}
+    return got
+
+
+def fill_slots(text: str, trace: list[dict], slots: list[dict], use_llm: bool) -> tuple[str, list[dict], collections.Counter]:
+    """구성원 한 명의 자리표를 LLM 답(형식이 맞을 때) 또는 fallback으로 바꾼다."""
+    stats = collections.Counter()
+    answers = {}
+    # 한 번에 칸이 많으면 모델이 앞쪽만 쓰고 멈춘다 (gpt-4o-mini: 100칸 중 46칸) → LLM_CHUNK칸씩 나눠 부른다
+    # 답에서 빠지거나 필드가 틀린 칸(주요성과에 item·role)은 한 번 더 묻는다
+    for _ in range(2 if use_llm else 0):
+        todo = [s for s in slots if not all(isinstance(_answer(s, answers).get(f), str) for f in s["fallback"])]
+        for i in range(0, len(todo), LLM_CHUNK):
+            part = todo[i:i + LLM_CHUNK]
+            prompt = LLM_GUIDE + "\nslots:\n" + json.dumps(
+                [{"id": s["id"], "kind": s["kind"], "context": s["context"]} for s in part], ensure_ascii=False)
+            got = llm_json(prompt)
+            stats["LLM 호출 성공" if got else "LLM 호출 실패·키 없음"] += 1
+            answers.update(got or {})
+    values = {}
+    for s in slots:
+        got = _answer(s, answers)
+        for field, fb in s["fallback"].items():
+            v = _clean(s["kind"], field, got.get(field))
+            chk = s["check"]
+            if v and (chk.get("contains", "") not in v or (chk.get("forbid") and re.search(chk["forbid"], v))):
+                v = None
+            stats["LLM 칸" if v else "fallback 칸"] += 1
+            values[f"⟦{s['id']}:{field}⟧"] = v or fb
+    swap = lambda t: re.sub(r"⟦s\d+:\w+⟧", lambda m: values[m.group(0)], t)    # 값에는 | ·줄바꿈이 없다 (_clean)
+    return swap(text), [{**t, "raw": swap(t["raw"])} for t in trace], stats
 
 
 # ---------------------------------------------------------------------------
@@ -1086,22 +1567,15 @@ def build_index(std: dict) -> dict:
     idx = {
         "client": {c["id"]: c for c in std["client"]},
         "skill": {s["id"]: s for s in std["skill"]},
-        "domain": {d["id"]: d["name"] for d in std["domain"]},
+        "domain": {d["id"]: d for d in std["domain"]},
         "job": {j["id"]: j for j in std["job"]},
-        "cert_type": {c["id"]: c["name"] for c in std["cert_type"]},
-        "cert_issuer": {c["id"]: c for c in std["cert_issuer"]},
-        "expert_scope": {s["id"]: s["name"] for s in std["expert_scope"]},
-        "expert_type": {s["id"]: s["name"] for s in std["expert_activity_type"]},
-        "project_client": collections.defaultdict(list),
-        "level_reason": collections.defaultdict(list),
+        "tech_category": std["tech_category"],
+        "member_skill": collections.defaultdict(list),     # 분류 이름 → standard 보유기술
         "group": collections.defaultdict(list),
         "roles": std["role"],
-        "internal_systems": [s for s in std["skill"] if s["owner_client_id"]],
     }
-    for pc in std["project_client"]:
-        idx["project_client"][pc["project_id"]].append((pc["client_id"], pc["relationship_kind"]))
-    for lr in std["level_reason"]:
-        idx["level_reason"][lr["skillset_id"]].append(lr["text"])
+    for m in std["member_skill"]:
+        idx["member_skill"][m["category"]].append(m)
     for c in std["client"]:
         if c.get("group_name"):
             idx["group"][c["group_name"]].append(c)
@@ -1127,7 +1601,7 @@ def summarize(people: list[Person], shared: set[str], solo: set[str], top_client
     print(f"  1인당 행: 중앙값 {statistics.median(counts)} / 상위 10% 경계 {p90} / 최대 {counts[-1]}")
     print(f"  프로젝트: 공동 {len(shared)} · 단독 {len(solo)} (공동 비율 {len(shared) / max(1, len(shared) + len(solo)):.1%})")
     print(f"  고객사 표기 중 상위 15곳: {top_rows / max(1, len(client_rows)):.1%}")
-    for column in ("project", "client", "role", "skills", "domain"):
+    for column in ("project", "client", "role", "skills", "domain"):  # 프로젝트 행 칸
         print(f"  빈칸 {column}: {stats[f'빈칸:{column}'] / max(1, rows):.1%} (자리표시 {stats[f'자리표시:{column}']})")
     uniq = collections.defaultdict(set)
     for t in trace:
@@ -1193,9 +1667,12 @@ def main() -> None:
     ap.add_argument("--seeds", nargs="+", default=[os.path.join(ROOT, "generator", "variant_seeds.yml")],
                     help="별칭 파일들 (합쳐서 검증). 시험용은 개발용 + 비공개 시험용")
     ap.add_argument("--known-gold", help="이 정답지에 없던 표기를 unseen: true로 표시 (시험용: 개발용 정답지)")
+    ap.add_argument("--no-llm", action="store_true", help="LLM을 부르지 않고 fallback 문장만 (구조 확인용)")
+    ap.add_argument("--llm-workers", type=int, default=2, help="LLM 동시 호출 수 (무료 등급은 분당 한도가 낮다)")
+    ap.add_argument("--llm-typo", action="store_true", help="LLM 오타 표기를 섞는다 (variant_rules.yml llm_typo, 개발용·시험용 모두)")
     args = ap.parse_args()
 
-    std = load_yaml("config", "standard.yml")
+    std = _standard()                     # 이름 칸을 name으로 맞춘 standard (전처리와 같은 값)
     rules = load_yaml("generator", "variant_rules.yml")
     seeds = {"schema_version": 1, "aliases": []}
     for path in args.seeds:
@@ -1205,14 +1682,20 @@ def main() -> None:
             raise SystemExit(f"{path}: schema_version이 1이 아님")
         seeds["aliases"] += part.get("aliases") or []
     validate_seeds(seeds, std, rules)
-    for sec in ("client", "project", "skill", "role", "certification", "cert_issuer", "row"):
+    for sec in VARIANT_SECTIONS + ("row",):
         for r in rules[sec]:
             if r.get("level"):
                 RULE_LEVEL[r["id"]] = r["level"]
+    RULE_LEVEL[LLM_TYPO] = rules["llm_typo"]["level"]
+    typos = None
+    if args.llm_typo:
+        if args.no_llm or not env("GENERATOR_LLM_API_KEY"):
+            raise SystemExit("--llm-typo는 LLM 키가 필요합니다 (.env GENERATOR_LLM_API_KEY)")
+        typos = build_typos(std, rules["llm_typo"], args.llm_workers)
 
     rng = Random(rules["meta"]["seed"] if args.seed is None else args.seed)
     idx = build_index(std)
-    variants = Variants(rng, std, rules, seeds)
+    variants = Variants(rng, std, rules, seeds, typos)
 
     # 0. 상위 15곳: 고객사 행의 60%. C80(SK AX)은 사내 프로젝트에만 나오므로 뺀다
     top_clients = set(rng.sample(sorted(c["id"] for c in std["client"] if c["id"] != "C80"), 15))
@@ -1221,17 +1704,27 @@ def main() -> None:
     width = max(3, len(str(args.count)))
     people = [Person(f"{args.prefix}{i:0{width}d}", _clamp(rng.lognormvariate(math.log(13), 0.857), 3, 200))
               for i in range(1, args.count + 1)]
-    shared, solo = assign_projects(rng, std, people, top_clients, seeded_projects, variants.final_client)
+    shared, solo = assign_projects(rng, std, people, top_clients, seeded_projects, variants.final_client, rules["dates"])
 
     os.makedirs(args.out, exist_ok=True)
     stats: collections.Counter = collections.Counter()
     writer = Writer(rng, std, rules, variants, idx, stats)
+    drafts = [writer.write(person, shared) for person in people]       # 난수는 여기까지만 (LLM 결과와 무관)
+    use_llm = not args.no_llm and bool(env("GENERATOR_LLM_API_KEY"))
+    print(f"LLM 전부 생성 칸: {'LLM ' + env('GENERATOR_LLM_MODEL') if use_llm else 'fallback 문장 (키 없음 또는 --no-llm)'}")
     trace_all = []
-    for person in people:
-        text, trace = writer.write(person, shared)
-        with open(os.path.join(args.out, f"{person.pid}.md"), "w", encoding="utf-8") as f:
-            f.write(text)
-        trace_all.extend(trace)
+    with concurrent.futures.ThreadPoolExecutor(args.llm_workers) as pool:
+        filled = pool.map(lambda d: fill_slots(*d, use_llm), drafts)
+        for i, (person, (text, trace, s)) in enumerate(zip(people, filled), 1):
+            with open(os.path.join(args.out, f"{person.pid}.md"), "w", encoding="utf-8") as f:
+                f.write(text)
+            trace_all.extend(trace)
+            stats.update(s)
+            if use_llm:
+                print(f"\r{i}/{len(people)}명", end="", flush=True)
+    if use_llm:
+        print()
+    print("  " + ", ".join(f"{k} {stats[k]}" for k in ("LLM 호출 성공", "LLM 호출 실패·키 없음", "LLM 칸", "fallback 칸") if stats[k]))
 
     summarize(people, shared, solo, top_clients, trace_all, stats)
     known = None

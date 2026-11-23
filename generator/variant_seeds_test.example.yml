@@ -2,7 +2,7 @@
 #
 # 1. 이 파일을 generator/private/variant_seeds_test.yml로 복사한다 (generator/private/는 gitignore)
 # 2. aliases에 시험용 별칭을 채운다. 형식은 generator/variant_seeds.yml과 같다
-#      - entity_type: client | project | skill | role | certification | cert_issuer
+#      - entity_type: client | project | skill | role | certification | job | job_grade | skillset | team | domain | member_skill
 #        standard_id: config/standard.yml의 ID
 #        alias: 원문 표기
 #        rule: (선택) variant_rules.yml 규칙 ID. 없으면 완성 표기 하나로 쓴다 (SEED)

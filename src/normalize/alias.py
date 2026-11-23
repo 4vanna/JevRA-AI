@@ -17,7 +17,7 @@ import os
 
 import yaml
 
-from candidates import ROOT, _standard, clients_in_name, entity_types, row_client_ids, year_conflict
+from candidates import ROOT, _standard, clients_in_name, entity_types, make_key, row_client_ids, year_conflict
 
 ALIAS_PATH = os.path.join(ROOT, "out", "alias", "aliases.jsonl")
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
@@ -41,6 +41,12 @@ def context_key(m: dict) -> str:
         return f"{','.join(sorted(row_client_ids(ctx.get('clients') or [])))}|{int(year_conflict(m))}"
     if m["type"] == "CLIENT":
         return ",".join(sorted(clients_in_name(ctx.get("project"))))
+    if m["type"] == "TEAM":            # 키가 같은 다른 팀을 사용 연도로 고른다
+        return (ctx.get("start") or "")[:4]
+    if m["type"] == "MEMBER_SKILL":    # 같은 이름이 분류마다 다른 ID
+        return make_key(ctx.get("category") or "")
+    if m["type"] == "SKILLSET":        # 같은 행 직무와 어긋나면 다른 판정
+        return make_key(ctx.get("job") or "")
     return ""
 
 
