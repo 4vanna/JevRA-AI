@@ -1165,7 +1165,7 @@ class Writer:
                                            j["job"]["job_definition"], j["skillset"]["skillset_scope"]]) for j in jobs])
 
         self.add("## 경력 및 이력", "", "### 주요 경력", "", "**입사 후 전체 발령/이동 이력**", "")
-        self._assignments(hired)
+        self._assignments(hired, person)
 
         self.add("## 프로젝트 수행이력", "", "_본인이 기술한 프로젝트별 수행역할·주요성과·활용기술 (역량 근거)._", "")
         self._projects(person, shared_ids)
@@ -1212,31 +1212,55 @@ class Writer:
                         "granted": rand_date(rng, max(hired, date(2015, 1, 1)), BASE_DATE).isoformat()})
         return out
 
-    def _assignments(self, hired: date) -> None:
+    def _assignments(self, hired: date, person: Person) -> None:
         """발령 이력: 입사일~기준일을 n개 구간으로 나누고, 그 연도에 쓰인 팀을 고른다. 최신순.
         마지막 발령의 종료는 현재(70%) 또는 미래 날짜(정리: 종료 시점을 과거·현재·미래로).
-        수행업무 칸은 `• 항목 – 역할 [꼬리표]` 한 줄 (역할은 LLM 전부 생성, 항목·꼬리표는 DB 저장 X)."""
+        수행업무 칸은 실제 샘플 형식: `[출처 꼬리표]` 머리줄 + `- 항목 — 역할` 1~3줄.
+        역할(assignment_item)은 LLM 전부 생성, 꼬리표·근거 없음 사유·항목은 DB 저장 X.
+        역할이 붙는 출처는 본인 작성 프로젝트·PMS뿐이고, 그 항목은 발령 기간에 겹친 본인 프로젝트명을 먼저 쓴다."""
         rng = self.rng
         days = (BASE_DATE - hired).days
         n = min(_clamp(rng.triangular(5, 48, 30), 5, 48), max(1, days // 30))
         cuts = sorted(rng.sample(range(1, days), n - 1)) if n > 1 else []
         starts = [hired] + [hired + timedelta(days=c) for c in cuts]
+        sources, weights = zip(*ASSIGNMENT_SOURCES.items())
         rows = []
         for i, s in enumerate(starts):
             if i + 1 < len(starts):
-                end = (starts[i + 1] - timedelta(days=1)).isoformat()
+                end_d = starts[i + 1] - timedelta(days=1)
+                end = end_d.isoformat()
             else:
-                end = "현재" if rng.random() < 0.7 else rand_date(rng, BASE_DATE + timedelta(days=30), BASE_DATE + timedelta(days=730)).isoformat()
+                end_d = rand_date(rng, BASE_DATE + timedelta(days=30), BASE_DATE + timedelta(days=730))
+                end = "현재" if rng.random() < 0.7 else end_d.isoformat()
             teams = [t for t in self.std["team"] if t["from_year"] <= s.year <= (t["to_year"] or BASE_DATE.year)]
             team = rng.choice(teams or self.std["team"])
             form = self.pick("team", team)
             work = ""
-            if rng.random() < 0.85:
-                tag = rng.choices(*zip(*ASSIGNMENT_SOURCES.items()))[0]
-                sid = self.slot("assignment", {"team": team["name"], "start": s.isoformat(), "end": end},
-                                {"item": rng.choice(WORK_ITEMS), "role": f"{team['name']} 소속으로 {rng.choice(WORK_ROLES)}"})
-                note = f" · {rng.choice(['PMS 미등록', '증빙 없음', '본인 진술'])}" if tag == "근거 없음" else ""
-                work = f"• {self.tok(sid, 'item')} – {self.tok(sid, 'role')} [{tag}{note}]"
+            if rng.random() < ASSIGNMENT_FILLED:
+                src = rng.choices(sources, weights)[0]
+                if src == NO_EVIDENCE:
+                    work = f"[{NO_EVIDENCE} · {rng.choice(NO_EVIDENCE_REASONS).format(d=rng.randint(1, 29), n=rng.randint(1, 30))}]"
+                else:
+                    with_role = src in ROLE_SOURCES
+                    k = rng.randint(1, 3)
+                    overlap = sorted({p.project["name"] for p in person.rows
+                                      if p.start <= end_d and (p.end or BASE_DATE) >= s}) if with_role else []
+                    known = rng.sample(overlap, min(k, len(overlap)))
+                    fields, fallback = [], {}
+                    for j in range(1, k + 1):
+                        if j > len(known):
+                            fields.append(f"i{j}")
+                            fallback[f"i{j}"] = rng.choice(WORK_ITEMS)
+                        if with_role:
+                            fields.append(f"r{j}")
+                            fallback[f"r{j}"] = rng.choice(SHORT_ROLES)
+                    sid = self.slot("assignment", {"team": team["name"], "source": src, "projects": known,
+                                                   "fields": fields}, fallback)
+                    lines = [f"[{src}]"]
+                    for j in range(1, k + 1):
+                        item = known[j - 1] if j <= len(known) else self.tok(sid, f"i{j}")
+                        lines.append(f"- {item}" + (f" — {self.tok(sid, f'r{j}')}" if with_role else ""))
+                    work = "<br>".join(lines)
             rows.append(([form.text, s.isoformat(), end, work], [("team", form)]))
         self.gold_table(["팀 이름", "시작일", "종료일", "수행업무 및 조직 맥락"], rows[::-1])
 
@@ -1355,13 +1379,20 @@ LLM_DEFAULTS = {"GENERATOR_LLM_URL": "https://generativelanguage.googleapis.com/
                 "GENERATOR_LLM_MODEL": "gemini-2.5-flash"}
 LLM_CACHE = os.path.join(ROOT, "out", "cache", "generate")      # 같은 질문은 다시 부르지 않는다 (재실행 결과 고정)
 
-ASSIGNMENT_SOURCES = {"PMS": 0.5, "SELF_A": 0.15, "SELF_B": 0.1, "PEER": 0.15, "근거 없음": 0.1}   # 추정
+# 수행업무 출처 꼬리표 (데이터 정리 source: SELF_A / PEER / PMS / SELF_B / NONE). 비율은 실제 샘플 P01~P10 머리줄 306개
+NO_EVIDENCE = "근거 없음"
+ASSIGNMENT_SOURCES = {"본인 작성 · 프로젝트 수행이력": 0.63, "당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인": 0.20,
+                      "공식 PMS 투입이력": 0.11, "본인 작성 · 성과노트 과제": 0.03, NO_EVIDENCE: 0.03}
+ROLE_SOURCES = {"본인 작성 · 프로젝트 수행이력", "공식 PMS 투입이력"}     # 이 출처만 `— 역할`이 붙는다
+ASSIGNMENT_FILLED = 0.96                                                # 실제 샘플: 291행 중 280행
+NO_EVIDENCE_REASONS = ["발령기간 {d}일(30일 미만), 동료 후보 {n}건이 동일 프로젝트 2명·기간 커버리지 기준을 충족하지 못함",
+                       "동료 후보 {n}건이 있으나 기간 커버리지·공통근거 기준을 충족하지 못함"]
 VERBOSE_TEMPLATES = ["프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 {role} 역할 수행",
                      "요구사항 분석부터 오픈까지 품질과 일정을 챙기는 {role} 역할을 맡음",
                      "고객사 담당자와 협의하며 업무 범위를 조율하는 {role}로 참여",
                      "현장 이슈를 정리하고 해결 방안을 마련하는 {role} 업무를 담당함"]
 WORK_ITEMS = ["고객 요구사항 분석", "시스템 운영 지원", "신규 사업 제안", "프로젝트 관리", "품질 점검", "아키텍처 검토"]
-WORK_ROLES = ["담당 업무 수행", "팀 과제 지원", "주요 과제 리딩", "운영 안정화 지원"]
+SHORT_ROLES = ["사업관리자", "단위업무 PL", "PL", "개발 담당", "운영 담당", "PMO", "설계 담당", "품질 담당"]
 ACHIEVEMENT_FALLBACK = ["주요 기능 적기 오픈", "운영 안정화 및 장애 감소", "고객 요구사항 반영 및 이슈 해결",
                         "처리 성능 개선", "품질 점검 체계 정착", "업무 자동화로 운영 부담 감소"]
 COMPETENCY_FALLBACK = ["대규모 프로젝트를 일정과 품질 기준에 맞춰 수행한 경험", "고객 요구를 구조화해 해결 방안으로 연결하는 역량",
@@ -1377,11 +1408,13 @@ LLM_GUIDE = """너는 IT 서비스 회사(SK AX) 구성원의 가상 인사 프�
 - 실제 인물 이름은 쓰지 않는다. 주어진 문맥(프로젝트·팀·스킬셋)에 맞게 쓴다
 - '|' 기호와 줄바꿈은 쓰지 않는다. 여러 줄이 필요하면 "<br>"로 잇는다 (아래에서 허용한 칸만)
 - 출력은 JSON 객체 하나만. slot id마다 아래 필드 이름을 그대로 키로 쓴다
-  예: {"s0": {"text": "배치 처리 시간 30% 단축"}, "s1": {"item": "운영 지원", "role": "장애 대응 담당"}}
+  예: {"s0": {"text": "배치 처리 시간 30% 단축"}, "s1": {"i1": "운영 지원", "r1": "장애 대응 담당", "r2": "PL"}}
 
 kind별 필드:
 - achievement: text = 그 프로젝트의 주요성과 1~3개, "<br>"로 잇기 (예: 배치 처리 시간 30% 단축<br>오픈 후 장애 0건)
-- assignment: item = 수행업무 항목 (짧은 명사구), role = 그 팀에서 맡은 역할 한 문장
+- assignment: context.fields에 있는 필드만 쓴다. iN = N번째 줄의 업무·과제 이름 (짧은 명사구),
+  rN = N번째 줄에서 맡은 역할명 (짧게, 문장 아님. 예: 사업관리자, 단위업무 PL, 개발 담당).
+  context.projects[N-1]이 있으면 그 프로젝트에서의 역할을 쓴다
 - competency: c1, c2, c3 = 서로 다른 핵심역량 문장
 - job_text: description = 스킬셋 설명 1~3개 ("• "로 시작, "<br>"로 잇기), level_reason = 레벨 사유 1~2개 (같은 형식)
 - activity: title = 전문가활동 제목 (scope·type에 맞게), description = 활동 설명 한 문장
@@ -1462,6 +1495,8 @@ def _clean(kind: str, field: str, value) -> str | None:
         v = re.sub(r"\s*<br\s*/?>\s*", " ", v)
     elif kind == "job_text":                                    # 목록 칸: 줄마다 `• `
         v = "<br>".join("• " + re.sub(r"^[•\-·*]\s*", "", x) for x in re.split(r"\s*<br\s*/?>\s*", v) if x.strip())
+    if kind == "assignment":                       # ` — `는 전처리가 항목·역할을 나누는 구분자
+        v = re.sub(r"\s*[—–]\s*", " ", v)
     if kind == "activity":
         v = v.replace("*", "").replace("_(", "(")
     if kind == "award" and field == "awarded_by":

@@ -628,15 +628,20 @@ def preprocess_career_row(row: TableRow) -> dict:
 # 발령 이력: 팀 이름은 Jev 판정, 수행업무 칸은 역할(assignment_item)만 저장
 # ---------------------------------------------------------------------------
 
-# 수행업무 칸 한 줄: `• 항목 – 역할 [꼬리표]` (항목·꼬리표·근거 없음 사유는 DB 저장 X)
-ASSIGNMENT_ITEM = r"^[•\-·*]?\s*(?:(.*?)\s+[–—]\s+)?(.*?)\s*(?:\[[^\]]*\])?\s*$"
+# 수행업무 칸: 출처 꼬리표 머리줄 아래 항목 줄들 (실제 샘플 형식)
+#   [본인 작성 · 프로젝트 수행이력]<br>- 세스코 차세대 시스템 구축 — 사업관리자<br>[근거 없음 · 사유]
+# 역할(assignment_item)은 ` — ` 오른쪽만. 꼬리표·근거 없음 사유·항목은 DB 저장 X
+ROLE_DASH = r"\s[—–]\s"
 
 
 def assignment_items(value: str) -> list[str]:
     out = []
     for line in split_lines(value):
-        m = re.match(ASSIGNMENT_ITEM, clean_text(line))
-        role = tidy(m.group(2)) if m else None
+        line = clean_text(line)
+        if not line or re.fullmatch(r"\[.*\]", line):        # 꼬리표 머리줄
+            continue
+        parts = re.split(ROLE_DASH, line, maxsplit=1)
+        role = tidy(parts[1]) if len(parts) == 2 else None     # 역할 없는 줄 (동료 추정·성과노트)
         if role:
             out.append(role)
     return out

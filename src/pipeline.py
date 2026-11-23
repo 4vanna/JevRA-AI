@@ -12,6 +12,9 @@
 사용법 (저장소 루트에서):
     python src/pipeline.py data/generated/V072.md --out out    # → out/parsed, out/preprocessed, out/normalized
     python src/pipeline.py 폼입력.json --out out
+    여러 파일을 넣으면 실패한 파일은 건너뛰고 out/errors.json에 (파일, 단계, 오류)를 남긴다.
+
+오류: 어느 단계에서 났는지 StageError.stage로 알 수 있다 (parse / preprocess / judge / retry / output).
 """
 from __future__ import annotations
 
@@ -96,10 +99,26 @@ def output(s: State) -> State:
                        "summary": dict(collections.Counter(o["status"] for o in out)), "mentions": out}}
 
 
+class StageError(RuntimeError):
+    """파이프라인 단계 실패. stage = 노드 이름, __cause__ = 원래 오류"""
+    def __init__(self, stage: str, cause: Exception):
+        super().__init__(f"{stage}: {type(cause).__name__}: {cause}")
+        self.stage = stage
+
+
+def _staged(stage: str, fn):
+    def node(s: State) -> State:
+        try:
+            return fn(s)
+        except Exception as e:
+            raise StageError(stage, e) from e
+    return node
+
+
 def build():
     g = StateGraph(State)
     for name, fn in [("parse", parse), ("preprocess", preprocess), ("judge", judge), ("retry", retry), ("output", output)]:
-        g.add_node(name, fn)
+        g.add_node(name, _staged(name, fn))
     g.add_edge(START, "parse")
     g.add_edge("parse", "preprocess")
     g.add_edge("preprocess", "judge")
@@ -117,25 +136,44 @@ def run(path: str | None = None, form: dict | None = None, use_alias: bool = Tru
     return GRAPH.invoke({"path": path, "form": form, "use_alias": use_alias})
 
 
-if __name__ == "__main__":
-    import argparse
+def run_files(files: list[str], out: str, use_alias: bool = True) -> list[dict]:
+    """여러 파일을 차례로 처리. 실패한 파일은 건너뛰고 실패 목록을 돌려준다 (out/errors.json에도 저장)."""
     import dataclasses
     import json
 
-    from run import save_json
+    from run import save_failures, save_json
+
+    failures, done = [], collections.Counter()
+    for path in files:
+        try:
+            if path.endswith(".json"):
+                with open(path, encoding="utf-8") as f:
+                    s = run(form=json.load(f), use_alias=use_alias)
+            else:
+                s = run(path, use_alias=use_alias)
+        except StageError as e:
+            failures.append({"file": path, "stage": e.stage, "error": str(e.__cause__)})
+            print(f"{path}: 실패 ({e})")
+            continue
+        except (OSError, ValueError) as e:            # 폼 JSON 읽기 실패 (그래프 시작 전)
+            failures.append({"file": path, "stage": "read", "error": str(e)})
+            print(f"{path}: 실패 ({e})")
+            continue
+        fid = s["pre"]["file_id"]
+        save_json(dataclasses.asdict(s["parsed"]), os.path.join(out, "parsed"), fid)
+        save_json(s["pre"], os.path.join(out, "preprocessed"), fid)
+        dst = save_json(s["output"], os.path.join(out, "normalized"), fid)
+        done["성공"] += 1
+        print(dst, s["output"]["summary"])
+    save_failures(failures, out, done["성공"])
+    return failures
+
+
+if __name__ == "__main__":
+    import argparse
 
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+", help="프로필 MD 또는 폼 JSON")
     ap.add_argument("--out", default="out")
     args = ap.parse_args()
-    for path in args.files:
-        if path.endswith(".json"):
-            with open(path, encoding="utf-8") as f:
-                s = run(form=json.load(f))
-        else:
-            s = run(path)
-        fid = s["pre"]["file_id"]
-        save_json(dataclasses.asdict(s["parsed"]), os.path.join(args.out, "parsed"), fid)
-        save_json(s["pre"], os.path.join(args.out, "preprocessed"), fid)
-        dst = save_json(s["output"], os.path.join(args.out, "normalized"), fid)
-        print(dst, s["output"]["summary"])
+    run_files(args.files, args.out)
