@@ -43,7 +43,8 @@ BINS = [(0.9, 1.01), (0.8, 0.9), (0.7, 0.8), (0.6, 0.7), (0.5, 0.6), (0.0, 0.5)]
 KO_FIELDS = {"legal_name": "법인명", "english_abbreviation": "영문 약칭", "group_name": "그룹", "business_type": "사업 유형",
              "stage": "단계", "project_year": "연도", "start_date": "시작", "end_date": "종료",
              "domain_id": "도메인", "kind": "종류",
-             "cert_type": "자격 구분", "issuer": "발급기관"}
+             "cert_type": "자격 구분", "issuer": "발급기관", "job_id": "직무", "from_year": "사용 시작",
+             "to_year": "사용 종료", "category": "분류"}
 THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.99]
 
 

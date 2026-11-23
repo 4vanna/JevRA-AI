@@ -32,7 +32,8 @@ MAX_OPTIONS = 255
 CACHE_DIR = os.path.join(ROOT, "out", "cache", "judge")   # 같은 요청은 다시 호출하지 않는다
 USE_CACHE = True        # 재현성 시험(같은 질문 두 번 호출)에서만 끈다
 TYPE_NAMES = {"PROJECT": "프로젝트", "CLIENT": "고객사", "ROLE": "역할", "SKILL": "기술",
-              "CERT_NAME": "자격증"}
+              "CERT_NAME": "자격증", "DOMAIN": "도메인", "TEAM": "팀", "JOB": "직무", "JOB_GRADE": "직무등급",
+              "SKILLSET": "스킬셋", "MEMBER_SKILL": "보유기술"}
 
 
 # ---------------------------------------------------------------------------
@@ -81,7 +82,8 @@ def decisions() -> dict:
 
 @functools.lru_cache(maxsize=None)
 def _by_id() -> dict:
-    return {x["id"]: x for s in ("project", "client", "skill", "role", "certification", "domain")
+    return {x["id"]: x for s in ("project", "client", "skill", "role", "certification", "domain",
+                                  "team", "job", "job_grade", "skillset", "member_skill")
             for x in _standard()[s] if isinstance(x, dict) and "id" in x}
 
 
@@ -113,7 +115,8 @@ def state_text(ctx: dict) -> str:
     """행 문맥 (요청의 state). 값이 있는 칸만."""
     names = {"project": "프로젝트", "clients": "고객사", "domains": "도메인", "start": "시작", "end": "종료",
              "ongoing": "진행 중", "duration_months": "기간(개월)", "period_group": "기간 구분",
-             "cert_type": "자격 구분", "acquired": "취득일", "name": "자격명", "issuer": "발급기관"}
+             "cert_type": "자격 구분", "acquired": "취득일", "name": "자격명", "issuer": "발급기관",
+             "job": "직무", "job_grade": "직무등급", "skillset": "스킬셋", "category": "분류"}
     parts = []
     for k, label in names.items():
         v = ctx.get(k)

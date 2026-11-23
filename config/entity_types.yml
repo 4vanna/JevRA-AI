@@ -136,3 +136,98 @@ types:
       - 같은 버전의 다른 표기는 같은 자격 (OCP-DBA 9i = OCP DBA 9i = OCP(9i))
       - 오타·단복수는 같은 자격 (Solution = Solutions)
       - 같은 자격을 다시 딴 것은 같은 자격 (AWS SAA 2021 = 2024)
+
+  # -------------------------------------------------------------------
+  DOMAIN:
+    candidates: domain
+    candidate_fields: [name]
+    match_fields: [name]
+    context: [project, clients]
+    attrs: []
+    rules:
+      - {when: 키가 후보 1개와 같음, then: STANDARD_ID}
+    criteria:
+      - 공식 값 안의 슬래시는 한 값이다 (유통/물류/서비스)
+      - 구분 기호·괄호·띄어쓰기 차이는 같은 엔티티 (유통·물류·서비스, 제조(대내) Hi-Tech, 제1 금융)
+      - 한영 표기·맞춤법 차이는 같은 엔티티 (글로벌 = Global, 미디어/컨텐츠 = 미디어/콘텐츠)
+      - 금융 차수가 다르면 다른 엔티티, 숫자가 없으면(금융) HR_REVIEW:UNDECIDABLE
+      - 제조 구분(대내 Hi-Tech / 대내 Process / 대외)이 다르면 다른 엔티티, 구분이 빠지면(제조) HR_REVIEW:UNDECIDABLE
+
+  # -------------------------------------------------------------------
+  TEAM:
+    candidates: team
+    candidate_fields: [name, from_year, to_year]
+    match_fields: [name]
+    context: [start, end, ongoing]
+    attrs: []
+    rules:
+      # standard에 키가 같은 팀이 4묶음 있다 (공공사업 1팀 / 공공 사업1팀 / 공공사업1팀) → 사용 연도로 하나만 남으면 확정
+      - {when: 키가 같은 후보 중 발령 시작 연도가 사용 연도(from_year~to_year) 안인 후보가 1개, then: STANDARD_ID}
+    criteria:
+      - 띄어쓰기·번호 표기 차이는 같은 엔티티 (공공사업1팀 = 공공사업 1팀 = 공공사업 제1팀)
+      - 한영 표기·약어는 같은 엔티티 (Digital플랫폼3팀 = 디지털플랫폼3팀, Biz. = Business)
+      - 번호가 다르면 다른 엔티티 (공공사업1팀 ≠ 공공사업2팀)
+      - 조직 단위가 다르면 다른 엔티티 (…팀 ≠ …그룹 ≠ …담당)
+      - 비슷한 이름의 다른 팀은 발령 기간과 사용 연도(from_year~to_year, 비어 있으면 현재까지)로 고른다
+      - 조직 단위가 빠진 이름은 후보가 하나면 그 팀, 단위만 다른 팀이 여러 개면 HR_REVIEW:UNDECIDABLE
+      - 발령 기간이 어느 후보의 사용 연도와도 맞지 않으면 HR_REVIEW:UNDECIDABLE
+
+  # -------------------------------------------------------------------
+  JOB:
+    candidates: job
+    candidate_fields: [name]
+    match_fields: [name]
+    context: [job, job_grade, skillset]
+    attrs: []
+    rules:
+      - {when: 키가 후보 1개와 같음, then: STANDARD_ID}
+    criteria:
+      - 약어·줄임·한글 표기는 같은 엔티티 (Project Management = PM = 프로젝트 관리, Software Development = SW개발)
+      - 기호·띄어쓰기·대소문자 차이는 같은 엔티티 (Cloud/Infra Engineering = Cloud·Infra Engineering)
+      - 같은 행의 스킬셋이 속한 직무를 근거로 쓸 수 있다
+
+  # -------------------------------------------------------------------
+  JOB_GRADE:
+    candidates: job_grade
+    candidate_fields: [name]
+    match_fields: [name]
+    context: [job, job_grade, skillset]
+    attrs: []
+    rules:
+      - {when: 키가 후보 1개와 같음, then: STANDARD_ID}
+    criteria:
+      - 한글 음차는 같은 엔티티 (Pro = 프로, Expert = 엑스퍼트)
+      - 등급 꼬리·줄임·대소문자는 같은 엔티티 (Pro급 = Pro, Expert 등급 = Expert, Spec. = Specialist)
+
+  # -------------------------------------------------------------------
+  SKILLSET:
+    candidates: skillset
+    candidate_fields: [name, job_id]
+    match_fields: [name]
+    context: [job, job_grade, skillset]
+    attrs: []
+    rules:
+      - {when: 키가 후보 1개와 같고 같은 행 직무와 어긋나지 않음, then: STANDARD_ID}
+    criteria:
+      - 하이픈·슬래시·띄어쓰기·대소문자 차이는 같은 엔티티 (Back-end = Backend = Back end)
+      - 약어·한글 표기는 같은 엔티티 (Software = SW, Generative AI = GenAI, Back-end Development = 백엔드 개발)
+      - 분류어가 붙은 Domain Expert 스킬셋은 같은 엔티티 (공공 도메인 = 공공)
+      - 비슷한 다른 스킬셋은 다른 엔티티 (Application PM ≠ Infra PM, Data Architect ≠ Infra Architect)
+      - 스킬셋은 직무에 속한다. 같은 행의 직무와 어긋나면 HR_REVIEW:UNDECIDABLE
+      - 스킬셋 칸의 공공·금융·통신은 Domain Expert 스킬셋이다 (도메인 아님)
+
+  # -------------------------------------------------------------------
+  MEMBER_SKILL:
+    candidates: member_skill
+    candidate_fields: [name, category]
+    match_fields: [name]
+    context: [category]
+    attrs: []
+    rules:
+      # 같은 이름이 두 분류에 있는 기술 5쌍 (Java·JavaScript·MySQL·Oracle 등) → 같은 행 분류로 하나만 남으면 확정
+      - {when: 키가 같은 후보 중 분류가 같은 행 분류와 같은 후보가 1개, then: STANDARD_ID}
+    criteria:
+      - 대소문자·약어·기호 주변 띄어쓰기 차이는 같은 엔티티 (NginX = NGINX, MS-SQL = MSSQL, Container , Kubernetes = Container, Kubernetes)
+      - 한글 표기·괄호 풀이는 같은 엔티티 (Docker = 도커, Amazon Web Services(AWS) = AWS)
+      - 표준 표기의 오타를 고쳐 쓴 것은 같은 엔티티 (Batch Architecture 수립 = Batch Architectue 수립)
+      - 같은 이름이 여러 분류에 있으면 같은 행의 분류로 고르고, 분류가 없으면 HR_REVIEW:UNDECIDABLE
