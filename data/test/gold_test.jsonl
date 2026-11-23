@@ -155,14 +155,14 @@
 {"mention_id": "T002:65:domain:0", "file_id": "T002", "line": 65, "field": "domain", "raw": "제조 대내 프로세스", "gold": "D04", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T002:66:project:0", "file_id": "T002", "line": 66, "field": "project", "raw": "한국산업인력공단 2025년 훈련 지원금 관리 고도화-WF1팀", "gold": "P2236", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T002:66:client:0", "file_id": "T002", "line": 66, "field": "client", "raw": "한국산업인력공단", "gold": "C38", "rules": [], "level": null, "unseen": true}
-{"mention_id": "T002:66:role:0", "file_id": "T002", "line": 66, "field": "role", "raw": "InfraAA", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T002:66:role:0", "file_id": "T002", "line": 66, "field": "role", "raw": "한국산업인력공단 훈련 지원금 관리 고도화 프로젝트에서 InfraAA 역할을 맡아 주도적으로 시스템을 개선하였습니다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T002:66:skills:0", "file_id": "T002", "line": 66, "field": "skills", "raw": "ANSIBLE", "gold": "S314", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T002:66:skills:1", "file_id": "T002", "line": 66, "field": "skills", "raw": "js", "gold": "S003", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T002:66:skills:2", "file_id": "T002", "line": 66, "field": "skills", "raw": "MYBATIS", "gold": "S078", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T002:66:domain:0", "file_id": "T002", "line": 66, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T002:67:project:0", "file_id": "T002", "line": 67, "field": "project", "raw": "[근로복지공단] 2025년 고용 산재 데이터 허브 운영 용역", "gold": "P0642", "rules": ["PJ-CONTRACT-WORD", "PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T002:67:client:0", "file_id": "T002", "line": 67, "field": "client", "raw": "근복공단", "gold": "C37", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T002:67:role:0", "file_id": "T002", "line": 67, "field": "role", "raw": "프로젝트 TA로서 팀을 리딩하며 데이터 허브 운영의 전체적인 관리 및 조율 업무를 맡았습니다.", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T002:67:role:0", "file_id": "T002", "line": 67, "field": "role", "raw": "근로복지공단 고용 산재 데이터 허브 운영 프로젝트에서 프로젝트 TA 역할을 수행하며 팀을 관리했습니다.", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T002:67:domain:0", "file_id": "T002", "line": 67, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T002:68:project:0", "file_id": "T002", "line": 68, "field": "project", "raw": "업무 데이터 마이그레이션(한국산업인력공단)", "gold": "P0664", "rules": ["PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T002:68:client:0", "file_id": "T002", "line": 68, "field": "client", "raw": "한국산업인력공단", "gold": "C38", "rules": [], "level": null, "unseen": true}
@@ -351,7 +351,7 @@
 {"mention_id": "T003:62:domain:0", "file_id": "T003", "line": 62, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T003:68:project:0", "file_id": "T003", "line": 68, "field": "project", "raw": "한국교육과정평가원 한국교육과정평가원 문항 자산 관리 구축 프로젝트", "gold": "P0754", "rules": ["PJ-SLANG", "PJ-DUP-WORD"], "level": "medium", "unseen": true}
 {"mention_id": "T003:68:client:0", "file_id": "T003", "line": 68, "field": "client", "raw": "한국교육과정평가원", "gold": "C44", "rules": [], "level": null, "unseen": false}
-{"mention_id": "T003:68:role:0", "file_id": "T003", "line": 68, "field": "role", "raw": "한국교육과정평가원 문항 자산 관리 구축 프로젝트에서 개발 SA로 다양한 시스템 설계를 진행하였습니다.", "gold": "R05", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T003:68:role:0", "file_id": "T003", "line": 68, "field": "role", "raw": "한국교육과정평가원 문항 자산 관리 구축 프로젝트에서 개발 SA로서 새로운 시스템 아키텍처 설계를 맡아 고도화된 솔루션을 구축했습니다.", "gold": "R05", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T003:68:skills:0", "file_id": "T003", "line": 68, "field": "skills", "raw": "스프링부트", "gold": "S071", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T003:68:skills:1", "file_id": "T003", "line": 68, "field": "skills", "raw": "전자정부 표준프레임워크", "gold": "S083", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T003:68:skills:2", "file_id": "T003", "line": 68, "field": "skills", "raw": "Tango-PF", "gold": "S523", "rules": ["SKILL-NOISE-SYSTEM"], "level": null, "unseen": false}
@@ -625,7 +625,7 @@
 {"mention_id": "T004:83:domain:0", "file_id": "T004", "line": 83, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T004:84:project:0", "file_id": "T004", "line": 84, "field": "project", "raw": "아이센트 2011년 고객센터시스템 구축 프로젝트", "gold": "P1945", "rules": ["PJ-SPACE", "PJ-SLANG"], "level": "medium", "unseen": true}
 {"mention_id": "T004:84:client:0", "file_id": "T004", "line": 84, "field": "client", "raw": "ISCent", "gold": "C75", "rules": ["SEED"], "level": "hard", "unseen": false}
-{"mention_id": "T004:84:role:0", "file_id": "T004", "line": 84, "field": "role", "raw": "아이센트 고객센터 시스템 구축에서 InfraAA로서 안정적인 시스템 운영 및 최적화 작업을 수행하였다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T004:84:role:0", "file_id": "T004", "line": 84, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 InfraAA 역할 수행", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T004:84:skills:0", "file_id": "T004", "line": 84, "field": "skills", "raw": "Ms-sql", "gold": "S108", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T004:84:skills:1", "file_id": "T004", "line": 84, "field": "skills", "raw": "mysql 8.0", "gold": "S106", "rules": ["SK-CASE", "SK-VERSION"], "level": "easy", "unseen": true}
 {"mention_id": "T004:84:skills:2", "file_id": "T004", "line": 84, "field": "skills", "raw": "tibero", "gold": "S110", "rules": ["SK-CASE"], "level": "easy", "unseen": true}
@@ -846,7 +846,7 @@
 {"mention_id": "T005:71:domain:0", "file_id": "T005", "line": 71, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T005:72:project:0", "file_id": "T005", "line": 72, "field": "project", "raw": "국민연금공단 행정 업무 통합 관리 구축", "gold": "P0239", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T005:72:client:0", "file_id": "T005", "line": 72, "field": "client", "raw": "국민연금공단", "gold": "C14", "rules": [], "level": null, "unseen": false}
-{"mention_id": "T005:72:role:0", "file_id": "T005", "line": 72, "field": "role", "raw": "국민연금공단 행정 업무 통합 관리 구축 프로젝트에서 PMO 역할을 맡아 프로젝트 전반의 조정 및 지원 업무를 수행했습니다.", "gold": "R03", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T005:72:role:0", "file_id": "T005", "line": 72, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 PMO 역할로 참여", "gold": "R03", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T005:72:skills:0", "file_id": "T005", "line": 72, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T005:72:skills:1", "file_id": "T005", "line": 72, "field": "skills", "raw": "transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T005:72:skills:2", "file_id": "T005", "line": 72, "field": "skills", "raw": "npm", "gold": "S321", "rules": [], "level": null, "unseen": false}
@@ -942,7 +942,7 @@
 {"mention_id": "T005:89:domain:0", "file_id": "T005", "line": 89, "field": "domain", "raw": "1금융권", "gold": "D07", "rules": ["SEED"], "level": "hard", "unseen": false}
 {"mention_id": "T005:90:project:0", "file_id": "T005", "line": 90, "field": "project", "raw": "고영테크놀러지/계측 품질 데이터 허브 구축-WF1팀", "gold": "P0474", "rules": ["PJ-SUFFIX", "PJ-TYPO"], "level": "hard", "unseen": true}
 {"mention_id": "T005:90:client:0", "file_id": "T005", "line": 90, "field": "client", "raw": "고영", "gold": "C28", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T005:90:role:0", "file_id": "T005", "line": 90, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 프로젝트 PM 역할로 참여", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T005:90:role:0", "file_id": "T005", "line": 90, "field": "role", "raw": "고영테크놀러지 계측 품질 데이터 허브 구축에 있어 프로젝트 PM 역할을 맡아 전반적인 관리와 조정을 책임졌습니다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T005:90:skills:0", "file_id": "T005", "line": 90, "field": "skills", "raw": "Apache Airfow", "gold": "S155", "rules": ["LLM-TYPO"], "level": "hard", "unseen": true}
 {"mention_id": "T005:90:skills:1", "file_id": "T005", "line": 90, "field": "skills", "raw": "Apache NiFi(NiFi)", "gold": "S156", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T005:90:skills:2", "file_id": "T005", "line": 90, "field": "skills", "raw": "transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
@@ -1008,7 +1008,7 @@
 {"mention_id": "T005:98:domain:0", "file_id": "T005", "line": 98, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T005:104:project:0", "file_id": "T005", "line": 104, "field": "project", "raw": "국방부 2015년 정보시스템운영-1팀", "gold": "P2135", "rules": ["PJ-SUFFIX", "PJ-SPACE"], "level": "medium", "unseen": true}
 {"mention_id": "T005:104:client:0", "file_id": "T005", "line": 104, "field": "client", "raw": "국방부", "gold": "C72", "rules": [], "level": null, "unseen": true}
-{"mention_id": "T005:104:role:0", "file_id": "T005", "line": 104, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 프로젝트 BA 역할 수행", "gold": "R04", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T005:104:role:0", "file_id": "T005", "line": 104, "field": "role", "raw": "국방부 정보시스템 운영에 있어 프로젝트 BA로서 데이터 분석 및 최적화 진행", "gold": "R04", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T005:104:domain:0", "file_id": "T005", "line": 104, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T005:105:project:0", "file_id": "T005", "line": 105, "field": "project", "raw": "아이센트 2014년 Mobile Platform 구축-1팀", "gold": "P2018", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T005:105:client:0", "file_id": "T005", "line": 105, "field": "client", "raw": "아이센", "gold": "C75", "rules": ["SEED"], "level": "hard", "unseen": true}
@@ -1104,7 +1104,7 @@
 {"mention_id": "T005:116:domain:0", "file_id": "T005", "line": 116, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T005:117:project:0", "file_id": "T005", "line": 117, "field": "project", "raw": "에스엘 03년 ERP 구축 1차 프로젝트", "gold": "P2075", "rules": ["PJ-YEAR-FORMAT", "PJ-SLANG"], "level": "medium", "unseen": true}
 {"mention_id": "T005:117:client:0", "file_id": "T005", "line": 117, "field": "client", "raw": "에스엘 본사", "gold": "C23", "rules": ["CL-SITE"], "level": "hard", "unseen": true}
-{"mention_id": "T005:117:role:0", "file_id": "T005", "line": 117, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 PM 업무를 담당함", "gold": "R01", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": false}
+{"mention_id": "T005:117:role:0", "file_id": "T005", "line": 117, "field": "role", "raw": "PM으로서 에스엘 ERP 구축 차에서 전체 프로젝트 관리 및 조율을 담당하여 성공적으로 프로젝트를 완료했습니다.", "gold": "R01", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T005:117:skills:0", "file_id": "T005", "line": 117, "field": "skills", "raw": "SAP ERP", "gold": "S455", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T005:117:skills:1", "file_id": "T005", "line": 117, "field": "skills", "raw": "Cable Modem Termination System", "gold": "S517", "rules": ["SK-SHORT"], "level": "easy", "unseen": false}
 {"mention_id": "T005:117:skills:2", "file_id": "T005", "line": 117, "field": "skills", "raw": "C++", "gold": "S006", "rules": [], "level": null, "unseen": true}
@@ -1174,7 +1174,7 @@
 {"mention_id": "T006:70:domain:0", "file_id": "T006", "line": 70, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T006:71:project:0", "file_id": "T006", "line": 71, "field": "project", "raw": "'23년 디지털 업무 포털 2차 구축_인터페이스", "gold": "P1220", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T006:71:client:0", "file_id": "T006", "line": 71, "field": "client", "raw": "고영", "gold": "C28", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T006:71:role:0", "file_id": "T006", "line": 71, "field": "role", "raw": "디지털 업무 포털 차 구축 프로젝트에서 운영 담당으로 참여하여 시스템 안정성을 높였습니다.", "gold": "R21", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T006:71:role:0", "file_id": "T006", "line": 71, "field": "role", "raw": "디지털 업무 포털 구축 프로젝트에서 운영 담당으로 프로젝트의 원활한 진행을 위해 다양한 지원 업무를 수행하였습니다.", "gold": "R21", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T006:71:skills:0", "file_id": "T006", "line": 71, "field": "skills", "raw": "Windows server", "gold": "S278", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T006:71:skills:1", "file_id": "T006", "line": 71, "field": "skills", "raw": "ASP.NET Core 5", "gold": "S094", "rules": ["SK-VERSION"], "level": "easy", "unseen": true}
 {"mention_id": "T006:71:skills:2", "file_id": "T006", "line": 71, "field": "skills", "raw": "transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
@@ -1338,7 +1338,7 @@
 {"mention_id": "T007:80:domain:0", "file_id": "T007", "line": 80, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T007:81:project:0", "file_id": "T007", "line": 81, "field": "project", "raw": "‘22년파크시스템스 장비 설치 서비스 관리 고도화", "gold": "P0497", "rules": ["PJ-YEAR-PREFIX", "PJ-SPACE"], "level": "medium", "unseen": true}
 {"mention_id": "T007:81:client:0", "file_id": "T007", "line": 81, "field": "client", "raw": "파크Sys", "gold": "C29", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T007:81:role:0", "file_id": "T007", "line": 81, "field": "role", "raw": "QA 담당으로 품질 보증 프로세스 전반을 관리하며 서비스 운영의 신뢰도를 높임", "gold": "R19", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T007:81:role:0", "file_id": "T007", "line": 81, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 QA 역할 수행", "gold": "R19", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T007:81:skills:0", "file_id": "T007", "line": 81, "field": "skills", "raw": "PL/SQL(Oracle PL/SQL)", "gold": "S026", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T007:81:skills:1", "file_id": "T007", "line": 81, "field": "skills", "raw": "HTML", "gold": "S030", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T007:81:domain:0", "file_id": "T007", "line": 81, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
@@ -1359,7 +1359,7 @@
 {"mention_id": "T007:83:domain:0", "file_id": "T007", "line": 83, "field": "domain", "raw": "미디어/컨텐츠", "gold": "D09", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T007:84:project:0", "file_id": "T007", "line": 84, "field": "project", "raw": "‘21년 성우하이텍 부품 생산 실행 관리 고도화_분석설계", "gold": "P0363", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T007:84:client:0", "file_id": "T007", "line": 84, "field": "client", "raw": "성우하텍", "gold": "C22", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T007:84:role:0", "file_id": "T007", "line": 84, "field": "role", "raw": "개발 SA로 프로젝트의 전체적인 기술 방향성과 품질을 관리 고객 요구를 기술적으로 완벽히 구현", "gold": "R05", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T007:84:role:0", "file_id": "T007", "line": 84, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 개발 SA 역할 수행", "gold": "R05", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T007:84:skills:0", "file_id": "T007", "line": 84, "field": "skills", "raw": "mybatis", "gold": "S078", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T007:84:skills:1", "file_id": "T007", "line": 84, "field": "skills", "raw": "톰캣", "gold": "S435", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T007:84:skills:2", "file_id": "T007", "line": 84, "field": "skills", "raw": "제이미터", "gold": "S394", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
@@ -1370,7 +1370,7 @@
 {"mention_id": "T007:85:domain:0", "file_id": "T007", "line": 85, "field": "domain", "raw": "제조 대내 프로세스", "gold": "D04", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T007:91:project:0", "file_id": "T007", "line": 91, "field": "project", "raw": "'19년 코스맥스 원료로트 추적 고도화", "gold": "P0515", "rules": ["PJ-YEAR-PREFIX", "PJ-SPACE"], "level": "medium", "unseen": true}
 {"mention_id": "T007:91:client:0", "file_id": "T007", "line": 91, "field": "client", "raw": "코맥", "gold": "C30", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T007:91:role:0", "file_id": "T007", "line": 91, "field": "role", "raw": "코스맥스 원료 로트 추적 고도화 프로젝트에서 Data Engineer로서 데이터를 효율적으로 처리하고 분석하는 시스템을 구축했습니다.", "gold": "R13", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T007:91:role:0", "file_id": "T007", "line": 91, "field": "role", "raw": "코스맥스 원료 로트 추적 고도화 프로젝트에서 Data Engineer로서 데이터 파이프라인을 설계하고 최적화 작업을 수행하였다.", "gold": "R13", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T007:91:skills:0", "file_id": "T007", "line": 91, "field": "skills", "raw": "PL/SQL(Oracle PL/SQL)", "gold": "S026", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T007:91:skills:1", "file_id": "T007", "line": 91, "field": "skills", "raw": "REACT.JS", "gold": "S033", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T007:91:skills:2", "file_id": "T007", "line": 91, "field": "skills", "raw": "MyBatis", "gold": "S078", "rules": [], "level": null, "unseen": false}
@@ -1411,7 +1411,7 @@
 {"mention_id": "T007:101:domain:0", "file_id": "T007", "line": 101, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T007:102:project:0", "file_id": "T007", "line": 102, "field": "project", "raw": "에스엘 '10년 보안관제 시스템 구축 2차", "gold": "P1381", "rules": ["PJ-YEAR-FORMAT"], "level": "easy", "unseen": true}
 {"mention_id": "T007:102:client:0", "file_id": "T007", "line": 102, "field": "client", "raw": "SLCorp", "gold": "C23", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T007:102:role:0", "file_id": "T007", "line": 102, "field": "role", "raw": "에스엘 보안관제 시스템 구축 차 프로젝트에서 선임 DevOps 엔지니어로서 시스템 배포 및 통합 관리 업무를 수행했습니다.", "gold": "R16", "rules": ["RL-RANK", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T007:102:role:0", "file_id": "T007", "line": 102, "field": "role", "raw": "에스엘 보안관제 시스템 구축 차 프로젝트에서 선임 DevOps 엔지니어로서 지속적인 통합 및 배포 프로세스를 최적화하였다.", "gold": "R16", "rules": ["RL-RANK", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T007:102:skills:0", "file_id": "T007", "line": 102, "field": "skills", "raw": "visualbasic", "gold": "S529", "rules": ["SK-JOIN"], "level": "easy", "unseen": true}
 {"mention_id": "T007:102:skills:1", "file_id": "T007", "line": 102, "field": "skills", "raw": "spring", "gold": "S070", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T007:102:skills:2", "file_id": "T007", "line": 102, "field": "skills", "raw": "js", "gold": "S003", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -1425,7 +1425,7 @@
 {"mention_id": "T007:103:domain:0", "file_id": "T007", "line": 103, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T007:104:project:0", "file_id": "T007", "line": 104, "field": "project", "raw": "농심 1996년 Integrated 유지보수 2차_인터페이스", "gold": "P1463", "rules": ["PJ-LANG", "PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T007:104:client:0", "file_id": "T007", "line": 104, "field": "client", "raw": "농심 주식회사", "gold": "C73", "rules": ["CL-LEGAL"], "level": "easy", "unseen": true}
-{"mention_id": "T007:104:role:0", "file_id": "T007", "line": 104, "field": "role", "raw": "농심 통합 유지보수 차 프로젝트에서 InfraAA로서 시스템의 안정적인 운영을 보장하기 위한 유지보수 업무를 수행했습니다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T007:104:role:0", "file_id": "T007", "line": 104, "field": "role", "raw": "농심 통합 유지보수 차 프로젝트에서 InfraAA로서 시스템 안정성을 확보하는 유지보수 작업을 실시하였다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T007:104:domain:0", "file_id": "T007", "line": 104, "field": "domain", "raw": "제조 대내 프로세스", "gold": "D04", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T007:26:team:0", "file_id": "T007", "line": 26, "field": "team", "raw": "Data Analytics팀", "gold": "T098", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T007:27:team:0", "file_id": "T007", "line": 27, "field": "team", "raw": "공공서비스제1", "gold": "T149", "rules": ["TM-NUMBER", "TM-UNIT-DROP"], "level": "hard", "unseen": true}
@@ -1787,7 +1787,7 @@
 {"mention_id": "T008:167:member_skill:0", "file_id": "T008", "line": 167, "field": "member_skill", "raw": "산업별 업무 이해", "gold": "MS115", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T009:68:project:0", "file_id": "T009", "line": 68, "field": "project", "raw": "2024년 한국환경공단 업무 데이터 마이그레이션", "gold": "P0800", "rules": ["PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T009:68:client:0", "file_id": "T009", "line": 68, "field": "client", "raw": "한국환경공단대전사업장", "gold": "C46", "rules": ["CL-SITE"], "level": "hard", "unseen": true}
-{"mention_id": "T009:68:role:0", "file_id": "T009", "line": 68, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 프로젝트DBA 역할 수행", "gold": "R09", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T009:68:role:0", "file_id": "T009", "line": 68, "field": "role", "raw": "프로젝트DBA로서 한국환경공단의 업무 데이터를 마이그레이션하며 데이터의 일관성과 무결성을 보장했습니다.", "gold": "R09", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T009:68:skills:0", "file_id": "T009", "line": 68, "field": "skills", "raw": "PostgreSQL", "gold": "S105", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T009:68:skills:1", "file_id": "T009", "line": 68, "field": "skills", "raw": "ANSI SQL", "gold": "S025", "rules": ["SK-SHORT"], "level": "easy", "unseen": true}
 {"mention_id": "T009:68:domain:0", "file_id": "T009", "line": 68, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
@@ -2335,7 +2335,7 @@
 {"mention_id": "T014:68:domain:0", "file_id": "T014", "line": 68, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T014:69:project:0", "file_id": "T014", "line": 69, "field": "project", "raw": "'24년 SK텔레콤 클라우드 자원 관리 전환 2차 구축_개발", "gold": "P2321", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T014:69:client:0", "file_id": "T014", "line": 69, "field": "client", "raw": "주식회사 SK텔레콤", "gold": "C02", "rules": ["CL-LEGAL"], "level": "easy", "unseen": true}
-{"mention_id": "T014:69:role:0", "file_id": "T014", "line": 69, "field": "role", "raw": "프로젝트 PM 역할로 SK텔레콤 클라우드 자원 관리 전환 차 구축에 주도적으로 기여하였습니다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T014:69:role:0", "file_id": "T014", "line": 69, "field": "role", "raw": "프로젝트 PM 역할로 전체 일정 조율 및 리소스 관리", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T014:69:domain:0", "file_id": "T014", "line": 69, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T014:70:project:0", "file_id": "T014", "line": 70, "field": "project", "raw": "24년 SK가스 그룹 경영 정보 포털 전환 2차 구축", "gold": "P2368", "rules": ["PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T014:70:client:0", "file_id": "T014", "line": 70, "field": "client", "raw": "SK가스코", "gold": "C08", "rules": ["SEED"], "level": "hard", "unseen": true}
@@ -2585,7 +2585,7 @@
 {"mention_id": "T015:73:domain:0", "file_id": "T015", "line": 73, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T015:74:project:0", "file_id": "T015", "line": 74, "field": "project", "raw": "24년 근로복지공단 업무 데이터 마이그레이션 PRJ", "gold": "P0647", "rules": ["PJ-YEAR-PREFIX", "PJ-SLANG"], "level": "medium", "unseen": true}
 {"mention_id": "T015:74:client:0", "file_id": "T015", "line": 74, "field": "client", "raw": "근복공단", "gold": "C37", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T015:74:role:0", "file_id": "T015", "line": 74, "field": "role", "raw": "프로젝트 PM 역할로 팀원 관리와 일정 조율을 통해 성공적인 마이그레이션을 이끌어 냈다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T015:74:role:0", "file_id": "T015", "line": 74, "field": "role", "raw": "프로젝트 PM 역할로 전체 진행 일정 조율 및 팀원 간의 원활한 커뮤니케이션을 지원하였다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T015:74:skills:0", "file_id": "T015", "line": 74, "field": "skills", "raw": "ZABBIX", "gold": "S424", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T015:74:skills:1", "file_id": "T015", "line": 74, "field": "skills", "raw": "Postgres (PostgreSQL)", "gold": "S105", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T015:74:skills:2", "file_id": "T015", "line": 74, "field": "skills", "raw": "py.test", "gold": "S378", "rules": ["SEED"], "level": "hard", "unseen": true}
@@ -2617,7 +2617,7 @@
 {"mention_id": "T015:77:domain:0", "file_id": "T015", "line": 77, "field": "domain", "raw": "미디어/컨텐츠", "gold": "D09", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T015:78:project:0", "file_id": "T015", "line": 78, "field": "project", "raw": "2021년 직업 능력 데이터 허브 운영(한국산업인력공단)", "gold": "P0658", "rules": ["PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T015:78:client:0", "file_id": "T015", "line": 78, "field": "client", "raw": "한국산업인력공단", "gold": "C38", "rules": [], "level": null, "unseen": true}
-{"mention_id": "T015:78:role:0", "file_id": "T015", "line": 78, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 InfraDBA로 참여", "gold": "R09", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T015:78:role:0", "file_id": "T015", "line": 78, "field": "role", "raw": "InfraDBA로서 데이터베이스 성능 튜닝 및 장애 대응을 통해 안정적인 서비스 운영을 지원하였다.", "gold": "R09", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T015:78:skills:0", "file_id": "T015", "line": 78, "field": "skills", "raw": "pyspark", "gold": "S147", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T015:78:skills:1", "file_id": "T015", "line": 78, "field": "skills", "raw": "판다스", "gold": "S180", "rules": ["SK-LANG"], "level": "medium", "unseen": false}
 {"mention_id": "T015:78:skills:2", "file_id": "T015", "line": 78, "field": "skills", "raw": "apachespark", "gold": "S146", "rules": ["SK-CASE", "SK-JOIN"], "level": "easy", "unseen": true}
@@ -2640,7 +2640,7 @@
 {"mention_id": "T015:85:domain:0", "file_id": "T015", "line": 85, "field": "domain", "raw": "미디어/컨텐츠", "gold": "D09", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T015:86:project:0", "file_id": "T015", "line": 86, "field": "project", "raw": "SK브로드밴드 2016년 시스템 증설 3차", "gold": "P1462", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T015:86:client:0", "file_id": "T015", "line": 86, "field": "client", "raw": "SK주식회사", "gold": "HR_REVIEW:UNDECIDABLE", "rules": ["CL-LEGAL", "CL-SPACE", "ROW-CONTRACT"], "level": "easy", "unseen": true}
-{"mention_id": "T015:86:role:0", "file_id": "T015", "line": 86, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 선임 인프라 엔지니어 역할 수행", "gold": "R17", "rules": ["RL-RANK", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T015:86:role:0", "file_id": "T015", "line": 86, "field": "role", "raw": "선임 인프라 엔지니어로서 프로젝트 전반에 걸쳐 기술적 리더십을 발휘하였다.", "gold": "R17", "rules": ["RL-RANK", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T015:86:skills:0", "file_id": "T015", "line": 86, "field": "skills", "raw": "ems", "gold": "S512", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T015:86:skills:1", "file_id": "T015", "line": 86, "field": "skills", "raw": "C++", "gold": "S006", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T015:86:skills:2", "file_id": "T015", "line": 86, "field": "skills", "raw": "c", "gold": "S005", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -3273,7 +3273,7 @@
 {"mention_id": "T018:84:domain:0", "file_id": "T018", "line": 84, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T018:85:project:0", "file_id": "T018", "line": 85, "field": "project", "raw": "19년 근로복지공단 산재보험 업무 통합 구축", "gold": "P0631", "rules": ["PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T018:85:client:0", "file_id": "T018", "line": 85, "field": "client", "raw": "근로복지공단", "gold": "C37", "rules": [], "level": null, "unseen": true}
-{"mention_id": "T018:85:role:0", "file_id": "T018", "line": 85, "field": "role", "raw": "근로복지공단 산재보험 업무 통합 구축에서 프로젝트 TA로서 시스템 설계 및 배포를 총괄하여 최적의 업무 흐름을 확보하였습니다.", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T018:85:role:0", "file_id": "T018", "line": 85, "field": "role", "raw": "프로젝트 TA로서 요구사항 분석 및 기술 검토 등 다양한 업무를 진행하였다.", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T018:85:skills:0", "file_id": "T018", "line": 85, "field": "skills", "raw": "CSS", "gold": "S031", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T018:85:skills:1", "file_id": "T018", "line": 85, "field": "skills", "raw": "Git", "gold": "S299", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T018:85:domain:0", "file_id": "T018", "line": 85, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
@@ -3287,7 +3287,7 @@
 {"mention_id": "T018:86:domain:0", "file_id": "T018", "line": 86, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T018:92:project:0", "file_id": "T018", "line": 92, "field": "project", "raw": "[유라코퍼레이션] 2015년 Integrated 유지보수 2차", "gold": "P1557", "rules": ["PJ-LANG", "PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T018:92:client:0", "file_id": "T018", "line": 92, "field": "client", "raw": "유라코퍼", "gold": "C21", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T018:92:role:0", "file_id": "T018", "line": 92, "field": "role", "raw": "유라코퍼레이션 통합 유지보수 차에서 Project Leader로서 프로젝트 전반을 관리하고 팀원들과의 원활한 소통을 통해 목표를 달성했습니다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T018:92:role:0", "file_id": "T018", "line": 92, "field": "role", "raw": "Project Leader로서 팀원과의 원활한 협업을 통해 프로젝트 성공을 이끌어냈다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T018:92:skills:0", "file_id": "T018", "line": 92, "field": "skills", "raw": "VB", "gold": "S529", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T018:92:skills:1", "file_id": "T018", "line": 92, "field": "skills", "raw": "SOLARIS", "gold": "S281", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T018:92:domain:0", "file_id": "T018", "line": 92, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
@@ -3307,7 +3307,7 @@
 {"mention_id": "T018:94:domain:0", "file_id": "T018", "line": 94, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T018:95:project:0", "file_id": "T018", "line": 95, "field": "project", "raw": "SK텔링크 2010년 정보시스템 운영 3차", "gold": "P1733", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T018:95:client:0", "file_id": "T018", "line": 95, "field": "client", "raw": "SK텔링", "gold": "C66", "rules": ["SEED"], "level": "hard", "unseen": false}
-{"mention_id": "T018:95:role:0", "file_id": "T018", "line": 95, "field": "role", "raw": "SK텔링크 정보시스템 운영 차에서 Project Leader 역할을 맡아 시스템 전반의 점검 및 최적화를 통해 효율적인 운영관리를 실현하였습니다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T018:95:role:0", "file_id": "T018", "line": 95, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 Project Leader로 참여", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": false}
 {"mention_id": "T018:95:skills:0", "file_id": "T018", "line": 95, "field": "skills", "raw": "MS SQL", "gold": "S108", "rules": ["SK-SHORT"], "level": "easy", "unseen": false}
 {"mention_id": "T018:95:skills:1", "file_id": "T018", "line": 95, "field": "skills", "raw": "사업관리", "gold": "EXCLUDED", "rules": ["SKILL-NOISE-ROLE"], "level": null, "unseen": false}
 {"mention_id": "T018:95:skills:2", "file_id": "T018", "line": 95, "field": "skills", "raw": "mysql", "gold": "S106", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -3480,7 +3480,7 @@
 {"mention_id": "T019:71:domain:0", "file_id": "T019", "line": 71, "field": "domain", "raw": "미디어/콘텐츠", "gold": "D09", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T019:72:project:0", "file_id": "T019", "line": 72, "field": "project", "raw": "SK가스 설비 정비 관리 구축_인터페이스", "gold": "P0145", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T019:72:client:0", "file_id": "T019", "line": 72, "field": "client", "raw": "SK가스코", "gold": "C08", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T019:72:role:0", "file_id": "T019", "line": 72, "field": "role", "raw": "데이터 분석가로서 프로젝트 전반의 데이터 수집 및 분석을 담당하여 통찰력 있는 의사결정을 지원했습니다.", "gold": "R14", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T019:72:role:0", "file_id": "T019", "line": 72, "field": "role", "raw": "데이터 분석가로서 데이터를 정밀 분석하고 인사이트를 제공함", "gold": "R14", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T019:72:skills:0", "file_id": "T019", "line": 72, "field": "skills", "raw": "Spring Framework(Spring)", "gold": "S070", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T019:72:skills:1", "file_id": "T019", "line": 72, "field": "skills", "raw": "Html", "gold": "S030", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T019:72:domain:0", "file_id": "T019", "line": 72, "field": "domain", "raw": "제조 대내 프로세스", "gold": "D04", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
@@ -3746,7 +3746,7 @@
 {"mention_id": "T020:87:domain:0", "file_id": "T020", "line": 87, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T020:88:project:0", "file_id": "T020", "line": 88, "field": "project", "raw": "2019년 쇼박스 작품 실적 데이터 분석 고도화", "gold": "P1038", "rules": ["PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T020:88:client:0", "file_id": "T020", "line": 88, "field": "client", "raw": "쇼박", "gold": "C60", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T020:88:role:0", "file_id": "T020", "line": 88, "field": "role", "raw": "이 프로젝트에서 수행한 역할은 InfraAA로써 데이터 분석을 통해 고객의 요구를 충족하기 위해 노력함", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T020:88:role:0", "file_id": "T020", "line": 88, "field": "role", "raw": "InfraAA로써 데이터 분석 및 고도화 작업 수행", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T020:88:skills:0", "file_id": "T020", "line": 88, "field": "skills", "raw": "transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T020:88:skills:1", "file_id": "T020", "line": 88, "field": "skills", "raw": "태블로", "gold": "S172", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T020:88:domain:0", "file_id": "T020", "line": 88, "field": "domain", "raw": "미디어/컨텐츠", "gold": "D09", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
@@ -4037,7 +4037,7 @@
 {"mention_id": "T022:57:domain:0", "file_id": "T022", "line": 57, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T022:58:project:0", "file_id": "T022", "line": 58, "field": "project", "raw": "'25년_온라인연구운영3", "gold": "P0765", "rules": ["PJ-YEARLY-OPS", "PJ-YEAR-FORMAT"], "level": "hard", "unseen": true}
 {"mention_id": "T022:58:client:0", "file_id": "T022", "line": 58, "field": "client", "raw": "한국교육과정 평가원", "gold": "C44", "rules": ["CL-SPACE"], "level": "easy", "unseen": false}
-{"mention_id": "T022:58:role:0", "file_id": "T022", "line": 58, "field": "role", "raw": "Project Leader로서 팀을 이끌어 효율적인 온라인 연구 지원 체계를 구축하고 운영하였습니다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T022:58:role:0", "file_id": "T022", "line": 58, "field": "role", "raw": "Project Leader로서 프로젝트의 전반적인 관리 및 조율을 맡아 진행하였다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T022:58:skills:0", "file_id": "T022", "line": 58, "field": "skills", "raw": "spring boot", "gold": "S071", "rules": ["SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T022:58:skills:1", "file_id": "T022", "line": 58, "field": "skills", "raw": "Junit", "gold": "S375", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T022:58:skills:2", "file_id": "T022", "line": 58, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
@@ -4174,7 +4174,7 @@
 {"mention_id": "T022:85:domain:0", "file_id": "T022", "line": 85, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T022:86:project:0", "file_id": "T022", "line": 86, "field": "project", "raw": "2011년 빌링 시스템 개선_SFDC(고영테크놀러지)", "gold": "P1444", "rules": ["PJ-SUFFIX", "PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T022:86:client:0", "file_id": "T022", "line": 86, "field": "client", "raw": "고영", "gold": "C28", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T022:86:role:0", "file_id": "T022", "line": 86, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 PL 역할 수행", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": false}
+{"mention_id": "T022:86:role:0", "file_id": "T022", "line": 86, "field": "role", "raw": "고영테크놀러지 빌링 시스템 개선에서 PL로서 요구사항 분석 및 팀 관리 역할을 수행하며 프로젝트 성공적인 수행에 기여하였습니다.", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T022:86:skills:0", "file_id": "T022", "line": 86, "field": "skills", "raw": "JavaScript(js)", "gold": "S003", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T022:86:skills:1", "file_id": "T022", "line": 86, "field": "skills", "raw": "SOLARIS", "gold": "S281", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T022:86:domain:0", "file_id": "T022", "line": 86, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
@@ -4314,7 +4314,7 @@
 {"mention_id": "T023:56:domain:0", "file_id": "T023", "line": 56, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T023:57:project:0", "file_id": "T023", "line": 57, "field": "project", "raw": "‘21년 SK 지식 검색 AI 플랫폼 고도화", "gold": "P0010", "rules": ["PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T023:57:client:0", "file_id": "T023", "line": 57, "field": "client", "raw": "SK주식회사", "gold": "C01", "rules": ["CL-LEGAL", "CL-SPACE"], "level": "easy", "unseen": true}
-{"mention_id": "T023:57:role:0", "file_id": "T023", "line": 57, "field": "role", "raw": "요구사항 분석부터 오픈까지 품질과 일정을 챙기는 Project Leader 역할을 맡음", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T023:57:role:0", "file_id": "T023", "line": 57, "field": "role", "raw": "SK 지식 검색 AI 플랫폼 고도화 프로젝트에서 Project Leader로서 전반적인 프로젝트를 이끌며 팀원들과 협업하였습니다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T023:57:skills:0", "file_id": "T023", "line": 57, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T023:57:skills:1", "file_id": "T023", "line": 57, "field": "skills", "raw": "넘파이", "gold": "S179", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T023:57:skills:2", "file_id": "T023", "line": 57, "field": "skills", "raw": "RabbitMQ 8", "gold": "S444", "rules": ["SK-VERSION"], "level": "easy", "unseen": true}
@@ -4728,14 +4728,14 @@
 {"mention_id": "T025:91:domain:0", "file_id": "T025", "line": 91, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T025:92:project:0", "file_id": "T025", "line": 92, "field": "project", "raw": "2020년 NEW 콘텐츠 유통 정산 고도화", "gold": "P1028", "rules": ["PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T025:92:client:0", "file_id": "T025", "line": 92, "field": "client", "raw": "뉴엔터", "gold": "C59", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T025:92:role:0", "file_id": "T025", "line": 92, "field": "role", "raw": "NEW 콘텐츠 유통 정산 고도화 프로젝트에서 Infra PMO로서 인프라 관리 및 성과 분석", "gold": "R03", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T025:92:role:0", "file_id": "T025", "line": 92, "field": "role", "raw": "프로젝트 NEW 콘텐츠 유통 정산 고도화에서 Infra PMO 역할을 수행하여 프로젝트가 적시에 완료되도록 지원하였습니다.", "gold": "R03", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T025:92:skills:0", "file_id": "T025", "line": 92, "field": "skills", "raw": "oauth 2.0", "gold": "S347", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T025:92:skills:1", "file_id": "T025", "line": 92, "field": "skills", "raw": "Jenkins", "gold": "S303", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T025:92:skills:2", "file_id": "T025", "line": 92, "field": "skills", "raw": "JAVA", "gold": "S001", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T025:92:domain:0", "file_id": "T025", "line": 92, "field": "domain", "raw": "미디어/콘텐츠", "gold": "D09", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T025:93:project:0", "file_id": "T025", "line": 93, "field": "project", "raw": "SK플래닛 실시간 이벤트 데이터 허브 구축", "gold": "P0105", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T025:93:client:0", "file_id": "T025", "line": 93, "field": "client", "raw": "주식회사 SK플래닛", "gold": "C06", "rules": ["CL-LEGAL"], "level": "easy", "unseen": false}
-{"mention_id": "T025:93:role:0", "file_id": "T025", "line": 93, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 제안 담당담당 역할 수행", "gold": "R23", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T025:93:role:0", "file_id": "T025", "line": 93, "field": "role", "raw": "SK플래닛 실시간 이벤트 데이터 허브 구축에서 제안 담당담당으로 수행하여 요구사항을 명확히 반영하였습니다.", "gold": "R23", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T025:93:skills:0", "file_id": "T025", "line": 93, "field": "skills", "raw": "Zabbix", "gold": "S424", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T025:93:skills:1", "file_id": "T025", "line": 93, "field": "skills", "raw": "py.test", "gold": "S378", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T025:93:skills:2", "file_id": "T025", "line": 93, "field": "skills", "raw": "SQL", "gold": "S025", "rules": [], "level": null, "unseen": true}
@@ -4754,7 +4754,7 @@
 {"mention_id": "T025:94:domain:0", "file_id": "T025", "line": 94, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T025:95:project:0", "file_id": "T025", "line": 95, "field": "project", "raw": "2017년 정보시스템 고도화", "gold": "P2483", "rules": ["PJ-PARTIAL"], "level": "hard", "unseen": true}
 {"mention_id": "T025:95:client:0", "file_id": "T025", "line": 95, "field": "client", "raw": "SKT 정보전략팀", "gold": "C02", "rules": ["CL-ABBR", "CL-SITE"], "level": "hard", "unseen": true}
-{"mention_id": "T025:95:role:0", "file_id": "T025", "line": 95, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 QA 역할 수행", "gold": "R19", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T025:95:role:0", "file_id": "T025", "line": 95, "field": "role", "raw": "SK텔레콤 정보시스템 고도화 프로젝트에서 QA 담당으로 품질 보증 및 테스트 프로세스를 총괄하였습니다.", "gold": "R19", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T025:95:skills:0", "file_id": "T025", "line": 95, "field": "skills", "raw": "spring framework", "gold": "S070", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T025:95:skills:1", "file_id": "T025", "line": 95, "field": "skills", "raw": "JAVA", "gold": "S001", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T025:95:skills:2", "file_id": "T025", "line": 95, "field": "skills", "raw": "MS SQL", "gold": "S108", "rules": ["SK-SHORT"], "level": "easy", "unseen": false}
@@ -4768,7 +4768,7 @@
 {"mention_id": "T025:96:domain:0", "file_id": "T025", "line": 96, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T025:97:project:0", "file_id": "T025", "line": 97, "field": "project", "raw": "2016년 Mobile Platform구축(한국환경공단)", "gold": "P1962", "rules": ["PJ-SPACE", "PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T025:97:client:0", "file_id": "T025", "line": 97, "field": "client", "raw": "한국환경공단대전사업장", "gold": "C46", "rules": ["CL-SITE"], "level": "hard", "unseen": true}
-{"mention_id": "T025:97:role:0", "file_id": "T025", "line": 97, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 PL 업무를 담당함", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T025:97:role:0", "file_id": "T025", "line": 97, "field": "role", "raw": "한국환경공단 Mobile Platform 구축에서 PL로 전체 프로젝트를 관리하며 팀원과의 협력으로 목표 달성을 이끌었습니다.", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T025:97:skills:0", "file_id": "T025", "line": 97, "field": "skills", "raw": "tangopf", "gold": "S523", "rules": ["SK-JOIN"], "level": "easy", "unseen": false}
 {"mention_id": "T025:97:domain:0", "file_id": "T025", "line": 97, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T025:103:project:0", "file_id": "T025", "line": 103, "field": "project", "raw": "KEPCO 2014년 고객센터 시스템 구축 3차", "gold": "P1841", "rules": ["PJ-CLIENT-ABBR"], "level": "easy", "unseen": true}
@@ -6873,7 +6873,7 @@
 {"mention_id": "T038:58:domain:0", "file_id": "T038", "line": 58, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T038:59:project:0", "file_id": "T038", "line": 59, "field": "project", "raw": "한국환경공단 2022년 환경 민원 서비스운영 용역", "gold": "P0798", "rules": ["PJ-CONTRACT-WORD", "PJ-SPACE"], "level": "medium", "unseen": true}
 {"mention_id": "T038:59:client:0", "file_id": "T038", "line": 59, "field": "client", "raw": "한국환경 공단", "gold": "C46", "rules": ["CL-SPACE"], "level": "easy", "unseen": true}
-{"mention_id": "T038:59:role:0", "file_id": "T038", "line": 59, "field": "role", "raw": "운영 엔지니어 역할로 한국환경공단 환경 민원 서비스 운영에 기여", "gold": "R21", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T038:59:role:0", "file_id": "T038", "line": 59, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 운영 엔지니어 역할로 참여", "gold": "R21", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T038:59:skills:0", "file_id": "T038", "line": 59, "field": "skills", "raw": "js", "gold": "S003", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T038:59:skills:1", "file_id": "T038", "line": 59, "field": "skills", "raw": "java", "gold": "S001", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T038:59:skills:2", "file_id": "T038", "line": 59, "field": "skills", "raw": "MyBatis", "gold": "S078", "rules": [], "level": null, "unseen": false}
@@ -7263,7 +7263,7 @@
 {"mention_id": "T040:54:domain:0", "file_id": "T040", "line": 54, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T040:55:project:0", "file_id": "T040", "line": 55, "field": "project", "raw": "SK가스 설비 정비 관리 구축_인터페이스", "gold": "P0145", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T040:55:client:0", "file_id": "T040", "line": 55, "field": "client", "raw": "SK가스코", "gold": "C08", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T040:55:role:0", "file_id": "T040", "line": 55, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 프로젝트 TA 업무를 담당함", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T040:55:role:0", "file_id": "T040", "line": 55, "field": "role", "raw": "프로젝트 TA로서 프로젝트 목표를 달성하기 위한 지원과 리딩 작업을 수행하였습니다.", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T040:55:skills:0", "file_id": "T040", "line": 55, "field": "skills", "raw": "junit", "gold": "S375", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T040:55:skills:1", "file_id": "T040", "line": 55, "field": "skills", "raw": "SQL", "gold": "S025", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T040:55:skills:2", "file_id": "T040", "line": 55, "field": "skills", "raw": "apache maven", "gold": "S318", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -7273,7 +7273,7 @@
 {"mention_id": "T040:61:domain:0", "file_id": "T040", "line": 61, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T040:67:project:0", "file_id": "T040", "line": 67, "field": "project", "raw": "네이버 2015년 통합 유지보수 3차_개발", "gold": "P2409", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T040:67:client:0", "file_id": "T040", "line": 67, "field": "client", "raw": "NAVER IT팀", "gold": "C09", "rules": ["CL-ABBR", "CL-SITE"], "level": "hard", "unseen": true}
-{"mention_id": "T040:67:role:0", "file_id": "T040", "line": 67, "field": "role", "raw": "네이버 통합 유지보수 차 프로젝트에서 DA담당으로 사용자 요구사항을 분석하고 시스템 개선을 위한 데이터 분석을 담당했습니다.", "gold": "R08", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T040:67:role:0", "file_id": "T040", "line": 67, "field": "role", "raw": "DA담당으로 네이버 통합 유지보수 차 프로젝트에 참여하여 데이터 분석 및 개선 작업을 수행하였습니다.", "gold": "R08", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T040:67:domain:0", "file_id": "T040", "line": 67, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T040:68:project:0", "file_id": "T040", "line": 68, "field": "project", "raw": "아이센트 2014년 Mobile Platform 구축-1팀", "gold": "P2018", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T040:68:client:0", "file_id": "T040", "line": 68, "field": "client", "raw": "아이센", "gold": "C75", "rules": ["SEED"], "level": "hard", "unseen": true}
@@ -7537,7 +7537,7 @@
 {"mention_id": "T042:58:domain:0", "file_id": "T042", "line": 58, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T042:59:project:0", "file_id": "T042", "line": 59, "field": "project", "raw": "SK텔레콤 25년 유무선 가입자 관리 유지관리", "gold": "P1057", "rules": ["PJ-YEAR-FORMAT"], "level": "easy", "unseen": true}
 {"mention_id": "T042:59:client:0", "file_id": "T042", "line": 59, "field": "client", "raw": "SKT 정보전략팀", "gold": "C02", "rules": ["CL-ABBR", "CL-SITE"], "level": "hard", "unseen": true}
-{"mention_id": "T042:59:role:0", "file_id": "T042", "line": 59, "field": "role", "raw": "SK텔레콤 유무선 가입자 관리 유지관리에서 기술지원 엔지니어로 활동하며 시스템의 안정성을 높이고 문제 해결을 위한 원인 분석을 주도하였습니다.", "gold": "R22", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T042:59:role:0", "file_id": "T042", "line": 59, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 기술지원 엔지니어로 참여", "gold": "R22", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T042:59:skills:0", "file_id": "T042", "line": 59, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T042:59:skills:1", "file_id": "T042", "line": 59, "field": "skills", "raw": "spring boot", "gold": "S071", "rules": ["SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T042:59:skills:2", "file_id": "T042", "line": 59, "field": "skills", "raw": "apache maven", "gold": "S318", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -7639,7 +7639,7 @@
 {"mention_id": "T043:49:domain:0", "file_id": "T043", "line": 49, "field": "domain", "raw": "제조 대내 프로세스", "gold": "D04", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T043:50:project:0", "file_id": "T043", "line": 50, "field": "project", "raw": "'21년 행정 데이터 연계 고도화(서울특별시)", "gold": "P0551", "rules": ["PJ-ORDER", "PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T043:50:client:0", "file_id": "T043", "line": 50, "field": "client", "raw": "서울특별", "gold": "C32", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T043:50:role:0", "file_id": "T043", "line": 50, "field": "role", "raw": "본 프로젝트에서 QA 역할을 맡아 시스템 검증 및 품질 보증을 수행하였습니다.", "gold": "R19", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T043:50:role:0", "file_id": "T043", "line": 50, "field": "role", "raw": "QA 역할을 통해 기능 정확성과 성능 향상에 기여했다.", "gold": "R19", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T043:50:skills:0", "file_id": "T043", "line": 50, "field": "skills", "raw": "SQL", "gold": "S025", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T043:50:skills:1", "file_id": "T043", "line": 50, "field": "skills", "raw": "Nginx", "gold": "S433", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T043:50:skills:2", "file_id": "T043", "line": 50, "field": "skills", "raw": "Prometheus", "gold": "S410", "rules": [], "level": null, "unseen": false}
@@ -8227,7 +8227,7 @@
 {"mention_id": "T047:78:project:0", "file_id": "T047", "line": 78, "field": "project", "raw": "'19년 SK플래닛 실시간이벤트 데이터 허브 구축", "gold": "P0105", "rules": ["PJ-SPACE", "PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T047:78:client:0", "file_id": "T047", "line": 78, "field": "client", "raw": "주식회사 SK플래닛", "gold": "C06", "rules": ["CL-LEGAL", "ROW-MULTI-CLIENT"], "level": "easy", "unseen": false}
 {"mention_id": "T047:78:client:1", "file_id": "T047", "line": 78, "field": "client", "raw": "㈜SK", "gold": "C01", "rules": ["CL-LEGAL", "ROW-MULTI-CLIENT"], "level": "easy", "unseen": false}
-{"mention_id": "T047:78:role:0", "file_id": "T047", "line": 78, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 데브옵스 엔지니어 업무를 담당함", "gold": "R16", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": false}
+{"mention_id": "T047:78:role:0", "file_id": "T047", "line": 78, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 데브옵스 엔지니어 업무를 담당함", "gold": "R16", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T047:78:skills:0", "file_id": "T047", "line": 78, "field": "skills", "raw": "Git", "gold": "S299", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T047:78:skills:1", "file_id": "T047", "line": 78, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T047:78:skills:2", "file_id": "T047", "line": 78, "field": "skills", "raw": "nginx", "gold": "S433", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -9145,7 +9145,7 @@
 {"mention_id": "T054:69:skills:1", "file_id": "T054", "line": 69, "field": "skills", "raw": "transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T054:69:skills:2", "file_id": "T054", "line": 69, "field": "skills", "raw": "junit", "gold": "S375", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T054:70:client:0", "file_id": "T054", "line": 70, "field": "client", "raw": "주식회사 SK이노베이션", "gold": "C05", "rules": ["CL-LEGAL"], "level": "easy", "unseen": true}
-{"mention_id": "T054:70:role:0", "file_id": "T054", "line": 70, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 Pm 역할 수행", "gold": "R01", "rules": ["RL-CASE", "RL-VERBOSE"], "level": "hard", "unseen": false}
+{"mention_id": "T054:70:role:0", "file_id": "T054", "line": 70, "field": "role", "raw": "SK이노베이션 수율 분석 데이터 플랫폼 전환 차 구축 프로젝트에서 Pm으로서 프로젝트 전체 관리 및 일정 조율을 담당하였습니다.", "gold": "R01", "rules": ["RL-CASE", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T054:70:skills:0", "file_id": "T054", "line": 70, "field": "skills", "raw": "FasAPI", "gold": "S093", "rules": ["SK-TYPO"], "level": "hard", "unseen": true}
 {"mention_id": "T054:70:skills:1", "file_id": "T054", "line": 70, "field": "skills", "raw": "Prometheus", "gold": "S410", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T054:70:skills:2", "file_id": "T054", "line": 70, "field": "skills", "raw": "SQL", "gold": "S025", "rules": [], "level": null, "unseen": true}
@@ -9698,7 +9698,7 @@
 {"mention_id": "T057:67:domain:0", "file_id": "T057", "line": 67, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T057:68:project:0", "file_id": "T057", "line": 68, "field": "project", "raw": "국민건강보험공단 대국민 온라인 업무 포털 전환 1단계 구축", "gold": "P1191", "rules": ["PJ-STAGE-FORMAT"], "level": "medium", "unseen": true}
 {"mention_id": "T057:68:client:0", "file_id": "T057", "line": 68, "field": "client", "raw": "건보", "gold": "C15", "rules": ["SEED"], "level": "hard", "unseen": false}
-{"mention_id": "T057:68:role:0", "file_id": "T057", "line": 68, "field": "role", "raw": "국민건강보험공단 대국민 온라인 업무 포털 전환 차 구축에서 InfraAA 역할을 수행하며 인프라 안정성을 유지했습니다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T057:68:role:0", "file_id": "T057", "line": 68, "field": "role", "raw": "InfraAA 역할로 효율적인 인프라 운영을 통해 시스템 안정성을 높였다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T057:68:skills:0", "file_id": "T057", "line": 68, "field": "skills", "raw": "Prometheus", "gold": "S410", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T057:68:skills:1", "file_id": "T057", "line": 68, "field": "skills", "raw": "ANSI SQL", "gold": "S025", "rules": ["SK-SHORT"], "level": "easy", "unseen": true}
 {"mention_id": "T057:68:skills:2", "file_id": "T057", "line": 68, "field": "skills", "raw": "SPRING SECURITY", "gold": "S073", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -9830,7 +9830,7 @@
 {"mention_id": "T057:91:skills:3", "file_id": "T057", "line": 91, "field": "skills", "raw": "kakfa connect", "gold": "S157", "rules": ["SK-TYPO", "SK-CASE"], "level": "hard", "unseen": true}
 {"mention_id": "T057:92:project:0", "file_id": "T057", "line": 92, "field": "project", "raw": "한국장애인고용공단 취업 알선 관리구축-WF1팀", "gold": "P0686", "rules": ["PJ-SUFFIX", "PJ-SPACE"], "level": "medium", "unseen": true}
 {"mention_id": "T057:92:client:0", "file_id": "T057", "line": 92, "field": "client", "raw": "장애인고용공단", "gold": "C40", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T057:92:role:0", "file_id": "T057", "line": 92, "field": "role", "raw": "한국장애인고용공단 취업 알선 관리 구축 프로젝트에서 수행 PM으로 프로젝트 전반을 관리하며 효율적인 알선 관리 체계를 구축하였습니다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T057:92:role:0", "file_id": "T057", "line": 92, "field": "role", "raw": "한국장애인고용공단 취업 알선 관리 구축 프로젝트에서 수행 PM으로서 프로젝트 전반을 관리하고 팀을 이끌었습니다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T057:92:skills:0", "file_id": "T057", "line": 92, "field": "skills", "raw": "MYBATIS", "gold": "S078", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T057:92:skills:1", "file_id": "T057", "line": 92, "field": "skills", "raw": "maven", "gold": "S318", "rules": ["SK-SHORT"], "level": "easy", "unseen": true}
 {"mention_id": "T057:92:skills:2", "file_id": "T057", "line": 92, "field": "skills", "raw": "spring", "gold": "S070", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
@@ -9849,7 +9849,7 @@
 {"mention_id": "T057:95:project:0", "file_id": "T057", "line": 95, "field": "project", "raw": "SK이노베이션 2016년 보안관제 시스템 운영 용역", "gold": "P2486", "rules": ["PJ-CONTRACT-WORD"], "level": "medium", "unseen": true}
 {"mention_id": "T057:95:client:0", "file_id": "T057", "line": 95, "field": "client", "raw": "주식회사 SK이노베이션", "gold": "C05", "rules": ["CL-LEGAL", "ROW-MULTI-CLIENT"], "level": "easy", "unseen": true}
 {"mention_id": "T057:95:client:1", "file_id": "T057", "line": 95, "field": "client", "raw": "㈜SK", "gold": "C01", "rules": ["CL-LEGAL", "ROW-MULTI-CLIENT"], "level": "easy", "unseen": false}
-{"mention_id": "T057:95:role:0", "file_id": "T057", "line": 95, "field": "role", "raw": "SK이노베이션 보안관제 시스템 운영 프로젝트에서 DevOps의 역할을 수행하며 시스템 안정성을 지속적으로 관리하였습니다.", "gold": "R16", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T057:95:role:0", "file_id": "T057", "line": 95, "field": "role", "raw": "SK이노베이션 보안관제 시스템 운영 프로젝트에서 DevOps 역할을 맡아 시스템의 연속성을 확보했습니다.", "gold": "R16", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T057:95:skills:0", "file_id": "T057", "line": 95, "field": "skills", "raw": "tibero", "gold": "S110", "rules": ["SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T057:95:skills:1", "file_id": "T057", "line": 95, "field": "skills", "raw": "MS SQL", "gold": "S108", "rules": ["SK-SHORT"], "level": "easy", "unseen": false}
 {"mention_id": "T057:95:skills:2", "file_id": "T057", "line": 95, "field": "skills", "raw": "oracle weblogic server", "gold": "S436", "rules": ["SK-CASE"], "level": "easy", "unseen": true}
@@ -10051,7 +10051,7 @@
 {"mention_id": "T058:68:domain:0", "file_id": "T058", "line": 68, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T058:69:project:0", "file_id": "T058", "line": 69, "field": "project", "raw": "'18년 SK가스 에너지사용량 분석 구축", "gold": "P0153", "rules": ["PJ-YEAR-PREFIX", "PJ-SPACE"], "level": "medium", "unseen": false}
 {"mention_id": "T058:69:client:0", "file_id": "T058", "line": 69, "field": "client", "raw": "SK가스코", "gold": "C08", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T058:69:role:0", "file_id": "T058", "line": 69, "field": "role", "raw": "프로젝트 PM 역할로 기획부터 운영까지 전반을 책임졌습니다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T058:69:role:0", "file_id": "T058", "line": 69, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 프로젝트 PM 역할로 참여", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T058:69:skills:0", "file_id": "T058", "line": 69, "field": "skills", "raw": "Jenkins", "gold": "S303", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T058:69:skills:1", "file_id": "T058", "line": 69, "field": "skills", "raw": "Git", "gold": "S299", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T058:69:skills:2", "file_id": "T058", "line": 69, "field": "skills", "raw": "PYTEST", "gold": "S378", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -10355,7 +10355,7 @@
 {"mention_id": "T060:53:skills:4", "file_id": "T060", "line": 53, "field": "skills", "raw": "jenkins", "gold": "S303", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T060:53:domain:0", "file_id": "T060", "line": 53, "field": "domain", "raw": "제조 대내 프로세스", "gold": "D04", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T060:63:project:0", "file_id": "T060", "line": 63, "field": "project", "raw": "아이센트 2014년 Mobile Platform 구축", "gold": "P2018", "rules": [], "level": null, "unseen": false}
-{"mention_id": "T060:63:role:0", "file_id": "T060", "line": 63, "field": "role", "raw": "프로젝트DBA 역할을 맡아 데이터베이스 관리 및 성능 최적화를 담당했습니다.", "gold": "R09", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T060:63:role:0", "file_id": "T060", "line": 63, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 프로젝트DBA 업무를 담당함", "gold": "R09", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T060:63:skills:0", "file_id": "T060", "line": 63, "field": "skills", "raw": "Jakarta EE 3.x", "gold": "S079", "rules": ["SK-VERSION"], "level": "easy", "unseen": true}
 {"mention_id": "T060:63:skills:1", "file_id": "T060", "line": 63, "field": "skills", "raw": "톰캣", "gold": "S435", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T060:63:skills:2", "file_id": "T060", "line": 63, "field": "skills", "raw": "Oracle WebLogic Server 8", "gold": "S436", "rules": ["SK-VERSION"], "level": "easy", "unseen": true}
@@ -11127,7 +11127,7 @@
 {"mention_id": "T067:56:domain:0", "file_id": "T067", "line": 56, "field": "domain", "raw": "미디어/콘텐츠", "gold": "D09", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T067:57:project:0", "file_id": "T067", "line": 57, "field": "project", "raw": "코스맥스 2022년 ODM 수주 생산 계획 운영 PJT", "gold": "P0520", "rules": ["PJ-SLANG"], "level": "medium", "unseen": true}
 {"mention_id": "T067:57:client:0", "file_id": "T067", "line": 57, "field": "client", "raw": "코맥", "gold": "C30", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T067:57:role:0", "file_id": "T067", "line": 57, "field": "role", "raw": "코스맥스 ODM 수주 생산 계획 운영 프로젝트에서 PL 역할을 통해 생산 계획을 효과적으로 관리하였다.", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T067:57:role:0", "file_id": "T067", "line": 57, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 PL로 참여", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": false}
 {"mention_id": "T067:57:skills:0", "file_id": "T067", "line": 57, "field": "skills", "raw": "js", "gold": "S003", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T067:57:skills:1", "file_id": "T067", "line": 57, "field": "skills", "raw": "junit", "gold": "S375", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T067:57:skills:2", "file_id": "T067", "line": 57, "field": "skills", "raw": "spring", "gold": "S070", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
@@ -11469,7 +11469,7 @@
 {"mention_id": "T068:97:domain:0", "file_id": "T068", "line": 97, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T068:98:project:0", "file_id": "T068", "line": 98, "field": "project", "raw": "2012년 대용량 CMTS 구축-WF1팀(아이센트)", "gold": "P2467", "rules": ["PJ-SUFFIX", "PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T068:98:client:0", "file_id": "T068", "line": 98, "field": "client", "raw": "아이센트코", "gold": "C75", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T068:98:role:0", "file_id": "T068", "line": 98, "field": "role", "raw": "이 프로젝트에서 프로젝트 TA로서 전체 일정 관리 및 기술적 문제 해결을 주도하였습니다.", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T068:98:role:0", "file_id": "T068", "line": 98, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 프로젝트 TA 업무를 담당함", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T068:98:domain:0", "file_id": "T068", "line": 98, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T068:99:project:0", "file_id": "T068", "line": 99, "field": "project", "raw": "한국연구재단 ‘12년 차세대 시스템 구축 3차-WF1팀", "gold": "P2079", "rules": ["PJ-YEAR-FORMAT", "PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T068:99:client:0", "file_id": "T068", "line": 99, "field": "client", "raw": "한국연구재단", "gold": "C45", "rules": [], "level": null, "unseen": false}
@@ -11976,7 +11976,7 @@
 {"mention_id": "T070:95:skills:2", "file_id": "T070", "line": 95, "field": "skills", "raw": "java", "gold": "S001", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T070:95:domain:0", "file_id": "T070", "line": 95, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T070:96:client:0", "file_id": "T070", "line": 96, "field": "client", "raw": "선광항만", "gold": "C53", "rules": ["SEED"], "level": "hard", "unseen": false}
-{"mention_id": "T070:96:role:0", "file_id": "T070", "line": 96, "field": "role", "raw": "프로젝트에서 InfraAA 역할을 맡아 전체 인프라 구조를 설계하였습니다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T070:96:role:0", "file_id": "T070", "line": 96, "field": "role", "raw": "InfraAA 역할을 수행하며 선광 물류 고객 업무 포털 구축 프로젝트에서 서버 및 네트워크 환경을 설계하고 안정적 운영 보장에 기여하였습니다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T070:96:skills:0", "file_id": "T070", "line": 96, "field": "skills", "raw": "Mockito", "gold": "S377", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T070:96:skills:1", "file_id": "T070", "line": 96, "field": "skills", "raw": "css", "gold": "S031", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T070:96:skills:2", "file_id": "T070", "line": 96, "field": "skills", "raw": "PL/SQL 11", "gold": "S026", "rules": ["SK-VERSION"], "level": "easy", "unseen": true}
@@ -12181,7 +12181,7 @@
 {"mention_id": "T071:68:domain:0", "file_id": "T071", "line": 68, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T071:69:project:0", "file_id": "T071", "line": 69, "field": "project", "raw": "23년 에너지 사용량 분석 유지관리(SK가스)", "gold": "P1089", "rules": ["PJ-YEAR-FORMAT", "PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T071:69:client:0", "file_id": "T071", "line": 69, "field": "client", "raw": "SK가스코", "gold": "C08", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T071:69:role:0", "file_id": "T071", "line": 69, "field": "role", "raw": "프로젝트 PM 역할로 팀 경영과 자원 조율을 통해 프로젝트 목표 달성을 이끌었습니다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T071:69:role:0", "file_id": "T071", "line": 69, "field": "role", "raw": "프로젝트 PM 역할로 전체 일정 조율 및 팀원 업무 지원", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T071:69:skills:0", "file_id": "T071", "line": 69, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T071:69:skills:1", "file_id": "T071", "line": 69, "field": "skills", "raw": "kakfa connect", "gold": "S157", "rules": ["SK-TYPO", "SK-CASE"], "level": "hard", "unseen": true}
 {"mention_id": "T071:69:skills:2", "file_id": "T071", "line": 69, "field": "skills", "raw": "Git", "gold": "S299", "rules": [], "level": null, "unseen": false}
@@ -12290,7 +12290,7 @@
 {"mention_id": "T071:82:domain:0", "file_id": "T071", "line": 82, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T071:83:project:0", "file_id": "T071", "line": 83, "field": "project", "raw": "한국장애인고용공단 '21년 고용 지원 업무 통합 운영-1팀", "gold": "P0684", "rules": ["PJ-YEAR-FORMAT", "PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T071:83:client:0", "file_id": "T071", "line": 83, "field": "client", "raw": "한국장애인고용공단전산실", "gold": "C40", "rules": ["CL-SITE"], "level": "hard", "unseen": true}
-{"mention_id": "T071:83:role:0", "file_id": "T071", "line": 83, "field": "role", "raw": "한국장애인고용공단 고용 지원 업무 통합 운영 프로젝트에서 QA로서의 역할을 수행하였습니다.", "gold": "R19", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T071:83:role:0", "file_id": "T071", "line": 83, "field": "role", "raw": "한국장애인고용공단 고용 지원 업무 통합 운영 프로젝트에서 QA 역할을 맡아 품질 보증을 담당했습니다.", "gold": "R19", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T071:83:skills:0", "file_id": "T071", "line": 83, "field": "skills", "raw": "Docker", "gold": "S282", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T071:83:skills:1", "file_id": "T071", "line": 83, "field": "skills", "raw": "Oracle DB", "gold": "S104", "rules": ["SK-SHORT"], "level": "easy", "unseen": true}
 {"mention_id": "T071:83:skills:2", "file_id": "T071", "line": 83, "field": "skills", "raw": "junit", "gold": "S375", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -12453,7 +12453,7 @@
 {"mention_id": "T072:52:role:0", "file_id": "T072", "line": 52, "field": "role", "raw": "백엔드 개발자", "gold": "R10", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T072:53:project:0", "file_id": "T072", "line": 53, "field": "project", "raw": "업무 데이터 마이그레이션 2차_분석설계(쇼박스)", "gold": "P1050", "rules": ["PJ-SUFFIX", "PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T072:53:client:0", "file_id": "T072", "line": 53, "field": "client", "raw": "쇼박", "gold": "C60", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T072:53:role:0", "file_id": "T072", "line": 53, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 Project Leader 역할 수행", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": false}
+{"mention_id": "T072:53:role:0", "file_id": "T072", "line": 53, "field": "role", "raw": "본 프로젝트에서 Project Leader로서 팀을 이끌며 프로젝트를 성공적으로 완료했습니다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T072:53:skills:0", "file_id": "T072", "line": 53, "field": "skills", "raw": "판다스", "gold": "S180", "rules": ["SK-LANG"], "level": "medium", "unseen": false}
 {"mention_id": "T072:53:skills:1", "file_id": "T072", "line": 53, "field": "skills", "raw": "Git", "gold": "S299", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T072:53:skills:2", "file_id": "T072", "line": 53, "field": "skills", "raw": "AAPCHE NIFI", "gold": "S156", "rules": ["SK-TYPO", "SK-CASE"], "level": "hard", "unseen": true}
@@ -12461,7 +12461,7 @@
 {"mention_id": "T072:53:domain:0", "file_id": "T072", "line": 53, "field": "domain", "raw": "미디어/콘텐츠", "gold": "D09", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T072:54:project:0", "file_id": "T072", "line": 54, "field": "project", "raw": "'25년_온라인연구운영3", "gold": "P0765", "rules": ["PJ-YEARLY-OPS", "PJ-YEAR-FORMAT"], "level": "hard", "unseen": true}
 {"mention_id": "T072:54:client:0", "file_id": "T072", "line": 54, "field": "client", "raw": "한국교육과정평가원", "gold": "C44", "rules": [], "level": null, "unseen": false}
-{"mention_id": "T072:54:role:0", "file_id": "T072", "line": 54, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 Infra Engineer로 참여", "gold": "R17", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T072:54:role:0", "file_id": "T072", "line": 54, "field": "role", "raw": "한국교육과정평가원 온라인 연구 지원을 위해 Infra Engineer 역할을 수행했습니다.", "gold": "R17", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T072:54:skills:0", "file_id": "T072", "line": 54, "field": "skills", "raw": "transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T072:54:skills:1", "file_id": "T072", "line": 54, "field": "skills", "raw": "junit", "gold": "S375", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T072:54:skills:2", "file_id": "T072", "line": 54, "field": "skills", "raw": "전자정부 표준프레임워크", "gold": "S083", "rules": [], "level": null, "unseen": true}
@@ -12517,7 +12517,7 @@
 {"mention_id": "T072:61:domain:0", "file_id": "T072", "line": 61, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T072:62:project:0", "file_id": "T072", "line": 62, "field": "project", "raw": "주문 정산 관리 3차 구축-1팀", "gold": "P1225", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T072:62:client:0", "file_id": "T072", "line": 62, "field": "client", "raw": "NatPen", "gold": "C14", "rules": ["SEED"], "level": "hard", "unseen": false}
-{"mention_id": "T072:62:role:0", "file_id": "T072", "line": 62, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 PMO로 참여", "gold": "R03", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T072:62:role:0", "file_id": "T072", "line": 62, "field": "role", "raw": "주문 정산 관리 차 구축에서 PMO로서 전반적인 프로젝트 관리 및 일정 조율을 담당하여 원활한 진행을 도왔습니다.", "gold": "R03", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T072:62:skills:0", "file_id": "T072", "line": 62, "field": "skills", "raw": "spring boot", "gold": "S071", "rules": ["SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T072:62:skills:1", "file_id": "T072", "line": 62, "field": "skills", "raw": "JEST", "gold": "S380", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T072:62:skills:2", "file_id": "T072", "line": 62, "field": "skills", "raw": "레디스", "gold": "S121", "rules": ["SK-LANG"], "level": "medium", "unseen": false}
@@ -12570,7 +12570,7 @@
 {"mention_id": "T072:69:domain:0", "file_id": "T072", "line": 69, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T072:70:project:0", "file_id": "T072", "line": 70, "field": "project", "raw": "콘텐츠 유통 정산 고도화(쇼박스)", "gold": "P1046", "rules": ["PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T072:70:client:0", "file_id": "T072", "line": 70, "field": "client", "raw": "쇼박", "gold": "C60", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T072:70:role:0", "file_id": "T072", "line": 70, "field": "role", "raw": "요구사항 분석부터 오픈까지 품질과 일정을 챙기는 Project Leader 역할을 맡음", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T072:70:role:0", "file_id": "T072", "line": 70, "field": "role", "raw": "쇼박스 콘텐츠 유통 정산 고도화에서 Project Leader로 다양한 이해관계자와의 협력을 통해 프로젝트를 성공적으로 이끌었습니다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T072:70:skills:0", "file_id": "T072", "line": 70, "field": "skills", "raw": "HyperText Markup Language", "gold": "S030", "rules": ["SK-SHORT"], "level": "easy", "unseen": true}
 {"mention_id": "T072:70:skills:1", "file_id": "T072", "line": 70, "field": "skills", "raw": "모키토", "gold": "S377", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T072:70:skills:2", "file_id": "T072", "line": 70, "field": "skills", "raw": "apache maven", "gold": "S318", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -13122,7 +13122,7 @@
 {"mention_id": "T074:91:domain:0", "file_id": "T074", "line": 91, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T074:97:project:0", "file_id": "T074", "line": 97, "field": "project", "raw": "예스24 2015년 네트워크고도화_분석설계", "gold": "P2520", "rules": ["PJ-SUFFIX", "PJ-SPACE"], "level": "medium", "unseen": true}
 {"mention_id": "T074:97:client:0", "file_id": "T074", "line": 97, "field": "client", "raw": "예스24코", "gold": "C58", "rules": ["SEED"], "level": "hard", "unseen": false}
-{"mention_id": "T074:97:role:0", "file_id": "T074", "line": 97, "field": "role", "raw": "요구사항 분석부터 오픈까지 품질과 일정을 챙기는 Database Administrator 역할 역할을 맡음", "gold": "R09", "rules": ["RL-ENGLISH", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T074:97:role:0", "file_id": "T074", "line": 97, "field": "role", "raw": "예스 네트워크 고도화 프로젝트에서 Database Administrator 역할을 맡아 시스템의 안정성과 성능 개선에 기여했습니다.", "gold": "R09", "rules": ["RL-ENGLISH", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T074:97:skills:0", "file_id": "T074", "line": 97, "field": "skills", "raw": "MS SQL", "gold": "S108", "rules": ["SK-SHORT"], "level": "easy", "unseen": false}
 {"mention_id": "T074:97:skills:1", "file_id": "T074", "line": 97, "field": "skills", "raw": "Pro*C(Oracle Pro*C)", "gold": "S530", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T074:97:skills:2", "file_id": "T074", "line": 97, "field": "skills", "raw": "js", "gold": "S003", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -13465,7 +13465,7 @@
 {"mention_id": "T076:65:domain:0", "file_id": "T076", "line": 65, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T076:66:project:0", "file_id": "T076", "line": 66, "field": "project", "raw": "피에스케이 2025년 장비 부품 이력/추적 고도화", "gold": "P2255", "rules": ["PJ-TYPO"], "level": "hard", "unseen": true}
 {"mention_id": "T076:66:client:0", "file_id": "T076", "line": 66, "field": "client", "raw": "피에스케이서울사옥", "gold": "C26", "rules": ["CL-SITE"], "level": "hard", "unseen": true}
-{"mention_id": "T076:66:role:0", "file_id": "T076", "line": 66, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 PL 역할 수행", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": false}
+{"mention_id": "T076:66:role:0", "file_id": "T076", "line": 66, "field": "role", "raw": "피에스케이 장비 부품 이력 추적 고도화 프로젝트에서 PL로 참여하여 프로세스 개선과 팀 간 협력을 통해 효율적인 이력 관리 시스템을 구축하였습니다.", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T076:66:skills:0", "file_id": "T076", "line": 66, "field": "skills", "raw": "Grafana", "gold": "S411", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T076:66:skills:1", "file_id": "T076", "line": 66, "field": "skills", "raw": "스프링 시큐리티", "gold": "S073", "rules": ["SK-LANG"], "level": "medium", "unseen": false}
 {"mention_id": "T076:66:skills:2", "file_id": "T076", "line": 66, "field": "skills", "raw": "js", "gold": "S003", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -13474,7 +13474,7 @@
 {"mention_id": "T076:66:domain:0", "file_id": "T076", "line": 66, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T076:67:project:0", "file_id": "T076", "line": 67, "field": "project", "raw": "피에스케이 2025년 장비 부품 이력 추적 운영", "gold": "P0441", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T076:67:client:0", "file_id": "T076", "line": 67, "field": "client", "raw": "피에스케이서울사옥", "gold": "C26", "rules": ["CL-SITE"], "level": "hard", "unseen": true}
-{"mention_id": "T076:67:role:0", "file_id": "T076", "line": 67, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 Pm 업무를 담당함", "gold": "R01", "rules": ["RL-CASE", "RL-VERBOSE"], "level": "hard", "unseen": false}
+{"mention_id": "T076:67:role:0", "file_id": "T076", "line": 67, "field": "role", "raw": "피에스케이 장비 부품 이력 추적 운영 프로젝트에서 Pm 역할을 맡아 운영 관리 및 팀 조정을 통해 프로젝트 목표를 달성하였습니다.", "gold": "R01", "rules": ["RL-CASE", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T076:67:skills:0", "file_id": "T076", "line": 67, "field": "skills", "raw": "Nginx", "gold": "S433", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T076:67:skills:1", "file_id": "T076", "line": 67, "field": "skills", "raw": "oauth 2.0", "gold": "S347", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T076:67:skills:2", "file_id": "T076", "line": 67, "field": "skills", "raw": "Tango-PF", "gold": "S523", "rules": ["SKILL-NOISE-SYSTEM"], "level": null, "unseen": false}
@@ -13498,7 +13498,7 @@
 {"mention_id": "T076:70:skills:1", "file_id": "T076", "line": 70, "field": "skills", "raw": "Ansible", "gold": "S314", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T076:71:project:0", "file_id": "T076", "line": 71, "field": "project", "raw": "[sk텔레콤] 2024년 클라우드 자원 관리 전환 운영", "gold": "P2176", "rules": ["PJ-ORDER", "PJ-SPACE"], "level": "medium", "unseen": true}
 {"mention_id": "T076:71:client:0", "file_id": "T076", "line": 71, "field": "client", "raw": "주식회사 SK텔레콤", "gold": "C02", "rules": ["CL-LEGAL"], "level": "easy", "unseen": true}
-{"mention_id": "T076:71:role:0", "file_id": "T076", "line": 71, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 InfraAA로 참여", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T076:71:role:0", "file_id": "T076", "line": 71, "field": "role", "raw": "SK텔레콤 클라우드 자원 관리 전환 운영에서 InfraAA로서 클라우드 자원 최적화를 위한 다양한 기술적 지원을 하였습니다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T076:71:skills:0", "file_id": "T076", "line": 71, "field": "skills", "raw": "py.test", "gold": "S378", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T076:71:skills:1", "file_id": "T076", "line": 71, "field": "skills", "raw": "Prometheus", "gold": "S410", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T076:71:skills:2", "file_id": "T076", "line": 71, "field": "skills", "raw": "fluentbit", "gold": "S161", "rules": ["SK-CASE", "SK-JOIN"], "level": "easy", "unseen": false}
@@ -13544,7 +13544,7 @@
 {"mention_id": "T076:76:skills:4", "file_id": "T076", "line": 76, "field": "skills", "raw": "REACT.JS", "gold": "S033", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T076:76:domain:0", "file_id": "T076", "line": 76, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T076:77:client:0", "file_id": "T076", "line": 77, "field": "client", "raw": "SK가스코", "gold": "C08", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T076:77:role:0", "file_id": "T076", "line": 77, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 시스템 엔지니어로 참여", "gold": "R17", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T076:77:role:0", "file_id": "T076", "line": 77, "field": "role", "raw": "SK가스 원료 수급 관리 운영에서 시스템 엔지니어로 총괄 관리하여 인프라 최적화를 통한 서비스 연속성을 보장하였습니다.", "gold": "R17", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T076:77:skills:0", "file_id": "T076", "line": 77, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T076:77:domain:0", "file_id": "T076", "line": 77, "field": "domain", "raw": "제조 대내 프로세스", "gold": "D04", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T076:78:project:0", "file_id": "T076", "line": 78, "field": "project", "raw": "고영테크놀러지 2023년 계측 품질 데이터 허브 운영", "gold": "P0477", "rules": [], "level": null, "unseen": true}
@@ -14005,7 +14005,7 @@
 {"mention_id": "T077:62:domain:0", "file_id": "T077", "line": 62, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T077:63:project:0", "file_id": "T077", "line": 63, "field": "project", "raw": "'23년 디지털 업무 포털 2차 구축_인터페이스", "gold": "P1220", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T077:63:client:0", "file_id": "T077", "line": 63, "field": "client", "raw": "고영", "gold": "C28", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T077:63:role:0", "file_id": "T077", "line": 63, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 PM 역할 수행", "gold": "R01", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": false}
+{"mention_id": "T077:63:role:0", "file_id": "T077", "line": 63, "field": "role", "raw": "디지털 업무 포털 차 구축에서 PM 역할로 전체 프로젝트 일정 관리 및 리소스 조정을 담당", "gold": "R01", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T077:63:skills:0", "file_id": "T077", "line": 63, "field": "skills", "raw": "CSharp", "gold": "S007", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T077:63:skills:1", "file_id": "T077", "line": 63, "field": "skills", "raw": "포스트맨", "gold": "S392", "rules": ["SK-LANG"], "level": "medium", "unseen": false}
 {"mention_id": "T077:63:skills:2", "file_id": "T077", "line": 63, "field": "skills", "raw": "NuGet", "gold": "S327", "rules": [], "level": null, "unseen": false}
@@ -14436,7 +14436,7 @@
 {"mention_id": "T078:82:domain:0", "file_id": "T078", "line": 82, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T078:88:project:0", "file_id": "T078", "line": 88, "field": "project", "raw": "한미반도체 2015년 빌링 System 개선 1차", "gold": "P1377", "rules": ["PJ-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T078:88:client:0", "file_id": "T078", "line": 88, "field": "client", "raw": "한미반도체 대전사업장", "gold": "C27", "rules": ["CL-SITE"], "level": "hard", "unseen": false}
-{"mention_id": "T078:88:role:0", "file_id": "T078", "line": 88, "field": "role", "raw": "InfraAA 역할로 빌링 시스템 개선 차 프로젝트에서 시스템 안정성 및 성능 최적화 작업을 수행", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T078:88:role:0", "file_id": "T078", "line": 88, "field": "role", "raw": "InfraAA 역할로 시스템 안정성 확보를 위해 노력", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T078:88:skills:0", "file_id": "T078", "line": 88, "field": "skills", "raw": "Delphi", "gold": "S528", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T078:88:skills:1", "file_id": "T078", "line": 88, "field": "skills", "raw": "c", "gold": "S005", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T078:88:domain:0", "file_id": "T078", "line": 88, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
@@ -14796,7 +14796,7 @@
 {"mention_id": "T080:82:domain:0", "file_id": "T080", "line": 82, "field": "domain", "raw": "제조 대내 프로세스", "gold": "D04", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T080:83:project:0", "file_id": "T080", "line": 83, "field": "project", "raw": "'21년 행정 데이터 연계 고도화(서울특별시)", "gold": "P0551", "rules": ["PJ-ORDER", "PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T080:83:client:0", "file_id": "T080", "line": 83, "field": "client", "raw": "서울특별", "gold": "C32", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T080:83:role:0", "file_id": "T080", "line": 83, "field": "role", "raw": "프로젝트 TA로서 서울특별시 행정 데이터 연계 고도화를 위한 전반적인 업무를 이끌며 팀원과 협력하여 계획 수립 및 진행 상황을 조율하는 역할을 수행하였습니다.", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T080:83:role:0", "file_id": "T080", "line": 83, "field": "role", "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 프로젝트 TA 역할 수행", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T080:83:skills:0", "file_id": "T080", "line": 83, "field": "skills", "raw": "Grafana", "gold": "S411", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T080:83:skills:1", "file_id": "T080", "line": 83, "field": "skills", "raw": "POSTMAN", "gold": "S392", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T080:83:skills:2", "file_id": "T080", "line": 83, "field": "skills", "raw": "디비버", "gold": "S484", "rules": ["SK-LANG"], "level": "medium", "unseen": false}
@@ -15043,7 +15043,7 @@
 {"mention_id": "T081:55:domain:0", "file_id": "T081", "line": 55, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T081:56:project:0", "file_id": "T081", "line": 56, "field": "project", "raw": "SK가스 설비 정비 관리 구축_인터페이스", "gold": "P0145", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T081:56:client:0", "file_id": "T081", "line": 56, "field": "client", "raw": "SK가스코", "gold": "C08", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T081:56:role:0", "file_id": "T081", "line": 56, "field": "role", "raw": "요구사항 분석부터 오픈까지 품질과 일정을 챙기는 개발 SA 역할을 맡음", "gold": "R05", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T081:56:role:0", "file_id": "T081", "line": 56, "field": "role", "raw": "개발 SA 역할을 맡아 SK가스 설비 정비 관리 구축의 전반을 관리하며 기술적 문제 해결을 통해 프로젝트의 성공적 완료를 이끌어 냈습니다.", "gold": "R05", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T081:56:skills:0", "file_id": "T081", "line": 56, "field": "skills", "raw": "Git", "gold": "S299", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T081:56:skills:1", "file_id": "T081", "line": 56, "field": "skills", "raw": "js", "gold": "S003", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T081:56:skills:2", "file_id": "T081", "line": 56, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
@@ -15179,7 +15179,7 @@
 {"mention_id": "T082:72:domain:0", "file_id": "T082", "line": 72, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T082:73:project:0", "file_id": "T082", "line": 73, "field": "project", "raw": "한국환경공단 '24년 환경 측정 데이터 연계 운영", "gold": "P0787", "rules": ["PJ-YEAR-FORMAT"], "level": "easy", "unseen": true}
 {"mention_id": "T082:73:client:0", "file_id": "T082", "line": 73, "field": "client", "raw": "한환공", "gold": "C46", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T082:73:role:0", "file_id": "T082", "line": 73, "field": "role", "raw": "한국환경공단에서 환경 측정 데이터 연계 운영을 위한 프로젝트 BA 역할 수행", "gold": "R04", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T082:73:role:0", "file_id": "T082", "line": 73, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 프로젝트 BA 업무를 담당함", "gold": "R04", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T082:73:skills:0", "file_id": "T082", "line": 73, "field": "skills", "raw": "Tableau", "gold": "S172", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T082:73:skills:1", "file_id": "T082", "line": 73, "field": "skills", "raw": "Pyspark", "gold": "S147", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T082:73:skills:2", "file_id": "T082", "line": 73, "field": "skills", "raw": "Git", "gold": "S299", "rules": [], "level": null, "unseen": false}
@@ -15211,7 +15211,7 @@
 {"mention_id": "T082:76:skills:3", "file_id": "T082", "line": 76, "field": "skills", "raw": "FasAPI", "gold": "S093", "rules": ["SK-TYPO"], "level": "hard", "unseen": true}
 {"mention_id": "T082:76:domain:0", "file_id": "T082", "line": 76, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T082:77:client:0", "file_id": "T082", "line": 77, "field": "client", "raw": "SK가스코", "gold": "C08", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T082:77:role:0", "file_id": "T082", "line": 77, "field": "role", "raw": "SK가스 설비 정비 관리 구축 프로젝트에서 PL 역할로 프로젝트 진행 관리", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T082:77:role:0", "file_id": "T082", "line": 77, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 PL로 참여", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": false}
 {"mention_id": "T082:77:skills:0", "file_id": "T082", "line": 77, "field": "skills", "raw": "JavaScript(js)", "gold": "S003", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T082:77:skills:1", "file_id": "T082", "line": 77, "field": "skills", "raw": "junit", "gold": "S375", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T082:77:skills:2", "file_id": "T082", "line": 77, "field": "skills", "raw": "Nginx", "gold": "S433", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -15401,7 +15401,7 @@
 {"mention_id": "T083:73:domain:0", "file_id": "T083", "line": 73, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T083:74:project:0", "file_id": "T083", "line": 74, "field": "project", "raw": "한국전력공사 10년 통합 dw 구축 3차", "gold": "P1753", "rules": ["PJ-YEAR-FORMAT", "PJ-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T083:74:client:0", "file_id": "T083", "line": 74, "field": "client", "raw": "한국전력공사", "gold": "C77", "rules": [], "level": null, "unseen": false}
-{"mention_id": "T083:74:role:0", "file_id": "T083", "line": 74, "field": "role", "raw": "NMS 제안 담당으로 한국전력공사 통합 DW 구축 차 프로젝트의 성공을 위한 제안서 작성 및 고객 요구 분석", "gold": "R23", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T083:74:role:0", "file_id": "T083", "line": 74, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 NMS 제안 담당 업무를 담당함", "gold": "R23", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T083:74:skills:0", "file_id": "T083", "line": 74, "field": "skills", "raw": "oracle weblogic server", "gold": "S436", "rules": ["SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T083:74:skills:1", "file_id": "T083", "line": 74, "field": "skills", "raw": "Oracle DB", "gold": "S104", "rules": ["SK-SHORT"], "level": "easy", "unseen": true}
 {"mention_id": "T083:74:skills:2", "file_id": "T083", "line": 74, "field": "skills", "raw": "Ms-sql", "gold": "S108", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": false}
@@ -15585,7 +15585,7 @@
 {"mention_id": "T084:71:domain:0", "file_id": "T084", "line": 71, "field": "domain", "raw": "제조 대내 프로세스", "gold": "D04", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T084:72:project:0", "file_id": "T084", "line": 72, "field": "project", "raw": "노랑풍선 여행 상품 재고 연계 고도화_개발", "gold": "P0858", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T084:72:client:0", "file_id": "T084", "line": 72, "field": "client", "raw": "노랑풍선(주)", "gold": "C50", "rules": ["CL-LEGAL"], "level": "easy", "unseen": true}
-{"mention_id": "T084:72:role:0", "file_id": "T084", "line": 72, "field": "role", "raw": "노랑풍선 여행 상품 재고 연계 고도화에서 시스템 엔지니어로서 전반적인 시스템 운영 및 최적화를 담당함", "gold": "R17", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T084:72:role:0", "file_id": "T084", "line": 72, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 시스템 엔지니어 업무를 담당함", "gold": "R17", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T084:72:skills:0", "file_id": "T084", "line": 72, "field": "skills", "raw": "JAVA", "gold": "S001", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T084:72:skills:1", "file_id": "T084", "line": 72, "field": "skills", "raw": "Spring Framework(Spring)", "gold": "S070", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T084:72:skills:2", "file_id": "T084", "line": 72, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
@@ -15740,7 +15740,7 @@
 {"mention_id": "T085:56:domain:0", "file_id": "T085", "line": 56, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T085:57:project:0", "file_id": "T085", "line": 57, "field": "project", "raw": "한국교육과정평가원 2024년 온라인 연구 지원 고도화-1팀", "gold": "P2303", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T085:57:client:0", "file_id": "T085", "line": 57, "field": "client", "raw": "한국교육과정평가원", "gold": "C44", "rules": [], "level": null, "unseen": false}
-{"mention_id": "T085:57:role:0", "file_id": "T085", "line": 57, "field": "role", "raw": "한국교육과정평가원 온라인 연구 지원 고도화 프로젝트에서 PL로 참여하여 연구 지원 시스템을 성공적으로 개선하였습니다.", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T085:57:role:0", "file_id": "T085", "line": 57, "field": "role", "raw": "이 프로젝트에서 PL로써 팀을 이끌며 계획 수립 및 실행을 담당하였다.", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T085:57:skills:0", "file_id": "T085", "line": 57, "field": "skills", "raw": "HTML", "gold": "S030", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T085:57:skills:1", "file_id": "T085", "line": 57, "field": "skills", "raw": "Spring Framework(Spring)", "gold": "S070", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T085:57:domain:0", "file_id": "T085", "line": 57, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
@@ -15768,7 +15768,7 @@
 {"mention_id": "T085:60:skills:2", "file_id": "T085", "line": 60, "field": "skills", "raw": "PL/SQL 11", "gold": "S026", "rules": ["SK-VERSION"], "level": "easy", "unseen": true}
 {"mention_id": "T085:60:domain:0", "file_id": "T085", "line": 60, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T085:61:client:0", "file_id": "T085", "line": 61, "field": "client", "raw": "한국환경 공단", "gold": "C46", "rules": ["CL-SPACE"], "level": "easy", "unseen": true}
-{"mention_id": "T085:61:role:0", "file_id": "T085", "line": 61, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 보안 담당 업무를 담당함", "gold": "R18", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T085:61:role:0", "file_id": "T085", "line": 61, "field": "role", "raw": "한국환경공단 업무 데이터 마이그레이션의 보안 담당으로 보안 점검 및 정책 수립을 통해 데이터 보호 강화", "gold": "R18", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T085:61:skills:0", "file_id": "T085", "line": 61, "field": "skills", "raw": "ANSI SQL", "gold": "S025", "rules": ["SK-SHORT"], "level": "easy", "unseen": true}
 {"mention_id": "T085:61:skills:1", "file_id": "T085", "line": 61, "field": "skills", "raw": "transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T085:61:skills:2", "file_id": "T085", "line": 61, "field": "skills", "raw": "Git", "gold": "S299", "rules": [], "level": null, "unseen": false}
@@ -15800,7 +15800,7 @@
 {"mention_id": "T085:64:domain:0", "file_id": "T085", "line": 64, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T085:65:project:0", "file_id": "T085", "line": 65, "field": "project", "raw": "'23년 디지털 업무 포털 2차 구축_인터페이스", "gold": "P1220", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T085:65:client:0", "file_id": "T085", "line": 65, "field": "client", "raw": "고영", "gold": "C28", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T085:65:role:0", "file_id": "T085", "line": 65, "field": "role", "raw": "디지털 업무 포털 차 구축에서 InfraAA 역할을 수행하며 시스템 안정성과 보안을 확보했습니다.", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T085:65:role:0", "file_id": "T085", "line": 65, "field": "role", "raw": "디지털 업무 포털 차 구축에서 InfraAA 역할로 시스템 안정성 및 성능 개선을 위해 다양한 최적화 작업 수행", "gold": "R06", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T085:65:domain:0", "file_id": "T085", "line": 65, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T085:66:project:0", "file_id": "T085", "line": 66, "field": "project", "raw": "[고영테크놀러지] 23년 장비 설치 서비스 관리 운영", "gold": "P0480", "rules": ["PJ-YEAR-FORMAT", "PJ-ORDER"], "level": "medium", "unseen": false}
 {"mention_id": "T085:66:client:0", "file_id": "T085", "line": 66, "field": "client", "raw": "고영", "gold": "C28", "rules": ["SEED"], "level": "hard", "unseen": true}
@@ -16154,7 +16154,7 @@
 {"mention_id": "T086:60:role:0", "file_id": "T086", "line": 60, "field": "role", "raw": "PM", "gold": "R01", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T086:60:domain:0", "file_id": "T086", "line": 60, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T086:66:client:0", "file_id": "T086", "line": 66, "field": "client", "raw": "한국도로공사", "gold": "C17", "rules": [], "level": null, "unseen": false}
-{"mention_id": "T086:66:role:0", "file_id": "T086", "line": 66, "field": "role", "raw": "PL로서 팀을 이끌며 프로젝트 진행 상황을 관리하고 조율하는 역할을 수행했습니다.", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T086:66:role:0", "file_id": "T086", "line": 66, "field": "role", "raw": "기술 지원과 체계적인 관리로 요구사항을 반영하며 한국도로공사 CRM 고도화 차 프로젝트를 PL로 이끌었습니다.", "gold": "R02", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T086:66:skills:0", "file_id": "T086", "line": 66, "field": "skills", "raw": "Mysql", "gold": "S106", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T086:66:skills:1", "file_id": "T086", "line": 66, "field": "skills", "raw": "MS SQL", "gold": "S108", "rules": ["SK-SHORT"], "level": "easy", "unseen": false}
 {"mention_id": "T086:66:domain:0", "file_id": "T086", "line": 66, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
@@ -16494,14 +16494,14 @@
 {"mention_id": "T088:68:domain:0", "file_id": "T088", "line": 68, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T088:69:project:0", "file_id": "T088", "line": 69, "field": "project", "raw": "예스24 물류 재고 데이터 연계 고도화_개발", "gold": "P1002", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T088:69:client:0", "file_id": "T088", "line": 69, "field": "client", "raw": "예스24코", "gold": "C58", "rules": ["SEED"], "level": "hard", "unseen": false}
-{"mention_id": "T088:69:role:0", "file_id": "T088", "line": 69, "field": "role", "raw": "프로젝트 PM 역할로 예스 물류 재고 데이터 연계 고도화 프로젝트의 전반적인 관리와 조율을 담당하였다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T088:69:role:0", "file_id": "T088", "line": 69, "field": "role", "raw": "프로젝트 PM 역할로 예스 물류 재고 데이터 연계 고도화를 성공적으로 이끌었습니다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T088:69:domain:0", "file_id": "T088", "line": 69, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T088:70:project:0", "file_id": "T088", "line": 70, "field": "project", "raw": "쇼박스 콘텐츠 유통 Settlement 고도화-1팀", "gold": "P1046", "rules": ["PJ-SUFFIX", "PJ-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T088:70:client:0", "file_id": "T088", "line": 70, "field": "client", "raw": "쇼박", "gold": "C60", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T088:70:role:0", "file_id": "T088", "line": 70, "field": "role", "raw": "Project Leader", "gold": "R02", "rules": ["RL-ENGLISH"], "level": "medium", "unseen": false}
 {"mention_id": "T088:70:domain:0", "file_id": "T088", "line": 70, "field": "domain", "raw": "미디어/콘텐츠", "gold": "D09", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T088:71:project:0", "file_id": "T088", "line": 71, "field": "project", "raw": "'21년 행정 데이터 연계 고도화(서울특별시)", "gold": "P0551", "rules": ["PJ-ORDER", "PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
-{"mention_id": "T088:71:role:0", "file_id": "T088", "line": 71, "field": "role", "raw": "Project Leader로 서울특별시 행정 데이터 연계 고도화 프로젝트에 참여하여 다양한 이해관계자와의 협업을 통해 프로젝트를 성공적으로 이끌었다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T088:71:role:0", "file_id": "T088", "line": 71, "field": "role", "raw": "서울특별시 행정 데이터 연계 고도화를 위한 Project Leader 역할을 맡아 다양한 이해관계자와의 조율을 통해 성공적으로 프로젝트를 완료했습니다.", "gold": "R02", "rules": ["RL-ENGLISH", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T088:71:skills:0", "file_id": "T088", "line": 71, "field": "skills", "raw": "Jenkins", "gold": "S303", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T088:71:skills:1", "file_id": "T088", "line": 71, "field": "skills", "raw": "transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T088:71:skills:2", "file_id": "T088", "line": 71, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
@@ -16660,7 +16660,7 @@
 {"mention_id": "T089:73:skills:3", "file_id": "T089", "line": 73, "field": "skills", "raw": "Spring Framework(Spring)", "gold": "S070", "rules": ["SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T089:73:domain:0", "file_id": "T089", "line": 73, "field": "domain", "raw": "미디어/컨텐츠", "gold": "D09", "rules": ["DM-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T089:74:client:0", "file_id": "T089", "line": 74, "field": "client", "raw": "주식회사 SK텔레콤", "gold": "C02", "rules": ["CL-LEGAL"], "level": "easy", "unseen": true}
-{"mention_id": "T089:74:role:0", "file_id": "T089", "line": 74, "field": "role", "raw": "정보시스템 고도화 프로젝트에서 수행 PM으로 일정 관리 및 리소스 할당 등의 역할을 담당", "gold": "R01", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T089:74:role:0", "file_id": "T089", "line": 74, "field": "role", "raw": "SK텔레콤 정보시스템 고도화 프로젝트에서 수행 PM으로 팀을 이끌며 일정과 자원 관리를 담당하였다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T089:74:skills:0", "file_id": "T089", "line": 74, "field": "skills", "raw": "Orace Database 13", "gold": "S104", "rules": ["SK-VERSION", "SK-TYPO"], "level": "hard", "unseen": true}
 {"mention_id": "T089:74:skills:1", "file_id": "T089", "line": 74, "field": "skills", "raw": "MS SQL", "gold": "S108", "rules": ["SK-SHORT"], "level": "easy", "unseen": false}
 {"mention_id": "T089:74:skills:2", "file_id": "T089", "line": 74, "field": "skills", "raw": "spring", "gold": "S070", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
@@ -17222,7 +17222,7 @@
 {"mention_id": "T092:93:domain:0", "file_id": "T092", "line": 93, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T092:99:project:0", "file_id": "T092", "line": 99, "field": "project", "raw": "주성엔지니어링 2015년 통합 유지보수", "gold": "P1408", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T092:99:client:0", "file_id": "T092", "line": 99, "field": "client", "raw": "JSEng", "gold": "C24", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T092:99:role:0", "file_id": "T092", "line": 99, "field": "role", "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 Pm 업무를 담당함", "gold": "R01", "rules": ["RL-CASE", "RL-VERBOSE"], "level": "hard", "unseen": false}
+{"mention_id": "T092:99:role:0", "file_id": "T092", "line": 99, "field": "role", "raw": "Pm", "gold": "R01", "rules": ["RL-CASE", "RL-VERBOSE"], "level": "hard", "unseen": false}
 {"mention_id": "T092:99:domain:0", "file_id": "T092", "line": 99, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T092:100:project:0", "file_id": "T092", "line": 100, "field": "project", "raw": "아이센트 2014년 Mobile Platform 구축-1팀", "gold": "P2018", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T092:100:client:0", "file_id": "T092", "line": 100, "field": "client", "raw": "㈜아이센트", "gold": "C75", "rules": ["CL-LEGAL"], "level": "easy", "unseen": true}
@@ -17274,7 +17274,7 @@
 {"mention_id": "T092:105:domain:0", "file_id": "T092", "line": 105, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T092:106:project:0", "file_id": "T092", "line": 106, "field": "project", "raw": "한국산업안전보건공단 06년 고객센터 시스템 구축", "gold": "P1393", "rules": ["PJ-YEAR-FORMAT"], "level": "easy", "unseen": true}
 {"mention_id": "T092:106:client:0", "file_id": "T092", "line": 106, "field": "client", "raw": "산안공", "gold": "C39", "rules": ["SEED"], "level": "hard", "unseen": false}
-{"mention_id": "T092:106:role:0", "file_id": "T092", "line": 106, "field": "role", "raw": "요구사항 분석부터 오픈까지 품질과 일정을 챙기는 DA담당 역할을 맡음", "gold": "R08", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T092:106:role:0", "file_id": "T092", "line": 106, "field": "role", "raw": "DA담당", "gold": "R08", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T092:106:skills:0", "file_id": "T092", "line": 106, "field": "skills", "raw": "js", "gold": "S003", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T092:106:skills:1", "file_id": "T092", "line": 106, "field": "skills", "raw": "Vsiual Basic 8", "gold": "S529", "rules": ["SK-TYPO", "SK-VERSION"], "level": "hard", "unseen": true}
 {"mention_id": "T092:106:skills:2", "file_id": "T092", "line": 106, "field": "skills", "raw": "java", "gold": "S001", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
@@ -18083,7 +18083,7 @@
 {"mention_id": "T097:91:domain:0", "file_id": "T097", "line": 91, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T097:92:project:0", "file_id": "T097", "line": 92, "field": "project", "raw": "네이버클라우드 클라우드 비용 관리 고도화", "gold": "P0180", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T097:92:client:0", "file_id": "T097", "line": 92, "field": "client", "raw": "[주]네이버클라우드", "gold": "C10", "rules": ["CL-PAREN"], "level": "easy", "unseen": true}
-{"mention_id": "T097:92:role:0", "file_id": "T097", "line": 92, "field": "role", "raw": "프로젝트 TA로서 클라우드 비용 관리 시스템의 기능 고도화를 리드하며 다양한 부서와 협업하여 최적화 솔루션을 도출해 냈습니다.", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T097:92:role:0", "file_id": "T097", "line": 92, "field": "role", "raw": "프로젝트 TA로서 클라우드 비용 최적화를 위한 전략 수립 및 실행을 담당했습니다.", "gold": "R07", "rules": ["RL-MODIFIER", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T097:92:skills:0", "file_id": "T097", "line": 92, "field": "skills", "raw": "스프링부트", "gold": "S071", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T097:92:skills:1", "file_id": "T097", "line": 92, "field": "skills", "raw": "리눅스", "gold": "S270", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T097:92:domain:0", "file_id": "T097", "line": 92, "field": "domain", "raw": "유통/물류/서비스", "gold": "D03", "rules": [], "level": null, "unseen": false}
@@ -18114,7 +18114,7 @@
 {"mention_id": "T097:100:domain:0", "file_id": "T097", "line": 100, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T097:101:project:0", "file_id": "T097", "line": 101, "field": "project", "raw": "SK가스 15년 OSS Integrated 운영", "gold": "P2404", "rules": ["PJ-YEAR-FORMAT", "PJ-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T097:101:client:0", "file_id": "T097", "line": 101, "field": "client", "raw": "SK가스코", "gold": "C08", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T097:101:role:0", "file_id": "T097", "line": 101, "field": "role", "raw": "운영 담당으로서 SK가스 OSS 통합 운영 프로젝트에서 시스템 통합 및 성능 향상을 위한 전략을 수립하고 실행하였습니다.", "gold": "R21", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T097:101:role:0", "file_id": "T097", "line": 101, "field": "role", "raw": "운영 담당으로서 전체 시스템 운영 안정성을 높이고 장애 발생 시 신속한 대응 체계 구축에 기여했습니다.", "gold": "R21", "rules": ["SEED", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T097:101:skills:0", "file_id": "T097", "line": 101, "field": "skills", "raw": "라우터", "gold": "S518", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
 {"mention_id": "T097:101:skills:1", "file_id": "T097", "line": 101, "field": "skills", "raw": "Jakarta EE 3.x", "gold": "S079", "rules": ["SK-VERSION"], "level": "easy", "unseen": true}
 {"mention_id": "T097:101:skills:2", "file_id": "T097", "line": 101, "field": "skills", "raw": "Ms-sql", "gold": "S108", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": false}
@@ -18144,7 +18144,7 @@
 {"mention_id": "T097:104:domain:0", "file_id": "T097", "line": 104, "field": "domain", "raw": "공공", "gold": "D06", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T097:105:project:0", "file_id": "T097", "line": 105, "field": "project", "raw": "한국연구재단 12년 차세대 시스템 구축 3차", "gold": "P2079", "rules": ["PJ-YEAR-FORMAT"], "level": "easy", "unseen": true}
 {"mention_id": "T097:105:client:0", "file_id": "T097", "line": 105, "field": "client", "raw": "한국연구재단", "gold": "C45", "rules": [], "level": null, "unseen": false}
-{"mention_id": "T097:105:role:0", "file_id": "T097", "line": 105, "field": "role", "raw": "Pmo로서 새로운 시스템 구축 프로젝트의 모든 운영 계획을 수립하고 관리하였습니다.", "gold": "R03", "rules": ["RL-CASE", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T097:105:role:0", "file_id": "T097", "line": 105, "field": "role", "raw": "Pmo 역할로 차세대 시스템 구축 시 요구사항 관리 및 조율을 통해 프로젝트 성공을 이끌었습니다.", "gold": "R03", "rules": ["RL-CASE", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T097:105:domain:0", "file_id": "T097", "line": 105, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T097:106:client:0", "file_id": "T097", "line": 106, "field": "client", "raw": "근로복지 공단", "gold": "C37", "rules": ["CL-SPACE"], "level": "easy", "unseen": true}
 {"mention_id": "T097:106:role:0", "file_id": "T097", "line": 106, "field": "role", "raw": "InfraAA", "gold": "R06", "rules": ["RL-MODIFIER"], "level": "easy", "unseen": true}
@@ -18264,7 +18264,7 @@
 {"mention_id": "T098:69:role:0", "file_id": "T098", "line": 69, "field": "role", "raw": "Project Leader", "gold": "R02", "rules": ["RL-ENGLISH"], "level": "medium", "unseen": false}
 {"mention_id": "T098:69:domain:0", "file_id": "T098", "line": 69, "field": "domain", "raw": "공공기관", "gold": "D06", "rules": ["SEED"], "level": "hard", "unseen": true}
 {"mention_id": "T098:70:client:0", "file_id": "T098", "line": 70, "field": "client", "raw": "쇼박", "gold": "C60", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T098:70:role:0", "file_id": "T098", "line": 70, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 프론트엔드 개발자로 참여", "gold": "R11", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T098:70:role:0", "file_id": "T098", "line": 70, "field": "role", "raw": "쇼박스 콘텐츠 유통 정산 고도화에서 프론트엔드 개발자로서의 역할을 통해 효율적인 콘텐츠 관리 시스템을 개발", "gold": "R11", "rules": ["RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T098:70:skills:0", "file_id": "T098", "line": 70, "field": "skills", "raw": "Html", "gold": "S030", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T098:70:skills:1", "file_id": "T098", "line": 70, "field": "skills", "raw": "maven (maven)", "gold": "S318", "rules": ["SK-SHORT", "SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T098:70:domain:0", "file_id": "T098", "line": 70, "field": "domain", "raw": "미디어/콘텐츠", "gold": "D09", "rules": [], "level": null, "unseen": false}
@@ -18617,7 +18617,7 @@
 {"mention_id": "T100:62:skills:3", "file_id": "T100", "line": 62, "field": "skills", "raw": "npm", "gold": "S321", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T100:63:project:0", "file_id": "T100", "line": 63, "field": "project", "raw": "콘텐츠 유통 정산 고도화(쇼박스)", "gold": "P1046", "rules": ["PJ-ORDER"], "level": "medium", "unseen": true}
 {"mention_id": "T100:63:client:0", "file_id": "T100", "line": 63, "field": "client", "raw": "쇼박", "gold": "C60", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T100:63:role:0", "file_id": "T100", "line": 63, "field": "role", "raw": "쇼박스 콘텐츠 유통 정산 고도화를 위한 프로젝트 PM 역할을 수행하면서 전반적인 프로젝트 관리와 일정 조율을 하였습니다.", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T100:63:role:0", "file_id": "T100", "line": 63, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 프로젝트 PM 역할로 참여", "gold": "R01", "rules": ["RL-MODIFIER", "RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T100:63:skills:0", "file_id": "T100", "line": 63, "field": "skills", "raw": "mockito", "gold": "S377", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T100:63:skills:1", "file_id": "T100", "line": 63, "field": "skills", "raw": "maven (maven)", "gold": "S318", "rules": ["SK-SHORT", "SK-PAREN"], "level": "easy", "unseen": true}
 {"mention_id": "T100:63:skills:2", "file_id": "T100", "line": 63, "field": "skills", "raw": "앤서블", "gold": "S314", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
@@ -18647,7 +18647,7 @@
 {"mention_id": "T100:72:domain:0", "file_id": "T100", "line": 72, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T100:78:project:0", "file_id": "T100", "line": 78, "field": "project", "raw": "아이센트 2014년 Mobile Platform 구축", "gold": "P2018", "rules": [], "level": null, "unseen": false}
 {"mention_id": "T100:78:client:0", "file_id": "T100", "line": 78, "field": "client", "raw": "아이센트코", "gold": "C75", "rules": ["SEED"], "level": "hard", "unseen": true}
-{"mention_id": "T100:78:role:0", "file_id": "T100", "line": 78, "field": "role", "raw": "아이센트 Mobile Platform 구축에서 모바일 개발자 역할을 맡아 개발 및 유지보수에 기여했습니다.", "gold": "R12", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
+{"mention_id": "T100:78:role:0", "file_id": "T100", "line": 78, "field": "role", "raw": "아이센트 Mobile Platform 구축 프로젝트에서 모바일 개발자 역할로 전체 앱 구조 설계를 포함한 개발을 주도하였다.", "gold": "R12", "rules": ["RL-SUFFIX", "RL-VERBOSE"], "level": "hard", "unseen": true}
 {"mention_id": "T100:78:skills:0", "file_id": "T100", "line": 78, "field": "skills", "raw": "spring", "gold": "S070", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy", "unseen": true}
 {"mention_id": "T100:78:skills:1", "file_id": "T100", "line": 78, "field": "skills", "raw": "Jakarta EE 3.x", "gold": "S079", "rules": ["SK-VERSION"], "level": "easy", "unseen": true}
 {"mention_id": "T100:78:skills:2", "file_id": "T100", "line": 78, "field": "skills", "raw": "톰캣", "gold": "S435", "rules": ["SK-LANG"], "level": "medium", "unseen": true}
