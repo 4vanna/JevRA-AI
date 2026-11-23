@@ -41,9 +41,9 @@ HR = ("HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 BINS = [(0.9, 1.01), (0.8, 0.9), (0.7, 0.8), (0.6, 0.7), (0.5, 0.6), (0.0, 0.5)]
 # 보기 언어 실험 (--ko-fields): 보기 설명의 칸 이름을 한국어로만
 KO_FIELDS = {"legal_name": "법인명", "english_abbreviation": "영문 약칭", "group_name": "그룹", "business_type": "사업 유형",
-             "stage": "단계", "project_year": "연도", "contract_start": "계약 시작", "contract_end": "계약 종료",
-             "domain_id": "도메인", "kind": "종류", "vendor_skill_id": "벤더 기술", "owner_client_id": "소유 고객사",
-             "cert_type_id": "자격 구분", "issuer_id": "발급기관"}
+             "stage": "단계", "project_year": "연도", "start_date": "시작", "end_date": "종료",
+             "domain_id": "도메인", "kind": "종류",
+             "cert_type": "자격 구분", "issuer": "발급기관"}
 THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.99]
 
 

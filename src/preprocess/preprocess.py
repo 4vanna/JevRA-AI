@@ -38,7 +38,17 @@ def _standard() -> dict:
     if not os.path.exists(STANDARD_PATH):
         raise FileNotFoundError(f"standard.yml 없음: {os.path.normpath(STANDARD_PATH)} (STANDARD_PATH로 지정)")
     with open(STANDARD_PATH, encoding="utf-8") as f:
-        return yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+        std = yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+    # v3.0은 이름 칸이 표 이름과 같다 (client.client, skill.skill …) → 코드 공통 이름 칸 name으로 맞춘다
+    for section, items in std.items():
+        for x in items or []:
+            if isinstance(x, dict) and "name" not in x and section in x:
+                x["name"] = x[section]
+    # v3.0은 프로젝트 도메인을 project_domain으로 분리 → 후보 설명용으로 project.domain_id에 다시 붙인다
+    domains = {r["project_id"]: r["domain_id"] for r in std.get("project_domain") or []}
+    for p in std.get("project") or []:
+        p.setdefault("domain_id", domains.get(p["id"]))
+    return std
 
 
 def standard_names(section: str) -> tuple[str, ...]:
@@ -703,8 +713,7 @@ def preprocess_member_job(r: TableRow) -> dict:
 def preprocess_member_skill(r: TableRow) -> dict:
     category, proficiency = _raw(r, "분류"), _raw(r, "숙련도")
     return {"row_id": r.source_ref, "category": category, "skill": _raw(r, "기술"), "proficiency": proficiency,
-            "category_id": standard_id("tech_category", category, key="category"),
-            "proficiency_id": standard_id("proficiency", proficiency)}
+            "category_id": standard_id("tech_category", category, key="category")}
 
 
 # ---------------------------------------------------------------------------
@@ -712,12 +721,11 @@ def preprocess_member_skill(r: TableRow) -> dict:
 # ---------------------------------------------------------------------------
 
 def preprocess_certification(r: TableRow) -> dict:
-    """자격명·발급기관은 Jev 판정 대상. 발급기관은 고객사와 같은 법인 표기 정리를 쓴다."""
+    """자격명은 Jev 판정 대상. 발급기관은 자격증 표준에 종속(데이터 정리 v3.0)이라 판정하지 않고 문맥으로만 쓴다."""
     name, issuer = r.cells.get("자격명", ""), r.cells.get("발급기관", "")
     return {"row_id": r.source_ref,
             "name": None if is_placeholder(name) else base_item(name),
             "cert_type": _raw(r, "구분"),
-            "cert_type_id": standard_id("cert_type", _raw(r, "구분")),
             "issuer": None if is_placeholder(issuer) else preprocess_client(issuer),
             "acquired_date": preprocess_date(r.cells.get("취득일", ""))}
 
@@ -725,13 +733,11 @@ def preprocess_certification(r: TableRow) -> dict:
 def preprocess_activity(file_id: str, a: dict) -> dict:
     """괄호 안: `사내 전문가 활동 · 강의 · 2026-04-10~2026-04-10`"""
     parts = [clean_text(p) for p in a["meta"].split("·")]
-    scope = next((s for s in standard_names("expert_scope") or ("사내", "대외") if parts[0].startswith(s)), None)
+    scope = next((s for s in ("사내", "대외") if parts[0].startswith(s)), None)
     start_raw, _, end_raw = (parts[2] if len(parts) > 2 else "").partition("~")
     start, end = preprocess_date(start_raw), preprocess_date(end_raw)
     return {"row_id": f"{file_id}:{a['line']}", "title": tidy(a["title"]), "scope": scope,
             "activity_type": parts[1] if len(parts) > 1 else None,
-            "scope_id": standard_id("expert_scope", scope),
-            "activity_type_id": standard_id("expert_activity_type", parts[1] if len(parts) > 1 else None),
             "start_date": start, "end_date": end,
             "description": _joined(a["description"]),
             "errors": check_period(start, end) + ([] if scope else ["사내/대외 구분 없음"])}
@@ -802,8 +808,6 @@ def build_mentions(career_rows: list[dict], certifications: list[dict]) -> list[
                    "issuer": c["issuer"]["clean"] if c["issuer"] else None}
         if c["name"]:
             mentions.append(_mention("CERT_NAME", c["row_id"], "cert_name", 0, c["name"], context))
-        if c["issuer"]:
-            mentions.append(_mention("CERT_ISSUER", c["row_id"], "cert_issuer", 0, c["issuer"], context))
     return mentions
 
 

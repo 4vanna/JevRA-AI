@@ -30,7 +30,6 @@ FULL_LIST_MAX = 120
 # 유형별 키 함수 (mention.key와 같은 방식이어야 완전 일치를 볼 수 있다)
 KEY_FN = {
     "CLIENT": lambda v: preprocess_client(v)["key"],
-    "CERT_ISSUER": lambda v: preprocess_client(v)["key"],
     "SKILL": lambda v: preprocess_skill(v)["key"],
 }
 
@@ -170,7 +169,7 @@ def resolve(m: dict) -> dict:
         if len(exact) == 1:
             return _done(exact, "키 일치")
 
-    elif len(exact) == 1:            # SKILL, CERT_NAME, CERT_ISSUER
+    elif len(exact) == 1:            # SKILL, CERT_NAME
         return _done(exact, "키 일치")
 
     candidates = idx.search(key, allowed) or (idx.search(key) if allowed is not None else [])
