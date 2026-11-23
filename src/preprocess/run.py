@@ -6,7 +6,8 @@
 
 출력:
     out/parsed/<파일ID>.json        1차: 파싱 결과 (원문 그대로 표 행으로 나눈 것)
-    out/preprocessed/<파일ID>.json  2차: 전처리 결과 (정리값·비교용 키·mention)
+    out/preprocessed/<파일ID>.json  2차: 전처리 결과 (정리값·비교용 키·mention) — 형식은 docs/preprocess_output.md
+    out/errors.json                 실패한 파일 (파일, 단계, 오류). 실패해도 다음 파일을 계속 처리한다
 """
 import argparse
 import collections
@@ -26,6 +27,35 @@ def save_json(data, out_dir: str, file_id: str) -> str:
     return path
 
 
+def save_failures(failures: list[dict], out_dir: str, ok: int) -> None:
+    """실패 목록 저장 + 단계별 요약. 실패가 없으면 이전 errors.json을 지운다."""
+    path = os.path.join(out_dir, "errors.json")
+    if failures:
+        os.makedirs(out_dir, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(failures, f, ensure_ascii=False, indent=2)
+    elif os.path.exists(path):
+        os.remove(path)
+    by_stage = collections.Counter(x["stage"] for x in failures)
+    print(f"\n파일 {ok + len(failures)}개: 성공 {ok}, 실패 {len(failures)}" + (f" {dict(by_stage)} → {path}" if failures else ""))
+
+
+def process(path: str) -> tuple[object, dict]:
+    """파일 하나 → (파싱 결과, 전처리 결과). 실패하면 (단계, 오류)를 담은 예외."""
+    stage = "parse"
+    try:
+        if path.endswith(".json"):              # 폼 입력
+            with open(path, encoding="utf-8") as f:
+                parsed = load_parsed(json.load(f))
+        else:
+            parsed = parse_profile(path)
+        stage = "preprocess"
+        return parsed, preprocess_profile(parsed)
+    except Exception as e:
+        e.stage = stage
+        raise
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")
@@ -33,14 +63,15 @@ def main():
     args = ap.parse_args()
 
     stats = collections.Counter()
+    failures = []
     for path in sorted(args.files):
-        if path.endswith(".json"):              # 폼 입력
-            with open(path, encoding="utf-8") as f:
-                parsed = load_parsed(json.load(f))
-        else:
-            parsed = parse_profile(path)
+        try:
+            parsed, result = process(path)
+        except Exception as e:
+            failures.append({"file": path, "stage": getattr(e, "stage", "parse"), "error": f"{type(e).__name__}: {e}"})
+            print(f"{path}: 실패 ({failures[-1]['stage']}: {failures[-1]['error']})")
+            continue
         parsed_path = save_json(dataclasses.asdict(parsed), os.path.join(args.out, "parsed"), parsed.file_id)
-        result = preprocess_profile(parsed)
         out_path = save_json(result, os.path.join(args.out, "preprocessed"), result["file_id"])
 
         rows = result["project"]
@@ -63,6 +94,7 @@ def main():
     print("\n[요약]")
     for k, v in stats.items():
         print(f"  {k}: {v}")
+    save_failures(failures, args.out, stats["파일"])
 
 
 if __name__ == "__main__":
