@@ -1,10 +1,10 @@
 """가상 프로필 생성: standard.yml + variant_rules.yml + variant_seeds.yml (+ LLM) → V001.md ~
 
 재생성 (저장소 루트에서, LLM 키는 .env의 GENERATOR_LLM_API_KEY):
-    python generator/generate.py --count 200 --out data/generated --gold data/gold/gold_normalize.jsonl
+    python generator/generate.py --count 200 --llm-typo --out data/generated --gold data/gold/gold_normalize.jsonl
 
-시험용 (다른 seed·ID 접두어 T·비공개 별칭 추가, 개발용 정답지에 없던 표기는 unseen: true):
-    python generator/generate.py --count 100 --seed 20261117 --prefix T \
+시험용 (다른 seed·ID 접두어 T·비공개 별칭·LLM 오타 추가, 개발용 정답지에 없던 표기는 unseen: true):
+    python generator/generate.py --count 100 --seed 20261117 --prefix T --llm-typo \
         --seeds generator/variant_seeds.yml generator/private/variant_seeds_test.yml \
         --out data/test/profiles --gold data/test/gold_test.jsonl --known-gold data/gold/gold_normalize.jsonl
 
@@ -692,8 +692,10 @@ WHEN = {"PJ-YEARLY-OPS": lambda ctx: ctx["rec"]["business_type"] == "운영",
 class Variants:
     """표준값 하나에 쓸 표기 목록(1~N개)을 만들고, 행마다 그중 하나를 고른다."""
 
-    def __init__(self, rng: Random, std: dict, rules: dict, seeds: dict):
+    def __init__(self, rng: Random, std: dict, rules: dict, seeds: dict, typos: dict | None = None):
         self.rng = rng
+        self.typos = typos or {}                    # (etype, ID) → LLM 오타 표기 (--llm-typo일 때만)
+        self.typo_prob = rules["llm_typo"]["prob"] if typos is not None else 0
         self.std = std
         self.rules = rules
         self.max_rules = rules["meta"]["max_rules_per_value"]
@@ -784,6 +786,11 @@ class Variants:
         pool = list(candidates.values()) or [Form(rec["name"], (), rec["id"])]
         n = min(len(pool), self.rng.randint(*n_range))
         chosen = self.rng.sample(pool, n)
+        # LLM 오타: prob 확률로 표기 후보 하나를 오타로 바꾼다 (--llm-typo 아니면 난수도 쓰지 않아 기존 결과 그대로)
+        if self.typo_prob and self.rng.random() < self.typo_prob and self.typos.get(key):
+            typo = Form(self.typos[key], (LLM_TYPO,), rec["id"])
+            if typo.text not in candidates and self._usable(etype, typo, rec["id"]):
+                chosen[self.rng.randrange(len(chosen))] = typo
         for f in chosen:
             if f.gold == rec["id"]:
                 self.taken[etype][make_key(f.text)].add(rec["id"])
@@ -1383,6 +1390,16 @@ kind별 필드:
   context.role을 대소문자·띄어쓰기까지 글자 그대로 넣는다 (Ta면 Ta). 쉼표·슬래시·세미콜론·숫자(연도 포함)와 "규모"라는 단어는 쓰지 않는다
 """
 LLM_CHUNK = 25
+LLM_TYPO = "LLM-TYPO"
+TYPO_CHUNK = 20          # 묶음이 크면 이름을 안 바꾸고 그대로 돌려준다 (gpt-4o-mini, 60개 묶음에서 70%)
+TYPO_GUIDE = """아래 항목은 회사 인사 시스템의 표준 이름이다. 각 항목마다 사람이 손으로 입력하다 낼 법한 오타 표기를 1개씩 만든다.
+- 글자 하나 빠짐·바뀜·중복, 이웃 글자 순서 뒤바뀜, 한글 받침 누락, 자판 실수 중 하나만
+- 숫자(연도·차수·번호)와 기호는 그대로 둔다. 단어를 더하거나 빼지 않는다
+- 뜻이 다른 실제 단어가 되지 않게 한다 (PM → PL 금지). 대소문자·띄어쓰기만 바꾸지 않는다
+- 모든 항목을 반드시 원래 표기와 다르게 쓴다. 원래 이름을 그대로 돌려주면 안 된다
+- 출력은 JSON 객체 하나만: {"항목 id": "오타 표기", ...}
+  예: {"skill:S002": "Pyhton", "client:C02": "SK텔레곰", "team:T004": "Netwrok팀"}
+"""
 MULTILINE = {("achievement", "text"), ("job_text", "description"), ("job_text", "level_reason")}
 
 
@@ -1450,6 +1467,58 @@ def _clean(kind: str, field: str, value) -> str | None:
     if kind == "award" and field == "awarded_by":
         v = re.sub(r"[()]", "", v)
     return v or None
+
+
+def _edit(a: str, b: str) -> int:
+    """글자 편집 거리 (Levenshtein)."""
+    prev = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        cur = [i]
+        for j, y in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x != y)))
+        prev = cur
+    return prev[-1]
+
+
+def _one_typo(name: str, typo: str, max_edit: int) -> bool:
+    """단어 하나 안의 작은 오타인가: 단어 수 같음, 다른 단어 1개, 그 단어의 편집 거리 max_edit 이하."""
+    a, b = name.split(), typo.split()
+    diff = [(x, y) for x, y in zip(a, b) if x.lower() != y.lower()]
+    return len(a) == len(b) and len(diff) == 1 and _edit(*diff[0]) <= max_edit
+
+
+def build_typos(std: dict, cfg: dict, workers: int) -> dict:
+    """표준명마다 LLM 오타 후보 1개 → 코드 검사를 통과한 것만 {(섹션, ID): 오타}.
+    검사: 숫자 그대로, 비교 키가 다름(대소문자·띄어쓰기만 다른 것 제외), | 줄바꿈 없음,
+          단어 수 그대로이고 바뀐 단어는 하나, 그 단어 안 글자 차이 max_edit 이하 (Platform → Palette, 단어 빠짐 제외).
+    다른 ID와 겹치는지·전처리가 쪼개는지는 쓸 때 Variants._usable이 본다."""
+    items = [(sec, r["id"], r["name"]) for sec in VARIANT_SECTIONS for r in std[sec]
+             if len(make_key(r["name"])) >= cfg["min_key_length"]]
+    ask = lambda part: llm_json(TYPO_GUIDE + "\n" + json.dumps({f"{sec}:{i}": n for sec, i, n in part}, ensure_ascii=False)) or {}
+    answers = {}
+    for _ in range(2):          # 그대로 돌려줬거나 빠진 항목은 한 번 더 묻는다
+        todo = [x for x in items if not isinstance(answers.get(f"{x[0]}:{x[1]}"), str)
+                or make_key(answers[f"{x[0]}:{x[1]}"]) == make_key(x[2])]
+        with concurrent.futures.ThreadPoolExecutor(workers) as pool:
+            for got in pool.map(ask, [todo[i:i + TYPO_CHUNK] for i in range(0, len(todo), TYPO_CHUNK)]):
+                answers.update({k: v for k, v in got.items() if isinstance(v, str) and k in {f"{a}:{b}" for a, b, _ in todo}})
+    out, bad = {}, collections.Counter()
+    for sec, i, name in items:
+        t = answers.get(f"{sec}:{i}")
+        if not isinstance(t, str) or not t.strip() or re.search(r"[|\n⟦⟧]", t):
+            bad["답 없음"] += 1
+            continue
+        t, k, k0 = nfc(t), make_key(t), make_key(name)
+        if k == k0:
+            bad["대소문자·띄어쓰기만 다름"] += 1
+        elif re.findall(r"\d+", t) != re.findall(r"\d+", name):
+            bad["숫자 바뀜"] += 1
+        elif not _one_typo(name, t, cfg["max_edit"]):
+            bad["단어 바뀜·빠짐·여러 곳"] += 1
+        else:
+            out[(sec, i)] = t
+    print(f"LLM 오타 후보: {len(out)}/{len(items)}개 통과 (탈락 {dict(bad)})")
+    return out
 
 
 def _answer(s: dict, answers: dict) -> dict:
@@ -1600,6 +1669,7 @@ def main() -> None:
     ap.add_argument("--known-gold", help="이 정답지에 없던 표기를 unseen: true로 표시 (시험용: 개발용 정답지)")
     ap.add_argument("--no-llm", action="store_true", help="LLM을 부르지 않고 fallback 문장만 (구조 확인용)")
     ap.add_argument("--llm-workers", type=int, default=2, help="LLM 동시 호출 수 (무료 등급은 분당 한도가 낮다)")
+    ap.add_argument("--llm-typo", action="store_true", help="LLM 오타 표기를 섞는다 (variant_rules.yml llm_typo, 개발용·시험용 모두)")
     args = ap.parse_args()
 
     std = _standard()                     # 이름 칸을 name으로 맞춘 standard (전처리와 같은 값)
@@ -1616,10 +1686,16 @@ def main() -> None:
         for r in rules[sec]:
             if r.get("level"):
                 RULE_LEVEL[r["id"]] = r["level"]
+    RULE_LEVEL[LLM_TYPO] = rules["llm_typo"]["level"]
+    typos = None
+    if args.llm_typo:
+        if args.no_llm or not env("GENERATOR_LLM_API_KEY"):
+            raise SystemExit("--llm-typo는 LLM 키가 필요합니다 (.env GENERATOR_LLM_API_KEY)")
+        typos = build_typos(std, rules["llm_typo"], args.llm_workers)
 
     rng = Random(rules["meta"]["seed"] if args.seed is None else args.seed)
     idx = build_index(std)
-    variants = Variants(rng, std, rules, seeds)
+    variants = Variants(rng, std, rules, seeds, typos)
 
     # 0. 상위 15곳: 고객사 행의 60%. C80(SK AX)은 사내 프로젝트에만 나오므로 뺀다
     top_clients = set(rng.sample(sorted(c["id"] for c in std["client"] if c["id"] != "C80"), 15))
