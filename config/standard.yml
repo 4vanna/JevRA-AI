@@ -13,7 +13,7 @@
 #   skillset        스킬셋 (id, skillset, job_id, skillset_scope)
 #   team            팀명 및 사용 연도 (id, team, from_year, to_year)
 #   tech_category   보유기술 분류 및 관련 스킬셋 (id, category, skillsets)
-#   member_skill    보유기술과 분류 매핑 (skill, category)
+#   member_skill    보유기술과 분류 매핑 (id, skill, category)
 #   certification   자격증 및 자격별 구분·발급기관 (id, name, cert_type, issuer)
 ---
 client:
@@ -40627,329 +40627,491 @@ tech_category:
   category: 프론트엔드 개발_웹 프로그래밍 언어
   skillsets: [Front-end Development]
 member_skill:
-- skill: Batch Architectue 수립
+- id: MS001
+  skill: Batch Architectue 수립
   category: AA_Design
-- skill: Interface Architecture 수립
+- id: MS002
+  skill: Interface Architecture 수립
   category: AA_Design
-- skill: On-Line Architecture 수립
+- id: MS003
+  skill: On-Line Architecture 수립
   category: AA_Design
-- skill: System 공통 Architecture 수립
+- id: MS004
+  skill: System 공통 Architecture 수립
   category: AA_Design
-- skill: Application Framework Software (Front-end, Back-end)
+- id: MS005
+  skill: Application Framework Software (Front-end, Back-end)
   category: AA_Infra
-- skill: 관리체계(Governance) 수립
+- id: MS006
+  skill: 관리체계(Governance) 수립
   category: AA_Management
-- skill: Architecture Style/Pattern 정의
+- id: MS007
+  skill: Architecture Style/Pattern 정의
   category: AA_Planning
-- skill: Framework 정의
+- id: MS008
+  skill: Framework 정의
   category: AA_Planning
-- skill: PyTorch
+- id: MS009
+  skill: PyTorch
   category: AI_머신러닝
-- skill: TensorFlow
+- id: MS010
+  skill: TensorFlow
   category: AI_머신러닝
-- skill: scikit-learn
+- id: MS011
+  skill: scikit-learn
   category: AI_머신러닝
-- skill: MLOps
+- id: MS012
+  skill: MLOps
   category: AI_머신러닝
-- skill: LLM 활용 서비스 개발
+- id: MS013
+  skill: LLM 활용 서비스 개발
   category: AI_생성형 AI
-- skill: RAG
+- id: MS014
+  skill: RAG
   category: AI_생성형 AI
-- skill: Prompt Engineering
+- id: MS015
+  skill: Prompt Engineering
   category: AI_생성형 AI
-- skill: LangChain
+- id: MS016
+  skill: LangChain
   category: AI_생성형 AI
-- skill: Vector DB
+- id: MS017
+  skill: Vector DB
   category: AI_생성형 AI
-- skill: 설계 (요구사항 정의, 기능 도출 등)
+- id: MS018
+  skill: 설계 (요구사항 정의, 기능 도출 등)
   category: Cloud Native_App. 개발
-- skill: 운영 및 유지 (CI/CD, 배포 Pipeline, 테스트 자동화 등)
+- id: MS019
+  skill: 운영 및 유지 (CI/CD, 배포 Pipeline, 테스트 자동화 등)
   category: Cloud Native_App. 개발
-- skill: 최적화 및 개선 (Governance 수립, CSP 별 관리체계 정립)
+- id: MS020
+  skill: 최적화 및 개선 (Governance 수립, CSP 별 관리체계 정립)
   category: Cloud Native_App. 개발
-- skill: 개발 및 배포 (모놀리식, MSA 등)
+- id: MS021
+  skill: 개발 및 배포 (모놀리식, MSA 등)
   category: Cloud Native_App. 개발
-- skill: Docker
+- id: MS022
+  skill: Docker
   category: Cloud Native_컨테이너
-- skill: Kubernetes
+- id: MS023
+  skill: Kubernetes
   category: Cloud Native_컨테이너
-- skill: Helm
+- id: MS024
+  skill: Helm
   category: Cloud Native_컨테이너
-- skill: Service Mesh
+- id: MS025
+  skill: Service Mesh
   category: Cloud Native_컨테이너
-- skill: Amazon Web Services(AWS)
+- id: MS026
+  skill: Amazon Web Services(AWS)
   category: Cloud Service 플랫폼
-- skill: Microsoft Azure
+- id: MS027
+  skill: Microsoft Azure
   category: Cloud Service 플랫폼
-- skill: DBA-DBMS 관리
+- id: MS028
+  skill: DBA-DBMS 관리
   category: DB운영_DB Management 기술
-- skill: MS-SQL
+- id: MS029
+  skill: MS-SQL
   category: DB운영_RDB
-- skill: MySQL
+- id: MS030
+  skill: MySQL
   category: DB운영_RDB
-- skill: Oracle
+- id: MS031
+  skill: Oracle
   category: DB운영_RDB
-- skill: 위험 평가 및 관리, 비즈니스 연속성, 재해복구(DR)
+- id: MS032
+  skill: 위험 평가 및 관리, 비즈니스 연속성, 재해복구(DR)
   category: IaaS_거버넌스
-- skill: Solutions - OpenStack , VMWare
+- id: MS033
+  skill: Solutions - OpenStack , VMWare
   category: IaaS_구축/운영
-- skill: Automation - Terraform, Ansible, CSP별 IaC, CLI
+- id: MS034
+  skill: Automation - Terraform, Ansible, CSP별 IaC, CLI
   category: IaaS_구축/운영
-- skill: Cloud Networking - VPC, VNet
+- id: MS035
+  skill: Cloud Networking - VPC, VNet
   category: IaaS_네트워크
-- skill: DNS
+- id: MS036
+  skill: DNS
   category: IaaS_네트워크
-- skill: Load Balancer - L4, L7, S/W LB (HAProxy, NGINX, ...)
+- id: MS037
+  skill: Load Balancer - L4, L7, S/W LB (HAProxy, NGINX, ...)
   category: IaaS_네트워크
-- skill: SDN (Software-Defined Networking)
+- id: MS038
+  skill: SDN (Software-Defined Networking)
   category: IaaS_네트워크
-- skill: 전용선, VPN(Site, Client)
+- id: MS039
+  skill: 전용선, VPN(Site, Client)
   category: IaaS_네트워크
-- skill: 분산 / 고성능 / 고용량 스토리지
+- id: MS040
+  skill: 분산 / 고성능 / 고용량 스토리지
   category: IaaS_스토리지
-- skill: Well Architected Framework
+- id: MS041
+  skill: Well Architected Framework
   category: IaaS_아키텍트
-- skill: Container , Kubernetes
+- id: MS042
+  skill: Container , Kubernetes
   category: IaaS_컴퓨팅
-- skill: HPC, Cluster Computing
+- id: MS043
+  skill: HPC, Cluster Computing
   category: IaaS_컴퓨팅
-- skill: Serverless Computing
+- id: MS044
+  skill: Serverless Computing
   category: IaaS_컴퓨팅
-- skill: VM , Hypervisor - KVM, vSphere, Hyper-V
+- id: MS045
+  skill: VM , Hypervisor - KVM, vSphere, Hyper-V
   category: IaaS_컴퓨팅
-- skill: Tomcat
+- id: MS046
+  skill: Tomcat
   category: Middleware_WAS
-- skill: Apache
+- id: MS047
+  skill: Apache
   category: Middleware_Web
-- skill: IIS
+- id: MS048
+  skill: IIS
   category: Middleware_Web
-- skill: NginX
+- id: MS049
+  skill: NginX
   category: Middleware_Web
-- skill: Android
+- id: MS050
+  skill: Android
   category: Mobile_앱 개발
-- skill: iOS
+- id: MS051
+  skill: iOS
   category: Mobile_앱 개발
-- skill: Flutter
+- id: MS052
+  skill: Flutter
   category: Mobile_앱 개발
-- skill: React Native
+- id: MS053
+  skill: React Native
   category: Mobile_앱 개발
-- skill: MPLS, MSPP
+- id: MS054
+  skill: MPLS, MSPP
   category: Network_Access
-- skill: 방화벽
+- id: MS055
+  skill: 방화벽
   category: Network_보안
-- skill: VPN
+- id: MS056
+  skill: VPN
   category: Network_보안
-- skill: Packet 분석
+- id: MS057
+  skill: Packet 분석
   category: Network_분석
-- skill: DC 네트워크
+- id: MS058
+  skill: DC 네트워크
   category: Network_설계/구축
-- skill: NMS 구축 및 운영
+- id: MS059
+  skill: NMS 구축 및 운영
   category: Network_설계/구축
-- skill: 무선통신 (Wifi, 5G)
+- id: MS060
+  skill: 무선통신 (Wifi, 5G)
   category: Network_차세대
-- skill: Cloud NW (CSP Network 상품 활용)
+- id: MS061
+  skill: Cloud NW (CSP Network 상품 활용)
   category: Network_차세대
-- skill: 가상화/SDN
+- id: MS062
+  skill: 가상화/SDN
   category: Network_차세대
-- skill: 계약 협상
+- id: MS063
+  skill: 계약 협상
   category: PMO
-- skill: 분쟁 해결
+- id: MS064
+  skill: 분쟁 해결
   category: PMO
-- skill: 영업 Risk 검토 및 관리
+- id: MS065
+  skill: 영업 Risk 검토 및 관리
   category: PMO
-- skill: RM 제도 / 프로세스 기획
+- id: MS066
+  skill: RM 제도 / 프로세스 기획
   category: PMO
-- skill: 사업수행 Rsik 진단 및 관리
+- id: MS067
+  skill: 사업수행 Rsik 진단 및 관리
   category: PMO
-- skill: 컨테이너 환경의 자원 최적화 및 과금관리(미터링/빌링)
+- id: MS068
+  skill: 컨테이너 환경의 자원 최적화 및 과금관리(미터링/빌링)
   category: PaaS_구축/운영
-- skill: 컨테이너 기반 플랫폼/서비스 아키텍처 설계 및 구축
+- id: MS069
+  skill: 컨테이너 기반 플랫폼/서비스 아키텍처 설계 및 구축
   category: PaaS_구축/운영
-- skill: 컨테이너 환경 규모/비용 산정
+- id: MS070
+  skill: 컨테이너 환경 규모/비용 산정
   category: PaaS_구축/운영
-- skill: 컨테이너  고가용성 설계 및 구축
+- id: MS071
+  skill: 컨테이너  고가용성 설계 및 구축
   category: PaaS_구축/운영
-- skill: Application/WAS 장애 원인 분석 및 이슈 해결
+- id: MS072
+  skill: Application/WAS 장애 원인 분석 및 이슈 해결
   category: Performance Eng._Application 성능 최적화
-- skill: DBMS 성능개선
+- id: MS073
+  skill: DBMS 성능개선
   category: Performance Eng._DB 성능 최적화
-- skill: DBMS 성능이슈 해결
+- id: MS074
+  skill: DBMS 성능이슈 해결
   category: Performance Eng._DB 성능 최적화
-- skill: SQL 성능개선
+- id: MS075
+  skill: SQL 성능개선
   category: Performance Eng._DB 성능 최적화
-- skill: 성능 테스트 전략 및 계획 수립
+- id: MS076
+  skill: 성능 테스트 전략 및 계획 수립
   category: Performance Eng._성능테스트
-- skill: 테스트 자동화
+- id: MS077
+  skill: 테스트 자동화
   category: QA_테스트
-- skill: 단위/통합 테스트
+- id: MS078
+  skill: 단위/통합 테스트
   category: QA_테스트
-- skill: 결함 관리
+- id: MS079
+  skill: 결함 관리
   category: QA_테스트
-- skill: Selenium
+- id: MS080
+  skill: Selenium
   category: QA_테스트
-- skill: 프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드
+- id: MS081
+  skill: 프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드
   category: QE_방법론 개발 및 적용 능력
-- skill: 개발방법론 선정, 테일러링 및 가이드
+- id: MS082
+  skill: 개발방법론 선정, 테일러링 및 가이드
   category: QE_방법론 개발 및 적용 능력
-- skill: SW Delivery 방법 개선 및 신규 개발
+- id: MS083
+  skill: SW Delivery 방법 개선 및 신규 개발
   category: QE_방법론 개발 및 적용 능력
-- skill: 장애관리 프로세스 운영
+- id: MS084
+  skill: 장애관리 프로세스 운영
   category: QE_장애관리 능력
-- skill: 장애 분석, 운영 개선방안 수립 및 가이드
+- id: MS085
+  skill: 장애 분석, 운영 개선방안 수립 및 가이드
   category: QE_장애관리 능력
-- skill: 테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 계획 수립
+- id: MS086
+  skill: 테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 계획 수립
   category: QE_테스트 전략수립/설계 및 수행 관리
-- skill: 테스트 활동, 산출물에 대한 품질점검 및 결함관리 L/H/C
+- id: MS087
+  skill: 테스트 활동, 산출물에 대한 품질점검 및 결함관리 L/H/C
   category: QE_테스트 전략수립/설계 및 수행 관리
-- skill: 보안 관제
+- id: MS088
+  skill: 보안 관제
   category: Security_보안 운영
-- skill: 취약점 진단
+- id: MS089
+  skill: 취약점 진단
   category: Security_보안 운영
-- skill: 접근 제어
+- id: MS090
+  skill: 접근 제어
   category: Security_보안 운영
-- skill: 보안 솔루션 구축
+- id: MS091
+  skill: 보안 솔루션 구축
   category: Security_보안 운영
-- skill: 모니터링 (환경/Tool)
+- id: MS092
+  skill: 모니터링 (환경/Tool)
   category: Storage_관리(On-Prem)
-- skill: 성능/용량 관리 (Workaround 방안)
+- id: MS093
+  skill: 성능/용량 관리 (Workaround 방안)
   category: Storage_관리(On-Prem)
-- skill: DR 구현
+- id: MS094
+  skill: DR 구현
   category: TA_DR(재해복구)
-- skill: DR 설계, 모의훈련 계획
+- id: MS095
+  skill: DR 설계, 모의훈련 계획
   category: TA_DR(재해복구)
-- skill: Hybrid Cloud Architecture Design
+- id: MS096
+  skill: Hybrid Cloud Architecture Design
   category: TA_Infrastructure Design
-- skill: Infrastructure Design (On-premise/Baremetal)
+- id: MS097
+  skill: Infrastructure Design (On-premise/Baremetal)
   category: TA_Infrastructure Design
-- skill: 리소스 및 네트워크 구성도
+- id: MS098
+  skill: 리소스 및 네트워크 구성도
   category: TA_Infrastructure Design
-- skill: 모니터링
+- id: MS099
+  skill: 모니터링
   category: TA_Infrastructure Implementation
-- skill: 성능/시스템 테스트계획/수행 지원
+- id: MS100
+  skill: 성능/시스템 테스트계획/수행 지원
   category: TA_Infrastructure Implementation
-- skill: Landing zone 구축
+- id: MS101
+  skill: Landing zone 구축
   category: TA_Infrastructure Implementation
-- skill: OS/Network 및 보안장비
+- id: MS102
+  skill: OS/Network 및 보안장비
   category: TA_Infrastructure Implementation
-- skill: HW 가상화 및 컨테이너화
+- id: MS103
+  skill: HW 가상화 및 컨테이너화
   category: TA_Infrastructure Implementation
-- skill: IaaS/PaaS 적용(Provisioning & Configuration)
+- id: MS104
+  skill: IaaS/PaaS 적용(Provisioning & Configuration)
   category: TA_Infrastructure Implementation
-- skill: UI/UX 기획 및 화면설계
+- id: MS105
+  skill: UI/UX 기획 및 화면설계
   category: UX/UI_구현
-- skill: HTML/CSS
+- id: MS106
+  skill: HTML/CSS
   category: UX/UI_구현
-- skill: JavaScript
+- id: MS107
+  skill: JavaScript
   category: UX/UI_구현
-- skill: Adobe XD
+- id: MS108
+  skill: Adobe XD
   category: UX/UI_디자인도구
-- skill: Figma
+- id: MS109
+  skill: Figma
   category: UX/UI_디자인도구
-- skill: 운영(성능 최적화)
+- id: MS110
+  skill: 운영(성능 최적화)
   category: 데이터_개발
-- skill: 수집
+- id: MS111
+  skill: 수집
   category: 데이터_개발
-- skill: 운영(보안)
+- id: MS112
+  skill: 운영(보안)
   category: 데이터_개발
-- skill: 업무 프로세스 분석
+- id: MS113
+  skill: 업무 프로세스 분석
   category: 도메인_업무 컨설팅
-- skill: 요구사항 정의
+- id: MS114
+  skill: 요구사항 정의
   category: 도메인_업무 컨설팅
-- skill: 산업별 업무 이해
+- id: MS115
+  skill: 산업별 업무 이해
   category: 도메인_업무 컨설팅
-- skill: 사업 발굴
+- id: MS116
+  skill: 사업 발굴
   category: 도메인_업무 컨설팅
-- skill: Oracle
+- id: MS117
+  skill: Oracle
   category: 백엔드 개발_데이터베이스
-- skill: MySQL
+- id: MS118
+  skill: MySQL
   category: 백엔드 개발_데이터베이스
-- skill: Redis
+- id: MS119
+  skill: Redis
   category: 백엔드 개발_데이터베이스
-- skill: ibatis
+- id: MS120
+  skill: ibatis
   category: 백엔드 개발_데이터베이스 접근기술
-- skill: jdbc
+- id: MS121
+  skill: jdbc
   category: 백엔드 개발_데이터베이스 접근기술
-- skill: JPA
+- id: MS122
+  skill: JPA
   category: 백엔드 개발_데이터베이스 접근기술
-- skill: mybatis
+- id: MS123
+  skill: mybatis
   category: 백엔드 개발_데이터베이스 접근기술
-- skill: Kafka
+- id: MS124
+  skill: Kafka
   category: 백엔드 개발_메시징
-- skill: Rabbit
+- id: MS125
+  skill: Rabbit
   category: 백엔드 개발_메시징
-- skill: Nexcore J2EE
+- id: MS126
+  skill: Nexcore J2EE
   category: 백엔드 개발_웹 프레임워크
-- skill: Spring
+- id: MS127
+  skill: Spring
   category: 백엔드 개발_웹 프레임워크
-- skill: Spring Boot
+- id: MS128
+  skill: Spring Boot
   category: 백엔드 개발_웹 프레임워크
-- skill: Spring Cloud
+- id: MS129
+  skill: Spring Cloud
   category: 백엔드 개발_웹 프레임워크
-- skill: C / C++
+- id: MS130
+  skill: C / C++
   category: 백엔드 개발_프로그래밍 언어
-- skill: Python
+- id: MS131
+  skill: Python
   category: 백엔드 개발_프로그래밍 언어
-- skill: Java
+- id: MS132
+  skill: Java
   category: 백엔드 개발_프로그래밍 언어
-- skill: node.js
+- id: MS133
+  skill: node.js
   category: 백엔드 개발_프로그래밍 언어
-- skill: SAP / BTP (Business Technology Platform)
+- id: MS134
+  skill: SAP / BTP (Business Technology Platform)
   category: 백엔드 개발_프로그래밍 언어
-- skill: SAP / CAP (Cloud Application Programming Model)
+- id: MS135
+  skill: SAP / CAP (Cloud Application Programming Model)
   category: 백엔드 개발_프로그래밍 언어
-- skill: 사업 전략 수립
+- id: MS136
+  skill: 사업 전략 수립
   category: 사업지원_전략/기획
-- skill: 신사업 기획
+- id: MS137
+  skill: 신사업 기획
   category: 사업지원_전략/기획
-- skill: 거버넌스 관리
+- id: MS138
+  skill: 거버넌스 관리
   category: 사업지원_전략/기획
-- skill: 대외 협력
+- id: MS139
+  skill: 대외 협력
   category: 사업지원_전략/기획
-- skill: 서버 모니터링(성능, 용량)
+- id: MS140
+  skill: 서버 모니터링(성능, 용량)
   category: 서버_관리(On-Prem)
-- skill: 서버 구성 (클러스터링, LVM, 파티셔닝)
+- id: MS141
+  skill: 서버 구성 (클러스터링, LVM, 파티셔닝)
   category: 서버_관리(On-Prem)
-- skill: 서버커널설정/변경
+- id: MS142
+  skill: 서버커널설정/변경
   category: 서버_관리(On-Prem)
-- skill: 서버 보안(Log Trace / NW이중화)
+- id: MS143
+  skill: 서버 보안(Log Trace / NW이중화)
   category: 서버_관리(On-Prem)
-- skill: Linux
+- id: MS144
+  skill: Linux
   category: 서버_운영체계(On-Prem)
-- skill: AIX
+- id: MS145
+  skill: AIX
   category: 서버_운영체계(On-Prem)
-- skill: HP-UX
+- id: MS146
+  skill: HP-UX
   category: 서버_운영체계(On-Prem)
-- skill: Solaris
+- id: MS147
+  skill: Solaris
   category: 서버_운영체계(On-Prem)
-- skill: Windows
+- id: MS148
+  skill: Windows
   category: 서버_운영체계(On-Prem)
-- skill: 프로젝트 소통관리
+- id: MS149
+  skill: 프로젝트 소통관리
   category: 프로젝트 관리
-- skill: 프로젝트 품질관리
+- id: MS150
+  skill: 프로젝트 품질관리
   category: 프로젝트 관리
-- skill: 프로젝트 계획 수립
+- id: MS151
+  skill: 프로젝트 계획 수립
   category: 프로젝트 관리
-- skill: 프로젝트 관리 및 통제
+- id: MS152
+  skill: 프로젝트 관리 및 통제
   category: 프로젝트 관리
-- skill: 위험 및 이슈관리
+- id: MS153
+  skill: 위험 및 이슈관리
   category: 프로젝트 관리
-- skill: 제안서/Value Proposition 작성 및 제출
+- id: MS154
+  skill: 제안서/Value Proposition 작성 및 제출
   category: 프로젝트 관리
-- skill: CSS
+- id: MS155
+  skill: CSS
   category: 프론트엔드 개발_웹 퍼블리싱
-- skill: HTML
+- id: MS156
+  skill: HTML
   category: 프론트엔드 개발_웹 퍼블리싱
-- skill: jQuery
+- id: MS157
+  skill: jQuery
   category: 프론트엔드 개발_웹 프레임워크/라이브러리
-- skill: Node.js
+- id: MS158
+  skill: Node.js
   category: 프론트엔드 개발_웹 프레임워크/라이브러리
-- skill: Vue.js
+- id: MS159
+  skill: Vue.js
   category: 프론트엔드 개발_웹 프레임워크/라이브러리
-- skill: Java
+- id: MS160
+  skill: Java
   category: 프론트엔드 개발_웹 프로그래밍 언어
-- skill: JavaScript
+- id: MS161
+  skill: JavaScript
   category: 프론트엔드 개발_웹 프로그래밍 언어
-- skill: JSP
+- id: MS162
+  skill: JSP
   category: 프론트엔드 개발_웹 프로그래밍 언어
 certification:
 - id: CE001
