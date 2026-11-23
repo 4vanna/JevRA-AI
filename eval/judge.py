@@ -96,7 +96,8 @@ def run(rows: dict, picked: list[str], gold: dict, out_path: str, workers: int, 
             ms = {m["mention_id"]: m for m in rows[rid]}
             for r in results:
                 m, g = ms[r["mention_id"]], gold[r["mention_id"]]
-                rec = {**r, "type": m["type"], "raw": m["raw"], "gold": g["gold"], "rules": g["rules"], "level": g["level"]}
+                rec = {**r, "type": m["type"], "raw": m["raw"], "gold": g["gold"], "rules": g["rules"], "level": g["level"],
+                       "unseen": g.get("unseen")}      # 시험용 정답지만: 개발용 정답지에 없던 표기
                 records.append(rec)
                 out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             print(f"\r{i}/{len(picked)}행", end="", flush=True)
@@ -183,6 +184,18 @@ def report(records: list[dict], show_wrong: int):
     rules = sorted({k for k, _ in rl}, key=lambda k: rl[(k, "ok")] / rl[(k, "n")])
     for k in rules[:15]:
         print(f"  {k:<22}{rl[(k, 'n')]:>6}건  {pct(rl[(k, 'ok')], rl[(k, 'n')])}")
+
+    # 6. 처음 보는 표기 (시험용 정답지의 unseen): 개발용에서 본 표기와 나눠 본다
+    if any(r.get("unseen") is not None for r in records):
+        t = judge.model_config()["thresholds"]["auto"] or 0.8
+        print(f"\n처음 보는 표기 (개발용 정답지에 없던 표기, 기준값 {t}):")
+        print(f"  {'구분':<10}{'건수':>7}{'전체정답':>9}{'자동화율':>9}{'자동정밀도':>10}{'위험오류':>8}")
+        for name, part in (("처음 봄", [r for r in records if r.get("unseen")]),
+                           ("본 적 있음", [r for r in records if r.get("unseen") is False])):
+            auto = [r for r in part if route(r, t) == "auto"]
+            bad = sum(r["decision"] != r["gold"] for r in auto)
+            print(f"  {name:<10}{len(part):>7}{pct(sum(r['decision'] == r['gold'] for r in part), len(part)):>9}"
+                  f"{pct(len(auto), len(part)):>9}{pct(len(auto) - bad, len(auto)):>10}{bad:>8}")
 
     wrong = [r for r in model if r["decision"] != r["gold"]]
     wrong.sort(key=lambda r: -r["confidence"])          # 확신도 높은 오답부터 (기준값을 깨는 건)
