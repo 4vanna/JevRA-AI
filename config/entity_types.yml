@@ -37,7 +37,7 @@ types:
   # -------------------------------------------------------------------
   PROJECT:
     candidates: project
-    candidate_fields: [name, business_type, stage, project_year, contract_start, contract_end, domain_id]
+    candidate_fields: [name, business_type, stage, project_year, start_date, end_date, domain_id]
     match_fields: [name]
     context: [clients, domains, start, end, ongoing, duration_months, period_group]
     attrs: [year, stage, suffix, business_type, project_code, name_without_year]
@@ -103,7 +103,7 @@ types:
   # -------------------------------------------------------------------
   SKILL:
     candidates: skill
-    candidate_fields: [name, kind, vendor_skill_id, owner_client_id]
+    candidate_fields: [name, kind]
     match_fields: [name]
     context: [project, clients, domains]
     attrs: [name]
@@ -116,14 +116,14 @@ types:
       - 관련 기술·같은 회사의 다른 제품은 다른 엔티티 (Spring ≠ Spring Boot, SAP ERP ≠ SAP BTP)
       - 회사 이름만 있으면 회사 단위 항목으로 (SAP)
       - 범주를 뜻하는 일반 용어는 일반 항목으로 (DBMS, NW)
-      - 고객사 시스템 이름은 고객사(owner_client_id)가 있는 항목으로 (Nexcore, ERUM)
+      - 고객사 시스템 이름은 그 시스템 항목으로 (Nexcore, ERUM)
       - 업무 역량·작업 내용은 EXCLUDED (사업제안, 컨설팅)
       - 역할 이름은 EXCLUDED (PM, 사업관리)
 
   # -------------------------------------------------------------------
   CERT_NAME:
     candidates: certification
-    candidate_fields: [name, cert_type_id, issuer_id]
+    candidate_fields: [name, cert_type, issuer]
     match_fields: [name]
     context: [cert_type, issuer, acquired]
     attrs: []
@@ -136,17 +136,3 @@ types:
       - 같은 버전의 다른 표기는 같은 자격 (OCP-DBA 9i = OCP DBA 9i = OCP(9i))
       - 오타·단복수는 같은 자격 (Solution = Solutions)
       - 같은 자격을 다시 딴 것은 같은 자격 (AWS SAA 2021 = 2024)
-
-  # -------------------------------------------------------------------
-  CERT_ISSUER:
-    candidates: cert_issuer
-    candidate_fields: [name]
-    match_fields: [name]
-    context: [name, cert_type]
-    attrs: [name, legal_form]
-    rules:
-      - {when: 키가 후보 1개와 같음, then: STANDARD_ID}
-    criteria:
-      - 약어·풀네임은 같은 기관 (Amazon Web Services = AWS, 한국산업인력공단 = 산업인력공단)
-      - 한영 표기는 같은 기관 (Oracle = 오라클)
-      - 법인 표기 차이는 같은 기관 (Cisco = Cisco Systems, 동아일보사 = (주)동아일보사)

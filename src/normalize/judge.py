@@ -32,7 +32,7 @@ MAX_OPTIONS = 255
 CACHE_DIR = os.path.join(ROOT, "out", "cache", "judge")   # 같은 요청은 다시 호출하지 않는다
 USE_CACHE = True        # 재현성 시험(같은 질문 두 번 호출)에서만 끈다
 TYPE_NAMES = {"PROJECT": "프로젝트", "CLIENT": "고객사", "ROLE": "역할", "SKILL": "기술",
-              "CERT_NAME": "자격증", "CERT_ISSUER": "자격증 발급기관"}
+              "CERT_NAME": "자격증"}
 
 
 # ---------------------------------------------------------------------------
@@ -81,13 +81,8 @@ def decisions() -> dict:
 
 @functools.lru_cache(maxsize=None)
 def _by_id() -> dict:
-    return {x["id"]: x for s in ("project", "client", "skill", "role", "certification", "cert_issuer", "domain")
+    return {x["id"]: x for s in ("project", "client", "skill", "role", "certification", "domain")
             for x in _standard()[s] if isinstance(x, dict) and "id" in x}
-
-
-@functools.lru_cache(maxsize=None)
-def _cert_types() -> dict:
-    return {x["id"]: x["name"] for x in _standard()["cert_type"]}
 
 
 def describe(kind: str, cid: str) -> str:
@@ -98,7 +93,7 @@ def describe(kind: str, cid: str) -> str:
         if v in (None, "", []):
             continue
         if f.endswith("_id"):
-            v = _cert_types().get(v) or _by_id().get(v, {}).get("name", v)
+            v = _by_id().get(v, {}).get("name", v)
         parts.append(v if f == "name" else f"{f}: {v}")
     return " / ".join(str(p) for p in parts)
 
