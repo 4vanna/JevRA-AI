@@ -4,11 +4,11 @@ P2 공통 정리: HTML 엔티티 복원, 복수 값 분리, 자리표시 값 →
 P3 칸별 정리: 고객사 법인·관리 꼬리표 분리, 프로젝트 연도·차수·사업 유형·접미 추출,
               역할 핵심어·상세·직책 분리, 기술 버전 분리, 날짜 YYYY-MM-DD 통일과 오류 표시
 
-칸 구분은 데이터 정리 문서의 색을 따른다.
-  Jev 판정(빨강): 프로젝트·고객사·역할·기술(프로젝트 행)·자격명·발급기관 → mention
-  전처리만(노랑): 날짜·경력·목록 쪼개기
-  그대로(초록): 닫힌 값. 원문 그대로 저장
-  DB 저장 X(회색): 고객커버범위·버전·발령 이력 수행업무·병합 프로젝트 → 출력하지 않음
+칸 구분은 데이터 정리(v 3.0) 문서의 색을 따른다.
+  Jev 판정(빨강): 프로젝트·고객사·역할·기술(프로젝트 행)·도메인·팀·직무·직무등급·스킬셋·보유기술·자격명 → mention
+  전처리만(노랑): 날짜·경력·목록 쪼개기, 발령 이력 수행업무의 역할
+  그대로(초록): 판정 값에 종속된 회사 표준값 (직무 정의·스킬셋 범위·보유기술 분류·자격 구분·발급기관)
+  DB 저장 X(회색): 고객커버범위·버전·수행업무의 항목·꼬리표·병합 프로젝트 → 출력하지 않음
 
 원문은 절대 덮어쓰지 않는다. 판단이 필요한 것은 표시만 하고 Jev 단계로 넘긴다.
 """
@@ -32,6 +32,9 @@ STANDARD_PATH = os.environ.get(
 )
 
 
+NAME_FIELDS = {"member_skill": "skill", "tech_category": "category"}   # 표 이름과 다른 이름 칸
+
+
 @functools.lru_cache(maxsize=None)
 def _standard() -> dict:
     """standard.yml 전체. 없으면 바로 오류 (조용히 내장 규칙으로 돌면 역할·기술 이름이 잘못 쪼개진다)."""
@@ -39,11 +42,13 @@ def _standard() -> dict:
         raise FileNotFoundError(f"standard.yml 없음: {os.path.normpath(STANDARD_PATH)} (STANDARD_PATH로 지정)")
     with open(STANDARD_PATH, encoding="utf-8") as f:
         std = yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
-    # v3.0은 이름 칸이 표 이름과 같다 (client.client, skill.skill …) → 코드 공통 이름 칸 name으로 맞춘다
+    # v3.0은 이름 칸이 표 이름과 같다 (client.client, skill.skill …, 보유기술은 member_skill.skill)
+    # → 코드 공통 이름 칸 name으로 맞춘다
     for section, items in std.items():
+        field = NAME_FIELDS.get(section, section)
         for x in items or []:
-            if isinstance(x, dict) and "name" not in x and section in x:
-                x["name"] = x[section]
+            if isinstance(x, dict) and "name" not in x and field in x:
+                x["name"] = x[field]
     # v3.0은 프로젝트 도메인을 project_domain으로 분리 → 후보 설명용으로 project.domain_id에 다시 붙인다
     domains = {r["project_id"]: r["domain_id"] for r in std.get("project_domain") or []}
     for p in std.get("project") or []:
@@ -55,14 +60,6 @@ def standard_names(section: str) -> tuple[str, ...]:
     return tuple(x["name"] for x in _standard().get(section) or [] if isinstance(x, dict) and x.get("name"))
 
 
-@functools.lru_cache(maxsize=None)
-def _id_map(section: str, key: str) -> dict:
-    return {x[key]: x["id"] for x in _standard().get(section) or [] if isinstance(x, dict) and "id" in x}
-
-
-def standard_id(section: str, value: str | None, key: str = "name") -> str | None:
-    """닫힌 값 → standard.yml ID (완전 일치만). 없으면 None = 표준 목록에 없는 값."""
-    return _id_map(section, key).get(value) if value else None
 
 # ---------------------------------------------------------------------------
 # P2. 공통 정리
@@ -377,7 +374,6 @@ ROLE_CORES = [  # 긴 것부터 검사. 영문 풀이는 약어로. standard.yml
 # 역할 칸에 들어온 사업 서술문: 연도·기간·규모 표현이 있거나 너무 길면
 # ponytail: 연도 패턴 + 25자 휴리스틱, 오탐이 보이면 기준 조정
 DESCRIPTION = r"(?:19|20)\d{2}\s*~|\d{2,4}\s*년|규모"
-DESCRIPTION_LEN = 25
 # 직책·직급: 역할이 아니므로 떼어 title에 둔다
 TITLES = ["본부장", "실장", "팀장", "파트장", "그룹장", "수석", "책임", "선임", "부장", "차장", "과장", "대리", "사원"]
 
@@ -422,7 +418,8 @@ def role_cores() -> list[tuple[str, str]]:
 
 
 def _is_description(text: str) -> bool:
-    return bool(re.search(DESCRIPTION, text)) or len(clean_text(text)) >= DESCRIPTION_LEN
+    """기간·규모가 든 사업 서술문만. 맡은 일을 문장으로 풀어 쓴 역할(RL-VERBOSE)은 역할로 판정한다 (정책: 문장 속 역할)."""
+    return bool(re.search(DESCRIPTION, text))
 
 
 def description_item(raw: str) -> dict:
@@ -606,7 +603,6 @@ def preprocess_career_row(row: TableRow) -> dict:
         "period_group": PROJECT_PERIODS.get(row.subsection or "", row.subsection),
         "project": project,
         "domains": preprocess_domains(c.get("domain", "")),
-        "domain_ids": [standard_id("domain", x) for x in preprocess_domains(c.get("domain", ""))],
         "clients": clients,
         "roles": roles,
         "skills": preprocess_skills(c.get("skills", "")),
@@ -629,17 +625,32 @@ def preprocess_career_row(row: TableRow) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 발령 이력 (수행업무 및 조직 맥락 칸은 DB 저장 X)
+# 발령 이력: 팀 이름은 Jev 판정, 수행업무 칸은 역할(assignment_item)만 저장
 # ---------------------------------------------------------------------------
+
+# 수행업무 칸 한 줄: `• 항목 – 역할 [꼬리표]` (항목·꼬리표·근거 없음 사유는 DB 저장 X)
+ASSIGNMENT_ITEM = r"^[•\-·*]?\s*(?:(.*?)\s+[–—]\s+)?(.*?)\s*(?:\[[^\]]*\])?\s*$"
+
+
+def assignment_items(value: str) -> list[str]:
+    out = []
+    for line in split_lines(value):
+        m = re.match(ASSIGNMENT_ITEM, clean_text(line))
+        role = tidy(m.group(2)) if m else None
+        if role:
+            out.append(role)
+    return out
+
 
 def preprocess_assignment_row(row: TableRow) -> dict:
     c = {ASSIGNMENT_COLUMNS.get(k, k): v for k, v in row.cells.items()}
     start = preprocess_date(c.get("start_date", ""))
     end = preprocess_date(c.get("end_date", ""))
+    team = _raw(row, "팀 이름")
     return {
         "row_id": row.source_ref,
-        "team": _raw(row, "팀 이름"),
-        "team_id": standard_id("team", _raw(row, "팀 이름")),
+        "team": None if team is None else base_item(team),
+        "assignment_item": assignment_items(c.get("context", "")),
         "start_date": start,
         "end_date": end,                # 현재 → value None, ongoing True
         "is_current": end["ongoing"],
@@ -648,12 +659,11 @@ def preprocess_assignment_row(row: TableRow) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 프로필 · 보유역량 (닫힌 값은 그대로 + standard ID, 날짜·경력·목록만 전처리)
+# 프로필 · 보유역량: 직무·직무등급·스킬셋·보유기술은 Jev 판정 (mention), 날짜·경력·목록은 전처리만
 # ---------------------------------------------------------------------------
 
-def _job_ids(job: str | None, grade: str | None, skillset: str | None) -> dict:
-    return {"job_id": standard_id("job", job), "job_grade_id": standard_id("job_grade", grade),
-            "skillset_id": standard_id("skillset", skillset)}
+def _item(value: str | None) -> dict | None:
+    return None if value is None else base_item(value)
 
 
 def _level(value: str) -> int | None:
@@ -692,9 +702,8 @@ def preprocess_profile_career(rows: list[TableRow]) -> dict | None:
 
 def preprocess_profile_job(r: TableRow) -> dict:
     career = _raw(r, "직무별 경력")
-    job, grade, skillset = _raw(r, "직무"), _raw(r, "직무등급"), _raw(r, "스킬셋")
-    return {"row_id": r.source_ref, "job": job, "job_grade": grade, "skillset": skillset,
-            **_job_ids(job, grade, skillset), "level": _level(r.cells.get("스킬셋 수준", "")),
+    return {"row_id": r.source_ref, "job": _item(_raw(r, "직무")), "job_grade": _item(_raw(r, "직무등급")),
+            "skillset": _item(_raw(r, "스킬셋")), "level": _level(r.cells.get("스킬셋 수준", "")),
             "career": career, "career_months": _months(career or ""),
             "granted_date": preprocess_date(r.cells.get("스킬셋 부여일", "")),
             "job_definition": _raw(r, "직무 표준 정의"), "skillset_scope": _raw(r, "스킬셋 표준 역할 범위")}
@@ -702,18 +711,17 @@ def preprocess_profile_job(r: TableRow) -> dict:
 
 def preprocess_member_job(r: TableRow) -> dict:
     career = _raw(r, "경력")
-    job, grade, skillset = _raw(r, "직무"), _raw(r, "직무등급"), _raw(r, "스킬셋")
-    return {"row_id": r.source_ref, "job": job, "job_grade": grade, "skillset": skillset,
-            **_job_ids(job, grade, skillset), "level": _level(r.cells.get("스킬셋레벨", "")),
+    return {"row_id": r.source_ref, "job": _item(_raw(r, "직무")), "job_grade": _item(_raw(r, "직무등급")),
+            "skillset": _item(_raw(r, "스킬셋")), "level": _level(r.cells.get("스킬셋레벨", "")),
             "career": career, "career_months": _months(career or ""),
             "description": text_list(r.cells.get("설명", "")),
             "level_reason": text_list(r.cells.get("레벨사유", ""))}
 
 
 def preprocess_member_skill(r: TableRow) -> dict:
-    category, proficiency = _raw(r, "분류"), _raw(r, "숙련도")
-    return {"row_id": r.source_ref, "category": category, "skill": _raw(r, "기술"), "proficiency": proficiency,
-            "category_id": standard_id("tech_category", category, key="category")}
+    """기술은 Jev 판정 (standard member_skill), 분류는 기술에 종속이라 문맥으로만 쓴다."""
+    return {"row_id": r.source_ref, "category": _raw(r, "분류"), "skill": _item(_raw(r, "기술")),
+            "proficiency": _raw(r, "숙련도")}
 
 
 # ---------------------------------------------------------------------------
@@ -779,10 +787,11 @@ def _context_date(d: dict) -> str | None:
     return v[:7] if v and d["precision"] == "month" else v[:4] if v and d["precision"] == "year" else v
 
 
-def build_mentions(career_rows: list[dict], certifications: list[dict]) -> list[dict]:
-    """조각 하나 = mention 하나. 위치는 (row_id, source_field, fragment_index), fragment_index는 칸 안 순번(0부터)."""
+def build_mentions(pre: dict) -> list[dict]:
+    """조각 하나 = mention 하나. 위치는 (row_id, source_field, fragment_index), fragment_index는 칸 안 순번(0부터).
+    pre: preprocess_profile 결과 (표 이름 → 행들). 판정 대상은 docs/normalization_policy.md의 11개 칸."""
     mentions = []
-    for r in career_rows:
+    for r in pre["project"]:
         context = {  # 같은 행의 다른 칸 = 판정 문맥
             "project": r["project"]["clean"] if r["project"] else None,
             "clients": [c["name"] for c in r["clients"]],
@@ -799,10 +808,25 @@ def build_mentions(career_rows: list[dict], certifications: list[dict]) -> list[
             # 사업 서술문·직책만 있는 조각은 역할 판정 대상이 아니다 (career_rows에는 남음)
             ("ROLE", "role", [x for x in r["roles"] if not x["is_description"] and not x["title_only"]]),
             ("SKILL", "skills", r["skills"]),
+            ("DOMAIN", "domain", [base_item(d) for d in r["domains"]]),
         ]
         for kind, field, items in fields:
             mentions += [_mention(kind, r["row_id"], field, i, it, context) for i, it in enumerate(items)]
-    for c in certifications:
+    for a in pre["assignment"]:
+        if a["team"]:
+            context = {"start": _context_date(a["start_date"]), "end": _context_date(a["end_date"]),
+                       "ongoing": a["end_date"]["ongoing"]}
+            mentions.append(_mention("TEAM", a["row_id"], "team", 0, a["team"], context))
+    for j in pre["profile_job"] + pre["member_job"]:      # 두 표 모두 같은 기준 (행이 달라 mention_id도 다름)
+        context = {f: j[f]["clean"] if j[f] else None for f in ("job", "job_grade", "skillset")}
+        for kind, field in (("JOB", "job"), ("JOB_GRADE", "job_grade"), ("SKILLSET", "skillset")):
+            if j[field]:
+                mentions.append(_mention(kind, j["row_id"], field, 0, j[field], context))
+    for s in pre["member_skill"]:
+        if s["skill"]:
+            mentions.append(_mention("MEMBER_SKILL", s["row_id"], "member_skill", 0, s["skill"],
+                                     {"category": s["category"]}))
+    for c in pre["certification"]:
         context = {"cert_type": c["cert_type"], "acquired": c["acquired_date"]["value"],
                    "name": c["name"]["clean"] if c["name"] else None,
                    "issuer": c["issuer"]["clean"] if c["issuer"] else None}
@@ -824,7 +848,7 @@ def preprocess_profile(p: ParsedProfile) -> dict:
     """출력 키 = 데이터 정리 문서의 테이블 이름 (+ source_rows, mentions)."""
     project = [preprocess_career_row(r) for r in p.projects]
     certification = [preprocess_certification(r) for r in p.certifications]
-    return {
+    out = {
         "file_id": p.file_id,
         "member_id": p.person_id,
         "source_rows": source_rows(p),
@@ -839,6 +863,7 @@ def preprocess_profile(p: ParsedProfile) -> dict:
         "certification": certification,
         "expert_activity": [preprocess_activity(p.file_id, a) for a in p.activities],
         "award": [preprocess_award(p.file_id, a) for a in p.awards],
-        "mentions": build_mentions(project, certification),
         "warnings": p.warnings,
     }
+    out["mentions"] = build_mentions(out)
+    return out
