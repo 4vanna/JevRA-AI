@@ -11,11 +11,10 @@ python src/pipeline.py data/generated/V072.md --out out   # → out/normalized/V
 | 상태 | 조건 | BE 처리 |
 |---|---|---|
 | `AUTO` | 규칙·별칭 판정, 또는 확신도 ≥ 자동 기준값(0.8) | `standard_id`로 바로 연결 |
-| `AUTO` (`by: *-retry`) | 확신도 0.5~0.8 → 상위 후보 3개로 좁혀 다시 물어 0.8 이상 | 위와 같음 |
 | `EXCLUDED` | 그 칸의 대상이 아님 (예: 기술 칸의 "사업지원", 고객사 칸의 자사 SK AX) | 연결하지 않음, 검토 불필요 |
-| `HR` | 재질의 후에도 0.8 미만, 확신도 0.5 미만, HR 라벨, 호출 실패 | HR 검토 목록에 올림 |
+| `HR` | 확신도 0.8 미만, HR 라벨, 호출 실패, 판정 뒤 확인(고객사·연도 충돌, 기술 T1과 2차가 엇갈림) | HR 검토 목록에 올림 (0.5 이상이면 1순위 제안 포함) |
 
-기준값은 `config/models.yml`의 `thresholds`입니다.
+기준값은 `config/models.yml`의 `thresholds`입니다. 재질의(0.5~0.8을 상위 후보 3개로 다시 묻기)는 꺼져 있습니다 (`decide.RETRY`, #70 비교: 호출 13%로 자동 반영 13건뿐). 켜면 `by: jev-retry`가 나옵니다.
 
 ## HR 확정 결과 받기
 
