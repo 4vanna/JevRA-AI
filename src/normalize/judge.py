@@ -161,6 +161,9 @@ def kind_question(m: dict) -> dict:
 # #44 결과: 업무 표기(인프라 구축, SW 납품)를 EXCLUDED 대신 HR로 보내던 50건 해결. 기준 없이 쓰면 틀린 EXCLUDED 400건+
 T1_SPLIT = True
 T1_MIN = 0.8
+# T1이 "기술 아님"이어도 바로 EXCLUDED 하지 않고 2차(보기에 EXCLUDED 포함)로 한 번 더 묻는다.
+# 2차도 특정 기술을 못 고르면(EXCLUDED·NEW·판단 불가) EXCLUDED, 특정 기술을 고르면 엇갈림 → HR. EXCLUDED는 사람이 안 봐서 틀리면 기술이 사라진다 (NugGet·Motkito)
+T1_SECOND_OPINION = True
 
 
 def t1_question(m: dict) -> dict:
@@ -380,13 +383,15 @@ def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) 
     _client_conflict(results, mentions)
 
     # 2차: 기술 — 확률 상위 종류의 기술 + 글자 유사 후보
-    second, kinds = {}, {}
+    second, kinds, not_skill = {}, {}, {}
     for q, (m, cands) in skills.items():
         a = answers[q]
         t1 = answers.get(f"{q}_t1")
         if t1 and t1["choice"] == "NOT_SKILL" and t1["confidence"] >= T1_MIN:
-            results.append(_result(m, {**t1, "choice": "EXCLUDED"}, by))
-            continue
+            if not T1_SECOND_OPINION:
+                results.append(_result(m, {**t1, "choice": "EXCLUDED"}, by))
+                continue
+            not_skill[q] = t1                  # 바로 빼지 않고 2차에서 한 번 더 확인
         if a["choice"] in LABELS:
             results.append(_result(m, a, by))
             continue
@@ -399,5 +404,15 @@ def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) 
         except JevError as e:
             return results + [_failed(skills[q][0], e) for q in second], usage
         usage.update(resp.get("usage", {}))
-        results += [_result(skills[q][0], resp["answers"][q], resp["model"], kinds[q]) for q in second]
+        for q in second:
+            m, ans = skills[q][0], resp["answers"][q]
+            if q not in not_skill:
+                results.append(_result(m, ans, resp["model"], kinds[q]))
+            elif ans["choice"] in LABELS:               # 2차도 특정 기술을 못 고름 → T1대로 EXCLUDED
+                results.append(_result(m, {**not_skill[q], "choice": "EXCLUDED"}, by))
+            else:                                       # T1은 기술 아님, 2차는 특정 기술 → 엇갈림, 사람이 본다
+                r = _result(m, ans, resp["model"], kinds[q])
+                r.update(decision="HR_REVIEW:UNDECIDABLE",
+                         reason=f"T1 기술 아님 {not_skill[q]['confidence']:.2f} ↔ 2차 {r['reason']} → HR 검토")
+                results.append(r)
     return results, usage

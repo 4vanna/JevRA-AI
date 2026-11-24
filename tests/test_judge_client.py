@@ -78,6 +78,31 @@ class JudgeClientTest(Base):
         self.assertEqual(results[0]["by"], "error")
 
 
+class T1SecondOpinionTest(Base):
+    """T1이 기술 아님이어도 2차가 특정 기술을 고르면 EXCLUDED 대신 HR (NugGet), 2차도 못 고르면 EXCLUDED"""
+    SKILL = {"mention_id": "V001:1:skills:0", "type": "SKILL", "raw": "NugGet", "key": "nugget",
+             "attrs": {}, "context": {}}
+
+    def run_with(self, second_choice):
+        def fake(state, questions, **_):
+            if "q0_t1" in questions:              # 1차: 종류 + T1
+                return {"model": "jev", "usage": {}, "answers": {
+                    "q0": {"choice": "DevOps·빌드·배포", "probabilities": {"DevOps·빌드·배포": 0.7}, "confidence": 0.7},
+                    "q0_t1": {"choice": "NOT_SKILL", "probabilities": {"NOT_SKILL": 0.9}, "confidence": 0.9}}}
+            return {"model": "jev", "usage": {}, "answers": {
+                "q0": {"choice": second_choice, "probabilities": {second_choice: 0.8}, "confidence": 0.8}}}
+        with mock.patch.object(judge, "resolve", return_value={"decision": None, "candidates": [("S327", 0.5)]}), \
+             mock.patch.object(judge, "call", fake):
+            return judge.judge_row([self.SKILL], use_alias=False)[0][0]
+
+    def test_conflict_goes_to_hr(self):
+        self.assertEqual(self.run_with("S327")["decision"], "HR_REVIEW:UNDECIDABLE")
+
+    def test_both_not_skill_excluded(self):
+        self.assertEqual(self.run_with("EXCLUDED")["decision"], "EXCLUDED")
+        self.assertEqual(self.run_with("HR_REVIEW:NEW")["decision"], "EXCLUDED")
+
+
 def mention(kind="ROLE", key="테스트담당", start="2024-01", clients=(), mid="V001:1:x:0"):
     return {"mention_id": mid, "type": kind, "raw": key, "key": key, "attrs": {},
             "context": {"start": start, "clients": list(clients)}}
