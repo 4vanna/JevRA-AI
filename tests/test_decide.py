@@ -21,7 +21,7 @@ def res(decision, conf, by="jev", probs=None):
 
 class DecideTest(unittest.TestCase):
     def setUp(self):
-        decide.thresholds = lambda: (0.8, 0.5)
+        decide.thresholds = lambda kind=None: ({"PROJECT": 0.7}.get(kind, 0.8), 0.5)
         self.addCleanup(setattr, decide, "RETRY", decide.RETRY)
         decide.RETRY = True                 # 재질의 분기까지 확인 (기본은 끔)
 
@@ -32,6 +32,8 @@ class DecideTest(unittest.TestCase):
         self.assertEqual(decide.route(res("C02", 0.4)), "HR")
         self.assertEqual(decide.route(res("HR_REVIEW:NEW", 0.95)), "HR")
         self.assertEqual(decide.route(res("HR_REVIEW:UNDECIDABLE", 0.0, by="error")), "HR")
+        self.assertEqual(decide.route(res("P0001", 0.75), "PROJECT"), "AUTO")    # 프로젝트만 기준 0.7
+        self.assertEqual(decide.route(res("P0001", 0.65), "PROJECT"), "RETRY")
 
     def test_output(self):
         o = decide.output(M, res("C02", 0.9), None)

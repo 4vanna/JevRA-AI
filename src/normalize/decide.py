@@ -21,9 +21,10 @@ SUGGEST_MIN = 0.1   # HR 제안에 넣을 최소 확률 (씨쁠쁠 → C# 0.08 �
 HR_LABELS = ("HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 
 
-def thresholds() -> tuple[float, float]:
+def thresholds(kind: str | None = None) -> tuple[float, float]:
+    """(자동 확정, 제안 표시) 기준값. 유형별 자동 기준이 있으면 그 값 (auto_by_type)."""
     t = judge.model_config()["thresholds"]
-    return t["auto"], t["review"]
+    return (t.get("auto_by_type") or {}).get(kind, t["auto"]), t["review"]
 
 
 def _name(cid: str | None) -> str | None:
@@ -34,9 +35,9 @@ def _name(cid: str | None) -> str | None:
 # 분기
 # ---------------------------------------------------------------------------
 
-def route(r: dict) -> str:
-    """AUTO / RETRY / HR"""
-    auto, review = thresholds()
+def route(r: dict, kind: str | None = None) -> str:
+    """AUTO / RETRY / HR (kind = mention 유형, 유형별 기준값용)"""
+    auto, review = thresholds(kind)
     if r["by"] == "rule":
         return "AUTO"
     if r["by"] == "error" or r["decision"] in HR_LABELS or r["confidence"] < review:
@@ -51,7 +52,7 @@ def retry(mentions: list[dict], results: list[dict], near: list[str] | None = No
     by_id = {m["mention_id"]: m for m in mentions}
     questions, qmap = {}, {}
     for i, r in enumerate(results):
-        if route(r) != "RETRY" or r.get("reused"):
+        if route(r, by_id[r["mention_id"]]["type"]) != "RETRY" or r.get("reused"):
             continue
         ids = [c for c in r["probabilities"] if c not in LABELS][:RETRY_TOP]
         if r["decision"] not in LABELS and r["decision"] not in ids:
@@ -83,8 +84,8 @@ def _suggestions(probs: dict) -> list[dict]:
 
 def output(m: dict, r: dict, again: dict | None) -> dict:
     """mention + 판정 결과(+ 재질의 답) → 최종 출력 한 건"""
-    auto, review = thresholds()
-    status, decision, conf, by, reason = route(r), r["decision"], r["confidence"], r["by"], r["reason"]
+    auto, review = thresholds(m["type"])
+    status, decision, conf, by, reason = route(r, m["type"]), r["decision"], r["confidence"], r["by"], r["reason"]
     hr_reason = None
     if status == "RETRY":
         if again and again["choice"] not in LABELS and again["confidence"] >= auto:
