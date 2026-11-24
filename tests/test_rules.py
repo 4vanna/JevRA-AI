@@ -31,5 +31,14 @@ class RuleTest(unittest.TestCase):
         self.assertIsNone(team("Smart교통사업", "2020-05")["decision"])        # 그해 쓰인 팀 없음 → Jev
 
 
+class ProjectYearTest(unittest.TestCase):
+    def test_year_conflict(self):
+        m = lambda year, start, end: {"raw": "", "attrs": {"year": year}, "context": {"start": start, "end": end}}
+        self.assertFalse(C.year_conflict(m(2024, "2024-07", "2024-12")))   # 같은 해
+        self.assertFalse(C.year_conflict(m(2023, "2024-07", "2024-12")))   # 1년 차이는 허용
+        self.assertTrue(C.year_conflict(m(2022, "2024-07", "2024-12")))    # 2년 이상 → 판단 불가
+        self.assertFalse(C.year_conflict(m(None, "2024-07", "2024-12")))   # 연도 없음
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -219,15 +219,14 @@ def team_bases() -> dict[str, frozenset[str]]:
 
 
 def year_conflict(m: dict) -> bool:
-    """이름 속 연도가 수행 기간에 없음 → 규칙으로 확정하지 않는다 (정책: 동일성 근거 충돌).
-    실적·정산 사업은 기간 1년 전 연도도 허용."""
+    """이름 속 연도가 수행 기간과 2년 이상 차이남 (1년 차이는 허용) → 동일성 근거 충돌.
+    규칙으로 확정하지 않고, Jev가 프로젝트를 골라도 HR 판단 불가로 보낸다 (judge._year_conflict).
+    개발용 200건: 2년 이상 차이 25건 중 23건이 정답 판단 불가, 2건은 2년 늦은 실적·정산 사업 (HR로 가도 안전)."""
     year, start, end = m["attrs"].get("year"), m["context"].get("start"), m["context"].get("end")
     if not year or not start:
         return False
     lo, hi = int(start[:4]), int((end or start)[:4]) if not m["context"].get("ongoing") else 9999
-    if re.search(r"실적|정산", m["raw"]):
-        lo -= 1
-    return not lo <= year <= hi
+    return not lo - 1 <= year <= hi + 1
 
 
 def _done(ids: set[str], rule: str) -> dict:

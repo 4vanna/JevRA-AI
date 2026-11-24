@@ -26,7 +26,7 @@ import urllib.request
 import yaml
 
 import alias
-from candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve
+from candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve, year_conflict
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 MAX_OPTIONS = 255
@@ -278,6 +278,15 @@ def _client_conflict(results: list[dict], mentions: list[dict]):
             r.update(decision="HR_REVIEW:UNDECIDABLE", reason=f"프로젝트명 고객사와 다름 → HR 검토 ({r['reason']})")
 
 
+def _year_conflict(results: list[dict], mentions: list[dict]):
+    """이름 속 연도가 수행 기간과 2년 이상 차이나는데 모델이 프로젝트를 고르면 HR_REVIEW:UNDECIDABLE (정책: 동일성 근거 충돌)."""
+    ms = {m["mention_id"]: m for m in mentions if m["type"] == "PROJECT"}
+    for r in results:
+        m = ms.get(r["mention_id"])
+        if m and r["by"] != "rule" and r["decision"] not in LABELS and year_conflict(m):
+            r.update(decision="HR_REVIEW:UNDECIDABLE", reason=f"이름 속 연도 {m['attrs']['year']}가 수행 기간과 2년 이상 차이 → HR 검토 ({r['reason']})")
+
+
 NEIGHBOR_MAX = 5
 
 
@@ -381,6 +390,7 @@ def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) 
     answers, by = resp["answers"], resp["model"]
     results += [_result(m, answers[q], by) for q, (m, _) in pending.items()]
     _client_conflict(results, mentions)
+    _year_conflict(results, mentions)
 
     # 2차: 기술 — 확률 상위 종류의 기술 + 글자 유사 후보
     second, kinds, not_skill = {}, {}, {}
