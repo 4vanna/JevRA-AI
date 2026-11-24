@@ -187,12 +187,12 @@ def report(records: list[dict], show_wrong: int):
 
     # 6. 처음 보는 표기 (시험용 정답지의 unseen): 개발용에서 본 표기와 나눠 본다
     if any(r.get("unseen") is not None for r in records):
-        t = judge.model_config()["thresholds"]["auto"] or 0.8
-        print(f"\n처음 보는 표기 (개발용 정답지에 없던 표기, 기준값 {t}):")
+        auto_t = lambda r: judge.auto_threshold(None, r["type"]) or 0.8   # 실제 운영 기준 (프로젝트 0.7, 나머지 0.8)
+        print("\n처음 보는 표기 (개발용 정답지에 없던 표기, 유형별 기준값):")
         print(f"  {'구분':<10}{'건수':>7}{'전체정답':>9}{'자동화율':>9}{'자동정밀도':>10}{'위험오류':>8}")
         for name, part in (("처음 봄", [r for r in records if r.get("unseen")]),
                            ("본 적 있음", [r for r in records if r.get("unseen") is False])):
-            auto = [r for r in part if route(r, t) == "auto"]
+            auto = [r for r in part if route(r, auto_t(r)) == "auto"]
             bad = sum(r["decision"] != r["gold"] for r in auto)
             print(f"  {name:<10}{len(part):>7}{pct(sum(r['decision'] == r['gold'] for r in part), len(part)):>9}"
                   f"{pct(len(auto), len(part)):>9}{pct(len(auto) - bad, len(auto)):>10}{bad:>8}")
