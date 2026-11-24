@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import judge
+from candidates import OWN_CLIENT
 from judge import LABELS, JevError, _by_id, call, item_question, state_text
 
 RETRY_TOP = 3       # 재질의 보기: 1차 확률 상위 표준 ID 최대 3개 (+ 라벨)
@@ -92,8 +93,8 @@ def output(m: dict, r: dict, again: dict | None) -> dict:
     elif status == "HR":
         hr_reason = ("ERROR" if r["by"] == "error" else
                      decision.split(":")[1] if decision in HR_LABELS else "LOW_CONFIDENCE")
-    if status == "AUTO" and decision == "EXCLUDED":
-        status = "EXCLUDED"
+    if status == "AUTO" and (decision == "EXCLUDED" or (m["type"] == "CLIENT" and decision == OWN_CLIENT)):
+        status = "EXCLUDED"                                 # Jev가 자사(C80)를 골라도 규칙과 같이 제외
 
     hr = status == "HR"
     show = hr and r["by"] != "error" and r["confidence"] >= review     # review 미만은 제안 없이
@@ -102,6 +103,7 @@ def output(m: dict, r: dict, again: dict | None) -> dict:
         "row_id": m["row_id"],
         "type": m["type"],
         "source_field": m["source_field"],
+        "fragment_index": m["fragment_index"],              # 칸 안 순번 (0부터)
         "raw": m["raw"],
         "status": status,                                   # AUTO / EXCLUDED / HR
         "standard_id": decision if status == "AUTO" else None,
@@ -110,5 +112,6 @@ def output(m: dict, r: dict, again: dict | None) -> dict:
         "suggestions": _suggestions(r["probabilities"]) if show else [],
         "confidence": round(conf, 3),
         "by": by,                                           # rule / alias / jev / jev-retry / error
+        "model_version": judge.models()["models"].get(r["by"], {}).get("model"),   # 판정한 모델 버전 (규칙·별칭·실패는 null)
         "reason": reason,
     }
