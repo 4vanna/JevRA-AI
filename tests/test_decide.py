@@ -22,6 +22,8 @@ def res(decision, conf, by="jev", probs=None):
 class DecideTest(unittest.TestCase):
     def setUp(self):
         decide.thresholds = lambda: (0.8, 0.5)
+        self.addCleanup(setattr, decide, "RETRY", decide.RETRY)
+        decide.RETRY = True                 # 재질의 분기까지 확인 (기본은 끔)
 
     def test_route(self):
         self.assertEqual(decide.route(res("C02", 1.0, by="rule")), "AUTO")

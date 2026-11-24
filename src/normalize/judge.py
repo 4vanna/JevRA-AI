@@ -18,6 +18,7 @@ import functools
 import hashlib
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -181,8 +182,12 @@ def item_question(m: dict, candidate_ids: list[str]) -> dict:
 RETRY_HTTP = (429, 500, 502, 503, 504)     # 제한 초과·서버 오류만 재시도 (400 안전 필터 등은 바로 실패)
 
 
-def call(state: str, questions: dict, retries: int = 4) -> dict:
+CALLS = collections.Counter()      # 호출 종류별 횟수 (캐시 포함, 평가 집계용)
+
+
+def call(state: str, questions: dict, retries: int = 4, kind: str = "1차") -> dict:
     """default → 실패하면 fallback. 응답에 실제로 쓴 모델 키("model")를 붙인다. 둘 다 실패하면 JevError."""
+    CALLS[kind] += 1
     names = [models()["default"]] + ([models()["fallback"]] if models().get("fallback") else [])
     for name in names:
         try:
@@ -303,13 +308,46 @@ def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bo
     return results, usage
 
 
+# 같은 실행 안에서 Jev 답 재사용 (문맥이 판정에 안 쓰이는 유형: 개발용 200건에서 같은 표기는 행이 달라도 같은 ID).
+# 정답이 아니라 모델이 방금 낸 답을 다시 쓴다. 고객사·팀·프로젝트·스킬셋·보유기술은 같은 행 문맥에 따라 답이 달라 제외
+# #70 비교: 호출 10,199 → 5,793, 위험 오류 4 → 2. 먼저 끝난 행의 답을 쓰므로 실행마다 결과가 조금 다를 수 있다
+# ponytail: 프로세스 전역 dict. 오래 도는 서버에서는 표준 목록이 바뀌면 비워야 한다 (_reused.clear())
+REUSE = True
+REUSE_TYPES = ("SKILL", "ROLE", "JOB", "JOB_GRADE", "DOMAIN", "CERT_NAME")
+_reused: dict[tuple[str, str], dict] = {}
+_reuse_lock = threading.Lock()
+
+
+def _reuse_key(m: dict) -> tuple[str, str] | None:
+    return (m["type"], m["key"]) if REUSE and m["type"] in REUSE_TYPES else None
+
+
 def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tuple[list[dict], dict]:
+    results, usage = _judge_calls(mentions, near, use_alias)
+    if REUSE:
+        ms = {m["mention_id"]: m for m in mentions}
+        with _reuse_lock:
+            for r in results:
+                k = _reuse_key(ms[r["mention_id"]])
+                # EXCLUDED는 사람이 안 보므로 퍼뜨리지 않는다 (틀린 EXCLUDED 하나가 같은 표기 전체로 번짐: NugGet 2 → 12건)
+                if k and r["by"] not in ("rule", "alias", "error") and r["decision"] != "EXCLUDED":
+                    _reused.setdefault(k, r)
+    return results, usage
+
+
+def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tuple[list[dict], dict]:
     usage = collections.Counter()
     results, pending, skills = [], {}, {}
     for i, m in enumerate(mentions):
         a = alias.lookup(m) if use_alias else None
         if a and a["source"] == "hr":
             results.append(_from_alias(m, a))
+            continue
+        k = _reuse_key(m)
+        if k and k in _reused:
+            prev = _reused[k]
+            results.append({**prev, "mention_id": m["mention_id"], "by": prev["by"], "reused": True,
+                            "reason": "같은 표기 재사용: " + prev["reason"]})
             continue
         r = resolve(m)
         if r["decision"] is not None:
@@ -333,7 +371,7 @@ def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tup
     if T1_SPLIT:
         questions.update({f"{q}_t1": t1_question(m) for q, (m, _) in skills.items()})
     try:
-        resp = call(state, questions)
+        resp = call(state, questions, kind="1차")
     except JevError as e:
         return results + [_failed(m, e) for m, _ in [*pending.values(), *skills.values()]], usage
     usage.update(resp.get("usage", {}))
@@ -357,7 +395,7 @@ def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tup
         second[q], kinds[q] = item_question(m, ids), a
     if second:
         try:
-            resp = call(state, second)
+            resp = call(state, second, kind="2차")
         except JevError as e:
             return results + [_failed(skills[q][0], e) for q in second], usage
         usage.update(resp.get("usage", {}))

@@ -35,6 +35,7 @@ class Base(unittest.TestCase):
         for p in (mock.patch.object(judge, "CACHE_DIR", tmp.name),
                   mock.patch.object(alias, "ALIAS_PATH", os.path.join(tmp.name, "aliases.jsonl")),
                   mock.patch.object(judge, "api_key", lambda *a: "test-key"),
+                  mock.patch.object(judge, "REUSE", False),          # 호출·별칭 동작만 본다
                   mock.patch("time.sleep")):
             p.start()
             self.addCleanup(p.stop)

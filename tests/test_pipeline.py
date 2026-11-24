@@ -18,7 +18,7 @@ PROFILE = os.path.join(ROOT, "data", "generated", "V072.md")
 
 def fake_call(conf):
     """보기 중 첫 번째를 conf 확신도로 고르는 가짜 Jev"""
-    def call(state, questions):
+    def call(state, questions, **_):
         return {"model": "jev", "usage": {}, "answers": {
             q: {"choice": next(iter(x["criteria"])), "confidence": conf,
                 "probabilities": {next(iter(x["criteria"])): conf}} for q, x in questions.items()}}
@@ -26,6 +26,9 @@ def fake_call(conf):
 
 
 class PipelineTest(unittest.TestCase):
+    def setUp(self):
+        judge._reused.clear()          # 테스트끼리 가짜 답이 재사용되지 않게
+
     def run_with(self, conf):
         with mock.patch.object(judge, "call", fake_call(conf)), mock.patch.object(decide, "call", fake_call(conf)):
             return pipeline.run(PROFILE, use_alias=False)
@@ -37,8 +40,15 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(sum(s["output"]["summary"].values()), len(ids))
         self.assertFalse(s.get("again"))                    # 확신도 높음 → 재질의 없이 출력
 
+    def test_mid_confidence_goes_to_hr(self):
+        s = self.run_with(0.6)                               # 재질의 끔(기본) → 중간 구간은 바로 HR + 제안
+        self.assertFalse(s.get("again"))
+        hr = [o for o in s["output"]["mentions"] if o["status"] == "HR"]
+        self.assertTrue(any(o["hr_reason"] == "LOW_CONFIDENCE" and o["suggestions"] for o in hr))
+
     def test_retry_path(self):
-        s = self.run_with(0.6)                               # 중간 구간 → 재질의 노드를 거친다
+        with mock.patch.object(decide, "RETRY", True), mock.patch.object(judge, "REUSE", False):
+            s = self.run_with(0.6)                           # 중간 구간 → 재질의 노드를 거친다
         self.assertTrue(s["again"])
         statuses = {o["status"] for o in s["output"]["mentions"]}
         self.assertTrue(statuses <= {"AUTO", "EXCLUDED", "HR"})

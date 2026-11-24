@@ -3,7 +3,8 @@
 사용법 (저장소 루트에서):
     python eval/pipeline.py                 # 전체 200건 (Jev 응답은 캐시 사용)
     python eval/pipeline.py --limit 5       # 앞 5건만 (빠른 확인)
-    python eval/pipeline.py --no-retry      # 재질의 끄고 비교 (중간 구간은 바로 HR)
+    python eval/pipeline.py --retry         # 재질의 켜고 비교 (기본은 끔: 중간 구간은 바로 HR)
+    python eval/pipeline.py --no-reuse      # 같은 표기 답 재사용 끄고 비교
 
 별칭(alias)은 끈다: 이전 실행에서 저장한 답을 다시 읽으면 점수가 부풀려진다.
 출력: 흐름 오류(예외·호출 실패) 수, 상태별 건수·정밀도, 위험 오류, 재질의 효과, HR 사유별 건수와 제안 정답률
@@ -21,6 +22,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src"))
 import pipeline  # noqa: E402
 import decide  # noqa: E402  (pipeline이 경로를 넣은 뒤)
+import judge  # noqa: E402
 
 
 def pct(a, b):
@@ -33,10 +35,11 @@ def main():
     ap.add_argument("--gold", default=os.path.join(ROOT, "data", "gold", "gold_normalize.jsonl"))
     ap.add_argument("--limit", type=int, help="앞 N개 프로필만")
     ap.add_argument("--workers", type=int, default=4, help="동시 프로필 수 (프로필 안에서 행은 pipeline.WORKERS)")
-    ap.add_argument("--no-retry", action="store_true")
+    ap.add_argument("--retry", action="store_true", help="재질의 켬 (decide.RETRY, 기본 끔)")
+    ap.add_argument("--no-reuse", action="store_true", help="같은 표기 Jev 답 재사용 끔 (judge.REUSE, 기본 켬)")
     args = ap.parse_args()
-    if args.no_retry:
-        decide.retry = lambda *a, **k: {}
+    decide.RETRY = args.retry
+    judge.REUSE = not args.no_reuse
 
     with open(args.gold, encoding="utf-8") as f:
         gold = {g["mention_id"]: g["gold"] for g in map(json.loads, f) if g["mention_id"]}
@@ -77,6 +80,7 @@ def main():
     print("HR 사유:", dict(collections.Counter(o["hr_reason"] for o in hr)))
     sug = [o for o in hr if o["suggestions"] and gold[o["mention_id"]] not in decide.HR_LABELS]
     print(f"HR 중 제안 있음 {sum(bool(o['suggestions']) for o in hr)}건, 1순위 제안 정답 {pct(sum(o['suggestions'][0]['standard_id'] == gold[o['mention_id']] for o in sug), len(sug))}")
+    print("Jev 호출 수 (캐시 포함):", dict(judge.CALLS), "합계", sum(judge.CALLS.values()))
     for o in bad[:15]:
         print("   위험", (o["type"], o["raw"], o["status"], o["standard_id"], gold[o["mention_id"]], o["confidence"], o["by"]))
 
