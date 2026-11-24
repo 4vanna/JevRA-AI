@@ -495,11 +495,20 @@ SKILL_SEPARATORS = r"\s*[,;·/]\s*|\s+&\s+"         # `&`는 앞뒤 공백 있�
 SKILL_VERSION = r"\s+v?(\d+(?:\.\d+)*[a-z]?)$"     # Java 8, Oracle 19c, Python 3.11
 
 
+@functools.lru_cache(maxsize=None)
+def _numbered_skills() -> frozenset[str]:
+    """숫자가 이름의 일부인 표준 기술 (AhnLab V3, OAuth 2.0, Amazon Route 53) → 버전으로 떼지 않는다."""
+    return frozenset(make_key(n) for n in standard_names("skill") if re.search(SKILL_VERSION, n, flags=re.I))
+
+
 def preprocess_skill(raw: str) -> dict:
-    """끝의 `등`(`Java 등`, `C/java등`)은 지운다. 버전은 키에서만 뗀다 (버전은 DB 저장 X)."""
+    """끝의 `등`(`Java 등`, `C/java등`)은 지운다. 버전은 키에서만 뗀다 (버전은 DB 저장 X).
+    단, 숫자까지가 표준 이름이면 그대로 둔다 (AhnLab V3 ≠ AhnLab)."""
     item = base_item(raw)
     item["clean"] = re.sub(r"\s*등$", "", item["clean"])
     m = re.search(SKILL_VERSION, item["clean"], flags=re.I)
+    if m and make_key(item["clean"]) in _numbered_skills():
+        m = None
     name = item["clean"][: m.start()].strip() if m else item["clean"]
     item.update({"name": name, "key": make_key(name)})
     return item

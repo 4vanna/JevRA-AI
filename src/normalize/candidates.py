@@ -176,9 +176,14 @@ def resolve(m: dict) -> dict:
 
     elif kind == "TEAM":             # 키가 같은 팀 여러 개 → 발령 시작 연도가 사용 연도 안인 것만
         year = int(ctx["start"][:4]) if ctx.get("start") else None
-        hit = {t for t in exact if year and record(kind, t)["from_year"] <= year <= (record(kind, t)["to_year"] or 9999)}
+        valid = lambda t: bool(year) and record(kind, t)["from_year"] <= year <= (record(kind, t)["to_year"] or 9999)
+        hit = {t for t in exact if valid(t)}
         if len(hit) == 1:
             return _done(hit, "키+사용 연도 일치")
+        # 정책: 조직 단위가 빠진 이름은 후보가 하나면 그 팀 (단위·`제N` 빼고 같고, 발령 연도에 쓰인 팀이 하나)
+        hit = {t for t in team_bases().get(team_base(key), ()) if valid(t)}
+        if not exact and len(hit) == 1:
+            return _done(hit, "조직 단위 뺀 이름+사용 연도 일치")
 
     elif kind == "MEMBER_SKILL":     # 같은 이름이 두 분류에 → 같은 행 분류로
         cat = make_key(ctx.get("category") or "")
@@ -196,6 +201,21 @@ def resolve(m: dict) -> dict:
 
     candidates = idx.search(key, allowed) or (idx.search(key) if allowed is not None else [])
     return {"decision": None, "rule": None, "candidates": candidates}
+
+
+TEAM_UNIT = r"(팀|그룹|담당|unit)$"      # 표준 팀 이름 끝말 (Unit은 make_key로 소문자)
+
+
+def team_base(key: str) -> str:
+    return re.sub(TEAM_UNIT, "", re.sub(r"제(?=\d)", "", key))
+
+
+@functools.lru_cache(maxsize=None)
+def team_bases() -> dict[str, frozenset[str]]:
+    out = collections.defaultdict(set)
+    for t in _standard()["team"]:
+        out[team_base(make_key(t["name"]))].add(t["id"])
+    return {k: frozenset(v) for k, v in out.items()}
 
 
 def year_conflict(m: dict) -> bool:
