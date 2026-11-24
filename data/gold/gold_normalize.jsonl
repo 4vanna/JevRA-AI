@@ -74,7 +74,7 @@
 {"mention_id": "V001:60:skills:0", "file_id": "V001", "line": 60, "field": "skills", "raw": "JUYPTERLAB", "gold": "S186", "rules": ["SK-CASE", "SK-TYPO"], "level": "hard"}
 {"mention_id": "V001:60:skills:1", "file_id": "V001", "line": 60, "field": "skills", "raw": "Apache Kafka", "gold": "S443", "rules": [], "level": null}
 {"mention_id": "V001:60:domain:0", "file_id": "V001", "line": 60, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
-{"mention_id": "V001:61:project:0", "file_id": "V001", "line": 61, "field": "project", "raw": "한국토지주택공사 2022년 공공 데이터 연계 실적 정산 전환 2차 구축", "gold": "P2367", "rules": [], "level": null}
+{"mention_id": "V001:61:project:0", "file_id": "V001", "line": 61, "field": "project", "raw": "한국토지주택공사 2022년 공공 데이터 연계 실적 정산 전환 2차 구축", "gold": "HR_REVIEW:UNDECIDABLE", "rules": [], "level": null}
 {"mention_id": "V001:61:client:0", "file_id": "V001", "line": 61, "field": "client", "raw": "한국토지주택 공사", "gold": "C19", "rules": ["CL-SPACE"], "level": "easy"}
 {"mention_id": "V001:61:role:0", "file_id": "V001", "line": 61, "field": "role", "raw": "보안 엔지니어 역할", "gold": "R18", "rules": ["RL-SUFFIX"], "level": "easy"}
 {"mention_id": "V001:61:skills:0", "file_id": "V001", "line": 61, "field": "skills", "raw": "git", "gold": "S299", "rules": ["SK-CASE"], "level": "easy"}
@@ -33354,7 +33354,7 @@
 {"mention_id": "V156:143:member_skill:0", "file_id": "V156", "line": 143, "field": "member_skill", "raw": "jquery", "gold": "MS157", "rules": ["MK-CASE"], "level": "easy"}
 {"mention_id": "V156:144:member_skill:0", "file_id": "V156", "line": 144, "field": "member_skill", "raw": "helm", "gold": "MS024", "rules": ["MK-CASE"], "level": "easy"}
 {"mention_id": "V156:145:member_skill:0", "file_id": "V156", "line": 145, "field": "member_skill", "raw": "application/was 장애 원인 분석 및 이슈 해결", "gold": "MS072", "rules": ["MK-CASE"], "level": "easy"}
-{"mention_id": "V157:47:project:0", "file_id": "V157", "line": 47, "field": "project", "raw": "KORAIL 2024년 실적 정산 데이터 전환 2차 구축", "gold": "P2357", "rules": ["PJ-CLIENT-ABBR"], "level": "easy"}
+{"mention_id": "V157:47:project:0", "file_id": "V157", "line": 47, "field": "project", "raw": "KORAIL 2024년 실적 정산 데이터 전환 2차 구축", "gold": "HR_REVIEW:UNDECIDABLE", "rules": ["PJ-CLIENT-ABBR"], "level": "easy"}
 {"mention_id": "V157:47:client:0", "file_id": "V157", "line": 47, "field": "client", "raw": "한국철도공사", "gold": "C18", "rules": [], "level": null}
 {"mention_id": "V157:47:role:0", "file_id": "V157", "line": 47, "field": "role", "raw": "Technical Architect 역할", "gold": "R07", "rules": ["RL-ENGLISH", "RL-SUFFIX"], "level": "medium"}
 {"mention_id": "V157:47:skills:0", "file_id": "V157", "line": 47, "field": "skills", "raw": "리액트", "gold": "S033", "rules": ["SK-LANG"], "level": "medium"}

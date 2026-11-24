@@ -1032,7 +1032,8 @@ class Writer:
     def _visible_gold(self, part: Participation, cells: dict, golds: dict) -> None:
         """정답은 원문에 보이는 정보로만 정한다 (숨은 사실로 판단 불가를 만들지 않는다).
         - 연도·사업 유형·고객사를 뺀 프로젝트명: 같은 이름 후보 중 같은 행 고객사·수행 기간이 맞는 것이 하나면 그 프로젝트
-        - 다른 계열사를 적은 고객사 칸(ROW-CLIENT-MISMATCH): 프로젝트명에 실제 고객사가 보일 때만 판단 불가"""
+        - 다른 계열사를 적은 고객사 칸(ROW-CLIENT-MISMATCH): 프로젝트명에 실제 고객사가 보일 때만 판단 불가
+        - 이름 속 연도가 수행 기간과 2년 이상 차이: 판단 불가 (1년 차이는 허용)"""
         project = part.project
         written = {g for _, g, _ in golds["client"] if g in self.idx["client"]}
         p_end = (part.end or BASE_DATE).strftime("%Y-%m")
@@ -1047,6 +1048,11 @@ class Writer:
                     and part.start.strftime("%Y-%m") <= (self.idx["project"][q]["end_date"] or "9999-12")]
             if fits == [project["id"]]:
                 golds["project"][i] = (raw, project["id"], rules)
+        for i, (raw, gold, rules) in enumerate(golds["project"]):     # 정책: 이름 속 연도가 수행 기간과 2년 이상 차이 → 판단 불가
+            year = preprocess_project(raw)["year"]
+            hi = (part.end or BASE_DATE).year
+            if gold in self.idx["project"] and year and not part.start.year - 1 <= year <= hi + 1:
+                golds["project"][i] = (raw, "HR_REVIEW:UNDECIDABLE", rules)
         shown = make_key(cells["project"] or "")
         final = self.idx["client"].get(self.v.final_client.get(project["id"]))
         for i, (raw, gold, rules) in enumerate(golds["client"]):
