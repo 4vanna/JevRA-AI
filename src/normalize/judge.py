@@ -18,6 +18,7 @@ import functools
 import hashlib
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -25,7 +26,7 @@ import urllib.request
 import yaml
 
 import alias
-from candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve
+from candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve, year_conflict
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 MAX_OPTIONS = 255
@@ -160,6 +161,9 @@ def kind_question(m: dict) -> dict:
 # #44 결과: 업무 표기(인프라 구축, SW 납품)를 EXCLUDED 대신 HR로 보내던 50건 해결. 기준 없이 쓰면 틀린 EXCLUDED 400건+
 T1_SPLIT = True
 T1_MIN = 0.8
+# T1이 "기술 아님"이어도 바로 EXCLUDED 하지 않고 2차(보기에 EXCLUDED 포함)로 한 번 더 묻는다.
+# 2차도 특정 기술을 못 고르면(EXCLUDED·NEW·판단 불가) EXCLUDED, 특정 기술을 고르면 엇갈림 → HR. EXCLUDED는 사람이 안 봐서 틀리면 기술이 사라진다 (NugGet·Motkito)
+T1_SECOND_OPINION = True
 
 
 def t1_question(m: dict) -> dict:
@@ -181,8 +185,12 @@ def item_question(m: dict, candidate_ids: list[str]) -> dict:
 RETRY_HTTP = (429, 500, 502, 503, 504)     # 제한 초과·서버 오류만 재시도 (400 안전 필터 등은 바로 실패)
 
 
-def call(state: str, questions: dict, retries: int = 4) -> dict:
+CALLS = collections.Counter()      # 호출 종류별 횟수 (캐시 포함, 평가 집계용)
+
+
+def call(state: str, questions: dict, retries: int = 4, kind: str = "1차") -> dict:
     """default → 실패하면 fallback. 응답에 실제로 쓴 모델 키("model")를 붙인다. 둘 다 실패하면 JevError."""
+    CALLS[kind] += 1
     names = [models()["default"]] + ([models()["fallback"]] if models().get("fallback") else [])
     for name in names:
         try:
@@ -225,11 +233,11 @@ def _post(name: str, payload: dict, retries: int) -> dict:
                 time.sleep(2 ** attempt)
                 continue
             raise JevError(f"{name} HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from e
-        except (urllib.error.URLError, TimeoutError) as e:      # 연결 실패·타임아웃
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:   # 연결 실패·타임아웃·빈 응답
             if attempt < retries:
                 time.sleep(2 ** attempt)
                 continue
-            raise JevError(f"{name} 연결 실패: {e}") from e
+            raise JevError(f"{name} 연결 실패·응답 오류: {e}") from e
     u = resp.get("usage", {})
     if "total_input_tokens" in u:                                # Gemini Decision → Jev 키로 통일
         resp["usage"] = {"input_tokens": u["total_input_tokens"], "output_tokens": u.get("total_output_tokens", 0)}
@@ -270,6 +278,15 @@ def _client_conflict(results: list[dict], mentions: list[dict]):
             r.update(decision="HR_REVIEW:UNDECIDABLE", reason=f"프로젝트명 고객사와 다름 → HR 검토 ({r['reason']})")
 
 
+def _year_conflict(results: list[dict], mentions: list[dict]):
+    """이름 속 연도가 수행 기간과 2년 이상 차이나는데 모델이 프로젝트를 고르면 HR_REVIEW:UNDECIDABLE (정책: 동일성 근거 충돌)."""
+    ms = {m["mention_id"]: m for m in mentions if m["type"] == "PROJECT"}
+    for r in results:
+        m = ms.get(r["mention_id"])
+        if m and r["by"] != "rule" and r["decision"] not in LABELS and year_conflict(m):
+            r.update(decision="HR_REVIEW:UNDECIDABLE", reason=f"이름 속 연도 {m['attrs']['year']}가 수행 기간과 2년 이상 차이 → HR 검토 ({r['reason']})")
+
+
 NEIGHBOR_MAX = 5
 
 
@@ -303,13 +320,46 @@ def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bo
     return results, usage
 
 
+# 같은 실행 안에서 Jev 답 재사용 (문맥이 판정에 안 쓰이는 유형: 개발용 200건에서 같은 표기는 행이 달라도 같은 ID).
+# 정답이 아니라 모델이 방금 낸 답을 다시 쓴다. 고객사·팀·프로젝트·스킬셋·보유기술은 같은 행 문맥에 따라 답이 달라 제외
+# #70 비교: 호출 10,199 → 5,793, 위험 오류 4 → 2. 먼저 끝난 행의 답을 쓰므로 실행마다 결과가 조금 다를 수 있다
+# ponytail: 프로세스 전역 dict. 오래 도는 서버에서는 표준 목록이 바뀌면 비워야 한다 (_reused.clear())
+REUSE = True
+REUSE_TYPES = ("SKILL", "ROLE", "JOB", "JOB_GRADE", "DOMAIN", "CERT_NAME")
+_reused: dict[tuple[str, str], dict] = {}
+_reuse_lock = threading.Lock()
+
+
+def _reuse_key(m: dict) -> tuple[str, str] | None:
+    return (m["type"], m["key"]) if REUSE and m["type"] in REUSE_TYPES else None
+
+
 def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tuple[list[dict], dict]:
+    results, usage = _judge_calls(mentions, near, use_alias)
+    if REUSE:
+        ms = {m["mention_id"]: m for m in mentions}
+        with _reuse_lock:
+            for r in results:
+                k = _reuse_key(ms[r["mention_id"]])
+                # EXCLUDED는 사람이 안 보므로 퍼뜨리지 않는다 (틀린 EXCLUDED 하나가 같은 표기 전체로 번짐: NugGet 2 → 12건)
+                if k and r["by"] not in ("rule", "alias", "error") and r["decision"] != "EXCLUDED":
+                    _reused.setdefault(k, r)
+    return results, usage
+
+
+def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tuple[list[dict], dict]:
     usage = collections.Counter()
     results, pending, skills = [], {}, {}
     for i, m in enumerate(mentions):
         a = alias.lookup(m) if use_alias else None
         if a and a["source"] == "hr":
             results.append(_from_alias(m, a))
+            continue
+        k = _reuse_key(m)
+        if k and k in _reused:
+            prev = _reused[k]
+            results.append({**prev, "mention_id": m["mention_id"], "by": prev["by"], "reused": True,
+                            "reason": "같은 표기 재사용: " + prev["reason"]})
             continue
         r = resolve(m)
         if r["decision"] is not None:
@@ -333,22 +383,25 @@ def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tup
     if T1_SPLIT:
         questions.update({f"{q}_t1": t1_question(m) for q, (m, _) in skills.items()})
     try:
-        resp = call(state, questions)
+        resp = call(state, questions, kind="1차")
     except JevError as e:
         return results + [_failed(m, e) for m, _ in [*pending.values(), *skills.values()]], usage
     usage.update(resp.get("usage", {}))
     answers, by = resp["answers"], resp["model"]
     results += [_result(m, answers[q], by) for q, (m, _) in pending.items()]
     _client_conflict(results, mentions)
+    _year_conflict(results, mentions)
 
     # 2차: 기술 — 확률 상위 종류의 기술 + 글자 유사 후보
-    second, kinds = {}, {}
+    second, kinds, not_skill = {}, {}, {}
     for q, (m, cands) in skills.items():
         a = answers[q]
         t1 = answers.get(f"{q}_t1")
         if t1 and t1["choice"] == "NOT_SKILL" and t1["confidence"] >= T1_MIN:
-            results.append(_result(m, {**t1, "choice": "EXCLUDED"}, by))
-            continue
+            if not T1_SECOND_OPINION:
+                results.append(_result(m, {**t1, "choice": "EXCLUDED"}, by))
+                continue
+            not_skill[q] = t1                  # 바로 빼지 않고 2차에서 한 번 더 확인
         if a["choice"] in LABELS:
             results.append(_result(m, a, by))
             continue
@@ -357,9 +410,19 @@ def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tup
         second[q], kinds[q] = item_question(m, ids), a
     if second:
         try:
-            resp = call(state, second)
+            resp = call(state, second, kind="2차")
         except JevError as e:
             return results + [_failed(skills[q][0], e) for q in second], usage
         usage.update(resp.get("usage", {}))
-        results += [_result(skills[q][0], resp["answers"][q], resp["model"], kinds[q]) for q in second]
+        for q in second:
+            m, ans = skills[q][0], resp["answers"][q]
+            if q not in not_skill:
+                results.append(_result(m, ans, resp["model"], kinds[q]))
+            elif ans["choice"] in LABELS:               # 2차도 특정 기술을 못 고름 → T1대로 EXCLUDED
+                results.append(_result(m, {**not_skill[q], "choice": "EXCLUDED"}, by))
+            else:                                       # T1은 기술 아님, 2차는 특정 기술 → 엇갈림, 사람이 본다
+                r = _result(m, ans, resp["model"], kinds[q])
+                r.update(decision="HR_REVIEW:UNDECIDABLE",
+                         reason=f"T1 기술 아님 {not_skill[q]['confidence']:.2f} ↔ 2차 {r['reason']} → HR 검토")
+                results.append(r)
     return results, usage

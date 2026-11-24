@@ -11,8 +11,11 @@
 from __future__ import annotations
 
 import judge
+from candidates import OWN_CLIENT
 from judge import LABELS, JevError, _by_id, call, item_question, state_text
 
+# 재질의 끔: 개발용 200건에서 호출 1,289번(전체의 13%)으로 자동 반영 13건뿐 (#70 비교). 다른 모델에서 다시 볼 때 True
+RETRY = False
 RETRY_TOP = 3       # 재질의 보기: 1차 확률 상위 표준 ID 최대 3개 (+ 라벨)
 SUGGEST_MIN = 0.1   # HR 제안에 넣을 최소 확률 (씨쁠쁠 → C# 0.08 같은 엉뚱한 제안 방지)
 HR_LABELS = ("HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
@@ -38,7 +41,9 @@ def route(r: dict) -> str:
         return "AUTO"
     if r["by"] == "error" or r["decision"] in HR_LABELS or r["confidence"] < review:
         return "HR"
-    return "AUTO" if r["confidence"] >= auto else "RETRY"
+    if r["confidence"] >= auto:
+        return "AUTO"
+    return "RETRY" if RETRY else "HR"
 
 
 def retry(mentions: list[dict], results: list[dict], near: list[str] | None = None) -> dict[str, dict]:
@@ -46,7 +51,7 @@ def retry(mentions: list[dict], results: list[dict], near: list[str] | None = No
     by_id = {m["mention_id"]: m for m in mentions}
     questions, qmap = {}, {}
     for i, r in enumerate(results):
-        if route(r) != "RETRY":
+        if route(r) != "RETRY" or r.get("reused"):
             continue
         ids = [c for c in r["probabilities"] if c not in LABELS][:RETRY_TOP]
         if r["decision"] not in LABELS and r["decision"] not in ids:
@@ -61,7 +66,7 @@ def retry(mentions: list[dict], results: list[dict], near: list[str] | None = No
     if near:
         state += " / 같은 사람의 인접 행 프로젝트: " + "; ".join(near)
     try:
-        resp = call(state, questions)
+        resp = call(state, questions, kind="재질의")
     except JevError:
         return {}
     return {qmap[q]: a for q, a in resp["answers"].items() if q in qmap}
@@ -92,8 +97,8 @@ def output(m: dict, r: dict, again: dict | None) -> dict:
     elif status == "HR":
         hr_reason = ("ERROR" if r["by"] == "error" else
                      decision.split(":")[1] if decision in HR_LABELS else "LOW_CONFIDENCE")
-    if status == "AUTO" and decision == "EXCLUDED":
-        status = "EXCLUDED"
+    if status == "AUTO" and (decision == "EXCLUDED" or (m["type"] == "CLIENT" and decision == OWN_CLIENT)):
+        status = "EXCLUDED"                                 # Jev가 자사(C80)를 골라도 규칙과 같이 제외
 
     hr = status == "HR"
     show = hr and r["by"] != "error" and r["confidence"] >= review     # review 미만은 제안 없이
@@ -102,6 +107,7 @@ def output(m: dict, r: dict, again: dict | None) -> dict:
         "row_id": m["row_id"],
         "type": m["type"],
         "source_field": m["source_field"],
+        "fragment_index": m["fragment_index"],              # 칸 안 순번 (0부터)
         "raw": m["raw"],
         "status": status,                                   # AUTO / EXCLUDED / HR
         "standard_id": decision if status == "AUTO" else None,
@@ -110,5 +116,6 @@ def output(m: dict, r: dict, again: dict | None) -> dict:
         "suggestions": _suggestions(r["probabilities"]) if show else [],
         "confidence": round(conf, 3),
         "by": by,                                           # rule / alias / jev / jev-retry / error
+        "model_version": judge.models()["models"].get(r["by"], {}).get("model"),   # 판정한 모델 버전 (규칙·별칭·실패는 null)
         "reason": reason,
     }

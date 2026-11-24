@@ -18,7 +18,7 @@
 #         자격명은 certification ID(CE…), 보유기술은 member_skill ID(MS…)로 채점한다.
 # ID를 줄 수 없을 때만 아래 라벨을 쓴다.
 #         EXCLUDED               정규화 대상이 아님 (업무 서술, 직책 등). 사람이 볼 필요 없음
-#         HR_REVIEW:UNDECIDABLE  HR 검토: 판단 불가 (후보 2개 이상, 정보 부족, 동일성 근거 충돌, 계약 주체 ≠ 고객사)
+#         HR_REVIEW:UNDECIDABLE  HR 검토: 판단 불가 (후보 2개 이상, 정보 부족, 동일성 근거 충돌)
 #         HR_REVIEW:NEW          HR 검토: 신규 생성 (대상은 분명한데 표준 목록에 없음, 예: SQL튜너)
 #         왜 못 정했는지는 정답지에 함께 남는 규칙 ID로 구분한다
 #
@@ -162,7 +162,7 @@ project:
     prob: 0.08
     level: hard
     source: 샘플
-    gold: 같은 이름의 다른 연도 프로젝트가 있으면 HR_REVIEW:UNDECIDABLE (연도별 운영 계약은 다른 ID)
+    gold: 같은 이름의 다른 연도 프로젝트 중 같은 행 고객사·수행 기간이 맞는 것이 하나면 그 프로젝트, 아니면 HR_REVIEW:UNDECIDABLE
 
   - id: PJ-PARTIAL
     rule: 부분 표기 (핵심 단어만)
@@ -181,7 +181,7 @@ project:
     prob: 0.03
     level: hard
     source: 정책
-    gold: 같은 이름의 다른 사업 유형이 있으면 HR_REVIEW:UNDECIDABLE
+    gold: 같은 이름의 다른 사업 유형 중 같은 행 고객사·수행 기간이 맞는 것이 하나면 그 프로젝트, 아니면 HR_REVIEW:UNDECIDABLE
 
   - id: PJ-CONTRACT-WORD
     rule: 계약 단어 붙이기·빼기 (유지보수 ↔ 유지보수 용역계약, 기술지원 ↔ 기술지원용역)
@@ -561,7 +561,7 @@ team:
     prob: 0.05
     level: hard
     source: 추정
-    gold: 단위만 다른 다른 팀(…팀 ↔ …그룹 ↔ …담당)이 있으면 HR_REVIEW:UNDECIDABLE
+    gold: 발령 연도에 쓰인 팀 (단위만 다른 팀은 사용 연도가 겹치지 않는다)
 
 
 # ---------------------------------------------------------------------
@@ -664,7 +664,7 @@ row:
     prob: 0.02
     source: 과제
     when: 최종 고객이 SK그룹 계열사 (C01·C80 제외)
-    gold: HR_REVIEW:UNDECIDABLE
+    gold: C01 (고객사 칸에 SK만 있으면 SK가 고객사)
 
   - id: ROW-MULTI-CLIENT
     rule: 최종 고객 + 계약 주체를 'A / B'로 기입 (에스케이텔레콤 / SK(주)). ROW-CONTRACT가 안 걸린 경우만
@@ -677,7 +677,7 @@ row:
     rule: 프로젝트명 약칭과 고객사 칸이 다른 계열사
     prob: 0.02
     source: 샘플
-    gold: HR_REVIEW:UNDECIDABLE
+    gold: 프로젝트명에 실제 고객사가 보이면 HR_REVIEW:UNDECIDABLE, 안 보이면(빈칸·고객사 없는 이름) 적힌 고객사
 
   - id: ROW-YEAR-CONFLICT
     rule: 이름 속 연도가 수행 기간에 아예 포함되지 않음

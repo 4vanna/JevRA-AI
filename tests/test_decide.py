@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
 sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
 import decide  # noqa: E402
 
-M = {"mention_id": "V1:10:client:0", "row_id": "V1:10", "type": "CLIENT", "source_field": "client", "raw": "SKT"}
+M = {"mention_id": "V1:10:client:0", "row_id": "V1:10", "type": "CLIENT", "source_field": "client", "fragment_index": 0, "raw": "SKT"}
 
 
 def res(decision, conf, by="jev", probs=None):
@@ -22,6 +22,8 @@ def res(decision, conf, by="jev", probs=None):
 class DecideTest(unittest.TestCase):
     def setUp(self):
         decide.thresholds = lambda: (0.8, 0.5)
+        self.addCleanup(setattr, decide, "RETRY", decide.RETRY)
+        decide.RETRY = True                 # 재질의 분기까지 확인 (기본은 끔)
 
     def test_route(self):
         self.assertEqual(decide.route(res("C02", 1.0, by="rule")), "AUTO")
@@ -35,6 +37,8 @@ class DecideTest(unittest.TestCase):
         o = decide.output(M, res("C02", 0.9), None)
         self.assertEqual((o["status"], o["standard_id"], o["hr_reason"]), ("AUTO", "C02", None))
         self.assertEqual(decide.output(M, res("EXCLUDED", 0.9), None)["status"], "EXCLUDED")
+        o = decide.output(M, res("C80", 0.95), None)                     # Jev가 자사를 골라도 제외
+        self.assertEqual((o["status"], o["standard_id"], o["model_version"]), ("EXCLUDED", None, "jev-1.13.0"))
         # 재질의로 기준값을 넘으면 자동 반영, 못 넘으면 HR + 1순위 제안
         r = res("C02", 0.6, probs={"C02": 0.6, "C03": 0.3})
         o = decide.output(M, r, {"choice": "C02", "confidence": 0.85})

@@ -14491,113 +14491,6 @@ project:
   is_internal: false
   skill_ids: [S001, S003, S025, S026, S030, S031, S033, S070, S071, S073, S078, S104, S121, S270, S282, S299, S303, S314,
     S318, S321, S336, S347, S375, S377, S380, S394, S399, S411, S424, S433, S435, S444]
-- id: P1291
-  name: SK텔레콤 개발자 통합 플랫폼 전환 구축
-  program_key: C02_PG12
-  business_type: 구축
-  stage:
-  project_year: 2024
-  start_date: 2024-03
-  end_date: 2024-10
-  is_internal: false
-  skill_ids: [S161, S270, S282, S290, S299, S303, S314, S331, S336, S352, S355, S362, S378, S410, S411]
-- id: P1292
-  name: SK텔레콤 통합 IT 서비스 관리 전환 구축
-  program_key: C02_PG13
-  business_type: 구축
-  stage:
-  project_year: 2025
-  start_date: 2025-03
-  end_date: 2025-10
-  is_internal: false
-  skill_ids: [S001, S003, S025, S030, S031, S034, S070, S071, S073, S078, S105, S270, S299, S303, S318, S321, S336, S347,
-    S375, S377, S382, S394, S411, S424, S433, S435]
-- id: P1293
-  name: SK텔레콤 지식 검색 AI 플랫폼 전환 구축
-  program_key: C02_PG14
-  business_type: 구축
-  stage:
-  project_year: 2023
-  start_date: 2023-03
-  end_date: 2023-10
-  is_internal: false
-  skill_ids: [S002, S025, S093, S105, S179, S180, S186, S187, S190, S195, S270, S282, S299, S303, S314, S324, S336, S378,
-    S392, S399, S410, S411, S433, S444]
-- id: P1294
-  name: SK텔레콤 클라우드 자원 관리 전환 구축
-  program_key: C02_PG15
-  business_type: 구축
-  stage:
-  project_year: 2024
-  start_date: 2024-03
-  end_date: 2024-10
-  is_internal: false
-  skill_ids: [S161, S270, S282, S284, S285, S287, S299, S303, S310, S314, S331, S336, S352, S355, S363, S378, S410, S411]
-- id: P1295
-  name: SK텔레콤 프로젝트 원가 관리 전환 구축
-  program_key: C02_PG16
-  business_type: 구축
-  stage:
-  project_year: 2025
-  start_date: 2025-03
-  end_date: 2025-10
-  is_internal: false
-  skill_ids: [S001, S003, S025, S030, S031, S034, S070, S071, S073, S078, S105, S270, S299, S303, S318, S321, S336, S347,
-    S375, S377, S382, S394, S410, S411, S433, S435]
-- id: P1296
-  name: SK브로드밴드 통합 과금 플랫폼 전환 구축
-  program_key: C03_PG12
-  business_type: 구축
-  stage:
-  project_year: 2023
-  start_date: 2023-03
-  end_date: 2023-10
-  is_internal: false
-  skill_ids: [S001, S003, S025, S026, S030, S031, S033, S070, S071, S073, S078, S104, S121, S270, S282, S299, S303, S314,
-    S318, S321, S336, S347, S375, S377, S380, S394, S399, S411, S424, S433, S435, S443]
-- id: P1297
-  name: SK브로드밴드 유무선 가입자 관리 전환 구축
-  program_key: C03_PG13
-  business_type: 구축
-  stage:
-  project_year: 2024
-  start_date: 2024-03
-  end_date: 2024-10
-  is_internal: false
-  skill_ids: [S001, S003, S025, S026, S030, S031, S033, S070, S071, S073, S078, S104, S270, S299, S303, S318, S321, S336,
-    S347, S375, S377, S380, S394, S410, S411, S433, S435]
-- id: P1298
-  name: SK브로드밴드 네트워크 장애 관제 전환 구축
-  program_key: C03_PG14
-  business_type: 구축
-  stage:
-  project_year: 2025
-  start_date: 2025-03
-  end_date: 2025-10
-  is_internal: false
-  skill_ids: [S161, S270, S282, S284, S285, S287, S299, S303, S310, S314, S331, S336, S352, S355, S363, S378, S410, S411]
-- id: P1299
-  name: SK브로드밴드 고객 상담 AI 플랫폼 전환 구축
-  program_key: C03_PG15
-  business_type: 구축
-  stage:
-  project_year: 2023
-  start_date: 2023-03
-  end_date: 2023-10
-  is_internal: false
-  skill_ids: [S002, S025, S093, S105, S179, S180, S186, S187, S190, S195, S215, S270, S282, S299, S303, S324, S336, S378,
-    S392, S410, S411, S433]
-- id: P1300
-  name: SK브로드밴드 서비스 품질 데이터 허브 전환 구축
-  program_key: C03_PG16
-  business_type: 구축
-  stage:
-  project_year: 2024
-  start_date: 2024-03
-  end_date: 2024-10
-  is_internal: false
-  skill_ids: [S002, S025, S092, S105, S146, S147, S155, S156, S157, S172, S180, S186, S270, S282, S299, S303, S314, S324,
-    S336, S378, S392, S399, S411, S424, S433, S443, S484]
 - id: P1301
   name: 건강보험심사평가원 2022년 실적 정산 데이터 전환 구축
   program_key: C16_PG07
@@ -30106,26 +29999,6 @@ project_domain:
   domain_id: D04
 - project_id: P1290
   domain_id: D04
-- project_id: P1291
-  domain_id: D03
-- project_id: P1292
-  domain_id: D03
-- project_id: P1293
-  domain_id: D03
-- project_id: P1294
-  domain_id: D03
-- project_id: P1295
-  domain_id: D03
-- project_id: P1296
-  domain_id: D01
-- project_id: P1297
-  domain_id: D01
-- project_id: P1298
-  domain_id: D01
-- project_id: P1299
-  domain_id: D01
-- project_id: P1300
-  domain_id: D01
 - project_id: P1301
   domain_id: D06
 - project_id: P1302
@@ -35247,26 +35120,6 @@ project_client:
   client_id: C01
 - project_id: P1290
   client_id: C01
-- project_id: P1291
-  client_id: C02
-- project_id: P1292
-  client_id: C02
-- project_id: P1293
-  client_id: C02
-- project_id: P1294
-  client_id: C02
-- project_id: P1295
-  client_id: C02
-- project_id: P1296
-  client_id: C03
-- project_id: P1297
-  client_id: C03
-- project_id: P1298
-  client_id: C03
-- project_id: P1299
-  client_id: C03
-- project_id: P1300
-  client_id: C03
 - project_id: P1301
   client_id: C16
 - project_id: P1302
@@ -39631,7 +39484,7 @@ team:
 - id: T007
   team: 공공사업 1팀
   from_year: 2002
-  to_year: 2002
+  to_year: 2024
 - id: T008
   team: IMT팀
   from_year: 2005
@@ -39643,10 +39496,6 @@ team:
 - id: T010
   team: Platform Solution 사업팀
   from_year: 2006
-  to_year: 2007
-- id: T011
-  team: 공공 사업1팀
-  from_year: 2007
   to_year: 2007
 - id: T012
   team: 국방_SOC사업팀
@@ -39687,7 +39536,7 @@ team:
 - id: T021
   team: Architect/QA 그룹
   from_year: 2010
-  to_year: 2011
+  to_year: 2013
 - id: T022
   team: PMO팀
   from_year: 2010
@@ -39707,7 +39556,7 @@ team:
 - id: T026
   team: 전문 Infra그룹
   from_year: 2010
-  to_year: 2010
+  to_year: 2012
 - id: T027
   team: 통신서비스그룹
   from_year: 2010
@@ -39720,20 +39569,12 @@ team:
   team: SOC 사업본부
   from_year: 2011
   to_year: 2012
-- id: T030
-  team: 서비스/제조 사업 1담당
-  from_year: 2011
-  to_year: 2012
 - id: T031
   team: 서비스/제조 사업 담당
   from_year: 2011
   to_year: 2011
 - id: T032
   team: 서비스/제조 사업본부
-  from_year: 2011
-  to_year: 2012
-- id: T033
-  team: 전문 Infra 그룹
   from_year: 2011
   to_year: 2012
 - id: T034
@@ -39747,10 +39588,6 @@ team:
 - id: T036
   team: 텔레콤 Solution 사업담당
   from_year: 2011
-  to_year: 2012
-- id: T037
-  team: Architect/QA그룹
-  from_year: 2012
   to_year: 2013
 - id: T038
   team: SOC사업1담당
@@ -39760,10 +39597,6 @@ team:
   team: Smart교통사업담당
   from_year: 2012
   to_year: 2012
-- id: T040
-  team: 텔레콤솔루션사업담당
-  from_year: 2012
-  to_year: 2013
 - id: T041
   team: 텔레콤인프라담당
   from_year: 2012
@@ -39774,22 +39607,6 @@ team:
   to_year: 2014
 - id: T043
   team: Smart교통사업팀
-  from_year: 2013
-  to_year: 2013
-- id: T044
-  team: 서비스/제조사업1팀
-  from_year: 2013
-  to_year: 2014
-- id: T045
-  team: 서비스/제조사업2팀
-  from_year: 2013
-  to_year: 2014
-- id: T046
-  team: 텔레콤솔루션사업팀
-  from_year: 2013
-  to_year: 2013
-- id: T047
-  team: 텔레콤인프라팀
   from_year: 2013
   to_year: 2013
 - id: T048
@@ -39922,10 +39739,6 @@ team:
   to_year: 2020
 - id: T080
   team: Marketing & Offering Unit
-  from_year: 2018
-  to_year: 2018
-- id: T081
-  team: 네트워크사업Unit
   from_year: 2018
   to_year: 2018
 - id: T082
@@ -40180,10 +39993,6 @@ team:
   team: UX개발팀
   from_year: 2019
   to_year:
-- id: T145
-  team: 공공사업1팀
-  from_year: 2019
-  to_year: 2024
 - id: T146
   team: 공공사업2팀
   from_year: 2019

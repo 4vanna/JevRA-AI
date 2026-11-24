@@ -24,7 +24,7 @@ OWN_CLIENT = "C80"          # SK AX (자사)
 TOP_N = 10
 # 목록이 이보다 작으면 전체를 후보로 넘긴다 (직무등급 5·직무 8·도메인 10·역할 23·스킬셋 25·고객사 80·자격 103·보유기술 162).
 # 한영·약어 표기(파이썬 → Python, HRDK → 한국산업인력공단)는 글자 유사도로 못 찾아서 Jev가 전체에서 고르게 한다.
-# ponytail: 팀(214)·기술(530)·프로젝트(2,570)는 상위 N개만, 질문 길이가 문제되면 기준을 낮춘다
+# ponytail: 팀(209)·기술(530)·프로젝트(2,560)는 상위 N개만, 질문 길이가 문제되면 기준을 낮춘다
 FULL_LIST_MAX = 170
 
 # 유형별 키 함수 (mention.key와 같은 방식이어야 완전 일치를 볼 수 있다)
@@ -176,9 +176,14 @@ def resolve(m: dict) -> dict:
 
     elif kind == "TEAM":             # 키가 같은 팀 여러 개 → 발령 시작 연도가 사용 연도 안인 것만
         year = int(ctx["start"][:4]) if ctx.get("start") else None
-        hit = {t for t in exact if year and record(kind, t)["from_year"] <= year <= (record(kind, t)["to_year"] or 9999)}
+        valid = lambda t: bool(year) and record(kind, t)["from_year"] <= year <= (record(kind, t)["to_year"] or 9999)
+        hit = {t for t in exact if valid(t)}
         if len(hit) == 1:
             return _done(hit, "키+사용 연도 일치")
+        # 정책: 조직 단위가 빠진 이름은 후보가 하나면 그 팀 (단위·`제N` 빼고 같고, 발령 연도에 쓰인 팀이 하나)
+        hit = {t for t in team_bases().get(team_base(key), ()) if valid(t)}
+        if not exact and len(hit) == 1:
+            return _done(hit, "조직 단위 뺀 이름+사용 연도 일치")
 
     elif kind == "MEMBER_SKILL":     # 같은 이름이 두 분류에 → 같은 행 분류로
         cat = make_key(ctx.get("category") or "")
@@ -198,16 +203,30 @@ def resolve(m: dict) -> dict:
     return {"decision": None, "rule": None, "candidates": candidates}
 
 
+TEAM_UNIT = r"(팀|그룹|담당|unit)$"      # 표준 팀 이름 끝말 (Unit은 make_key로 소문자)
+
+
+def team_base(key: str) -> str:
+    return re.sub(TEAM_UNIT, "", re.sub(r"제(?=\d)", "", key))
+
+
+@functools.lru_cache(maxsize=None)
+def team_bases() -> dict[str, frozenset[str]]:
+    out = collections.defaultdict(set)
+    for t in _standard()["team"]:
+        out[team_base(make_key(t["name"]))].add(t["id"])
+    return {k: frozenset(v) for k, v in out.items()}
+
+
 def year_conflict(m: dict) -> bool:
-    """이름 속 연도가 수행 기간에 없음 → 규칙으로 확정하지 않는다 (정책: 동일성 근거 충돌).
-    실적·정산 사업은 기간 1년 전 연도도 허용."""
+    """이름 속 연도가 수행 기간과 2년 이상 차이남 (1년 차이는 허용) → 동일성 근거 충돌.
+    규칙으로 확정하지 않고, Jev가 프로젝트를 골라도 HR 판단 불가로 보낸다 (judge._year_conflict).
+    개발용 200건: 2년 이상 차이 25건 중 23건이 정답 판단 불가, 2건은 2년 늦은 실적·정산 사업 (HR로 가도 안전)."""
     year, start, end = m["attrs"].get("year"), m["context"].get("start"), m["context"].get("end")
     if not year or not start:
         return False
     lo, hi = int(start[:4]), int((end or start)[:4]) if not m["context"].get("ongoing") else 9999
-    if re.search(r"실적|정산", m["raw"]):
-        lo -= 1
-    return not lo <= year <= hi
+    return not lo - 1 <= year <= hi + 1
 
 
 def _done(ids: set[str], rule: str) -> dict:
