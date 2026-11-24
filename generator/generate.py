@@ -3,9 +3,8 @@
 재생성 (저장소 루트에서, LLM 키는 .env의 GENERATOR_LLM_API_KEY):
     python generator/generate.py --count 200 --llm-typo --out data/generated --gold data/gold/gold_normalize.jsonl
 
-시험용 (다른 seed·ID 접두어 T·비공개 별칭·LLM 오타 추가, 개발용 정답지에 없던 표기는 unseen: true):
+시험용 (다른 seed·ID 접두어 T·LLM 오타 추가, 개발용 정답지에 없던 표기는 unseen: true):
     python generator/generate.py --count 100 --seed 20261117 --prefix T --llm-typo \
-        --seeds generator/variant_seeds.yml generator/private/variant_seeds_test.yml \
         --out data/test/profiles --gold data/test/gold_test.jsonl --known-gold data/gold/gold_normalize.jsonl
 
 - 난수는 variant_rules.yml의 meta.seed로 고정한다 (--seed로 바꿈). 입력 파일과 --count가 같으면 결과도 같다.
