@@ -42,7 +42,9 @@ def main():
     judge.REUSE = not args.no_reuse
 
     with open(args.gold, encoding="utf-8") as f:
-        gold = {g["mention_id"]: g["gold"] for g in map(json.loads, f) if g["mention_id"]}
+        records = [g for g in map(json.loads, f) if g["mention_id"]]
+    gold = {g["mention_id"]: g["gold"] for g in records}
+    unseen = {g["mention_id"] for g in records if g.get("unseen")}      # 시험용 정답지에만 있음
     paths = sorted(glob.glob(args.profiles))[: args.limit]
 
     def one(path):
@@ -81,6 +83,16 @@ def main():
     sug = [o for o in hr if o["suggestions"] and gold[o["mention_id"]] not in decide.HR_LABELS]
     print(f"HR 중 제안 있음 {sum(bool(o['suggestions']) for o in hr)}건, 1순위 제안 정답 {pct(sum(o['suggestions'][0]['standard_id'] == gold[o['mention_id']] for o in sug), len(sug))}")
     print("Jev 호출 수 (캐시 포함):", dict(judge.CALLS), "합계", sum(judge.CALLS.values()))
+    if unseen:                                              # 처음 보는 표기 vs 본 적 있는 표기
+        for name, part in (("처음 보는 표기", [o for o in out if o["mention_id"] in unseen]),
+                           ("본 적 있는 표기", [o for o in out if o["mention_id"] not in unseen])):
+            a = [o for o in part if o["status"] in ("AUTO", "EXCLUDED")]
+            print(f"{name} {len(part)}건: 자동 {pct(len(a), len(part))}, 정밀도 {pct(sum(map(ok, a)), len(a))}, "
+                  f"위험 오류 {sum(not ok(o) for o in a)}건, HR {pct(sum(o['status'] == 'HR' for o in part), len(part))}")
+    by_type = collections.defaultdict(list)
+    for o in out:
+        by_type[o["type"]].append(o)
+    print("유형별 HR:", ", ".join(f"{t} {pct(sum(o['status'] == 'HR' for o in v), len(v)).strip()}" for t, v in sorted(by_type.items())))
     for o in bad[:15]:
         print("   위험", (o["type"], o["raw"], o["status"], o["standard_id"], gold[o["mention_id"]], o["confidence"], o["by"]))
 

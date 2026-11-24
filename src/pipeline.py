@@ -76,12 +76,18 @@ def judge(s: State) -> State:
     return {"results": {r: res for r, (res, _) in zip(rids, done)}, "usage": dict(usage)}
 
 
+def _kinds(s: State) -> dict:
+    return {m["mention_id"]: m["type"] for ms in s["rows"].values() for m in ms}
+
+
 def has_retry(s: State) -> str:
-    return "retry" if any(decide.route(r) == "RETRY" for rs in s["results"].values() for r in rs) else "output"
+    k = _kinds(s)
+    return "retry" if any(decide.route(r, k[r["mention_id"]]) == "RETRY" for rs in s["results"].values() for r in rs) else "output"
 
 
 def retry(s: State) -> State:
-    rids = [r for r, rs in s["results"].items() if any(decide.route(x) == "RETRY" for x in rs)]
+    k = _kinds(s)
+    rids = [r for r, rs in s["results"].items() if any(decide.route(x, k[x["mention_id"]]) == "RETRY" for x in rs)]
     again = {}
     for a in _map(lambda r: decide.retry(s["rows"][r], s["results"][r], s["near"][r]), rids):
         again.update(a)
