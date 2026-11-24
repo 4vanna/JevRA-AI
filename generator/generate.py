@@ -20,6 +20,7 @@ import argparse
 import calendar
 import collections
 import concurrent.futures
+import dataclasses
 import hashlib
 import json
 import math
@@ -1028,6 +1029,32 @@ class Writer:
         return ""
 
     # 프로젝트 행 칸 ------------------------------------------------------
+    def _visible_gold(self, part: Participation, cells: dict, golds: dict) -> None:
+        """정답은 원문에 보이는 정보로만 정한다 (숨은 사실로 판단 불가를 만들지 않는다).
+        - 연도·사업 유형·고객사를 뺀 프로젝트명: 같은 이름 후보 중 같은 행 고객사·수행 기간이 맞는 것이 하나면 그 프로젝트
+        - 다른 계열사를 적은 고객사 칸(ROW-CLIENT-MISMATCH): 프로젝트명에 실제 고객사가 보일 때만 판단 불가"""
+        project = part.project
+        written = {g for _, g, _ in golds["client"] if g in self.idx["client"]}
+        p_end = (part.end or BASE_DATE).strftime("%Y-%m")
+        for i, (raw, gold, rules) in enumerate(golds["project"]):
+            if gold != "HR_REVIEW:UNDECIDABLE" or "ROW-YEAR-CONFLICT" in rules:
+                continue
+            same = set().union(*(ids for keys in self.v.project_keys.values() for ids in keys.values() if project["id"] in ids))
+            fits = [q for q in same
+                    if (not written or self.v.final_client.get(q) in written)
+                    and q in self.idx["project"]
+                    and self.idx["project"][q]["start_date"] <= p_end
+                    and part.start.strftime("%Y-%m") <= (self.idx["project"][q]["end_date"] or "9999-12")]
+            if fits == [project["id"]]:
+                golds["project"][i] = (raw, project["id"], rules)
+        shown = make_key(cells["project"] or "")
+        final = self.idx["client"].get(self.v.final_client.get(project["id"]))
+        for i, (raw, gold, rules) in enumerate(golds["client"]):
+            if "ROW-CLIENT-MISMATCH" in rules and final and any(
+                    make_key(n) and make_key(n) in shown for n in (final["name"], final.get("english_abbreviation"),
+                                                                   re.sub(r"\s*주식회사\s*", "", final.get("legal_name") or ""))):
+                golds["client"][i] = (raw, "HR_REVIEW:UNDECIDABLE", rules)
+
     def project_cell(self, part: Participation, shared: bool) -> tuple[str, list]:
         rng = self.rng
         n_range = tuple(self.forms["project_shared" if shared else "project_solo"][k] for k in ("min", "max"))
@@ -1055,14 +1082,14 @@ class Writer:
         sk_affiliate = client.get("group_name") == "SK그룹" and client["id"] not in ("C01", "C80")
         if sk_affiliate and rng.random() < self._row_prob("ROW-CONTRACT"):
             form = self.v.pick("client", idx["client"]["C01"], crange)
-            return form.text, [(form.text, "HR_REVIEW:UNDECIDABLE", list(form.rules) + ["ROW-CONTRACT"])]
+            return form.text, [(form.text, form.gold, list(form.rules) + ["ROW-CONTRACT"])]     # 고객사 칸에 SK만 → SK가 고객사
         if sk_affiliate and rng.random() < self._row_prob("ROW-MULTI-CLIENT"):
             parts = [self.v.pick("client", c, crange) for c in (client, idx["client"]["C01"])]
             return " / ".join(p.text for p in parts), [(p.text, p.gold, list(p.rules) + ["ROW-MULTI-CLIENT"]) for p in parts]
         siblings = [c for c in idx["group"].get(client.get("group_name"), []) if c["id"] != client["id"]]
         if siblings and rng.random() < self._row_prob("ROW-CLIENT-MISMATCH"):
             form = self.v.pick("client", rng.choice(siblings), crange)
-            return form.text, [(form.text, "HR_REVIEW:UNDECIDABLE", list(form.rules) + ["ROW-CLIENT-MISMATCH"])]
+            return form.text, [(form.text, form.gold, list(form.rules) + ["ROW-CLIENT-MISMATCH"])]
         form = self.v.pick("client", client, crange)
         return form.text, [(form.text, form.gold, list(form.rules))]
 
@@ -1234,6 +1261,10 @@ class Writer:
             teams = [t for t in self.std["team"] if t["from_year"] <= s.year <= (t["to_year"] or BASE_DATE.year)]
             team = rng.choice(teams or self.std["team"])
             form = self.pick("team", team)
+            if team not in teams:                                     # 그해 쓰인 팀이 없다 (1999년 이전) → 정책: 판단 불가
+                form = dataclasses.replace(form, gold="HR_REVIEW:UNDECIDABLE")
+            elif "TM-UNIT-DROP" in form.rules:                        # 단위만 다른 팀은 사용 연도가 안 겹친다 → 발령 연도로 하나
+                form = dataclasses.replace(form, gold=team["id"])
             work = ""
             if rng.random() < ASSIGNMENT_FILLED:
                 src = rng.choices(sources, weights)[0]
@@ -1289,6 +1320,7 @@ class Writer:
                                                 "roles": [self.v.names["role"][g[1]] for g in golds["role"]
                                                           if g[1] in self.v.names["role"]]},
                                 {"text": "<br>".join(self.rng.sample(ACHIEVEMENT_FALLBACK, self.rng.randint(1, 2)))})
+                self._visible_gold(part, cells, golds)
                 start, end = self.date_cells(part)
                 line = len(self.lines) + 1
                 self.add(row([cells["project"], cells["domain"], cells["client"], cells["role"],
@@ -1600,6 +1632,7 @@ def fill_slots(text: str, trace: list[dict], slots: list[dict], use_llm: bool) -
 def build_index(std: dict) -> dict:
     idx = {
         "client": {c["id"]: c for c in std["client"]},
+        "project": {p["id"]: p for p in std["project"]},
         "skill": {s["id"]: s for s in std["skill"]},
         "domain": {d["id"]: d for d in std["domain"]},
         "job": {j["id"]: j for j in std["job"]},
