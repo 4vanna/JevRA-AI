@@ -225,11 +225,11 @@ def _post(name: str, payload: dict, retries: int) -> dict:
                 time.sleep(2 ** attempt)
                 continue
             raise JevError(f"{name} HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from e
-        except (urllib.error.URLError, TimeoutError) as e:      # 연결 실패·타임아웃
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:   # 연결 실패·타임아웃·빈 응답
             if attempt < retries:
                 time.sleep(2 ** attempt)
                 continue
-            raise JevError(f"{name} 연결 실패: {e}") from e
+            raise JevError(f"{name} 연결 실패·응답 오류: {e}") from e
     u = resp.get("usage", {})
     if "total_input_tokens" in u:                                # Gemini Decision → Jev 키로 통일
         resp["usage"] = {"input_tokens": u["total_input_tokens"], "output_tokens": u.get("total_output_tokens", 0)}
