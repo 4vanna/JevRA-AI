@@ -117,6 +117,13 @@ NO_RULE = {"decision": None, "candidates": [("R01", 0.5)]}
 
 
 class AliasTest(Base):
+
+    def test_save_uses_type_threshold(self):
+        """별칭 저장 기준 = 출력의 AUTO 기준 (프로젝트 0.7, 나머지 0.8, 미측정 모델은 저장 안 함)"""
+        p = {"mention_id": "V001:1:project:0", "type": "PROJECT", "raw": "x", "key": "x", "attrs": {}, "context": {}}
+        self.assertTrue(alias.save(p, "P0001", "jev", 0.75))
+        self.assertFalse(alias.save({**p, "type": "ROLE"}, "R01", "jev", 0.75))
+        self.assertFalse(alias.save(p, "P0001", "gemini_decision", 0.99))
     def test_reuse_without_api(self):
         with mock.patch.object(judge, "resolve", return_value=NO_RULE), \
              mock.patch("urllib.request.urlopen", return_value=ok(answer("R01", 0.95))) as urlopen:

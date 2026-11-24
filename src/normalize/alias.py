@@ -24,13 +24,6 @@ LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 
 
 @functools.lru_cache(maxsize=None)
-def min_confidence(model: str) -> float | None:
-    """모델 판정을 별칭으로 저장할 확신도 = 그 모델의 자동 확정 기준값(thresholds.auto). 미측정(None)이면 저장 안 함."""
-    with open(os.path.join(ROOT, "config", "models.yml"), encoding="utf-8") as f:
-        return yaml.safe_load(f)["models"][model]["thresholds"]["auto"]
-
-
-@functools.lru_cache(maxsize=None)
 def _ids(kind: str) -> frozenset[str]:
     return frozenset(x["id"] for x in _standard()[entity_types()[kind]["candidates"]])
 
@@ -79,8 +72,10 @@ def lookup(m: dict) -> dict | None:
 
 
 def save(m: dict, decision: str, source: str, confidence: float = 1.0) -> bool:
-    """모델 판정은 표준 ID이면서 확신도가 그 모델의 auto 기준값 이상만 저장. HR 판정은 라벨도 저장. 저장했으면 True."""
-    t = None if source == "hr" else min_confidence(source)
+    """모델 판정은 표준 ID이면서 확신도가 그 모델·유형의 자동 확정 기준값 이상만 저장 (출력의 AUTO와 같은 기준).
+    HR 판정은 라벨도 저장. 저장했으면 True."""
+    import judge                                     # judge가 alias를 불러서, 순환을 피해 여기서
+    t = None if source == "hr" else judge.auto_threshold(source, m["type"])
     if source != "hr" and (decision in LABELS or t is None or confidence < t):
         return False
     e = {"type": m["type"], "key": m["key"], "context": context_key(m), "decision": decision, "source": source,
