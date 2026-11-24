@@ -161,7 +161,7 @@ types:
     context: [start, end, ongoing]
     attrs: []
     rules:
-      # standard에 키가 같은 팀이 4묶음 있다 (공공사업 1팀 / 공공 사업1팀 / 공공사업1팀) → 사용 연도로 하나만 남으면 확정
+      # 키가 같은 팀이 생기면 사용 연도로 하나만 남을 때 확정 (현재 standard에는 키 중복 없음)
       - {when: 키가 같은 후보 중 발령 시작 연도가 사용 연도(from_year~to_year) 안인 후보가 1개, then: STANDARD_ID}
     criteria:
       - 띄어쓰기·번호 표기 차이는 같은 엔티티 (공공사업1팀 = 공공사업 1팀 = 공공사업 제1팀)
