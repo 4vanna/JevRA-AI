@@ -1,8 +1,9 @@
 """판정 후 처리: 확신도 분기(자동 반영·재질의·HR 검토) + 표준 ID 매핑 출력
 
-분기 (config/models.yml thresholds):
+분기 (config/models.yml thresholds, 판정한 모델 기준):
     규칙 판정, 또는 확신도 ≥ auto        → AUTO (표준 ID) / EXCLUDED
-    review ≤ 확신도 < auto (표준 ID·EXCLUDED) → 재질의: 상위 후보로 좁혀 한 번 더. ≥ auto면 AUTO, 아니면 HR
+        auto = 유형별 값(auto_by_type, 프로젝트 0.7)이 있으면 그 값, 없으면 auto(0.8). 미측정(None) 모델은 자동 확정 안 함
+    review ≤ 확신도 < auto → 재질의(RETRY=True일 때만, 기본 끔) 또는 HR + 1순위 제안
     확신도 < review, HR_REVIEW 라벨, 호출 실패 → HR (review 이상이면 1순위 제안 포함)
 
 출력 (mention 하나) — 형식은 docs/normalize_output.md
@@ -21,10 +22,14 @@ SUGGEST_MIN = 0.1   # HR 제안에 넣을 최소 확률 (씨쁠쁠 → C# 0.08 �
 HR_LABELS = ("HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 
 
-def thresholds(kind: str | None = None) -> tuple[float, float]:
-    """(자동 확정, 제안 표시) 기준값. 유형별 자동 기준이 있으면 그 값 (auto_by_type)."""
-    t = judge.model_config()["thresholds"]
-    return (t.get("auto_by_type") or {}).get(kind, t["auto"]), t["review"]
+def _model(r: dict) -> str:
+    return r["by"].removesuffix("-retry")
+
+
+def thresholds(kind: str | None = None, model: str | None = None) -> tuple[float | None, float]:
+    """(자동 확정, 제안 표시) 기준값. 자동은 judge.auto_threshold (모델·유형별), 제안은 그 모델 값 → 없으면 기본 모델 값."""
+    review = judge.model_config(model if model in judge.models()["models"] else None)["thresholds"].get("review")
+    return judge.auto_threshold(model, kind), review or judge.model_config()["thresholds"]["review"]
 
 
 def _name(cid: str | None) -> str | None:
@@ -35,14 +40,14 @@ def _name(cid: str | None) -> str | None:
 # 분기
 # ---------------------------------------------------------------------------
 
-def route(r: dict, kind: str | None = None) -> str:
-    """AUTO / RETRY / HR (kind = mention 유형, 유형별 기준값용)"""
-    auto, review = thresholds(kind)
+def route(r: dict) -> str:
+    """AUTO / RETRY / HR. 판정 결과의 type·by로 그 유형·모델의 기준값을 쓴다."""
+    auto, review = thresholds(r.get("type"), _model(r))
     if r["by"] == "rule":
         return "AUTO"
     if r["by"] == "error" or r["decision"] in HR_LABELS or r["confidence"] < review:
         return "HR"
-    if r["confidence"] >= auto:
+    if auto is not None and r["confidence"] >= auto:        # 기준 미측정 모델은 자동 확정 안 함
         return "AUTO"
     return "RETRY" if RETRY else "HR"
 
@@ -52,7 +57,7 @@ def retry(mentions: list[dict], results: list[dict], near: list[str] | None = No
     by_id = {m["mention_id"]: m for m in mentions}
     questions, qmap = {}, {}
     for i, r in enumerate(results):
-        if route(r, by_id[r["mention_id"]]["type"]) != "RETRY" or r.get("reused"):
+        if route(r) != "RETRY" or r.get("reused"):
             continue
         ids = [c for c in r["probabilities"] if c not in LABELS][:RETRY_TOP]
         if r["decision"] not in LABELS and r["decision"] not in ids:
@@ -84,11 +89,11 @@ def _suggestions(probs: dict) -> list[dict]:
 
 def output(m: dict, r: dict, again: dict | None) -> dict:
     """mention + 판정 결과(+ 재질의 답) → 최종 출력 한 건"""
-    auto, review = thresholds(m["type"])
-    status, decision, conf, by, reason = route(r, m["type"]), r["decision"], r["confidence"], r["by"], r["reason"]
+    auto, review = thresholds(m["type"], _model(r))
+    status, decision, conf, by, reason = route(r), r["decision"], r["confidence"], r["by"], r["reason"]
     hr_reason = None
     if status == "RETRY":
-        if again and again["choice"] not in LABELS and again["confidence"] >= auto:
+        if again and again["choice"] not in LABELS and auto is not None and again["confidence"] >= auto:
             status, decision, conf, by = "AUTO", again["choice"], again["confidence"], f"{r['by']}-retry"
             reason = f"재질의: {_name(decision)} 선택 (확률 {conf:.2f}) ← 1차 {r['reason']}"
         else:

@@ -1,4 +1,5 @@
-"""통과 테스트: 가상 프로필 전체를 파이프라인(src/pipeline.py)으로 끝까지 돌려 정답지와 대조 — 개발용 전용
+"""통과 테스트: 가상 프로필 전체를 파이프라인(src/pipeline.py)으로 끝까지 돌려 정답지와 대조
+개발용으로 고치고, 시험용(--profiles 'data/test/profiles/*.md' --gold data/test/gold_test.jsonl)은 마지막에 1회만.
 
 사용법 (저장소 루트에서):
     python eval/pipeline.py                 # 전체 200건 (Jev 응답은 캐시 사용)
@@ -44,7 +45,7 @@ def main():
     with open(args.gold, encoding="utf-8") as f:
         records = [g for g in map(json.loads, f) if g["mention_id"]]
     gold = {g["mention_id"]: g["gold"] for g in records}
-    unseen = {g["mention_id"] for g in records if g.get("unseen")}      # 시험용 정답지에만 있음
+    unseen = {g["mention_id"] for g in records if g.get("unseen") is True}   # 시험용 정답지에만 있음 (eval/judge.py와 같은 기준)
     paths = sorted(glob.glob(args.profiles))[: args.limit]
 
     def one(path):
@@ -92,7 +93,7 @@ def main():
     by_type = collections.defaultdict(list)
     for o in out:
         by_type[o["type"]].append(o)
-    print("유형별 HR:", ", ".join(f"{t} {pct(sum(o['status'] == 'HR' for o in v), len(v)).strip()}" for t, v in sorted(by_type.items())))
+    print("유형별 HR:", ", ".join(f"{t} {pct(sum(o['status'] == 'HR' for o in v), len(v))}" for t, v in sorted(by_type.items())))
     for o in bad[:15]:
         print("   위험", (o["type"], o["raw"], o["status"], o["standard_id"], gold[o["mention_id"]], o["confidence"], o["by"]))
 

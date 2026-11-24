@@ -56,6 +56,13 @@ def model_config(name: str | None = None) -> dict:
     return models()["models"][name or models()["default"]]
 
 
+def auto_threshold(model: str | None, kind: str | None = None) -> float | None:
+    """그 모델의 자동 확정 기준값. 유형별 값(auto_by_type)이 있으면 그 값, 미측정(None)이면 자동 확정·별칭 저장 안 함.
+    모델 키가 아니면(rule·alias·error) 기본 모델 기준."""
+    t = model_config(model if model in models()["models"] else None)["thresholds"]
+    return (t.get("auto_by_type") or {}).get(kind, t.get("auto"))
+
+
 @functools.lru_cache(maxsize=None)
 def api_key(model: str | None = None) -> str:
     """환경 변수 → 없으면 저장소 루트 .env에서 읽는다."""
@@ -253,12 +260,12 @@ def _result(m: dict, answer: dict, by: str, kind_answer: dict | None = None) -> 
     reason += ")"
     if kind_answer:
         reason = f"종류 {kind_answer['choice']} → " + reason
-    return {"mention_id": m["mention_id"], "decision": answer["choice"], "by": by,
+    return {"mention_id": m["mention_id"], "type": m["type"], "decision": answer["choice"], "by": by,
             "confidence": answer["confidence"], "probabilities": dict(probs), "reason": reason}
 
 
 def _failed(m: dict, e: Exception) -> dict:
-    return {"mention_id": m["mention_id"], "decision": "HR_REVIEW:UNDECIDABLE", "by": "error",
+    return {"mention_id": m["mention_id"], "type": m["type"], "decision": "HR_REVIEW:UNDECIDABLE", "by": "error",
             "confidence": 0.0, "probabilities": {}, "reason": f"판정 모델 호출 실패 → HR 검토: {str(e)[:200]}"}
 
 
@@ -303,7 +310,7 @@ def neighbors(profile_mentions: list[dict], row_id: str) -> list[str]:
 
 
 def _from_alias(m: dict, e: dict) -> dict:
-    return {"mention_id": m["mention_id"], "decision": e["decision"], "by": "alias", "confidence": e["confidence"],
+    return {"mention_id": m["mention_id"], "type": m["type"], "decision": e["decision"], "by": "alias", "confidence": e["confidence"],
             "probabilities": {}, "reason": f"별칭: {e['source']} 판정 ({e['decided_at']})"}
 
 
@@ -363,7 +370,7 @@ def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) 
             continue
         r = resolve(m)
         if r["decision"] is not None:
-            results.append({"mention_id": m["mention_id"], "decision": r["decision"], "by": "rule",
+            results.append({"mention_id": m["mention_id"], "type": m["type"], "decision": r["decision"], "by": "rule",
                             "confidence": 1.0, "probabilities": {}, "reason": f"규칙: {r['rule']}"})
         elif a:
             results.append(_from_alias(m, a))
