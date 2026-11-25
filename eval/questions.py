@@ -4,7 +4,7 @@
 사용법 (저장소 루트에서):
     python eval/questions.py              # 개발용 전체 (query·clarify·notice)
     python eval/questions.py --limit 10   # 앞 10개만
-    python eval/questions.py --method llm # 비교용: 이전 방식 (LLM 질문 해석, eval/llm_method.py)
+    python eval/questions.py --method jev # LLM 없이 Jev와 규칙만 (eval/jev_only.respond, 실험)
 
 LLM·Jev 답은 캐시를 쓴다 (out/cache/chatbot, out/cache/judge). 별칭은 끈다.
 intent는 단기 지원(short_term_support)과 투입 가능(available_staff)을 같은 것으로 본다 (지금 흐름에서 같은 검색).
@@ -26,21 +26,16 @@ sys.path.insert(0, os.path.join(ROOT, "src", "chatbot"))
 import query  # noqa: E402
 
 LLM_USED, _lock = set(), threading.Lock()
+_parse = query.parse
 
 
-def use_llm_method():
-    """--method llm: build_query를 이전 방식으로 바꾸고 LLM 호출을 센다."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import llm_method
-    parse = llm_method.parse
+def counted_parse(req, base):
+    with _lock:
+        LLM_USED.add(req["question"])
+    return _parse(req, base)
 
-    def counted(req, base):
-        with _lock:
-            LLM_USED.add(req["question"])
-        return parse(req, base)
 
-    llm_method.parse = counted
-    query.build_query = llm_method.build_query
+query.parse = counted_parse
 
 
 def pct(a, b):
@@ -91,8 +86,11 @@ def score(gold: dict, pred: dict) -> dict:
     return s
 
 
+TEMPLATE = False   # --template: LLM 말투 변형 전 틀 문장으로 (같은 정답, 다른 문장 → 개발용 문장에 맞췄는지 확인)
+
+
 def run(row: dict) -> dict:
-    req = {"question": row["question"], "askedAt": row["asked_at"], "history": row.get("history") or [],
+    req = {"question": row["template"] if TEMPLATE and row.get("template") else row["question"], "askedAt": row["asked_at"], "history": row.get("history") or [],
            "pending": row.get("pending")}
     try:
         pred = query.respond(req)
@@ -107,10 +105,15 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--examples", type=int, default=15, help="틀린 예시 개수")
-    ap.add_argument("--method", default="jev", choices=("jev", "llm"), help="조건 추출: Jev(기본) / 비교용 이전 LLM 방식")
+    ap.add_argument("--method", default="llm", choices=("llm", "jev"), help="조건 추출: LLM(기본) / LLM 없이 Jev (실험)")
+    ap.add_argument("--template", action="store_true", help="LLM 말투 변형 전 틀 문장으로 채점")
     args = ap.parse_args()
-    if args.method == "llm":
-        use_llm_method()
+    global TEMPLATE
+    TEMPLATE = args.template
+    if args.method == "jev":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import jev_only
+        query.respond = jev_only.respond
 
     rows = [json.loads(line) for line in open(os.path.join(ROOT, "data", "questions", f"{args.set}.jsonl"), encoding="utf-8")]
     rows = rows[: args.limit]
@@ -119,7 +122,7 @@ def main():
     by_id = {r["id"]: r for r in rows}
 
     os.makedirs(os.path.join(ROOT, "out", "eval"), exist_ok=True)
-    suffix = "" if args.method == "jev" else f"_{args.method}"
+    suffix = ("" if args.method == "llm" else f"_{args.method}") + ("_template" if args.template else "")
     with open(os.path.join(ROOT, "out", "eval", f"questions_{args.set}{suffix}.jsonl"), "w", encoding="utf-8") as f:
         for r in res:
             f.write(json.dumps({**r, "gold": by_id[r["id"]]["gold"]}, ensure_ascii=False) + "\n")
@@ -200,7 +203,8 @@ def main():
     print(f"\n틀린 예시 (최대 {args.examples}개)")
     for r in [r for r in ok if not r["exact"]][: args.examples]:
         row, gold, pred = by_id[r["id"]], by_id[r["id"]]["gold"], r["pred"]
-        print(f"- {r['id']} {row['scenario']} {row.get('tags') or ''}: {row['question']}")
+        shown = row["template"] if TEMPLATE and row.get("template") else row["question"]
+        print(f"- {r['id']} {row['scenario']} {row.get('tags') or ''}: {shown}")
         if gold["type"] != pred["type"]:
             print(f"    type: 정답 {gold['type']} / 예측 {pred['type']} {pred.get('reason') or pred.get('about') or ''}")
             continue
