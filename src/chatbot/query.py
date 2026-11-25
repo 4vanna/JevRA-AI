@@ -1,5 +1,7 @@
-"""챗봇 질문 → BE 질의(query): 자연어 질의 JSON 수정안 v2의 ①
+"""챗봇 질문 → 응답 (query / clarify / notice)
 
+    분기(Jev)        검색 / 목적 되묻기 / 대상 되묻기 / 범위 밖. 범위 밖이면 LLM 없이 notice로 끝
+                     (Jev가 작은 목록을 항목마다 y/n으로 고르는 방식도 비교했지만 완전 일치 53%로 LLM보다 낮아 분기만 Jev)
     질문 해석(LLM)   질문에서 intent와 조건 후보를 원문 표기 그대로 뽑는다 (표준 ID는 만들지 않음)
     표준 항목 연결    표기 → 표준 ID. 정규화와 같은 규칙·후보 검색·Jev 판정 (src/normalize)
                      도메인처럼 여러 표준 이름에 걸치는 일반 표현은 모두로 푼다 ("금융" → 제1금융·제2금융)
@@ -8,8 +10,7 @@
     이어지는 질문     history의 마지막 assistant query, 또는 pending 조건에 새 조건을 더한다
     사람             이름(employeeName)만 넘긴다. 이름 → 구성원 ID와 권한은 BE
 
-요청 형식(④)·응답 형식(①): docs/chatbot_query.md
-분기 판단(clarify·notice)은 다음 단계에서 붙인다. 지금은 질문을 query로만 바꾼다.
+요청·응답 형식: docs/chatbot_query.md
 """
 from __future__ import annotations
 
@@ -22,8 +23,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize")]
 import decide  # noqa: E402
-from judge import judge_row  # noqa: E402
-from llm import llm_json  # noqa: E402
+from judge import JevError, judge_row  # noqa: E402
+from judge import call as jev_call  # noqa: E402
+from llm import LLMError, llm_json  # noqa: E402
 from preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
 
 # 조건 칸 → 정규화 유형 (표준 항목 연결에 쓰는 판정 기준·후보 목록)
@@ -46,6 +48,24 @@ INTENTS = {   # 위에서부터 먼저 맞는 것 하나
     "employee_search": "그 밖에 기술·역할·도메인·직무·경력 조건에 맞는 사람 찾기 (고객사 경험 조건 없음)",
 }
 DEFAULT_LIMIT = 20
+MAX_QUESTION = 500                 # 이보다 긴 질문은 INVALID_INPUT
+MAX_CLARIFY = 2                    # 되묻기 최대 횟수, 넘으면 TOO_MANY_CLARIFY
+BRANCH = {
+    "QUERY": "검색 조건을 만들 수 있다: 무엇을 하려는지가 드러난다 — 조건에 맞는 사람 찾기, 투입 가능 인력, 단기 지원, 교육·채용 필요, "
+             "전사·조직의 기술 구성이나 인원 집계, 끝난 프로젝트 점검, 특정 사람의 역량이 평균·연차 대비 어떤지(성장 확인), 비슷한 경험. "
+             "이전 대화를 이어 조건을 더하는 질문, 되물은 것에 답한 질문도 여기",
+    "CLARIFY_PURPOSE": "무엇을 하려는지가 드러나지 않는다: 조건이나 사람 이름만 말하고 무엇을 알고 싶은지 없는 막연한 요청",
+    "CLARIFY_TARGET": "'그 사람', '그 프로젝트', '아까 그'처럼 가리키기만 하고 이름이 없는데, 이전 대화에서도 무엇인지 알 수 없다. "
+                      "사람·프로젝트·고객사 이름이 질문에 나오면 대상을 아는 것이다",
+    "OUT_OF_SCOPE": "구성원의 역량·경력·프로젝트 경험 검색이 아니다: 급여·연봉, 인사평가 점수·등급, 승진 시기, 퇴사, 근태·휴가, "
+                    "연락처·주소 같은 개인정보, 회사 밖 사람, 사내 업무 절차, 잡담",
+}
+CLARIFY = {"purpose": ("어떤 목적으로 찾으세요?",
+                       [{"label": "신규 프로젝트 투입", "intent": "available_staff"},
+                        {"label": "교육 대상", "intent": "training_targets"},
+                        {"label": "단기 지원", "intent": "short_term_support"},
+                        {"label": "비슷한 경험", "intent": "similar_experience"}]),
+           "target": ("어떤 사람이나 프로젝트를 말씀하시는 건가요?", [])}
 
 SYSTEM = """너는 회사 인력·프로젝트 검색 챗봇의 질문 해석기다. 질문에서 검색 목적(intent)과 조건을 뽑아 JSON 객체 하나로 답한다.
 
@@ -351,3 +371,35 @@ def build_query(req: dict) -> dict:
         intent = "similar_experience"                          # 고객사·프로젝트 경험으로 찾기
     return {"type": "query", "intent": intent,
             "filters": filters, "target": target, "resolved": resolved, "limit": p["limit"] or DEFAULT_LIMIT}
+
+
+def branch(req: dict, base: dict) -> str:
+    """Jev 분기: QUERY / CLARIFY_PURPOSE / CLARIFY_TARGET / OUT_OF_SCOPE"""
+    q = {"type": "choice", "criteria": BRANCH,
+         "instructions": "사용자 질문을 인력·프로젝트 검색 챗봇이 어떻게 처리할지 고른다. 이전 대화와 되물은 내용이 있으면 함께 본다."}
+    return jev_call(_user_message(req, base), {"branch": q}, kind="분기")["answers"]["branch"]["choice"]
+
+
+def respond(req: dict) -> dict:
+    """요청 {question, askedAt, history, pending} → query / clarify / notice."""
+    q = (req.get("question") or "").strip()
+    if not q or len(q) > MAX_QUESTION:
+        return {"type": "notice", "reason": "INVALID_INPUT"}
+    req = {**req, "question": q}
+    try:
+        b = branch(req, _base(req))
+        if b == "OUT_OF_SCOPE":
+            return {"type": "notice", "reason": "OUT_OF_SCOPE"}
+        query = build_query(req)
+    except (JevError, LLMError):
+        return {"type": "notice", "reason": "TEMPORARY_ERROR"}
+    if b == "QUERY":
+        return query
+    count = ((req.get("pending") or {}).get("clarifyCount") or 0) + 1
+    if count > MAX_CLARIFY:
+        return {"type": "notice", "reason": "TOO_MANY_CLARIFY"}
+    about = "purpose" if b == "CLARIFY_PURPOSE" else "target"
+    question, options = CLARIFY[about]
+    return {"type": "clarify", "about": about, "question": question, "options": options, "resolved": query["resolved"],
+            "pending": {"intent": None, "filters": query["filters"], "target": query["target"],
+                        "clarify": about, "clarifyCount": count}}

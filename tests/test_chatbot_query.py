@@ -1,4 +1,4 @@
-"""챗봇 질의 만들기 (LLM·Jev 없이: 둘 다 가짜로 바꿔 끼움)
+"""챗봇 응답 만들기 (LLM·Jev 없이: 둘 다 가짜로 바꿔 끼움)
 
     python -m unittest tests/test_chatbot_query.py
 """
@@ -119,6 +119,50 @@ class BuildQueryTest(unittest.TestCase):
         q = run({"intent": "training_targets", "conditions": []}, "교육 대상 찾는 거야", pending=pending)
         self.assertEqual(q["intent"], "training_targets")
         self.assertEqual(q["filters"], {"skillIds": ["S001"], "memberSkillIds": ["MS001"]})
+
+
+def respond(choice, answer, question, pending=None):
+    """Jev 분기 답을 choice로 고정하고 respond 실행. LLM을 불렀는지도 돌려준다."""
+    jev = {"answers": {"branch": {"choice": choice, "confidence": 0.9, "probabilities": {choice: 0.95}}}, "model": "jev"}
+    with mock.patch.object(Q, "jev_call", return_value=jev), \
+            mock.patch.object(Q, "llm_json", return_value=answer) as llm, mock.patch.object(Q, "link", side_effect=fake_link), \
+            mock.patch.object(Q, "member_skill_ids", return_value={"S001": ["MS001"]}):
+        out = Q.respond({"question": question, "askedAt": ASKED, "history": [], "pending": pending})
+    return out, llm.called
+
+
+class RespondTest(unittest.TestCase):
+    SKILL = {"intent": None, "conditions": [{"field": "skillIds", "text": "자바"}]}
+
+    def test_out_of_scope_without_llm(self):
+        out, llm = respond("OUT_OF_SCOPE", self.SKILL, "자바 하는 사람 연봉 얼마야?")
+        self.assertEqual(out, {"type": "notice", "reason": "OUT_OF_SCOPE"})
+        self.assertFalse(llm)                                            # 범위 밖은 LLM을 부르지 않는다
+
+    def test_invalid_input(self):
+        self.assertEqual(respond("QUERY", self.SKILL, "   ")[0], {"type": "notice", "reason": "INVALID_INPUT"})
+        self.assertEqual(respond("QUERY", self.SKILL, "가" * 501)[0]["reason"], "INVALID_INPUT")
+
+    def test_query(self):
+        out, llm = respond("QUERY", {**self.SKILL, "intent": "training_targets"}, "자바 교육 필요한 사람")
+        self.assertEqual((out["type"], out["intent"], out["filters"]["skillIds"]), ("query", "training_targets", ["S001"]))
+        self.assertTrue(llm)
+
+    def test_clarify_keeps_conditions(self):
+        out, _ = respond("CLARIFY_PURPOSE", self.SKILL, "자바 하는 사람?")
+        self.assertEqual((out["type"], out["about"]), ("clarify", "purpose"))
+        self.assertEqual(out["pending"]["filters"], {"skillIds": ["S001"], "memberSkillIds": ["MS001"]})
+        self.assertEqual(out["pending"]["clarifyCount"], 1)
+        self.assertTrue(out["options"])
+
+    def test_too_many_clarify(self):
+        pending = {"intent": None, "filters": {}, "target": {}, "clarify": "purpose", "clarifyCount": 2}
+        self.assertEqual(respond("CLARIFY_PURPOSE", self.SKILL, "글쎄", pending)[0], {"type": "notice", "reason": "TOO_MANY_CLARIFY"})
+
+    def test_temporary_error(self):
+        with mock.patch.object(Q, "jev_call", side_effect=Q.JevError("down")):
+            out = Q.respond({"question": "자바 하는 사람", "askedAt": ASKED})
+        self.assertEqual(out, {"type": "notice", "reason": "TEMPORARY_ERROR"})
 
 
 if __name__ == "__main__":
