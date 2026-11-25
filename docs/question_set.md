@@ -28,6 +28,18 @@ python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문
 
 이어지는 질문("그중에 Java 쓸 줄 아는 사람만")은 `history`에 앞 질문과 조건이 있고, 정답 조건은 앞 조건에 새 조건을 더한 것입니다.
 
+## 묶음 (tags)
+
+| 값 | 내용 | 개발용 / 시험용 |
+|---|---|---|
+| (없음) | 시나리오 기본 질문. 시나리오 8개 각각 같은 개수 | 96 / 48 |
+| `multi` | 조건이 3~4개인 질문 (예: 6월 투입 가능한 프론트엔드 개발자 중 특정 기술 + 특정 고객사 경험) | 기본 질문 안에 포함 |
+| `pending` | 되물은 뒤 사용자 답 ("5월 신규 프로젝트 투입용이야"). `pending`에 되물은 질문·조건이 실려 오고, 정답 조건은 둘을 합친 것 | 10 / 5 |
+| `follow` | 이어지는 질문 ("그중에 …만") | 14 / 6 |
+| `borderline` | 인사·인력 이야기라 범위 안처럼 보이지만 범위 밖 (연봉, 인사평가, 병가, 개인 연락처, 다른 회사 사람) | 범위 밖의 절반 |
+
+모호한 질문은 개발용 14 / 시험용 5, 범위 밖은 16 / 6개입니다. 프로젝트 표기는 채팅에 어울리지 않는 변형(사업 코드, 꼬리말, 연도가 두 번 나오는 것)을 뺍니다.
+
 ## 시나리오 (gold.intent)
 
 | 값 | 사용자 | 상황 |
@@ -48,7 +60,7 @@ python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문
 ```json
 {"id": "QD121", "role": "영업·PM", "scenario": "PM_A_AVAILABLE",
  "question": "5월에 신규 프로젝트 들어갈 수 있는 사람 있나요?", "template": "5월 신규 프로젝트에 투입 가능한 인력 있어?",
- "llm": true, "history": [], "pending": null, "asked_at": "2026-11-25",
+ "llm": true, "history": [], "pending": null, "tags": [], "asked_at": "2026-11-25",
  "gold": {"branch": "INTERPRET", "intent": "PM_A_AVAILABLE",
           "conditions": {"period": {"from": "2027-05", "to": "2027-05"}, "available": true},
           "linked": [], "clarify": null}}
@@ -59,7 +71,8 @@ python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문
 | `question` | 챗봇에 넣을 질문 (LLM이 바꾼 문장, 실패하면 `template`과 같음) |
 | `template` | 틀에 값을 채운 원래 문장 |
 | `asked_at` | 질문 시각. 상대 기간("다음 달")은 이 날짜 기준으로 정답에 풉니다 |
-| `history`, `pending` | 이전 대화, 직전에 되물은 내용 (stateless 요청과 같은 모양) |
+| `history`, `pending` | 이전 대화, 직전에 되물은 내용 `{question, clarify, conditions}` (stateless 요청과 같은 모양) |
+| `tags` | 묶음 (위 표) |
 | `gold.conditions` | 조건. 표준 ID 목록(`client` `project` `skill` `role` `domain` `job` `skillset`), 사람 이름 `member_name`, `period`, `available`, `ended`, `similar`, `top_n`, `role_history`(해본 역할) |
 | `gold.linked` | 질문 속 표기 → 표준 ID (`type`: 표준 섹션 이름 또는 `member`). 사람은 가짜 DB 테스트용 구성원 ID |
 | `gold.clarify` | `AMBIGUOUS`일 때 되물을 것 |

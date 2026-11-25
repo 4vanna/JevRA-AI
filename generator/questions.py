@@ -69,7 +69,18 @@ T = [
     ("PM_B_SIMILAR", "영업·PM", "INTERPRET", "{project}{랑} 비슷한 경험 있는 사람은?", {"similar": True}),
     ("PM_B_SIMILAR", "영업·PM", "CLEAR", "{client} {domain} 프로젝트 해본 사람 있어?", {}),
     ("PM_B_SIMILAR", "영업·PM", "CLEAR", "{client}에서 {skill} 써본 사람 찾아줘", {}),
+    # 조건이 3~4개인 틀 (질문 해석 시험용)
+    ("HR_A_DIST", "HR", "CLEAR", "{domain} 쪽 {job} 직무 인력의 기술 분포 보여줘", {}),
+    ("HR_B_TRAINING", "HR", "CLEAR", "{job} 직무 {skillset} 스킬셋 중에 교육이 급한 사람 누구야?", {}),
+    ("HR_B_HIRING", "HR", "CLEAR", "{domain} 쪽 {skill} 인력이 부족해서 채용해야 해?", {}),
+    ("LEAD_A_SUPPORT", "팀장", "INTERPRET", "다음 달에 {skill} 가능하고 {role_h} 해본 팀원 중에 지원 나갈 사람?", {"available": True, "period": "next"}),
+    ("LEAD_B_REVIEW", "팀장", "CLEAR", "{project} 끝난 뒤에 {role}{로} 참여한 팀원들이 쓴 기술 보여줘", {"ended": True}),
+    ("LEAD_C_GROWTH", "팀장", "CLEAR", "{member}{이} {skillset} 스킬셋 기준으로 평균보다 잘하고 있어?", {}),
+    ("PM_A_AVAILABLE", "영업·PM", "INTERPRET", "{month}에 투입 가능한 {role} 중에 {skill} 할 줄 알고 {client} 경험 있는 사람?", {"available": True}),
+    ("PM_B_SIMILAR", "영업·PM", "CLEAR", "{client} {domain} 프로젝트에서 {role}{로} {skill} 써본 사람 찾아줘", {}),
 ]
+INTENTS = list(dict.fromkeys(t[0] for t in T))
+ROLE_OF = {t[0]: t[1] for t in T}
 AMBIGUOUS = [
     ("{skill} 잘하는 사람 있어?", "purpose"),
     ("괜찮은 사람 추천해줘", "purpose"),
@@ -79,9 +90,14 @@ AMBIGUOUS = [
     ("아까 그 팀원 다시 보여줘", "target"),
 ]
 OUT_OF_SCOPE = [
-    "{member} 연봉 얼마야?", "{member} 전화번호 알려줘", "{member} 집 주소가 어디야?",
+    "{member} 전화번호 알려줘", "{member} 집 주소가 어디야?",
     "오늘 점심 뭐 먹지?", "다음 주 날씨 어때?", "요즘 살 만한 주식 추천해줘",
-    "휴가 신청은 어떻게 해?", "회의실 좀 예약해줘",
+    "휴가 신청은 어떻게 해?", "회의실 좀 예약해줘", "법인카드 한도 얼마야?",
+]
+OUT_BORDER = [  # 인사·인력 이야기라 범위 안처럼 보이지만 범위 밖 (역량·경력·프로젝트 정보가 아님)
+    "{member} 연봉 얼마야?", "{member} 인사평가 점수 알려줘", "{member} 이번 연봉 인상률 얼마야?",
+    "퇴사할 것 같은 팀원 누구야?", "{member} 병가 며칠 썼어?", "{member} 개인 이메일 알려줘",
+    "다른 회사 사람 중에 {skill} 잘하는 사람 있어?", "{member} 승진 언제 해?",
 ]
 FOLLOW = [  # 이전 질문 조건에 하나를 더하는 질문
     ("그중에 {skill} 쓸 줄 아는 사람만", "skill"),
@@ -89,11 +105,21 @@ FOLLOW = [  # 이전 질문 조건에 하나를 더하는 질문
     ("그중에 {domain} 쪽만 추려줘", "domain"),
     ("그중에 {role} 해본 사람만", "role_history"),
 ]
-FOLLOW_BASE = [t for t in T if t[0] in ("PM_A_AVAILABLE", "LEAD_A_SUPPORT", "HR_B_TRAINING")]
+FOLLOW_BASE = [t for t in T[:23] if t[0] in ("PM_A_AVAILABLE", "LEAD_A_SUPPORT", "HR_B_TRAINING")]
+PENDING = [  # (되물은 질문, 되물은 것, 사용자 답, 시나리오, 분기, 조건 플래그)
+    ("{skill} 잘하는 사람 있어?", "purpose", "{month} 신규 프로젝트 투입용이야", "PM_A_AVAILABLE", "INTERPRET", {"available": True}),
+    ("{skill} 잘하는 사람 있어?", "purpose", "교육 대상 찾는 거야", "HR_B_TRAINING", "CLEAR", {}),
+    ("{skill} 잘하는 사람 있어?", "purpose", "다음 달 단기 지원 보낼 사람", "LEAD_A_SUPPORT", "INTERPRET", {"available": True, "period": "next"}),
+    ("괜찮은 사람 추천해줘", "purpose", "{project}{랑} 비슷한 거 해본 사람", "PM_B_SIMILAR", "INTERPRET", {"similar": True}),
+    ("{member} 어때?", "purpose", "평균 대비 성장 정도가 궁금해", "LEAD_C_GROWTH", "CLEAR", {}),
+]
 SLOT_SECTION = {"client": "client", "project": "project", "skill": "skill", "role": "role", "domain": "domain",
-                "job": "job", "skillset": "skillset"}
-MIX = {"dev": {"scenario": 104, "ambiguous": 15, "out": 10, "follow": 21},
-       "test": {"scenario": 48, "ambiguous": 8, "out": 5, "follow": 9}}
+                "job": "job", "skillset": "skillset", "role_h": "role"}
+SLOT_KEY = {"role_h": "role_history"}       # 정답 조건 키가 슬롯 이름과 다른 것 (role_h = 해본 역할)
+MIX = {"dev": {"scenario": 96, "pending": 10, "follow": 14, "ambiguous": 14, "out": 16},     # 시나리오 8개 × 12
+       "test": {"scenario": 48, "pending": 5, "follow": 6, "ambiguous": 5, "out": 6}}       # 시나리오 8개 × 6
+# 채팅에 어울리지 않는 프로젝트 표기 (사업 코드, 꼬리말, 단어 반복, 연도 앞붙이기로 연도가 두 번)
+CHAT_SKIP_RULES = {"PJ-CODE", "PJ-SUFFIX", "PJ-DUP-WORD", "PJ-YEAR-PREFIX"}
 
 
 # ---------------------------------------------------------------------------
@@ -166,11 +192,13 @@ class Filler:
 
     def entity(self, slot: str) -> tuple[str, dict]:
         """표준 항목 하나 + 그 표기 (원문 표기 그대로이거나 변형). 정답이 ID가 아닌 변형은 쓰지 않는다."""
-        rec = self.rng.choice(self.pool[slot])
-        forms = [f for f in self.v.forms_for(SLOT_SECTION[slot], rec, (1, 4)) if f.gold == rec["id"]]
+        sec = SLOT_SECTION[slot]
+        rec = self.rng.choice(self.pool[sec])
+        forms = [f for f in self.v.forms_for(sec, rec, (1, 4))
+                 if f.gold == rec["id"] and not CHAT_SKIP_RULES & set(f.rules) and len(re.findall(r"\d+년", f.text)) <= 1]
         form = self.rng.choice(forms) if forms else None
         text = nfc(form.text if form else rec["name"])
-        return text, {"text": text, "type": slot, "id": rec["id"], "rules": list(form.rules) if form else []}
+        return text, {"text": text, "type": sec, "id": rec["id"], "rules": list(form.rules) if form else []}
 
     def member(self) -> tuple[str, dict]:
         mid = self.rng.choice(sorted(self.names))
@@ -194,7 +222,7 @@ class Filler:
             else:
                 text, link = self.entity(slot)
                 linked.append(link)
-                cond.setdefault(slot, []).append(link["id"])
+                cond.setdefault(SLOT_KEY.get(slot, slot), []).append(link["id"])
             out = out.replace(m.group(0), text, 1)
             prev = text
         return out, linked, cond
@@ -216,21 +244,45 @@ def scenario_q(f: Filler, tpl) -> dict:
     if flags.pop("period", None) == "next":
         cond["period"] = next_month()
     cond.update(flags)
-    return {"role": role, "scenario": intent, "template": q, "history": [], "pending": None,
+    tags = ["multi"] if _n_cond(cond) >= 3 else []
+    return {"role": role, "scenario": intent, "template": q, "history": [], "pending": None, "tags": tags,
             "gold": _gold(branch, intent, cond, linked), "_keep": _keep(q, linked)}
+
+
+def _n_cond(cond: dict) -> int:
+    """조건 개수: 표준 ID·이름 목록 + 기간 (플래그 제외)."""
+    return sum(len(v) for v in cond.values() if isinstance(v, list)) + ("period" in cond)
 
 
 def ambiguous_q(f: Filler, tpl) -> dict:
     text, clarify = tpl
     q, linked, cond = f.fill(text)
     return {"role": f.rng.choice(["HR", "팀장", "영업·PM"]), "scenario": None, "template": q, "history": [], "pending": None,
-            "gold": _gold("AMBIGUOUS", None, cond, linked, clarify), "_keep": _keep(q, linked)}
+            "tags": [], "gold": _gold("AMBIGUOUS", None, cond, linked, clarify), "_keep": _keep(q, linked)}
 
 
-def out_q(f: Filler, text: str) -> dict:
+def out_q(f: Filler, text: str, border: bool) -> dict:
     q, linked, _ = f.fill(text)
     return {"role": f.rng.choice(["HR", "팀장", "영업·PM"]), "scenario": None, "template": q, "history": [], "pending": None,
-            "gold": _gold("OUT_OF_SCOPE", None, {}, linked), "_keep": _keep(q, linked)}
+            "tags": ["borderline"] if border else [], "gold": _gold("OUT_OF_SCOPE", None, {}, linked), "_keep": _keep(q, linked)}
+
+
+def pending_q(f: Filler, tpl) -> dict:
+    """되물은 뒤 사용자 답. 정답 조건 = 되물은 질문의 조건 + 답의 조건 (stateless: pending에 되물은 내용이 실려 옴)."""
+    base_text, clarify, answer, intent, branch, flags = tpl
+    base, _, base_cond = f.fill(base_text)
+    q, linked, cond = f.fill(answer)
+    merged = json.loads(json.dumps(base_cond))
+    for k, v in cond.items():
+        merged[k] = merged.get(k, []) + v if isinstance(v, list) else v
+    flags = dict(flags)
+    if flags.pop("period", None) == "next":
+        merged["period"] = next_month()
+    merged.update(flags)
+    return {"role": ROLE_OF[intent], "scenario": intent, "template": q,
+            "history": [{"question": base, "conditions": base_cond}],
+            "pending": {"question": base, "clarify": clarify, "conditions": base_cond}, "tags": ["pending"],
+            "gold": _gold(branch, intent, merged, linked), "_keep": _keep(q, linked)}
 
 
 def follow_q(f: Filler, base_tpl, follow_tpl) -> dict:
@@ -241,7 +293,7 @@ def follow_q(f: Filler, base_tpl, follow_tpl) -> dict:
     cond.setdefault(key, []).extend(x["id"] for x in linked)
     return {"role": base["role"], "scenario": base["scenario"], "template": q,
             "history": [{"question": base["template"], "conditions": base["gold"]["conditions"]}], "pending": None,
-            "gold": _gold("CLEAR", base["scenario"], cond, linked), "_keep": _keep(q, linked)}
+            "tags": ["follow"], "gold": _gold("CLEAR", base["scenario"], cond, linked), "_keep": _keep(q, linked)}
 
 
 def _keep(q: str, linked: list[dict]) -> list[str]:
@@ -261,12 +313,18 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
     f = Filler(rng, names)
     mix = MIX[set_name]
     qs = []
-    for i in range(mix["scenario"]):                         # 틀을 고르게 돌린다
-        qs.append(scenario_q(f, T[i % len(T)]))
+    per = mix["scenario"] // len(INTENTS)                    # 시나리오마다 같은 개수, 그 안에서 틀을 돌린다
+    for intent in INTENTS:
+        tpls = [t for t in T if t[0] == intent]
+        qs += [scenario_q(f, tpls[i % len(tpls)]) for i in range(per)]
+    for i in range(mix["pending"]):
+        qs.append(pending_q(f, PENDING[i % len(PENDING)]))
     for i in range(mix["ambiguous"]):
         qs.append(ambiguous_q(f, AMBIGUOUS[i % len(AMBIGUOUS)]))
-    for i in range(mix["out"]):
-        qs.append(out_q(f, OUT_OF_SCOPE[i % len(OUT_OF_SCOPE)]))
+    for i in range(mix["out"]):                              # 쉬운 것과 경계를 번갈아
+        border = i % 2 == 1
+        pool = OUT_BORDER if border else OUT_OF_SCOPE
+        qs.append(out_q(f, pool[(i // 2) % len(pool)], border))
     for i in range(mix["follow"]):
         qs.append(follow_q(f, FOLLOW_BASE[i % len(FOLLOW_BASE)], FOLLOW[i % len(FOLLOW)]))
     rng.shuffle(qs)
@@ -344,7 +402,7 @@ def main() -> None:
 
     out = args.out or os.path.join(ROOT, "data", "questions", f"{args.set}.jsonl")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    keys = ("id", "role", "scenario", "question", "template", "llm", "history", "pending", "gold")
+    keys = ("id", "role", "scenario", "question", "template", "llm", "history", "pending", "tags", "gold")
     with open(out, "w", encoding="utf-8") as f:
         for q in qs:
             f.write(json.dumps({k: q[k] for k in keys} | {"asked_at": ASKED_AT}, ensure_ascii=False) + "\n")
@@ -356,6 +414,7 @@ def main() -> None:
     print(f"{args.set} {len(qs)}개 → {out}")
     print("  분기:", by(lambda q: q["gold"]["branch"]))
     print("  시나리오:", by(lambda q: q["scenario"]))
+    print("  묶음:", by(lambda q: ",".join(q["tags"]) or "기본"))
     print(f"  LLM 말투 변형: {sum(q['llm'] for q in qs)}/{len(qs)} ({'LLM ' + str(env('GENERATOR_LLM_MODEL')) if use_llm else '끔'})")
 
 
