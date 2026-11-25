@@ -2,6 +2,7 @@
 
     python generator/questions.py                                   # 개발용 150개 → data/questions/dev.jsonl
     python generator/questions.py --set test                        # 시험용 70개 → data/questions/test.jsonl (열지 않음)
+    python generator/questions.py --set val                         # 검증용 150개 → data/questions/val.jsonl (방식 비교, 합계만)
     python generator/questions.py --no-llm                          # LLM 없이 틀 그대로 (구조 확인용)
 
 - 질문 틀과 정답(분기·시나리오·조건·표준 ID)은 코드로 만든다. 표기(SKT, 자바, 피엠)는 프로필 생성기의 Variants를 그대로 쓴다
@@ -34,6 +35,8 @@ ASKED_AT = "2026-11-25"           # 질문 시각 (상대 기간 '다음 달'을
 SETS = {  # 이름: (개수, seed, 프로필 경로, 이름 seed)
     "dev": (150, 20261125, os.path.join(ROOT, "data", "generated", "*.md"), 11),
     "test": (70, 20261126, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 22),
+    # 검증용: 시험용을 두 번 쓴 뒤 방식 비교용 (JEV-105). 개발용 프로필·틀·비율, seed와 이름만 다름 → 고치는 데 쓰지 않고 합계만 본다
+    "val": (150, 20261127, os.path.join(ROOT, "data", "generated", "*.md"), 33),
 }
 BRANCHES = ("CLEAR", "INTERPRET", "AMBIGUOUS", "OUT_OF_SCOPE")
 SURNAMES = list("김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민진나")
@@ -118,7 +121,8 @@ SLOT_SECTION = {"client": "client", "project": "project", "skill": "skill", "rol
                 "job": "job", "skillset": "skillset", "role_h": "role"}
 SLOT_KEY = {"role_h": "role_history"}       # 정답 조건 키가 슬롯 이름과 다른 것 (role_h = 해본 역할)
 MIX = {"dev": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},   # 시나리오 8개 × 12
-       "test": {"scenario": 48, "generic": 4, "pending": 5, "follow": 5, "ambiguous": 4, "out": 4}}      # 시나리오 8개 × 6
+       "test": {"scenario": 48, "generic": 4, "pending": 5, "follow": 5, "ambiguous": 4, "out": 4},      # 시나리오 8개 × 6
+       "val": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12}}
 # 자연어 질의 JSON 수정안 v2의 intent (시나리오 코드 → intent)
 INTENT_NAME = {"HR_A_DIST": "skill_distribution", "HR_B_TRAINING": "training_targets", "HR_B_HIRING": "hiring_needs",
                "LEAD_A_SUPPORT": "short_term_support", "LEAD_B_REVIEW": "project_review", "LEAD_C_GROWTH": "growth_check",
@@ -195,7 +199,7 @@ def next_month() -> dict:
 # ---------------------------------------------------------------------------
 
 class Filler:
-    def __init__(self, rng: Random, names: dict[str, str]):
+    def __init__(self, rng: Random, names: dict[str, str], exclude: set[str] = frozenset()):
         self.rng = rng
         self.std = _standard()
         rules = load_yaml("generator", "variant_rules.yml")
@@ -208,6 +212,8 @@ class Filler:
             "skill": self.std["skill"], "role": self.std["role"], "domain": self.std["domain"],
             "job": self.std["job"], "skillset": self.std["skillset"],
         }
+        for sec in EXCLUDE_SECTIONS:                       # 검증용: 개발용 질문에 나온 항목은 빼고 (처음 보는 이름)
+            self.pool[sec] = [x for x in self.pool[sec] if x["id"] not in exclude]
 
     def entity(self, slot: str) -> tuple[str, dict]:
         """표준 항목 하나 + 그 표기 (원문 표기 그대로이거나 변형). 정답이 ID가 아닌 변형은 쓰지 않는다."""
@@ -412,30 +418,230 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
         raise SystemExit(f"프로필이 없음: {profiles}")
     names = make_names(ids, name_seed)
     rng = Random(seed)
-    f = Filler(rng, names)
+    tp = templates(set_name)
+    f = Filler(rng, names, dev_ids() if set_name == "val" else frozenset())
     mix = MIX[set_name]
     qs = []
-    per = mix["scenario"] // len(INTENTS)                    # 시나리오마다 같은 개수, 그 안에서 틀을 돌린다
-    for intent in INTENTS:
-        tpls = [t for t in T if t[0] == intent]
+    intents = list(dict.fromkeys(t[0] for t in tp["scenario"]))
+    per = mix["scenario"] // len(intents)                    # 시나리오마다 같은 개수, 그 안에서 틀을 돌린다
+    for intent in intents:
+        tpls = [t for t in tp["scenario"] if t[0] == intent]
         qs += [scenario_q(f, tpls[i % len(tpls)]) for i in range(per)]
     for i in range(mix["generic"]):
-        qs.append(generic_q(f, GENERIC_T[i % len(GENERIC_T)]))
+        qs.append(generic_q(f, tp["generic"][i % len(tp["generic"])]))
     for i in range(mix["pending"]):
-        qs.append(pending_q(f, PENDING[i % len(PENDING)]))
+        qs.append(pending_q(f, tp["pending"][i % len(tp["pending"])]))
     for i in range(mix["ambiguous"]):
-        qs.append(ambiguous_q(f, AMBIGUOUS[i % len(AMBIGUOUS)]))
+        qs.append(ambiguous_q(f, tp["ambiguous"][i % len(tp["ambiguous"])]))
     for i in range(mix["out"]):                              # 쉬운 것과 경계를 번갈아
         border = i % 2 == 1
-        pool = OUT_BORDER if border else OUT_OF_SCOPE
+        pool = tp["out_border"] if border else tp["out"]
         qs.append(out_q(f, pool[(i // 2) % len(pool)], border))
     for i in range(mix["follow"]):
-        qs.append(follow_q(f, FOLLOW_BASE[i % len(FOLLOW_BASE)], FOLLOW[i % len(FOLLOW)]))
+        qs.append(follow_q(f, tp["follow_base"][i % len(tp["follow_base"])], tp["follow"][i % len(tp["follow"])]))
     rng.shuffle(qs)
-    prefix = "QD" if set_name == "dev" else "QT"
+    prefix = {"dev": "QD", "test": "QT", "val": "QV"}[set_name]
     for n, q in enumerate(qs, 1):
         q["id"] = f"{prefix}{n:03d}"
     return qs, names
+
+
+# ---------------------------------------------------------------------------
+# 검증용 문장 뼈대 (LLM이 새로 씀, 개발용 틀은 보여 주지 않음)
+#   조건 명세(시나리오·빈칸·뜻)는 코드가 정하고 LLM은 문장만. 검사를 통과한 문장만 generator/val_templates.yml에 저장
+#   python generator/questions.py --make-val-templates   →  python generator/questions.py --set val
+# ---------------------------------------------------------------------------
+
+VAL_TEMPLATES = os.path.join(HERE, "val_templates.yml")
+EXCLUDE_SECTIONS = ("client", "project", "skill", "role")   # 검증용에서 개발용 항목을 빼는 칸 (도메인·직무·스킬셋은 항목이 적어 그대로)
+VAL_SKIP = ("HR_B_TRAINING", "HR_B_HIRING")   # 검증용에서 뺀 시나리오 (교육·채용은 지금 범위 밖)
+VAL_PER_SPEC = 3                   # 명세마다 쓰는 문장 수 (LLM에는 VAL_ASK개를 받아 검사 통과한 것 중)
+VAL_ASK = 8
+JOSA_SLOTS = ("은", "이", "을", "랑", "로")
+SLOT_DESC = {"skill": "기술·언어·도구 이름", "client": "고객사(회사) 이름", "project": "프로젝트 이름",
+             "role": "프로젝트에서 맡는 역할 (PM, DBA 같은)", "role_h": "그 사람이 예전에 맡아 본 프로젝트 역할",
+             "domain": "산업 도메인 (통신, 금융 같은)", "job": "직무 이름. 바로 뒤에 반드시 '직무'를 쓴다",
+             "skillset": "스킬셋 이름. 바로 뒤에 반드시 '스킬셋'을 쓴다", "member": "구성원 이름",
+             "month": "'5월' 같은 달 (그때부터 투입·지원). '다음 달'이나 실제 달 이름으로 바꿔 쓰지 말고 {month} 그대로", "gdomain": "'금융'·'제조' 같은 넓은 산업 표현",
+             "gjob": "'개발자'·'아키텍트' 같은 직군. 앞에 꾸밈말을 붙이지 않는다",
+             "years": "숫자. 바로 뒤에 반드시 '년 차 이상'을 쓴다"}
+SCENARIO_DESC = {"HR_A_DIST": "HR 담당자가 전사나 특정 조직 인력의 기술 구성·분포나 인원 수를 묻는다",
+                 "HR_B_TRAINING": "HR 담당자가 교육이 필요하거나 시급한 사람을 찾는다",
+                 "HR_B_HIRING": "HR 담당자가 채용이 필요한 기술, 인력이 부족한 기술을 묻는다",
+                 "LEAD_A_SUPPORT": "팀장이 자기 팀원 중 단기로 다른 곳에 지원 보낼 수 있는 사람을 찾는다",
+                 "LEAD_B_REVIEW": "팀장이 끝난 프로젝트에서 팀원들이 쓴 기술·역할을 점검한다",
+                 "LEAD_C_GROWTH": "팀장이 특정 팀원이 평균이나 연차 대비 얼마나 잘하는지, 정체됐는지 본다",
+                 "PM_A_AVAILABLE": "영업·PM이 신규 프로젝트에 특정 시점부터 투입할 수 있는 인력을 찾는다",
+                 "PM_B_SIMILAR": "영업·PM이 특정 프로젝트와 비슷한 경험, 또는 특정 고객사 프로젝트 경험이 있는 사람을 찾는다",
+                 "GEN_SEARCH": "조건(도메인·기술·직군·연차)에 맞는 사람을 찾는다"}
+ENDED_WORDS = re.compile(r"끝난|끝나|끝났|종료|마친|마무리|완료")
+PURPOSE_WORDS = re.compile(r"투입|교육|지원|비슷|채용|분포|성장|평균|끝난|종료")
+
+
+def _slots(text: str) -> list[str]:
+    return sorted(x for x in re.findall(r"\{(\w+)\}", text) if x not in JOSA_SLOTS)
+
+
+def _meaning(flags: dict, intent: str | None) -> list[str]:
+    out = []
+    if flags.get("period") == "next":
+        out.append("'다음 달'이라는 말을 그대로 넣는다 (그때 투입·지원 가능해야 한다는 뜻)")
+    elif flags.get("available"):
+        out.append("{month}부터(또는 {month}에) 투입·지원 가능해야 한다는 뜻")
+    if flags.get("ended"):
+        out.append("그 프로젝트가 끝났다는 뜻을 넣는다 ('끝난', '종료된', '마친' 등)")
+    if flags.get("similar"):
+        out.append("그 프로젝트와 '비슷한' 경험을 찾는다 ('비슷'을 넣는다)")
+    if flags.get("top_n"):
+        out.append(f"'{flags['top_n']}명'을 그대로 넣는다")
+    return out
+
+
+FIX_JOSA = [(r"\}(은|는)(?![가-힣])", "}{은}"), (r"\}(이|가)(?![가-힣])", "}{이}"), (r"\}(을|를)(?![가-힣])", "}{을}"),
+            (r"\}(으로|로)(?![가-힣])", "}{로}"), (r"\}(이랑|랑)(?![가-힣])", "}{랑}")]
+
+
+def fix_josa(text: str) -> str:
+    """빈칸 바로 뒤에 직접 쓴 조사 → 받침에 맞추는 자리 ({member}는 → {member}{은})."""
+    for pat, rep in FIX_JOSA:
+        text = re.sub(pat, rep, text)
+    return text
+
+
+def fit(text: str, slots: list[str]) -> str:
+    """LLM이 자주 어기는 빈칸 규칙을 고친다: {month} 대신 쓴 '다음 달', '직무'·'스킬셋'이 빠진 {job}·{skillset}."""
+    if "month" in slots and "{month}" not in text:
+        text = re.sub(r"다음\s*달", "{month}", text, count=1)
+    for slot, word in (("job", "직무"), ("skillset", "스킬셋")):
+        if slot in slots and not re.search(r"\{" + slot + r"\}\s*" + word, text):
+            text = text.replace("{" + slot + "}", "{" + slot + "} " + word, 1)
+    return text
+
+
+OFF_TOPIC = re.compile(r"번호|연락처|주소|연봉|급여|인사평가|승진|퇴사|휴가")
+EXPERIENCE = re.compile(r"경험|해본|써본|일해본|일했던|참여|했던|해 본|써 본")
+
+
+def _ok(text: str, slots: list[str], flags: dict, dev: set[str], intent: str | None = None) -> bool:
+    """빈칸이 정확히 들어갔고, 뜻에 필요한 낱말이 있고, 정답과 다르게 읽힐 낱말이 없고, 개발용 틀과 다른지.
+    - 받침에 따라 바뀌는 조사를 빈칸 바로 뒤에 직접 쓰지 않음 ('와/과'는 자리가 없어 버림)
+    - 시점 빈칸이 있으면 '다음 달'을 또 쓰지 않음 (시점 두 개)
+    - 빈칸에 없는 '스킬셋'·'직무' 표시를 쓰지 않음 (다른 칸으로 읽힘), 범위 밖 낱말(연락처·연봉 등) 없음
+    - 고객사 빈칸은 경험 조건이라 경험을 뜻하는 말이 있어야 함 (끝난 프로젝트 점검 제외)"""
+    if _slots(text) != sorted(slots) or text in dev:
+        return False
+    if re.search(r"\}(은|는|이|가|을|를|으로|로|랑|이랑)(?![가-힣])", text) or re.search(r"\}(과|와)", text):
+        return False
+    if "month" in slots and re.search(r"다음\s*달", text):
+        return False
+    if ("스킬셋" in text and "skillset" not in slots) or ("직무" in text and "job" not in slots) or OFF_TOPIC.search(text):
+        return False
+    if "client" in slots and intent != "LEAD_B_REVIEW" and not EXPERIENCE.search(text):
+        return False
+    need = [("job", r"\{job\}\s*직무"), ("skillset", r"\{skillset\}\s*스킬셋"), ("years", r"\{years\}\s*년 차 이상")]
+    if any(s in slots and not re.search(p, text) for s, p in need):
+        return False
+    if flags.get("period") == "next" and "다음 달" not in text:
+        return False
+    if flags.get("ended") and not ENDED_WORDS.search(text):
+        return False
+    if flags.get("similar") and "비슷" not in text:
+        return False
+    if flags.get("top_n") and f"{flags['top_n']}명" not in text:
+        return False
+    return True
+
+
+def _ask_llm(task: str, specs: dict[str, str], n: int) -> dict[str, list[str]]:
+    prompt = (task + f"\n\n공통 규칙:\n- 명세마다 서로 다른 문장 구조로 {n}개. 명세의 상황(목적)이 문장에 드러나야 한다. 실제 사내 메신저에 치듯 자연스럽게, 반말·존댓말·짧은 말투를 섞는다\n"
+              "- '꼭 넣을 빈칸'은 모두 {skill}처럼 중괄호 표기 그대로 한 번씩 쓰고, 명세에 없는 빈칸은 쓰지 않는다. 빈칸 자리에 실제 값을 쓰지 않는다\n"
+              "- {job} 뒤에는 '직무', {skillset} 뒤에는 '스킬셋'을 바로 붙인다\n"
+              "- 빈칸 바로 뒤 조사 중 받침에 따라 바뀌는 것은 {은}{이}{을}{랑}{로}로 쓴다 (예: {role}{로} 참여, {member}{은}). "
+              "'에', '에서', '부터', '도', '의'는 그냥 써도 된다\n"
+              "- 명세에 없는 조건(기간, 인원 수, 기술, 회사 등)을 더하지 않는다\n\n빈칸 뜻:\n"
+              + "\n".join(f"- {{{k}}}: {v}" for k, v in SLOT_DESC.items())
+              + "\n\n명세:\n" + "\n".join(f"{k}: {v}" for k, v in specs.items())
+              + '\n\n답은 JSON 객체 하나: {"명세키": ["문장1", ...], ...}')
+    ans = llm_json(prompt) or {}
+    return {k: [fix_josa(nfc(x.strip())) for x in ans.get(k, []) if isinstance(x, str)] for k in specs}
+
+
+def make_val_templates() -> dict:
+    """개발용 틀과 같은 조건 명세로, LLM이 새 문장을 쓴다. 검사를 통과한 것만."""
+    dev = {t[3] for t in T} | set(GENERIC_T) | {a for a, _ in AMBIGUOUS} | set(OUT_OF_SCOPE) | set(OUT_BORDER) | {a for a, _ in FOLLOW}
+    dev |= {p[2] for p in PENDING}
+    out, report = {}, {}
+
+    specs = {f"s{i}": (t, _slots(t[3])) for i, t in enumerate(T)}
+    desc = {k: f"상황: {SCENARIO_DESC[t[0]]}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in sl) or '없음'}"
+               + "".join(f". {m}" for m in _meaning(t[4], t[0])) for k, (t, sl) in specs.items()}
+    ans = _ask_llm("회사 인력·프로젝트 검색 챗봇에 사용자가 입력할 질문의 틀을 쓴다.", desc, VAL_ASK)
+    good = {k: [y for x in ans[k] if _ok(y := fit(x, sl), sl, t[4], dev, t[0])][:VAL_PER_SPEC] for k, (t, sl) in specs.items()}
+    out["scenario"] = [[t[0], t[1], t[2], x, t[4]] for k, (t, _) in specs.items() for x in good[k]]
+    out["scenario_spec"] = [k for k in specs for _ in good[k]]
+    out["follow_base_specs"] = [k for k, (t, _) in specs.items() if T.index(t) < 23 and t[0] in ("PM_A_AVAILABLE", "LEAD_A_SUPPORT", "HR_B_TRAINING")]
+
+    g = {f"g{i}": (x, _slots(x)) for i, x in enumerate(GENERIC_T)}
+    ans = _ask_llm("회사 인력 검색 챗봇에 사용자가 조건으로 사람을 찾는 질문의 틀을 쓴다.",
+                   {k: f"상황: {SCENARIO_DESC['GEN_SEARCH']}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in sl)}" for k, (x, sl) in g.items()}, VAL_PER_SPEC)
+    out["generic"] = [x for k, (_, sl) in g.items() for x in ans[k] if _ok(x, sl, {}, dev)]
+
+    a = {f"a{i}": (c, _slots(x)) for i, (x, c) in enumerate(AMBIGUOUS)}
+    what = {"purpose": "조건이나 사람 이름만 말하고 무엇을 하려는지(투입·교육·지원·채용·비슷한 경험·성장 확인) 목적이 드러나지 않는 막연한 질문",
+            "target": "'그 사람', '그 프로젝트', '아까 그'처럼 가리키기만 하고 이름은 없는 질문"}
+    ans = _ask_llm("챗봇이 되물어야 하는 모호한 질문의 틀을 쓴다.",
+                   {k: f"{what[c]}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in sl) or '없음'}" for k, (c, sl) in a.items()}, 2)
+    out["ambiguous"] = [[x, c] for k, (c, sl) in a.items() for x in ans[k]
+                        if _ok(x, sl, {}, dev) and not (c == "purpose" and PURPOSE_WORDS.search(x))]
+
+    ans = _ask_llm("회사 인력·역량 검색 챗봇의 범위 밖 질문을 쓴다. 빈칸은 {member}만 쓸 수 있다 (쓰지 않아도 된다).",
+                   {"out": "업무와 상관없는 잡담·생활 질문, 사내 행정 절차(휴가 신청, 비품, 회의실 등) 질문",
+                    "border": "인사·인력 이야기처럼 보이지만 역량·경력·프로젝트 정보가 아닌 질문: 급여·연봉, 인사평가 점수·등급, 승진, "
+                              "퇴사, 근태·휴가·병가, 개인 연락처·주소, 회사 밖 사람"}, 8)
+    for k in ("out", "border"):
+        out["out" if k == "out" else "out_border"] = [x for x in ans[k] if set(_slots(x)) <= {"member"} and x not in dev]
+
+    fo = {f"f{i}": (key, _slots(x)) for i, (x, key) in enumerate(FOLLOW)}
+    ans = _ask_llm("앞서 사람을 찾은 뒤, 그 결과에서 조건 하나를 더해 좁히는 짧은 이어지는 질문의 틀을 쓴다 ('그중에', '여기서' 등).",
+                   {k: f"더할 조건: {' '.join('{' + s + '}' for s in sl)}" for k, (key, sl) in fo.items()}, 2)
+    out["follow"] = [[x, key] for k, (key, sl) in fo.items() for x in ans[k] if _ok(x, sl, {}, dev)]
+
+    pe = {f"p{i}": p for i, p in enumerate(PENDING)}
+    purpose = {"PM_A_AVAILABLE": "신규 프로젝트 투입용", "HR_B_TRAINING": "교육 대상을 찾는 것", "LEAD_A_SUPPORT": "단기 지원 보낼 사람",
+               "PM_B_SIMILAR": "그 프로젝트와 비슷한 경험", "LEAD_C_GROWTH": "평균 대비 성장 정도 확인"}
+    ans = _ask_llm("챗봇이 '어떤 목적으로 찾으세요?'라고 되물었을 때 사용자가 하는 짧은 답의 틀을 쓴다.",
+                   {k: f"답의 목적: {purpose[p[3]]}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in _slots(p[2])) or '없음'}"
+                       + "".join(f". {m}" for m in _meaning(p[5], p[3])) for k, p in pe.items()}, 2)
+    out["pending"] = [[p[0], p[1], y, p[3], p[4], p[5]] for k, p in pe.items() for x in ans[k]
+                      if _ok(y := fit(x, _slots(p[2])), _slots(p[2]), p[5], dev)]
+    return out
+
+
+def templates(set_name: str) -> dict:
+    """세트별 질문 틀. 개발용·시험용은 코드의 틀, 검증용은 val_templates.yml (LLM이 새로 쓴 뼈대)."""
+    if set_name != "val":
+        return {"scenario": T, "generic": GENERIC_T, "pending": PENDING, "ambiguous": AMBIGUOUS, "out": OUT_OF_SCOPE,
+                "out_border": OUT_BORDER, "follow": FOLLOW, "follow_base": FOLLOW_BASE}
+    if not os.path.exists(VAL_TEMPLATES):
+        raise SystemExit("검증용 뼈대가 없습니다: python generator/questions.py --make-val-templates")
+    v = load_yaml("generator", "val_templates.yml")
+    sc = [tuple(x) for x in v["scenario"] if x[0] not in VAL_SKIP]
+    base = [tuple(x) for x, k in zip(v["scenario"], v["scenario_spec"]) if k in v["follow_base_specs"] and x[0] not in VAL_SKIP]
+    return {"scenario": sc, "generic": v["generic"], "pending": [tuple(x) for x in v["pending"] if x[3] not in VAL_SKIP],
+            "ambiguous": [tuple(x) for x in v["ambiguous"]], "out": v["out"], "out_border": v["out_border"],
+            "follow": [tuple(x) for x in v["follow"]], "follow_base": base}
+
+
+@functools.lru_cache(maxsize=None)
+def dev_ids() -> frozenset[str]:
+    """개발용 질문(정답·이전 대화 조건)에 나온 표준 ID."""
+    ids = set()
+    for line in open(os.path.join(ROOT, "data", "questions", "dev.jsonl"), encoding="utf-8"):
+        r = json.loads(line)
+        ids |= {i for x in r["gold"]["resolved"] for i in x["standardIds"]}
+        for t in r.get("history") or []:
+            ids |= {i for v in ((t.get("query") or {}).get("filters") or {}).values() if isinstance(v, list) for i in v}
+    return frozenset(ids)
 
 
 # ---------------------------------------------------------------------------
@@ -499,7 +705,15 @@ def main() -> None:
     ap.add_argument("--set", choices=list(SETS), default="dev")
     ap.add_argument("--out", help="기본: data/questions/<set>.jsonl")
     ap.add_argument("--no-llm", action="store_true", help="LLM 말투 변형 없이 틀 문장 그대로")
+    ap.add_argument("--make-val-templates", action="store_true", help="검증용 문장 뼈대를 LLM으로 새로 써서 generator/val_templates.yml에")
     args = ap.parse_args()
+    if args.make_val_templates:
+        v = make_val_templates()
+        with open(VAL_TEMPLATES, "w", encoding="utf-8") as f:
+            f.write("# 검증용 질문 뼈대: LLM이 새로 쓰고 코드가 검사한 것 (개발용 틀은 보여 주지 않음). python generator/questions.py --make-val-templates\n")
+            yaml.safe_dump(v, f, allow_unicode=True, sort_keys=False, width=200)
+        print("검증용 뼈대 →", VAL_TEMPLATES, {k: len(x) for k, x in v.items()})
+        return
 
     qs, names = build(args.set)
     use_llm = not args.no_llm and bool(env("GENERATOR_LLM_API_KEY"))

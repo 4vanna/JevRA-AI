@@ -1,0 +1,637 @@
+# 검증용 질문 뼈대: LLM이 새로 쓰고 코드가 검사한 것 (개발용 틀은 보여 주지 않음). python generator/questions.py --make-val-templates
+# 사람이 검토해 뜻이 명세와 다른 문장은 지움 (고쳐 쓰지 않음). 다시 만들면 이 검토도 다시 해야 한다
+scenario:
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - '{domain} 분야에 인력이 얼마나 되어?'
+  - &id001 {}
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - '{domain} 쪽에 우리 직원들의 기술 구성 알아봐줄래?'
+  - *id001
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - 지금 {job} 직무 인력이 몇 명인지 알아?
+  - &id002 {}
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - '{job} 직무 쪽에 사람들 구성 어떻게 돼?'
+  - *id002
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - '{job} 직무 인원 수 좀 확인할 수 있어?'
+  - *id002
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - 우리 조직 인력 구성 좀 알고 싶어.
+  - &id003 {}
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - 현재 직원들 기술 구성 좀 확인해줄래?
+  - *id003
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - 지금 구성원들의 기술 분포가 어떻게 돼?
+  - *id003
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - '{skillset} 스킬셋을 가진 인력이 몇 명인지 볼래?'
+  - &id004 {}
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - 현재 {skillset} 스킬셋 관련해서 몇 명이 근무하고 있어?
+  - *id004
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - '{skillset} 스킬셋 가진 인력 구성 좀 알고 싶어.'
+  - *id004
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - 지금 {skillset} 스킬셋 교육이 필요한 사람이 누구인지 찾아줘.
+  - &id005 {}
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - '{skillset} 스킬셋 쪽 교육이 시급한 사람 있는지 알고 싶어.'
+  - *id005
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - 현재 {skillset} 스킬셋 관련해서 교육 필요한 직원들 좀 봐줘.
+  - *id005
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - 지금 {job} 직무에서 교육이 시급한 사람 있어?
+  - &id006 {}
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - '{job} 직무 쪽에서 필요한 교육이 있는 직원 확인해줘.'
+  - *id006
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - '{job} 직무의 교육이 필요한 직원들이 누구인지 봐줘.'
+  - *id006
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - 지금 교육이 시급한 직원들은 누구인지 찾아줘.
+  - &id007 {}
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - 어떤 직원들이 교육받아야 할지 체크해봐.
+  - *id007
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - 우리 팀 중 교육이 필요한 사람들 좀 알고 싶어.
+  - *id007
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - 현재 채용이 필요한 기술이나 인력이 부족한 기술 있어?
+  - &id008 {}
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - 우리 팀에서 지금 사람을 더 뽑아야 할 기술 있어?
+  - *id008
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - 지금 인력이 부족한 기술 쪽이 있을까?
+  - *id008
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - 지금 {domain} 분야에서 채용이 필요한 기술 있어?
+  - &id009 {}
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - 현재 {domain} 쪽에서 인력 부족한 기술이 있을까?
+  - *id009
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - '{domain} 분야에서 채용해야 할 기술은 뭘까?'
+  - *id009
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - 지금 {skill} 쪽이 채용이 필요해?
+  - &id010 {}
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - '{skill} 기술에 인력이 부족한 상태야?'
+  - *id010
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - 지금 {skill} 분야에서 채용 필요성이 있나?
+  - *id010
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 우리 팀원 중 다음 달에 지원 보낼 수 있는 사람 있어?
+  - &id011
+    available: true
+    period: next
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 다음 달에 단기로 지원 가능한 팀원이 누구인가?
+  - *id011
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 지금 팀원 중 다음 달에 지원 갈 수 있는 사람 있어?
+  - *id011
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 지금 {skill} 쪽에서 다음 달 지원 가능할 사람 있어?
+  - &id012
+    available: true
+    period: next
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 아, 다음 달에 {skill} 기술로 지원 보내고 싶은데 누가 가능할까?
+  - *id012
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 다음 달 {skill} 쪽에 지원할 수 있는 팀원이 누구인지 찾아봐.
+  - *id012
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 지금 {month}에 {role}{로} 지원 가능한 팀원 있나?
+  - &id013
+    available: true
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - '{month}에 {role}{로} 투입될 수 있는 인원이 누구인지 체크해줘.'
+  - *id013
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 혹시 {month} {role}{로} 지원 가능한 직원 누구인지 찾아봐.
+  - *id013
+- - LEAD_B_REVIEW
+  - 팀장
+  - CLEAR
+  - '{project} 프로젝트 마친 후 팀원들이 쓴 기술이 뭐야?'
+  - &id014
+    ended: true
+- - LEAD_B_REVIEW
+  - 팀장
+  - CLEAR
+  - 이제 {project} 끝났는데 팀원들 역할 좀 확인해줄래?
+  - *id014
+- - LEAD_B_REVIEW
+  - 팀장
+  - CLEAR
+  - '{project} 종료된 후에 기술과 역할 점검할게.'
+  - *id014
+- - LEAD_B_REVIEW
+  - 팀장
+  - CLEAR
+  - '{client} 프로젝트가 끝났는데, 팀원들이 쓴 기술이 뭐야?'
+  - &id015
+    ended: true
+- - LEAD_B_REVIEW
+  - 팀장
+  - CLEAR
+  - 이제 {client} 프로젝트 종료된 후에 역할 점검 좀 해줘.
+  - *id015
+- - LEAD_B_REVIEW
+  - 팀장
+  - CLEAR
+  - '{client} 프로젝트 마친 팀원들이 쓴 기술 좀 확인해줘.'
+  - *id015
+- - LEAD_C_GROWTH
+  - 팀장
+  - CLEAR
+  - 지금 {member}{이} 평균 대비 잘하고 있는지 확인해줄래?
+  - &id016 {}
+- - LEAD_C_GROWTH
+  - 팀장
+  - CLEAR
+  - '{member}의 연차 대비 실력 점검해봐.'
+  - *id016
+- - LEAD_C_GROWTH
+  - 팀장
+  - CLEAR
+  - 현재 {member}{은} 얼마나 잘하고 있는지 알고 싶어.
+  - *id016
+- - LEAD_C_GROWTH
+  - 팀장
+  - CLEAR
+  - 현재 {member}의 실력이 평균 대비 어떤지 점검해줘.
+  - &id017 {}
+- - LEAD_C_GROWTH
+  - 팀장
+  - CLEAR
+  - 지금 {member}의 연차와 실력 비교해줘.
+  - *id017
+- - LEAD_C_GROWTH
+  - 팀장
+  - CLEAR
+  - 우리 {member}{이} 얼마나 잘하고 있는지 알고 싶어.
+  - *id017
+- - PM_A_AVAILABLE
+  - 영업·PM
+  - INTERPRET
+  - '{month}에 투입할 인력 누군지 찾아볼게.'
+  - &id018
+    available: true
+- - PM_A_AVAILABLE
+  - 영업·PM
+  - INTERPRET
+  - 혹시 {month}에 지원 가능한 인원이 누구인지 알 수 있어?
+  - *id018
+- - PM_A_AVAILABLE
+  - 영업·PM
+  - INTERPRET
+  - 우리 팀 중 {month}부터 투입할 수 있는 사람 있어?
+  - *id018
+- - PM_A_AVAILABLE
+  - 영업·PM
+  - INTERPRET
+  - '{month} {role}{로} 투입할 수 있는 사람 있어?'
+  - &id019
+    available: true
+- - PM_A_AVAILABLE
+  - 영업·PM
+  - INTERPRET
+  - 지금 {role}{로} {month}에 지원할 수 있는 인원 누구인지 알아?
+  - *id019
+- - PM_A_AVAILABLE
+  - 영업·PM
+  - INTERPRET
+  - '{month} {skill}{로} 10명 지원 가능한 팀원 있어?'
+  - &id020
+    available: true
+    top_n: 10
+- - PM_A_AVAILABLE
+  - 영업·PM
+  - INTERPRET
+  - 현재 {skill}{로} {month}에 10명 지원할 수 있을까?
+  - *id020
+- - PM_A_AVAILABLE
+  - 영업·PM
+  - INTERPRET
+  - 팀원 중 {month}에 {skill}{로} 지원 가능한 사람이 10명 있을까?
+  - *id020
+- - PM_B_SIMILAR
+  - 영업·PM
+  - INTERPRET
+  - 찾아보고 싶은 {project} 비슷한 경험 가진 팀원 확인해봐.
+  - similar: true
+- - PM_B_SIMILAR
+  - 영업·PM
+  - CLEAR
+  - 현재 {client} {domain} 프로젝트 경험 있는 사람 있어?
+  - &id021 {}
+- - PM_B_SIMILAR
+  - 영업·PM
+  - CLEAR
+  - 우리 팀에서 {client} {domain} 쪽에 프로젝트 경험 가진 직원이 누가 있어?
+  - *id021
+- - PM_B_SIMILAR
+  - 영업·PM
+  - CLEAR
+  - '{client} 관련 {domain} 분야에서 경험 있는 팀원이 누구인지 찾아봐.'
+  - *id021
+- - PM_B_SIMILAR
+  - 영업·PM
+  - CLEAR
+  - 지금 {client} {skill} 관련 프로젝트 경험 있는 사람 있어?
+  - &id022 {}
+- - PM_B_SIMILAR
+  - 영업·PM
+  - CLEAR
+  - 우리 팀에서 {client}에서 {skill} 쪽에 프로젝트 경험 가진 인력은 누구야?
+  - *id022
+- - PM_B_SIMILAR
+  - 영업·PM
+  - CLEAR
+  - '{client}에서 {skill} 쪽 경험 있는 직원 확인해봐.'
+  - *id022
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - 지금 {domain} {job} 직무에 인력이 어떻게 돼?
+  - &id023 {}
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - 현재 {domain} 분야의 {job} 직무 인원 수가 얼마야?
+  - *id023
+- - HR_A_DIST
+  - HR
+  - CLEAR
+  - '{domain} 쪽 {job} 직무 인력이 어떤 구성인지 확인해봐.'
+  - *id023
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - 현재 {job} 직무 {skillset} 스킬셋 교육이 필요한 사람에게 물어보자.
+  - &id024 {}
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - 지금 {job} 직무에서 {skillset} 스킬셋 관련 교육 필요할 사람들이 누구인지 알아봐.
+  - *id024
+- - HR_B_TRAINING
+  - HR
+  - CLEAR
+  - '{job} 직무에 {skillset} 스킬셋 교육이 시급한 인력은 누군지 체크해줄래?'
+  - *id024
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - 현재 {domain} {skill} 기술로 채용이 필요한 상황이야.
+  - &id025 {}
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - 우리 팀에서 {domain} 분야의 {skill} 관련 채용해야 할 인력이 궁금해.
+  - *id025
+- - HR_B_HIRING
+  - HR
+  - CLEAR
+  - '{domain}에서 {skill}의 채용이 필요한 상황 좀 확인해줘.'
+  - *id025
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 우리 팀에서 {role_h} {skill} 기술 가진 인력 중 다음 달에 지원 보낼 수 있는 사람 있어?
+  - &id026
+    available: true
+    period: next
+- - LEAD_A_SUPPORT
+  - 팀장
+  - INTERPRET
+  - 지금 팀원 중 {role_h} {skill}{로} 다음 달에 지원 가능한 인력이 있으려나?
+  - *id026
+- - LEAD_B_REVIEW
+  - 팀장
+  - CLEAR
+  - 끝난 {project}에서 팀원들의 {role} 경험을 확인할 수 있어?
+  - ended: true
+- - LEAD_C_GROWTH
+  - 팀장
+  - CLEAR
+  - 지금 {member}의 {skillset} 스킬셋 스킬이 어떻게 되는지 확인해줄래?
+  - &id027 {}
+- - LEAD_C_GROWTH
+  - 팀장
+  - CLEAR
+  - '{member}의 {skillset} 스킬셋 스킬이 평균 대비 어떤지 궁금해.'
+  - *id027
+- - LEAD_C_GROWTH
+  - 팀장
+  - CLEAR
+  - '{member}의 {skillset} 스킬셋{이} 얼마나 잘하는지 알고 싶어.'
+  - *id027
+- - PM_B_SIMILAR
+  - 영업·PM
+  - CLEAR
+  - 지금 {client} {domain}의 비슷한 {role} {skill} 경험 있는 사람 있나?
+  - &id028 {}
+- - PM_B_SIMILAR
+  - 영업·PM
+  - CLEAR
+  - 현재 {client} {domain} 쪽에서 비슷한 {role} {skill} 경험 가진 직원은 누구지?
+  - *id028
+- - PM_B_SIMILAR
+  - 영업·PM
+  - CLEAR
+  - 지금 {client} {domain}에서 비슷한 {role} {skill} 경험 있는 인력 확인해봐.
+  - *id028
+scenario_spec:
+- s0
+- s0
+- s1
+- s1
+- s1
+- s2
+- s2
+- s2
+- s3
+- s3
+- s3
+- s4
+- s4
+- s4
+- s5
+- s5
+- s5
+- s6
+- s6
+- s6
+- s7
+- s7
+- s7
+- s8
+- s8
+- s8
+- s9
+- s9
+- s9
+- s10
+- s10
+- s10
+- s11
+- s11
+- s11
+- s12
+- s12
+- s12
+- s13
+- s13
+- s13
+- s14
+- s14
+- s14
+- s15
+- s15
+- s15
+- s16
+- s16
+- s16
+- s17
+- s17
+- s17
+- s18
+- s18
+- s19
+- s19
+- s19
+- s20
+- s21
+- s21
+- s21
+- s22
+- s22
+- s22
+- s23
+- s23
+- s23
+- s24
+- s24
+- s24
+- s25
+- s25
+- s25
+- s26
+- s26
+- s27
+- s28
+- s28
+- s28
+- s30
+- s30
+- s30
+follow_base_specs:
+- s4
+- s5
+- s6
+- s10
+- s11
+- s12
+- s17
+- s18
+- s19
+generic:
+- '{gdomain} 관련해서 {skill} 쓸 줄 아는 사람 있어?'
+- 나 {gdomain} {skill} 할 줄 아는 사람 좀 알고 싶은데.
+- '{gjob} 중에서 {skill} 능숙한 사람 있는지 확인해봐.'
+- 혹시 {gjob} 중에 {skill} 잘 아는 사람 있어?
+- 나 {gdomain} {gjob} 중에서 {years} 년 차 이상된 사람 찾아줘.
+- 혹시 {gdomain} {gjob} 하면서 {years} 년 차 이상인 사람 아는 사람 있어?
+ambiguous:
+- - '{member}한테서 어떤 경험을 들을 수 있을까?'
+  - purpose
+- - '{member}의 도움이 필요할 수도 있을 것 같아.'
+  - purpose
+- - 그 사람은 지금 무엇을 하고 있지?
+  - target
+- - 아까 그 프로젝트 어떻게 진행되고 있어?
+  - target
+- - 그 프로젝트에 대해 더 알고 싶어.
+  - target
+- - 그 사람의 역할은 뭐지?
+  - target
+- - 아까 그 사람과의 경력이 궁금해.
+  - target
+- - 그 프로젝트의 결과가 어땠는지 알려줘.
+  - target
+out:
+- '{member}한테 휴가 어떻게 신청하는지 물어보려는데, 방법이 뭐야?'
+- 회의실 예약해 주면 안 되는데? {member}, 좀 도와줘.
+- 비품 신청하려고 하는데, 절차가 헷갈리네. 아는 사람 있어?
+- 사무실 부근에 맛집 추천해 줄 수 있어? {member}{이} 사고 싶은 거 있거든.
+- 주말에 뭐 할 건데? {member}{은} 계획 있어?
+- 시급 계산 어떻게 해? {member}{은} 그거 잘할 것 같은데.
+- 퇴사하려고 하는데, 인사팀한테 어떻게 말해야 할지 모르겠어.
+out_border:
+- '{member}{은} 연봉이 어떻게 되지? 궁금해서 물어봐.'
+- 이번 인사평가는 어떤 식으로 진행되는 거야? {member}에게 물어볼까?
+- 근태 평가 받는데, 어떻게 하면 좋을지 조언해 줄 수 있어?
+- 승진 기준이 바뀐 거 같던데, {member}{은} 어떻게 생각해?
+- 누가 휴가 가는지 아는 사람? {member}, 정보 좀 줘!
+- 퇴사하고 싶어서 그러는데, {member}{은} 어떤 과정을 밟았는지 알고 있어?
+- 개인 연락처 좀 알 수 있을까? {member}와 얘기할 일이 있어서.
+- 병가 쓰는 절차가 어떻게 돼? {member} 알려줄 수 있을까?
+follow:
+- - 그중에 {skill} 관련 경험이 있는 사람 좀 찾아줘.
+  - skill
+- - 여기서 {client} 프로젝트에서 일했던 사람은 있어?
+  - client
+- - 그 중에서 {domain} 분야에서 경험 많은 사람은 누구야?
+  - domain
+- - '{domain} 쪽에서 일해본 사람 빨리 찾아봐.'
+  - domain
+- - 그중에 {role} 역할 맡아본 사람 있으면 알려줘.
+  - role_history
+- - '{role} 해본 경험 있는 사람 좀 찾아봐.'
+  - role_history
+pending:
+- - '{skill} 잘하는 사람 있어?'
+  - purpose
+  - '{month}부터 투입 가능해.'
+  - PM_A_AVAILABLE
+  - INTERPRET
+  - &id029
+    available: true
+- - '{skill} 잘하는 사람 있어?'
+  - purpose
+  - '{month}에 지원할 수 있어.'
+  - PM_A_AVAILABLE
+  - INTERPRET
+  - *id029
+- - '{skill} 잘하는 사람 있어?'
+  - purpose
+  - 어떤 교육대상을 찾으세요?
+  - HR_B_TRAINING
+  - CLEAR
+  - &id030 {}
+- - '{skill} 잘하는 사람 있어?'
+  - purpose
+  - 교육 받을 사람 누구인지 궁금해.
+  - HR_B_TRAINING
+  - CLEAR
+  - *id030
+- - '{skill} 잘하는 사람 있어?'
+  - purpose
+  - 어느 분이 다음 달에 지원 가능해?
+  - LEAD_A_SUPPORT
+  - INTERPRET
+  - &id031
+    available: true
+    period: next
+- - '{skill} 잘하는 사람 있어?'
+  - purpose
+  - 다음 달에 지원할 수 있는 사람 있나요?
+  - LEAD_A_SUPPORT
+  - INTERPRET
+  - *id031
+- - 괜찮은 사람 추천해줘
+  - purpose
+  - '{project} 비슷한 거 해본 사람 찾아봐야겠다.'
+  - PM_B_SIMILAR
+  - INTERPRET
+  - similar: true
+- - '{member} 어때?'
+  - purpose
+  - 평균 대비 얼마나 성장했는지 알고 싶어.
+  - LEAD_C_GROWTH
+  - CLEAR
+  - &id032 {}
+- - '{member} 어때?'
+  - purpose
+  - 성장 정도를 좀 확인해줘.
+  - LEAD_C_GROWTH
+  - CLEAR
+  - *id032
