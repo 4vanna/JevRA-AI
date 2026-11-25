@@ -5,7 +5,9 @@
 ```bash
 python generator/questions.py                 # 개발용 150개 → data/questions/dev.jsonl
 python generator/questions.py --set test      # 시험용 70개 → data/questions/test.jsonl (챗봇을 고칠 때 열지 않음)
-python generator/questions.py --make-val-templates   # 검증용 문장 뼈대를 LLM으로 새로 → generator/val_templates.yml (검토 후)
+python generator/questions.py --make-templates val   # 검증용 문장 뼈대를 LLM으로 새로 → generator/val_templates.yml (검토 후)
+python generator/questions.py --make-templates dev2  # 개발용2 뼈대 → generator/dev2_templates.yml (검토 후)
+python generator/questions.py --set dev2      # 개발용2 150개 → data/questions/dev2.jsonl (고칠 때 봄)
 python generator/questions.py --set val       # 검증용 150개 → data/questions/val.jsonl (방식 비교용, 합계만 봄)
 python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문장 그대로
 ```
@@ -18,7 +20,7 @@ python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문
 4. **LLM 말투 변형**: 같은 뜻을 다른 말투로만 바꿉니다. 연결 표기와 기간 표현("5월", "다음 달", "5년 차")이 그대로 남았는지 검사하고, 빠지면 틀 문장을 씁니다.
 5. **사람 이름**: 가상 프로필 ID에 가짜 이름을 붙입니다 (`data/questions/names_<set>.yml`, 개발용 V001~, 시험용 T001~ 따로). 실제 사람이 아닙니다.
 
-검증용은 시험용을 두 번 쓴 뒤(JEV-105) 방식을 비교하려고 만들었습니다. 개발용 틀과 다르게, 조건 명세(시나리오·빈칸·뜻)는 코드가 정하고 문장 뼈대는 LLM이 새로 씁니다 (개발용 틀은 보여 주지 않음, `python generator/questions.py --make-val-templates` → `generator/val_templates.yml`). 코드 검사(빈칸·뜻 낱말·조사·시점 두 개·다른 칸 표시·범위 밖 낱말)를 통과한 것 중 사람이 뜻이 다른 문장을 지웠습니다. 기술·고객사·프로젝트·역할은 개발용에 나온 항목을 빼고 채우고, 교육·채용 시나리오는 지금 범위 밖이라 뺍니다. 개발용과 같은 틀·질문은 0개입니다. 개발용과 시험용은 seed와 이름 표가 다릅니다. 같은 seed로 다시 돌리면 같은 틀 문장이 나옵니다 (LLM 답은 캐시 `out/cache/generate`).
+검증용은 시험용을 두 번 쓴 뒤(JEV-105) 방식을 비교하려고 만들었습니다. 개발용 틀과 다르게, 조건 명세(시나리오·빈칸·뜻)는 코드가 정하고 문장 뼈대는 LLM이 새로 씁니다 (개발용 틀은 보여 주지 않음, `python generator/questions.py --make-templates val` → `generator/val_templates.yml`). 코드 검사(빈칸·뜻 낱말·조사·시점 두 개·다른 칸 표시·범위 밖 낱말)를 통과한 것 중 사람이 뜻이 다른 문장을 지웠습니다. 기술·고객사·프로젝트·역할은 개발용에 나온 항목을 빼고 채우고, 교육·채용 시나리오는 지금 범위 밖이라 뺍니다. 개발용과 같은 틀·질문은 0개입니다. 개발용2도 같은 방식으로 만들되 검증용과 같은 문장은 버리고, 검증용에 나온 기술·고객사·프로젝트·역할은 빼고 채웁니다 (검증용 이름을 외우지 않게). 개발용2와 개발용·검증용 사이 같은 틀·질문도 0개입니다. 개발용과 시험용은 seed와 이름 표가 다릅니다. 같은 seed로 다시 돌리면 같은 틀 문장이 나옵니다 (LLM 답은 캐시 `out/cache/generate`).
 
 ## 분기와 응답 type (gold.branch → gold.type)
 

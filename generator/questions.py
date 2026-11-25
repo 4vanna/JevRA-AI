@@ -37,6 +37,8 @@ SETS = {  # 이름: (개수, seed, 프로필 경로, 이름 seed)
     "test": (70, 20261126, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 22),
     # 검증용: 시험용을 두 번 쓴 뒤 방식 비교용 (JEV-105). 개발용 프로필·틀·비율, seed와 이름만 다름 → 고치는 데 쓰지 않고 합계만 본다
     "val": (150, 20261127, os.path.join(ROOT, "data", "generated", "*.md"), 33),
+    # 개발용2: 고칠 때 보는 문장 모양을 늘린다. 뼈대는 검증용처럼 LLM이 새로 (검증용과 다른 문장), 검증용 항목은 빼고 채움
+    "dev2": (150, 20261128, os.path.join(ROOT, "data", "generated", "*.md"), 44),
 }
 BRANCHES = ("CLEAR", "INTERPRET", "AMBIGUOUS", "OUT_OF_SCOPE")
 SURNAMES = list("김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민진나")
@@ -122,7 +124,8 @@ SLOT_SECTION = {"client": "client", "project": "project", "skill": "skill", "rol
 SLOT_KEY = {"role_h": "role_history"}       # 정답 조건 키가 슬롯 이름과 다른 것 (role_h = 해본 역할)
 MIX = {"dev": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},   # 시나리오 8개 × 12
        "test": {"scenario": 48, "generic": 4, "pending": 5, "follow": 5, "ambiguous": 4, "out": 4},      # 시나리오 8개 × 6
-       "val": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12}}
+       "val": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},
+       "dev2": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12}}
 # 자연어 질의 JSON 수정안 v2의 intent (시나리오 코드 → intent)
 INTENT_NAME = {"HR_A_DIST": "skill_distribution", "HR_B_TRAINING": "training_targets", "HR_B_HIRING": "hiring_needs",
                "LEAD_A_SUPPORT": "short_term_support", "LEAD_B_REVIEW": "project_review", "LEAD_C_GROWTH": "growth_check",
@@ -419,7 +422,7 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
     names = make_names(ids, name_seed)
     rng = Random(seed)
     tp = templates(set_name)
-    f = Filler(rng, names, dev_ids() if set_name == "val" else frozenset())
+    f = Filler(rng, names, set_ids(EXCLUDE_FROM[set_name]) if set_name in EXCLUDE_FROM else frozenset())
     mix = MIX[set_name]
     qs = []
     intents = list(dict.fromkeys(t[0] for t in tp["scenario"]))
@@ -440,7 +443,7 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
     for i in range(mix["follow"]):
         qs.append(follow_q(f, tp["follow_base"][i % len(tp["follow_base"])], tp["follow"][i % len(tp["follow"])]))
     rng.shuffle(qs)
-    prefix = {"dev": "QD", "test": "QT", "val": "QV"}[set_name]
+    prefix = {"dev": "QD", "test": "QT", "val": "QV", "dev2": "QE"}[set_name]
     for n, q in enumerate(qs, 1):
         q["id"] = f"{prefix}{n:03d}"
     return qs, names
@@ -448,11 +451,14 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
 
 # ---------------------------------------------------------------------------
 # 검증용 문장 뼈대 (LLM이 새로 씀, 개발용 틀은 보여 주지 않음)
-#   조건 명세(시나리오·빈칸·뜻)는 코드가 정하고 LLM은 문장만. 검사를 통과한 문장만 generator/val_templates.yml에 저장
+#   조건 명세(시나리오·빈칸·뜻)는 코드가 정하고 LLM은 문장만. 검사를 통과한 문장만 generator/<세트>_templates.yml에 저장
+#   검증용(val)과 개발용2(dev2) 둘 다 이 방식. 서로·개발용 틀과 같은 문장은 버린다
 #   python generator/questions.py --make-val-templates   →  python generator/questions.py --set val
 # ---------------------------------------------------------------------------
 
-VAL_TEMPLATES = os.path.join(HERE, "val_templates.yml")
+NEW_SETS = ("val", "dev2")                         # LLM이 뼈대를 새로 쓰는 세트
+EXCLUDE_FROM = {"val": "dev", "dev2": "val"}       # 이 세트 질문에 나온 항목은 빼고 채운다 (검증용 이름을 개발용2로 외우지 않게)
+SET_NOTE = {"val": "", "dev2": "\n(이번 묶음 이름: dev2. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)"}
 EXCLUDE_SECTIONS = ("client", "project", "skill", "role")   # 검증용에서 개발용 항목을 빼는 칸 (도메인·직무·스킬셋은 항목이 적어 그대로)
 VAL_SKIP = ("HR_B_TRAINING", "HR_B_HIRING")   # 검증용에서 뺀 시나리오 (교육·채용은 지금 범위 밖)
 VAL_PER_SPEC = 3                   # 명세마다 쓰는 문장 수 (LLM에는 VAL_ASK개를 받아 검사 통과한 것 중)
@@ -552,8 +558,8 @@ def _ok(text: str, slots: list[str], flags: dict, dev: set[str], intent: str | N
     return True
 
 
-def _ask_llm(task: str, specs: dict[str, str], n: int) -> dict[str, list[str]]:
-    prompt = (task + f"\n\n공통 규칙:\n- 명세마다 서로 다른 문장 구조로 {n}개. 명세의 상황(목적)이 문장에 드러나야 한다. 실제 사내 메신저에 치듯 자연스럽게, 반말·존댓말·짧은 말투를 섞는다\n"
+def _ask_llm(task: str, specs: dict[str, str], n: int, note: str = "") -> dict[str, list[str]]:
+    prompt = (task + note + f"\n\n공통 규칙:\n- 명세마다 서로 다른 문장 구조로 {n}개. 명세의 상황(목적)이 문장에 드러나야 한다. 실제 사내 메신저에 치듯 자연스럽게, 반말·존댓말·짧은 말투를 섞는다\n"
               "- '꼭 넣을 빈칸'은 모두 {skill}처럼 중괄호 표기 그대로 한 번씩 쓰고, 명세에 없는 빈칸은 쓰지 않는다. 빈칸 자리에 실제 값을 쓰지 않는다\n"
               "- {job} 뒤에는 '직무', {skillset} 뒤에는 '스킬셋'을 바로 붙인다\n"
               "- 빈칸 바로 뒤 조사 중 받침에 따라 바뀌는 것은 {은}{이}{을}{랑}{로}로 쓴다 (예: {role}{로} 참여, {member}{은}). "
@@ -566,35 +572,41 @@ def _ask_llm(task: str, specs: dict[str, str], n: int) -> dict[str, list[str]]:
     return {k: [fix_josa(nfc(x.strip())) for x in ans.get(k, []) if isinstance(x, str)] for k in specs}
 
 
-def make_val_templates() -> dict:
-    """개발용 틀과 같은 조건 명세로, LLM이 새 문장을 쓴다. 검사를 통과한 것만."""
-    dev = {t[3] for t in T} | set(GENERIC_T) | {a for a, _ in AMBIGUOUS} | set(OUT_OF_SCOPE) | set(OUT_BORDER) | {a for a, _ in FOLLOW}
-    dev |= {p[2] for p in PENDING}
-    out, report = {}, {}
+def _texts(tp: dict) -> set[str]:
+    """틀 묶음의 문장 전부 (같은 문장 거르기용)."""
+    return ({t[3] for t in tp["scenario"]} | set(tp["generic"]) | {a for a, _ in tp["ambiguous"]} | set(tp["out"])
+            | set(tp["out_border"]) | {a for a, _ in tp["follow"]} | {p[2] for p in tp["pending"]})
+
+
+def make_templates(set_name: str) -> dict:
+    """개발용 틀과 같은 조건 명세로, LLM이 새 문장을 쓴다. 검사를 통과하고 다른 세트에 없는 것만."""
+    dev = _texts(templates("dev")) | {x for o in NEW_SETS if o != set_name and os.path.exists(_tpl_path(o)) for x in _texts(templates(o))}
+    note, out = SET_NOTE[set_name], {}
+    _ask = lambda task, specs, n: _ask_llm(task, specs, n, note)
 
     specs = {f"s{i}": (t, _slots(t[3])) for i, t in enumerate(T)}
     desc = {k: f"상황: {SCENARIO_DESC[t[0]]}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in sl) or '없음'}"
                + "".join(f". {m}" for m in _meaning(t[4], t[0])) for k, (t, sl) in specs.items()}
-    ans = _ask_llm("회사 인력·프로젝트 검색 챗봇에 사용자가 입력할 질문의 틀을 쓴다.", desc, VAL_ASK)
+    ans = _ask("회사 인력·프로젝트 검색 챗봇에 사용자가 입력할 질문의 틀을 쓴다.", desc, VAL_ASK)
     good = {k: [y for x in ans[k] if _ok(y := fit(x, sl), sl, t[4], dev, t[0])][:VAL_PER_SPEC] for k, (t, sl) in specs.items()}
     out["scenario"] = [[t[0], t[1], t[2], x, t[4]] for k, (t, _) in specs.items() for x in good[k]]
     out["scenario_spec"] = [k for k in specs for _ in good[k]]
     out["follow_base_specs"] = [k for k, (t, _) in specs.items() if T.index(t) < 23 and t[0] in ("PM_A_AVAILABLE", "LEAD_A_SUPPORT", "HR_B_TRAINING")]
 
     g = {f"g{i}": (x, _slots(x)) for i, x in enumerate(GENERIC_T)}
-    ans = _ask_llm("회사 인력 검색 챗봇에 사용자가 조건으로 사람을 찾는 질문의 틀을 쓴다.",
+    ans = _ask("회사 인력 검색 챗봇에 사용자가 조건으로 사람을 찾는 질문의 틀을 쓴다.",
                    {k: f"상황: {SCENARIO_DESC['GEN_SEARCH']}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in sl)}" for k, (x, sl) in g.items()}, VAL_PER_SPEC)
     out["generic"] = [x for k, (_, sl) in g.items() for x in ans[k] if _ok(x, sl, {}, dev)]
 
     a = {f"a{i}": (c, _slots(x)) for i, (x, c) in enumerate(AMBIGUOUS)}
     what = {"purpose": "조건이나 사람 이름만 말하고 무엇을 하려는지(투입·교육·지원·채용·비슷한 경험·성장 확인) 목적이 드러나지 않는 막연한 질문",
             "target": "'그 사람', '그 프로젝트', '아까 그'처럼 가리키기만 하고 이름은 없는 질문"}
-    ans = _ask_llm("챗봇이 되물어야 하는 모호한 질문의 틀을 쓴다.",
+    ans = _ask("챗봇이 되물어야 하는 모호한 질문의 틀을 쓴다.",
                    {k: f"{what[c]}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in sl) or '없음'}" for k, (c, sl) in a.items()}, 2)
     out["ambiguous"] = [[x, c] for k, (c, sl) in a.items() for x in ans[k]
                         if _ok(x, sl, {}, dev) and not (c == "purpose" and PURPOSE_WORDS.search(x))]
 
-    ans = _ask_llm("회사 인력·역량 검색 챗봇의 범위 밖 질문을 쓴다. 빈칸은 {member}만 쓸 수 있다 (쓰지 않아도 된다).",
+    ans = _ask("회사 인력·역량 검색 챗봇의 범위 밖 질문을 쓴다. 빈칸은 {member}만 쓸 수 있다 (쓰지 않아도 된다).",
                    {"out": "업무와 상관없는 잡담·생활 질문, 사내 행정 절차(휴가 신청, 비품, 회의실 등) 질문",
                     "border": "인사·인력 이야기처럼 보이지만 역량·경력·프로젝트 정보가 아닌 질문: 급여·연봉, 인사평가 점수·등급, 승진, "
                               "퇴사, 근태·휴가·병가, 개인 연락처·주소, 회사 밖 사람"}, 8)
@@ -602,14 +614,14 @@ def make_val_templates() -> dict:
         out["out" if k == "out" else "out_border"] = [x for x in ans[k] if set(_slots(x)) <= {"member"} and x not in dev]
 
     fo = {f"f{i}": (key, _slots(x)) for i, (x, key) in enumerate(FOLLOW)}
-    ans = _ask_llm("앞서 사람을 찾은 뒤, 그 결과에서 조건 하나를 더해 좁히는 짧은 이어지는 질문의 틀을 쓴다 ('그중에', '여기서' 등).",
+    ans = _ask("앞서 사람을 찾은 뒤, 그 결과에서 조건 하나를 더해 좁히는 짧은 이어지는 질문의 틀을 쓴다 ('그중에', '여기서' 등).",
                    {k: f"더할 조건: {' '.join('{' + s + '}' for s in sl)}" for k, (key, sl) in fo.items()}, 2)
     out["follow"] = [[x, key] for k, (key, sl) in fo.items() for x in ans[k] if _ok(x, sl, {}, dev)]
 
     pe = {f"p{i}": p for i, p in enumerate(PENDING)}
     purpose = {"PM_A_AVAILABLE": "신규 프로젝트 투입용", "HR_B_TRAINING": "교육 대상을 찾는 것", "LEAD_A_SUPPORT": "단기 지원 보낼 사람",
                "PM_B_SIMILAR": "그 프로젝트와 비슷한 경험", "LEAD_C_GROWTH": "평균 대비 성장 정도 확인"}
-    ans = _ask_llm("챗봇이 '어떤 목적으로 찾으세요?'라고 되물었을 때 사용자가 하는 짧은 답의 틀을 쓴다.",
+    ans = _ask("챗봇이 '어떤 목적으로 찾으세요?'라고 되물었을 때 사용자가 하는 짧은 답의 틀을 쓴다.",
                    {k: f"답의 목적: {purpose[p[3]]}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in _slots(p[2])) or '없음'}"
                        + "".join(f". {m}" for m in _meaning(p[5], p[3])) for k, p in pe.items()}, 2)
     out["pending"] = [[p[0], p[1], y, p[3], p[4], p[5]] for k, p in pe.items() for x in ans[k]
@@ -617,14 +629,18 @@ def make_val_templates() -> dict:
     return out
 
 
+def _tpl_path(set_name: str) -> str:
+    return os.path.join(HERE, f"{set_name}_templates.yml")
+
+
 def templates(set_name: str) -> dict:
-    """세트별 질문 틀. 개발용·시험용은 코드의 틀, 검증용은 val_templates.yml (LLM이 새로 쓴 뼈대)."""
-    if set_name != "val":
+    """세트별 질문 틀. 개발용·시험용은 코드의 틀, 검증용·개발용2는 <세트>_templates.yml (LLM이 새로 쓴 뼈대)."""
+    if set_name not in NEW_SETS:
         return {"scenario": T, "generic": GENERIC_T, "pending": PENDING, "ambiguous": AMBIGUOUS, "out": OUT_OF_SCOPE,
                 "out_border": OUT_BORDER, "follow": FOLLOW, "follow_base": FOLLOW_BASE}
-    if not os.path.exists(VAL_TEMPLATES):
-        raise SystemExit("검증용 뼈대가 없습니다: python generator/questions.py --make-val-templates")
-    v = load_yaml("generator", "val_templates.yml")
+    if not os.path.exists(_tpl_path(set_name)):
+        raise SystemExit(f"{set_name} 뼈대가 없습니다: python generator/questions.py --make-templates {set_name}")
+    v = load_yaml("generator", f"{set_name}_templates.yml")
     sc = [tuple(x) for x in v["scenario"] if x[0] not in VAL_SKIP]
     base = [tuple(x) for x, k in zip(v["scenario"], v["scenario_spec"]) if k in v["follow_base_specs"] and x[0] not in VAL_SKIP]
     return {"scenario": sc, "generic": v["generic"], "pending": [tuple(x) for x in v["pending"] if x[3] not in VAL_SKIP],
@@ -633,10 +649,10 @@ def templates(set_name: str) -> dict:
 
 
 @functools.lru_cache(maxsize=None)
-def dev_ids() -> frozenset[str]:
-    """개발용 질문(정답·이전 대화 조건)에 나온 표준 ID."""
+def set_ids(set_name: str) -> frozenset[str]:
+    """그 세트 질문(정답·이전 대화 조건)에 나온 표준 ID."""
     ids = set()
-    for line in open(os.path.join(ROOT, "data", "questions", "dev.jsonl"), encoding="utf-8"):
+    for line in open(os.path.join(ROOT, "data", "questions", f"{set_name}.jsonl"), encoding="utf-8"):
         r = json.loads(line)
         ids |= {i for x in r["gold"]["resolved"] for i in x["standardIds"]}
         for t in r.get("history") or []:
@@ -705,14 +721,15 @@ def main() -> None:
     ap.add_argument("--set", choices=list(SETS), default="dev")
     ap.add_argument("--out", help="기본: data/questions/<set>.jsonl")
     ap.add_argument("--no-llm", action="store_true", help="LLM 말투 변형 없이 틀 문장 그대로")
-    ap.add_argument("--make-val-templates", action="store_true", help="검증용 문장 뼈대를 LLM으로 새로 써서 generator/val_templates.yml에")
+    ap.add_argument("--make-templates", choices=NEW_SETS, help="그 세트의 문장 뼈대를 LLM으로 새로 써서 generator/<세트>_templates.yml에")
     args = ap.parse_args()
-    if args.make_val_templates:
-        v = make_val_templates()
-        with open(VAL_TEMPLATES, "w", encoding="utf-8") as f:
-            f.write("# 검증용 질문 뼈대: LLM이 새로 쓰고 코드가 검사한 것 (개발용 틀은 보여 주지 않음). python generator/questions.py --make-val-templates\n")
+    if args.make_templates:
+        v = make_templates(args.make_templates)
+        with open(_tpl_path(args.make_templates), "w", encoding="utf-8") as f:
+            f.write(f"# {args.make_templates} 질문 뼈대: LLM이 새로 쓰고 코드가 검사한 것 (개발용 틀은 보여 주지 않음). "
+                    f"python generator/questions.py --make-templates {args.make_templates}\n")
             yaml.safe_dump(v, f, allow_unicode=True, sort_keys=False, width=200)
-        print("검증용 뼈대 →", VAL_TEMPLATES, {k: len(x) for k, x in v.items()})
+        print("뼈대 →", _tpl_path(args.make_templates), {k: len(x) for k, x in v.items()})
         return
 
     qs, names = build(args.set)

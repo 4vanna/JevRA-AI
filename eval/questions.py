@@ -101,7 +101,7 @@ def run(row: dict) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", default="dev", choices=("dev", "val", "test"))
+    ap.add_argument("--set", default="dev", choices=("dev", "dev2", "val", "test"))
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--examples", type=int, default=15, help="틀린 예시 개수")
