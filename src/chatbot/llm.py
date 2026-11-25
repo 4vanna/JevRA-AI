@@ -1,0 +1,78 @@
+"""챗봇 LLM 호출 (OpenAI 호환 chat/completions → JSON 객체)
+
+키·모델·주소: CHATBOT_LLM_API_KEY / CHATBOT_LLM_MODEL / CHATBOT_LLM_URL (환경 변수 → 저장소 루트 .env)
+              CHATBOT 키가 없으면 GENERATOR_LLM_* 세 값을 묶음으로 쓴다 (키와 주소가 섞이지 않게)
+같은 요청은 out/cache/chatbot에 저장해 다시 부르지 않는다 (평가 재현·비용).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+CACHE = os.path.join(ROOT, "out", "cache", "chatbot")
+DEFAULT_URL = "https://api.openai.com/v1/chat/completions"
+
+
+class LLMError(RuntimeError):
+    """키 없음, 재시도 후에도 실패, 답이 JSON이 아님"""
+
+
+def env(name: str) -> str | None:
+    """환경 변수 → .env 순서."""
+    if os.environ.get(name):
+        return os.environ[name]
+    path = os.path.join(ROOT, ".env")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith(f"{name}=") and line.split("=", 1)[1].strip():
+                    return line.split("=", 1)[1].strip()
+    return None
+
+
+def config() -> tuple[str | None, str, str]:
+    """(키, 모델, 주소). CHATBOT_LLM_* 키가 있으면 그 묶음, 없으면 GENERATOR_LLM_* 묶음."""
+    p = "CHATBOT_LLM_" if env("CHATBOT_LLM_API_KEY") else "GENERATOR_LLM_"
+    return env(p + "API_KEY"), env(p + "MODEL") or "gpt-4o-mini", env(p + "URL") or DEFAULT_URL
+
+
+def llm_json(system: str, user: str, retries: int = 4) -> dict:
+    """system + user → 답 속 JSON 객체. temperature 0, 캐시 사용."""
+    key, model, url = config()
+    if not key:
+        raise LLMError("CHATBOT_LLM_API_KEY(또는 GENERATOR_LLM_API_KEY)가 없음")
+    path = os.path.join(CACHE, hashlib.sha256(f"{model}\n{system}\n{user}".encode()).hexdigest()[:32] + ".json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    body = json.dumps({"model": model, "temperature": 0, "response_format": {"type": "json_object"},
+                       "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}).encode()
+    req = urllib.request.Request(url, data=body, method="POST",
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    err = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                content = json.loads(r.read())["choices"][0]["message"]["content"]
+            data = json.loads(re.search(r"\{.*\}", content, re.S).group(0))
+            break
+        except urllib.error.HTTPError as e:
+            err = e
+            if e.code not in (429, 500, 502, 503, 504):
+                raise LLMError(f"LLM HTTP {e.code}") from e
+        except (urllib.error.URLError, TimeoutError, KeyError, AttributeError, json.JSONDecodeError) as e:
+            err = e
+        if attempt < retries:
+            time.sleep(2 ** attempt)
+    else:
+        raise LLMError(f"LLM 실패: {err}")
+    os.makedirs(CACHE, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+    return data
