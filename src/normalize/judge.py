@@ -70,7 +70,7 @@ def api_key(model: str | None = None) -> str:
     if os.environ.get(name):
         return os.environ[name]
     path = os.path.join(ROOT, ".env")
-    if USE_CACHE and os.path.exists(path):
+    if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             for line in f:
                 if line.startswith(f"{name}="):
@@ -196,7 +196,7 @@ RETRY_HTTP = (429, 500, 502, 503, 504)     # 제한 초과·서버 오류만 재
 CALLS = collections.Counter()      # 호출 종류별 횟수 (캐시 포함, 평가 집계용)
 
 
-def call(state: str, questions: dict, retries: int = 4, kind: str = "1차") -> dict:
+def call(state: str, questions: dict, retries: int = 2, kind: str = "1차") -> dict:
     """default → 실패하면 fallback. 응답에 실제로 쓴 모델 키("model")를 붙인다. 둘 다 실패하면 JevError."""
     CALLS[kind] += 1
     names = [models()["default"]] + ([models()["fallback"]] if models().get("fallback") else [])
@@ -230,7 +230,8 @@ def _post(name: str, payload: dict, retries: int) -> dict:
     auth = {"Authorization": f"Bearer {key}"} if cfg["auth"] == "bearer" else {cfg["auth"]: key}
     req = urllib.request.Request(cfg["endpoint"], data=json.dumps(payload).encode(), method="POST",
                                  headers={**auth, "Content-Type": "application/json"})
-    # ponytail: 지수 백오프 최대 약 15초. 분당 토큰 한도(Gemini 무료 등급) 429는 못 버틸 수 있음 → 막히면 대기 늘리기
+    # 재시도 2번: 최악 timeout_s × 3 + 대기 3초 (Jev 10초면 약 33초). 측정: 호출 한 번 최대 0.45초 (2026-11-25)
+    # ponytail: 지수 백오프 최대 약 3초. 분당 토큰 한도(Gemini 무료 등급) 429는 못 버틸 수 있음 → 막히면 대기·재시도 늘리기
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(req, timeout=cfg["timeout_s"]) as r:
