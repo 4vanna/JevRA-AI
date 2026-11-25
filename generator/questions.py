@@ -34,7 +34,9 @@ from generate import ROOT, Variants, _standard, env, llm_json, load_yaml, nfc  #
 ASKED_AT = "2026-11-25"           # 질문 시각 (상대 기간 '다음 달'을 이 날짜 기준으로 정답에 푼다)
 SETS = {  # 이름: (개수, seed, 프로필 경로, 이름 seed)
     "dev": (150, 20261125, os.path.join(ROOT, "data", "generated", "*.md"), 11),
-    "test": (70, 20261126, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 22),
+    # 시험용: 2026-11-25 새로 만듦 (예전 70개는 옛 틀·정규화 시험용 고객사 변형, 두 번 써서 폐기). 뼈대는 LLM이 새로,
+    # 개발용·개발용2·검증용 항목은 빼고 채움. 뼈대 검토는 챗봇 개발자가 아닌 사람이 (개발자가 시험용을 보지 않게)
+    "test": (150, 20261129, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 55),
     # 검증용: 시험용을 두 번 쓴 뒤 방식 비교용 (JEV-105). 개발용 프로필·틀·비율, seed와 이름만 다름 → 고치는 데 쓰지 않고 합계만 본다
     "val": (150, 20261127, os.path.join(ROOT, "data", "generated", "*.md"), 33),
     # 개발용2: 고칠 때 보는 문장 모양을 늘린다. 뼈대는 검증용처럼 LLM이 새로 (검증용과 다른 문장), 검증용 항목은 빼고 채움
@@ -123,7 +125,7 @@ SLOT_SECTION = {"client": "client", "project": "project", "skill": "skill", "rol
                 "job": "job", "skillset": "skillset", "role_h": "role"}
 SLOT_KEY = {"role_h": "role_history"}       # 정답 조건 키가 슬롯 이름과 다른 것 (role_h = 해본 역할)
 MIX = {"dev": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},   # 시나리오 8개 × 12
-       "test": {"scenario": 48, "generic": 4, "pending": 5, "follow": 5, "ambiguous": 4, "out": 4},      # 시나리오 8개 × 6
+       "test": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},
        "val": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},
        "dev2": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12}}
 # 자연어 질의 JSON 수정안 v2의 intent (시나리오 코드 → intent)
@@ -147,7 +149,7 @@ CLARIFY_TEXT = {"purpose": "어떤 목적으로 찾으세요? (신규 투입, �
 # 채팅에 어울리지 않는 표기: 프로젝트(사업 코드, 꼬리말, 단어 반복, 연도 앞붙이기로 연도가 두 번), 고객사(사업장·부서 꼬리말, 괄호)
 CHAT_SKIP_RULES = {"PJ-CODE", "PJ-SUFFIX", "PJ-DUP-WORD", "PJ-YEAR-PREFIX", "CL-SITE", "CL-PAREN"}
 # 고객사 미리 만든 변형(variant_seeds.yml, 정규화 시험용으로 일부러 비튼 것) 중 채팅에서 실제로 쓰는 한글 줄임말만 (사람이 고름).
-# 나머지 seed(영문 약어 "NvrCorp", 섞음 "경기Gov", 지어낸 줄임말 "철시공")는 질문 평가셋에 쓰지 않는다. 시험용은 이 기준 전에 만듦
+# 나머지 seed(영문 약어 "NvrCorp", 섞음 "경기Gov", 지어낸 줄임말 "철시공")는 질문 평가셋에 쓰지 않는다
 CHAT_CLIENT_SEEDS = {
     "C04": ["하이닉스"], "C13": ["카뱅"], "C14": ["국민연금"], "C15": ["건보공단", "건보"], "C16": ["심평원", "심사평가원"],
     "C17": ["도공", "도로공사"], "C18": ["철도공사"], "C19": ["토지주택공사"], "C24": ["주성엔지"], "C28": ["고영"],
@@ -212,9 +214,8 @@ def next_month() -> dict:
 # ---------------------------------------------------------------------------
 
 class Filler:
-    def __init__(self, rng: Random, names: dict[str, str], exclude: set[str] = frozenset(), chat_clients: bool = True):
+    def __init__(self, rng: Random, names: dict[str, str], exclude: set[str] = frozenset()):
         self.rng = rng
-        self.chat_clients = chat_clients               # 고객사 표기를 채팅에서 쓰는 형태로만 (시험용은 이 기준 전에 만들어 끔)
         self.std = _standard()
         rules = load_yaml("generator", "variant_rules.yml")
         seeds = load_yaml("generator", "variant_seeds.yml")
@@ -226,8 +227,10 @@ class Filler:
             "skill": self.std["skill"], "role": self.std["role"], "domain": self.std["domain"],
             "job": self.std["job"], "skillset": self.std["skillset"],
         }
-        for sec in EXCLUDE_SECTIONS:                       # 검증용: 개발용 질문에 나온 항목은 빼고 (처음 보는 이름)
-            self.pool[sec] = [x for x in self.pool[sec] if x["id"] not in exclude]
+        for sec in EXCLUDE_SECTIONS:                       # 다른 세트 질문에 나온 항목은 빼고 (처음 보는 이름)
+            rest = [x for x in self.pool[sec] if x["id"] not in exclude]
+            if len(rest) >= EXCLUDE_MIN:                   # 역할(23개)처럼 작은 목록은 빼면 남지 않아 그대로
+                self.pool[sec] = rest
 
     def entity(self, slot: str) -> tuple[str, dict]:
         """표준 항목 하나 + 그 표기 (원문 표기 그대로이거나 변형). 정답이 ID가 아닌 변형은 쓰지 않는다."""
@@ -235,7 +238,7 @@ class Filler:
         rec = self.rng.choice(self.pool[sec])
         forms = [f for f in self.v.forms_for(sec, rec, (1, 4))
                  if f.gold == rec["id"] and not CHAT_SKIP_RULES & set(f.rules) and len(re.findall(r"\d+년", f.text)) <= 1
-                 and not (sec == "client" and self.chat_clients and "SEED" in f.rules
+                 and not (sec == "client" and "SEED" in f.rules
                           and nfc(f.text) not in CHAT_CLIENT_SEEDS.get(rec["id"], []))]
         form = self.rng.choice(forms) if forms else None
         text = nfc(form.text if form else rec["name"])
@@ -435,7 +438,7 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
     names = make_names(ids, name_seed)
     rng = Random(seed)
     tp = templates(set_name)
-    f = Filler(rng, names, set_ids(EXCLUDE_FROM[set_name]) if set_name in EXCLUDE_FROM else frozenset(), set_name != "test")
+    f = Filler(rng, names, frozenset().union(*(set_ids(x) for x in EXCLUDE_FROM.get(set_name, ()))))
     mix = MIX[set_name]
     qs = []
     intents = list(dict.fromkeys(t[0] for t in tp["scenario"]))
@@ -469,9 +472,12 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
 #   python generator/questions.py --make-val-templates   →  python generator/questions.py --set val
 # ---------------------------------------------------------------------------
 
-NEW_SETS = ("val", "dev2")                         # LLM이 뼈대를 새로 쓰는 세트
-EXCLUDE_FROM = {"val": "dev", "dev2": "val"}       # 이 세트 질문에 나온 항목은 빼고 채운다 (검증용 이름을 개발용2로 외우지 않게)
-SET_NOTE = {"val": "", "dev2": "\n(이번 묶음 이름: dev2. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)"}
+NEW_SETS = ("val", "dev2", "test")                 # LLM이 뼈대를 새로 쓰는 세트
+# 이 세트들 질문에 나온 항목은 빼고 채운다 (검증용 이름을 개발용2로 외우지 않게, 시험용은 모두 처음 보는 이름)
+EXCLUDE_FROM = {"val": ("dev",), "dev2": ("val",), "test": ("dev", "dev2", "val")}
+EXCLUDE_MIN = 5                                    # 빼고 남는 항목이 이보다 적은 칸은 빼지 않는다
+SET_NOTE = {"val": "", "dev2": "\n(이번 묶음 이름: dev2. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)",
+            "test": "\n(이번 묶음 이름: test. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)"}
 EXCLUDE_SECTIONS = ("client", "project", "skill", "role")   # 검증용에서 개발용 항목을 빼는 칸 (도메인·직무·스킬셋은 항목이 적어 그대로)
 VAL_SKIP = ("HR_B_TRAINING", "HR_B_HIRING")   # 검증용에서 뺀 시나리오 (교육·채용은 지금 범위 밖)
 VAL_PER_SPEC = 3                   # 명세마다 쓰는 문장 수 (LLM에는 VAL_ASK개를 받아 검사 통과한 것 중)
@@ -531,6 +537,9 @@ def fit(text: str, slots: list[str]) -> str:
     """LLM이 자주 어기는 빈칸 규칙을 고친다: {month} 대신 쓴 '다음 달', '직무'·'스킬셋'이 빠진 {job}·{skillset}."""
     if "month" in slots and "{month}" not in text:
         text = re.sub(r"다음\s*달", "{month}", text, count=1)
+    for slot, words in (("gjob", "개발자|아키텍트"), ("gdomain", "금융|제조")):   # 일반 표현 빈칸 자리에 실제 값을 쓴 것
+        if slot in slots and "{" + slot + "}" not in text:
+            text = re.sub(words, "{" + slot + "}", text, count=1)
     for slot, word in (("job", "직무"), ("skillset", "스킬셋")):
         if slot in slots and not re.search(r"\{" + slot + r"\}\s*" + word, text):
             text = text.replace("{" + slot + "}", "{" + slot + "} " + word, 1)
@@ -602,14 +611,16 @@ def make_templates(set_name: str) -> dict:
                + "".join(f". {m}" for m in _meaning(t[4], t[0])) for k, (t, sl) in specs.items()}
     ans = _ask("회사 인력·프로젝트 검색 챗봇에 사용자가 입력할 질문의 틀을 쓴다.", desc, VAL_ASK)
     good = {k: [y for x in ans[k] if _ok(y := fit(x, sl), sl, t[4], dev, t[0])][:VAL_PER_SPEC] for k, (t, sl) in specs.items()}
-    out["scenario"] = [[t[0], t[1], t[2], x, t[4]] for k, (t, _) in specs.items() for x in good[k]]
-    out["scenario_spec"] = [k for k in specs for _ in good[k]]
+    out["scenario"] = [[t[0], t[1], t[2], x, t[4], k] for k, (t, _) in specs.items() for x in good[k]]   # 마지막 칸: 명세 키
     out["follow_base_specs"] = [k for k, (t, _) in specs.items() if T.index(t) < 23 and t[0] in ("PM_A_AVAILABLE", "LEAD_A_SUPPORT", "HR_B_TRAINING")]
 
     g = {f"g{i}": (x, _slots(x)) for i, x in enumerate(GENERIC_T)}
     ans = _ask("회사 인력 검색 챗봇에 사용자가 조건으로 사람을 찾는 질문의 틀을 쓴다.",
-                   {k: f"상황: {SCENARIO_DESC['GEN_SEARCH']}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in sl)}" for k, (x, sl) in g.items()}, VAL_PER_SPEC)
-    out["generic"] = [x for k, (_, sl) in g.items() for x in ans[k] if _ok(x, sl, {}, dev)]
+                   {k: f"상황: {SCENARIO_DESC['GEN_SEARCH']}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in sl)}" for k, (x, sl) in g.items()},
+                   VAL_ASK if set_name == "test" else VAL_PER_SPEC)          # 시험용부터 후보를 늘림 (검증용·개발용2 뼈대는 그대로 두려고)
+    out["generic"] = []
+    for k, (_, sl) in g.items():
+        out["generic"] += [y for y in (fit(x, sl) for x in ans[k]) if _ok(y, sl, {}, dev)][:VAL_PER_SPEC]
 
     a = {f"a{i}": (c, _slots(x)) for i, (x, c) in enumerate(AMBIGUOUS)}
     what = {"purpose": "조건이나 사람 이름만 말하고 무엇을 하려는지(투입·교육·지원·채용·비슷한 경험·성장 확인) 목적이 드러나지 않는 막연한 질문",
@@ -642,6 +653,11 @@ def make_templates(set_name: str) -> dict:
     return out
 
 
+class _OneLine(yaml.SafeDumper):
+    def ignore_aliases(self, data):                       # 같은 값도 &id001 같은 참조 없이 그대로
+        return True
+
+
 def _tpl_path(set_name: str) -> str:
     return os.path.join(HERE, f"{set_name}_templates.yml")
 
@@ -654,8 +670,9 @@ def templates(set_name: str) -> dict:
     if not os.path.exists(_tpl_path(set_name)):
         raise SystemExit(f"{set_name} 뼈대가 없습니다: python generator/questions.py --make-templates {set_name}")
     v = load_yaml("generator", f"{set_name}_templates.yml")
-    sc = [tuple(x) for x in v["scenario"] if x[0] not in VAL_SKIP]
-    base = [tuple(x) for x, k in zip(v["scenario"], v["scenario_spec"]) if k in v["follow_base_specs"] and x[0] not in VAL_SKIP]
+    spec = [x[5] for x in v["scenario"]] if "scenario_spec" not in v else v["scenario_spec"]   # 새 형식은 문장마다 명세 키
+    sc = [tuple(x[:5]) for x in v["scenario"] if x[0] not in VAL_SKIP]
+    base = [tuple(x[:5]) for x, k in zip(v["scenario"], spec) if k in v["follow_base_specs"] and x[0] not in VAL_SKIP]
     return {"scenario": sc, "generic": v["generic"], "pending": [tuple(x) for x in v["pending"] if x[3] not in VAL_SKIP],
             "ambiguous": [tuple(x) for x in v["ambiguous"]], "out": v["out"], "out_border": v["out_border"],
             "follow": [tuple(x) for x in v["follow"]], "follow_base": base}
@@ -741,7 +758,12 @@ def main() -> None:
         with open(_tpl_path(args.make_templates), "w", encoding="utf-8") as f:
             f.write(f"# {args.make_templates} 질문 뼈대: LLM이 새로 쓰고 코드가 검사한 것 (개발용 틀은 보여 주지 않음). "
                     f"python generator/questions.py --make-templates {args.make_templates}\n")
-            yaml.safe_dump(v, f, allow_unicode=True, sort_keys=False, width=200)
+            f.write("# 검토: 뜻이 명세(시나리오·빈칸·끝난/비슷한/시점 같은 조건)와 다른 문장은 그 줄을 지운다. 고쳐 쓰지 않는다.\n")
+            for key, items in v.items():                     # 항목 하나가 한 줄 (사람이 줄 단위로 지우기 쉽게, 참조 표시 없이)
+                f.write(f"{key}:\n")
+                for x in items:
+                    one = yaml.dump([x], Dumper=_OneLine, allow_unicode=True, default_flow_style=True, width=10**6).strip()
+                    f.write("- " + one[1:-1] + "\n")            # [x]로 감싸 한 줄로 쓰고 바깥 괄호만 뗌 (문자열 끝 '...' 방지)
         print("뼈대 →", _tpl_path(args.make_templates), {k: len(x) for k, x in v.items()})
         return
 
