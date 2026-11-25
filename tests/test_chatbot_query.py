@@ -63,6 +63,28 @@ class LinkRuleTest(unittest.TestCase):
         self.assertFalse(Q._in_project("가나물산에서 PM 해본 물류 구축", "가나물산", "PM"))
 
 
+class ClientPickTest(unittest.TestCase):
+    """확정 못 한 고객사는 챗봇 전용 Jev 질문(고객사·도메인 보기)으로 한 번 더"""
+    def link(self, items, answers):
+        unresolved = lambda question, its: [{"text": t, "field": f, "standardIds": [], "status": "unresolved", "confidence": 0.6,
+                                             "suggestions": [], "hrReason": "LOW_CONFIDENCE"} for f, t in its]
+        jev = {"answers": {f"c{i}": {"choice": c, "confidence": p, "probabilities": {}} for i, (c, p) in enumerate(answers)}}
+        with mock.patch.object(Q, "_judge", side_effect=unresolved), mock.patch.object(Q, "jev_call", return_value=jev) as call:
+            return Q.link("질문", items), call
+
+    def test_client_and_domain(self):
+        out, call = self.link([("clientIds", "쇼박"), ("projectIds", "텔레콤 프로젝트")], [("C60", 0.98), ("D01", 0.9)])
+        self.assertEqual([(r["field"], r["standardIds"], r["status"]) for r in out],
+                         [("clientIds", ["C60"], "linked"), ("domainIds", ["D01"], "linked")])   # '○○ 프로젝트'의 ○○가 업종이면 도메인
+        self.assertEqual(out[1]["text"], "텔레콤 프로젝트")                                     # 표기는 질문 그대로
+        self.assertIn('"텔레콤"', call.call_args[0][1]["c1"]["instructions"])                   # '프로젝트'는 떼고 묻는다
+
+    def test_low_confidence_and_long_project(self):
+        out, call = self.link([("clientIds", "NvrCorp"), ("projectIds", "가나물산 스마트 물류 구축 프로젝트")], [("C09", 0.32)])
+        self.assertEqual(out[0]["status"], "unresolved")                                       # 확신 낮으면 그대로
+        self.assertEqual(list(call.call_args[0][1]), ["c0"])                                    # 긴 프로젝트 이름은 고객사로 다시 묻지 않음
+
+
 class BuildQueryTest(unittest.TestCase):
     def test_conditions(self):
         q = run({"intent": "available_staff", "conditions": [{"field": "skillIds", "text": "자바"},

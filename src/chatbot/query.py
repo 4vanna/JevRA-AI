@@ -4,6 +4,7 @@
                      (Jev가 작은 목록을 항목마다 y/n으로 고르는 방식도 비교했지만 완전 일치 53%로 LLM보다 낮아 분기만 Jev)
     질문 해석(LLM)   질문에서 intent와 조건 후보를 원문 표기 그대로 뽑는다 (표준 ID는 만들지 않음)
     표준 항목 연결    표기 → 표준 ID. 정규화와 같은 규칙·후보 검색·Jev 판정 (src/normalize)
+                     확정 못 한 고객사는 챗봇 전용 Jev 질문으로 한 번 더 (보기 = 고객사·도메인 전체, 줄인 이름·영문 표기도 같은 것으로)
                      도메인처럼 여러 표준 이름에 걸치는 일반 표현은 모두로 푼다 ("금융" → 제1금융·제2금융)
                      기술은 같은 이름의 보유기술 ID(MS…)도 채운다
     기간             "다음 달", "5월"은 askedAt 기준으로 푼다. 투입 가능(availability) / 수행(period) 구분
@@ -23,7 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize")]
 import decide  # noqa: E402
-from judge import JevError, judge_row  # noqa: E402
+from judge import JevError, describe, judge_row  # noqa: E402
 from judge import call as jev_call  # noqa: E402
 from llm import LLMError, llm_json  # noqa: E402
 from preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
@@ -209,6 +210,7 @@ def generic_ids(kind: str, text: str, question: str = "") -> list[str]:
 FALLBACK = {"projectIds": ["clientIds", "domainIds"], "clientIds": ["projectIds"], "skillIds": ["skillsetIds", "roleIds"],
             "roleIds": ["skillIds", "jobIds"], "jobIds": ["roleIds", "skillsetIds"], "skillsetIds": ["roleIds", "skillIds"]}
 FALLBACK_MIN = 0.9      # 다른 칸으로 연결할 때는 더 높은 확신만 (칸을 바꾼 연결은 틀리기 쉬움)
+CLIENT_PICK = 0.8       # 챗봇 고객사 선택 확신 기준 (정규화 자동 확정 기준과 같음)
 
 
 def _mention(i: int, field: str, text: str, question: str) -> dict:
@@ -242,6 +244,34 @@ def _judge(question: str, items: list[tuple[str, str]]) -> list[dict]:
     return out
 
 
+def client_pick(question: str, texts: list[str]) -> list[tuple[str, str, float] | None]:
+    """정규화 판정으로 확정 못 한 고객사 표기 → 챗봇 전용 Jev 질문. 보기 = 고객사 전체 + 도메인 전체 ('새 고객사'·'없음' 보기 없음).
+    정규화 판정은 처음 보는 이름이 많은 프로필에 맞춰져, 줄이거나 바꿔 부른 이름("쇼박", "부산시")을 새 고객사로 보거나 확신을 낮게 준다.
+    '없음' 보기를 두면 Jev가 너무 쉽게 고른다 ("NvrCorp" → 없음 0.86). 없으면 모르는 이름은 확률이 흩어져 CLIENT_PICK에서 걸러진다.
+    도메인을 같이 두는 것은 "텔레콤 프로젝트"처럼 '○○ 프로젝트'의 ○○가 업종일 수 있어서. 답: (칸, ID, 확신) 또는 None"""
+    crit = {x["id"]: describe(kind, x["id"]) for kind, sec in (("CLIENT", "client"), ("DOMAIN", "domain")) for x in _standard()[sec]}
+    qs = {f"c{i}": {"type": "choice", "criteria": crit, "instructions":
+                    f'사용자 질문 속 표기 "{t}"가 가리키는 고객사(회사·기관) 또는 산업 도메인을 고른다. '
+                    "줄임말·영문 표기·별칭·오타도 같은 것으로 본다."} for i, t in enumerate(texts)}
+    ans = jev_call(f"사용자 질문: {question}", qs, kind="챗봇 고객사")["answers"]
+    out = []
+    for i in range(len(texts)):
+        a = ans[f"c{i}"]
+        ok = a["confidence"] >= CLIENT_PICK
+        out.append(("domainIds" if a["choice"].startswith("D") else "clientIds", a["choice"], a["confidence"]) if ok else None)
+    return out
+
+
+def _client_text(r: dict) -> str | None:
+    """고객사로 다시 볼 표기: 확정 못 한 고객사, 또는 '회사 이름 + 프로젝트' 꼴로 프로젝트에 넣었다가 연결 못 한 것 (1~2단어)."""
+    if r["status"] != "unresolved":
+        return None
+    if r["field"] == "clientIds":
+        return r["text"]
+    rest = re.sub(r"\s*프로젝트$", "", r["text"])
+    return rest if r["field"] == "projectIds" and rest != r["text"] and 1 <= len(rest.split()) <= 2 else None
+
+
 def link(question: str, items: list[tuple[str, str]]) -> list[dict]:
     """(조건 칸, 표기) 목록 → resolved [{text, field, standardIds, status, confidence, suggestions, hrReason}].
     status: linked(자동 확정) / unresolved(표준에 없음·확신 부족 → 조건에 넣지 않음) / excluded(대상 아님)."""
@@ -255,6 +285,11 @@ def link(question: str, items: list[tuple[str, str]]) -> list[dict]:
         for (i, _), r in zip(todo, again):
             if r["status"] == "linked" and r["confidence"] >= FALLBACK_MIN:
                 out[i] = {**r, "text": out[i]["text"]}
+    todo = [(i, t) for i, r in enumerate(out) if (t := _client_text(r))]
+    for (i, _), hit in zip(todo, client_pick(question, [t for _, t in todo]) if todo else []):
+        if hit:
+            out[i] = {"text": out[i]["text"], "field": hit[0], "standardIds": [hit[1]], "status": "linked",
+                      "confidence": hit[2], "suggestions": [], "hrReason": None}
     return out
 
 

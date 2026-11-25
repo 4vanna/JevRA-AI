@@ -144,8 +144,18 @@ FIELD = {"client": "clientIds", "project": "projectIds", "skill": "skillIds", "r
          "domain": "domainIds", "job": "jobIds", "skillset": "skillsetIds"}
 CLARIFY_TEXT = {"purpose": "어떤 목적으로 찾으세요? (신규 투입, 교육 대상, 단기 지원, 비슷한 경험)",
                 "target": "어떤 사람이나 프로젝트를 말씀하시는 건가요?"}
-# 채팅에 어울리지 않는 프로젝트 표기 (사업 코드, 꼬리말, 단어 반복, 연도 앞붙이기로 연도가 두 번)
-CHAT_SKIP_RULES = {"PJ-CODE", "PJ-SUFFIX", "PJ-DUP-WORD", "PJ-YEAR-PREFIX"}
+# 채팅에 어울리지 않는 표기: 프로젝트(사업 코드, 꼬리말, 단어 반복, 연도 앞붙이기로 연도가 두 번), 고객사(사업장·부서 꼬리말, 괄호)
+CHAT_SKIP_RULES = {"PJ-CODE", "PJ-SUFFIX", "PJ-DUP-WORD", "PJ-YEAR-PREFIX", "CL-SITE", "CL-PAREN"}
+# 고객사 미리 만든 변형(variant_seeds.yml, 정규화 시험용으로 일부러 비튼 것) 중 채팅에서 실제로 쓰는 한글 줄임말만 (사람이 고름).
+# 나머지 seed(영문 약어 "NvrCorp", 섞음 "경기Gov", 지어낸 줄임말 "철시공")는 질문 평가셋에 쓰지 않는다. 시험용은 이 기준 전에 만듦
+CHAT_CLIENT_SEEDS = {
+    "C04": ["하이닉스"], "C13": ["카뱅"], "C14": ["국민연금"], "C15": ["건보공단", "건보"], "C16": ["심평원", "심사평가원"],
+    "C17": ["도공", "도로공사"], "C18": ["철도공사"], "C19": ["토지주택공사"], "C24": ["주성엔지"], "C28": ["고영"],
+    "C32": ["서울시"], "C33": ["부산시"], "C34": ["대전시"], "C36": ["제주자치도"], "C38": ["산인공", "산업인력공단"],
+    "C39": ["안전보건공단"], "C40": ["장애인고용공단"], "C41": ["고용정보원"], "C42": ["장학재단"], "C43": ["교육학술정보원"],
+    "C44": ["교육과정평가원"], "C45": ["연구재단"], "C46": ["환경공단"], "C47": ["환경산업기술원"], "C62": ["철도시설공단"],
+    "C63": ["대구지하철건설본부"], "C64": ["한투증권", "한투"], "C71": ["테크엑스"], "C77": ["한전", "전력공사"],
+}
 
 
 # ---------------------------------------------------------------------------
@@ -202,8 +212,9 @@ def next_month() -> dict:
 # ---------------------------------------------------------------------------
 
 class Filler:
-    def __init__(self, rng: Random, names: dict[str, str], exclude: set[str] = frozenset()):
+    def __init__(self, rng: Random, names: dict[str, str], exclude: set[str] = frozenset(), chat_clients: bool = True):
         self.rng = rng
+        self.chat_clients = chat_clients               # 고객사 표기를 채팅에서 쓰는 형태로만 (시험용은 이 기준 전에 만들어 끔)
         self.std = _standard()
         rules = load_yaml("generator", "variant_rules.yml")
         seeds = load_yaml("generator", "variant_seeds.yml")
@@ -223,7 +234,9 @@ class Filler:
         sec = SLOT_SECTION[slot]
         rec = self.rng.choice(self.pool[sec])
         forms = [f for f in self.v.forms_for(sec, rec, (1, 4))
-                 if f.gold == rec["id"] and not CHAT_SKIP_RULES & set(f.rules) and len(re.findall(r"\d+년", f.text)) <= 1]
+                 if f.gold == rec["id"] and not CHAT_SKIP_RULES & set(f.rules) and len(re.findall(r"\d+년", f.text)) <= 1
+                 and not (sec == "client" and self.chat_clients and "SEED" in f.rules
+                          and nfc(f.text) not in CHAT_CLIENT_SEEDS.get(rec["id"], []))]
         form = self.rng.choice(forms) if forms else None
         text = nfc(form.text if form else rec["name"])
         return text, {"text": text, "type": sec, "ids": [rec["id"]], "rules": list(form.rules) if form else []}
@@ -422,7 +435,7 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
     names = make_names(ids, name_seed)
     rng = Random(seed)
     tp = templates(set_name)
-    f = Filler(rng, names, set_ids(EXCLUDE_FROM[set_name]) if set_name in EXCLUDE_FROM else frozenset())
+    f = Filler(rng, names, set_ids(EXCLUDE_FROM[set_name]) if set_name in EXCLUDE_FROM else frozenset(), set_name != "test")
     mix = MIX[set_name]
     qs = []
     intents = list(dict.fromkeys(t[0] for t in tp["scenario"]))
