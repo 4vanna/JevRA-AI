@@ -124,7 +124,8 @@ def state_text(ctx: dict) -> str:
     names = {"project": "프로젝트", "clients": "고객사", "domains": "도메인", "start": "시작", "end": "종료",
              "ongoing": "진행 중", "duration_months": "기간(개월)", "period_group": "기간 구분",
              "cert_type": "자격 구분", "acquired": "취득일", "name": "자격명", "issuer": "발급기관",
-             "job": "직무", "job_grade": "직무등급", "skillset": "스킬셋", "category": "분류"}
+             "job": "직무", "job_grade": "직무등급", "skillset": "스킬셋", "category": "분류",
+             "question": "사용자 질문"}           # 챗봇 질의 (src/chatbot/query.py)
     parts = []
     for k, label in names.items():
         v = ctx.get(k)
