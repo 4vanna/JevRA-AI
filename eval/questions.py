@@ -4,7 +4,7 @@
 사용법 (저장소 루트에서):
     python eval/questions.py              # 개발용 전체 (query·clarify·notice)
     python eval/questions.py --limit 10   # 앞 10개만
-    python eval/questions.py --method jev # 조건을 LLM 없이 (eval/jev_only.build_query)
+    python eval/questions.py --method llm # 비교용: 이전 방식 (LLM 질문 해석, eval/llm_method.py)
 
 LLM·Jev 답은 캐시를 쓴다 (out/cache/chatbot, out/cache/judge). 별칭은 끈다.
 intent는 단기 지원(short_term_support)과 투입 가능(available_staff)을 같은 것으로 본다 (지금 흐름에서 같은 검색).
@@ -26,16 +26,21 @@ sys.path.insert(0, os.path.join(ROOT, "src", "chatbot"))
 import query  # noqa: E402
 
 LLM_USED, _lock = set(), threading.Lock()
-_parse = query.parse
 
 
-def counted_parse(req, base):
-    with _lock:
-        LLM_USED.add(req["question"])
-    return _parse(req, base)
+def use_llm_method():
+    """--method llm: build_query를 이전 방식으로 바꾸고 LLM 호출을 센다."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import llm_method
+    parse = llm_method.parse
 
+    def counted(req, base):
+        with _lock:
+            LLM_USED.add(req["question"])
+        return parse(req, base)
 
-query.parse = counted_parse
+    llm_method.parse = counted
+    query.build_query = llm_method.build_query
 
 
 def pct(a, b):
@@ -102,12 +107,10 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--examples", type=int, default=15, help="틀린 예시 개수")
-    ap.add_argument("--method", default="llm", choices=("llm", "jev"), help="조건 추출: LLM(기본) / LLM 없이 Jev (실험)")
+    ap.add_argument("--method", default="jev", choices=("jev", "llm"), help="조건 추출: Jev(기본) / 비교용 이전 LLM 방식")
     args = ap.parse_args()
-    if args.method == "jev":
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import jev_only
-        query.build_query = jev_only.build_query
+    if args.method == "llm":
+        use_llm_method()
 
     rows = [json.loads(line) for line in open(os.path.join(ROOT, "data", "questions", f"{args.set}.jsonl"), encoding="utf-8")]
     rows = rows[: args.limit]
@@ -116,7 +119,7 @@ def main():
     by_id = {r["id"]: r for r in rows}
 
     os.makedirs(os.path.join(ROOT, "out", "eval"), exist_ok=True)
-    suffix = "" if args.method == "llm" else f"_{args.method}"
+    suffix = "" if args.method == "jev" else f"_{args.method}"
     with open(os.path.join(ROOT, "out", "eval", f"questions_{args.set}{suffix}.jsonl"), "w", encoding="utf-8") as f:
         for r in res:
             f.write(json.dumps({**r, "gold": by_id[r["id"]]["gold"]}, ensure_ascii=False) + "\n")
