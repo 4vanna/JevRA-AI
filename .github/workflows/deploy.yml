@@ -86,7 +86,7 @@ jobs:
 
           IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
 
-          docker build --tag "$IMAGE" .
+          docker build --platform linux/amd64 --tag "$IMAGE" .
           docker push "$IMAGE"
 
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
