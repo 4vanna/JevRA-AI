@@ -4,7 +4,7 @@
     GET  /api/v1/health                   서버 상태 + 판정 모델 버전
     POST /api/v1/normalize                프로필 1건 정규화 (MD 원문 또는 폼)
     POST /api/v1/normalize/hr-decisions   HR 확정 결과 → 별칭 저장
-    POST /api/v1/chat                     질문 → query / clarify / notice
+    POST /api/v1/chat                     질문 → query / clarify / notice (답변 문장은 만들지 않음: BE가 query로 DB를 조회해 그대로 보여 줌)
 
 필드 이름은 camelCase. 코드 안은 snake_case라 응답·요청 경계에서만 바꾼다.
 키는 환경 변수 (TYPESAFE_API_KEY, CHATBOT_LLM_API_KEY …)로 받는다.
@@ -138,8 +138,6 @@ def hr_decisions(body: dict):
 def chat(body: dict):
     if "question" not in body or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(body.get("askedAt") or "")):
         return error(400, "INVALID_INPUT", "question 또는 askedAt(YYYY-MM-DD) 없음")
-    if body.get("searchResult") is not None:
-        return error(501, "NOT_IMPLEMENTED", "답변(answer) 단계는 아직 없음")
     req = {"question": body["question"] if isinstance(body["question"], str) else "", "askedAt": body["askedAt"],
            "history": body.get("history") or [], "pending": body.get("pending")}
     try:

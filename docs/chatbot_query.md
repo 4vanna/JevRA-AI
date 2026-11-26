@@ -14,7 +14,7 @@ python eval/questions.py --limit 10   # 앞 10개만
 python -m unittest tests/test_chatbot_query.py
 ```
 
-서버: `POST /api/v1/chat` ([main.py](../main.py)). 요청 `{conversationId, askedAt, question, history?, pending?}`, 응답은 항상 200 (요청 JSON이 깨졌거나 `question`·`askedAt`이 없으면 400 `INVALID_INPUT`). 검색 결과를 실은 답변(`searchResult`) 단계는 아직 없어 501 `NOT_IMPLEMENTED`입니다.
+서버: `POST /api/v1/chat` ([main.py](../main.py)). 요청 `{conversationId, askedAt, question, history?, pending?}`, 응답은 항상 200 (요청 JSON이 깨졌거나 `question`·`askedAt`이 없으면 400 `INVALID_INPUT`). 답변 문장은 만들지 않습니다: BE가 `query`로 DB를 조회해 결과를 그대로 보여 줍니다 (2026-11-26 결정, 흐름도의 검색 결과 확인·후보 순위 판정·응답 작성 단계는 하지 않음).
 
 LLM 설정은 `.env`의 `CHATBOT_LLM_API_KEY` / `CHATBOT_LLM_MODEL` / `CHATBOT_LLM_URL`(OpenAI 호환)입니다. 비우면 `GENERATOR_LLM_*` 묶음을 씁니다. 같은 요청의 답은 `out/cache/chatbot`에 저장합니다.
 
