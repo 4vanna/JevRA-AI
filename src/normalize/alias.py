@@ -48,6 +48,8 @@ def _k(m: dict) -> tuple:
 
 
 def _put(table: dict, e: dict) -> None:
+    if e["type"] not in entity_types():
+        return                                        # entity_types.yml에서 사라진 유형 (옛 별칭 파일)
     if e["decision"] not in LABELS and e["decision"] not in _ids(e["type"]):
         return                                        # standard.yml에서 사라진 ID
     k = (e["type"], e["key"], e["context"])

@@ -35,6 +35,8 @@ class ApiTest(unittest.TestCase):
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
+        with open(alias.ALIAS_PATH, "w", encoding="utf-8") as f:     # 사라진 유형의 옛 별칭이 있어도 정규화는 돈다
+            f.write('{"type": "CERT_ISSUER", "key": "x", "context": "", "decision": "EXCLUDED", "source": "hr"}\n')
         alias._table.cache_clear()
         self.addCleanup(alias._table.cache_clear)
         self.addCleanup(self.tmp.cleanup)
