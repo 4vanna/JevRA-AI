@@ -193,6 +193,11 @@ class RespondTest(unittest.TestCase):
     def test_invalid_input(self):
         self.assertEqual(respond("QUERY", self.SKILL, "   ")[0], {"type": "notice", "reason": "INVALID_INPUT"})
         self.assertEqual(respond("QUERY", self.SKILL, "가" * 501)[0]["reason"], "INVALID_INPUT")
+        self.assertEqual(respond("QUERY", self.SKILL, " 가 ")[0]["reason"], "INVALID_INPUT")         # 너무 짧은 입력
+
+    def test_hiring_out_of_scope(self):
+        self.assertNotIn("hiring_needs", Q.INTENTS)                                          # 채용은 MVP 범위 밖 → 분기가 OUT_OF_SCOPE
+        self.assertIn("채용", Q.BRANCH["OUT_OF_SCOPE"])
 
     def test_query(self):
         out, llm = respond("QUERY", {**self.SKILL, "intent": "training_targets"}, "자바 교육 필요한 사람")
@@ -219,6 +224,52 @@ class RespondTest(unittest.TestCase):
         with mock.patch.object(Q, "jev_call", side_effect=Q.JevError("down")):
             out = Q.respond({"question": "자바 하는 사람", "askedAt": ASKED})
         self.assertEqual(out, {"type": "notice", "reason": "TEMPORARY_ERROR"})
+
+
+def linked(status, suggestions=()):
+    """표준 항목 연결 결과를 정해 두고 respond (분기 QUERY)"""
+    def link(question, items):
+        return [{"text": t, "field": f, "standardIds": ["S001"] if status[i] == "linked" else [], "status": status[i],
+                 "confidence": 0.6, "suggestions": list(suggestions) if status[i] == "unresolved" else [], "hrReason": None}
+                for i, (f, t) in enumerate(items)]
+    return link
+
+
+class LinkBranchTest(unittest.TestCase):
+    """흐름도 '표준 항목 연결': 후보 있음 → 선택 되묻기, 연결 항목 없음 → NOT_FOUND, 일부만 못 찾음 → 검색"""
+    TWO = {"intent": "available_staff", "conditions": [{"field": "skillIds", "text": "자바"}, {"field": "projectIds", "text": "NEW ITO 사업 1차"}]}
+    SUGG = [{"standardId": "P1903", "name": "NEW 2011년 ITO 사업 1차", "probability": 0.45},
+            {"standardId": "P1483", "name": "NEW 2016년 ITO 사업 1차", "probability": 0.44}]
+
+    def run_link(self, answer, link, pending=None):
+        jev = {"answers": {"branch": {"choice": "QUERY", "confidence": 0.9, "probabilities": {}}}}
+        with mock.patch.object(Q, "jev_call", return_value=jev), mock.patch.object(Q, "llm_json", return_value=answer), \
+                mock.patch.object(Q, "link", side_effect=link), mock.patch.object(Q, "member_skill_ids", return_value={}):
+            return Q.respond({"question": "5월 자바 NEW ITO 사업 1차 해본 사람", "askedAt": ASKED, "history": [], "pending": pending})
+
+    def test_candidate(self):
+        out = self.run_link(self.TWO, linked(["linked", "unresolved"], self.SUGG))
+        self.assertEqual((out["type"], out["about"]), ("clarify", "candidate"))
+        self.assertEqual([o["standardId"] for o in out["options"]], ["P1903", "P1483"])
+        self.assertIn('"NEW ITO 사업 1차"', out["question"])
+        self.assertEqual(out["pending"]["intent"], "available_staff")                     # 목적은 이미 앎
+        self.assertEqual(out["pending"]["filters"], {"skillIds": ["S001"]})
+        out = self.run_link(self.TWO, linked(["linked", "unresolved"], [{"standardId": "S001", "name": "Java", "probability": 0.5}]))
+        self.assertEqual(out["type"], "query")                                             # 이미 조건에 있는 후보는 묻지 않음
+
+    def test_not_found_and_partial(self):
+        out = self.run_link(self.TWO, linked(["unresolved", "unresolved"]))
+        self.assertEqual(out, {"type": "notice", "reason": "NOT_FOUND"})
+        out = self.run_link(self.TWO, linked(["linked", "unresolved"]))
+        self.assertEqual((out["type"], out["filters"]), ("query", {"skillIds": ["S001"]}))   # 못 찾은 건 resolved에만
+
+    def test_llm_question(self):
+        jev = {"answers": {"branch": {"choice": "CLARIFY_PURPOSE", "confidence": 0.9, "probabilities": {}}}}
+        answers = [{"intent": None, "conditions": []}, {"question": "어떤 일로 찾으시나요?"}]
+        with mock.patch.object(Q, "jev_call", return_value=jev), mock.patch.object(Q, "llm_json", side_effect=answers):
+            out = Q.respond({"question": "자바 하는 사람", "askedAt": ASKED})
+        self.assertEqual(out["question"], "어떤 일로 찾으시나요?")
+        self.assertTrue(out["options"])                                                    # 보기는 정해 둔 목적 4개
 
 
 if __name__ == "__main__":

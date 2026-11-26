@@ -14,6 +14,8 @@ python eval/questions.py --limit 10   # 앞 10개만
 python -m unittest tests/test_chatbot_query.py
 ```
 
+서버: `POST /api/v1/chat` ([main.py](../main.py)). 요청 `{conversationId, askedAt, question, history?, pending?}`, 응답은 항상 200 (요청 JSON이 깨졌거나 `question`·`askedAt`이 없으면 400 `INVALID_INPUT`). 검색 결과를 실은 답변(`searchResult`) 단계는 아직 없어 501 `NOT_IMPLEMENTED`입니다.
+
 LLM 설정은 `.env`의 `CHATBOT_LLM_API_KEY` / `CHATBOT_LLM_MODEL` / `CHATBOT_LLM_URL`(OpenAI 호환)입니다. 비우면 `GENERATOR_LLM_*` 묶음을 씁니다. 같은 요청의 답은 `out/cache/chatbot`에 저장합니다.
 
 ## 흐름
@@ -30,7 +32,10 @@ LLM 설정은 `.env`의 `CHATBOT_LLM_API_KEY` / `CHATBOT_LLM_MODEL` / `CHATBOT_L
 | ① 질문 해석 | LLM이 intent 하나와 조건 표기를 **질문 글자 그대로** 뽑습니다. 표준 ID는 만들지 않습니다. 질문에 없는 표기는 버립니다 (지어낸 조건 방지) | `parse` |
 | ② 표준 항목 연결 | 정규화와 같은 전처리 → 호출 전 규칙 → 후보 검색 → Jev 판정 → 자동 확정 기준을 씁니다. 질문 문장이 Jev의 문맥(`사용자 질문`)으로 들어갑니다. 별칭은 읽지도 쓰지도 않습니다 | `link` |
 | ③ 기간·합치기 | 상대 기간 풀기, 보유기술 ID 채우기, 이전 조건 합치기 | `build_query` |
-| 응답 | 분기에 따라 query / clarify / notice. 빈 질문·500자 초과는 `INVALID_INPUT`, Jev·LLM 호출 실패는 `TEMPORARY_ERROR`, 되묻기 2번 초과는 `TOO_MANY_CLARIFY` | `respond` |
+| ④ 연결 확인 | 흐름도 '표준 항목 연결' 분기. 확정 못 한 표기에 후보가 있으면 후보 중 선택을 되묻습니다 (`about: candidate`, 이미 조건에 들어간 후보는 빼고 최대 3개). 이번 질문의 조건이 하나도 연결되지 않았으면 `NOT_FOUND`. 일부만 못 찾았으면 나머지로 검색하고 못 찾은 표기는 `resolved`에 `unresolved`로 남습니다 | `linked_or_ask` |
+| 응답 | 분기에 따라 query / clarify / notice. 빈 질문·2자 미만·500자 초과는 `INVALID_INPUT`, Jev·LLM 호출 실패는 `TEMPORARY_ERROR`, 되묻기 2번 초과는 `TOO_MANY_CLARIFY`. 되묻는 문장(목적·대상)은 LLM이 쓰고, 실패하면 정해 둔 문구 | `respond` · `clarify` |
+
+채용 필요 기술(`hiring_needs`)은 MVP에서 빠져 intent에서 뺐습니다. 이런 질문은 분기가 `OUT_OF_SCOPE`로 보냅니다 (BE 요청, 2026-11-26). intent는 8개입니다.
 
 ### clarify, notice
 
@@ -44,7 +49,28 @@ LLM 설정은 `.env`의 `CHATBOT_LLM_API_KEY` / `CHATBOT_LLM_MODEL` / `CHATBOT_L
 {"type": "notice", "reason": "OUT_OF_SCOPE"}
 ```
 
-BE는 `pending`을 보관했다가 사용자 답과 함께 다음 요청에 그대로 실어 보냅니다. `about: target`이면 `options`는 비어 있습니다.
+```json
+{"type": "clarify", "about": "candidate", "question": "\"NEW ITO 사업 1차\"는 어느 것을 말씀하시나요?",
+ "options": [{"label": "NEW 2011년 ITO 사업 1차", "field": "projectIds", "standardId": "P1903"},
+             {"label": "NEW 2016년 ITO 사업 1차", "field": "projectIds", "standardId": "P1483"}],
+ "resolved": [...],
+ "pending": {"intent": "project_review", "filters": {"roleIds": ["R18"]}, "target": {}, "clarify": "candidate", "clarifyCount": 1}}
+
+{"type": "notice", "reason": "NOT_FOUND"}
+```
+
+**`pending` (요청·응답 공통, 명세에 넣을 칸)**: 되묻는 동안 그때까지 알아낸 조건입니다. AI는 대화를 저장하지 않으므로, BE는 clarify 응답의 `pending`을 보관했다가 사용자 답과 함께 다음 요청에 **그대로** 실어 보냅니다. 되묻기가 아닌 응답(query·notice)이 오면 버립니다.
+
+| 칸 | 뜻 |
+|---|---|
+| `intent` | 아는 목적 (목적을 되물으면 `null`, 후보 선택이면 그 목적) |
+| `filters` · `target` | 지금까지 확정한 조건 (query와 같은 모양) |
+| `clarify` | 무엇을 되물었는지: `purpose` 목적 / `target` 대상 / `candidate` 후보 중 선택 |
+| `clarifyCount` | 되물은 횟수. 2번을 넘기면 `TOO_MANY_CLARIFY` |
+
+사용자가 보기를 고르면 그 보기의 `label`을 다음 `question`으로 보내면 됩니다 (목적 보기는 목적 이름, 후보 보기는 표준 이름 그대로라 바로 연결됨). `about: target`이면 `options`는 비어 있습니다.
+
+`notice.reason`: `OUT_OF_SCOPE`(범위 밖, 채용 질문 포함) · `NOT_FOUND`(질문 속 조건을 하나도 표준 항목에 연결하지 못함) · `INVALID_INPUT` · `TOO_MANY_CLARIFY` · `TEMPORARY_ERROR`.
 
 ## 칸
 
@@ -264,6 +290,15 @@ LLM이 자주 틀리는 곳을 코드로 고칩니다. 평가셋 문장은 프�
 - 검증용 칸별: 역할 90.5% → 100%, intent 88.9% → 91.3%, 기술 92.1% → 94.7%. 프로젝트(60%)와 고객사(72%)는 그대로입니다.
 - 뺀 것: 확정 못 한 도메인 표기를 고객사·도메인 질문으로 ("동방", "공공기관"). 개발용 3건이 맞았지만 검증용 틀린 ID가 1건 늘어 넣지 않았습니다.
 - 평가 데이터 문제 (챗봇 수정 대상 아님): 생성기가 프로젝트 이름에서 연도를 빼서 같은 고객사의 두 프로젝트에 똑같이 맞는 질문이 있습니다 (개발용 QD034·QD054). 개발용2에는 질문에 "끝난" 말이 없는데 정답에 `projectStatus: ended`가 있는 문항이 3개 있습니다.
+
+**평가셋 다시 만든 뒤 + 흐름도 반영 (2026-11-26, 새 기준)**: 생성기를 고쳐 정답이 둘 이상인 프로젝트 표기·조건 말이 빠진 문장을 없애고 개발용·개발용2·검증용을 다시 만들었습니다 (`docs/question_set.md`). 개발용의 채용 질문 12개는 정답이 범위 밖 안내로 바뀌었습니다. 같은 때 흐름도의 후보 중 선택·`NOT_FOUND`·짧은 입력·LLM이 쓰는 되묻기 문장·채용 제외를 넣었습니다. 데이터가 달라 위 점수와 직접 비교하지 않습니다.
+
+| `python eval/compare.py` | 개발용 | 개발용2 | 검증용 | 틀린 ID (dev / dev2 / val) |
+|---|---|---|---|---|
+| LLM 방식 (운영) | 82.7% | 91.3% | 84.7% | 2 / 3 / 6 |
+
+- 정답은 예전 동작 기준이라 새 되묻기·안내도 오답으로 셉니다: 검증용 응답 종류 오답 10건 중 후보 선택 2, `NOT_FOUND` 5. 개발용에서 본 `NOT_FOUND`는 예전 동작에서도 조건을 빼고 검색해 틀리던 문항이고, 후보 선택은 맞는 후보 하나를 확인하는 질문("KR 2006년 CRM 고도화" → 한국철도시설공단 2006년 CRM 고도화)이 많았습니다.
+- 처음 채점 때 Jev 키 문제와 동시 요청 실패로 일시 오류가 많아 다시 돌렸습니다 (실패한 답은 캐시에 남지 않음).
 
 새 데이터의 틀린 ID는 고객사 수정과 상관없이 있던 것으로, 프로젝트를 놓쳐 이름 속 고객사·말이 조건이 된 경우("SK", "온라인 여행 예약"), 일반 도메인 표현("제조" → 다른 제조 도메인), 역할을 직무로 본 경우("시스템 아키텍트"), 이름 자르기("카카오 페이" → 카카오)입니다.
 

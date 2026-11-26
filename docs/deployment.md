@@ -2,7 +2,11 @@
 
 `develop` 반영 → Docker 이미지 빌드 → 컨테이너 `/health` 검사 → Harbor 업로드 → Infra의 AI 이미지 태그 갱신 → Argo CD 동기화 순서로 진행한다.
 
-배포 대상은 현재 Dockerfile이 실행하는 `main.py`의 FastAPI 기본 서버다. 정규화 코드의 API 연결, DB, 외부 모델 연동과 파일 저장소 구성은 별도 작업이다.
+배포 대상은 Dockerfile이 실행하는 `main.py`의 FastAPI 서버다 (`src`·`config` 포함). 열린 주소: `GET /health`(배포 검사, `{"status": "ok"}` 고정), `GET /api/v1/health`, `POST /api/v1/normalize`, `POST /api/v1/normalize/hr-decisions`, `POST /api/v1/chat`. 형식은 정규화·챗봇 API 명세.
+
+컨테이너 환경 변수 (쿠버네티스 Secret, 이미지·저장소에 넣지 않음): `TYPESAFE_API_KEY`(Jev), `CHATBOT_LLM_API_KEY`·`CHATBOT_LLM_MODEL`·`CHATBOT_LLM_URL`(챗봇 LLM), `GEMINI_API_KEY`(대체 판정 모델, 없으면 Jev 실패 시 바로 HR 검토). `.env`는 `.dockerignore`로 이미지에서 빠진다.
+
+주의: HR 확정 별칭(`out/alias/aliases.jsonl`)과 호출 캐시(`out/cache`)는 컨테이너 안 파일이라 파드가 다시 뜨면 사라진다. 별칭 DB 저장(명세 '추가될 기능') 전까지는 볼륨을 붙이거나, 사라져도 되는 상태로 본다. 복제본을 늘리면 별칭이 파드마다 따로 쌓인다.
 
 ## GitHub Actions Secrets
 

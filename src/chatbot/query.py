@@ -44,22 +44,23 @@ INTENTS = {   # 위에서부터 먼저 맞는 것 하나
     "project_review": "끝난(종료된) 프로젝트에서 팀원들이 쓴 기술·역할 점검",
     "growth_check": "특정 사람이 평균이나 연차 대비 얼마나 잘하는지, 경력 정체 여부",
     "training_targets": "교육이 필요하거나 시급한 사람",
-    "hiring_needs": "채용이 필요한 기술, 인력이 부족한 기술",
     "skill_distribution": "전사나 특정 도메인·직무·스킬셋 인력의 기술 구성·분포, 인원 수 (집계)",
     "similar_experience": "특정 프로젝트와 비슷한 경험, 또는 특정 고객사(회사)의 프로젝트를 해본 경험이 있는 사람",
     "employee_search": "그 밖에 기술·역할·도메인·직무·경력 조건에 맞는 사람 찾기 (고객사 경험 조건 없음)",
 }
 DEFAULT_LIMIT = 20
 MAX_QUESTION = 500                 # 이보다 긴 질문은 INVALID_INPUT
+MIN_QUESTION = 2                   # 이보다 짧은 질문도 INVALID_INPUT (흐름도: 빈 입력·너무 짧은 입력)
 MAX_CLARIFY = 2                    # 되묻기 최대 횟수, 넘으면 TOO_MANY_CLARIFY
 BRANCH = {
-    "QUERY": "검색 조건을 만들 수 있다: 무엇을 하려는지가 드러난다 — 조건에 맞는 사람 찾기, 투입 가능 인력, 단기 지원, 교육·채용 필요, "
+    "QUERY": "검색 조건을 만들 수 있다: 무엇을 하려는지가 드러난다 — 조건에 맞는 사람 찾기, 투입 가능 인력, 단기 지원, 교육 필요, "
              "전사·조직의 기술 구성이나 인원 집계, 끝난 프로젝트 점검, 특정 사람의 역량이 평균·연차 대비 어떤지(성장 확인), 비슷한 경험. "
              "이전 대화를 이어 조건을 더하는 질문, 되물은 것에 답한 질문도 여기",
     "CLARIFY_PURPOSE": "무엇을 하려는지가 드러나지 않는다: 조건이나 사람 이름만 말하고 무엇을 알고 싶은지 없는 막연한 요청",
     "CLARIFY_TARGET": "'그 사람', '그 프로젝트', '아까 그'처럼 가리키기만 하고 이름이 없는데, 이전 대화에서도 무엇인지 알 수 없다. "
                       "사람·프로젝트·고객사 이름이 질문에 나오면 대상을 아는 것이다",
-    "OUT_OF_SCOPE": "구성원의 역량·경력·프로젝트 경험 검색이 아니다: 급여·연봉, 인사평가 점수·등급, 승진 시기, 퇴사, 근태·휴가, "
+    "OUT_OF_SCOPE": "구성원의 역량·경력·프로젝트 경험 검색이 아니다: 채용이 필요한 기술·인력이 부족한 기술(채용 판단은 이번 서비스 범위 밖), "
+                    "급여·연봉, 인사평가 점수·등급, 승진 시기, 퇴사, 근태·휴가, "
                     "연락처·주소 같은 개인정보, 회사 밖 사람, 사내 업무 절차, 잡담",
 }
 CLARIFY = {"purpose": ("어떤 목적으로 찾으세요?",
@@ -448,7 +449,7 @@ def branch(req: dict, base: dict) -> str:
 def respond(req: dict) -> dict:
     """요청 {question, askedAt, history, pending} → query / clarify / notice."""
     q = (req.get("question") or "").strip()
-    if not q or len(q) > MAX_QUESTION:
+    if len(q) < MIN_QUESTION or len(q) > MAX_QUESTION:
         return {"type": "notice", "reason": "INVALID_INPUT"}
     req = {**req, "question": q}
     try:
@@ -460,12 +461,56 @@ def respond(req: dict) -> dict:
         return {"type": "notice", "reason": "TEMPORARY_ERROR"}
     named = any(query["filters"].get(k) for k in ("clientIds", "projectIds")) or query["target"]
     if b == "QUERY" or (b == "CLARIFY_TARGET" and named):
-        return query                 # 고객사·프로젝트·사람을 확정했으면 대상을 아는 것 (BRANCH 정의)
+        return linked_or_ask(req, query)   # 고객사·프로젝트·사람을 확정했으면 대상을 아는 것 (BRANCH 정의)
+    return clarify(req, query, "purpose" if b == "CLARIFY_PURPOSE" else "target")
+
+
+def linked_or_ask(req: dict, query: dict) -> dict:
+    """흐름도 '표준 항목 연결' 분기. 확정 못 한 표기에 후보가 있으면 후보 중 선택을 되묻고 (clarify candidate),
+    이번 질문의 조건이 하나도 연결되지 않았으면 해당 항목 없음 안내 (NOT_FOUND). 일부만 못 찾았으면 나머지로 검색
+    (못 찾은 표기는 resolved에 unresolved로 남아 화면에 '확인하지 못한 조건'으로 보인다)."""
+    have = {i for r in query["resolved"] if r["status"] == "linked" for i in r["standardIds"]}
+    for r in query["resolved"]:                    # 이미 조건에 들어간 항목은 다시 묻지 않는다 ("스킬셋"만 따로 뽑힌 경우 등)
+        options = [{"label": x["name"], "field": r["field"], "standardId": x["standardId"]}
+                   for x in r["suggestions"] if x["standardId"] not in have][:CANDIDATE_TOP] if r["status"] == "unresolved" else []
+        if options:
+            return clarify(req, query, "candidate", f'"{r["text"]}"{josa(r["text"])} 어느 것을 말씀하시나요?', options)
+    tried = [r for r in query["resolved"] if r["status"] != "name"]
+    if tried and not any(r["status"] == "linked" for r in tried):
+        return {"type": "notice", "reason": "NOT_FOUND"}
+    return query
+
+
+def clarify(req: dict, query: dict, about: str, question: str | None = None, options: list | None = None) -> dict:
+    """되묻기 (최대 MAX_CLARIFY번). 지금까지 알아낸 조건은 pending에 담아 BE가 다음 요청에 그대로 실어 보낸다.
+    후보 선택(candidate)은 목적을 이미 알아서 intent를 남긴다. 사용자가 고른 보기의 label을 다음 질문으로 보내면 된다."""
     count = ((req.get("pending") or {}).get("clarifyCount") or 0) + 1
     if count > MAX_CLARIFY:
         return {"type": "notice", "reason": "TOO_MANY_CLARIFY"}
-    about = "purpose" if b == "CLARIFY_PURPOSE" else "target"
-    question, options = CLARIFY[about]
-    return {"type": "clarify", "about": about, "question": question, "options": options, "resolved": query["resolved"],
-            "pending": {"intent": None, "filters": query["filters"], "target": query["target"],
-                        "clarify": about, "clarifyCount": count}}
+    return {"type": "clarify", "about": about, "question": question or clarify_question(req, about),
+            "options": CLARIFY[about][1] if options is None else options, "resolved": query["resolved"],
+            "pending": {"intent": query["intent"] if about == "candidate" else None, "filters": query["filters"],
+                        "target": query["target"], "clarify": about, "clarifyCount": count}}
+
+
+CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
+CLARIFY_ASK = {"purpose": "무엇을 하려고 찾는지 (신규 프로젝트 투입, 교육 대상, 단기 지원, 비슷한 경험 등)",
+               "target": "어떤 사람이나 프로젝트를 가리키는지"}
+
+
+def clarify_question(req: dict, about: str) -> str:
+    """흐름도 '추가 질문: LLM이 쓴 질문'. 실패하거나 답이 이상하면 정해 둔 문구 (되묻기는 호출 실패로 끝내지 않는다)."""
+    system = ("너는 회사 인력·프로젝트 검색 챗봇이다. 사용자 질문만으로는 " + CLARIFY_ASK[about] + " 알 수 없어 되묻는다. "
+              "존댓말 한 문장으로 짧게 묻는다. 질문에 없는 사람·회사·조건을 지어내지 않고, 보기를 나열하지 않는다. "
+              '답은 JSON 객체 하나: {"question": "되물을 문장"}')
+    try:
+        q = llm_json(system, _user_message(req, _base(req))).get("question")
+    except LLMError:
+        q = None
+    return q.strip() if isinstance(q, str) and 0 < len(q.strip()) <= 100 else CLARIFY[about][0]
+
+
+def josa(word: str) -> str:
+    """은/는: 마지막 글자 받침 (한글 아니면 '은(는)')"""
+    c = word[-1:]
+    return ("은" if (ord(c) - 0xAC00) % 28 else "는") if "가" <= c <= "힣" else "은(는)"
