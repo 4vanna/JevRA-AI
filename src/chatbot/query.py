@@ -1,9 +1,9 @@
 """챗봇 질문 → 응답 (query / clarify / notice). 질의 해석·정규화는 Jev와 규칙, 되묻는 문장만 LLM (JEV-118)
 
     입력 검사         빈 입력·2자 미만·500자 초과 → INVALID_INPUT
-    첫 Jev 요청       분기(검색 / 목적 되묻기 / 대상 되묻기 / 범위 밖)·intent·조각 선택을 한 번에. 범위 밖이면 notice
-    조각 선택(Jev)    질문을 1~4단어 조각으로 잘라 선택지로, 종류(기술·고객사·도메인·일·사람 이름)마다 해당 조각 고르기.
-                     고른 게 있으면 그 조각을 빼고 한 번 더 (두 번째 조건)
+    첫 Jev 요청       분기(검색 / 목적 되묻기 / 대상 되묻기 / 범위 밖)·intent·낱말 라벨을 한 번에. 범위 밖이면 notice
+    낱말 라벨(Jev)    낱말마다 "어느 종류(기술·고객사·도메인·일·사람 이름) 이름의 첫 낱말 / 이어지는 낱말 / 해당 없음".
+                     이어지는 같은 종류 낱말을 묶어 조각으로 (경계는 Jev가 정함, 같은 종류가 여럿이어도 한 번에)
     조각 정리(규칙)   조사·일반어 떼기, 역할·직무·스킬셋은 표시 단어로, 표준 역할 이름 사전, "○○ 스킬셋·직무" 앞 구간
     프로젝트(Jev)     글자가 비슷한 표준 프로젝트 상위 3개를 보기로 "질문이 가리키는 프로젝트는?"
     표준 항목 연결    표기 → 표준 ID. 정규화와 같은 규칙·후보 검색·Jev 판정 (src/normalize). 실패하면 헷갈리기 쉬운 종류로 다시
@@ -78,19 +78,26 @@ CLARIFY = {"purpose": ("어떤 목적으로 찾으세요?",
 CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
 
 # ---------------------------------------------------------------------------
-# 조각 선택 기준
+# 낱말 라벨 기준
 # ---------------------------------------------------------------------------
 
-# 조각 선택: 종류마다 Jev에 묻는 설명. work(일)로 고른 조각은 규칙으로 역할·직무·스킬셋 중 하나 (kinds_for)
+# 낱말 라벨: 종류마다 Jev에 주는 설명. work(일)로 묶인 조각은 규칙으로 역할·직무·스킬셋 중 하나 (kinds_for)
 GUIDE = {"skillIds": "기술·언어·프레임워크·도구·제품 이름",
          "clientIds": "고객사·회사·기관 이름 (프로젝트 이름 안에 들어 있는 회사 이름은 제외)",
          "domainIds": "산업·도메인 이름 (통신, 금융, 제조, 공공, 미디어 …)",
          "work": "사람이 맡는 일이나 전문 분야의 이름: 프로젝트 역할(PM, PL, DBA, 백엔드 개발자, ○○ 담당, ○○ 엔지니어, ○○ 아키텍트), "
                  "'○○ 직무'의 ○○, '○○ 스킬셋'의 ○○, 직군('개발자', '아키텍트')",
          "employeeName": "특정 사람(구성원)의 이름"}
-PICK_MIN = 0.4                     # 조각 선택 확신 기준 (고른 조각은 연결 Jev가 다시 검사. 개발용: 0.3이면 틀린 ID가 생김)
+KIND_NAME = {"skillIds": "기술", "clientIds": "고객사", "domainIds": "도메인", "work": "일(역할·직무·스킬셋)",
+             "employeeName": "사람 이름"}
+LABELS = {"O": "어느 이름에도 속하지 않는다: 동사·형용사, 기간·인원수, 지시어(그·이·저·그중·여기), "
+               "이름 없이 쓴 일반어(기술·역할·인력·사람·팀원·프로젝트·경험·직무·스킬셋·쪽·분야·관련)",
+          **{f"{t}-{k}": (f"{n}의 첫 낱말 ({GUIDE[k]})" if t == "B" else f"바로 앞 낱말에 이어지는 같은 {n}의 낱말")
+             for k, n in KIND_NAME.items() for t in "BI"}}
+IN_NAME = 0.4                      # '해당 없음'(O)이 아닐 확률이 이 이상이면 이름의 낱말 (낯선 이름은 O 확신이 0.5 안팎)
+KIND_MIN = 0.2                     # 이름 조각의 종류 후보: 그 종류 확률(B+I, 이름일 확률 대비 평균)이 이 이상이면 모두 연결해 본다
 CONFIDENT = 0.9                    # Jev가 고르지 않은 종류로 연결하거나, 사람 이름 조각을 다른 항목으로 볼 때의 확신 기준
-BARE_JOB = ("개발자", "아키텍트")    # 꾸밈말 없이 직군만 쓴 말은 직무
+BARE_JOB = {"개발자": "J05", "아키텍트": "J03"}   # 꾸밈말 없이 직군만 쓴 말은 직무 (명세 규칙, 판정 없이 바로 확정)
 MARKERS = {"스킬셋": "skillsetIds", "직무": "jobIds"}
 # 연결 실패·대상 아님일 때 다시 시도할 종류 (헷갈리기 쉬운 순서)
 RETRY = {"jobIds": ["roleIds"], "roleIds": [], "skillsetIds": ["roleIds"],
@@ -221,6 +228,8 @@ def _judge(question: str, items: list[tuple[str, str]]) -> list[dict]:
     for i, (field, raw) in enumerate(items):
         text = re.sub(r"\s*프로젝트$", "", raw) or raw if field == "projectIds" else raw   # 표준 프로젝트 이름은 "프로젝트"로 안 끝남
         ids = generic_ids(FIELD_TYPE[field], text, question)
+        if not ids and field == "jobIds" and text in BARE_JOB:
+            ids = [BARE_JOB[text]]                 # 꾸밈말 없는 직군: 표준 이름(Software Development)과 달라 판정이 확정 못 함
         if not ids and field == "projectIds":      # 정규화는 고객사 칸까지 맞아야 규칙 확정, 질문에는 그 칸이 없음
             hit = index("PROJECT").exact.get(_mention(i, field, text, question)["key"], ())
             ids = sorted(hit) if len(hit) == 1 else []
@@ -294,7 +303,7 @@ def link(question: str, items: list[tuple[str, list[tuple[str, bool]]]]) -> list
 
 
 # ---------------------------------------------------------------------------
-# 조각 선택 (Jev) + 정리 (규칙)
+# 낱말 라벨 (Jev) + 정리 (규칙)
 # ---------------------------------------------------------------------------
 
 def strip_josa(s: str) -> str:
@@ -320,37 +329,67 @@ def spans(q: str, longest: int = 4) -> list[str]:
     return list(dict.fromkeys(x for x in out if x))
 
 
-def ask(state: str, sp: list[str], exclude: dict, first: bool = False) -> dict:
-    """Jev 1회: 종류마다 해당 조각 고르기 (선택지 = 조각 + NONE). first면 분기·intent도 같이 묻는다."""
+def words(q: str) -> list[tuple[str, int, int]]:
+    """낱말과 질문 속 위치 [(낱말, 시작, 끝)]. 앞뒤 쉼표·마침표는 뗀다 (이름 속 쉼표·마침표는 묶을 때 질문에서 그대로 가져온다)."""
+    out = []
+    for m in re.finditer(r"[^\s?!]+", q):
+        s, e = m.start(), m.end()
+        while s < e and q[s] in ",.":
+            s += 1
+        while e > s and q[e - 1] in ",":
+            e -= 1
+        if s < e:
+            out.append((q[s:e], s, e))
+    return out
+
+
+def ask(state: str, ws: list[tuple[str, int, int]]) -> dict:
+    """첫 Jev 요청 1회: 분기·intent와 낱말마다 라벨(어느 종류 이름의 첫 낱말 B / 이어지는 낱말 I / 해당 없음 O)."""
     qs = {"branch": {"type": "choice", "criteria": BRANCH, "instructions":
                      "사용자 질문을 인력·프로젝트 검색 챗봇이 어떻게 처리할지 고른다. 이전 대화와 되물은 내용이 있으면 함께 본다."},
           "intent": {"type": "choice", "criteria": INTENTS, "instructions":
-                     "검색 목적 하나를 고른다 (위에서부터 먼저 맞는 것). 이전 대화를 이어 가는 질문이면 이어지는 목적을 고른다."}} if first else {}
-    for f, guide in GUIDE.items():
-        opts = {f"c{i}": s for i, s in enumerate(sp) if not any(s in e or e in s for e in exclude.get(f, []))}
-        opts["NONE"] = "해당하는 조각이 없다"
-        qs[f] = {"type": "choice", "criteria": opts, "instructions":
-                 f"이번 질문에서 {guide}에 해당하는 조각을 고른다. 이름 전체가 들어 있으면서 조사·동사·다른 단어가 가장 적게 붙은 조각을 고른다. "
-                 "줄임말·한글 표기·영문 표기·오타도 이름으로 본다. 없으면 NONE. 이전 대화에서 이미 말한 조건은 빼고 이번 질문에 새로 나온 것만."}
+                     "검색 목적 하나를 고른다 (위에서부터 먼저 맞는 것). 이전 대화를 이어 가는 질문이면 이어지는 목적을 고른다."}}
+    for i, (w, _, _) in enumerate(ws):
+        qs[f"t{i}"] = {"type": "choice", "criteria": LABELS, "instructions":
+                       f"이번 질문의 {i + 1}번째 낱말 「{w}」 (바로 앞 낱말: 「{ws[i - 1][0] if i else '(없음)'}」)이 어떤 이름의 일부인지 고른다. "
+                       "조사가 붙어 있어도 이름이면 이름으로 본다. 줄임말·한글 표기·영문 표기·오타도 이름으로 본다. "
+                       "사람 이름에 붙은 '이·의·가'는 사람 이름. 이전 대화에서 이미 말한 조건은 O."}
     return jev_call(state, qs, kind="조각선택")["answers"]
 
 
-def pick(state: str, sp: list[str], first: dict) -> dict[str, list[tuple[str, float]]]:
-    """종류 → [(조각, 확신)]. 첫 답에 이어, 고른 조각(과 겹치는 조각)을 빼고 다시: 두 번째, (work가 둘이면) 세 번째."""
-    picked = collections.defaultdict(list)
+def pick(q: str, ws: list[tuple[str, int, int]], answers: dict) -> dict[str, list[tuple[str, float]]]:
+    """낱말 라벨 → 종류 → [(조각, 종류 확률)]. 이어지는(I) 같은 종류 낱말을 한 조각으로 묶는다.
+    보기별 확률로 판단: O가 아닐 확률이 IN_NAME 이상이면 이름 낱말, 종류 확률이 KIND_MIN 이상인 종류는 모두 후보 (연결에서 차례로 시도)."""
+    picked, cur = collections.defaultdict(list), None          # cur = [주 종류, 시작, 끝, {종류: 확률 합}, 낱말 수]
 
-    def take(ans, kinds):
-        for f in kinds:
-            v = ans[f]
-            if v["choice"] != "NONE" and v["confidence"] >= PICK_MIN:
-                picked[f].append((sp[int(v["choice"][1:])], v["confidence"]))
+    def close():
+        if not cur:
+            return
+        toks = strip_josa(q[cur[1]:cur[2]].rstrip(".")).split()
+        while toks and strip_josa(toks[-1]).startswith(tuple(MARKERS)):   # 표시어(직무·스킬셋)는 이름이 아니다
+            toks = toks[:-1]
+        for k, v in cur[3].items():
+            if toks and v / cur[4] >= KIND_MIN:
+                picked[k].append((" ".join(toks), v / cur[4]))
 
-    take(first, GUIDE)
-    for rnd in range(2):
-        if not picked or (rnd and len(picked.get("work", [])) < 2):
-            break
-        again = ask(state, sp, {f: [s for s, _ in v] for f, v in picked.items()})
-        take(again, ["work"] if rnd else list(picked))
+    for i, (_, s, e) in enumerate(ws):
+        a = answers.get(f"t{i}") or {}
+        pr = a.get("probabilities") or {a.get("choice", "O"): 1.0}
+        name_p = 1 - pr.get("O", 0)
+        if name_p < IN_NAME:
+            close()
+            cur = None
+            continue
+        kinds = {k: (pr.get(f"B-{k}", 0) + pr.get(f"I-{k}", 0)) / name_p for k in KIND_NAME}
+        top = max(kinds, key=kinds.get)
+        if cur and cur[0] == top and pr.get(f"I-{top}", 0) >= pr.get(f"B-{top}", 0):
+            cur[2], cur[4] = e, cur[4] + 1
+            for k in kinds:
+                cur[3][k] += kinds[k]
+        else:
+            close()
+            cur = [top, s, e, kinds, 1]
+    close()
     return picked
 
 
@@ -372,7 +411,8 @@ def kinds_for(span: str, picks: list[tuple[str, float]], question: str) -> list[
     work: 뒤에 '직무'·직군만 쓴 말 → 직무, 뒤에 '스킬셋'·스킬셋 이름 그대로 → 스킬셋, 그 밖 → 역할.
     사람 이름은 넣지 않는다 (연결이 안 되면 이름으로, conditions에서)."""
     followed = lambda w: re.search(re.escape(span) + r"\s*" + w, question)
-    skillset = followed("스킬셋") or make_key(span) in index("SKILLSET").exact
+    k = make_key(span)
+    skillset = followed("스킬셋") or (k in index("SKILLSET").exact and k not in index("ROLE").exact)   # 둘 다인 이름(PMO)은 표시가 있을 때만
     kinds = []
     for f, _ in sorted(picks, key=lambda x: -x[1]):
         if f == "employeeName":
@@ -436,13 +476,14 @@ def marker_links(question: str) -> list[dict]:
     return out
 
 
-def modified(word: str, question: str) -> str | None:
+def modified(word: str, question: str, others: set[str] = frozenset()) -> str | None:
     """직군 낱말("개발자", "아키텍트") 바로 앞에 꾸밈말이 붙었으면 둘을 합친 말 ("시스템 아키텍트") → 역할.
     정답 기준: 꾸밈말 없이 직군만 쓴 말만 직무. 꾸밈말 = 조사·일반어·연도·수량 낱말이 아닌 앞 낱말 (clean으로 바뀌지 않는 낱말).
-    합친 말이 표준 역할로 확정되지 않으면 조건에서 빠진다 (직무로 잘못 거르는 것보다 낫다)."""
+    합친 말이 표준 역할로 확정되지 않으면 조건에서 빠진다 (직무로 잘못 거르는 것보다 낫다).
+    others: Jev가 다른 종류(기술·고객사·도메인)로 고른 조각. 그건 꾸밈말이 아니라 따로 조건 ("자바 개발자" = 자바 + 개발자)."""
     toks = _tokens(question)
     for i, t in enumerate(toks):
-        if i and strip_josa(t) == word and clean(toks[i - 1]) == toks[i - 1]:
+        if i and strip_josa(t) == word and clean(toks[i - 1]) == toks[i - 1] and toks[i - 1] not in others:
             return f"{toks[i - 1]} {word}"
     return None
 
@@ -450,10 +491,12 @@ def modified(word: str, question: str) -> str | None:
 def conditions(question: str, picked: dict) -> tuple[list[dict], str | None]:
     """고른 조각 → (resolved, 사람 이름)."""
     by_span = collections.defaultdict(list)                    # 정리한 조각 → [(종류, 확신)]
+    others = {x for f, v in picked.items() if f not in ("work", "employeeName") for s, _ in v if (x := clean(s))}
     for f, v in picked.items():
         for s, c in v:
-            if (s := clean(s)):
-                by_span[(s in BARE_JOB and modified(s, question)) or s].append((f, c))
+            if not (s := clean(s)):
+                continue
+            by_span[(s in BARE_JOB and modified(s, question, others)) or s].append((f, c))
     names = [s for s, p in by_span.items() if max(p, key=lambda x: x[1])[0] == "employeeName"]
     items = [(s, k) for s, p in by_span.items() if (k := kinds_for(s, p, question))]
     have = {s for s, _ in items}
@@ -484,9 +527,9 @@ def build_query(req: dict, first: dict | None = None) -> dict:
     first: 이미 받은 첫 Jev 답 (respond가 분기와 함께 받음). 없으면 여기서 묻는다."""
     q, asked = req["question"], req.get("askedAt") or "2026-11-25"
     base = _base(req)
-    state, sp = _user_message(req, base), spans(q)
-    first = first or ask(state, sp, {}, first=True)
-    resolved, name = conditions(q, pick(state, sp, first))
+    ws = words(q)
+    first = first or ask(_user_message(req, base), ws)
+    resolved, name = conditions(q, pick(q, ws, first))
 
     projects = [r["text"] for r in resolved if r["field"] == "projectIds" and r["status"] == "linked"]
     filters = json.loads(json.dumps(base["filters"]))
@@ -538,7 +581,7 @@ def respond(req: dict) -> dict:
         return {"type": "notice", "reason": "INVALID_INPUT"}
     req = {**req, "question": q}
     try:
-        first = ask(_user_message(req, _base(req)), spans(q), {}, first=True)
+        first = ask(_user_message(req, _base(req)), words(q))
         b = first["branch"]["choice"]
         if b == "OUT_OF_SCOPE":
             return {"type": "notice", "reason": "OUT_OF_SCOPE"}

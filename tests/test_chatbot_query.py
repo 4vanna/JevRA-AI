@@ -1,4 +1,4 @@
-"""챗봇 응답 만들기 (Jev·LLM 없이: 첫 Jev 요청·조각 선택·연결·되묻는 문장을 가짜로 바꿔 끼움)
+"""챗봇 응답 만들기 (Jev·LLM 없이: 첫 Jev 요청·낱말 라벨·연결·되묻는 문장을 가짜로 바꿔 끼움)
 
     python -m unittest tests/test_chatbot_query.py
 """
@@ -68,9 +68,56 @@ class SpanRuleTest(unittest.TestCase):
         self.assertEqual(Q.modified("아키텍트", "시스템 아키텍트 해본 사람"), "시스템 아키텍트")   # 꾸밈말 → 역할로 합침
         self.assertIsNone(Q.modified("개발자", "10년 차 이상 개발자"))
 
+    def test_skill_before_job(self):
+        """기술 + 직군 ("자바 개발자"): 낱말 라벨이 자바(기술)·개발자(일)로 나누면 개발자는 꾸밈말 없는 직무"""
+        picked = {"skillIds": [("자바", 0.9)], "work": [("개발자", 0.9)]}
+        echo = lambda q, items: [R(t, k[0][0], ["X"]) for t, k in items]
+        with mock.patch.object(Q, "link", side_effect=echo), mock.patch.object(Q, "project_link", return_value=None), \
+                mock.patch.object(Q, "marker_links", return_value=[]):
+            resolved, _ = Q.conditions("5월에 투입 가능한 자바 개발자", picked)
+        self.assertEqual(sorted((r["text"], r["field"]) for r in resolved), [("개발자", "jobIds"), ("자바", "skillIds")])
+        self.assertIsNone(Q.modified("개발자", "자바 개발자 찾아줘", {"자바"}))       # 다른 종류로 고른 말은 꾸밈말 아님
+        with mock.patch.object(Q, "judge_row") as jr:
+            self.assertEqual(Q._judge("개발자 찾아줘", [("jobIds", "개발자")])[0]["standardIds"], ["J05"])
+        jr.assert_not_called()                                              # 꾸밈말 없는 직군은 판정 없이 직무
+
     def test_full_name(self):
         self.assertEqual(Q.full_name("민호", "김민호도 가능해?"), "민호")           # 앞에 글자가 붙으면 그대로
         self.assertEqual(Q.full_name("유경", "유경은 연차 대비 어때?"), "유경은")   # ponytail: 2글자+조사 1글자는 3글자로 봄
+
+
+def P(**probs):
+    """낱말 하나의 Jev 답 (보기별 확률). 나머지 확률은 O"""
+    return {"choice": max(probs, key=probs.get), "probabilities": {**probs, "O": 1 - sum(probs.values())}}
+
+
+class PickTest(unittest.TestCase):
+    """낱말 라벨 → 조각"""
+    def pick(self, q, labels):
+        ws = Q.words(q)
+        self.assertEqual(len(ws), len(labels))
+        return dict(Q.pick(q, ws, {f"t{i}": a for i, a in enumerate(labels) if a}))
+
+    def test_group(self):
+        q = "정지연이 공공 Domain 스킬셋 기준으로 평균보다 잘하고 있어?"
+        got = self.pick(q, [P(**{"B-employeeName": 0.9}), P(**{"B-work": 0.8}), P(**{"I-work": 0.7}), None, None, None, None, None])
+        self.assertEqual(got, {"employeeName": [("정지연", 1.0)], "work": [("공공 Domain", 1.0)]})   # 조사 떼고, 이어지는 낱말은 묶음
+
+    def test_two_of_a_kind(self):
+        got = self.pick("자바랑 파이썬 하는 사람", [P(**{"B-skillIds": 0.9}), P(**{"B-skillIds": 0.9}), None, None])
+        self.assertEqual(got, {"skillIds": [("자바", 1.0), ("파이썬", 1.0)]})       # 같은 종류 둘도 한 번에
+
+    def test_marker_and_punct(self):
+        q = "Cloud/Infra Engineering 직무, Middleware, Database Eng. 스킬셋"
+        w = lambda t: P(**{f"{t}-work": 0.9})
+        got = self.pick(q, [w("B"), w("I"), w("I"), w("B"), w("I"), w("I"), None])
+        self.assertEqual(got, {"work": [("Cloud/Infra Engineering", 1.0), ("Middleware, Database Eng", 1.0)]})   # 표시어는 떼고, 이름 속 쉼표는 그대로
+
+    def test_unsure_name(self):
+        """낯선 이름: O가 1순위여도 O가 아닐 확률이 IN_NAME 이상이면 이름. 종류 확률이 KIND_MIN 이상이면 모두 후보"""
+        got = self.pick("6월부터 Mspp 할 사람", [None, P(**{"B-work": 0.2, "B-skillIds": 0.15, "B-employeeName": 0.1}), None, None])
+        self.assertEqual(sorted(got), ["employeeName", "skillIds", "work"])
+        self.assertEqual(self.pick("6월부터 Mspp 할 사람", [None, P(**{"B-skillIds": 0.3}), None, None]), {})   # 0.3 < IN_NAME
 
 
 class LinkRuleTest(unittest.TestCase):
