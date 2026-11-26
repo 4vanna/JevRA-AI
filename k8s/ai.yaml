@@ -1,0 +1,56 @@
+# skala-pg / p3-4 배포용 AI 매니페스트.
+# image 의 __IMAGE__ 는 deploy workflow 가 ECR 이미지 주소(teams/p3-4/app:ai-<sha>)로 치환한다.
+# ECR 은 노드 IAM 권한으로 pull 하므로 imagePullSecrets 를 쓰지 않는다.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai
+  labels:
+    app: ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai
+  template:
+    metadata:
+      labels:
+        app: ai
+    spec:
+      containers:
+        - name: ai
+          image: __IMAGE__
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai
+  labels:
+    app: ai
+spec:
+  type: ClusterIP
+  selector:
+    app: ai
+  ports:
+    - port: 8000
+      targetPort: 8000
