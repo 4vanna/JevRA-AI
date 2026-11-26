@@ -81,9 +81,14 @@ class SpanRuleTest(unittest.TestCase):
             self.assertEqual(Q._judge("개발자 찾아줘", [("jobIds", "개발자")])[0]["standardIds"], ["J05"])
         jr.assert_not_called()                                              # 꾸밈말 없는 직군은 판정 없이 직무
 
-    def test_full_name(self):
-        self.assertEqual(Q.full_name("민호", "김민호도 가능해?"), "민호")           # 앞에 글자가 붙으면 그대로
-        self.assertEqual(Q.full_name("유경", "유경은 연차 대비 어때?"), "유경은")   # ponytail: 2글자+조사 1글자는 3글자로 봄
+    def test_person_name(self):
+        self.assertEqual(Q.person_name("박우", "박우도의 성과를 평균 대비 확인"), "박우도")    # 조사는 한 번만 (끝 글자 '도' 살림)
+        self.assertEqual(Q.person_name("최서", "최서도가 평균보다 잘해?"), "최서도")
+        self.assertEqual(Q.person_name("조진하 연차", "조진하 연차에 비해 어때?"), "조진하")    # 첫 낱말만
+        self.assertEqual(Q.person_name("그 권아도", "그 권아도의 성과는?"), "권아도")          # 지시어 빼고
+        self.assertEqual(Q.person_name("김민호", "김민호에게 맡길까"), "김민호")
+        self.assertIsNone(Q.person_name("AA", "AA로 TypeScript 써본 사람"))                  # 한글 이름이 아님
+        self.assertEqual(Q.person_name("유경", "유경은 연차 대비 어때?"), "유경은")          # ponytail: 3글자 낱말은 그대로
 
 
 def P(**probs):

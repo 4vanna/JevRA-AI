@@ -134,6 +134,7 @@ RETRY = {"jobIds": ["roleIds"], "roleIds": [], "skillsetIds": ["roleIds"],
 LONG = 8                           # 프로젝트 이름 구간은 8단어까지
 PROJECT_MIN = 0.5                  # 프로젝트 후보 구간: 1순위 표준 프로젝트와 글자 유사도 (확정은 연결 Jev, 프로젝트 기준 0.7)
 PROJECT_TOP = 3                    # 후보 표준 프로젝트 수 (유사도 높은 순)
+INTENT_CHANGE = 0.8                # 이어지는 질문에서 앞 목적과 다른 목적으로 바꾸는 Jev 확신 기준 (개발용: 다르게 고른 5건 모두 0.43~0.59, 모두 오답)
 PROJECT_PICK = 0.5                 # 프로젝트 선택 확신 기준. 보기가 글자 비슷한 3개 + NONE뿐이라 연결 기준(0.8)보다 낮게 (개발용: 0.5~0.8 2건 모두 맞음)
 JOSA = ("으로는", "에서는", "에서", "으로", "이랑", "까지", "부터", "에게", "중에",
         "로", "을", "를", "은", "는", "이", "가", "의", "에", "와", "과", "랑", "도", "만", "쪽", "중")
@@ -475,12 +476,22 @@ def project_link(question: str) -> dict | None:
             "confidence": a["confidence"], "suggestions": [], "hrReason": None}
 
 
-def full_name(name: str, question: str) -> str:
-    """이름 끝 글자가 조사와 같아 잘린 경우("민호도" → "민호") 되살린다: 2글자 이름 바로 뒤에 한 글자만 더 붙은 3글자 한글 낱말이면 3글자.
-    ponytail: 한국 이름 대부분이 3글자라는 가정. 이름만 부르고 조사 한 글자가 붙은 말("민호는")은 3글자로 잘못 본다"""
-    m = re.search(r"(?<![가-힣])" + re.escape(name) + r"[가-힣]*", question)
-    word = m[0] if m else name
-    return word if len(name) == 2 and len(word) == 3 else name
+NAME_JOSA = ("에게", "한테", "께서", "이랑", "이나")
+NAME_JOSA1 = "이가의은는도을를와과랑만"
+
+
+def person_name(span: str, question: str) -> str | None:
+    """사람 이름 조각 → 이름. 조각의 첫 낱말(지시어 그·이·저 제외)을 질문 속 원래 낱말로 되살리고 조사를 한 번만 뗀다
+    ("박우도의" → 박우도, 조사를 두 번 떼면 끝 글자 '도'까지 잘림). 한글 2~4자가 아니면 이름이 아니다 (AA로, Kartae).
+    ponytail: 3글자 낱말은 조사를 떼지 않는다 (한국 이름 대부분이 3글자). 2글자 이름 + 조사 한 글자("유경은")는 3글자로 본다"""
+    first = next((t for t in span.split() if t not in ("그", "이", "저")), "")
+    word = next((w for w, _, _ in words(question) if first and w.startswith(first)), first)
+    j = next((j for j in NAME_JOSA if word.endswith(j) and len(word) - len(j) >= 2), None)
+    if j:
+        word = word[:-len(j)]
+    elif len(word) >= 4 and word[-1] in NAME_JOSA1:
+        word = word[:-1]
+    return word if re.fullmatch(r"[가-힣]{2,4}", word) else None
 
 
 def marker_links(question: str) -> list[dict]:
@@ -542,7 +553,7 @@ def conditions(question: str, picked: dict) -> tuple[list[dict], str | None]:
                 names.remove(s)
             else:
                 resolved[i] = None
-    return [x for x in resolved if x] + ([proj] if proj else []) + marked, full_name(names[0], question) if names else None
+    return [x for x in resolved if x] + ([proj] if proj else []) + marked, person_name(names[0], question) if names else None
 
 
 def build_query(req: dict, first: dict | None = None) -> dict:
@@ -587,12 +598,15 @@ def build_query(req: dict, first: dict | None = None) -> dict:
         target["employeeName"] = name
         resolved.append({"text": name, "field": "employeeName", "standardIds": [], "status": "name"})
 
-    intent = first["intent"]["choice"]
-    intent = intent if intent in INTENTS else base["intent"] or "employee_search"
-    if intent == "employee_search" and (filters.get("clientIds") or target.get("similarToProjectId")):
-        intent = "similar_experience"                          # 고객사·프로젝트 경험으로 찾기
-    elif intent == "employee_search" and month:
-        intent = "available_staff"                             # 투입 시점이 있으면 투입 가능 인력
+    jev = first["intent"]
+    if base["intent"] and (jev["choice"] not in INTENTS or jev.get("confidence", 0) < INTENT_CHANGE):
+        intent = base["intent"]                                # 이어지는 질문은 앞 목적 (Jev가 확신 있게 다른 목적을 고를 때만 바꿈)
+    else:
+        intent = jev["choice"] if jev["choice"] in INTENTS else "employee_search"
+        if intent == "employee_search" and (filters.get("clientIds") or target.get("similarToProjectId")):
+            intent = "similar_experience"                      # 고객사·프로젝트 경험으로 찾기
+        elif intent == "employee_search" and month:
+            intent = "available_staff"                         # 투입 시점이 있으면 투입 가능 인력
     return {"type": "query", "intent": intent, "filters": filters, "target": target, "resolved": resolved,
             "limit": num(r"(\d+)\s*명") or DEFAULT_LIMIT}
 
