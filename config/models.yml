@@ -10,7 +10,7 @@ models:
     api_key_env: TYPESAFE_API_KEY
     auth: bearer                 # Authorization: Bearer <키>
     context_field: state         # 행 문맥을 담는 요청 칸
-    timeout_s: 60
+    timeout_s: 10                # 측정: 호출 한 번 평균 0.19초, 최대 0.45초 (가상 프로필 10개, 2026-11-25)
     price_per_m_input: 0.042     # 달러, 입력 100만 토큰당 (출력 무료)
     # 확신도 기준값: 개발용 가상 200건 전체로 측정 (#44, #45 질문 개선 후 재확인, jev-1.13.0)
     #   auto 이상 → 자동 확정 / review 이상 auto 미만 → HR 검토 + 1순위 제안 / review 미만 → HR 검토 (제안 없이)

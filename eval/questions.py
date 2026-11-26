@@ -4,8 +4,10 @@
 사용법 (저장소 루트에서):
     python eval/questions.py              # 개발용 전체 (query·clarify·notice)
     python eval/questions.py --limit 10   # 앞 10개만
+    python eval/questions.py --method jev # LLM 없이 Jev와 규칙만 (eval/jev_only.respond, 실험)
 
 LLM·Jev 답은 캐시를 쓴다 (out/cache/chatbot, out/cache/judge). 별칭은 끈다.
+intent는 단기 지원(short_term_support)과 투입 가능(available_staff)을 같은 것으로 본다 (지금 흐름에서 같은 검색).
 출력: 응답 type 정답률(정답 → 예측 표), clarify about·pending, notice reason,
       query intent·완전 일치·칸별 정밀도/재현율, 시나리오·묶음별 완전 일치, LLM 호출 비율, 틀린 ID로 확정한 연결, 틀린 예시
 결과 한 줄씩: out/eval/questions_<set>.jsonl
@@ -47,6 +49,13 @@ def same(a, b):
     return a == b
 
 
+SAME_INTENT = {"short_term_support": "available_staff"}   # 지금 흐름은 단기 지원·투입 가능을 구분하지 않음 (같은 검색)
+
+
+def same_intent(a, b) -> bool:
+    return SAME_INTENT.get(a, a) == SAME_INTENT.get(b, b)
+
+
 def fields_of(gold: dict, pred: dict) -> dict:
     out = {}
     for part in ("filters", "target"):
@@ -64,8 +73,8 @@ def score(gold: dict, pred: dict) -> dict:
             return {**s, "intent": False, "exact": False, "fields": {}}
         g = gold["query"]
         f = fields_of(g, pred)
-        s.update(intent=g["intent"] == pred["intent"], fields=f,
-                 exact=g["intent"] == pred["intent"] and all(f.values()) and g.get("limit", 20) == pred["limit"])
+        s.update(intent=same_intent(g["intent"], pred["intent"]), fields=f,
+                 exact=same_intent(g["intent"], pred["intent"]) and all(f.values()) and g.get("limit", 20) == pred["limit"])
     elif gold["type"] == "clarify":
         g = gold["clarify"]
         ok = pred["type"] == "clarify"
@@ -77,8 +86,11 @@ def score(gold: dict, pred: dict) -> dict:
     return s
 
 
+TEMPLATE = False   # --template: LLM 말투 변형 전 틀 문장으로 (같은 정답, 다른 문장 → 개발용 문장에 맞췄는지 확인)
+
+
 def run(row: dict) -> dict:
-    req = {"question": row["question"], "askedAt": row["asked_at"], "history": row.get("history") or [],
+    req = {"question": row["template"] if TEMPLATE and row.get("template") else row["question"], "askedAt": row["asked_at"], "history": row.get("history") or [],
            "pending": row.get("pending")}
     try:
         pred = query.respond(req)
@@ -89,11 +101,19 @@ def run(row: dict) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", default="dev", choices=("dev", "test"))
+    ap.add_argument("--set", default="dev", choices=("dev", "dev2", "val", "test"))
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--examples", type=int, default=15, help="틀린 예시 개수")
+    ap.add_argument("--method", default="llm", choices=("llm", "jev"), help="조건 추출: LLM(기본) / LLM 없이 Jev (실험)")
+    ap.add_argument("--template", action="store_true", help="LLM 말투 변형 전 틀 문장으로 채점")
     args = ap.parse_args()
+    global TEMPLATE
+    TEMPLATE = args.template
+    if args.method == "jev":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import jev_only
+        query.respond = jev_only.respond
 
     rows = [json.loads(line) for line in open(os.path.join(ROOT, "data", "questions", f"{args.set}.jsonl"), encoding="utf-8")]
     rows = rows[: args.limit]
@@ -102,7 +122,8 @@ def main():
     by_id = {r["id"]: r for r in rows}
 
     os.makedirs(os.path.join(ROOT, "out", "eval"), exist_ok=True)
-    with open(os.path.join(ROOT, "out", "eval", f"questions_{args.set}.jsonl"), "w", encoding="utf-8") as f:
+    suffix = ("" if args.method == "llm" else f"_{args.method}") + ("_template" if args.template else "")
+    with open(os.path.join(ROOT, "out", "eval", f"questions_{args.set}{suffix}.jsonl"), "w", encoding="utf-8") as f:
         for r in res:
             f.write(json.dumps({**r, "gold": by_id[r["id"]]["gold"]}, ensure_ascii=False) + "\n")
 
@@ -182,7 +203,8 @@ def main():
     print(f"\n틀린 예시 (최대 {args.examples}개)")
     for r in [r for r in ok if not r["exact"]][: args.examples]:
         row, gold, pred = by_id[r["id"]], by_id[r["id"]]["gold"], r["pred"]
-        print(f"- {r['id']} {row['scenario']} {row.get('tags') or ''}: {row['question']}")
+        shown = row["template"] if TEMPLATE and row.get("template") else row["question"]
+        print(f"- {r['id']} {row['scenario']} {row.get('tags') or ''}: {shown}")
         if gold["type"] != pred["type"]:
             print(f"    type: 정답 {gold['type']} / 예측 {pred['type']} {pred.get('reason') or pred.get('about') or ''}")
             continue

@@ -70,7 +70,7 @@ def api_key(model: str | None = None) -> str:
     if os.environ.get(name):
         return os.environ[name]
     path = os.path.join(ROOT, ".env")
-    if USE_CACHE and os.path.exists(path):
+    if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             for line in f:
                 if line.startswith(f"{name}="):
@@ -196,7 +196,7 @@ RETRY_HTTP = (429, 500, 502, 503, 504)     # 제한 초과·서버 오류만 재
 CALLS = collections.Counter()      # 호출 종류별 횟수 (캐시 포함, 평가 집계용)
 
 
-def call(state: str, questions: dict, retries: int = 4, kind: str = "1차") -> dict:
+def call(state: str, questions: dict, retries: int = 2, kind: str = "1차") -> dict:
     """default → 실패하면 fallback. 응답에 실제로 쓴 모델 키("model")를 붙인다. 둘 다 실패하면 JevError."""
     CALLS[kind] += 1
     names = [models()["default"]] + ([models()["fallback"]] if models().get("fallback") else [])
@@ -230,7 +230,8 @@ def _post(name: str, payload: dict, retries: int) -> dict:
     auth = {"Authorization": f"Bearer {key}"} if cfg["auth"] == "bearer" else {cfg["auth"]: key}
     req = urllib.request.Request(cfg["endpoint"], data=json.dumps(payload).encode(), method="POST",
                                  headers={**auth, "Content-Type": "application/json"})
-    # ponytail: 지수 백오프 최대 약 15초. 분당 토큰 한도(Gemini 무료 등급) 429는 못 버틸 수 있음 → 막히면 대기 늘리기
+    # 재시도 2번: 최악 timeout_s × 3 + 대기 3초 (Jev 10초면 약 33초). 측정: 호출 한 번 최대 0.45초 (2026-11-25)
+    # ponytail: 지수 백오프 최대 약 3초. 분당 토큰 한도(Gemini 무료 등급) 429는 못 버틸 수 있음 → 막히면 대기·재시도 늘리기
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(req, timeout=cfg["timeout_s"]) as r:
@@ -315,11 +316,13 @@ def _from_alias(m: dict, e: dict) -> dict:
             "probabilities": {}, "reason": f"별칭: {e['source']} 판정 ({e['decided_at']})"}
 
 
-def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bool = True) -> tuple[list[dict], dict]:
+def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bool = True,
+              reuse: bool = True) -> tuple[list[dict], dict]:
     """같은 행의 mention들 → 판정 결과 (결과, 토큰 사용량). 규칙·별칭으로 끝나는 건 Jev를 부르지 않는다.
     near: 인접 행 프로젝트명 (neighbors()), state 끝에 붙인다.
-    use_alias=False: 별칭을 읽지도 쓰지도 않는다 (평가용, 외운 답 방지)."""
-    results, usage = _judge(mentions, near, use_alias)
+    use_alias=False: 별칭을 읽지도 쓰지도 않는다 (평가용, 외운 답 방지).
+    reuse=False: 다른 행의 Jev 답을 쓰지도 퍼뜨리지도 않는다 (챗봇: 질문마다 따로, 실행 순서와 무관한 결과)."""
+    results, usage = _judge(mentions, near, use_alias, reuse and REUSE)
     if use_alias:
         ms = {m["mention_id"]: m for m in mentions}
         for r in results:
@@ -338,24 +341,24 @@ _reused: dict[tuple[str, str], dict] = {}
 _reuse_lock = threading.Lock()
 
 
-def _reuse_key(m: dict) -> tuple[str, str] | None:
-    return (m["type"], m["key"]) if REUSE and m["type"] in REUSE_TYPES else None
+def _reuse_key(m: dict, reuse: bool) -> tuple[str, str] | None:
+    return (m["type"], m["key"]) if reuse and m["type"] in REUSE_TYPES else None
 
 
-def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tuple[list[dict], dict]:
-    results, usage = _judge_calls(mentions, near, use_alias)
-    if REUSE:
+def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool) -> tuple[list[dict], dict]:
+    results, usage = _judge_calls(mentions, near, use_alias, reuse)
+    if reuse:
         ms = {m["mention_id"]: m for m in mentions}
         with _reuse_lock:
             for r in results:
-                k = _reuse_key(ms[r["mention_id"]])
+                k = _reuse_key(ms[r["mention_id"]], reuse)
                 # EXCLUDED는 사람이 안 보므로 퍼뜨리지 않는다 (틀린 EXCLUDED 하나가 같은 표기 전체로 번짐: NugGet 2 → 12건)
                 if k and r["by"] not in ("rule", "alias", "error") and r["decision"] != "EXCLUDED":
                     _reused.setdefault(k, r)
     return results, usage
 
 
-def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tuple[list[dict], dict]:
+def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool) -> tuple[list[dict], dict]:
     usage = collections.Counter()
     results, pending, skills = [], {}, {}
     for i, m in enumerate(mentions):
@@ -363,7 +366,7 @@ def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) 
         if a and a["source"] == "hr":
             results.append(_from_alias(m, a))
             continue
-        k = _reuse_key(m)
+        k = _reuse_key(m, reuse)
         if k and k in _reused:
             prev = _reused[k]
             results.append({**prev, "mention_id": m["mention_id"], "by": prev["by"], "reused": True,

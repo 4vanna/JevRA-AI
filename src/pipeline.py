@@ -39,6 +39,8 @@ WORKERS = 8         # 행 단위 Jev 요청 동시 수
 class State(TypedDict, total=False):
     path: str               # 입력: MD 경로
     form: dict              # 입력: 폼 JSON (파싱 후 모양) — path 대신
+    file_id: str            # 입력: 파일 ID (없으면 MD 파일 이름 / 폼의 file_id)
+    member_id: str          # 입력: 구성원 ID (있으면 MD 제목·폼보다 우선)
     use_alias: bool         # 평가에서는 False (외운 답 방지)
     parsed: object
     pre: dict
@@ -56,7 +58,10 @@ def _map(fn, items):
 
 
 def parse(s: State) -> State:
-    return {"parsed": load_parsed(s["form"]) if s.get("form") else parse_profile(s["path"])}
+    p = load_parsed(s["form"]) if s.get("form") else parse_profile(s["path"], s.get("file_id"))
+    if s.get("member_id"):
+        p.person_id = s["member_id"]
+    return {"parsed": p}
 
 
 def preprocess(s: State) -> State:
@@ -133,9 +138,10 @@ def build():
 GRAPH = build()
 
 
-def run(path: str | None = None, form: dict | None = None, use_alias: bool = True) -> State:
+def run(path: str | None = None, form: dict | None = None, use_alias: bool = True,
+        file_id: str | None = None, member_id: str | None = None) -> State:
     """프로필 하나 → 최종 State (parsed·pre·output 포함)"""
-    return GRAPH.invoke({"path": path, "form": form, "use_alias": use_alias})
+    return GRAPH.invoke({"path": path, "form": form, "use_alias": use_alias, "file_id": file_id, "member_id": member_id})
 
 
 def run_files(files: list[str], out: str, use_alias: bool = True) -> list[dict]:

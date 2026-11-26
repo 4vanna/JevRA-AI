@@ -38,6 +38,9 @@ class PeriodTest(unittest.TestCase):
         self.assertEqual(Q.resolve_month("2028년 3월", ASKED), {"from": "2028-03", "to": "2028-03"})
         self.assertIsNone(Q.resolve_month("곧", ASKED))
 
+    def test_career(self):
+        self.assertEqual([Q._career(q) for q in ("10년 차 이상 개발자", "경력 5년 이상", "2020년 이상", "3년 차")], [10, 5, None, None])
+
     def test_period(self):
         self.assertEqual(Q.resolve_period("작년", ASKED), {"from": "2025-01", "to": "2025-12"})
         self.assertEqual(Q.resolve_period("2022년", ASKED), {"from": "2022-01", "to": "2022-12"})
@@ -61,6 +64,51 @@ class LinkRuleTest(unittest.TestCase):
         self.assertTrue(Q._in_project(q, "가나물산", "물류 구축"))
         self.assertTrue(Q._in_project("물류 구축(가나물산) 끝나고", "가나물산", "물류 구축"))
         self.assertFalse(Q._in_project("가나물산에서 PM 해본 물류 구축", "가나물산", "PM"))
+
+    def test_exact_project(self):
+        with mock.patch.object(Q, "judge_row", return_value=([], {})) as jr:
+            r = Q._judge("끝난 디지털대성 학습 콘텐츠 검색 고도화 기술", [("projectIds", "디지털대성 학습 콘텐츠 검색 고도화")])
+        self.assertEqual(r[0]["standardIds"], ["P0970"])               # 이름이 정확히 같은 프로젝트 하나 → 바로 확정
+        jr.assert_not_called()
+        with mock.patch.object(Q, "judge_row", return_value=([], {})) as jr:
+            Q._judge("NEW ITO 사업 1차", [("projectIds", "NEW ITO 사업 1차")])
+        jr.assert_called_once()                                        # 정확히 같은 이름이 없으면 판정으로
+
+    def test_no_reuse(self):
+        """다른 질문의 Jev 답을 쓰지 않는다 (질문마다 따로, 실행 순서와 무관)"""
+        with mock.patch.object(Q, "judge_row", return_value=([], {})) as jr:
+            Q._judge("자바 하는 사람", [("skillIds", "자바")])
+        self.assertIs(jr.call_args.kwargs["reuse"], False)
+
+
+class ClientPickTest(unittest.TestCase):
+    """확정 못 한 고객사는 챗봇 전용 Jev 질문(고객사·도메인 보기)으로 한 번 더"""
+    def link(self, items, answers):
+        unresolved = lambda question, its: [{"text": t, "field": f, "standardIds": [], "status": "unresolved", "confidence": 0.6,
+                                             "suggestions": [], "hrReason": "LOW_CONFIDENCE"} for f, t in its]
+        jev = {"answers": {f"c{i}": {"choice": c, "confidence": p, "probabilities": {}} for i, (c, p) in enumerate(answers)}}
+        with mock.patch.object(Q, "_judge", side_effect=unresolved), mock.patch.object(Q, "jev_call", return_value=jev) as call:
+            return Q.link("질문", items), call
+
+    def test_client_and_domain(self):
+        out, call = self.link([("clientIds", "쇼박"), ("projectIds", "텔레콤 프로젝트")], [("C60", 0.98), ("D01", 0.9)])
+        self.assertEqual([(r["field"], r["standardIds"], r["status"]) for r in out],
+                         [("clientIds", ["C60"], "linked"), ("domainIds", ["D01"], "linked")])   # '○○ 프로젝트'의 ○○가 업종이면 도메인
+        self.assertEqual(out[1]["text"], "텔레콤 프로젝트")                                     # 표기는 질문 그대로
+        self.assertIn('"텔레콤"', call.call_args[0][1]["c1"]["instructions"])                   # '프로젝트'는 떼고 묻는다
+
+    def test_low_confidence_and_long_project(self):
+        out, call = self.link([("clientIds", "NvrCorp"), ("projectIds", "가나물산 스마트 물류 구축 프로젝트")], [("C09", 0.32)])
+        self.assertEqual(out[0]["status"], "unresolved")                                       # 확신 낮으면 그대로
+        self.assertEqual(list(call.call_args[0][1]), ["c0"])                                    # 긴 프로젝트 이름은 고객사로 다시 묻지 않음
+
+    def test_role(self):
+        unresolved = lambda question, its: [{"text": t, "field": f, "standardIds": [], "status": "unresolved", "confidence": 0.5,
+                                             "suggestions": [], "hrReason": "LOW_CONFIDENCE"} for f, t in its]
+        jev = {"answers": {"r0": {"choice": "R23", "confidence": 0.95}, "r1": {"choice": "R01", "confidence": 0.4}}}
+        with mock.patch.object(Q, "_judge", side_effect=unresolved), mock.patch.object(Q, "jev_call", return_value=jev):
+            out = Q.link("질문", [("roleIds", "제안서 작성"), ("roleIds", "팀원")])
+        self.assertEqual([(r["standardIds"], r["status"]) for r in out], [(["R23"], "linked"), ([], "unresolved")])
 
 
 class BuildQueryTest(unittest.TestCase):
@@ -114,6 +162,9 @@ class BuildQueryTest(unittest.TestCase):
         self.assertEqual(q["intent"], "available_staff")
         self.assertEqual(q["filters"], {"roleIds": ["R01"], "skillIds": ["S001"], "memberSkillIds": ["MS001"]})
         self.assertEqual(history[1]["query"]["filters"], {"roleIds": ["R01"]})   # 이전 query는 그대로
+        q = run({"intent": "employee_search", "conditions": [{"field": "clientIds", "text": "가나물산"}]},
+                "그중에 가나물산 경험 있는 사람만", history)
+        self.assertEqual(q["intent"], "available_staff")                  # '그 밖에' 답이면 이전 목적 유지
 
         pending = {"intent": None, "filters": {"skillIds": ["S001"]}, "target": {}, "clarify": "목적?", "clarifyCount": 1}
         q = run({"intent": "training_targets", "conditions": []}, "교육 대상 찾는 거야", pending=pending)
@@ -142,6 +193,11 @@ class RespondTest(unittest.TestCase):
     def test_invalid_input(self):
         self.assertEqual(respond("QUERY", self.SKILL, "   ")[0], {"type": "notice", "reason": "INVALID_INPUT"})
         self.assertEqual(respond("QUERY", self.SKILL, "가" * 501)[0]["reason"], "INVALID_INPUT")
+        self.assertEqual(respond("QUERY", self.SKILL, " 가 ")[0]["reason"], "INVALID_INPUT")         # 너무 짧은 입력
+
+    def test_hiring_out_of_scope(self):
+        self.assertNotIn("hiring_needs", Q.INTENTS)                                          # 채용은 MVP 범위 밖 → 분기가 OUT_OF_SCOPE
+        self.assertIn("채용", Q.BRANCH["OUT_OF_SCOPE"])
 
     def test_query(self):
         out, llm = respond("QUERY", {**self.SKILL, "intent": "training_targets"}, "자바 교육 필요한 사람")
@@ -155,6 +211,11 @@ class RespondTest(unittest.TestCase):
         self.assertEqual(out["pending"]["clarifyCount"], 1)
         self.assertTrue(out["options"])
 
+    def test_named_target_is_query(self):
+        client = {"intent": "project_review", "conditions": [{"field": "clientIds", "text": "가나물산"}]}
+        self.assertEqual(respond("CLARIFY_TARGET", client, "가나물산 프로젝트 끝난 거 기술")[0]["type"], "query")
+        self.assertEqual(respond("CLARIFY_TARGET", self.SKILL, "그 프로젝트 자바")[0]["type"], "clarify")
+
     def test_too_many_clarify(self):
         pending = {"intent": None, "filters": {}, "target": {}, "clarify": "purpose", "clarifyCount": 2}
         self.assertEqual(respond("CLARIFY_PURPOSE", self.SKILL, "글쎄", pending)[0], {"type": "notice", "reason": "TOO_MANY_CLARIFY"})
@@ -163,6 +224,52 @@ class RespondTest(unittest.TestCase):
         with mock.patch.object(Q, "jev_call", side_effect=Q.JevError("down")):
             out = Q.respond({"question": "자바 하는 사람", "askedAt": ASKED})
         self.assertEqual(out, {"type": "notice", "reason": "TEMPORARY_ERROR"})
+
+
+def linked(status, suggestions=()):
+    """표준 항목 연결 결과를 정해 두고 respond (분기 QUERY)"""
+    def link(question, items):
+        return [{"text": t, "field": f, "standardIds": ["S001"] if status[i] == "linked" else [], "status": status[i],
+                 "confidence": 0.6, "suggestions": list(suggestions) if status[i] == "unresolved" else [], "hrReason": None}
+                for i, (f, t) in enumerate(items)]
+    return link
+
+
+class LinkBranchTest(unittest.TestCase):
+    """흐름도 '표준 항목 연결': 후보 있음 → 선택 되묻기, 연결 항목 없음 → NOT_FOUND, 일부만 못 찾음 → 검색"""
+    TWO = {"intent": "available_staff", "conditions": [{"field": "skillIds", "text": "자바"}, {"field": "projectIds", "text": "NEW ITO 사업 1차"}]}
+    SUGG = [{"standardId": "P1903", "name": "NEW 2011년 ITO 사업 1차", "probability": 0.45},
+            {"standardId": "P1483", "name": "NEW 2016년 ITO 사업 1차", "probability": 0.44}]
+
+    def run_link(self, answer, link, pending=None):
+        jev = {"answers": {"branch": {"choice": "QUERY", "confidence": 0.9, "probabilities": {}}}}
+        with mock.patch.object(Q, "jev_call", return_value=jev), mock.patch.object(Q, "llm_json", return_value=answer), \
+                mock.patch.object(Q, "link", side_effect=link), mock.patch.object(Q, "member_skill_ids", return_value={}):
+            return Q.respond({"question": "5월 자바 NEW ITO 사업 1차 해본 사람", "askedAt": ASKED, "history": [], "pending": pending})
+
+    def test_candidate(self):
+        out = self.run_link(self.TWO, linked(["linked", "unresolved"], self.SUGG))
+        self.assertEqual((out["type"], out["about"]), ("clarify", "candidate"))
+        self.assertEqual([o["standardId"] for o in out["options"]], ["P1903", "P1483"])
+        self.assertIn('"NEW ITO 사업 1차"', out["question"])
+        self.assertEqual(out["pending"]["intent"], "available_staff")                     # 목적은 이미 앎
+        self.assertEqual(out["pending"]["filters"], {"skillIds": ["S001"]})
+        out = self.run_link(self.TWO, linked(["linked", "unresolved"], [{"standardId": "S001", "name": "Java", "probability": 0.5}]))
+        self.assertEqual(out["type"], "query")                                             # 이미 조건에 있는 후보는 묻지 않음
+
+    def test_not_found_and_partial(self):
+        out = self.run_link(self.TWO, linked(["unresolved", "unresolved"]))
+        self.assertEqual(out, {"type": "notice", "reason": "NOT_FOUND"})
+        out = self.run_link(self.TWO, linked(["linked", "unresolved"]))
+        self.assertEqual((out["type"], out["filters"]), ("query", {"skillIds": ["S001"]}))   # 못 찾은 건 resolved에만
+
+    def test_llm_question(self):
+        jev = {"answers": {"branch": {"choice": "CLARIFY_PURPOSE", "confidence": 0.9, "probabilities": {}}}}
+        answers = [{"intent": None, "conditions": []}, {"question": "어떤 일로 찾으시나요?"}]
+        with mock.patch.object(Q, "jev_call", return_value=jev), mock.patch.object(Q, "llm_json", side_effect=answers):
+            out = Q.respond({"question": "자바 하는 사람", "askedAt": ASKED})
+        self.assertEqual(out["question"], "어떤 일로 찾으시나요?")
+        self.assertTrue(out["options"])                                                    # 보기는 정해 둔 목적 4개
 
 
 if __name__ == "__main__":

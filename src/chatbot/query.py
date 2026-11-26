@@ -4,6 +4,7 @@
                      (Jev가 작은 목록을 항목마다 y/n으로 고르는 방식도 비교했지만 완전 일치 53%로 LLM보다 낮아 분기만 Jev)
     질문 해석(LLM)   질문에서 intent와 조건 후보를 원문 표기 그대로 뽑는다 (표준 ID는 만들지 않음)
     표준 항목 연결    표기 → 표준 ID. 정규화와 같은 규칙·후보 검색·Jev 판정 (src/normalize)
+                     확정 못 한 고객사는 챗봇 전용 Jev 질문으로 한 번 더 (보기 = 고객사·도메인 전체, 줄인 이름·영문 표기도 같은 것으로)
                      도메인처럼 여러 표준 이름에 걸치는 일반 표현은 모두로 푼다 ("금융" → 제1금융·제2금융)
                      기술은 같은 이름의 보유기술 ID(MS…)도 채운다
     기간             "다음 달", "5월"은 askedAt 기준으로 푼다. 투입 가능(availability) / 수행(period) 구분
@@ -23,7 +24,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize")]
 import decide  # noqa: E402
-from judge import JevError, judge_row  # noqa: E402
+from candidates import index  # noqa: E402
+from judge import JevError, describe, judge_row  # noqa: E402
 from judge import call as jev_call  # noqa: E402
 from llm import LLMError, llm_json  # noqa: E402
 from preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
@@ -42,22 +44,23 @@ INTENTS = {   # 위에서부터 먼저 맞는 것 하나
     "project_review": "끝난(종료된) 프로젝트에서 팀원들이 쓴 기술·역할 점검",
     "growth_check": "특정 사람이 평균이나 연차 대비 얼마나 잘하는지, 경력 정체 여부",
     "training_targets": "교육이 필요하거나 시급한 사람",
-    "hiring_needs": "채용이 필요한 기술, 인력이 부족한 기술",
     "skill_distribution": "전사나 특정 도메인·직무·스킬셋 인력의 기술 구성·분포, 인원 수 (집계)",
     "similar_experience": "특정 프로젝트와 비슷한 경험, 또는 특정 고객사(회사)의 프로젝트를 해본 경험이 있는 사람",
     "employee_search": "그 밖에 기술·역할·도메인·직무·경력 조건에 맞는 사람 찾기 (고객사 경험 조건 없음)",
 }
 DEFAULT_LIMIT = 20
 MAX_QUESTION = 500                 # 이보다 긴 질문은 INVALID_INPUT
+MIN_QUESTION = 2                   # 이보다 짧은 질문도 INVALID_INPUT (흐름도: 빈 입력·너무 짧은 입력)
 MAX_CLARIFY = 2                    # 되묻기 최대 횟수, 넘으면 TOO_MANY_CLARIFY
 BRANCH = {
-    "QUERY": "검색 조건을 만들 수 있다: 무엇을 하려는지가 드러난다 — 조건에 맞는 사람 찾기, 투입 가능 인력, 단기 지원, 교육·채용 필요, "
+    "QUERY": "검색 조건을 만들 수 있다: 무엇을 하려는지가 드러난다 — 조건에 맞는 사람 찾기, 투입 가능 인력, 단기 지원, 교육 필요, "
              "전사·조직의 기술 구성이나 인원 집계, 끝난 프로젝트 점검, 특정 사람의 역량이 평균·연차 대비 어떤지(성장 확인), 비슷한 경험. "
              "이전 대화를 이어 조건을 더하는 질문, 되물은 것에 답한 질문도 여기",
     "CLARIFY_PURPOSE": "무엇을 하려는지가 드러나지 않는다: 조건이나 사람 이름만 말하고 무엇을 알고 싶은지 없는 막연한 요청",
     "CLARIFY_TARGET": "'그 사람', '그 프로젝트', '아까 그'처럼 가리키기만 하고 이름이 없는데, 이전 대화에서도 무엇인지 알 수 없다. "
                       "사람·프로젝트·고객사 이름이 질문에 나오면 대상을 아는 것이다",
-    "OUT_OF_SCOPE": "구성원의 역량·경력·프로젝트 경험 검색이 아니다: 급여·연봉, 인사평가 점수·등급, 승진 시기, 퇴사, 근태·휴가, "
+    "OUT_OF_SCOPE": "구성원의 역량·경력·프로젝트 경험 검색이 아니다: 채용이 필요한 기술·인력이 부족한 기술(채용 판단은 이번 서비스 범위 밖), "
+                    "급여·연봉, 인사평가 점수·등급, 승진 시기, 퇴사, 근태·휴가, "
                     "연락처·주소 같은 개인정보, 회사 밖 사람, 사내 업무 절차, 잡담",
 }
 CLARIFY = {"purpose": ("어떤 목적으로 찾으세요?",
@@ -205,10 +208,11 @@ def generic_ids(kind: str, text: str, question: str = "") -> list[str]:
     return [x["id"] for x in hits]
 
 
-# 연결 못 한 표기는 다른 칸으로 한 번 더 (LLM이 칸을 헷갈린 경우: "X 프로젝트"가 고객사, 스킬셋을 기술로)
-FALLBACK = {"projectIds": ["clientIds", "domainIds"], "clientIds": ["projectIds"], "skillIds": ["skillsetIds", "roleIds"],
+# 연결 못 한 표기는 다른 칸으로 한 번 더 (LLM이 칸을 헷갈린 경우: "X 프로젝트"가 고객사, 스킬셋을 기술로, 버전 붙은 기술을 프로젝트로)
+FALLBACK = {"projectIds": ["clientIds", "domainIds", "skillIds"], "clientIds": ["projectIds"], "skillIds": ["skillsetIds", "roleIds"],
             "roleIds": ["skillIds", "jobIds"], "jobIds": ["roleIds", "skillsetIds"], "skillsetIds": ["roleIds", "skillIds"]}
 FALLBACK_MIN = 0.9      # 다른 칸으로 연결할 때는 더 높은 확신만 (칸을 바꾼 연결은 틀리기 쉬움)
+CLIENT_PICK = 0.8       # 챗봇 고객사·역할 선택 확신 기준 (정규화 자동 확정 기준과 같음)
 
 
 def _mention(i: int, field: str, text: str, question: str) -> dict:
@@ -222,13 +226,16 @@ def _judge(question: str, items: list[tuple[str, str]]) -> list[dict]:
     for i, (field, raw) in enumerate(items):
         text = re.sub(r"\s*프로젝트$", "", raw) or raw if field == "projectIds" else raw   # 표준 프로젝트 이름은 "프로젝트"로 안 끝남
         ids = generic_ids(FIELD_TYPE[field], text, question)
+        if not ids and field == "projectIds":      # 정규화는 고객사 칸까지 맞아야 규칙 확정, 질문에는 그 칸이 없음
+            hit = index("PROJECT").exact.get(_mention(i, field, text, question)["key"], ())
+            ids = sorted(hit) if len(hit) == 1 else []
         if ids:
             out[i] = {"text": raw, "field": field, "standardIds": ids, "status": "linked", "confidence": 1.0,
                       "suggestions": [], "hrReason": None}
         else:
             mentions.append(_mention(i, field, text, question))
     if mentions:
-        results, _ = judge_row(mentions, None, use_alias=False)
+        results, _ = judge_row(mentions, None, use_alias=False, reuse=False)
         by_id = {m["mention_id"]: m for m in mentions}
         for r in results:
             m = by_id[r["mention_id"]]
@@ -242,11 +249,56 @@ def _judge(question: str, items: list[tuple[str, str]]) -> list[dict]:
     return out
 
 
+def role_pick(question: str, texts: list[str]) -> list[tuple[str, str, float] | None]:
+    """확정 못 한 역할 표기 → 챗봇 전용 Jev 질문 (보기 = 역할 전체, '없음' 없음). 고객사와 같은 이유:
+    정규화 판정은 프로필 역할 칸에 맞춰져, 업무로 풀어 쓴 채팅 표현의 확신을 낮게 준다."""
+    crit = {x["id"]: describe("ROLE", x["id"]) for x in _standard()["role"]}
+    qs = {f"r{i}": {"type": "choice", "criteria": crit, "instructions":
+                    f'사용자 질문 속 표기 "{t}"가 가리키는 프로젝트 역할을 고른다. '
+                    "줄임말·영문 표기·별칭·오타, 역할을 업무로 풀어 쓴 말도 같은 것으로 본다."} for i, t in enumerate(texts)}
+    ans = jev_call(f"사용자 질문: {question}", qs, kind="챗봇 역할")["answers"]
+    return [("roleIds", a["choice"], a["confidence"]) if (a := ans[f"r{i}"])["confidence"] >= CLIENT_PICK else None
+            for i in range(len(texts))]
+
+
+def client_pick(question: str, texts: list[str]) -> list[tuple[str, str, float] | None]:
+    """정규화 판정으로 확정 못 한 고객사 표기 → 챗봇 전용 Jev 질문. 보기 = 고객사 전체 + 도메인 전체 ('새 고객사'·'없음' 보기 없음).
+    정규화 판정은 처음 보는 이름이 많은 프로필에 맞춰져, 줄이거나 바꿔 부른 이름("쇼박", "부산시")을 새 고객사로 보거나 확신을 낮게 준다.
+    '없음' 보기를 두면 Jev가 너무 쉽게 고른다 ("NvrCorp" → 없음 0.86). 없으면 모르는 이름은 확률이 흩어져 CLIENT_PICK에서 걸러진다.
+    도메인을 같이 두는 것은 "텔레콤 프로젝트"처럼 '○○ 프로젝트'의 ○○가 업종일 수 있어서. 답: (칸, ID, 확신) 또는 None"""
+    crit = {x["id"]: describe(kind, x["id"]) for kind, sec in (("CLIENT", "client"), ("DOMAIN", "domain")) for x in _standard()[sec]}
+    qs = {f"c{i}": {"type": "choice", "criteria": crit, "instructions":
+                    f'사용자 질문 속 표기 "{t}"가 가리키는 고객사(회사·기관) 또는 산업 도메인을 고른다. '
+                    "줄임말·영문 표기·별칭·오타도 같은 것으로 본다."} for i, t in enumerate(texts)}
+    ans = jev_call(f"사용자 질문: {question}", qs, kind="챗봇 고객사")["answers"]
+    out = []
+    for i in range(len(texts)):
+        a = ans[f"c{i}"]
+        ok = a["confidence"] >= CLIENT_PICK
+        out.append(("domainIds" if a["choice"].startswith("D") else "clientIds", a["choice"], a["confidence"]) if ok else None)
+    return out
+
+
+def _client_text(r: dict) -> str | None:
+    """고객사로 다시 볼 표기: 확정 못 한 고객사, 또는 '회사 이름 + 프로젝트' 꼴로 프로젝트에 넣었다가 연결 못 한 것 (1~2단어).
+    확정 못 한 도메인은 넣지 않는다: 개발용 3건이 맞았지만 검증용에서 틀린 ID가 1건 늘었다 (2026-11-26)."""
+    if r["status"] != "unresolved":
+        return None
+    if r["field"] == "clientIds":
+        return r["text"]
+    rest = re.sub(r"\s*프로젝트$", "", r["text"])
+    return rest if r["field"] == "projectIds" and rest != r["text"] and 1 <= len(rest.split()) <= 2 else None
+
+
+def _role_text(r: dict) -> str | None:
+    return r["text"] if r["status"] == "unresolved" and r["field"] == "roleIds" else None
+
+
 def link(question: str, items: list[tuple[str, str]]) -> list[dict]:
     """(조건 칸, 표기) 목록 → resolved [{text, field, standardIds, status, confidence, suggestions, hrReason}].
     status: linked(자동 확정) / unresolved(표준에 없음·확신 부족 → 조건에 넣지 않음) / excluded(대상 아님)."""
     out = _judge(question, items)
-    for alt in range(2):                                     # 다른 칸 후보 순서대로 (최대 2번)
+    for alt in range(max(map(len, FALLBACK.values()))):     # 다른 칸 후보 순서대로
         todo = [(i, FALLBACK[r["field"]][alt]) for i, r in enumerate(out)
                 if r["status"] == "unresolved" and len(FALLBACK.get(r["field"], [])) > alt]
         if not todo:
@@ -255,6 +307,12 @@ def link(question: str, items: list[tuple[str, str]]) -> list[dict]:
         for (i, _), r in zip(todo, again):
             if r["status"] == "linked" and r["confidence"] >= FALLBACK_MIN:
                 out[i] = {**r, "text": out[i]["text"]}
+    for pick, text_of in ((client_pick, _client_text), (role_pick, _role_text)):
+        todo = [(i, t) for i, r in enumerate(out) if (t := text_of(r))]
+        for (i, _), hit in zip(todo, pick(question, [t for _, t in todo]) if todo else []):
+            if hit:
+                out[i] = {"text": out[i]["text"], "field": hit[0], "standardIds": [hit[1]], "status": "linked",
+                          "confidence": hit[2], "suggestions": [], "hrReason": None}
     return out
 
 
@@ -323,7 +381,13 @@ def parse(req: dict, base: dict) -> dict:
             "availability": ans.get("availability"), "period": ans.get("period"),
             "employeeName": in_q(ans.get("employeeName")) or (names[0] if names else None), "similarProject": similar,
             "projectStatus": "ended" if ans.get("projectStatus") == "ended" else None,
-            "minCareerYears": num(ans.get("minCareerYears")), "limit": num(ans.get("limit"))}
+            "minCareerYears": num(ans.get("minCareerYears")) or _career(q), "limit": num(ans.get("limit"))}
+
+
+def _career(q: str) -> int | None:
+    """LLM이 빠뜨린 "N년 차 이상"·"N년 이상" (경력 하한)"""
+    m = re.search(r"(?<!\d)(\d{1,2})\s*년\s*(?:차\s*)?이상", q)
+    return int(m[1]) if m else None
 
 
 def build_query(req: dict) -> dict:
@@ -367,6 +431,8 @@ def build_query(req: dict) -> dict:
         target["employeeName"] = p["employeeName"]
         resolved.append({"text": p["employeeName"], "field": "employeeName", "standardIds": [], "status": "name"})
     intent = p["intent"] or base["intent"] or "employee_search"
+    if intent == "employee_search" and base["intent"]:
+        intent = base["intent"]      # "그중에 ○○만": 조건만 더한 질문은 LLM이 '그 밖에'(employee_search)로 답해도 목적은 그대로
     if intent == "employee_search" and (filters.get("clientIds") or target.get("similarToProjectId")):
         intent = "similar_experience"                          # 고객사·프로젝트 경험으로 찾기
     return {"type": "query", "intent": intent,
@@ -383,7 +449,7 @@ def branch(req: dict, base: dict) -> str:
 def respond(req: dict) -> dict:
     """요청 {question, askedAt, history, pending} → query / clarify / notice."""
     q = (req.get("question") or "").strip()
-    if not q or len(q) > MAX_QUESTION:
+    if len(q) < MIN_QUESTION or len(q) > MAX_QUESTION:
         return {"type": "notice", "reason": "INVALID_INPUT"}
     req = {**req, "question": q}
     try:
@@ -393,13 +459,58 @@ def respond(req: dict) -> dict:
         query = build_query(req)
     except (JevError, LLMError):
         return {"type": "notice", "reason": "TEMPORARY_ERROR"}
-    if b == "QUERY":
-        return query
+    named = any(query["filters"].get(k) for k in ("clientIds", "projectIds")) or query["target"]
+    if b == "QUERY" or (b == "CLARIFY_TARGET" and named):
+        return linked_or_ask(req, query)   # 고객사·프로젝트·사람을 확정했으면 대상을 아는 것 (BRANCH 정의)
+    return clarify(req, query, "purpose" if b == "CLARIFY_PURPOSE" else "target")
+
+
+def linked_or_ask(req: dict, query: dict) -> dict:
+    """흐름도 '표준 항목 연결' 분기. 확정 못 한 표기에 후보가 있으면 후보 중 선택을 되묻고 (clarify candidate),
+    이번 질문의 조건이 하나도 연결되지 않았으면 해당 항목 없음 안내 (NOT_FOUND). 일부만 못 찾았으면 나머지로 검색
+    (못 찾은 표기는 resolved에 unresolved로 남아 화면에 '확인하지 못한 조건'으로 보인다)."""
+    have = {i for r in query["resolved"] if r["status"] == "linked" for i in r["standardIds"]}
+    for r in query["resolved"]:                    # 이미 조건에 들어간 항목은 다시 묻지 않는다 ("스킬셋"만 따로 뽑힌 경우 등)
+        options = [{"label": x["name"], "field": r["field"], "standardId": x["standardId"]}
+                   for x in r["suggestions"] if x["standardId"] not in have][:CANDIDATE_TOP] if r["status"] == "unresolved" else []
+        if options:
+            return clarify(req, query, "candidate", f'"{r["text"]}"{josa(r["text"])} 어느 것을 말씀하시나요?', options)
+    tried = [r for r in query["resolved"] if r["status"] != "name"]
+    if tried and not any(r["status"] == "linked" for r in tried):
+        return {"type": "notice", "reason": "NOT_FOUND"}
+    return query
+
+
+def clarify(req: dict, query: dict, about: str, question: str | None = None, options: list | None = None) -> dict:
+    """되묻기 (최대 MAX_CLARIFY번). 지금까지 알아낸 조건은 pending에 담아 BE가 다음 요청에 그대로 실어 보낸다.
+    후보 선택(candidate)은 목적을 이미 알아서 intent를 남긴다. 사용자가 고른 보기의 label을 다음 질문으로 보내면 된다."""
     count = ((req.get("pending") or {}).get("clarifyCount") or 0) + 1
     if count > MAX_CLARIFY:
         return {"type": "notice", "reason": "TOO_MANY_CLARIFY"}
-    about = "purpose" if b == "CLARIFY_PURPOSE" else "target"
-    question, options = CLARIFY[about]
-    return {"type": "clarify", "about": about, "question": question, "options": options, "resolved": query["resolved"],
-            "pending": {"intent": None, "filters": query["filters"], "target": query["target"],
-                        "clarify": about, "clarifyCount": count}}
+    return {"type": "clarify", "about": about, "question": question or clarify_question(req, about),
+            "options": CLARIFY[about][1] if options is None else options, "resolved": query["resolved"],
+            "pending": {"intent": query["intent"] if about == "candidate" else None, "filters": query["filters"],
+                        "target": query["target"], "clarify": about, "clarifyCount": count}}
+
+
+CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
+CLARIFY_ASK = {"purpose": "무엇을 하려고 찾는지 (신규 프로젝트 투입, 교육 대상, 단기 지원, 비슷한 경험 등)",
+               "target": "어떤 사람이나 프로젝트를 가리키는지"}
+
+
+def clarify_question(req: dict, about: str) -> str:
+    """흐름도 '추가 질문: LLM이 쓴 질문'. 실패하거나 답이 이상하면 정해 둔 문구 (되묻기는 호출 실패로 끝내지 않는다)."""
+    system = ("너는 회사 인력·프로젝트 검색 챗봇이다. 사용자 질문만으로는 " + CLARIFY_ASK[about] + " 알 수 없어 되묻는다. "
+              "존댓말 한 문장으로 짧게 묻는다. 질문에 없는 사람·회사·조건을 지어내지 않고, 보기를 나열하지 않는다. "
+              '답은 JSON 객체 하나: {"question": "되물을 문장"}')
+    try:
+        q = llm_json(system, _user_message(req, _base(req))).get("question")
+    except LLMError:
+        q = None
+    return q.strip() if isinstance(q, str) and 0 < len(q.strip()) <= 100 else CLARIFY[about][0]
+
+
+def josa(word: str) -> str:
+    """은/는: 마지막 글자 받침 (한글 아니면 '은(는)')"""
+    c = word[-1:]
+    return ("은" if (ord(c) - 0xAC00) % 28 else "는") if "가" <= c <= "힣" else "은(는)"

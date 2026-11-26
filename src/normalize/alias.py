@@ -48,6 +48,8 @@ def _k(m: dict) -> tuple:
 
 
 def _put(table: dict, e: dict) -> None:
+    if e["type"] not in entity_types():
+        return                                        # entity_types.yml에서 사라진 유형 (옛 별칭 파일)
     if e["decision"] not in LABELS and e["decision"] not in _ids(e["type"]):
         return                                        # standard.yml에서 사라진 ID
     k = (e["type"], e["key"], e["context"])
@@ -71,7 +73,7 @@ def lookup(m: dict) -> dict | None:
     return _table().get(_k(m))
 
 
-def save(m: dict, decision: str, source: str, confidence: float = 1.0) -> bool:
+def save(m: dict, decision: str, source: str, confidence: float = 1.0, decided_by: str | None = None) -> bool:
     """모델 판정은 표준 ID이면서 확신도가 그 모델·유형의 자동 확정 기준값 이상만 저장 (출력의 AUTO와 같은 기준).
     HR 판정은 라벨도 저장. 저장했으면 True."""
     import judge                                     # judge가 alias를 불러서, 순환을 피해 여기서
@@ -81,6 +83,8 @@ def save(m: dict, decision: str, source: str, confidence: float = 1.0) -> bool:
     e = {"type": m["type"], "key": m["key"], "context": context_key(m), "decision": decision, "source": source,
          "confidence": confidence, "decided_at": datetime.datetime.now().isoformat(timespec="seconds"),
          "raw": m["raw"], "mention_id": m["mention_id"]}
+    if decided_by:
+        e["decided_by"] = decided_by                     # HR 담당자 ID (감사 기록)
     os.makedirs(os.path.dirname(ALIAS_PATH), exist_ok=True)
     with open(ALIAS_PATH, "a", encoding="utf-8") as f:
         f.write(json.dumps(e, ensure_ascii=False) + "\n")
@@ -88,6 +92,6 @@ def save(m: dict, decision: str, source: str, confidence: float = 1.0) -> bool:
     return True
 
 
-def save_hr(m: dict, decision: str) -> bool:
-    """HR 확정 판정. BE 연동(#46·#49) 전까지는 이 함수를 직접 부른다."""
-    return save(m, decision, "hr")
+def save_hr(m: dict, decision: str, decided_by: str | None = None) -> bool:
+    """HR 확정 판정 (POST /api/v1/normalize/hr-decisions)."""
+    return save(m, decision, "hr", decided_by=decided_by)

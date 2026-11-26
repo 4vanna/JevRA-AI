@@ -4,19 +4,25 @@
 
 ```bash
 python generator/questions.py                 # 개발용 150개 → data/questions/dev.jsonl
-python generator/questions.py --set test      # 시험용 70개 → data/questions/test.jsonl (챗봇을 고칠 때 열지 않음)
+python generator/questions.py --make-templates test  # 시험용 뼈대 → generator/test_templates.yml (챗봇 개발자가 아닌 사람이 검토)
+python generator/questions.py --set test      # 시험용 150개 → data/questions/test.jsonl (챗봇을 고칠 때 열지 않음)
+python generator/questions.py --make-templates val   # 검증용 문장 뼈대를 LLM으로 새로 → generator/val_templates.yml (검토 후)
+python generator/questions.py --make-templates dev2  # 개발용2 뼈대 → generator/dev2_templates.yml (검토 후)
+python generator/questions.py --set dev2      # 개발용2 150개 → data/questions/dev2.jsonl (고칠 때 봄)
+python generator/questions.py --set val       # 검증용 150개 → data/questions/val.jsonl (방식 비교용, 합계만 봄)
 python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문장 그대로
 ```
 
 ## 만드는 방법
 
 1. **질문 틀**: 시나리오 8개, 일반 조건 검색, 되묻기 답, 이어지는 질문, 모호한 질문, 범위 밖 질문의 틀을 코드에 둡니다 (`generator/questions.py`).
-2. **슬롯 채우기**: 틀의 `{client}` `{skill}` `{role}` 등에 standard.yml 항목을 넣습니다. 표기는 프로필 생성기의 변형 규칙을 그대로 써서 `SKT`, `자바`, `피엠` 같은 표기가 섞입니다. 채팅에 어울리지 않는 프로젝트 표기(사업 코드, 꼬리말, 연도가 두 번)는 뺍니다.
+2. **슬롯 채우기**: 틀의 `{client}` `{skill}` `{role}` 등에 standard.yml 항목을 넣습니다. 표기는 프로필 생성기의 변형 규칙을 그대로 써서 `SKT`, `자바`, `피엠` 같은 표기가 섞입니다. 채팅에 어울리지 않는 프로젝트 표기(사업 코드, 꼬리말, 연도가 두 번)는 뺍니다. 고객사는 채팅에서 실제로 쓰는 형태만 씁니다: 원래 이름, 띄어쓰기 변형, 공식 약어(KORAIL, LH), 법인 표기, 한글·영문 표기 바꿈, 사람이 고른 한글 줄임말(건보공단, 심평원, 한전 등 `CHAT_CLIENT_SEEDS`). 정규화 시험용으로 비튼 변형("NvrCorp", "경기Gov", "철시공")과 사업장·부서 꼬리말, 괄호 표기는 쓰지 않습니다 (2026-11-25부터, 모든 세트). 프로젝트를 바꿔 쓴 표기는 그 낱말이 모두 들어 있는 표준 프로젝트가 정답 하나뿐일 때만 씁니다 (연도를 뺀 "NEW ITO 사업 1차"는 2011년판·2016년판에 똑같이 맞아 정답을 정할 수 없음, 표준 이름 그대로는 허용, 2026-11-26부터).
 3. **정답**: 코드가 수정안 v2 모양으로 기록합니다. 기술은 같은 이름의 보유기술 ID(MS…)도 같이 넣습니다 (Spring Framework S070 → Spring MS127).
 4. **LLM 말투 변형**: 같은 뜻을 다른 말투로만 바꿉니다. 연결 표기와 기간 표현("5월", "다음 달", "5년 차")이 그대로 남았는지 검사하고, 빠지면 틀 문장을 씁니다.
+4-1. **말투 변형 검사**: LLM이 말투를 바꾼 문장에서 정답 조건이 되는 말(끝난·종료, 비슷, N명, 다음 달, N년 차 이상, 직무, 스킬셋)이 빠지거나 새로 생기면 틀 문장을 그대로 씁니다 ("끝난"이 빠져 정답의 `projectStatus`만 남던 문제, 2026-11-26부터).
 5. **사람 이름**: 가상 프로필 ID에 가짜 이름을 붙입니다 (`data/questions/names_<set>.yml`, 개발용 V001~, 시험용 T001~ 따로). 실제 사람이 아닙니다.
 
-개발용과 시험용은 seed와 이름 표가 다릅니다. 같은 seed로 다시 돌리면 같은 틀 문장이 나옵니다 (LLM 답은 캐시 `out/cache/generate`).
+검증용은 시험용을 두 번 쓴 뒤(JEV-105) 방식을 비교하려고 만들었습니다. 개발용 틀과 다르게, 조건 명세(시나리오·빈칸·뜻)는 코드가 정하고 문장 뼈대는 LLM이 새로 씁니다 (개발용 틀은 보여 주지 않음, `python generator/questions.py --make-templates val` → `generator/val_templates.yml`). 코드 검사(빈칸·뜻 낱말·조사·시점 두 개·다른 칸 표시·범위 밖 낱말)를 통과한 것 중 사람이 뜻이 다른 문장을 지웠습니다. 기술·고객사·프로젝트·역할은 개발용에 나온 항목을 빼고 채우고, 교육·채용 시나리오는 지금 범위 밖이라 뺍니다. 개발용과 같은 틀·질문은 0개입니다. 개발용2도 같은 방식으로 만들되 검증용과 같은 문장은 버리고, 검증용에 나온 기술·고객사·프로젝트·역할은 빼고 채웁니다 (검증용 이름을 외우지 않게). 개발용2와 개발용·검증용 사이 같은 틀·질문도 0개입니다. 시험용(2026-11-25 새로 만듦, 150개)도 같은 방식으로 뼈대를 LLM이 새로 쓰고, 개발용·개발용2·검증용과 같은 문장은 버리며, 이 세 세트에 나온 기술·고객사·프로젝트는 빼고 채웁니다 (역할처럼 빼면 5개도 안 남는 칸은 그대로). 시험용 가상 프로필(T001~)을 씁니다. 뼈대 검토(뜻이 다른 문장 줄 지우기)는 챗봇 개발자가 아닌 사람이 해서, 개발자가 시험용 문장을 보지 않게 합니다. 예전 시험용(70개, 옛 틀·정규화 시험용 고객사 변형)은 두 번 써서 폐기했고, 11-25판은 한 번 써서 2026-11-26에 새 뼈대(seed 20261130, 예전 시험용 뼈대와 같은 문장도 버림)로 교체했습니다. 개발용과 시험용은 seed와 이름 표가 다릅니다. 같은 seed로 다시 돌리면 같은 틀 문장이 나옵니다 (LLM 답은 캐시 `out/cache/generate`).
 
 ## 분기와 응답 type (gold.branch → gold.type)
 
@@ -33,7 +39,7 @@ python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문
 |---|---|---|
 | `HR_A_DIST` | `skill_distribution` | HR · 전사 역량 분포 |
 | `HR_B_TRAINING` | `training_targets` | HR · 교육 대상 |
-| `HR_B_HIRING` | `hiring_needs` | HR · 채용 필요 기술 |
+| `HR_B_HIRING` | 없음 → `notice` `OUT_OF_SCOPE` | HR · 채용 필요 기술 (MVP에서 빠짐, 2026-11-26부터 정답이 범위 밖 안내. 개발용에만 있음) |
 | `LEAD_A_SUPPORT` | `short_term_support` | 팀장 · 단기 지원 |
 | `LEAD_B_REVIEW` | `project_review` | 팀장 · 종료 프로젝트 활용도 점검 |
 | `LEAD_C_GROWTH` | `growth_check` | 팀장 · 경력 정체 확인 |
