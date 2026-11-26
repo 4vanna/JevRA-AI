@@ -39,7 +39,7 @@ python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문
 |---|---|---|
 | `HR_A_DIST` | `skill_distribution` | HR · 전사 역량 분포 |
 | `HR_B_TRAINING` | `training_targets` | HR · 교육 대상 |
-| `HR_B_HIRING` | `hiring_needs` | HR · 채용 필요 기술 |
+| `HR_B_HIRING` | 없음 → `notice` `OUT_OF_SCOPE` | HR · 채용 필요 기술 (MVP에서 빠짐, 2026-11-26부터 정답이 범위 밖 안내. 개발용에만 있음) |
 | `LEAD_A_SUPPORT` | `short_term_support` | 팀장 · 단기 지원 |
 | `LEAD_B_REVIEW` | `project_review` | 팀장 · 종료 프로젝트 활용도 점검 |
 | `LEAD_C_GROWTH` | `growth_check` | 팀장 · 경력 정체 확인 |

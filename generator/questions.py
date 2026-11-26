@@ -366,6 +366,9 @@ def _q(role, scenario, q, linked, gold, tags, history=None, pending=None, cond=N
             "tags": tags, "gold": gold, "_keep": _keep(q, linked), "_cond": cond or {}}
 
 
+OUT_SCENARIOS = ("HR_B_HIRING",)   # 채용 필요 기술은 MVP에서 뺌 → 정답은 범위 밖 안내 (BE 요청, 2026-11-26)
+
+
 def scenario_q(f: Filler, tpl) -> dict:
     intent, role, branch, text, flags = tpl
     q, linked, cond = f.fill(text)
@@ -374,6 +377,8 @@ def scenario_q(f: Filler, tpl) -> dict:
         cond["period"] = next_month()
     cond.update(flags)
     tags = ["multi"] if _n_cond(cond) >= 3 else []
+    if intent in OUT_SCENARIOS:
+        branch = "OUT_OF_SCOPE"
     return _q(role, intent, q, linked, _gold(branch, intent, cond, linked), tags, cond=cond)
 
 
