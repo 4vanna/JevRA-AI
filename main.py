@@ -1,7 +1,8 @@
 """AI 서버 (BE → AI). 형식은 정규화_API_명세.pdf · 챗봇_API_명세.pdf (2026-11-25)
 
     GET  /health                          배포 검사용 (CI·쿠버네티스, 응답 {"status": "ok"} 고정)
-    GET  /api/v1/health                   서버 상태 + 판정 모델 버전
+    GET  /api/v1/health                   서버 상태 + 판정 모델 버전 + 표준 목록 버전
+    POST /api/v1/standards/refresh        BE에서 표준 목록을 다시 가져옴 (HR이 새 표준을 등록한 뒤, src/standards.py)
     POST /api/v1/normalize                프로필 1건 정규화 (MD 원문 또는 폼)
     POST /api/v1/normalize/hr-decisions   HR 확정 결과 → 별칭 저장
     POST /api/v1/chat                     질문 → query / clarify / notice (답변 문장은 만들지 않음: BE가 query로 DB를 조회해 그대로 보여 줌)
@@ -9,6 +10,7 @@
 필드 이름은 camelCase. 코드 안은 snake_case라 응답·요청 경계에서만 바꾼다.
 키는 환경 변수 (TYPESAFE_API_KEY, CHATBOT_LLM_API_KEY …)로 받는다.
 """
+import contextlib
 import logging
 import os
 import re
@@ -25,10 +27,24 @@ import alias  # noqa: E402
 import judge  # noqa: E402
 import pipeline  # noqa: E402
 import query  # noqa: E402
+import standards  # noqa: E402
 from candidates import entity_types  # noqa: E402
 
-app = FastAPI(title="JevRA AI")
 log = logging.getLogger("jevra")
+
+
+@contextlib.asynccontextmanager
+async def lifespan(app):
+    """시작할 때 BE에서 표준 목록을 한 번 가져온다. 주소가 없거나 실패하면 저장소 config/standard.yml로 시작"""
+    if os.environ.get("BE_STANDARDS_URL"):
+        try:
+            log.info("표준 목록 %s", standards.apply(snake(standards.fetch()))["version"])
+        except standards.StandardsError as e:
+            log.error("표준 목록을 못 가져와 저장소 파일로 시작: %s", e)
+    yield
+
+
+app = FastAPI(title="JevRA AI", lifespan=lifespan)
 
 
 def _camel_key(k):
@@ -73,7 +89,17 @@ def health():
 
 @app.get("/api/v1/health")
 def health_v1():
-    return {"status": "ok", "judgeModel": judge.model_config()["model"]}
+    return {"status": "ok", "judgeModel": judge.model_config()["model"], "standardVersion": standards.VERSION}
+
+
+@app.post("/api/v1/standards/refresh")
+def standards_refresh():
+    """HR이 새 표준을 BE에 등록한 뒤 BE가 부른다. AI가 BE_STANDARDS_URL에서 전체 목록을 가져와 바꾼다 (본문 없음)."""
+    try:
+        return standards.apply(snake(standards.fetch()))
+    except standards.StandardsError as e:
+        status = {"NOT_CONFIGURED": 503, "FETCH_FAILED": 502}.get(e.code, 422)
+        return error(status, "STANDARDS_" + e.code, str(e))
 
 
 # ---------------------------------------------------------------------------
@@ -103,7 +129,7 @@ def normalize(body: dict):
             return error(422, "PARSE_FAILED", str(e.__cause__), "parse")
         return error(500, "STAGE_FAILED", str(e.__cause__), e.stage)
     out = s["output"]
-    return {"fileId": file_id, "memberId": out["member_id"], "preprocessed": camel(s["pre"]),
+    return {"fileId": file_id, "memberId": out["member_id"], "standardVersion": standards.VERSION, "preprocessed": camel(s["pre"]),
             "normalized": {"summary": out["summary"], "mentions": camel(out["mentions"])}}
 
 

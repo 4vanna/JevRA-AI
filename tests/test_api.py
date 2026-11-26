@@ -13,7 +13,11 @@ from fastapi.testclient import TestClient
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 import main  # noqa: E402
-from main import alias, judge, pipeline, query  # noqa: E402
+import copy  # noqa: E402
+
+from main import alias, judge, pipeline, query, standards  # noqa: E402
+from preprocess import _standard  # noqa: E402
+import preprocess  # noqa: E402
 
 client = TestClient(main.app)
 PROFILE = os.path.join(ROOT, "data", "generated", "V072.md")
@@ -87,6 +91,49 @@ class ApiTest(unittest.TestCase):
         with mock.patch.object(query, "respond", side_effect=RuntimeError("bug")):
             r = client.post("/api/v1/chat", json={"askedAt": "2026-11-26", "question": "자바"})
         self.assertEqual((r.status_code, r.json()["reason"]), (200, "TEMPORARY_ERROR"))   # 응답은 항상 200
+
+
+class StandardsTest(unittest.TestCase):
+    """표준 갱신: BE에서 전체 목록을 가져와 바꾼다 (가져오기는 가짜)"""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        old_path, old_version = preprocess.STANDARD_PATH, standards.VERSION
+        patches = [mock.patch.object(standards, "RUNTIME_PATH", os.path.join(self.tmp.name, "standard.json")),
+                   mock.patch.object(alias, "ALIAS_PATH", os.path.join(self.tmp.name, "aliases.jsonl"))]
+        for p in patches:
+            p.start()
+        def restore():
+            for p in patches:
+                p.stop()
+            preprocess.STANDARD_PATH, standards.VERSION = old_path, old_version
+            standards.clear_caches()
+            self.tmp.cleanup()
+        self.addCleanup(restore)
+        standards.clear_caches()
+
+    def test_refresh(self):
+        new = copy.deepcopy(_standard())
+        new["client"].append({"id": "C99", "client": "새고객사", "name": "새고객사"})
+        mention = {"mentionId": "F:1:client:0", "type": "CLIENT", "key": "새고객사", "raw": "새고객사", "attrs": {}, "context": {"project": None}}
+        hr = lambda: client.post("/api/v1/normalize/hr-decisions", json={"decisions": [{"mention": mention, "decision": "C99"}]}).json()
+        self.assertEqual(hr()["skipped"][0]["reason"], "UNKNOWN_ID")                     # 등록 전: AI 목록에 없음
+
+        with mock.patch.object(standards, "fetch", return_value={"version": "v2", "standard": new}):
+            r = client.post("/api/v1/standards/refresh")
+        self.assertEqual((r.status_code, r.json()["version"], r.json()["counts"]["client"]), (200, "v2", 81))
+        self.assertEqual(client.get("/api/v1/health").json()["standardVersion"], "v2")
+        self.assertEqual(hr()["saved"], 1)                                                  # 갱신 뒤: 새 ID 저장
+
+        broken = {k: v for k, v in new.items() if k != "skill"}
+        with mock.patch.object(standards, "fetch", return_value={"version": "v3", "standard": broken}):
+            r = client.post("/api/v1/standards/refresh")
+        self.assertEqual((r.status_code, r.json()["error"]["code"]), (422, "STANDARDS_INVALID"))
+        self.assertEqual(standards.VERSION, "v2")                                            # 틀린 목록이면 그대로
+
+    def test_not_configured(self):
+        with mock.patch.dict(os.environ, {"BE_STANDARDS_URL": ""}):
+            r = client.post("/api/v1/standards/refresh")
+        self.assertEqual((r.status_code, r.json()["error"]["code"]), (503, "STANDARDS_NOT_CONFIGURED"))
 
 
 if __name__ == "__main__":
