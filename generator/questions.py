@@ -34,9 +34,9 @@ from generate import ROOT, Variants, _standard, env, llm_json, load_yaml, nfc  #
 ASKED_AT = "2026-11-25"           # 질문 시각 (상대 기간 '다음 달'을 이 날짜 기준으로 정답에 푼다)
 SETS = {  # 이름: (개수, seed, 프로필 경로, 이름 seed)
     "dev": (150, 20261125, os.path.join(ROOT, "data", "generated", "*.md"), 11),
-    # 시험용: 2026-11-25 새로 만듦 (예전 70개는 옛 틀·정규화 시험용 고객사 변형, 두 번 써서 폐기). 뼈대는 LLM이 새로,
+    # 시험용: 2026-11-26 세 번째 (예전 70개는 두 번 써서 폐기, 11-25 판은 한 번 써서 교체). 뼈대는 LLM이 새로 (예전 시험용 뼈대와도 다른 문장),
     # 개발용·개발용2·검증용 항목은 빼고 채움. 뼈대 검토는 챗봇 개발자가 아닌 사람이 (개발자가 시험용을 보지 않게)
-    "test": (150, 20261129, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 55),
+    "test": (150, 20261130, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 66),
     # 검증용: 시험용을 두 번 쓴 뒤 방식 비교용 (JEV-105). 개발용 프로필·틀·비율, seed와 이름만 다름 → 고치는 데 쓰지 않고 합계만 본다
     "val": (150, 20261127, os.path.join(ROOT, "data", "generated", "*.md"), 33),
     # 개발용2: 고칠 때 보는 문장 모양을 늘린다. 뼈대는 검증용처럼 LLM이 새로 (검증용과 다른 문장), 검증용 항목은 빼고 채움
@@ -220,6 +220,7 @@ class Filler:
         rules = load_yaml("generator", "variant_rules.yml")
         seeds = load_yaml("generator", "variant_seeds.yml")
         self.v = Variants(rng, self.std, rules, seeds)
+        self.std_by_id = {p["id"]: p for p in self.std["project"]}
         self.names = names
         self.pool = {
             "client": [c for c in self.std["client"] if c["id"] != "C80"],
@@ -239,10 +240,20 @@ class Filler:
         forms = [f for f in self.v.forms_for(sec, rec, (1, 4))
                  if f.gold == rec["id"] and not CHAT_SKIP_RULES & set(f.rules) and len(re.findall(r"\d+년", f.text)) <= 1
                  and not (sec == "client" and "SEED" in f.rules
-                          and nfc(f.text) not in CHAT_CLIENT_SEEDS.get(rec["id"], []))]
+                          and nfc(f.text) not in CHAT_CLIENT_SEEDS.get(rec["id"], []))
+                 and not (sec == "project" and not self.only_project(f.text, rec["id"]))]
         form = self.rng.choice(forms) if forms else None
         text = nfc(form.text if form else rec["name"])
         return text, {"text": text, "type": sec, "ids": [rec["id"]], "rules": list(form.rules) if form else []}
+
+    def only_project(self, text: str, pid: str) -> bool:
+        """바꿔 쓴 프로젝트 이름의 낱말이 모두 들어 있는 표준 프로젝트가 정답 하나뿐인가.
+        연도·차수·고객사를 뺀 이름("NEW ITO 사업 1차")은 2011년판·2016년판에 똑같이 맞아 정답을 정할 수 없다."""
+        from preprocess import make_key
+        if make_key(text) == make_key(self.std_by_id[pid]["name"]):
+            return True                                   # 표준 이름 그대로는 그 프로젝트 (연도만 더 붙은 다른 프로젝트가 있어도)
+        words = [make_key(w) for w in text.split() if make_key(w)]
+        return all(p["id"] == pid for p in self.std["project"] if all(w in make_key(p["name"]) for w in words))
 
     def member(self) -> tuple[str, dict]:
         mid = self.rng.choice(sorted(self.names))
@@ -477,7 +488,7 @@ NEW_SETS = ("val", "dev2", "test")                 # LLM이 뼈대를 새로 쓰
 EXCLUDE_FROM = {"val": ("dev",), "dev2": ("val",), "test": ("dev", "dev2", "val")}
 EXCLUDE_MIN = 5                                    # 빼고 남는 항목이 이보다 적은 칸은 빼지 않는다
 SET_NOTE = {"val": "", "dev2": "\n(이번 묶음 이름: dev2. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)",
-            "test": "\n(이번 묶음 이름: test. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)"}
+            "test": "\n(이번 묶음 이름: test-3. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)"}
 EXCLUDE_SECTIONS = ("client", "project", "skill", "role")   # 검증용에서 개발용 항목을 빼는 칸 (도메인·직무·스킬셋은 항목이 적어 그대로)
 VAL_SKIP = ("HR_B_TRAINING", "HR_B_HIRING")   # 검증용에서 뺀 시나리오 (교육·채용은 지금 범위 밖)
 VAL_PER_SPEC = 3                   # 명세마다 쓰는 문장 수 (LLM에는 VAL_ASK개를 받아 검사 통과한 것 중)
@@ -602,7 +613,7 @@ def _texts(tp: dict) -> set[str]:
 
 def make_templates(set_name: str) -> dict:
     """개발용 틀과 같은 조건 명세로, LLM이 새 문장을 쓴다. 검사를 통과하고 다른 세트에 없는 것만."""
-    dev = _texts(templates("dev")) | {x for o in NEW_SETS if o != set_name and os.path.exists(_tpl_path(o)) for x in _texts(templates(o))}
+    dev = _texts(templates("dev")) | {x for o in NEW_SETS if os.path.exists(_tpl_path(o)) for x in _texts(templates(o))}   # 자기 세트 예전 뼈대와도 다르게
     note, out = SET_NOTE[set_name], {}
     _ask = lambda task, specs, n: _ask_llm(task, specs, n, note)
 
@@ -633,9 +644,9 @@ def make_templates(set_name: str) -> dict:
     ans = _ask("회사 인력·역량 검색 챗봇의 범위 밖 질문을 쓴다. 빈칸은 {member}만 쓸 수 있다 (쓰지 않아도 된다).",
                    {"out": "업무와 상관없는 잡담·생활 질문, 사내 행정 절차(휴가 신청, 비품, 회의실 등) 질문",
                     "border": "인사·인력 이야기처럼 보이지만 역량·경력·프로젝트 정보가 아닌 질문: 급여·연봉, 인사평가 점수·등급, 승진, "
-                              "퇴사, 근태·휴가·병가, 개인 연락처·주소, 회사 밖 사람"}, 8)
-    for k in ("out", "border"):
-        out["out" if k == "out" else "out_border"] = [x for x in ans[k] if set(_slots(x)) <= {"member"} and x not in dev]
+                              "퇴사, 근태·휴가·병가, 개인 연락처·주소, 회사 밖 사람"}, 16 if set_name == "test" else 8)
+    for k in ("out", "border"):                    # 시험용은 후보를 늘림 (흔한 범위 밖 문장은 예전 세트와 겹쳐 다 빠짐)
+        out["out" if k == "out" else "out_border"] = [x for x in ans[k] if set(_slots(x)) <= {"member"} and x not in dev][:8]
 
     fo = {f"f{i}": (key, _slots(x)) for i, (x, key) in enumerate(FOLLOW)}
     ans = _ask("앞서 사람을 찾은 뒤, 그 결과에서 조건 하나를 더해 좁히는 짧은 이어지는 질문의 틀을 쓴다 ('그중에', '여기서' 등).",
@@ -703,10 +714,12 @@ LLM_GUIDE = """너는 회사 인사·프로젝트 관리 챗봇에 사람들이 
 답은 JSON 객체 하나: {"q1": "바꾼 질문", "q2": "..."}
 """
 LLM_CHUNK = 20
+# 정답 조건이 되는 말: 말투를 바꾸며 빠지거나 생기면 바꾼 문장을 버린다 ("끝난"이 빠져 정답의 projectStatus만 남는 문제)
+MEANING_WORDS = [ENDED_WORDS] + [re.compile(p) for p in (r"비슷", r"\d+\s*명", r"다음\s*달", r"년\s*차\s*이상", r"직무", r"스킬셋")]
 
 
 def paraphrase(qs: list[dict], use_llm: bool) -> None:
-    """LLM 말투 변형. 지킬 표기가 빠지거나 너무 길어지면 틀 문장 그대로."""
+    """LLM 말투 변형. 지킬 표기나 조건 말(MEANING_WORDS)이 빠지거나 너무 길어지면 틀 문장 그대로."""
     for q in qs:
         q["question"], q["llm"] = q["template"], False
     if not use_llm:
@@ -718,7 +731,8 @@ def paraphrase(qs: list[dict], use_llm: bool) -> None:
         ans = llm_json(LLM_GUIDE + "\n질문:\n" + "\n".join(lines)) or {}
         for i, q in enumerate(part):
             new = ans.get(f"q{i + 1}")
-            if isinstance(new, str) and all(k in new for k in q["_keep"]) and len(new) <= 2.5 * len(q["template"]) + 20:
+            if isinstance(new, str) and all(k in new for k in q["_keep"]) and len(new) <= 2.5 * len(q["template"]) + 20 \
+                    and all(bool(w.search(new)) == bool(w.search(q["template"])) for w in MEANING_WORDS):
                 q["question"], q["llm"] = nfc(new.strip()), True
 
 
