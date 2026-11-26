@@ -51,6 +51,12 @@ jobs:
 
           chmod 600 "$DOCKER_CONFIG_DIR/config.json"
 
+          # 임시 DOCKER_CONFIG 에서도 buildx 플러그인을 찾도록 연결한다.
+          # 없으면 legacy builder 로 빌드되어 --platform linux/amd64 빌드가 실패한다.
+          if [[ -d "$HOME/.docker/cli-plugins" ]]; then
+            ln -s "$HOME/.docker/cli-plugins" "$DOCKER_CONFIG_DIR/cli-plugins"
+          fi
+
           echo "DOCKER_CONFIG=$DOCKER_CONFIG_DIR" >> "$GITHUB_ENV"
           echo "DOCKER_HOST=$DOCKER_ENDPOINT" >> "$GITHUB_ENV"
           echo "DOCKER_CONTEXT=" >> "$GITHUB_ENV"
@@ -86,6 +92,7 @@ jobs:
 
           IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
 
+          docker buildx version
           docker build --platform linux/amd64 --tag "$IMAGE" .
           docker push "$IMAGE"
 
