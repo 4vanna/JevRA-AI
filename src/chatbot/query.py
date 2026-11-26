@@ -43,45 +43,50 @@ TYPE_SECTION = {"SKILL": "skill", "ROLE": "role", "DOMAIN": "domain", "CLIENT": 
                 "CERT_NAME": "certification", "JOB": "job", "SKILLSET": "skillset", "JOB_GRADE": "job_grade", "TEAM": "team"}
 ITEM = {"SKILL": preprocess_skill, "CLIENT": preprocess_client, "PROJECT": preprocess_project, "ROLE": preprocess_role}
 GENERIC_TYPES = ("DOMAIN",)       # 여러 표준 이름에 걸치는 일반 표현을 모두로 푸는 유형 (금융 → 제1금융·제2금융)
+
+# ---------------------------------------------------------------------------
+# Jev가 보는 글 (보기·질문 문장). 고친 뒤에는 eval/compare.py로 세 세트를 함께 본다
+# 답 형식 (판단마다): {"choice": 고른 보기, "confidence": 0~1, "probabilities": {보기: 확률}}
+#
+# Jev 1  첫 요청 (ask, 질문마다 1번): 어떻게 처리할지, 목적, 조건 이름 찾기
+#   - 판단 2개 + 낱말 수만큼
+#   - branch   BRANCH 4개: QUERY / CLARIFY_PURPOSE / CLARIFY_TARGET / OUT_OF_SCOPE
+#   - intent   INTENTS 7개: available_staff / short_term_support / project_review / growth_check /
+#                           skill_distribution / similar_experience / employee_search
+#   - t0 ~ tN  LABELS 11개: O(이름 아님) / B(이름 첫 낱말)·I(이어지는 낱말) × skillIds·clientIds·domainIds·work·employeeName
+#              예) "자바 개발자 찾아줘" → B-skillIds, B-work, O
+#
+# Jev 2  프로젝트 고르기 (project_link, 표준 프로젝트와 글자가 비슷한 구간이 있을 때만): 질문이 가리키는 프로젝트
+#   - 판단 1개
+#   - project  비슷한 표준 프로젝트 ID 3개 (P0001 …) / NONE
+#
+# Jev 3  표준 항목 연결 (_judge → 정규화 judge_row, 규칙으로 못 끝낸 표기만): 표기 → 표준 ID
+#   - 1차: 표기마다 판단 1개 (기술은 2개)
+#       기술 외   후보 표준 ID (R… · C… · D… · P… …) / EXCLUDED / HR_REVIEW:NEW / HR_REVIEW:UNDECIDABLE
+#       기술      SKILL / NOT_SKILL,  기술 종류 15개
+#   - 2차 (기술만): 고른 종류의 기술 ID (S…) / EXCLUDED / HR_REVIEW:NEW / HR_REVIEW:UNDECIDABLE
+#   - 보기·기준: src/normalize/judge.py, config/standard.yml
+# ---------------------------------------------------------------------------
 INTENTS = {   # 위에서부터 먼저 맞는 것 하나
     "available_staff": "특정 시점(월)에 신규 프로젝트에 투입 가능한 인력. 시점이 있고 팀원 단기 지원이 아니면 이것",
     "short_term_support": "팀장이 자기 팀원 중 단기로 지원 보낼 수 있는 사람",
     "project_review": "끝난(종료된) 프로젝트에서 팀원들이 쓴 기술·역할 점검",
     "growth_check": "특정 사람이 평균이나 연차 대비 얼마나 잘하는지, 경력 정체 여부",
-    "training_targets": "교육이 필요하거나 시급한 사람",
     "skill_distribution": "전사나 특정 도메인·직무·스킬셋 인력의 기술 구성·분포, 인원 수 (집계)",
     "similar_experience": "특정 프로젝트와 비슷한 경험, 또는 특정 고객사(회사)의 프로젝트를 해본 경험이 있는 사람",
     "employee_search": "그 밖에 기술·역할·도메인·직무·경력 조건에 맞는 사람 찾기 (고객사 경험 조건 없음)",
 }
-DEFAULT_LIMIT = 20
-MAX_QUESTION = 500                 # 이보다 긴 질문은 INVALID_INPUT
-MIN_QUESTION = 2                   # 이보다 짧은 질문도 INVALID_INPUT (흐름도: 빈 입력·너무 짧은 입력)
-MAX_CLARIFY = 2                    # 되묻기 최대 횟수, 넘으면 TOO_MANY_CLARIFY
 BRANCH = {
-    "QUERY": "검색 조건을 만들 수 있다: 무엇을 하려는지가 드러난다 — 조건에 맞는 사람 찾기, 투입 가능 인력, 단기 지원, 교육 필요, "
+    "QUERY": "검색 조건을 만들 수 있다: 무엇을 하려는지가 드러난다 — 조건에 맞는 사람 찾기, 투입 가능 인력, 단기 지원, "
              "전사·조직의 기술 구성이나 인원 집계, 끝난 프로젝트 점검, 특정 사람의 역량이 평균·연차 대비 어떤지(성장 확인), 비슷한 경험. "
              "이전 대화를 이어 조건을 더하는 질문, 되물은 것에 답한 질문도 여기",
     "CLARIFY_PURPOSE": "무엇을 하려는지가 드러나지 않는다: 조건이나 사람 이름만 말하고 무엇을 알고 싶은지 없는 막연한 요청",
     "CLARIFY_TARGET": "'그 사람', '그 프로젝트', '아까 그'처럼 가리키기만 하고 이름이 없는데, 이전 대화에서도 무엇인지 알 수 없다. "
                       "사람·프로젝트·고객사 이름이 질문에 나오면 대상을 아는 것이다",
-    "OUT_OF_SCOPE": "구성원의 역량·경력·프로젝트 경험 검색이 아니다: 채용이 필요한 기술·인력이 부족한 기술(채용 판단은 이번 서비스 범위 밖), "
+    "OUT_OF_SCOPE": "구성원의 역량·경력·프로젝트 경험 검색이 아니다: 채용이 필요한 기술·인력이 부족한 기술(채용 판단), 누가 교육을 받아야 하는지(교육 대상 선정). 채용·교육 판단은 이번 서비스 범위 밖. 그 밖에 "
                     "급여·연봉, 인사평가 점수·등급, 승진 시기, 퇴사, 근태·휴가, "
                     "연락처·주소 같은 개인정보, 회사 밖 사람, 사내 업무 절차, 잡담",
 }
-CLARIFY = {"purpose": ("어떤 목적으로 찾으세요?",
-                       [{"label": "신규 프로젝트 투입", "intent": "available_staff"},
-                        {"label": "교육 대상", "intent": "training_targets"},
-                        {"label": "단기 지원", "intent": "short_term_support"},
-                        {"label": "비슷한 경험", "intent": "similar_experience"}]),
-           "target": ("어떤 사람이나 프로젝트를 말씀하시는 건가요?", [])}
-
-CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
-
-# ---------------------------------------------------------------------------
-# 낱말 라벨 기준
-# ---------------------------------------------------------------------------
-
-# 낱말 라벨: 종류마다 Jev에 주는 설명. work(일)로 묶인 조각은 규칙으로 역할·직무·스킬셋 중 하나 (kinds_for)
 GUIDE = {"skillIds": "기술·언어·프레임워크·도구·제품 이름",
          "clientIds": "고객사·회사·기관 이름 (프로젝트 이름 안에 들어 있는 회사 이름은 제외)",
          "domainIds": "산업·도메인 이름 (통신, 금융, 제조, 공공, 미디어 …)",
@@ -94,6 +99,29 @@ LABELS = {"O": "어느 이름에도 속하지 않는다: 동사·형용사, 기�
                "이름 없이 쓴 일반어(기술·역할·인력·사람·팀원·프로젝트·경험·직무·스킬셋·쪽·분야·관련)",
           **{f"{t}-{k}": (f"{n}의 첫 낱말 ({GUIDE[k]})" if t == "B" else f"바로 앞 낱말에 이어지는 같은 {n}의 낱말")
              for k, n in KIND_NAME.items() for t in "BI"}}
+ASK_BRANCH = "사용자 질문을 인력·프로젝트 검색 챗봇이 어떻게 처리할지 고른다. 이전 대화와 되물은 내용이 있으면 함께 본다."
+ASK_INTENT = "검색 목적 하나를 고른다 (위에서부터 먼저 맞는 것). 이전 대화를 이어 가는 질문이면 이어지는 목적을 고른다."
+ASK_WORD = ("이번 질문의 {n}번째 낱말 「{word}」 (바로 앞 낱말: 「{prev}」)이 어떤 이름의 일부인지 고른다. "   # 낱말마다 하나
+            "조사가 붙어 있어도 이름이면 이름으로 본다. 줄임말·한글 표기·영문 표기·오타도 이름으로 본다. "
+            "사람 이름에 붙은 '이·의·가'는 사람 이름. 이전 대화에서 이미 말한 조건은 O.")
+ASK_PROJECT = ("질문이 이름으로 가리키는 프로젝트를 고른다. 질문 속 이름이 표준 이름보다 짧아도(연도·차수·고객사·꼬리말 생략, 줄임말) "
+               "같은 사업이면 그 프로젝트다. 질문에 프로젝트 이름이 없으면 NONE.")   # 보기: 비슷한 표준 프로젝트 상위 3개 + NONE
+
+DEFAULT_LIMIT = 20
+MAX_QUESTION = 500                 # 이보다 긴 질문은 INVALID_INPUT
+MIN_QUESTION = 2                   # 이보다 짧은 질문도 INVALID_INPUT (흐름도: 빈 입력·너무 짧은 입력)
+MAX_CLARIFY = 2                    # 되묻기 최대 횟수, 넘으면 TOO_MANY_CLARIFY
+CLARIFY = {"purpose": ("어떤 목적으로 찾으세요?",
+                       [{"label": "신규 프로젝트 투입", "intent": "available_staff"},
+                        {"label": "단기 지원", "intent": "short_term_support"},
+                        {"label": "비슷한 경험", "intent": "similar_experience"}]),
+           "target": ("어떤 사람이나 프로젝트를 말씀하시는 건가요?", [])}
+
+CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
+
+# ---------------------------------------------------------------------------
+# 판단 기준 (확률·규칙)
+# ---------------------------------------------------------------------------
 IN_NAME = 0.4                      # '해당 없음'(O)이 아닐 확률이 이 이상이면 이름의 낱말 (낯선 이름은 O 확신이 0.5 안팎)
 KIND_MIN = 0.2                     # 이름 조각의 종류 후보: 그 종류 확률(B+I, 이름일 확률 대비 평균)이 이 이상이면 모두 연결해 본다
 CONFIDENT = 0.9                    # Jev가 고르지 않은 종류로 연결하거나, 사람 이름 조각을 다른 항목으로 볼 때의 확신 기준
@@ -345,15 +373,11 @@ def words(q: str) -> list[tuple[str, int, int]]:
 
 def ask(state: str, ws: list[tuple[str, int, int]]) -> dict:
     """첫 Jev 요청 1회: 분기·intent와 낱말마다 라벨(어느 종류 이름의 첫 낱말 B / 이어지는 낱말 I / 해당 없음 O)."""
-    qs = {"branch": {"type": "choice", "criteria": BRANCH, "instructions":
-                     "사용자 질문을 인력·프로젝트 검색 챗봇이 어떻게 처리할지 고른다. 이전 대화와 되물은 내용이 있으면 함께 본다."},
-          "intent": {"type": "choice", "criteria": INTENTS, "instructions":
-                     "검색 목적 하나를 고른다 (위에서부터 먼저 맞는 것). 이전 대화를 이어 가는 질문이면 이어지는 목적을 고른다."}}
+    qs = {"branch": {"type": "choice", "criteria": BRANCH, "instructions": ASK_BRANCH},
+          "intent": {"type": "choice", "criteria": INTENTS, "instructions": ASK_INTENT}}
     for i, (w, _, _) in enumerate(ws):
-        qs[f"t{i}"] = {"type": "choice", "criteria": LABELS, "instructions":
-                       f"이번 질문의 {i + 1}번째 낱말 「{w}」 (바로 앞 낱말: 「{ws[i - 1][0] if i else '(없음)'}」)이 어떤 이름의 일부인지 고른다. "
-                       "조사가 붙어 있어도 이름이면 이름으로 본다. 줄임말·한글 표기·영문 표기·오타도 이름으로 본다. "
-                       "사람 이름에 붙은 '이·의·가'는 사람 이름. 이전 대화에서 이미 말한 조건은 O."}
+        qs[f"t{i}"] = {"type": "choice", "criteria": LABELS,
+                       "instructions": ASK_WORD.format(n=i + 1, word=w, prev=ws[i - 1][0] if i else "(없음)")}
     return jev_call(state, qs, kind="조각선택")["answers"]
 
 
@@ -443,8 +467,7 @@ def project_link(question: str) -> dict | None:
         return None
     names = {x["id"]: x["name"] for x in _standard()["project"]}
     q = {"type": "choice", "criteria": {**{p: names[p] for p in top}, "NONE": "질문에 이 중 어느 프로젝트도 나오지 않는다"},
-         "instructions": "질문이 이름으로 가리키는 프로젝트를 고른다. 질문 속 이름이 표준 이름보다 짧아도(연도·차수·고객사·꼬리말 생략, 줄임말) "
-                         "같은 사업이면 그 프로젝트다. 질문에 프로젝트 이름이 없으면 NONE."}
+         "instructions": ASK_PROJECT}
     a = jev_call(question, {"project": q}, kind="프로젝트")["answers"]["project"]
     if a["choice"] not in best or a["confidence"] < PROJECT_PICK:
         return None
@@ -622,7 +645,7 @@ def clarify(req: dict, query: dict, about: str, question: str | None = None, opt
                         "target": query["target"], "clarify": about, "clarifyCount": count}}
 
 
-CLARIFY_ASK = {"purpose": "무엇을 하려고 찾는지 (신규 프로젝트 투입, 교육 대상, 단기 지원, 비슷한 경험 등)",
+CLARIFY_ASK = {"purpose": "무엇을 하려고 찾는지 (신규 프로젝트 투입, 단기 지원, 비슷한 경험 등)",
                "target": "어떤 사람이나 프로젝트를 가리키는지"}
 
 

@@ -182,8 +182,8 @@ class BuildQueryTest(unittest.TestCase):
         self.assertEqual(out["filters"], {"roleIds": ["R01"], "skillIds": ["S001"], "memberSkillIds": ["MS001"]})
         self.assertEqual(history[1]["query"]["filters"], {"roleIds": ["R01"]})   # 이전 query는 그대로
         pending = {"intent": None, "filters": {"skillIds": ["S001"]}, "target": {}, "clarify": "purpose", "clarifyCount": 1}
-        out, _ = respond("교육 대상 찾는 거야", intent="training_targets", pending=pending)
-        self.assertEqual((out["intent"], out["filters"]["skillIds"]), ("training_targets", ["S001"]))
+        out, _ = respond("비슷한 경험 찾는 거야", intent="similar_experience", pending=pending)
+        self.assertEqual((out["intent"], out["filters"]["skillIds"]), ("similar_experience", ["S001"]))
 
 
 class RespondTest(unittest.TestCase):
@@ -196,8 +196,9 @@ class RespondTest(unittest.TestCase):
     def test_out_of_scope(self):
         out, _ = respond("자바 하는 사람 연봉 얼마야?", branch="OUT_OF_SCOPE", resolved=JAVA)
         self.assertEqual(out, {"type": "notice", "reason": "OUT_OF_SCOPE"})
-        self.assertNotIn("hiring_needs", Q.INTENTS)                       # 채용은 MVP 범위 밖 → 분기가 OUT_OF_SCOPE
-        self.assertIn("채용", Q.BRANCH["OUT_OF_SCOPE"])
+        for intent, word in (("hiring_needs", "채용"), ("training_targets", "교육")):   # 채용·교육은 MVP 범위 밖 → 분기가 OUT_OF_SCOPE
+            self.assertNotIn(intent, Q.INTENTS)
+            self.assertIn(word, Q.BRANCH["OUT_OF_SCOPE"])
 
     def test_clarify(self):
         out, _ = respond("자바 하는 사람?", branch="CLARIFY_PURPOSE", resolved=JAVA)
