@@ -24,6 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize")]
 import decide  # noqa: E402
+from candidates import index  # noqa: E402
 from judge import JevError, describe, judge_row  # noqa: E402
 from judge import call as jev_call  # noqa: E402
 from llm import LLMError, llm_json  # noqa: E402
@@ -206,11 +207,11 @@ def generic_ids(kind: str, text: str, question: str = "") -> list[str]:
     return [x["id"] for x in hits]
 
 
-# 연결 못 한 표기는 다른 칸으로 한 번 더 (LLM이 칸을 헷갈린 경우: "X 프로젝트"가 고객사, 스킬셋을 기술로)
-FALLBACK = {"projectIds": ["clientIds", "domainIds"], "clientIds": ["projectIds"], "skillIds": ["skillsetIds", "roleIds"],
+# 연결 못 한 표기는 다른 칸으로 한 번 더 (LLM이 칸을 헷갈린 경우: "X 프로젝트"가 고객사, 스킬셋을 기술로, 버전 붙은 기술을 프로젝트로)
+FALLBACK = {"projectIds": ["clientIds", "domainIds", "skillIds"], "clientIds": ["projectIds"], "skillIds": ["skillsetIds", "roleIds"],
             "roleIds": ["skillIds", "jobIds"], "jobIds": ["roleIds", "skillsetIds"], "skillsetIds": ["roleIds", "skillIds"]}
 FALLBACK_MIN = 0.9      # 다른 칸으로 연결할 때는 더 높은 확신만 (칸을 바꾼 연결은 틀리기 쉬움)
-CLIENT_PICK = 0.8       # 챗봇 고객사 선택 확신 기준 (정규화 자동 확정 기준과 같음)
+CLIENT_PICK = 0.8       # 챗봇 고객사·역할 선택 확신 기준 (정규화 자동 확정 기준과 같음)
 
 
 def _mention(i: int, field: str, text: str, question: str) -> dict:
@@ -224,13 +225,16 @@ def _judge(question: str, items: list[tuple[str, str]]) -> list[dict]:
     for i, (field, raw) in enumerate(items):
         text = re.sub(r"\s*프로젝트$", "", raw) or raw if field == "projectIds" else raw   # 표준 프로젝트 이름은 "프로젝트"로 안 끝남
         ids = generic_ids(FIELD_TYPE[field], text, question)
+        if not ids and field == "projectIds":      # 정규화는 고객사 칸까지 맞아야 규칙 확정, 질문에는 그 칸이 없음
+            hit = index("PROJECT").exact.get(_mention(i, field, text, question)["key"], ())
+            ids = sorted(hit) if len(hit) == 1 else []
         if ids:
             out[i] = {"text": raw, "field": field, "standardIds": ids, "status": "linked", "confidence": 1.0,
                       "suggestions": [], "hrReason": None}
         else:
             mentions.append(_mention(i, field, text, question))
     if mentions:
-        results, _ = judge_row(mentions, None, use_alias=False)
+        results, _ = judge_row(mentions, None, use_alias=False, reuse=False)
         by_id = {m["mention_id"]: m for m in mentions}
         for r in results:
             m = by_id[r["mention_id"]]
@@ -242,6 +246,18 @@ def _judge(question: str, items: list[tuple[str, str]]) -> list[dict]:
                                         "suggestions": [{"standardId": x["standard_id"], "name": x["name"], "probability": x["probability"]}
                                                         for x in o["suggestions"]], "hrReason": o["hr_reason"]}
     return out
+
+
+def role_pick(question: str, texts: list[str]) -> list[tuple[str, str, float] | None]:
+    """확정 못 한 역할 표기 → 챗봇 전용 Jev 질문 (보기 = 역할 전체, '없음' 없음). 고객사와 같은 이유:
+    정규화 판정은 프로필 역할 칸에 맞춰져, 업무로 풀어 쓴 채팅 표현의 확신을 낮게 준다."""
+    crit = {x["id"]: describe("ROLE", x["id"]) for x in _standard()["role"]}
+    qs = {f"r{i}": {"type": "choice", "criteria": crit, "instructions":
+                    f'사용자 질문 속 표기 "{t}"가 가리키는 프로젝트 역할을 고른다. '
+                    "줄임말·영문 표기·별칭·오타, 역할을 업무로 풀어 쓴 말도 같은 것으로 본다."} for i, t in enumerate(texts)}
+    ans = jev_call(f"사용자 질문: {question}", qs, kind="챗봇 역할")["answers"]
+    return [("roleIds", a["choice"], a["confidence"]) if (a := ans[f"r{i}"])["confidence"] >= CLIENT_PICK else None
+            for i in range(len(texts))]
 
 
 def client_pick(question: str, texts: list[str]) -> list[tuple[str, str, float] | None]:
@@ -263,7 +279,8 @@ def client_pick(question: str, texts: list[str]) -> list[tuple[str, str, float] 
 
 
 def _client_text(r: dict) -> str | None:
-    """고객사로 다시 볼 표기: 확정 못 한 고객사, 또는 '회사 이름 + 프로젝트' 꼴로 프로젝트에 넣었다가 연결 못 한 것 (1~2단어)."""
+    """고객사로 다시 볼 표기: 확정 못 한 고객사, 또는 '회사 이름 + 프로젝트' 꼴로 프로젝트에 넣었다가 연결 못 한 것 (1~2단어).
+    확정 못 한 도메인은 넣지 않는다: 개발용 3건이 맞았지만 검증용에서 틀린 ID가 1건 늘었다 (2026-11-26)."""
     if r["status"] != "unresolved":
         return None
     if r["field"] == "clientIds":
@@ -272,11 +289,15 @@ def _client_text(r: dict) -> str | None:
     return rest if r["field"] == "projectIds" and rest != r["text"] and 1 <= len(rest.split()) <= 2 else None
 
 
+def _role_text(r: dict) -> str | None:
+    return r["text"] if r["status"] == "unresolved" and r["field"] == "roleIds" else None
+
+
 def link(question: str, items: list[tuple[str, str]]) -> list[dict]:
     """(조건 칸, 표기) 목록 → resolved [{text, field, standardIds, status, confidence, suggestions, hrReason}].
     status: linked(자동 확정) / unresolved(표준에 없음·확신 부족 → 조건에 넣지 않음) / excluded(대상 아님)."""
     out = _judge(question, items)
-    for alt in range(2):                                     # 다른 칸 후보 순서대로 (최대 2번)
+    for alt in range(max(map(len, FALLBACK.values()))):     # 다른 칸 후보 순서대로
         todo = [(i, FALLBACK[r["field"]][alt]) for i, r in enumerate(out)
                 if r["status"] == "unresolved" and len(FALLBACK.get(r["field"], [])) > alt]
         if not todo:
@@ -285,11 +306,12 @@ def link(question: str, items: list[tuple[str, str]]) -> list[dict]:
         for (i, _), r in zip(todo, again):
             if r["status"] == "linked" and r["confidence"] >= FALLBACK_MIN:
                 out[i] = {**r, "text": out[i]["text"]}
-    todo = [(i, t) for i, r in enumerate(out) if (t := _client_text(r))]
-    for (i, _), hit in zip(todo, client_pick(question, [t for _, t in todo]) if todo else []):
-        if hit:
-            out[i] = {"text": out[i]["text"], "field": hit[0], "standardIds": [hit[1]], "status": "linked",
-                      "confidence": hit[2], "suggestions": [], "hrReason": None}
+    for pick, text_of in ((client_pick, _client_text), (role_pick, _role_text)):
+        todo = [(i, t) for i, r in enumerate(out) if (t := text_of(r))]
+        for (i, _), hit in zip(todo, pick(question, [t for _, t in todo]) if todo else []):
+            if hit:
+                out[i] = {"text": out[i]["text"], "field": hit[0], "standardIds": [hit[1]], "status": "linked",
+                          "confidence": hit[2], "suggestions": [], "hrReason": None}
     return out
 
 
@@ -358,7 +380,13 @@ def parse(req: dict, base: dict) -> dict:
             "availability": ans.get("availability"), "period": ans.get("period"),
             "employeeName": in_q(ans.get("employeeName")) or (names[0] if names else None), "similarProject": similar,
             "projectStatus": "ended" if ans.get("projectStatus") == "ended" else None,
-            "minCareerYears": num(ans.get("minCareerYears")), "limit": num(ans.get("limit"))}
+            "minCareerYears": num(ans.get("minCareerYears")) or _career(q), "limit": num(ans.get("limit"))}
+
+
+def _career(q: str) -> int | None:
+    """LLM이 빠뜨린 "N년 차 이상"·"N년 이상" (경력 하한)"""
+    m = re.search(r"(?<!\d)(\d{1,2})\s*년\s*(?:차\s*)?이상", q)
+    return int(m[1]) if m else None
 
 
 def build_query(req: dict) -> dict:
@@ -402,6 +430,8 @@ def build_query(req: dict) -> dict:
         target["employeeName"] = p["employeeName"]
         resolved.append({"text": p["employeeName"], "field": "employeeName", "standardIds": [], "status": "name"})
     intent = p["intent"] or base["intent"] or "employee_search"
+    if intent == "employee_search" and base["intent"]:
+        intent = base["intent"]      # "그중에 ○○만": 조건만 더한 질문은 LLM이 '그 밖에'(employee_search)로 답해도 목적은 그대로
     if intent == "employee_search" and (filters.get("clientIds") or target.get("similarToProjectId")):
         intent = "similar_experience"                          # 고객사·프로젝트 경험으로 찾기
     return {"type": "query", "intent": intent,
@@ -428,8 +458,9 @@ def respond(req: dict) -> dict:
         query = build_query(req)
     except (JevError, LLMError):
         return {"type": "notice", "reason": "TEMPORARY_ERROR"}
-    if b == "QUERY":
-        return query
+    named = any(query["filters"].get(k) for k in ("clientIds", "projectIds")) or query["target"]
+    if b == "QUERY" or (b == "CLARIFY_TARGET" and named):
+        return query                 # 고객사·프로젝트·사람을 확정했으면 대상을 아는 것 (BRANCH 정의)
     count = ((req.get("pending") or {}).get("clarifyCount") or 0) + 1
     if count > MAX_CLARIFY:
         return {"type": "notice", "reason": "TOO_MANY_CLARIFY"}

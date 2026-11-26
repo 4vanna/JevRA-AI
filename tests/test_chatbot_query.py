@@ -38,6 +38,9 @@ class PeriodTest(unittest.TestCase):
         self.assertEqual(Q.resolve_month("2028년 3월", ASKED), {"from": "2028-03", "to": "2028-03"})
         self.assertIsNone(Q.resolve_month("곧", ASKED))
 
+    def test_career(self):
+        self.assertEqual([Q._career(q) for q in ("10년 차 이상 개발자", "경력 5년 이상", "2020년 이상", "3년 차")], [10, 5, None, None])
+
     def test_period(self):
         self.assertEqual(Q.resolve_period("작년", ASKED), {"from": "2025-01", "to": "2025-12"})
         self.assertEqual(Q.resolve_period("2022년", ASKED), {"from": "2022-01", "to": "2022-12"})
@@ -62,6 +65,21 @@ class LinkRuleTest(unittest.TestCase):
         self.assertTrue(Q._in_project("물류 구축(가나물산) 끝나고", "가나물산", "물류 구축"))
         self.assertFalse(Q._in_project("가나물산에서 PM 해본 물류 구축", "가나물산", "PM"))
 
+    def test_exact_project(self):
+        with mock.patch.object(Q, "judge_row", return_value=([], {})) as jr:
+            r = Q._judge("끝난 디지털대성 학습 콘텐츠 검색 고도화 기술", [("projectIds", "디지털대성 학습 콘텐츠 검색 고도화")])
+        self.assertEqual(r[0]["standardIds"], ["P0970"])               # 이름이 정확히 같은 프로젝트 하나 → 바로 확정
+        jr.assert_not_called()
+        with mock.patch.object(Q, "judge_row", return_value=([], {})) as jr:
+            Q._judge("NEW ITO 사업 1차", [("projectIds", "NEW ITO 사업 1차")])
+        jr.assert_called_once()                                        # 정확히 같은 이름이 없으면 판정으로
+
+    def test_no_reuse(self):
+        """다른 질문의 Jev 답을 쓰지 않는다 (질문마다 따로, 실행 순서와 무관)"""
+        with mock.patch.object(Q, "judge_row", return_value=([], {})) as jr:
+            Q._judge("자바 하는 사람", [("skillIds", "자바")])
+        self.assertIs(jr.call_args.kwargs["reuse"], False)
+
 
 class ClientPickTest(unittest.TestCase):
     """확정 못 한 고객사는 챗봇 전용 Jev 질문(고객사·도메인 보기)으로 한 번 더"""
@@ -83,6 +101,14 @@ class ClientPickTest(unittest.TestCase):
         out, call = self.link([("clientIds", "NvrCorp"), ("projectIds", "가나물산 스마트 물류 구축 프로젝트")], [("C09", 0.32)])
         self.assertEqual(out[0]["status"], "unresolved")                                       # 확신 낮으면 그대로
         self.assertEqual(list(call.call_args[0][1]), ["c0"])                                    # 긴 프로젝트 이름은 고객사로 다시 묻지 않음
+
+    def test_role(self):
+        unresolved = lambda question, its: [{"text": t, "field": f, "standardIds": [], "status": "unresolved", "confidence": 0.5,
+                                             "suggestions": [], "hrReason": "LOW_CONFIDENCE"} for f, t in its]
+        jev = {"answers": {"r0": {"choice": "R23", "confidence": 0.95}, "r1": {"choice": "R01", "confidence": 0.4}}}
+        with mock.patch.object(Q, "_judge", side_effect=unresolved), mock.patch.object(Q, "jev_call", return_value=jev):
+            out = Q.link("질문", [("roleIds", "제안서 작성"), ("roleIds", "팀원")])
+        self.assertEqual([(r["standardIds"], r["status"]) for r in out], [(["R23"], "linked"), ([], "unresolved")])
 
 
 class BuildQueryTest(unittest.TestCase):
@@ -136,6 +162,9 @@ class BuildQueryTest(unittest.TestCase):
         self.assertEqual(q["intent"], "available_staff")
         self.assertEqual(q["filters"], {"roleIds": ["R01"], "skillIds": ["S001"], "memberSkillIds": ["MS001"]})
         self.assertEqual(history[1]["query"]["filters"], {"roleIds": ["R01"]})   # 이전 query는 그대로
+        q = run({"intent": "employee_search", "conditions": [{"field": "clientIds", "text": "가나물산"}]},
+                "그중에 가나물산 경험 있는 사람만", history)
+        self.assertEqual(q["intent"], "available_staff")                  # '그 밖에' 답이면 이전 목적 유지
 
         pending = {"intent": None, "filters": {"skillIds": ["S001"]}, "target": {}, "clarify": "목적?", "clarifyCount": 1}
         q = run({"intent": "training_targets", "conditions": []}, "교육 대상 찾는 거야", pending=pending)
@@ -176,6 +205,11 @@ class RespondTest(unittest.TestCase):
         self.assertEqual(out["pending"]["filters"], {"skillIds": ["S001"], "memberSkillIds": ["MS001"]})
         self.assertEqual(out["pending"]["clarifyCount"], 1)
         self.assertTrue(out["options"])
+
+    def test_named_target_is_query(self):
+        client = {"intent": "project_review", "conditions": [{"field": "clientIds", "text": "가나물산"}]}
+        self.assertEqual(respond("CLARIFY_TARGET", client, "가나물산 프로젝트 끝난 거 기술")[0]["type"], "query")
+        self.assertEqual(respond("CLARIFY_TARGET", self.SKILL, "그 프로젝트 자바")[0]["type"], "clarify")
 
     def test_too_many_clarify(self):
         pending = {"intent": None, "filters": {}, "target": {}, "clarify": "purpose", "clarifyCount": 2}

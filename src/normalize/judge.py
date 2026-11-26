@@ -316,11 +316,13 @@ def _from_alias(m: dict, e: dict) -> dict:
             "probabilities": {}, "reason": f"별칭: {e['source']} 판정 ({e['decided_at']})"}
 
 
-def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bool = True) -> tuple[list[dict], dict]:
+def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bool = True,
+              reuse: bool = True) -> tuple[list[dict], dict]:
     """같은 행의 mention들 → 판정 결과 (결과, 토큰 사용량). 규칙·별칭으로 끝나는 건 Jev를 부르지 않는다.
     near: 인접 행 프로젝트명 (neighbors()), state 끝에 붙인다.
-    use_alias=False: 별칭을 읽지도 쓰지도 않는다 (평가용, 외운 답 방지)."""
-    results, usage = _judge(mentions, near, use_alias)
+    use_alias=False: 별칭을 읽지도 쓰지도 않는다 (평가용, 외운 답 방지).
+    reuse=False: 다른 행의 Jev 답을 쓰지도 퍼뜨리지도 않는다 (챗봇: 질문마다 따로, 실행 순서와 무관한 결과)."""
+    results, usage = _judge(mentions, near, use_alias, reuse and REUSE)
     if use_alias:
         ms = {m["mention_id"]: m for m in mentions}
         for r in results:
@@ -339,24 +341,24 @@ _reused: dict[tuple[str, str], dict] = {}
 _reuse_lock = threading.Lock()
 
 
-def _reuse_key(m: dict) -> tuple[str, str] | None:
-    return (m["type"], m["key"]) if REUSE and m["type"] in REUSE_TYPES else None
+def _reuse_key(m: dict, reuse: bool) -> tuple[str, str] | None:
+    return (m["type"], m["key"]) if reuse and m["type"] in REUSE_TYPES else None
 
 
-def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tuple[list[dict], dict]:
-    results, usage = _judge_calls(mentions, near, use_alias)
-    if REUSE:
+def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool) -> tuple[list[dict], dict]:
+    results, usage = _judge_calls(mentions, near, use_alias, reuse)
+    if reuse:
         ms = {m["mention_id"]: m for m in mentions}
         with _reuse_lock:
             for r in results:
-                k = _reuse_key(ms[r["mention_id"]])
+                k = _reuse_key(ms[r["mention_id"]], reuse)
                 # EXCLUDED는 사람이 안 보므로 퍼뜨리지 않는다 (틀린 EXCLUDED 하나가 같은 표기 전체로 번짐: NugGet 2 → 12건)
                 if k and r["by"] not in ("rule", "alias", "error") and r["decision"] != "EXCLUDED":
                     _reused.setdefault(k, r)
     return results, usage
 
 
-def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) -> tuple[list[dict], dict]:
+def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool) -> tuple[list[dict], dict]:
     usage = collections.Counter()
     results, pending, skills = [], {}, {}
     for i, m in enumerate(mentions):
@@ -364,7 +366,7 @@ def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool) 
         if a and a["source"] == "hr":
             results.append(_from_alias(m, a))
             continue
-        k = _reuse_key(m)
+        k = _reuse_key(m, reuse)
         if k and k in _reused:
             prev = _reused[k]
             results.append({**prev, "mention_id": m["mention_id"], "by": prev["by"], "reused": True,
