@@ -1,8 +1,8 @@
-name: Build and Push AI
+name: AI Build and Health Check
 
 on:
   pull_request:
-    branches: [develop]
+    branches: [develop, main]
   push:
     branches: [develop]
   workflow_dispatch:
@@ -13,10 +13,6 @@ permissions:
 concurrency:
   group: ai-build-${{ github.ref }}
   cancel-in-progress: false
-
-env:
-  REGISTRY: skala-registry.skala-ai.com
-  PROJECT: p3-4
 
 jobs:
   build:
@@ -52,84 +48,4 @@ jobs:
             sleep 2
           done
           docker logs ai-health-check
-          exit 1
-
-      - name: Check publish credentials
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
-        env:
-          HARBOR_USERNAME: ${{ secrets.HARBOR_USERNAME }}
-          HARBOR_PASSWORD: ${{ secrets.HARBOR_PASSWORD }}
-          MANIFEST_TOKEN: ${{ secrets.MANIFEST_TOKEN }}
-        run: |
-          set -euo pipefail
-          test -n "$HARBOR_USERNAME" || { echo 'Missing HARBOR_USERNAME secret'; exit 1; }
-          test -n "$HARBOR_PASSWORD" || { echo 'Missing HARBOR_PASSWORD secret'; exit 1; }
-          test -n "$MANIFEST_TOKEN" || { echo 'Missing MANIFEST_TOKEN secret'; exit 1; }
-
-      - name: Login to Harbor
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ secrets.HARBOR_USERNAME }}
-          password: ${{ secrets.HARBOR_PASSWORD }}
-
-      - name: Push checked AI image
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
-        env:
-          IMAGE_TAG: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          docker tag jevra-ai:check "$REGISTRY/$PROJECT/ai:$IMAGE_TAG"
-          docker push "$REGISTRY/$PROJECT/ai:$IMAGE_TAG"
-
-      - name: Checkout Infra repository
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
-        uses: actions/checkout@v4
-        with:
-          repository: 4vanna/JevRA-Infra
-          ref: develop
-          token: ${{ secrets.MANIFEST_TOKEN }}
-          path: manifests
-
-      - name: Update AI image tag
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
-        working-directory: manifests
-        env:
-          IMAGE_TAG: ${{ github.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          TOOL_DIR=$(mktemp -d)
-          trap 'rm -rf "$TOOL_DIR"' EXIT
-          curl -fsSL --retry 3 \
-            https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.4.3/kustomize_v5.4.3_linux_amd64.tar.gz \
-            -o "$TOOL_DIR/kustomize.tar.gz"
-          tar -xzf "$TOOL_DIR/kustomize.tar.gz" -C "$TOOL_DIR"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # Reapply only the AI tag to the latest Infra revision on push conflicts.
-          # The first run may register the tag before base/ai.yaml is merged.
-          for attempt in $(seq 1 3); do
-            git fetch origin develop
-            git reset --hard origin/develop
-            test -f base/kustomization.yaml
-            (
-              cd base
-              "$TOOL_DIR/kustomize" edit set image \
-                "$REGISTRY/$PROJECT/ai=$REGISTRY/$PROJECT/ai:$IMAGE_TAG"
-              "$TOOL_DIR/kustomize" build . > /dev/null
-            )
-            git add base/kustomization.yaml
-            if git diff --cached --quiet; then
-              echo 'AI image tag already matches'
-              exit 0
-            fi
-            git commit -m "chore(deploy): update ai image to $IMAGE_TAG"
-            if git push origin HEAD:develop; then
-              exit 0
-            fi
-          done
-          echo 'Infra push failed after 3 attempts'
           exit 1
