@@ -81,6 +81,14 @@ class SpanRuleTest(unittest.TestCase):
             self.assertEqual(Q._judge("개발자 찾아줘", [("jobIds", "개발자")])[0]["standardIds"], ["J05"])
         jr.assert_not_called()                                              # 꾸밈말 없는 직군은 판정 없이 직무
 
+    def test_client_dictionary(self):
+        """Jev가 놓친 고객사도 표준 고객사 이름과 정확히 같으면 조건으로 ("경기도에서" → 경기도)"""
+        echo = lambda q, items: [R(s, k[0][0], ["X"]) for s, k in items]
+        with mock.patch.object(Q, "link", side_effect=echo), mock.patch.object(Q, "project_link", return_value=None), \
+                mock.patch.object(Q, "marker_links", return_value=[]):
+            resolved, _ = Q.conditions("경기도에서 SQLite 써본 사람", {"skillIds": [("SQLite", 0.9)]})
+        self.assertIn(("경기도", "clientIds"), [(r["text"], r["field"]) for r in resolved])
+
     def test_person_name(self):
         self.assertEqual(Q.person_name("박우", "박우도의 성과를 평균 대비 확인"), "박우도")    # 조사는 한 번만 (끝 글자 '도' 살림)
         self.assertEqual(Q.person_name("최서", "최서도가 평균보다 잘해?"), "최서도")

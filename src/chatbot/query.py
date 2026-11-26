@@ -335,8 +335,8 @@ def link(question: str, items: list[tuple[str, list[tuple[str, bool]]]]) -> list
 # 낱말 라벨 (Jev) + 정리 (규칙)
 # ---------------------------------------------------------------------------
 
-def strip_josa(s: str) -> str:
-    for _ in range(2):
+def strip_josa(s: str, times: int = 2) -> str:
+    for _ in range(times):
         for j in JOSA:
             if s.endswith(j) and len(s) > len(j) + 1:
                 s = s[: -len(j)].rstrip()
@@ -534,9 +534,12 @@ def conditions(question: str, picked: dict) -> tuple[list[dict], str | None]:
     names = [s for s, p in by_span.items() if max(p, key=lambda x: x[1])[0] == "employeeName"]
     items = [(s, k) for s, p in by_span.items() if (k := kinds_for(s, p, question))]
     have = {s for s, _ in items}
-    for s in dict.fromkeys(filter(None, map(clean, spans(question)))):   # 표준 역할 이름 그대로 (Jev가 놓친 역할)
-        if s not in have and index("ROLE").exact.get(make_key(s)):
-            items.append((s, [("roleIds", True)]))
+    for sp in spans(question):                                 # 표준 역할·고객사 이름 그대로 (Jev가 놓친 것)
+        for s in dict.fromkeys(filter(None, (strip_josa(sp, 1), clean(sp)))):   # 조사 한 번만 뗀 것도 ("경기도에서" → 경기도)
+            for field, kind in (("roleIds", "ROLE"), ("clientIds", "CLIENT")):
+                if s not in have and index(kind).exact.get(make_key(s)):
+                    items.append((s, [(field, True)]))
+                    have.add(s)
     items = [(s, k) for s, k in items                          # 다른 조각 안에 든 짧은 조각은 뺀다 ("데이터 엔지니어" 안의 "엔지니어")
              if not any(s != t and re.search(r"(^|\s)" + re.escape(s) + r"($|\s)", t) for t, _ in items)]
     marked = marker_links(question)                            # "○○ 스킬셋", "○○ 직무"
