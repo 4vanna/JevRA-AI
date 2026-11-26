@@ -8,7 +8,7 @@
     POST /api/v1/chat                     질문 → query / clarify / notice (답변 문장은 만들지 않음: BE가 query로 DB를 조회해 그대로 보여 줌)
 
 필드 이름은 camelCase. 코드 안은 snake_case라 응답·요청 경계에서만 바꾼다.
-키는 환경 변수 (TYPESAFE_API_KEY, CHATBOT_LLM_API_KEY …)로 받는다.
+키는 환경 변수 (TYPESAFE_API_KEY, CHATBOT_LLM_API_KEY, BE_STANDARDS_URL …)로 받는다. LLM은 챗봇이 되묻는 문장에만 쓴다.
 """
 import contextlib
 import logging

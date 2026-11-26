@@ -4,12 +4,12 @@
 사용법 (저장소 루트에서):
     python eval/questions.py              # 개발용 전체 (query·clarify·notice)
     python eval/questions.py --limit 10   # 앞 10개만
-    python eval/questions.py --method jev # LLM 없이 Jev와 규칙만 (eval/jev_only.respond, 실험)
+    python eval/questions.py --set val    # 검증용 (합계만 본다)
 
-LLM·Jev 답은 캐시를 쓴다 (out/cache/chatbot, out/cache/judge). 별칭은 끈다.
+Jev 답은 캐시를 쓴다 (out/cache/judge). 별칭은 끈다.
 intent는 단기 지원(short_term_support)과 투입 가능(available_staff)을 같은 것으로 본다 (지금 흐름에서 같은 검색).
 출력: 응답 type 정답률(정답 → 예측 표), clarify about·pending, notice reason,
-      query intent·완전 일치·칸별 정밀도/재현율, 시나리오·묶음별 완전 일치, LLM 호출 비율, 틀린 ID로 확정한 연결, 틀린 예시
+      query intent·완전 일치·칸별 정밀도/재현율, 시나리오·묶음별 완전 일치, 틀린 ID로 확정한 연결, 틀린 예시
 결과 한 줄씩: out/eval/questions_<set>.jsonl
 """
 import argparse
@@ -18,24 +18,12 @@ import concurrent.futures
 import json
 import os
 import sys
-import threading
 import traceback
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src", "chatbot"))
 import query  # noqa: E402
 
-LLM_USED, _lock = set(), threading.Lock()
-_parse = query.parse
-
-
-def counted_parse(req, base):
-    with _lock:
-        LLM_USED.add(req["question"])
-    return _parse(req, base)
-
-
-query.parse = counted_parse
 
 
 def pct(a, b):
@@ -105,15 +93,10 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--examples", type=int, default=15, help="틀린 예시 개수")
-    ap.add_argument("--method", default="llm", choices=("llm", "jev"), help="조건 추출: LLM(기본) / LLM 없이 Jev (실험)")
     ap.add_argument("--template", action="store_true", help="LLM 말투 변형 전 틀 문장으로 채점")
     args = ap.parse_args()
     global TEMPLATE
     TEMPLATE = args.template
-    if args.method == "jev":
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import jev_only
-        query.respond = jev_only.respond
 
     rows = [json.loads(line) for line in open(os.path.join(ROOT, "data", "questions", f"{args.set}.jsonl"), encoding="utf-8")]
     rows = rows[: args.limit]
@@ -122,7 +105,7 @@ def main():
     by_id = {r["id"]: r for r in rows}
 
     os.makedirs(os.path.join(ROOT, "out", "eval"), exist_ok=True)
-    suffix = ("" if args.method == "llm" else f"_{args.method}") + ("_template" if args.template else "")
+    suffix = "_template" if args.template else ""
     with open(os.path.join(ROOT, "out", "eval", f"questions_{args.set}{suffix}.jsonl"), "w", encoding="utf-8") as f:
         for r in res:
             f.write(json.dumps({**r, "gold": by_id[r["id"]]["gold"]}, ensure_ascii=False) + "\n")
@@ -130,7 +113,7 @@ def main():
     errors = [r for r in res if "error" in r]
     ok = [r for r in res if "error" not in r]
     gtype = lambda r: by_id[r["id"]]["gold"]["type"]
-    print(f"질문 {len(res)}개 ({args.set}) · 흐름 오류 {len(errors)} · LLM 호출 {len(LLM_USED)}개 ({pct(len(LLM_USED), len(res))})")
+    print(f"질문 {len(res)}개 ({args.set}) · 흐름 오류 {len(errors)}")
     for r in errors[:5]:
         print(f"  {r['id']}: {r['error']}")
 
