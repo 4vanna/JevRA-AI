@@ -117,8 +117,14 @@ CLARIFY = {"purpose": ("어떤 목적으로 찾으세요?",
                         {"label": "비슷한 경험", "intent": "similar_experience"}]),
            "target": ("어떤 사람이나 프로젝트를 말씀하시는 건가요?", []),
            "time": ("언제 투입할 사람을 찾으세요?", [])}
+INTENT_LABEL = {"available_staff": "투입 가능한 사람 찾기", "short_term_support": "단기 지원 보낼 팀원 찾기",
+                "project_review": "끝난 프로젝트의 기술·역할 점검", "growth_check": "성장·경력 정체 확인",
+                "skill_distribution": "인력의 기술 구성 보기", "similar_experience": "비슷한 경험이 있는 사람 찾기",
+                "employee_search": "조건에 맞는 사람 찾기"}
+OTHER = {"label": "기타 (직접 입력)", "other": True}   # 되묻기 보기 마지막에 항상
 
 CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
+OPTION_MIN = 0.1                   # 목적 보기: Jev 목적 확률이 이 이상인 것 (상위 CANDIDATE_TOP개)
 
 # ---------------------------------------------------------------------------
 # 판단 기준 (확률·규칙)
@@ -617,7 +623,10 @@ def build_query(req: dict, first: dict | None = None) -> dict:
 
 
 def respond(req: dict) -> dict:
-    """요청 {question, askedAt, history, pending} → query / clarify / notice."""
+    """요청 {question, askedAt, history, pending, option} → query / clarify / notice.
+    option: 직전 되묻기에서 사용자가 고른 보기 (그대로). 기타가 아니면 다시 해석하지 않고 바로 반영한다."""
+    if req.get("pending") and isinstance(req.get("option"), dict) and not req["option"].get("other"):
+        return choose(req)
     q = (req.get("question") or "").strip()
     if len(q) < MIN_QUESTION or len(q) > MAX_QUESTION:
         return {"type": "notice", "reason": "INVALID_INPUT"}
@@ -636,7 +645,58 @@ def respond(req: dict) -> dict:
         if out is query and (about := missing(query)):
             return clarify(req, query, about, keep_intent=True)
         return out
-    return clarify(req, query, "purpose" if b == "CLARIFY_PURPOSE" else "target")
+    return clarify(req, query, "purpose" if b == "CLARIFY_PURPOSE" else "target", first=first)
+
+
+def choose(req: dict) -> dict:
+    """고른 보기를 pending에 더해 바로 검색 조건으로 (Jev·LLM 호출 없음). 필수 칸이 아직 비었으면 다시 되묻는다."""
+    p, o = req["pending"], req["option"]
+    query = {"type": "query", "intent": o.get("intent") or p.get("intent") or "employee_search",
+             "filters": json.loads(json.dumps(p.get("filters") or {})), "target": dict(p.get("target") or {}),
+             "resolved": [], "limit": DEFAULT_LIMIT}
+    f, sid = o.get("field"), o.get("standardId")
+    if f in FIELD_TYPE and sid:
+        bucket = query["filters"].setdefault(f, [])
+        bucket += [sid] if sid not in bucket else []
+        if f == "skillIds" and (ms := member_skill_ids().get(sid)):
+            query["filters"]["memberSkillIds"] = list(dict.fromkeys(query["filters"].get("memberSkillIds", []) + ms))
+        query["resolved"].append({"text": o.get("label"), "field": f, "standardIds": [sid], "status": "linked",
+                                  "confidence": None, "suggestions": [], "hrReason": None})
+    if o.get("availability"):
+        query["filters"]["availability"] = o["availability"]
+    if o.get("employeeName"):
+        query["target"]["employeeName"] = o["employeeName"]
+    if about := missing(query):
+        return clarify(req, query, about, keep_intent=True)
+    return query
+
+
+def options_for(req: dict, query: dict, about: str, first: dict | None) -> list[dict]:
+    """되묻기 보기 (기타 제외). 목적: Jev 목적 확률 상위 + 질문 조건 이름 / 시점: 이번 달부터 3개월 / 대상: 이전 대화의 사람·프로젝트."""
+    if about == "purpose":
+        probs = ((first or {}).get("intent") or {}).get("probabilities") or {}
+        top = [i for i, pr in sorted(probs.items(), key=lambda x: -x[1]) if i in INTENT_LABEL and pr >= OPTION_MIN]
+        top = list(dict.fromkeys(top + [o["intent"] for o in CLARIFY["purpose"][1]]))[:CANDIDATE_TOP]   # 모자라면 정해 둔 보기로
+        cond = ", ".join(dict.fromkeys(r["text"] for r in query["resolved"] if r["status"] in ("linked", "name")))
+        return [{"label": f"{cond}: {INTENT_LABEL[i]}" if cond else INTENT_LABEL[i], "intent": i} for i in top]
+    if about == "time":
+        y, m = int(req["askedAt"][:4]), int(req["askedAt"][5:7])
+        out = []
+        for k, name in enumerate(("이번 달", "다음 달", "다다음 달")):
+            yy, mm = y + (m - 1 + k) // 12, (m - 1 + k) % 12 + 1
+            out.append({"label": f"{yy}년 {mm}월 ({name})", "availability": {"from": _ym(yy, mm), "to": _ym(yy, mm)}})
+        return out
+    if about == "target":
+        names = {x["id"]: x["name"] for x in _standard()["project"]}
+        out = []
+        for turn in reversed(req.get("history") or []):          # 최근 대화부터
+            t, f = (turn.get("query") or {}).get("target") or {}, (turn.get("query") or {}).get("filters") or {}
+            if t.get("employeeName"):
+                out.append({"label": t["employeeName"], "employeeName": t["employeeName"]})
+            if query["intent"] != "growth_check":                  # 성장 점검은 사람만
+                out += [{"label": names[p], "field": "projectIds", "standardId": p} for p in f.get("projectIds", []) if p in names]
+        return list({o["label"]: o for o in out}.values())[:CANDIDATE_TOP]
+    return []
 
 
 def missing(query: dict) -> str | None:
@@ -666,14 +726,16 @@ def linked_or_ask(req: dict, query: dict) -> dict:
 
 
 def clarify(req: dict, query: dict, about: str, question: str | None = None, options: list | None = None,
-            keep_intent: bool = False) -> dict:
+            keep_intent: bool = False, first: dict | None = None) -> dict:
     """되묻기 (최대 MAX_CLARIFY번). 지금까지 알아낸 조건은 pending에 담아 BE가 다음 요청에 그대로 실어 보낸다.
-    후보 선택(candidate)은 목적을 이미 알아서 intent를 남긴다. 사용자가 고른 보기의 label을 다음 질문으로 보내면 된다."""
+    후보 선택(candidate)은 목적을 이미 알아서 intent를 남긴다. 보기 = 최대 3개 + 기타.
+    BE는 고른 보기 객체를 다음 요청의 option으로 그대로 보낸다 (기타면 사용자가 쓴 문장을 question으로)."""
     count = ((req.get("pending") or {}).get("clarifyCount") or 0) + 1
     if count > MAX_CLARIFY:
         return {"type": "notice", "reason": "TOO_MANY_CLARIFY"}
+    opts = options_for(req, query, about, first) if options is None else options
     return {"type": "clarify", "about": about, "question": question or clarify_question(req, about),
-            "options": CLARIFY[about][1] if options is None else options, "resolved": query["resolved"],
+            "options": opts + [OTHER], "resolved": query["resolved"],
             "pending": {"intent": query["intent"] if keep_intent or about == "candidate" else None, "filters": query["filters"],
                         "target": query["target"], "clarify": about, "clarifyCount": count}}
 

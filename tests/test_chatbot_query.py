@@ -228,7 +228,7 @@ class RespondTest(unittest.TestCase):
     def test_clarify_question_by_llm(self):
         out, _ = respond("자바 하는 사람?", branch="CLARIFY_PURPOSE", resolved=JAVA, llm={"question": "어떤 일로 찾으시나요?"})
         self.assertEqual(out["question"], "어떤 일로 찾으시나요?")      # 되묻는 문장은 LLM, 실패하면 정해 둔 문구 (test_clarify)
-        self.assertEqual(out["options"], Q.CLARIFY["purpose"][1])         # 보기는 정해 둔 것
+        self.assertEqual(out["options"][-1], Q.OTHER)                     # 보기 끝은 항상 기타
 
     def test_required_slot(self):
         """목적별 필수 칸이 비면 검색 대신 되묻기 (목적은 남김)"""
@@ -238,6 +238,31 @@ class RespondTest(unittest.TestCase):
         self.assertEqual((out["type"], out["about"]), ("clarify", "time"))
         self.assertEqual(respond("3월에 투입 가능한 사람", intent="available_staff")[0]["type"], "query")
         self.assertEqual(respond("박우도 경력 정체인가", intent="growth_check", name="박우도")[0]["type"], "query")
+
+    def test_purpose_options_from_jev(self):
+        """목적 보기: Jev 목적 확률 상위 (0.1 이상) + 질문 조건 이름, 모자라면 정해 둔 보기"""
+        first = {"branch": {"choice": "CLARIFY_PURPOSE", "confidence": 0.9},
+                 "intent": {"choice": "employee_search", "confidence": 0.5,
+                            "probabilities": {"employee_search": 0.5, "skill_distribution": 0.3, "growth_check": 0.05}}}
+        with mock.patch.object(Q, "llm_json", side_effect=Q.LLMError("x")):
+            out = Q.clarify({"question": "자바 하는 사람?", "askedAt": ASKED}, {"intent": "employee_search", "filters": {}, "target": {}, "resolved": JAVA},
+                            "purpose", first=first)
+        self.assertEqual([o.get("intent") for o in out["options"]], ["employee_search", "skill_distribution", "available_staff", None])
+        self.assertEqual(out["options"][0]["label"], "자바: 조건에 맞는 사람 찾기")
+
+    def test_time_options_and_choose(self):
+        """시점 보기 → 고르면 Jev 없이 바로 검색 (목적·조건은 pending 그대로)"""
+        out, _ = respond("자바 투입 가능한 사람", resolved=JAVA, intent="available_staff")
+        self.assertEqual([o["label"] for o in out["options"]][:2], ["2026년 11월 (이번 달)", "2026년 12월 (다음 달)"])
+        with mock.patch.object(Q, "ask") as ask:
+            got = Q.respond({"question": "2026년 12월 (다음 달)", "askedAt": ASKED, "pending": out["pending"], "option": out["options"][1]})
+        ask.assert_not_called()
+        self.assertEqual((got["type"], got["intent"], got["filters"]["availability"], got["filters"]["skillIds"]),
+                         ("query", "available_staff", {"from": "2026-12", "to": "2026-12"}, ["S001"]))
+        with mock.patch.object(Q, "member_skill_ids", return_value={}):
+            got = Q.respond({"question": "Java", "askedAt": ASKED, "pending": {"intent": "employee_search", "filters": {}, "target": {}},
+                             "option": {"label": "Java", "field": "skillIds", "standardId": "S001"}})
+        self.assertEqual((got["filters"], got["resolved"][0]["standardIds"]), ({"skillIds": ["S001"]}, ["S001"]))
 
     def test_named_target_is_query(self):
         out, _ = respond("가나물산 프로젝트 끝난 거 기술", branch="CLARIFY_TARGET", resolved=[R("가나물산", "clientIds", ["C01"])])
@@ -250,7 +275,7 @@ class RespondTest(unittest.TestCase):
         out, _ = respond("자바 NEW ITO 사업 1차 해본 사람", resolved=JAVA + [R("NEW ITO 사업 1차", "projectIds", suggestions=sugg)],
                          intent="available_staff")
         self.assertEqual((out["type"], out["about"]), ("clarify", "candidate"))
-        self.assertEqual([o["standardId"] for o in out["options"]], ["P1903", "P1483"])
+        self.assertEqual([o.get("standardId") for o in out["options"]], ["P1903", "P1483", None])   # 후보 + 기타
         self.assertEqual(out["pending"]["intent"], "available_staff")    # 목적은 이미 앎
         out, _ = respond("자바 Java8 해본 사람", resolved=JAVA + [R("Java8", "skillIds", suggestions=[{"standardId": "S001", "name": "Java", "probability": 0.5}])])
         self.assertEqual(out["type"], "query")                            # 이미 조건에 있는 후보는 묻지 않음

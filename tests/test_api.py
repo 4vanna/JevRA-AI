@@ -87,8 +87,10 @@ class ApiTest(unittest.TestCase):
         with mock.patch.object(query, "respond", return_value=ok) as respond:
             r = client.post("/api/v1/chat", json={"conversationId": "c", "askedAt": "2026-11-26", "question": "연봉",
                                                   "pending": {"clarifyCount": 1}})
+            self.assertEqual(respond.call_args[0][0]["pending"], {"clarifyCount": 1})  # pending을 그대로 넘김
+            client.post("/api/v1/chat", json={"askedAt": "2026-11-26", "question": "다음 달", "option": {"label": "다음 달"}, "pending": {}})
+            self.assertEqual(respond.call_args[0][0]["option"], {"label": "다음 달"})  # 고른 보기도 그대로
         self.assertEqual(r.json(), ok)
-        self.assertEqual(respond.call_args[0][0]["pending"], {"clarifyCount": 1})  # pending을 그대로 넘김
         self.assertEqual(client.post("/api/v1/chat", json={"question": "자바"}).status_code, 400)   # askedAt 없음
         with mock.patch.object(query, "respond", side_effect=RuntimeError("bug")):
             r = client.post("/api/v1/chat", json={"askedAt": "2026-11-26", "question": "자바"})
