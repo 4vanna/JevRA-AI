@@ -167,7 +167,7 @@ def chat(body: dict):
     if "question" not in body or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(body.get("askedAt") or "")):
         return error(400, "INVALID_INPUT", "question 또는 askedAt(YYYY-MM-DD) 없음")
     req = {"question": body["question"] if isinstance(body["question"], str) else "", "askedAt": body["askedAt"],
-           "history": body.get("history") or [], "pending": body.get("pending")}
+           "history": body.get("history") or [], "pending": body.get("pending"), "option": body.get("option")}
     try:
         return query.respond(req)
     except Exception:                                  # 명세: 응답은 항상 200. 예상 못한 오류도 일시 오류 안내로

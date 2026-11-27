@@ -115,9 +115,16 @@ CLARIFY = {"purpose": ("어떤 목적으로 찾으세요?",
                        [{"label": "신규 프로젝트 투입", "intent": "available_staff"},
                         {"label": "단기 지원", "intent": "short_term_support"},
                         {"label": "비슷한 경험", "intent": "similar_experience"}]),
-           "target": ("어떤 사람이나 프로젝트를 말씀하시는 건가요?", [])}
+           "target": ("어떤 사람이나 프로젝트를 말씀하시는 건가요?", []),
+           "time": ("언제 투입할 사람을 찾으세요?", [])}
+INTENT_LABEL = {"available_staff": "투입 가능한 사람 찾기", "short_term_support": "단기 지원 보낼 팀원 찾기",
+                "project_review": "끝난 프로젝트의 기술·역할 점검", "growth_check": "성장·경력 정체 확인",
+                "skill_distribution": "인력의 기술 구성 보기", "similar_experience": "비슷한 경험이 있는 사람 찾기",
+                "employee_search": "조건에 맞는 사람 찾기"}
+OTHER = {"label": "기타 (직접 입력)", "other": True}   # 되묻기 보기 마지막에 항상
 
 CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
+OPTION_MIN = 0.1                   # 목적 보기: Jev 목적 확률이 이 이상인 것 (상위 CANDIDATE_TOP개)
 
 # ---------------------------------------------------------------------------
 # 판단 기준 (확률·규칙)
@@ -127,6 +134,7 @@ KIND_MIN = 0.2                     # 이름 조각의 종류 후보: 그 종류 
 CONFIDENT = 0.9                    # Jev가 고르지 않은 종류로 연결하거나, 사람 이름 조각을 다른 항목으로 볼 때의 확신 기준
 BARE_JOB = {"개발자": "J05", "아키텍트": "J03"}   # 꾸밈말 없이 직군만 쓴 말은 직무 (명세 규칙, 판정 없이 바로 확정)
 MARKERS = {"스킬셋": "skillsetIds", "직무": "jobIds"}
+TAIL_WORDS = (*MARKERS, "도메인", "고객사", "분야")   # 이름 조각 끝에 붙어도 이름이 아닌 말 ("금융 도메인" → 금융)
 # 연결 실패·대상 아님일 때 다시 시도할 종류 (헷갈리기 쉬운 순서)
 RETRY = {"jobIds": ["roleIds"], "roleIds": [], "skillsetIds": ["roleIds"],
          "skillIds": ["clientIds", "skillsetIds"], "clientIds": ["skillIds"], "domainIds": ["clientIds", "skillsetIds"],
@@ -135,7 +143,7 @@ LONG = 8                           # 프로젝트 이름 구간은 8단어까지
 PROJECT_MIN = 0.5                  # 프로젝트 후보 구간: 1순위 표준 프로젝트와 글자 유사도 (확정은 연결 Jev, 프로젝트 기준 0.7)
 PROJECT_TOP = 3                    # 후보 표준 프로젝트 수 (유사도 높은 순)
 INTENT_CHANGE = 0.8                # 이어지는 질문에서 앞 목적과 다른 목적으로 바꾸는 Jev 확신 기준 (개발용: 다르게 고른 5건 모두 0.43~0.59, 모두 오답)
-PROJECT_PICK = 0.5                 # 프로젝트 선택 확신 기준. 보기가 글자 비슷한 3개 + NONE뿐이라 연결 기준(0.8)보다 낮게 (개발용: 0.5~0.8 2건 모두 맞음)
+PROJECT_PICK = 0.5                # 프로젝트 선택 확신 기준. 보기가 글자 비슷한 3개 + NONE뿐이라 연결 기준(0.8)보다 낮게 (개발용: 0.5~0.8 2건 모두 맞음)
 JOSA = ("으로는", "에서는", "에서", "으로", "이랑", "까지", "부터", "에게", "중에",
         "로", "을", "를", "은", "는", "이", "가", "의", "에", "와", "과", "랑", "도", "만", "쪽", "중")
 INNER_JOSA = ("에서", "으로", "에", "로", "을", "를", "은", "는")
@@ -143,6 +151,7 @@ STOP = {"가진", "있는", "있고", "있어", "할", "해본", "써본", "가�
         "사람", "사람들", "팀원", "팀원들", "인력", "기준", "참여한", "중", "중에서", "그중", "그중에", "그중에서",
         "이상", "이하", "미만", "차"}   # 수량 낱말 ("3년 차 이상")
 YEAR = re.compile(r"^\d{2,4}년$")
+COUNT = re.compile(r"^\d+\s*(년차?|명|개월|월)")    # 수량 낱말 ("15년차", "3명"): 직군의 꾸밈말이 아니다
 MONTH = re.compile(r"다음\s*달|담달|이번\s*달|(?:\d{4}\s*년\s*|내년\s*)?\d{1,2}\s*월")
 PERIOD = re.compile(r"작년|올해|최근\s*\d+\s*년")
 ENDED = re.compile(r"끝난|끝나|끝났|종료|마친|완료된")
@@ -286,7 +295,7 @@ def _base(req: dict) -> dict:
     """이어서 처리할 이전 조건: pending(되물은 뒤 답) → 마지막 assistant 턴의 query → 없음."""
     if req.get("pending"):
         p = req["pending"]
-        return {"intent": p.get("intent"), "filters": p.get("filters") or {}, "target": p.get("target") or {}}
+        return {"intent": p.get("intent"), "filters": p.get("filters") or {}, "target": p.get("target") or {}, "limit": p.get("limit")}
     for turn in reversed(req.get("history") or []):
         if turn.get("role") == "assistant" and turn.get("query"):
             q = turn["query"]
@@ -391,7 +400,7 @@ def pick(q: str, ws: list[tuple[str, int, int]], answers: dict) -> dict[str, lis
         if not cur:
             return
         toks = strip_josa(q[cur[1]:cur[2]].rstrip(".")).split()
-        while toks and strip_josa(toks[-1]).startswith(tuple(MARKERS)):   # 표시어(직무·스킬셋)는 이름이 아니다
+        while toks and strip_josa(toks[-1]).startswith(TAIL_WORDS):       # 표시어(직무·스킬셋)·종류 이름(도메인 등)은 이름이 아니다
             toks = toks[:-1]
         for k, v in cur[3].items():
             if toks and v / cur[4] >= KIND_MIN:
@@ -517,7 +526,8 @@ def modified(word: str, question: str, others: set[str] = frozenset()) -> str | 
     others: Jev가 다른 종류(기술·고객사·도메인)로 고른 조각. 그건 꾸밈말이 아니라 따로 조건 ("자바 개발자" = 자바 + 개발자)."""
     toks = _tokens(question)
     for i, t in enumerate(toks):
-        if i and strip_josa(t) == word and clean(toks[i - 1]) == toks[i - 1] and toks[i - 1] not in others:
+        if i and strip_josa(t) == word and clean(toks[i - 1]) == toks[i - 1] and toks[i - 1] not in others \
+                and not COUNT.match(toks[i - 1]):
             return f"{toks[i - 1]} {word}"
     return None
 
@@ -595,7 +605,7 @@ def build_query(req: dict, first: dict | None = None) -> dict:
         filters["period"] = span
     if ENDED.search(q):
         filters["projectStatus"] = "ended"
-    if (years := num(r"(\d+)\s*년\s*차?\s*이상")):
+    if (years := num(r"(\d+)\s*년\s*(?:차|이상)")):            # "15년 이상", "15년차 (이상)" → 15년 이상
         filters["minCareerYears"], filters["careerScope"] = years, "total"
     if name:
         target["employeeName"] = name
@@ -611,11 +621,14 @@ def build_query(req: dict, first: dict | None = None) -> dict:
         elif intent == "employee_search" and month:
             intent = "available_staff"                         # 투입 시점이 있으면 투입 가능 인력
     return {"type": "query", "intent": intent, "filters": filters, "target": target, "resolved": resolved,
-            "limit": num(r"(\d+)\s*명") or DEFAULT_LIMIT}
+            "limit": num(r"(\d+)\s*명") or base.get("limit") or DEFAULT_LIMIT}
 
 
 def respond(req: dict) -> dict:
-    """요청 {question, askedAt, history, pending} → query / clarify / notice."""
+    """요청 {question, askedAt, history, pending, option} → query / clarify / notice.
+    option: 직전 되묻기에서 사용자가 고른 보기 (그대로). 기타가 아니면 다시 해석하지 않고 바로 반영한다."""
+    if req.get("pending") and isinstance(req.get("option"), dict) and not req["option"].get("other"):
+        return choose(req)
     q = (req.get("question") or "").strip()
     if len(q) < MIN_QUESTION or len(q) > MAX_QUESTION:
         return {"type": "notice", "reason": "INVALID_INPUT"}
@@ -630,8 +643,72 @@ def respond(req: dict) -> dict:
         return {"type": "notice", "reason": "TEMPORARY_ERROR"}
     named = any(query["filters"].get(k) for k in ("clientIds", "projectIds")) or query["target"]
     if b == "QUERY" or (b == "CLARIFY_TARGET" and named):
-        return linked_or_ask(req, query)   # 고객사·프로젝트·사람을 확정했으면 대상을 아는 것 (BRANCH 정의)
-    return clarify(req, query, "purpose" if b == "CLARIFY_PURPOSE" else "target")
+        out = linked_or_ask(req, query)    # 고객사·프로젝트·사람을 확정했으면 대상을 아는 것 (BRANCH 정의)
+        if out is query and (about := missing(query)):
+            return clarify(req, query, about, keep_intent=True)
+        return out
+    return clarify(req, query, "purpose" if b == "CLARIFY_PURPOSE" else "target", first=first)
+
+
+def choose(req: dict) -> dict:
+    """고른 보기를 pending에 더해 바로 검색 조건으로 (Jev·LLM 호출 없음). 필수 칸이 아직 비었으면 다시 되묻는다."""
+    p, o = req["pending"], req["option"]
+    query = {"type": "query", "intent": o.get("intent") or p.get("intent") or "employee_search",
+             "filters": json.loads(json.dumps(p.get("filters") or {})), "target": dict(p.get("target") or {}),
+             "resolved": [], "limit": p.get("limit") or DEFAULT_LIMIT}
+    f, sid = o.get("field"), o.get("standardId")
+    if f in FIELD_TYPE and sid:
+        bucket = query["filters"].setdefault(f, [])
+        bucket += [sid] if sid not in bucket else []
+        if f == "skillIds" and (ms := member_skill_ids().get(sid)):
+            query["filters"]["memberSkillIds"] = list(dict.fromkeys(query["filters"].get("memberSkillIds", []) + ms))
+        query["resolved"].append({"text": o.get("label"), "field": f, "standardIds": [sid], "status": "linked",
+                                  "confidence": None, "suggestions": [], "hrReason": None})
+    if o.get("availability"):
+        query["filters"]["availability"] = o["availability"]
+    if o.get("employeeName"):
+        query["target"]["employeeName"] = o["employeeName"]
+    if about := missing(query):
+        return clarify(req, query, about, keep_intent=True)
+    return query
+
+
+def options_for(req: dict, query: dict, about: str, first: dict | None) -> list[dict]:
+    """되묻기 보기 (기타 제외). 목적: Jev 목적 확률 상위 + 질문 조건 이름 / 시점: 이번 달부터 3개월 / 대상: 이전 대화의 사람·프로젝트."""
+    if about == "purpose":
+        probs = ((first or {}).get("intent") or {}).get("probabilities") or {}
+        top = [i for i, pr in sorted(probs.items(), key=lambda x: -x[1]) if i in INTENT_LABEL and pr >= OPTION_MIN]
+        top = list(dict.fromkeys(top + [o["intent"] for o in CLARIFY["purpose"][1]]))[:CANDIDATE_TOP]   # 모자라면 정해 둔 보기로
+        cond = ", ".join(dict.fromkeys(r["text"] for r in query["resolved"] if r["status"] in ("linked", "name")))
+        return [{"label": f"{cond}: {INTENT_LABEL[i]}" if cond else INTENT_LABEL[i], "intent": i} for i in top]
+    if about == "time":
+        y, m = int(req["askedAt"][:4]), int(req["askedAt"][5:7])
+        out = []
+        for k, name in enumerate(("이번 달", "다음 달", "다다음 달")):
+            yy, mm = y + (m - 1 + k) // 12, (m - 1 + k) % 12 + 1
+            out.append({"label": f"{yy}년 {mm}월 ({name})", "availability": {"from": _ym(yy, mm), "to": _ym(yy, mm)}})
+        return out
+    if about == "target":
+        names = {x["id"]: x["name"] for x in _standard()["project"]}
+        out = []
+        for turn in reversed(req.get("history") or []):          # 최근 대화부터
+            t, f = (turn.get("query") or {}).get("target") or {}, (turn.get("query") or {}).get("filters") or {}
+            if t.get("employeeName"):
+                out.append({"label": t["employeeName"], "employeeName": t["employeeName"]})
+            if query["intent"] != "growth_check":                  # 성장 점검은 사람만
+                out += [{"label": names[p], "field": "projectIds", "standardId": p} for p in f.get("projectIds", []) if p in names]
+        return list({o["label"]: o for o in out}.values())[:CANDIDATE_TOP]
+    return []
+
+
+def missing(query: dict) -> str | None:
+    """목적별 필수 칸이 비었으면 되물을 것 (target / time). 해석이 틀려 빈 칸으로 검색하는 대신 되묻는다."""
+    f, t, intent = query["filters"], query["target"], query["intent"]
+    if intent == "growth_check" and not t.get("employeeName"):
+        return "target"
+    if intent == "available_staff" and not f.get("availability"):
+        return "time"
+    return None   # 비슷한 경험(기준 없음)은 넣지 않음: dev·dev2에서 0건, val에서는 정답이 검색인 질문을 되물음
 
 
 def linked_or_ask(req: dict, query: dict) -> dict:
@@ -650,20 +727,24 @@ def linked_or_ask(req: dict, query: dict) -> dict:
     return query
 
 
-def clarify(req: dict, query: dict, about: str, question: str | None = None, options: list | None = None) -> dict:
+def clarify(req: dict, query: dict, about: str, question: str | None = None, options: list | None = None,
+            keep_intent: bool = False, first: dict | None = None) -> dict:
     """되묻기 (최대 MAX_CLARIFY번). 지금까지 알아낸 조건은 pending에 담아 BE가 다음 요청에 그대로 실어 보낸다.
-    후보 선택(candidate)은 목적을 이미 알아서 intent를 남긴다. 사용자가 고른 보기의 label을 다음 질문으로 보내면 된다."""
+    후보 선택(candidate)은 목적을 이미 알아서 intent를 남긴다. 보기 = 최대 3개 + 기타.
+    BE는 고른 보기 객체를 다음 요청의 option으로 그대로 보낸다 (기타면 사용자가 쓴 문장을 question으로)."""
     count = ((req.get("pending") or {}).get("clarifyCount") or 0) + 1
     if count > MAX_CLARIFY:
         return {"type": "notice", "reason": "TOO_MANY_CLARIFY"}
+    opts = options_for(req, query, about, first) if options is None else options
     return {"type": "clarify", "about": about, "question": question or clarify_question(req, about),
-            "options": CLARIFY[about][1] if options is None else options, "resolved": query["resolved"],
-            "pending": {"intent": query["intent"] if about == "candidate" else None, "filters": query["filters"],
-                        "target": query["target"], "clarify": about, "clarifyCount": count}}
+            "options": opts + [OTHER], "resolved": query["resolved"],
+            "pending": {"intent": query["intent"] if keep_intent or about == "candidate" else None, "filters": query["filters"],
+                        "target": query["target"], "limit": query.get("limit"), "clarify": about, "clarifyCount": count}}
 
 
 CLARIFY_ASK = {"purpose": "무엇을 하려고 찾는지 (신규 프로젝트 투입, 단기 지원, 비슷한 경험 등)",
-               "target": "어떤 사람이나 프로젝트를 가리키는지"}
+               "target": "어떤 사람이나 프로젝트를 가리키는지",
+               "time": "언제(몇 월) 투입할 사람을 찾는지"}
 
 
 def clarify_question(req: dict, about: str) -> str:
