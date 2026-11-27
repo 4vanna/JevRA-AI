@@ -32,6 +32,7 @@ def respond(question, branch="QUERY", resolved=(), intent="employee_search", nam
 
 
 JAVA = [R("자바", "skillIds", ["S001"])]
+MAY = {"from": "2027-05", "to": "2027-05"}
 
 
 class PeriodTest(unittest.TestCase):
@@ -192,10 +193,10 @@ class BuildQueryTest(unittest.TestCase):
 
     def test_follow_and_pending(self):
         history = [{"role": "user", "text": "5월에 투입 가능한 PM"},
-                   {"role": "assistant", "text": "찾았어요", "query": {"intent": "available_staff", "filters": {"roleIds": ["R01"]}, "target": {}}}]
+                   {"role": "assistant", "text": "찾았어요", "query": {"intent": "available_staff", "filters": {"roleIds": ["R01"], "availability": MAY}, "target": {}}}]
         out, _ = respond("그중에 자바 되는 사람만", resolved=JAVA, intent="available_staff", history=history)
-        self.assertEqual(out["filters"], {"roleIds": ["R01"], "skillIds": ["S001"], "memberSkillIds": ["MS001"]})
-        self.assertEqual(history[1]["query"]["filters"], {"roleIds": ["R01"]})   # 이전 query는 그대로
+        self.assertEqual(out["filters"], {"roleIds": ["R01"], "availability": MAY, "skillIds": ["S001"], "memberSkillIds": ["MS001"]})
+        self.assertEqual(history[1]["query"]["filters"], {"roleIds": ["R01"], "availability": MAY})   # 이전 query는 그대로
         pending = {"intent": None, "filters": {"skillIds": ["S001"]}, "target": {}, "clarify": "purpose", "clarifyCount": 1}
         out, _ = respond("비슷한 경험 찾는 거야", intent="similar_experience", pending=pending)
         self.assertEqual((out["intent"], out["filters"]["skillIds"]), ("similar_experience", ["S001"]))
@@ -228,6 +229,15 @@ class RespondTest(unittest.TestCase):
         out, _ = respond("자바 하는 사람?", branch="CLARIFY_PURPOSE", resolved=JAVA, llm={"question": "어떤 일로 찾으시나요?"})
         self.assertEqual(out["question"], "어떤 일로 찾으시나요?")      # 되묻는 문장은 LLM, 실패하면 정해 둔 문구 (test_clarify)
         self.assertEqual(out["options"], Q.CLARIFY["purpose"][1])         # 보기는 정해 둔 것
+
+    def test_required_slot(self):
+        """목적별 필수 칸이 비면 검색 대신 되묻기 (목적은 남김)"""
+        out, _ = respond("V001 경력 정체인가", intent="growth_check")
+        self.assertEqual((out["type"], out["about"], out["pending"]["intent"]), ("clarify", "target", "growth_check"))
+        out, _ = respond("다음주에 투입 가능한 사람", intent="available_staff")
+        self.assertEqual((out["type"], out["about"]), ("clarify", "time"))
+        self.assertEqual(respond("3월에 투입 가능한 사람", intent="available_staff")[0]["type"], "query")
+        self.assertEqual(respond("박우도 경력 정체인가", intent="growth_check", name="박우도")[0]["type"], "query")
 
     def test_named_target_is_query(self):
         out, _ = respond("가나물산 프로젝트 끝난 거 기술", branch="CLARIFY_TARGET", resolved=[R("가나물산", "clientIds", ["C01"])])

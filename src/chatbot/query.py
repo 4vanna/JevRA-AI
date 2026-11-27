@@ -115,7 +115,8 @@ CLARIFY = {"purpose": ("어떤 목적으로 찾으세요?",
                        [{"label": "신규 프로젝트 투입", "intent": "available_staff"},
                         {"label": "단기 지원", "intent": "short_term_support"},
                         {"label": "비슷한 경험", "intent": "similar_experience"}]),
-           "target": ("어떤 사람이나 프로젝트를 말씀하시는 건가요?", [])}
+           "target": ("어떤 사람이나 프로젝트를 말씀하시는 건가요?", []),
+           "time": ("언제 투입할 사람을 찾으세요?", [])}
 
 CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
 
@@ -631,8 +632,21 @@ def respond(req: dict) -> dict:
         return {"type": "notice", "reason": "TEMPORARY_ERROR"}
     named = any(query["filters"].get(k) for k in ("clientIds", "projectIds")) or query["target"]
     if b == "QUERY" or (b == "CLARIFY_TARGET" and named):
-        return linked_or_ask(req, query)   # 고객사·프로젝트·사람을 확정했으면 대상을 아는 것 (BRANCH 정의)
+        out = linked_or_ask(req, query)    # 고객사·프로젝트·사람을 확정했으면 대상을 아는 것 (BRANCH 정의)
+        if out is query and (about := missing(query)):
+            return clarify(req, query, about, keep_intent=True)
+        return out
     return clarify(req, query, "purpose" if b == "CLARIFY_PURPOSE" else "target")
+
+
+def missing(query: dict) -> str | None:
+    """목적별 필수 칸이 비었으면 되물을 것 (target / time). 해석이 틀려 빈 칸으로 검색하는 대신 되묻는다."""
+    f, t, intent = query["filters"], query["target"], query["intent"]
+    if intent == "growth_check" and not t.get("employeeName"):
+        return "target"
+    if intent == "available_staff" and not f.get("availability"):
+        return "time"
+    return None   # 비슷한 경험(기준 없음)은 넣지 않음: dev·dev2에서 0건, val에서는 정답이 검색인 질문을 되물음
 
 
 def linked_or_ask(req: dict, query: dict) -> dict:
@@ -651,7 +665,8 @@ def linked_or_ask(req: dict, query: dict) -> dict:
     return query
 
 
-def clarify(req: dict, query: dict, about: str, question: str | None = None, options: list | None = None) -> dict:
+def clarify(req: dict, query: dict, about: str, question: str | None = None, options: list | None = None,
+            keep_intent: bool = False) -> dict:
     """되묻기 (최대 MAX_CLARIFY번). 지금까지 알아낸 조건은 pending에 담아 BE가 다음 요청에 그대로 실어 보낸다.
     후보 선택(candidate)은 목적을 이미 알아서 intent를 남긴다. 사용자가 고른 보기의 label을 다음 질문으로 보내면 된다."""
     count = ((req.get("pending") or {}).get("clarifyCount") or 0) + 1
@@ -659,12 +674,13 @@ def clarify(req: dict, query: dict, about: str, question: str | None = None, opt
         return {"type": "notice", "reason": "TOO_MANY_CLARIFY"}
     return {"type": "clarify", "about": about, "question": question or clarify_question(req, about),
             "options": CLARIFY[about][1] if options is None else options, "resolved": query["resolved"],
-            "pending": {"intent": query["intent"] if about == "candidate" else None, "filters": query["filters"],
+            "pending": {"intent": query["intent"] if keep_intent or about == "candidate" else None, "filters": query["filters"],
                         "target": query["target"], "clarify": about, "clarifyCount": count}}
 
 
 CLARIFY_ASK = {"purpose": "무엇을 하려고 찾는지 (신규 프로젝트 투입, 단기 지원, 비슷한 경험 등)",
-               "target": "어떤 사람이나 프로젝트를 가리키는지"}
+               "target": "어떤 사람이나 프로젝트를 가리키는지",
+               "time": "언제(몇 월) 투입할 사람을 찾는지"}
 
 
 def clarify_question(req: dict, about: str) -> str:
