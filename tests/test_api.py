@@ -66,8 +66,10 @@ class ApiTest(unittest.TestCase):
             {"mention": role, "decision": "R05", "decidedBy": "HR001"},
             {"mention": role, "decision": "R999", "decidedBy": "HR001"},
             {"mention": {"mentionId": "x"}, "decision": "R05"}]})
-        self.assertEqual(r.json(), {"saved": 1, "skipped": [{"mentionId": role["mentionId"], "reason": "UNKNOWN_ID"},
-                                                            {"mentionId": "x", "reason": "BAD_MENTION"}]})
+        self.assertEqual({k: v for k, v in r.json().items() if k != "aliases"},
+                         {"saved": 1, "skipped": [{"mentionId": role["mentionId"], "reason": "UNKNOWN_ID"},
+                                                  {"mentionId": "x", "reason": "BAD_MENTION"}]})
+        self.assertEqual([a["standardId"] for a in r.json()["aliases"]], ["R05"])     # 저장한 것만 BE 별칭 행으로
         self.assertEqual(alias.lookup(main.snake(role))["decision"], "R05")      # camelCase로 받은 mention 그대로 다시 찾음
 
     def test_normalize_errors(self):
@@ -99,7 +101,8 @@ class StandardsTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         old_path, old_version = preprocess.STANDARD_PATH, standards.VERSION
         patches = [mock.patch.object(standards, "RUNTIME_PATH", os.path.join(self.tmp.name, "standard.json")),
-                   mock.patch.object(alias, "ALIAS_PATH", os.path.join(self.tmp.name, "aliases.jsonl"))]
+                   mock.patch.object(alias, "ALIAS_PATH", os.path.join(self.tmp.name, "aliases.jsonl")),
+                   mock.patch.object(alias, "BE_ALIAS_PATH", os.path.join(self.tmp.name, "be_aliases.json"))]
         for p in patches:
             p.start()
         def restore():
@@ -129,6 +132,39 @@ class StandardsTest(unittest.TestCase):
             r = client.post("/api/v1/standards/refresh")
         self.assertEqual((r.status_code, r.json()["error"]["code"]), (422, "STANDARDS_INVALID"))
         self.assertEqual(standards.VERSION, "v2")                                            # 틀린 목록이면 그대로
+
+    def test_erd_names_and_be_aliases(self):
+        """BE가 ERD 테이블·칸 이름 그대로 보내도 받고, entity_alias는 AI 별칭보다 우선 (비활성화는 지움)"""
+        erd = copy.deepcopy(_standard())
+        erd["certification_master"] = erd.pop("certification")
+        tc = erd["tech_category"][0]
+        erd["member_skill_catalog"] = [{"id": m["id"], "skill_name": m["skill"], "tech_category_id": tc["id"]} for m in erd.pop("member_skill")]
+        for x in erd["project"]:
+            x["contract_start_month"], x["contract_end_month"] = x.pop("start_date"), x.pop("end_date")
+        erd["skill"][0]["korean_names"] = ["자바"]                                 # S001 Java
+        erd["entity_alias"] = [{"entity_type": "ROLE", "alias_text": "인프라SA", "standard_id": "R05", "is_active": True}]
+        with mock.patch.object(standards, "fetch", return_value={"version": "erd1", "standard": erd}):
+            r = client.post("/api/v1/standards/refresh")
+        self.assertEqual((r.status_code, r.json()["counts"]["member_skill"], r.json()["counts"]["entity_alias"]), (200, len(erd["member_skill_catalog"]), 1))
+        std = preprocess._standard()
+        self.assertEqual(std["member_skill"][0]["category"], tc["category"])            # 분류 ID → 분류 이름
+        self.assertTrue(std["project"][0]["start_date"])
+        from candidates import index, key_of
+        self.assertEqual(index("SKILL").exact[key_of("SKILL", "자바")], {erd["skill"][0]["id"]})   # 한글 기술명 → 규칙 확정
+        role = {"type": "ROLE", "key": key_of("ROLE", "인프라SA"), "context": {}}
+        self.assertEqual(alias.lookup(role)["decision"], "R05")                          # BE 별칭
+
+        erd["entity_alias"][0]["is_active"] = False
+        alias.save_hr({**role, "raw": "인프라SA", "mention_id": "F:1:role:0"}, "R17")    # AI에만 있는 HR 별칭
+        with mock.patch.object(standards, "fetch", return_value={"version": "erd2", "standard": erd}):
+            client.post("/api/v1/standards/refresh")
+        self.assertIsNone(alias.lookup(role))                                            # BE에서 비활성화 → AI 별칭도 안 씀
+
+    def test_hr_returns_alias_row(self):
+        mention = {"mentionId": "F:1:role:0", "type": "ROLE", "key": "infrasa", "raw": "InfraSA", "attrs": {}, "context": {}}
+        r = client.post("/api/v1/normalize/hr-decisions", json={"decisions": [{"mention": mention, "decision": "R05"}]}).json()
+        self.assertEqual(r["aliases"], [{"mentionId": "F:1:role:0", "entityType": "ROLE", "aliasText": "InfraSA",
+                                         "lookupKey": "infrasa", "contextKey": "", "standardId": "R05"}])   # BE entity_alias에 넣을 값
 
     def test_not_configured(self):
         with mock.patch.dict(os.environ, {"BE_STANDARDS_URL": ""}):

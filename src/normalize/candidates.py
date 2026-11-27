@@ -61,8 +61,8 @@ class Index:
         self.keys: dict[str, set[str]] = collections.defaultdict(set)    # ID → 키들 (이름·법인명·약칭)
         for item in _standard()[spec["candidates"]]:
             for f in spec["match_fields"]:
-                if item.get(f):
-                    k = key_of(kind, item[f])
+                for v in item.get(f) if isinstance(item.get(f), list) else [item.get(f)]:   # 목록 칸(korean_names)은 하나씩
+                    k = key_of(kind, v) if v else ""
                     if k:
                         self.exact[k].add(item["id"])
                         self.keys[item["id"]].add(k)

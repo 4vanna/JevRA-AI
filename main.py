@@ -138,7 +138,7 @@ def hr_decisions(body: dict):
     decisions = body.get("decisions")
     if not isinstance(decisions, list):
         return error(400, "INVALID_INPUT", "decisions 목록 없음")
-    saved, skipped = 0, []
+    saved, skipped, aliases = 0, [], []
     for d in decisions:
         d = d if isinstance(d, dict) else {}
         m, decision = snake(d.get("mention") or {}), d.get("decision")
@@ -151,9 +151,11 @@ def hr_decisions(body: dict):
                 continue
             alias.save_hr(m, decision, d.get("decidedBy"))
             saved += 1
+            aliases.append({"mentionId": mid, "entityType": m["type"], "aliasText": m.get("raw"), "lookupKey": m["key"],
+                            "contextKey": alias.context_key(m), "standardId": decision})   # BE entity_alias에 그대로 넣을 값
         except (KeyError, TypeError, AttributeError):                 # mention 모양이 틀림
             skipped.append({"mentionId": mid, "reason": "BAD_MENTION"})
-    return {"saved": saved, "skipped": skipped}
+    return {"saved": saved, "skipped": skipped, "aliases": aliases}
 
 
 # ---------------------------------------------------------------------------

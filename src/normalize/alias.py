@@ -6,7 +6,9 @@
 값 = 표준 ID(HR은 라벨도) · 출처("hr" | 모델 키) · 확신도 · 판정 시각
 같은 키는 HR이 모델 판정보다 이기고, 출처가 같으면 나중 것이 이긴다.
 
-저장소: out/alias/aliases.jsonl (한 줄에 판정 하나, 덧붙이기만). DB 적재는 BE와 합의 후.
+저장소: out/alias/aliases.jsonl (한 줄에 판정 하나, 덧붙이기만).
+BE 별칭(ERD entity_alias)이 원본: 표준 목록 갱신 때 함께 받아 out/alias/be_aliases.json에 두고, AI 별칭보다 우선한다.
+is_active가 false인 BE 별칭은 같은 키의 AI 별칭까지 지운다 (BE에서 비활성화한 별칭으로 자동 확정하지 않게).
 """
 from __future__ import annotations
 
@@ -17,9 +19,10 @@ import os
 
 import yaml
 
-from candidates import ROOT, _standard, clients_in_name, entity_types, make_key, row_client_ids, year_conflict
+from candidates import ROOT, _standard, clients_in_name, entity_types, key_of, make_key, row_client_ids, year_conflict
 
 ALIAS_PATH = os.path.join(ROOT, "out", "alias", "aliases.jsonl")
+BE_ALIAS_PATH = os.path.join(ROOT, "out", "alias", "be_aliases.json")
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 
 
@@ -66,7 +69,39 @@ def _table() -> dict:
             for line in f:
                 if line.strip():
                     _put(table, json.loads(line))
+    if os.path.exists(BE_ALIAS_PATH):
+        with open(BE_ALIAS_PATH, encoding="utf-8") as f:
+            for r in json.load(f):
+                _put_be(table, r)
     return table
+
+
+def _put_be(table: dict, r: dict) -> None:
+    """BE 별칭 한 줄 (ERD entity_alias). lookup_key가 없으면(HR이 손으로 넣은 별칭) alias_text로 키를 만들고 문맥은 빈 값."""
+    t = r.get("entity_type") if isinstance(r, dict) else None
+    if t not in entity_types():
+        return
+    key = r.get("lookup_key") or key_of(t, r.get("alias_text") or "")
+    if not key:
+        return
+    k = (t, key, r.get("context_key") or "")
+    if r.get("is_active") is False:
+        table.pop(k, None)
+        return
+    if r.get("standard_id") not in LABELS and r.get("standard_id") not in _ids(t):
+        return
+    table[k] = {"type": t, "key": key, "context": k[2], "decision": r["standard_id"], "source": "hr",
+                "confidence": 1.0, "raw": r.get("alias_text"), "from_be": True}
+
+
+def set_be_aliases(rows: list) -> None:
+    """표준 목록 갱신 때 받은 BE 별칭 전체로 바꾼다."""
+    os.makedirs(os.path.dirname(BE_ALIAS_PATH), exist_ok=True)
+    tmp = BE_ALIAS_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump([r for r in rows if isinstance(r, dict)], f, ensure_ascii=False)
+    os.replace(tmp, BE_ALIAS_PATH)
+    _table.cache_clear()
 
 
 def lookup(m: dict) -> dict | None:
