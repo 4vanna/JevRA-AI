@@ -46,12 +46,38 @@ def fetch(url: str | None = None) -> dict:
         raise StandardsError("FETCH_FAILED", f"표준 목록을 가져오지 못함: {e}") from e
 
 
+ERD_TABLES = {"certification_master": "certification", "member_skill_catalog": "member_skill"}   # BE ERD 표 이름 → AI 표 이름
+
+
+def from_erd(std: dict) -> dict:
+    """BE가 ERD 테이블·칸 이름 그대로 보낸 목록을 AI 이름으로 맞춘다 (AI 이름으로 온 목록은 그대로).
+    보유기술: skill_name → name, tech_category_id → category(분류 이름) / 프로젝트: contract_start_month·end_month → start_date·end_date"""
+    for erd, ai in ERD_TABLES.items():
+        if erd in std and ai not in std:
+            std[ai] = std.pop(erd)
+    category = {t["id"]: t.get("category") or t.get("name") for t in std.get("tech_category") or [] if isinstance(t, dict)}
+    for m in std.get("member_skill") or []:
+        if isinstance(m, dict):
+            if m.get("skill_name"):
+                m.setdefault("name", m["skill_name"])
+            if m.get("tech_category_id"):
+                m.setdefault("category", category.get(m["tech_category_id"]))
+    for p in std.get("project") or []:
+        if isinstance(p, dict):
+            p.setdefault("start_date", p.get("contract_start_month"))
+            p.setdefault("end_date", p.get("contract_end_month"))
+    return std
+
+
 def apply(data: dict) -> dict:
-    """{"version", "standard"} → 새 목록으로 바꾸고 {version, counts}. 지금 목록의 표가 하나라도 빠졌거나 비면 바꾸지 않는다."""
+    """{"version", "standard"} → 새 목록으로 바꾸고 {version, counts}. 지금 목록의 표가 하나라도 빠졌거나 비면 바꾸지 않는다.
+    standard.entity_alias(ERD 별칭 표)가 있으면 BE 별칭으로 AI 별칭을 맞춘다 (BE가 원본, alias.py)."""
     global VERSION
     std = data.get("standard") if isinstance(data, dict) else None
     if not isinstance(std, dict):
         raise StandardsError("INVALID", "standard 없음")
+    std = from_erd(std)
+    aliases = std.pop("entity_alias", None)
     need = [k for k, v in preprocess._standard().items() if isinstance(v, list) and v]
     missing = [k for k in need if not isinstance(std.get(k), list) or not std[k]]
     if missing:
@@ -66,9 +92,15 @@ def apply(data: dict) -> dict:
         json.dump(std, f, ensure_ascii=False)       # JSON은 YAML로도 읽힌다 (preprocess._standard가 그대로 읽음)
     os.replace(tmp, RUNTIME_PATH)
     preprocess.STANDARD_PATH = RUNTIME_PATH
+    if isinstance(aliases, list):
+        import alias                                 # normalize 경로가 sys.path에 있을 때만 (main·테스트)
+        alias.set_be_aliases(aliases)
     clear_caches()
     VERSION = str(data.get("version") or "unknown")
-    return {"version": VERSION, "counts": {k: len(v) for k, v in std.items() if isinstance(v, list)}}
+    counts = {k: len(v) for k, v in std.items() if isinstance(v, list)}
+    if isinstance(aliases, list):
+        counts["entity_alias"] = len(aliases)
+    return {"version": VERSION, "counts": counts}
 
 
 def clear_caches() -> None:

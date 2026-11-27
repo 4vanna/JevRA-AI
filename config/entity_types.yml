@@ -103,7 +103,7 @@ types:
   SKILL:
     candidates: skill
     candidate_fields: [name, kind]
-    match_fields: [name]
+    match_fields: [name, korean_names]   # korean_names: BE skill.korean_names (자바 → Java), 목록
     context: [project, clients, domains]
     attrs: [name]
     rules:
