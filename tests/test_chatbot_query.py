@@ -68,6 +68,7 @@ class SpanRuleTest(unittest.TestCase):
         self.assertEqual(Q.kinds_for("데이터 엔지니어", [("work", 0.9)], q)[0][0], "roleIds")
         self.assertEqual(Q.modified("아키텍트", "시스템 아키텍트 해본 사람"), "시스템 아키텍트")   # 꾸밈말 → 역할로 합침
         self.assertIsNone(Q.modified("개발자", "10년 차 이상 개발자"))
+        self.assertIsNone(Q.modified("개발자", "15년차 개발자 찾아줘"))                   # 수량 낱말은 꾸밈말이 아님
 
     def test_skill_before_job(self):
         """기술 + 직군 ("자바 개발자"): 낱말 라벨이 자바(기술)·개발자(일)로 나누면 개발자는 꾸밈말 없는 직무"""
@@ -172,6 +173,9 @@ class BuildQueryTest(unittest.TestCase):
         self.assertEqual(out["filters"], {"skillIds": ["S001"], "memberSkillIds": ["MS001"], "availability": {"from": "2027-05", "to": "2027-05"},
                                           "minCareerYears": 10, "careerScope": "total"})
         self.assertEqual((out["intent"], out["limit"]), ("available_staff", 10))
+        out, _ = respond("15년차 개발자 찾아줘", resolved=[R("개발자", "jobIds", ["J05"])])
+        self.assertEqual((out["filters"]["minCareerYears"], out["filters"]["jobIds"]), (15, ["J05"]))   # "N년차"도 N년 이상
+        self.assertNotIn("minCareerYears", respond("2015년 프로젝트 해본 사람", resolved=JAVA)[0]["filters"])
         out, _ = respond("가나 물류 구축 끝난 뒤 팀원 기술", resolved=[R("가나 물류 구축", "projectIds", ["P0001"])], intent="project_review")
         self.assertEqual(out["filters"], {"projectIds": ["P0001"], "projectStatus": "ended"})
 
@@ -220,7 +224,7 @@ class RespondTest(unittest.TestCase):
         out, _ = respond("자바 하는 사람?", branch="CLARIFY_PURPOSE", resolved=JAVA)
         self.assertEqual((out["type"], out["about"], out["question"]), ("clarify", "purpose", Q.CLARIFY["purpose"][0]))
         self.assertEqual(out["pending"], {"intent": None, "filters": {"skillIds": ["S001"], "memberSkillIds": ["MS001"]},
-                                          "target": {}, "clarify": "purpose", "clarifyCount": 1})
+                                          "target": {}, "limit": 20, "clarify": "purpose", "clarifyCount": 1})
         self.assertTrue(out["options"])
         pending = {**out["pending"], "clarifyCount": 2}
         self.assertEqual(respond("글쎄", branch="CLARIFY_PURPOSE", pending=pending)[0], {"type": "notice", "reason": "TOO_MANY_CLARIFY"})
@@ -257,6 +261,8 @@ class RespondTest(unittest.TestCase):
         with mock.patch.object(Q, "ask") as ask:
             got = Q.respond({"question": "2026년 12월 (다음 달)", "askedAt": ASKED, "pending": out["pending"], "option": out["options"][1]})
         ask.assert_not_called()
+        self.assertEqual(Q.respond({"question": "x", "askedAt": ASKED, "pending": {**out["pending"], "limit": 3},
+                                    "option": out["options"][1]})["limit"], 3)          # "3명"은 되묻기를 거쳐도 남음
         self.assertEqual((got["type"], got["intent"], got["filters"]["availability"], got["filters"]["skillIds"]),
                          ("query", "available_staff", {"from": "2026-12", "to": "2026-12"}, ["S001"]))
         with mock.patch.object(Q, "member_skill_ids", return_value={}):
