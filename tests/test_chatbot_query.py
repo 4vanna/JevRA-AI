@@ -125,6 +125,8 @@ class PickTest(unittest.TestCase):
         w = lambda t: P(**{f"{t}-work": 0.9})
         got = self.pick(q, [w("B"), w("I"), w("I"), w("B"), w("I"), w("I"), None])
         self.assertEqual(got, {"work": [("Cloud/Infra Engineering", 1.0), ("Middleware, Database Eng", 1.0)]})   # 표시어는 떼고, 이름 속 쉼표는 그대로
+        d = lambda t: P(**{f"{t}-domainIds": 0.9})
+        self.assertEqual(self.pick("금융 도메인 인력 기술 구성", [d("B"), d("I"), None, None, None]), {"domainIds": [("금융", 1.0)]})   # 종류 이름도 뗌
 
     def test_unsure_name(self):
         """낯선 이름: O가 1순위여도 O가 아닐 확률이 IN_NAME 이상이면 이름. 종류 확률이 KIND_MIN 이상이면 모두 후보"""

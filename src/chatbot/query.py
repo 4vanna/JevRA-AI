@@ -127,6 +127,7 @@ KIND_MIN = 0.2                     # 이름 조각의 종류 후보: 그 종류 
 CONFIDENT = 0.9                    # Jev가 고르지 않은 종류로 연결하거나, 사람 이름 조각을 다른 항목으로 볼 때의 확신 기준
 BARE_JOB = {"개발자": "J05", "아키텍트": "J03"}   # 꾸밈말 없이 직군만 쓴 말은 직무 (명세 규칙, 판정 없이 바로 확정)
 MARKERS = {"스킬셋": "skillsetIds", "직무": "jobIds"}
+TAIL_WORDS = (*MARKERS, "도메인", "고객사", "분야")   # 이름 조각 끝에 붙어도 이름이 아닌 말 ("금융 도메인" → 금융)
 # 연결 실패·대상 아님일 때 다시 시도할 종류 (헷갈리기 쉬운 순서)
 RETRY = {"jobIds": ["roleIds"], "roleIds": [], "skillsetIds": ["roleIds"],
          "skillIds": ["clientIds", "skillsetIds"], "clientIds": ["skillIds"], "domainIds": ["clientIds", "skillsetIds"],
@@ -391,7 +392,7 @@ def pick(q: str, ws: list[tuple[str, int, int]], answers: dict) -> dict[str, lis
         if not cur:
             return
         toks = strip_josa(q[cur[1]:cur[2]].rstrip(".")).split()
-        while toks and strip_josa(toks[-1]).startswith(tuple(MARKERS)):   # 표시어(직무·스킬셋)는 이름이 아니다
+        while toks and strip_josa(toks[-1]).startswith(TAIL_WORDS):       # 표시어(직무·스킬셋)·종류 이름(도메인 등)은 이름이 아니다
             toks = toks[:-1]
         for k, v in cur[3].items():
             if toks and v / cur[4] >= KIND_MIN:
