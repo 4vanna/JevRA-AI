@@ -18,6 +18,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE,
 from judge import JevError, _by_id  # noqa: E402
 from judge import call as jev_call  # noqa: E402
 from preprocess import _standard  # noqa: E402
+from query import member_skill_ids  # noqa: E402
 
 MAX_JUDGED = 30         # Jev로 판정하는 후보 수 (31번째부터 BE 순서 그대로 뒤에)
 MAX_PROJECTS = 8        # 후보 한 명당 글에 쓰는 프로젝트 수 (조건에 맞는 것 먼저, 그다음 최근)
@@ -172,6 +173,79 @@ def judge(req: dict, cands: list[dict]) -> dict[int, dict]:
 
 
 # ---------------------------------------------------------------------------
+# 추천 이유·미충족 조건 (규칙: 조건과 근거를 표준 ID로 비교)
+# ---------------------------------------------------------------------------
+
+# 근거 프로젝트에서 찾는 조건 (조건 칸 → 프로젝트 칸)
+IN_PROJECTS = {"skillIds": "skillIds", "roleIds": "roleIds", "clientIds": "clientIds", "projectIds": "projectId"}
+ANY_OF = ("domainIds",)     # 일반 표현이 여러 표준으로 풀린 칸 ("금융" → D07·D08): 하나만 맞아도 충족
+
+
+def _item(field: str, sid: str, **kw) -> dict:
+    return {"field": field, "standardId": sid, "name": name(sid), **kw}
+
+
+def match(c: dict, query: dict, asked_at: str) -> tuple[list[dict], list[dict]]:
+    """조건마다 근거에 있으면 reasons, 없으면 unmet. 근거 자료가 없어 모르면 unmet에 reason NO_DATA"""
+    f, t = query.get("filters") or {}, query.get("target") or {}
+    projects = evidence(c, query, asked_at)
+    reasons, unmet = [], []
+
+    def in_projects(key, sid):
+        return [p.get("projectId") for p in projects if sid == p.get(key) or sid in (p.get(key) or [])]
+
+    paired = set()          # 기술과 같은 이름의 보유기술 (기술 조건 하나로 셈, 둘 중 하나면 충족)
+    for field, key in IN_PROJECTS.items():
+        for sid in f.get(field) or []:
+            pids = in_projects(key, sid)
+            ms = []
+            if field == "skillIds":
+                same = member_skill_ids().get(sid, [])
+                paired.update(same)
+                ms = [m for m in same if m in (c.get("memberSkillIds") or [])]
+            extra = {k: v for k, v in (("projectIds", pids), ("memberSkillIds", ms)) if v}
+            (reasons if extra else unmet).append(_item(field, sid, **extra))
+    for field in ANY_OF:
+        hits = [(sid, in_projects(field, sid)) for sid in f.get(field) or []]
+        if any(pids for _, pids in hits):
+            reasons += [_item(field, sid, projectIds=pids) for sid, pids in hits if pids]
+        else:
+            unmet += [_item(field, sid) for sid, _ in hits]
+    own = {"memberSkillIds": c.get("memberSkillIds") or [], "skillsetIds": c.get("skillsetIds") or [], "jobIds": [c.get("jobId")]}
+    for field, have in own.items():
+        for sid in f.get(field) or []:
+            if field == "memberSkillIds" and sid in paired:
+                continue
+            (reasons if sid in have else unmet).append(_item(field, sid))
+
+    if similar := t.get("similarToProjectId"):
+        clients, domains = project_links()
+        tests = (("same", lambda p: p.get("projectId") == similar),                 # 같은 프로젝트 → 같은 고객사 → 같은 도메인
+                 ("client", lambda p: set(p["clientIds"]) & set(clients.get(similar, []))),
+                 ("domain", lambda p: set(p["domainIds"]) & set(domains.get(similar, []))))
+        for basis, hit in tests:
+            if pids := [p.get("projectId") for p in projects if hit(p)]:
+                reasons.append(_item("similarToProjectId", similar, projectIds=pids, basis=basis))
+                break
+        else:
+            unmet.append(_item("similarToProjectId", similar))
+
+    if need := f.get("minCareerYears"):
+        years = c.get("careerYears")
+        if years is None:
+            unmet.append({"field": "minCareerYears", "value": need, "reason": "NO_DATA"})
+        else:
+            (reasons if years >= need else unmet).append({"field": "minCareerYears", "value": years})
+    if a := f.get("availability"):
+        start = c.get("availableFrom")
+        if not start:
+            unmet.append({"field": "availability", "reason": "NO_DATA"})
+        else:
+            (reasons if start <= a["to"] else unmet).append({"field": "availability", "value": start})
+    return reasons, unmet
+
+
+# ---------------------------------------------------------------------------
 # 정렬
 # ---------------------------------------------------------------------------
 
@@ -196,12 +270,11 @@ def check(req: dict):
         raise ValueError("question 또는 askedAt 없음")
 
 
-def _row(c, probs: dict | None) -> dict:
+def _row(req: dict, c, probs: dict | None) -> dict:
     eid = c.get("employeeId") if isinstance(c, dict) else None
-    if probs is None:
-        return {"employeeId": eid, "fitScore": None, "fitLabel": None, "reasons": [], "unmet": []}
-    return {"employeeId": eid, "fitScore": fit_score(probs), "fitLabel": max(FIT, key=lambda k: probs.get(k, 0.0)),
-            "reasons": [], "unmet": []}
+    reasons, unmet = match(c, req["query"], req["askedAt"]) if _ok(c) else ([], [])
+    score = (fit_score(probs), max(FIT, key=lambda k: probs.get(k, 0.0))) if probs is not None else (None, None)
+    return {"employeeId": eid, "fitScore": score[0], "fitLabel": score[1], "reasons": reasons, "unmet": unmet}
 
 
 def rule_key(c: dict, f: dict) -> tuple:
@@ -217,18 +290,18 @@ def rank(req: dict) -> dict:
     cands = req["candidates"]
     ok = [i for i, c in enumerate(cands) if _ok(c)]
     judged, rest = ok[:MAX_JUDGED], [i for i in range(len(cands)) if i not in set(ok[:MAX_JUDGED])]
-    as_is = {"ranked": [_row(c, None) for c in cands], "method": "fallback"}
+    as_is = {"ranked": [_row(req, c, None) for c in cands], "method": "fallback"}
     if req["query"].get("intent") not in TARGET_INTENTS or not judged:
         return as_is
     if not has_competency(req["query"]):          # 투입 가능·경력만 있는 질문: Jev 없이 규칙 (판정 근거가 없어 호출만 늘어남)
         f = req["query"].get("filters") or {}
         order = sorted(ok, key=lambda i: rule_key(cands[i], f))                 # 안정 정렬: 같으면 BE 순서
-        return {"ranked": [_row(cands[i], None) for i in order] + [_row(cands[i], None) for i in range(len(cands)) if i not in set(ok)],
+        return {"ranked": [_row(req, cands[i], None) for i in order] + [_row(req, cands[i], None) for i in range(len(cands)) if i not in set(ok)],
                 "method": "rule"}
     try:
         probs = judge(req, [cands[i] for i in judged])
     except JevError:
         return as_is
     order = sorted(range(len(judged)), key=lambda k: -fit_score(probs[k]))      # 안정 정렬: 같으면 BE 순서
-    return {"ranked": [_row(cands[judged[k]], probs[k]) for k in order] + [_row(cands[i], None) for i in rest],
+    return {"ranked": [_row(req, cands[judged[k]], probs[k]) for k in order] + [_row(req, cands[i], None) for i in rest],
             "method": "jev"}

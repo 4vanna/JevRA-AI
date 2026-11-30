@@ -89,11 +89,26 @@ BE가 챗봇 `query`로 DB를 조회한 사람 목록을 보내면, AI가 질문
 | `roleIds` | 근거 프로젝트 `roleIds`에 있음 |
 | `jobIds` | `jobId`가 같음 |
 | `skillsetIds` | `skillsetIds`에 있음 |
-| `domainIds` · `clientIds` · `projectIds` | 근거 프로젝트의 도메인 · 고객사 · ID가 같음 |
-| `target.similarToProjectId` | 그 프로젝트를 했거나, 고객사나 도메인이 같은 프로젝트를 함 |
-| `minCareerYears` | `careerYears` 이상 |
+| `clientIds` · `projectIds` | 근거 프로젝트의 고객사 · ID가 같음 (SK이노베이션은 SK가 아님: 표준 ID로만 비교) |
+| `domainIds` | 근거 프로젝트의 도메인 중 **하나라도** 같음 (일반 표현이 여러 표준으로 풀림: "금융" → D07·D08) |
+| `target.similarToProjectId` | 그 프로젝트를 함 (`basis: same`) → 고객사가 같은 프로젝트 (`client`) → 도메인이 같은 프로젝트 (`domain`) 순으로 찾음 |
+| `minCareerYears` | `careerYears` 이상 (없으면 `NO_DATA`) |
 | `availability` | `availableFrom`이 `availability.to` 이하 (없으면 `NO_DATA`) |
 
-같은 기술의 `skillIds`와 `memberSkillIds`(챗봇이 같은 이름으로 함께 채움)는 둘 중 하나만 맞으면 충족으로 셉니다.
+같은 기술의 `skillIds`와 `memberSkillIds`(챗봇이 같은 이름으로 함께 채움)는 기술 조건 하나로 셉니다. 프로젝트에서 썼거나 보유기술에 있으면 충족입니다.
+
+**reasons · unmet 한 줄의 모양**
+
+```json
+{"field": "skillIds", "standardId": "S001", "name": "Java", "projectIds": ["P0001"], "memberSkillIds": ["MS132"]}
+{"field": "similarToProjectId", "standardId": "P0001", "name": "SK 개발자 통합 플랫폼 구축", "projectIds": ["P0107"], "basis": "client"}
+{"field": "clientIds", "standardId": "C01", "name": "SK"}
+{"field": "minCareerYears", "value": 9}
+{"field": "availability", "value": "2027-02"}
+{"field": "availability", "reason": "NO_DATA"}
+```
+
+- 표준 항목 조건: `standardId`와 `name`. reasons에는 근거(`projectIds` 근거 프로젝트, `memberSkillIds` 보유기술)도 들어 있습니다.
+- 경력·투입 가능: `value`에 후보의 값이 들어 있습니다. 자료가 없으면 `reason: NO_DATA`이고, 경력이면 `value`에 조건 값을 넣습니다.
 
 투입 비율(%)은 BE에 칸이 생기면 `availability`를 주별 비율로 바꿉니다 (지금은 시작 월만).

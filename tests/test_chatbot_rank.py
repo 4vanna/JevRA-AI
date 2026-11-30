@@ -125,5 +125,64 @@ class RankTest(unittest.TestCase):
                 rank.rank(req)
 
 
+class MatchTest(unittest.TestCase):
+    def match(self, c, filters, target=None):
+        return rank.match({"projects": [], **c}, {"filters": filters, "target": target or {}}, ASKED)
+
+    def test_skill_client_member_skill(self):
+        c = {"memberSkillIds": ["MS160"], "projects": [P("P0001", skills=["S001"]), P("P0100", skills=["S002"])]}
+        reasons, unmet = self.match(c, {"skillIds": ["S001", "S002", "S003"], "memberSkillIds": ["MS132", "MS160"], "clientIds": ["C01"]})
+        self.assertEqual(reasons, [
+            {"field": "skillIds", "standardId": "S001", "name": "Java", "projectIds": ["P0001"], "memberSkillIds": ["MS160"]},
+            {"field": "skillIds", "standardId": "S002", "name": rank.name("S002"), "projectIds": ["P0100"]},
+            {"field": "clientIds", "standardId": "C01", "name": "SK", "projectIds": ["P0001"]}])   # 같은 이름 보유기술은 기술 하나로
+        self.assertEqual([(u["field"], u["standardId"]) for u in unmet], [("skillIds", "S003")])
+
+    def test_sk_affiliate_is_unmet(self):
+        _, unmet = self.match({"projects": [P("P0100", skills=["S001"])]}, {"clientIds": ["C01"]})   # SK이노베이션(C05)은 SK(C01)가 아님
+        self.assertEqual(unmet, [{"field": "clientIds", "standardId": "C01", "name": "SK"}])
+
+    def test_domain_any_of(self):
+        dom = rank.project_links()[1]["P0001"][0]
+        reasons, unmet = self.match({"projects": [P("P0001")]}, {"domainIds": [dom, "D99"]})
+        self.assertEqual(([r["standardId"] for r in reasons], unmet), ([dom], []))        # 일반 표현은 하나만 맞아도
+        _, unmet = self.match({"projects": []}, {"domainIds": [dom, "D99"]})
+        self.assertEqual(len(unmet), 2)
+
+    def test_own_fields_and_period(self):
+        c = {"jobId": "J05", "skillsetIds": ["SS10"], "projects": [P("P0001", "2020-01", "2020-12", roles=["R05"])]}
+        reasons, unmet = self.match(c, {"jobIds": ["J05"], "skillsetIds": ["SS01"], "roleIds": ["R05"],
+                                        "period": {"from": "2024-01", "to": "2024-12"}})
+        self.assertEqual([r["field"] for r in reasons], ["jobIds"])
+        self.assertEqual([u["field"] for u in unmet], ["roleIds", "skillsetIds"])          # 기간 밖 프로젝트의 역할은 근거 아님
+
+    def test_similar(self):
+        clients, _ = rank.project_links()
+        sibling = next(p for p, cs in clients.items() if p != "P0001" and cs == clients["P0001"])
+        reasons, _ = self.match({"projects": [P(sibling)]}, {}, {"similarToProjectId": "P0001"})
+        self.assertEqual((reasons[0]["basis"], reasons[0]["projectIds"]), ("client", [sibling]))
+        reasons, _ = self.match({"projects": [P("P0001")]}, {}, {"similarToProjectId": "P0001"})
+        self.assertEqual(reasons[0]["basis"], "same")
+        _, unmet = self.match({"projects": []}, {}, {"similarToProjectId": "P0001"})
+        self.assertEqual(unmet[0]["field"], "similarToProjectId")
+
+    def test_career_availability(self):
+        f = {"minCareerYears": 5, "availability": {"from": "2027-03", "to": "2027-03"}}
+        self.assertEqual(self.match({"careerYears": 7, "availableFrom": "2027-03"}, f),
+                         ([{"field": "minCareerYears", "value": 7}, {"field": "availability", "value": "2027-03"}], []))
+        self.assertEqual(self.match({"careerYears": 3, "availableFrom": "2027-04"}, f)[1],
+                         [{"field": "minCareerYears", "value": 3}, {"field": "availability", "value": "2027-04"}])
+        self.assertEqual(self.match({}, f)[1], [{"field": "minCareerYears", "value": 5, "reason": "NO_DATA"},
+                                                {"field": "availability", "reason": "NO_DATA"}])
+
+    def test_filled_even_on_fallback(self):
+        req = {"question": "q", "askedAt": ASKED, "query": JAVA_SK,
+               "candidates": [{"employeeId": "A", "projects": [P("P0001", skills=["S001"])]}, {"employeeId": "B", "projects": []}]}
+        with mock.patch.object(rank, "jev_call", side_effect=rank.JevError("down")):
+            out = rank.rank(req)
+        self.assertEqual(out["method"], "fallback")
+        self.assertEqual([len(r["reasons"]) for r in out["ranked"]], [2, 0])                # 실패해도 규칙은 채움
+
+
 if __name__ == "__main__":
     unittest.main()
