@@ -284,6 +284,12 @@ def main():
     cost = usage["input_tokens"] / 1e6 * judge.model_config()["price_per_m_input"]   # ponytail: fallback 섞이면 default 단가로 근사
     print(f"\n토큰(캐시 제외 새 호출만): 입력 {usage['input_tokens']:,} / 출력 {usage['output_tokens']:,} → 약 ${cost:.4f}"
           f" (모델 판정 1건당 입력 {usage['input_tokens'] // max(1, n_model):,} 토큰)")
+    for name, secs in judge.LATENCY.items():         # 캐시 제외 새 호출만. 동시 요청 수(--workers)가 같아야 비교된다
+        s = sorted(secs)
+        print(f"응답 시간 {name} (--workers {args.workers}): 호출 {len(s):,}번, 평균 {sum(s) / len(s):.2f}초,"
+              f" p95 {s[int(0.95 * (len(s) - 1))]:.2f}초, 최대 {s[-1]:.2f}초")
+    for name, n in judge.REFUSALS.items():
+        print(f"거절(refusal) {name} (캐시 제외 새 호출만): {n:,}건 → HR 검토")
     print(f"결과: {out_path}")
 
 
