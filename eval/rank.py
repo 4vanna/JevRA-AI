@@ -118,7 +118,17 @@ def main():
     ap.add_argument("--set", default="dev")
     ap.add_argument("--summary", action="store_true", help="합계만 (검증용)")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--good-only", action="store_true", help="조건을 모두 충족한 사람끼리만: 경험이 많은 사람을 위로 올리는지")
+    ap.add_argument("--max-projects", type=int, help=f"후보 한 명당 근거 프로젝트 수 (기본 {rank.MAX_PROJECTS})")
     args = ap.parse_args()
+    if args.max_projects:
+        rank.MAX_PROJECTS = args.max_projects
+    sizes = []                                  # 요청 글자 수 (state + 질문들)
+    real_call = rank.jev_call
+    def sized_call(state, questions, **kw):
+        sizes.append(len(state) + len(json.dumps(questions, ensure_ascii=False)))
+        return real_call(state, questions, **kw)
+    rank.jev_call = sized_call
     summary = args.summary or args.set in ("val", "test")
     if args.set == "test":
         sys.exit("시험용은 이 스크립트로 보지 않는다")
@@ -130,6 +140,8 @@ def main():
     rng = random.Random(args.seed)
     scores = collections.defaultdict(list)
     agree, bins, used, skipped = collections.Counter(), collections.defaultdict(collections.Counter), 0, 0
+    if args.good_only:
+        return good_only(items, db, rng, summary, args.set, sizes)
     for x in items:
         q, asked = x["gold"]["query"], x["asked_at"]
         pool = [c for c in db if label(c, q, asked) != "POOR"]
@@ -165,6 +177,7 @@ def main():
                   f"{x['question'][:40]}")
 
     avg = lambda k: sum(scores[k]) / len(scores[k]) if scores[k] else float("nan")
+    print_sizes(sizes)
     print(f"\n== {args.set}: 질문 {used}개 (대상 목적·역량 조건 {len(items)}개 중, 등급이 다 같거나 후보 부족 {skipped}개 제외)")
     print(f"{'':6} {'상위10 GOOD':>11} {'nDCG@10':>8}")
     for name_, title in (("jev", "Jev"), ("rule", "규칙"), ("be", "BE순서")):
@@ -181,6 +194,45 @@ def main():
         for b in sorted(bins, reverse=True):
             n = sum(bins[b].values())
             print(f"{b:.1f}~{b + 0.2:.1f}    {n:>6}  {bins[b]['GOOD'] / n:>8.1%}  {bins[b]['POOR'] / n:>8.1%}")
+
+
+def print_sizes(sizes):
+    if sizes:
+        sizes = sorted(sizes)
+        print(f"요청 크기(글자): 중간 {sizes[len(sizes) // 2]:,} · 최대 {sizes[-1]:,}")
+
+
+def strength(c: dict, q: dict, asked: str) -> int:
+    """경험 많음: 조건의 근거가 된 프로젝트 수 (조건을 모두 충족한 사람끼리 비교할 때 정답)"""
+    reasons, _ = rank.match(c, q, asked)
+    return len({p for r in reasons for p in r.get("projectIds") or []})
+
+
+def good_only(items, db, rng, summary, set_name, sizes):
+    """조건을 모두 충족한 사람(GOOD)만 넣었을 때: 근거 프로젝트가 많은 사람을 위로 올리는지 (BE가 AND로 거른 경우)"""
+    res = collections.defaultdict(list)
+    for x in items:
+        q, asked = x["gold"]["query"], x["asked_at"]
+        good = [c for c in db if label(c, q, asked) == "GOOD"]
+        if len(good) < 5:
+            continue
+        cands = rng.sample(good, min(N, len(good)))
+        gain = {c["employeeId"]: strength(c, q, asked) for c in cands}
+        if len(set(gain.values())) == 1:
+            continue
+        out = rank.rank({"question": x["question"], "askedAt": asked, "query": q, "candidates": cands})
+        ideal = sorted(gain.values(), reverse=True)
+        dcg = lambda xs: sum(g / math.log2(i + 2) for i, g in enumerate(xs[:TOP]))
+        for name_, order in (("jev", [r["employeeId"] for r in out["ranked"]]), ("be", [c["employeeId"] for c in cands])):
+            res[name_].append(dcg([gain[e] for e in order]) / dcg(ideal))
+        res["n"].append(len(cands))
+        if not summary:
+            print(f"{x['id']} {q['intent']:<19} GOOD {len(cands):>2}명  근거 수 {min(gain.values())}~{max(gain.values())}  "
+                  f"nDCG jev {res['jev'][-1]:.2f} be {res['be'][-1]:.2f}  {x['question'][:40]}")
+    avg = lambda k: sum(res[k]) / len(res[k]) if res[k] else float("nan")
+    print(f"\n== {set_name} (모두 충족한 사람끼리): 질문 {len(res['jev'])}개, 평균 {avg('n'):.1f}명")
+    print(f"근거 프로젝트 수 기준 nDCG@10  Jev {avg('jev'):.3f} · BE순서 {avg('be'):.3f}")
+    print_sizes(sizes)
 
 
 if __name__ == "__main__":
