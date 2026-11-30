@@ -194,6 +194,8 @@ RETRY_HTTP = (429, 500, 502, 503, 504)     # 제한 초과·서버 오류만 재
 
 
 CALLS = collections.Counter()      # 호출 종류별 횟수 (캐시 포함, 평가 집계용)
+LATENCY = collections.defaultdict(list)    # 모델별 HTTP 호출 한 번의 응답 시간(초). 캐시는 빠진다 (평가 집계용)
+REFUSALS = collections.Counter()   # 모델별 거절(refusal) 답 수 (평가 집계용)
 
 
 def call(state: str, questions: dict, retries: int = 2, kind: str = "1차") -> dict:
@@ -228,14 +230,18 @@ def _post(name: str, payload: dict, retries: int) -> dict:
     cfg = model_config(name)
     key = api_key(name)
     auth = {"Authorization": f"Bearer {key}"} if cfg["auth"] == "bearer" else {cfg["auth"]: key}
+    if cfg.get("format") == "openai":
+        payload = _to_openai(payload, cfg["context_field"])
     req = urllib.request.Request(cfg["endpoint"], data=json.dumps(payload).encode(), method="POST",
                                  headers={**auth, "Content-Type": "application/json"})
     # 재시도 2번: 최악 timeout_s × 3 + 대기 3초 (Jev 10초면 약 33초). 측정: 호출 한 번 최대 0.45초 (2026-11-25)
     # ponytail: 지수 백오프 최대 약 3초. 분당 토큰 한도(Gemini 무료 등급) 429는 못 버틸 수 있음 → 막히면 대기·재시도 늘리기
     for attempt in range(retries + 1):
         try:
+            start = time.perf_counter()
             with urllib.request.urlopen(req, timeout=cfg["timeout_s"]) as r:
                 resp = json.loads(r.read())
+            LATENCY[name].append(time.perf_counter() - start)
             break
         except urllib.error.HTTPError as e:
             if e.code in RETRY_HTTP and attempt < retries:
@@ -250,7 +256,34 @@ def _post(name: str, payload: dict, retries: int) -> dict:
     u = resp.get("usage", {})
     if "total_input_tokens" in u:                                # Gemini Decision → Jev 키로 통일
         resp["usage"] = {"input_tokens": u["total_input_tokens"], "output_tokens": u.get("total_output_tokens", 0)}
+    if cfg.get("format") == "openai":
+        resp = _from_openai(name, resp)
     return resp
+
+
+def _to_openai(payload: dict, context_field: str) -> dict:
+    """Jev 요청 → OpenAI Decisions 요청. 질문 dict → name이 붙은 배열, 보기 criteria dict → choices 배열."""
+    return {"model": payload["model"], "input": payload[context_field], "questions": [
+        {"type": q["type"], "name": qid, "instructions": q["instructions"],
+         "choices": [{"value": v, **({"description": d} if d else {})} for v, d in q["criteria"].items()]}
+        for qid, q in payload["questions"].items()]}
+
+
+def _from_openai(name: str, resp: dict) -> dict:
+    """OpenAI Decisions 응답 → Jev 응답. 답·확률 배열 → dict, usage는 Jev 키 두 개만 (세부 칸이 dict라 합산이 안 된다).
+    거절(refusal)은 그 질문만 HR_REVIEW:UNDECIDABLE (확신도 0, refusal 표시). 같은 요청의 다른 답은 그대로."""
+    answers = {}
+    for a in resp["answers"]:
+        if a["type"] == "refusal":
+            REFUSALS[name] += 1
+            answers[a["name"]] = {"choice": "HR_REVIEW:UNDECIDABLE", "confidence": 0.0,
+                                  "probabilities": {"HR_REVIEW:UNDECIDABLE": 0.0}, "refusal": True}
+        else:
+            answers[a["name"]] = {"choice": a["choice"], "confidence": a["confidence"],
+                                  "probabilities": {p["value"]: p["probability"] for p in a["probabilities"]}}
+    u = resp.get("usage", {})
+    return {**resp, "answers": answers,
+            "usage": {"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0)}}
 
 
 def _result(m: dict, answer: dict, by: str, kind_answer: dict | None = None) -> dict:
@@ -262,6 +295,8 @@ def _result(m: dict, answer: dict, by: str, kind_answer: dict | None = None) -> 
     reason += ")"
     if kind_answer:
         reason = f"종류 {kind_answer['choice']} → " + reason
+    if answer.get("refusal"):
+        reason = "모델 거절 → HR 검토"
     return {"mention_id": m["mention_id"], "type": m["type"], "decision": answer["choice"], "by": by,
             "confidence": answer["confidence"], "probabilities": dict(probs), "reason": reason}
 

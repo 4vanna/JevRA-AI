@@ -163,5 +163,53 @@ class AliasTest(Base):
         self.assertEqual(results[0]["by"], "rule")
 
 
+class OpenAIDecisionTest(Base):
+    """format: openai — 요청·응답을 Jev 형식으로 바꾸고, 거절(refusal)은 그 질문만 HR 검토 (#107)"""
+    def setUp(self):
+        super().setUp()
+        for p in (mock.patch.dict(judge.models(), {"default": "openai_decision", "fallback": None}),
+                  mock.patch.object(judge, "LATENCY", judge.collections.defaultdict(list)),
+                  mock.patch.object(judge, "REFUSALS", judge.collections.Counter())):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def post(self, body):
+        def urlopen(req, timeout):
+            self.sent = json.loads(req.data)
+            return ok(body)
+        return mock.patch("urllib.request.urlopen", side_effect=urlopen)
+
+    def test_request_and_response_converted(self):
+        body = {"model": "gpt-6-luna", "answers": [
+            {"type": "choice", "name": "q0", "choice": "R01", "confidence": 0.9,
+             "probabilities": [{"value": "R01", "probability": 0.9}, {"value": "R02", "probability": 0.1}]}],
+            "usage": {"input_tokens": 80, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 0}}
+        with self.post(body):
+            resp = judge.call("문맥", {"q0": {"type": "choice", "instructions": "고른다",
+                                             "criteria": {"R01": "역할 1", "R02": ""}}})
+        self.assertEqual(self.sent["input"], "문맥")
+        self.assertEqual(self.sent["questions"], [{"type": "choice", "name": "q0", "instructions": "고른다",
+                                                   "choices": [{"value": "R01", "description": "역할 1"},
+                                                               {"value": "R02"}]}])
+        self.assertEqual(resp["answers"]["q0"]["probabilities"], {"R01": 0.9, "R02": 0.1})
+        self.assertEqual(resp["usage"], {"input_tokens": 80, "output_tokens": 0})
+        self.assertEqual(len(judge.LATENCY["openai_decision"]), 1)
+
+    def test_refusal_only_that_question_to_hr(self):
+        body = {"answers": [{"type": "refusal", "name": "q0"},
+                            {"type": "choice", "name": "q1", "choice": "R01", "confidence": 0.95,
+                             "probabilities": [{"value": "R01", "probability": 0.95}]}],
+                "usage": {"input_tokens": 50, "output_tokens": 0}}
+        with mock.patch.object(judge, "resolve", return_value=NO_RULE), self.post(body):
+            results, _ = judge.judge_row([mention(mid="V001:1:x:0"), mention(key="다른담당", mid="V001:1:x:1")],
+                                         use_alias=False)
+        by_id = {r["mention_id"]: r for r in results}
+        self.assertEqual(by_id["V001:1:x:0"]["decision"], "HR_REVIEW:UNDECIDABLE")
+        self.assertEqual(by_id["V001:1:x:0"]["confidence"], 0.0)
+        self.assertEqual(by_id["V001:1:x:0"]["reason"], "모델 거절 → HR 검토")
+        self.assertEqual(by_id["V001:1:x:1"]["decision"], "R01")
+        self.assertEqual(judge.REFUSALS["openai_decision"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

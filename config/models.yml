@@ -1,5 +1,6 @@
 # 누구에게 물을지 (모델별). 무엇을 물을지는 entity_types.yml (모든 모델 공통)
-# 요청 형식이 같은 결정 API만 넣는다 (choice 질문 → choice·probabilities·confidence)
+# 결정 API만 넣는다 (choice 질문 → choice·probabilities·confidence)
+# 요청 형식이 Jev와 다르면 format으로 표시하고 judge.py _post()에서 Jev 형식으로 바꿔 쓴다 (openai)
 default: jev
 fallback: gemini_decision     # default 호출 실패 시 교체 호출. 비우면 바로 HR 검토
 
@@ -29,4 +30,16 @@ models:
     context_field: input
     timeout_s: 60
     price_per_m_input: 0.10
+    thresholds: {auto: null, review: null}   # 확신도 보정이 Jev와 달라 따로 측정
+
+  openai_decision:
+    # 기본은 학습에 쓰지 않지만 남용 감시 로그로 최대 30일 보관 (ZDR은 OpenAI 승인 필요) → 비교는 가상 프로필로만 (#107)
+    endpoint: https://api.openai.com/v1/decisions
+    model: gpt-6-luna            # 지원 모델이 하나뿐이라 버전 고정 불가
+    api_key_env: OPENAI_API_KEY
+    auth: bearer
+    format: openai               # 질문·보기·답·확률이 배열, 질문별 거절(refusal) 답이 있음
+    context_field: input
+    timeout_s: 30                # 미측정
+    price_per_m_input: 0.10      # 달러, 입력 100만 토큰당 (출력 무료, 프롬프트 캐시 할인은 반영 안 함)
     thresholds: {auto: null, review: null}   # 확신도 보정이 Jev와 달라 따로 측정
