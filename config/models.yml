@@ -34,6 +34,7 @@ models:
 
   openai_decision:
     # 기본은 학습에 쓰지 않지만 남용 감시 로그로 최대 30일 보관 (ZDR은 OpenAI 승인 필요) → 비교는 가상 프로필로만 (#107)
+    # 비교용: default·fallback에 넣지 않고 eval에서만 쓴다 → python eval/judge.py --all --model openai_decision (.env에 OPENAI_API_KEY)
     endpoint: https://api.openai.com/v1/decisions
     model: gpt-6-luna            # 지원 모델이 하나뿐이라 버전 고정 불가
     api_key_env: OPENAI_API_KEY

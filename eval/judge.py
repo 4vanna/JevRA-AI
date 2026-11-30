@@ -11,6 +11,7 @@
     python eval/judge.py --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
     python eval/judge.py --target 300 --seed 5 --no-context --name nocontext   # 행 문맥(state) 빼기
     python eval/judge.py --target 100 --model gemini_decision                 # 다른 모델만으로
+    python eval/judge.py --all --model openai_decision --no-cache --name openai_all   # OpenAI Decisions와 비교 (#107, .env에 OPENAI_API_KEY)
     python eval/judge.py --target 100 --alias                                 # 별칭 재사용 켬 (기본은 끔: 외운 답 방지)
     python eval/judge.py --all --model jev --no-neighbors --name a   # #45 비교: 인접 행 빼기 (--no-t1: 기술 T1 질문 빼기)
     python eval/judge.py --target 1000 --seed 21 --model jev --version jev-preview --name preview   # 버전 비교
@@ -288,7 +289,7 @@ def main():
         s = sorted(secs)
         print(f"응답 시간 {name} (--workers {args.workers}): 호출 {len(s):,}번, 평균 {sum(s) / len(s):.2f}초,"
               f" p95 {s[int(0.95 * (len(s) - 1))]:.2f}초, 최대 {s[-1]:.2f}초")
-    for name, n in judge.REFUSALS.items():
+    for name, n in judge.REFUSALS.items():           # OpenAI 전용: 다른 모델은 거절 답이 없어 출력되지 않는다
         print(f"거절(refusal) {name} (캐시 제외 새 호출만): {n:,}건 → HR 검토")
     print(f"결과: {out_path}")
 
