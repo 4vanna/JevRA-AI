@@ -66,5 +66,49 @@ class QuestionTest(unittest.TestCase):
         self.assertEqual(call.call_args[0][1]["c0"]["criteria"], rank.FIT)
 
 
+def C(eid):
+    return {"employeeId": eid, "projects": []}
+
+
+def fake(*scores):
+    """후보 순번대로 GOOD 확률 (나머지는 PARTIAL)"""
+    return {"answers": {f"c{i}": {"choice": "GOOD", "probabilities": {"GOOD": g, "PARTIAL": 1 - g}} for i, g in enumerate(scores)}}
+
+
+class RankTest(unittest.TestCase):
+    def rank(self, cands, query=JAVA_SK, **patch):
+        with mock.patch.object(rank, "jev_call", **patch) as call:
+            return rank.rank({"question": "q", "askedAt": ASKED, "query": query, "candidates": cands}), call
+
+    def test_sort_and_ties(self):
+        out, _ = self.rank([C("A"), C("B"), C("C")], return_value=fake(0.2, 0.9, 0.2))
+        self.assertEqual(out["method"], "jev")
+        self.assertEqual([r["employeeId"] for r in out["ranked"]], ["B", "A", "C"])       # 같으면 BE 순서
+        self.assertEqual((out["ranked"][0]["fitScore"], out["ranked"][0]["fitLabel"]), (0.95, "GOOD"))
+        self.assertEqual(out["ranked"][1]["fitLabel"], "PARTIAL")                          # GOOD 0.2 < PARTIAL 0.8
+
+    def test_bad_and_over_limit(self):
+        cands = [{"name": "x"}, C("A"), {"employeeId": "B", "projects": "P1"}] + [C(f"E{i}") for i in range(rank.MAX_JUDGED)]
+        out, call = self.rank(cands, return_value=fake(*[0.5] * rank.MAX_JUDGED))
+        self.assertEqual(len(call.call_args[0][1]), rank.MAX_JUDGED)                       # Jev에는 30명만
+        ids = [r["employeeId"] for r in out["ranked"]]
+        self.assertEqual(len(ids), len(cands))                                             # 하나도 안 뺌
+        self.assertEqual(ids[rank.MAX_JUDGED:], [None, "B", f"E{rank.MAX_JUDGED - 1}"])    # 틀린 모양·31번째부터 BE 순서로 뒤에
+        self.assertIsNone(out["ranked"][-1]["fitScore"])
+
+    def test_fallback(self):
+        out, _ = self.rank([C("A"), C("B")], side_effect=rank.JevError("down"))
+        self.assertEqual((out["method"], [r["employeeId"] for r in out["ranked"]]), ("fallback", ["A", "B"]))
+        out, call = self.rank([C("A"), C("B")], query={**JAVA_SK, "intent": "skill_distribution"})
+        self.assertEqual(out["method"], "fallback")                                        # 대상 목적이 아니면 Jev 안 부름
+        call.assert_not_called()
+
+    def test_bad_request(self):
+        for req in ({"question": "q", "askedAt": ASKED, "query": JAVA_SK}, {"question": "q", "askedAt": ASKED, "query": None, "candidates": []},
+                    {"askedAt": ASKED, "query": JAVA_SK, "candidates": []}):
+            with self.assertRaises(ValueError):
+                rank.rank(req)
+
+
 if __name__ == "__main__":
     unittest.main()

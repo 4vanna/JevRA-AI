@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize")]
-from judge import _by_id  # noqa: E402
+from judge import JevError, _by_id  # noqa: E402
 from judge import call as jev_call  # noqa: E402
 from preprocess import _standard  # noqa: E402
 
@@ -169,3 +169,56 @@ def judge(req: dict, cands: list[dict]) -> dict[int, dict]:
     resp = jev_call(state_text(req), questions(req, cands), kind="랭킹")
     return {i: resp["answers"][f"c{i}"].get("probabilities") or {resp["answers"][f"c{i}"]["choice"]: 1.0}
             for i in range(len(cands))}
+
+
+# ---------------------------------------------------------------------------
+# 정렬
+# ---------------------------------------------------------------------------
+
+TARGET_INTENTS = ("employee_search", "available_staff", "short_term_support", "similar_experience")
+
+
+def fit_score(probs: dict) -> float:
+    return round(probs.get("GOOD", 0.0) + 0.5 * probs.get("PARTIAL", 0.0), 4)
+
+
+def _ok(c) -> bool:
+    """판정할 수 있는 후보 모양: employeeId 문자열, projects는 dict 목록"""
+    return (isinstance(c, dict) and isinstance(c.get("employeeId"), str) and c["employeeId"].strip() != ""
+            and isinstance(c.get("projects", []), list) and all(isinstance(p, dict) for p in c.get("projects") or []))
+
+
+def check(req: dict):
+    """요청 전체 모양이 틀리면 ValueError (서버가 400 INVALID_INPUT)"""
+    if not isinstance(req.get("query"), dict) or not isinstance(req.get("candidates"), list):
+        raise ValueError("query 또는 candidates 목록 없음")
+    if not isinstance(req.get("question"), str) or not isinstance(req.get("askedAt"), str):
+        raise ValueError("question 또는 askedAt 없음")
+
+
+def _row(c, probs: dict | None) -> dict:
+    eid = c.get("employeeId") if isinstance(c, dict) else None
+    if probs is None:
+        return {"employeeId": eid, "fitScore": None, "fitLabel": None, "reasons": [], "unmet": []}
+    return {"employeeId": eid, "fitScore": fit_score(probs), "fitLabel": max(FIT, key=lambda k: probs.get(k, 0.0)),
+            "reasons": [], "unmet": []}
+
+
+def rank(req: dict) -> dict:
+    """후보 목록 → {ranked, method}. 받은 후보는 하나도 빼지 않는다."""
+    check(req)
+    cands = req["candidates"]
+    ok = [i for i, c in enumerate(cands) if _ok(c)]
+    judged, rest = ok[:MAX_JUDGED], [i for i in range(len(cands)) if i not in set(ok[:MAX_JUDGED])]
+    as_is = {"ranked": [_row(c, None) for c in cands], "method": "fallback"}
+    if req["query"].get("intent") not in TARGET_INTENTS or not judged:
+        return as_is
+    if not has_competency(req["query"]):
+        return as_is            # 규칙 정렬은 4번에서
+    try:
+        probs = judge(req, [cands[i] for i in judged])
+    except JevError:
+        return as_is
+    order = sorted(range(len(judged)), key=lambda k: -fit_score(probs[k]))      # 안정 정렬: 같으면 BE 순서
+    return {"ranked": [_row(cands[judged[k]], probs[k]) for k in order] + [_row(cands[i], None) for i in rest],
+            "method": "jev"}
