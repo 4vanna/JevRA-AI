@@ -1,6 +1,7 @@
 # skala-pg / p3-4 배포용 AI 매니페스트.
 # image 의 __IMAGE__ 는 deploy workflow 가 ECR 이미지 주소(teams/p3-4/app:ai-<sha>)로 치환한다.
 # ECR 은 노드 IAM 권한으로 pull 하므로 imagePullSecrets 를 쓰지 않는다.
+# API 키(TYPESAFE_API_KEY, CHATBOT_LLM_*)는 포털에서 만든 Secret ai-secret 에서 읽는다. .env 는 이미지에 들어가지 않는다.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -20,6 +21,11 @@ spec:
       containers:
         - name: ai
           image: __IMAGE__
+          envFrom:
+            # optional: Secret 이 아직 없어도 Pod 는 뜬다. 이때 Jev 호출은 실패하고 TEMPORARY_ERROR 를 돌려준다.
+            - secretRef:
+                name: ai-secret
+                optional: true
           ports:
             - containerPort: 8000
           resources:
