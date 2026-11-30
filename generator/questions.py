@@ -36,7 +36,8 @@ SETS = {  # 이름: (개수, seed, 프로필 경로, 이름 seed)
     "dev": (150, 20261125, os.path.join(ROOT, "data", "generated", "*.md"), 11),
     # 시험용: 2026-11-26 세 번째 (예전 70개는 두 번 써서 폐기, 11-25 판은 한 번 써서 교체). 뼈대는 LLM이 새로 (예전 시험용 뼈대와도 다른 문장),
     # 개발용·개발용2·검증용 항목은 빼고 채움. 뼈대 검토는 챗봇 개발자가 아닌 사람이 (개발자가 시험용을 보지 않게)
-    "test": (150, 20261130, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 66),
+    # 2026-11-26 네 번째 (세 번째는 JEV-118 시작점 채점에 한 번 씀): seed·이름 seed 새로, 한글 기술명·목적이 바뀌는 이어지는 질문 추가
+    "test": (150, 20261201, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 77),
     # 검증용: 시험용을 두 번 쓴 뒤 방식 비교용 (JEV-105). 개발용 프로필·틀·비율, seed와 이름만 다름 → 고치는 데 쓰지 않고 합계만 본다
     "val": (150, 20261127, os.path.join(ROOT, "data", "generated", "*.md"), 33),
     # 개발용2: 고칠 때 보는 문장 모양을 늘린다. 뼈대는 검증용처럼 LLM이 새로 (검증용과 다른 문장), 검증용 항목은 빼고 채움
@@ -114,6 +115,11 @@ FOLLOW = [  # 이전 질문 조건에 하나를 더하는 질문
     ("그중에 {role} 해본 사람만", "role_history"),
 ]
 FOLLOW_BASE = [t for t in T[:23] if t[0] in ("PM_A_AVAILABLE", "LEAD_A_SUPPORT", "HR_B_TRAINING")]
+SWITCH = [  # 이어지는 질문인데 목적이 바뀜 (틀, 바뀐 시나리오, 조건 플래그). 정답 = 앞 조건 + 새 조건, intent는 바뀐 것 (시험용만)
+    ("그중에 {project}{랑} 비슷한 일 해본 사람으로 다시 봐줘", "PM_B_SIMILAR", {"similar": True}),
+    ("그 사람들 기술 분포는 어떻게 돼?", "HR_A_DIST", {}),
+]
+KO_SKILL = {"test": 0.3}            # 기술 빈칸을 한글 표기(자바스크립트, 리눅스 …)로 채우는 비율 (시험용만, 실제 사용자 표기)
 PENDING = [  # (되물은 질문, 되물은 것, 사용자 답, 시나리오, 분기, 조건 플래그)
     ("{skill} 잘하는 사람 있어?", "purpose", "{month} 신규 프로젝트 투입용이야", "PM_A_AVAILABLE", "INTERPRET", {"available": True}),
     ("{skill} 잘하는 사람 있어?", "purpose", "교육 대상 찾는 거야", "HR_B_TRAINING", "CLEAR", {}),
@@ -125,7 +131,7 @@ SLOT_SECTION = {"client": "client", "project": "project", "skill": "skill", "rol
                 "job": "job", "skillset": "skillset", "role_h": "role"}
 SLOT_KEY = {"role_h": "role_history"}       # 정답 조건 키가 슬롯 이름과 다른 것 (role_h = 해본 역할)
 MIX = {"dev": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},   # 시나리오 8개 × 12
-       "test": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},
+       "test": {"scenario": 96, "generic": 8, "pending": 10, "follow": 6, "switch": 6, "ambiguous": 12, "out": 12},
        "val": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},
        "dev2": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12}}
 # 자연어 질의 JSON 수정안 v2의 intent (시나리오 코드 → intent)
@@ -214,8 +220,8 @@ def next_month() -> dict:
 # ---------------------------------------------------------------------------
 
 class Filler:
-    def __init__(self, rng: Random, names: dict[str, str], exclude: set[str] = frozenset()):
-        self.rng = rng
+    def __init__(self, rng: Random, names: dict[str, str], exclude: set[str] = frozenset(), ko_skill: float = 0.0):
+        self.rng, self.ko_skill = rng, ko_skill
         self.std = _standard()
         rules = load_yaml("generator", "variant_rules.yml")
         seeds = load_yaml("generator", "variant_seeds.yml")
@@ -236,6 +242,8 @@ class Filler:
     def entity(self, slot: str) -> tuple[str, dict]:
         """표준 항목 하나 + 그 표기 (원문 표기 그대로이거나 변형). 정답이 ID가 아닌 변형은 쓰지 않는다."""
         sec = SLOT_SECTION[slot]
+        if sec == "skill" and self.ko_skill and self.rng.random() < self.ko_skill:
+            return self.ko_entity()
         rec = self.rng.choice(self.pool[sec])
         forms = [f for f in self.v.forms_for(sec, rec, (1, 4))
                  if f.gold == rec["id"] and not CHAT_SKIP_RULES & set(f.rules) and len(re.findall(r"\d+년", f.text)) <= 1
@@ -245,6 +253,15 @@ class Filler:
         form = self.rng.choice(forms) if forms else None
         text = nfc(form.text if form else rec["name"])
         return text, {"text": text, "type": sec, "ids": [rec["id"]], "rules": list(form.rules) if form else []}
+
+    def ko_entity(self) -> tuple[str, dict]:
+        """한글로 쓴 기술 이름 (자바스크립트 → JavaScript). 다른 세트에 안 나온 것 중에서, 없으면 전체에서."""
+        ko = lambda rec: [f for f in self.v.forms_for("skill", rec, (1, 4)) if f.gold == rec["id"] and re.search("[가-힣]", f.text)]
+        pool = [r for r in self.pool["skill"] if ko(r)] or [r for r in self.std["skill"] if ko(r)]
+        rec = self.rng.choice(pool)
+        form = self.rng.choice(ko(rec))
+        text = nfc(form.text)
+        return text, {"text": text, "type": "skill", "ids": [rec["id"]], "rules": list(form.rules) + ["KO"]}
 
     def only_project(self, text: str, pid: str) -> bool:
         """바꿔 쓴 프로젝트 이름의 낱말이 모두 들어 있는 표준 프로젝트가 정답 하나뿐인가.
@@ -439,6 +456,23 @@ def follow_q(f: Filler, base_tpl, follow_tpl) -> dict:
               history=history, cond=cond)
 
 
+def switch_q(f: Filler, base_tpl, switch_tpl) -> dict:
+    """이어지는 질문인데 목적이 바뀜 ("그 사람들 기술 분포는?"). 정답 = 앞 조건 + 새 조건, intent는 바뀐 시나리오."""
+    base = scenario_q(f, base_tpl)
+    text, scenario, flags = switch_tpl
+    q, linked, new = f.fill(text)
+    cond = json.loads(json.dumps(base["_cond"]))
+    for k, v in new.items():
+        cond[k] = cond.get(k, []) + v if isinstance(v, list) else v
+    cond.update(flags)
+    prev = base["gold"]["query"]
+    history = [{"role": "user", "text": base["template"]},
+               {"role": "assistant", "text": "조건에 맞는 사람을 찾았어요.",
+                "query": {"intent": prev["intent"], "filters": prev["filters"], "target": prev["target"]}}]
+    return _q(ROLE_OF[scenario], scenario, q, linked, _gold("CLEAR", scenario, cond, linked), ["switch"],
+              history=history, cond=cond)
+
+
 def _keep(q: str, linked: list[dict]) -> list[str]:
     """LLM이 바꾸면 안 되는 표기: 연결 표기 + 기간 표현."""
     keep = [x["text"] for x in linked]
@@ -454,7 +488,7 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
     names = make_names(ids, name_seed)
     rng = Random(seed)
     tp = templates(set_name)
-    f = Filler(rng, names, frozenset().union(*(set_ids(x) for x in EXCLUDE_FROM.get(set_name, ()))))
+    f = Filler(rng, names, frozenset().union(*(set_ids(x) for x in EXCLUDE_FROM.get(set_name, ()))), KO_SKILL.get(set_name, 0.0))
     mix = MIX[set_name]
     qs = []
     intents = list(dict.fromkeys(t[0] for t in tp["scenario"]))
@@ -474,6 +508,8 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
         qs.append(out_q(f, pool[(i // 2) % len(pool)], border))
     for i in range(mix["follow"]):
         qs.append(follow_q(f, tp["follow_base"][i % len(tp["follow_base"])], tp["follow"][i % len(tp["follow"])]))
+    for i in range(mix.get("switch", 0)):
+        qs.append(switch_q(f, tp["follow_base"][i % len(tp["follow_base"])], tp["switch"][i % len(tp["switch"])]))
     rng.shuffle(qs)
     prefix = {"dev": "QD", "test": "QT", "val": "QV", "dev2": "QE"}[set_name]
     for n, q in enumerate(qs, 1):
@@ -493,7 +529,7 @@ NEW_SETS = ("val", "dev2", "test")                 # LLM이 뼈대를 새로 쓰
 EXCLUDE_FROM = {"val": ("dev",), "dev2": ("val",), "test": ("dev", "dev2", "val")}
 EXCLUDE_MIN = 5                                    # 빼고 남는 항목이 이보다 적은 칸은 빼지 않는다
 SET_NOTE = {"val": "", "dev2": "\n(이번 묶음 이름: dev2. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)",
-            "test": "\n(이번 묶음 이름: test-3. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)"}
+            "test": "\n(이번은 네 번째 시험용 묶음이다. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다. 답의 키는 명세키 그대로)"}
 EXCLUDE_SECTIONS = ("client", "project", "skill", "role")   # 검증용에서 개발용 항목을 빼는 칸 (도메인·직무·스킬셋은 항목이 적어 그대로)
 VAL_SKIP = ("HR_B_TRAINING", "HR_B_HIRING")   # 검증용에서 뺀 시나리오 (교육·채용은 지금 범위 밖)
 VAL_PER_SPEC = 3                   # 명세마다 쓰는 문장 수 (LLM에는 VAL_ASK개를 받아 검사 통과한 것 중)
@@ -539,7 +575,8 @@ def _meaning(flags: dict, intent: str | None) -> list[str]:
 
 
 FIX_JOSA = [(r"\}(은|는)(?![가-힣])", "}{은}"), (r"\}(이|가)(?![가-힣])", "}{이}"), (r"\}(을|를)(?![가-힣])", "}{을}"),
-            (r"\}(으로|로)(?![가-힣])", "}{로}"), (r"\}(이랑|랑)(?![가-힣])", "}{랑}")]
+            (r"\}(으로|로)(?![가-힣])", "}{로}"), (r"\}(이랑|랑)(?![가-힣])", "}{랑}"),
+            (r"\}(과|와)(?=\s*비슷)", "}{랑}")]              # "{project}과 비슷한" → 받침 자리가 있는 {랑}
 
 
 def fix_josa(text: str) -> str:
@@ -607,13 +644,16 @@ def _ask_llm(task: str, specs: dict[str, str], n: int, note: str = "") -> dict[s
               + "\n\n명세:\n" + "\n".join(f"{k}: {v}" for k, v in specs.items())
               + '\n\n답은 JSON 객체 하나: {"명세키": ["문장1", ...], ...}')
     ans = llm_json(prompt) or {}
+    if not set(specs) & set(ans) and len(ans) == 1 and isinstance(next(iter(ans.values())), dict):
+        ans = next(iter(ans.values()))               # 답을 다른 키 하나로 감싸 온 경우 ({"test-4": {...}})
     return {k: [fix_josa(nfc(x.strip())) for x in ans.get(k, []) if isinstance(x, str)] for k in specs}
 
 
 def _texts(tp: dict) -> set[str]:
     """틀 묶음의 문장 전부 (같은 문장 거르기용)."""
     return ({t[3] for t in tp["scenario"]} | set(tp["generic"]) | {a for a, _ in tp["ambiguous"]} | set(tp["out"])
-            | set(tp["out_border"]) | {a for a, _ in tp["follow"]} | {p[2] for p in tp["pending"]})
+            | set(tp["out_border"]) | {a for a, _ in tp["follow"]} | {p[2] for p in tp["pending"]}
+            | {w[0] for w in tp.get("switch", [])})
 
 
 def make_templates(set_name: str) -> dict:
@@ -658,6 +698,16 @@ def make_templates(set_name: str) -> dict:
                    {k: f"더할 조건: {' '.join('{' + s + '}' for s in sl)}" for k, (key, sl) in fo.items()}, 2)
     out["follow"] = [[x, key] for k, (key, sl) in fo.items() for x in ans[k] if _ok(x, sl, {}, dev)]
 
+    sw = {f"w{i}": w for i, w in enumerate(SWITCH)}
+    ans = _ask("앞서 조건으로 사람을 찾은 뒤, 그 사람들을 두고 이번에는 다른 목적으로 묻는 짧은 이어지는 질문의 틀을 쓴다 "
+               "('그중에', '그 사람들', '여기서' 등으로 앞 결과를 가리킨다).",
+               {k: f"바뀐 목적: {SCENARIO_DESC[w[1]]}. 꼭 넣을 빈칸: {' '.join('{' + s + '}' for s in _slots(w[0])) or '없음'}"
+                   + "".join(f". {m}" for m in _meaning(w[2], w[1])) for k, w in sw.items()}, 6)
+    out["switch"] = []
+    for k, w in sw.items():                        # 바뀐 목적마다 4개까지 (분포는 분포·구성·인원을 뜻하는 말이 있어야)
+        out["switch"] += [[y, w[1], w[2]] for x in ans[k] if _ok(y := fit(x, _slots(w[0])), _slots(w[0]), w[2], dev, w[1])
+                          and (w[1] != "HR_A_DIST" or re.search(r"분포|구성|몇 명|인원", y))][:4]
+
     pe = {f"p{i}": p for i, p in enumerate(PENDING)}
     purpose = {"PM_A_AVAILABLE": "신규 프로젝트 투입용", "HR_B_TRAINING": "교육 대상을 찾는 것", "LEAD_A_SUPPORT": "단기 지원 보낼 사람",
                "PM_B_SIMILAR": "그 프로젝트와 비슷한 경험", "LEAD_C_GROWTH": "평균 대비 성장 정도 확인"}
@@ -682,7 +732,7 @@ def templates(set_name: str) -> dict:
     """세트별 질문 틀. 개발용·시험용은 코드의 틀, 검증용·개발용2는 <세트>_templates.yml (LLM이 새로 쓴 뼈대)."""
     if set_name not in NEW_SETS:
         return {"scenario": T, "generic": GENERIC_T, "pending": PENDING, "ambiguous": AMBIGUOUS, "out": OUT_OF_SCOPE,
-                "out_border": OUT_BORDER, "follow": FOLLOW, "follow_base": FOLLOW_BASE}
+                "out_border": OUT_BORDER, "follow": FOLLOW, "follow_base": FOLLOW_BASE, "switch": SWITCH}
     if not os.path.exists(_tpl_path(set_name)):
         raise SystemExit(f"{set_name} 뼈대가 없습니다: python generator/questions.py --make-templates {set_name}")
     v = load_yaml("generator", f"{set_name}_templates.yml")
@@ -691,7 +741,8 @@ def templates(set_name: str) -> dict:
     base = [tuple(x[:5]) for x, k in zip(v["scenario"], spec) if k in v["follow_base_specs"] and x[0] not in VAL_SKIP]
     return {"scenario": sc, "generic": v["generic"], "pending": [tuple(x) for x in v["pending"] if x[3] not in VAL_SKIP],
             "ambiguous": [tuple(x) for x in v["ambiguous"]], "out": v["out"], "out_border": v["out_border"],
-            "follow": [tuple(x) for x in v["follow"]], "follow_base": base}
+            "follow": [tuple(x) for x in v["follow"]], "follow_base": base,
+            "switch": [(x[0], x[1], x[2]) for x in v.get("switch", [])]}
 
 
 @functools.lru_cache(maxsize=None)
