@@ -1,6 +1,6 @@
 # 챗봇 질의 해석 (query / clarify / notice)
 
-사용자 질문을 BE가 검색할 수 있는 조건(`query`)으로 바꾸거나, 되묻기(`clarify`)·안내(`notice`)로 답합니다. **질의 해석·정규화는 Jev와 규칙**이 하고, LLM은 되물을 때 문장만 씁니다 (JEV-118). 답변 문장은 만들지 않습니다: BE가 `query`로 DB를 조회해 결과를 그대로 보여 줍니다.
+사용자 질문을 BE가 검색할 수 있는 조건(`query`)으로 바꾸거나, 되묻기(`clarify`)·안내(`notice`)로 답합니다. **질의 해석·정규화는 Jev와 규칙**이 하고, LLM은 되물을 때 문장만 씁니다 (JEV-118). 답변 문장은 만들지 않습니다: BE가 `query`로 DB를 조회해 결과를 보여 줍니다. 사람 목록이 2명 이상이면 BE가 [후보 랭킹](chatbot_rank.md)(`POST /api/v1/chat/rank`)을 불러 적합도 순서와 추천 이유·미충족 조건을 받습니다 (JEV-136).
 
 서버: `POST /api/v1/chat` ([main.py](../main.py)). 요청 `{conversationId, askedAt, question, history?, pending?, option?}`, 응답은 항상 200 (요청 JSON이 깨졌거나 `question`·`askedAt`이 없으면 400 `INVALID_INPUT`).
 
