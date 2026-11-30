@@ -2,7 +2,7 @@
 
 `develop` 반영 → Docker 이미지 빌드 → 컨테이너 `/health` 검사 → Harbor 업로드 → Infra의 AI 이미지 태그 갱신 → Argo CD 동기화 순서로 진행한다.
 
-배포 대상은 Dockerfile이 실행하는 `main.py`의 FastAPI 서버다 (`src`·`config` 포함). 열린 주소: `GET /health`(배포 검사, `{"status": "ok"}` 고정), `GET /api/v1/health`, `POST /api/v1/normalize`, `POST /api/v1/normalize/hr-decisions`, `POST /api/v1/chat`. 형식은 정규화·챗봇 API 명세.
+배포 대상은 Dockerfile이 실행하는 `main.py`의 FastAPI 서버다 (`src`·`config` 포함). 열린 주소: `GET /health`(배포 검사, `{"status": "ok"}` 고정), `GET /api/v1/health`, `POST /api/v1/normalize`, `POST /api/v1/normalize/hr-decisions`, `POST /api/v1/standards/refresh`, `POST /api/v1/chat`, `POST /api/v1/chat/rank`. 형식은 정규화·챗봇 API 명세.
 
 컨테이너 환경 변수 (쿠버네티스 Secret, 이미지·저장소에 넣지 않음): `TYPESAFE_API_KEY`(Jev), `CHATBOT_LLM_API_KEY`·`CHATBOT_LLM_MODEL`·`CHATBOT_LLM_URL`(챗봇 되묻는 문장, 없으면 정해 둔 문구), `GEMINI_API_KEY`(대체 판정 모델, 없으면 Jev 실패 시 바로 HR 검토).
 

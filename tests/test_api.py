@@ -96,6 +96,18 @@ class ApiTest(unittest.TestCase):
             r = client.post("/api/v1/chat", json={"askedAt": "2026-11-26", "question": "자바"})
         self.assertEqual((r.status_code, r.json()["reason"]), (200, "TEMPORARY_ERROR"))   # 응답은 항상 200
 
+    def test_chat_rank(self):
+        req = {"question": "자바", "askedAt": "2026-11-30", "query": {"intent": "employee_search", "filters": {"skillIds": ["S001"]}},
+               "candidates": [{"employeeId": "A", "projects": []}, {"employeeId": "B", "projects": [{"projectId": "P0001", "skillIds": ["S001"]}]}]}
+        with mock.patch.object(main.rank, "jev_call", side_effect=fake_call):           # 가짜 Jev: 모두 GOOD 0.95 → 같으면 BE 순서
+            r = client.post("/api/v1/chat/rank", json=req)
+        self.assertEqual((r.status_code, r.json()["method"], [x["employeeId"] for x in r.json()["ranked"]]), (200, "jev", ["A", "B"]))
+        self.assertEqual(r.json()["ranked"][1]["reasons"][0]["projectIds"], ["P0001"])
+        self.assertEqual(client.post("/api/v1/chat/rank", json={"question": "자바"}).status_code, 400)
+        with mock.patch.object(main.rank, "rank", side_effect=RuntimeError("bug")):
+            r = client.post("/api/v1/chat/rank", json=req)
+        self.assertEqual((r.status_code, r.json()["method"], [x["employeeId"] for x in r.json()["ranked"]]), (200, "fallback", ["A", "B"]))
+
 
 class StandardsTest(unittest.TestCase):
     """표준 갱신: BE에서 전체 목록을 가져와 바꾼다 (가져오기는 가짜)"""

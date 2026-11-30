@@ -1,9 +1,7 @@
 # JevRA AI
 
-프로필 데이터 전처리와 AI API 서버를 관리하는 저장소입니다.
-
-현재 API 서버는 상태 확인용 `/health`를 제공하며,
-전처리 기능과 API 서버의 연결은 이후 작업에서 진행합니다.
+프로필 정규화(파싱 → 전처리 → 표준 ID 판정)와 챗봇(질의 해석 → 후보 랭킹)을 맡는 AI API 서버 저장소입니다.
+판정·해석·랭킹은 Jev(TypeSafe AI)와 규칙이 하고, LLM은 챗봇이 되묻는 문장에만 씁니다.
 
 ## 실행 환경
 
@@ -70,15 +68,36 @@ python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만�
 - 판정 순서: HR 별칭 → 호출 전 규칙 → 모델 별칭 → Jev. 별칭은 `out/alias/aliases.jsonl`에 쌓입니다 (모델 판정은 그 모델의 자동 확정 기준값 `thresholds.auto` 이상만). `eval/judge.py`는 외운 답을 막으려고 기본으로 별칭을 끄며, `--alias`로 켭니다.
 - Gemini 무료 등급 키는 보낸 내용이 Google 학습에 쓰이므로 가상 프로필에만 씁니다. 실제 구성원 프로필은 유료 등급 키로만 보냅니다.
 
+## 챗봇 평가
+
+```bash
+python eval/compare.py                  # 질의 해석: 개발용·개발용2·검증용 요약 (검증용은 합계만)
+python eval/questions.py --set dev2     # 질의 해석 한 세트 자세히
+python eval/rank.py --set dev           # 후보 랭킹: 가상 프로필 가짜 DB, 규칙 정답 등급 대조
+python eval/rank.py --set dev --good-only   # 조건을 모두 충족한 사람끼리의 순서
+```
+
+- 질문 세트(`data/questions/`)와 기준은 [docs/question_set.md](docs/question_set.md). 고칠 때는 개발용·개발용2만 보고, 검증용은 합계만 봅니다. 시험용은 쓰지 않습니다.
+
 ## API 서버 실행
 
 ```bash
+set -a && . ./.env && set +a            # Jev 키 등 (값은 .env.example 참고)
 python -m uvicorn main:app --host 0.0.0.0 --port 8000
-curl http://localhost:8000/health   # {"status":"ok"}
+curl http://localhost:8000/health       # {"status":"ok"}
 ```
 
-현재 `/health`는 HTTP 서버 응답 여부만 확인합니다.
-모델 실행, DB 연결, 외부 LLM API 호출 상태는 검사하지 않습니다.
+| 주소 | 하는 일 | 형식 |
+|---|---|---|
+| `GET /health` | 배포 검사용 (응답 고정, 모델·DB 상태는 보지 않음) | - |
+| `GET /api/v1/health` | 서버 상태 + 판정 모델 버전 + 표준 목록 버전 | - |
+| `POST /api/v1/standards/refresh` | BE에서 표준 목록·별칭을 다시 가져옴 (`BE_STANDARDS_URL`) | `src/standards.py` |
+| `POST /api/v1/normalize` | 프로필 1건 정규화 (MD 원문 또는 폼) | [docs/normalize_output.md](docs/normalize_output.md) |
+| `POST /api/v1/normalize/hr-decisions` | HR 확정 결과 → 별칭 저장, BE `entity_alias` 행 반환 | [docs/normalize_output.md](docs/normalize_output.md) |
+| `POST /api/v1/chat` | 질문 → 검색 조건(query) / 되묻기(clarify) / 안내(notice) | [docs/chatbot_query.md](docs/chatbot_query.md) |
+| `POST /api/v1/chat/rank` | BE가 조회한 사람 목록 → 적합도 순 + 추천 이유·미충족 조건 | [docs/chatbot_rank.md](docs/chatbot_rank.md) |
+
+필드 이름은 camelCase입니다. 배포(이미지 빌드·자동 배포)는 [docs/deployment.md](docs/deployment.md)에 있습니다.
 
 ## Docker 실행
 
@@ -92,8 +111,7 @@ curl http://localhost:8001/health   # {"status":"ok"}
 - 로그: `docker logs jevra-ai-local`
 - 중지·재시작: `docker stop jevra-ai-local` / `docker start jevra-ai-local`
 
-현재 Docker 이미지는 기본 API 서버만 실행합니다.
-전처리 코드와 관련 파일은 이후 연동 시 이미지에 추가합니다.
+이미지에는 `main.py`, `src/`, `config/`가 들어갑니다. 키는 `docker run --env-file .env`로 넘깁니다.
 
 ## 폴더 구조
 
@@ -104,12 +122,18 @@ JevRA-AI/
 ├─ requirements.txt           # Python 의존성
 ├─ .env.example               # API 키 이름만 (값은 비움)
 ├─ .gitignore
-├─ main.py                    # FastAPI 서버, 상태 확인 API
+├─ main.py                    # FastAPI 서버 (정규화·HR 확정·표준 갱신·챗봇·랭킹 API)
 ├─ Dockerfile                 # API 서버 이미지 빌드·실행 설정
 ├─ .dockerignore              # Docker 빌드 제외 파일
+├─ k8s/ai.yaml                # 쿠버네티스 배포 설정
 ├─ docs/
 │  ├─ normalization_policy.md # 정규화 기준
-│  └─ normalize_output.md     # 정규화 결과 형식 (BE 공유용)
+│  ├─ preprocess_output.md    # 전처리 결과 형식
+│  ├─ normalize_output.md     # 정규화 결과 형식 (BE 공유용)
+│  ├─ chatbot_query.md        # 챗봇 질의 해석 명세 (BE 공유용)
+│  ├─ chatbot_rank.md         # 챗봇 후보 랭킹 명세 (BE 공유용)
+│  ├─ question_set.md         # 챗봇 질문 세트 만드는 법
+│  └─ deployment.md           # 이미지 빌드·자동 배포
 ├─ config/                    # 시스템이 읽는 것
 │  ├─ standard.yml            # 표준 목록
 │  ├─ entity_types.yml        # Jev 판정 설정: 무엇을 물을지 (유형별 후보·문맥·기준)
@@ -118,32 +142,44 @@ JevRA-AI/
 │  ├─ variant_rules.yml       # 표기 변형 규칙
 │  ├─ variant_seeds.yml       # 규칙으로 못 만드는 표기 변형 seed
 │  ├─ 생성기준.md              # 생성기 작성 기준
-│  └─ generate.py             # 가상 프로필·정답지 생성 스크립트
+│  ├─ generate.py             # 가상 프로필·정답지 생성 스크립트
+│  ├─ questions.py            # 챗봇 질문 세트 생성
+│  └─ *_templates.yml         # 질문 세트별 문장 뼈대
 ├─ src/                       # 시스템 코드
 │  ├─ pipeline.py             # 전체 흐름 (LangGraph): 파싱 → 전처리 → 판정 → 재질의 → 출력
+│  ├─ standards.py            # 표준 목록·별칭을 BE에서 가져와 바꿈
 │  ├─ preprocess/
 │  │  ├─ parser.py            # P1 파싱: 프로필 Markdown → 표 행
 │  │  ├─ preprocess.py        # P2·P3 전처리: 정리값·비교용 키·mention
 │  │  └─ run.py               # 실행 진입점
-│  └─ normalize/
-│     ├─ candidates.py        # Jev 호출 전 규칙·후보 찾기
-│     ├─ judge.py             # Jev 판정 호출 (행 단위 요청, 기술은 종류 → 기술 2단계)
-│     ├─ alias.py             # 별칭: 이전 판정 재사용 (HR 판정 우선)
-│     └─ decide.py            # 판정 후 분기 (자동 반영·재질의·HR) + 결과 형식
+│  ├─ normalize/
+│  │  ├─ candidates.py        # Jev 호출 전 규칙·후보 찾기
+│  │  ├─ judge.py             # Jev 판정 호출 (행 단위 요청, 기술은 종류 → 기술 2단계)
+│  │  ├─ alias.py             # 별칭: 이전 판정 재사용 (HR 판정 우선, BE entity_alias 반영)
+│  │  └─ decide.py            # 판정 후 분기 (자동 반영·재질의·HR) + 결과 형식
+│  └─ chatbot/
+│     ├─ query.py             # 질문 → query / clarify / notice (Jev·규칙)
+│     ├─ rank.py              # 후보 랭킹 (Jev ④) + 추천 이유·미충족 조건 (규칙)
+│     └─ llm.py               # 되묻는 문장만 쓰는 LLM 호출
 ├─ eval/                      # 정답지 대조 평가 (시스템은 안 읽음)
 │  ├─ candidates.py           # 규칙 정확도·후보 적중률
 │  ├─ judge.py                # Jev 판정 평가 (기준값별 자동화율·위험 오류)
-│  └─ pipeline.py             # 통과 테스트 (전체 흐름 + 정답지 대조)
-├─ tests/                     # 단위 테스트 (Jev 클라이언트, 분기, 파이프라인)
+│  ├─ pipeline.py             # 통과 테스트 (전체 흐름 + 정답지 대조)
+│  ├─ questions.py            # 챗봇 질의 해석 평가 (세트 하나)
+│  ├─ compare.py              # 챗봇 질의 해석 세트별 요약
+│  └─ rank.py                 # 챗봇 후보 랭킹 평가
+├─ tests/                     # 단위 테스트 (네트워크 없이: Jev·LLM은 가짜)
 └─ data/
    ├─ generated/              # 가상 프로필 V001.md ~ V200.md
-   └─ gold/                   # 정답지 gold_normalize.jsonl
+   ├─ gold/                   # 정답지 gold_normalize.jsonl
+   ├─ questions/              # 챗봇 질문 세트 (개발용·개발용2·검증용·시험용)
+   └─ test/                   # 정규화 시험용 프로필·정답지 (최종 평가 1회용)
 ```
 
 ## 주의 사항
 
 - API 키는 `.env`에서 관리하고 저장소에 올리지 않습니다. 변수 이름은 `.env.example`에 작성합니다.
-- 현재 기본 API 서버 실행에는 별도 환경변수가 필요하지 않습니다.
+- `/health`만 확인할 때는 환경 변수가 없어도 됩니다. 정규화·챗봇은 `TYPESAFE_API_KEY`, 표준 갱신은 `BE_STANDARDS_URL`(필요하면 `BE_STANDARDS_TOKEN`), 되묻는 문장은 `CHATBOT_LLM_*`(없으면 정해 둔 문구)가 필요합니다.
 - `.venv/`와 `__pycache__/`는 저장소에 올리지 않습니다.
 - 샘플 프로필(P01~P10)은 저장소에 올리지 않습니다.
-- 정답지(`data/gold/`)는 평가에만 사용합니다.
+- 정답지(`data/gold/`)와 질문 세트(`data/questions/`)는 평가에만 사용합니다. 프롬프트에 평가 문장을 넣지 않습니다.
