@@ -121,7 +121,7 @@ class RankTest(unittest.TestCase):
     def test_bad_request(self):
         for req in ({"question": "q", "askedAt": ASKED, "query": JAVA_SK}, {"question": "q", "askedAt": ASKED, "query": None, "candidates": []},
                     {"askedAt": ASKED, "query": JAVA_SK, "candidates": []}):
-            with self.assertRaises(ValueError):
+            with self.assertRaises(rank.BadRequest):
                 rank.rank(req)
 
 

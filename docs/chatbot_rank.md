@@ -2,7 +2,7 @@
 
 BE가 챗봇 `query`로 DB를 조회한 사람 목록을 보내면, AI가 질문 조건에 얼마나 맞는지 판정해 순서를 다시 정하고 후보마다 추천 이유와 미충족 조건을 붙입니다. AI는 DB를 직접 조회하지 않습니다. 이유·미충족 조건은 규칙으로 만들고 LLM은 쓰지 않습니다.
 
-서버: `POST /api/v1/chat/rank` ([main.py](../main.py)), 코드 `src/chatbot/rank.py`. 응답은 항상 200 (요청 모양이 틀리면 400 `INVALID_INPUT`).
+서버: `POST /api/v1/chat/rank` ([main.py](../main.py)), 코드 `src/chatbot/rank.py`. 응답은 항상 200 (요청 모양이 틀리면 400 `INVALID_INPUT`). AI 서버에서 예상 못한 오류가 나도 BE 순서 그대로 돌려줍니다 (`method: fallback`). 요청·응답 칸 이름은 camelCase입니다.
 
 ## 언제 부르나 (BE가 판단)
 

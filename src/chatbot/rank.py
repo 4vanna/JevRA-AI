@@ -262,12 +262,15 @@ def _ok(c) -> bool:
             and isinstance(c.get("projects", []), list) and all(isinstance(p, dict) for p in c.get("projects") or []))
 
 
+class BadRequest(ValueError):
+    """요청 전체 모양이 틀림 (서버가 400 INVALID_INPUT)"""
+
+
 def check(req: dict):
-    """요청 전체 모양이 틀리면 ValueError (서버가 400 INVALID_INPUT)"""
     if not isinstance(req.get("query"), dict) or not isinstance(req.get("candidates"), list):
-        raise ValueError("query 또는 candidates 목록 없음")
+        raise BadRequest("query 또는 candidates 목록 없음")
     if not isinstance(req.get("question"), str) or not isinstance(req.get("askedAt"), str):
-        raise ValueError("question 또는 askedAt 없음")
+        raise BadRequest("question 또는 askedAt 없음")
 
 
 def _row(req: dict, c, probs: dict | None) -> dict:
