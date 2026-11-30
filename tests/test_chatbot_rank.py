@@ -103,6 +103,21 @@ class RankTest(unittest.TestCase):
         self.assertEqual(out["method"], "fallback")                                        # 대상 목적이 아니면 Jev 안 부름
         call.assert_not_called()
 
+    def test_rule_without_competency(self):
+        q = {"intent": "available_staff", "filters": {"availability": {"from": "2027-03", "to": "2027-03"}, "minCareerYears": 5}}
+        cands = [{"employeeId": "late", "availableFrom": "2027-05", "careerYears": 10, "projects": []},     # 투입 못 함
+                 {"employeeId": "nodate", "careerYears": 20, "projects": []},                              # 시점 모름
+                 {"employeeId": "junior", "availableFrom": "2027-01", "careerYears": 3, "projects": []},    # 경력 부족
+                 {"employeeId": "b", "availableFrom": "2027-02", "careerYears": 6, "projects": []},
+                 {"employeeId": "a", "availableFrom": "2027-02", "careerYears": 8, "projects": []},
+                 {"employeeId": "c", "availableFrom": "2026-12", "careerYears": 5, "projects": []},
+                 {"name": "bad"}]
+        out, call = self.rank(cands, query=q)
+        call.assert_not_called()
+        self.assertEqual(out["method"], "rule")
+        self.assertEqual([r["employeeId"] for r in out["ranked"]], ["c", "a", "b", "junior", "late", "nodate", None])
+        self.assertIsNone(out["ranked"][0]["fitScore"])
+
     def test_bad_request(self):
         for req in ({"question": "q", "askedAt": ASKED, "query": JAVA_SK}, {"question": "q", "askedAt": ASKED, "query": None, "candidates": []},
                     {"askedAt": ASKED, "query": JAVA_SK, "candidates": []}):

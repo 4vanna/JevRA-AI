@@ -204,6 +204,13 @@ def _row(c, probs: dict | None) -> dict:
             "reasons": [], "unmet": []}
 
 
+def rule_key(c: dict, f: dict) -> tuple:
+    """규칙 정렬: 못 맞춘 조건(투입 가능·경력) 적은 순 → 투입 가능 시작이 이른 순 (없으면 뒤) → 경력 많은 순"""
+    a, years, start = f.get("availability"), c.get("careerYears"), c.get("availableFrom")
+    miss = (bool(a) and not (start and start <= a["to"])) + (bool(f.get("minCareerYears")) and not (years is not None and years >= f["minCareerYears"]))
+    return miss, start or "9999-99", -(years or 0)
+
+
 def rank(req: dict) -> dict:
     """후보 목록 → {ranked, method}. 받은 후보는 하나도 빼지 않는다."""
     check(req)
@@ -213,8 +220,11 @@ def rank(req: dict) -> dict:
     as_is = {"ranked": [_row(c, None) for c in cands], "method": "fallback"}
     if req["query"].get("intent") not in TARGET_INTENTS or not judged:
         return as_is
-    if not has_competency(req["query"]):
-        return as_is            # 규칙 정렬은 4번에서
+    if not has_competency(req["query"]):          # 투입 가능·경력만 있는 질문: Jev 없이 규칙 (판정 근거가 없어 호출만 늘어남)
+        f = req["query"].get("filters") or {}
+        order = sorted(ok, key=lambda i: rule_key(cands[i], f))                 # 안정 정렬: 같으면 BE 순서
+        return {"ranked": [_row(cands[i], None) for i in order] + [_row(cands[i], None) for i in range(len(cands)) if i not in set(ok)],
+                "method": "rule"}
     try:
         probs = judge(req, [cands[i] for i in judged])
     except JevError:
