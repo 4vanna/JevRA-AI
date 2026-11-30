@@ -1,0 +1,171 @@
+"""챗봇 후보 랭킹 (Jev ④): BE가 조회한 사람 목록 → 질문 조건에 맞는 순서 (JEV-136)
+
+    근거 거르기     수행 시기(period)·끝난 프로젝트(projectStatus)에 맞는 프로젝트만 근거로 본다
+    Jev 요청 1번    글(state) = 질문 + 조건을 표준 이름으로 / 후보마다 질문 1개: 근거를 표준 이름으로 풀어 쓰고 GOOD·PARTIAL·POOR
+    적합도          P(GOOD) + 0.5 × P(PARTIAL), 높은 순 (같으면 BE 순서)
+
+요청·응답 형식: docs/chatbot_rank.md
+"""
+from __future__ import annotations
+
+import collections
+import functools
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize")]
+from judge import _by_id  # noqa: E402
+from judge import call as jev_call  # noqa: E402
+from preprocess import _standard  # noqa: E402
+
+MAX_JUDGED = 30         # Jev로 판정하는 후보 수 (31번째부터 BE 순서 그대로 뒤에)
+MAX_PROJECTS = 8        # 후보 한 명당 글에 쓰는 프로젝트 수 (조건에 맞는 것 먼저, 그다음 최근)
+                        # ponytail: 요청 크기 상한용 (30명 × 8개). 근거가 잘려 판정이 흔들리면 늘리기
+MAX_LIST = 5            # 조건과 상관없는 기술·보유기술은 이만큼만 이름으로, 나머지는 "외 N개"
+
+# 역량 조건: 하나라도 있으면 Jev로 판정, 없으면 규칙 정렬 (투입 가능·경력만 있는 질문)
+COMPETENCY = {"skillIds": "기술", "memberSkillIds": "보유기술", "roleIds": "역할", "jobIds": "직무", "skillsetIds": "스킬셋",
+              "domainIds": "도메인", "clientIds": "고객사", "projectIds": "프로젝트"}
+
+FIT = {"GOOD": "질문의 조건을 모두 충족하고, 그 경험을 프로젝트에서 직접 했다",
+       "PARTIAL": "조건 일부만 충족하거나, 관련 경험은 있지만 조건과 정확히 같지는 않다",
+       "POOR": "핵심 조건(기술·역할·고객사·도메인·프로젝트 등)을 충족하지 못한다"}
+ASK_FIT = ("아래 후보의 경력이 사용자 질문의 조건에 얼마나 맞는지 고른다. 후보 근거에 적힌 것만 보고 판단한다.\n"
+           "기준:\n- 조건마다 근거 프로젝트·보유기술에 같은 항목이 있는지 본다\n"
+           "- 기술·역할·고객사·도메인은 프로젝트에서 직접 쓴 경험이 보유기술만 있는 것보다 강한 근거다\n"
+           "- 투입 가능 시점·경력 연수 조건도 함께 본다\n후보 근거:\n{evidence}")
+
+
+def name(sid) -> str:
+    return _by_id().get(sid, {}).get("name", str(sid))
+
+
+@functools.lru_cache(maxsize=None)
+def project_links() -> tuple[dict, dict]:
+    """프로젝트 ID → 고객사 ID들, 도메인 ID들 (BE가 보내지 않고 표준 목록에서 찾음)"""
+    clients, domains = collections.defaultdict(list), collections.defaultdict(list)
+    for x in _standard().get("project_client") or []:
+        clients[x["project_id"]].append(x["client_id"])
+    for x in _standard().get("project_domain") or []:
+        domains[x["project_id"]].append(x["domain_id"])
+    return dict(clients), dict(domains)
+
+
+def has_competency(query: dict) -> bool:
+    f = query.get("filters") or {}
+    return any(f.get(k) for k in COMPETENCY) or bool((query.get("target") or {}).get("similarToProjectId"))
+
+
+# ---------------------------------------------------------------------------
+# 근거
+# ---------------------------------------------------------------------------
+
+def _month(asked_at: str) -> str:
+    return asked_at[:7]
+
+
+def evidence(c: dict, query: dict, asked_at: str) -> list[dict]:
+    """조건의 수행 시기·끝난 프로젝트에 맞는 프로젝트만. 각 프로젝트에 표준 목록의 고객사·도메인을 붙인다."""
+    f = query.get("filters") or {}
+    period, ended = f.get("period"), f.get("projectStatus") == "ended"
+    clients, domains = project_links()
+    out = []
+    for p in c.get("projects") or []:
+        start, end = p.get("start"), p.get("end")
+        if period and ((end and end < period["from"]) or (start and start > period["to"])):
+            continue
+        if ended and not (end and end < _month(asked_at)):
+            continue
+        pid = p.get("projectId")
+        out.append({**p, "clientIds": clients.get(pid, []), "domainIds": domains.get(pid, [])})
+    return out
+
+
+def _hits(p: dict, f: dict, similar: str | None) -> int:
+    """그 프로젝트가 맞춘 조건 수 (글에 쓸 프로젝트 순서용)"""
+    n = sum(len(set(p.get(k) or []) & set(f.get(k) or [])) for k in ("skillIds", "roleIds", "clientIds", "domainIds"))
+    n += p.get("projectId") in (f.get("projectIds") or [])
+    if similar:
+        clients, domains = project_links()
+        n += p.get("projectId") == similar
+        n += bool(set(p["clientIds"]) & set(clients.get(similar, [])) or set(p["domainIds"]) & set(domains.get(similar, [])))
+    return n
+
+
+def _names(ids, wanted) -> str:
+    """조건에 든 것은 모두, 나머지는 MAX_LIST개만 이름으로"""
+    ids = list(dict.fromkeys(ids or []))
+    hit = [i for i in ids if i in wanted]
+    rest = [i for i in ids if i not in wanted]
+    shown = [name(i) for i in hit + rest[:MAX_LIST]]
+    return ", ".join(shown) + (f" 외 {len(rest) - MAX_LIST}개" if len(rest) > MAX_LIST else "")
+
+
+def candidate_text(c: dict, projects: list[dict], query: dict) -> str:
+    """후보 근거를 표준 이름으로 (Jev 질문의 instructions에 들어감)"""
+    f = query.get("filters") or {}
+    similar = (query.get("target") or {}).get("similarToProjectId")
+    lines = []
+    head = [f"경력 {c['careerYears']}년" if c.get("careerYears") is not None else "경력 정보 없음",
+            f"투입 가능 {c['availableFrom']}부터" if c.get("availableFrom") else "투입 가능 시점 정보 없음"]
+    if c.get("jobId"):
+        head.append(f"직무 {name(c['jobId'])}")
+    if c.get("skillsetIds"):
+        head.append(f"스킬셋 {_names(c['skillsetIds'], set(f.get('skillsetIds') or []))}")
+    lines.append(" / ".join(head))
+    if c.get("memberSkillIds"):
+        lines.append(f"보유기술: {_names(c['memberSkillIds'], set(f.get('memberSkillIds') or []))}")
+    order = sorted(projects, key=lambda p: p.get("end") or "9999", reverse=True)      # 최근 순 (진행 중이 맨 앞)
+    order = sorted(order, key=lambda p: -_hits(p, f, similar))                         # 조건에 맞는 것 먼저
+    if not projects:
+        lines.append("프로젝트: 없음 (조건의 수행 시기에 맞는 프로젝트 없음)" if f.get("period") or f.get("projectStatus") else "프로젝트: 없음")
+    for p in order[:MAX_PROJECTS]:
+        meta = [x for x in (", ".join(map(name, p["clientIds"])) and f"고객사 {', '.join(map(name, p['clientIds']))}",
+                            ", ".join(map(name, p["domainIds"])) and f"도메인 {', '.join(map(name, p['domainIds']))}",
+                            f"{p.get('start') or '?'}~{p.get('end') or '진행 중'}") if x]
+        body = [x for x in (p.get("roleIds") and f"역할 {', '.join(map(name, p['roleIds']))}",
+                            p.get("skillIds") and f"기술 {_names(p['skillIds'], set(f.get('skillIds') or []))}") if x]
+        lines.append(f"- {name(p.get('projectId'))} ({', '.join(meta)})" + (f": {' / '.join(body)}" if body else ""))
+    if len(order) > MAX_PROJECTS:
+        lines.append(f"- 그 밖의 프로젝트 {len(order) - MAX_PROJECTS}개")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# Jev 질문
+# ---------------------------------------------------------------------------
+
+def state_text(req: dict) -> str:
+    """질문 + 조건을 표준 이름으로 (Jev 요청의 state)"""
+    q = req["query"]
+    f, t = q.get("filters") or {}, q.get("target") or {}
+    skill_names = {name(s) for s in f.get("skillIds") or []}
+    shown = {k: [n for n in map(name, f.get(k) or []) if k != "memberSkillIds" or n not in skill_names] for k in COMPETENCY}
+    conds = [f"{label} {', '.join(shown[k])}" for k, label in COMPETENCY.items() if shown[k]]   # 기술과 같은 이름의 보유기술은 한 번만 (둘 중 하나면 충족)
+    if t.get("similarToProjectId"):
+        conds.append(f"비슷한 프로젝트 {name(t['similarToProjectId'])}")
+    if a := f.get("availability"):
+        conds.append(f"투입 가능 {a['from']}" + (f"~{a['to']}" if a.get("to") and a["to"] != a["from"] else ""))
+    if p := f.get("period"):
+        conds.append(f"수행 시기 {p['from']}~{p['to']}")
+    if f.get("projectStatus") == "ended":
+        conds.append("끝난 프로젝트")
+    if f.get("minCareerYears"):
+        conds.append(f"경력 {f['minCareerYears']}년 이상")
+    return f"사용자 질문: {req['question']} / 기준일: {req['askedAt']} / 조건: {', '.join(conds) or '없음'}"
+
+
+def questions(req: dict, cands: list[dict]) -> dict:
+    """후보마다 질문 1개 (c0, c1, ...). cands는 판정할 후보만 (MAX_JUDGED 이하)"""
+    q = req["query"]
+    return {f"c{i}": {"type": "choice", "criteria": FIT,
+                      "instructions": ASK_FIT.format(evidence=candidate_text(c, evidence(c, q, req["askedAt"]), q))}
+            for i, c in enumerate(cands)}
+
+
+def judge(req: dict, cands: list[dict]) -> dict[int, dict]:
+    """Jev 요청 1번 → 후보 순번마다 보기별 확률. 실패하면 JevError (호출하는 쪽이 BE 순서로)"""
+    resp = jev_call(state_text(req), questions(req, cands), kind="랭킹")
+    return {i: resp["answers"][f"c{i}"].get("probabilities") or {resp["answers"][f"c{i}"]["choice"]: 1.0}
+            for i in range(len(cands))}
