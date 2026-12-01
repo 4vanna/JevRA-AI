@@ -37,11 +37,14 @@ SETS = {  # 이름: (개수, seed, 프로필 경로, 이름 seed)
     # 시험용: 2026-11-26 세 번째 (예전 70개는 두 번 써서 폐기, 11-25 판은 한 번 써서 교체). 뼈대는 LLM이 새로 (예전 시험용 뼈대와도 다른 문장),
     # 개발용·개발용2·검증용 항목은 빼고 채움. 뼈대 검토는 챗봇 개발자가 아닌 사람이 (개발자가 시험용을 보지 않게)
     # 2026-11-26 네 번째 (세 번째는 JEV-118 시작점 채점에 한 번 씀): seed·이름 seed 새로, 한글 기술명·목적이 바뀌는 이어지는 질문 추가
-    "test": (150, 20261201, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 77),
+    # 2026-12-01 다섯 번째 (네 번째는 JEV-118 최종 확인에 한 번 씀): seed·이름 seed 새로, 개발용3 항목도 빼고 채움
+    "test": (150, 20261203, os.path.join(ROOT, "data", "test", "profiles", "*.md"), 88),
     # 검증용: 시험용을 두 번 쓴 뒤 방식 비교용 (JEV-105). 개발용 프로필·틀·비율, seed와 이름만 다름 → 고치는 데 쓰지 않고 합계만 본다
     "val": (150, 20261127, os.path.join(ROOT, "data", "generated", "*.md"), 33),
     # 개발용2: 고칠 때 보는 문장 모양을 늘린다. 뼈대는 검증용처럼 LLM이 새로 (검증용과 다른 문장), 검증용 항목은 빼고 채움
     "dev2": (150, 20261128, os.path.join(ROOT, "data", "generated", "*.md"), 44),
+    # 개발용3: LLM 앞단(JEV-146 후속)의 틀린 ID 유형을 보려고 (검증용을 한 번 본 뒤). dev2처럼 뼈대를 LLM이 새로, 개발용·개발용2·검증용 항목은 빼고 채움
+    "dev3": (150, 20261202, os.path.join(ROOT, "data", "generated", "*.md"), 55),
 }
 BRANCHES = ("CLEAR", "INTERPRET", "AMBIGUOUS", "OUT_OF_SCOPE")
 SURNAMES = list("김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민진나")
@@ -133,7 +136,8 @@ SLOT_KEY = {"role_h": "role_history"}       # 정답 조건 키가 슬롯 이름
 MIX = {"dev": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},   # 시나리오 8개 × 12
        "test": {"scenario": 96, "generic": 8, "pending": 10, "follow": 6, "switch": 6, "ambiguous": 12, "out": 12},
        "val": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},
-       "dev2": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12}}
+       "dev2": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},
+       "dev3": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12}}
 # 자연어 질의 JSON 수정안 v2의 intent (시나리오 코드 → intent)
 INTENT_NAME = {"HR_A_DIST": "skill_distribution", "HR_B_TRAINING": "training_targets", "HR_B_HIRING": "hiring_needs",
                "LEAD_A_SUPPORT": "short_term_support", "LEAD_B_REVIEW": "project_review", "LEAD_C_GROWTH": "growth_check",
@@ -511,7 +515,7 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
     for i in range(mix.get("switch", 0)):
         qs.append(switch_q(f, tp["follow_base"][i % len(tp["follow_base"])], tp["switch"][i % len(tp["switch"])]))
     rng.shuffle(qs)
-    prefix = {"dev": "QD", "test": "QT", "val": "QV", "dev2": "QE"}[set_name]
+    prefix = {"dev": "QD", "test": "QT", "val": "QV", "dev2": "QE", "dev3": "QF"}[set_name]
     for n, q in enumerate(qs, 1):
         q["id"] = f"{prefix}{n:03d}"
     return qs, names
@@ -524,12 +528,12 @@ def build(set_name: str) -> tuple[list[dict], dict[str, str]]:
 #   python generator/questions.py --make-val-templates   →  python generator/questions.py --set val
 # ---------------------------------------------------------------------------
 
-NEW_SETS = ("val", "dev2", "test")                 # LLM이 뼈대를 새로 쓰는 세트
+NEW_SETS = ("val", "dev2", "test", "dev3")                 # LLM이 뼈대를 새로 쓰는 세트
 # 이 세트들 질문에 나온 항목은 빼고 채운다 (검증용 이름을 개발용2로 외우지 않게, 시험용은 모두 처음 보는 이름)
-EXCLUDE_FROM = {"val": ("dev",), "dev2": ("val",), "test": ("dev", "dev2", "val")}
+EXCLUDE_FROM = {"val": ("dev",), "dev2": ("val",), "test": ("dev", "dev2", "val", "dev3"), "dev3": ("dev", "dev2", "val")}
 EXCLUDE_MIN = 5                                    # 빼고 남는 항목이 이보다 적은 칸은 빼지 않는다
-SET_NOTE = {"val": "", "dev2": "\n(이번 묶음 이름: dev2. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)",
-            "test": "\n(이번은 네 번째 시험용 묶음이다. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다. 답의 키는 명세키 그대로)"}
+SET_NOTE = {"val": "", "dev3": "\n(이번 묶음 이름: dev3. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)", "dev2": "\n(이번 묶음 이름: dev2. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다)",
+            "test": "\n(이번은 다섯 번째 시험용 묶음이다. 흔한 표현만 반복하지 말고 다양한 문장 구조를 쓴다. 답의 키는 명세키 그대로)"}
 EXCLUDE_SECTIONS = ("client", "project", "skill", "role")   # 검증용에서 개발용 항목을 빼는 칸 (도메인·직무·스킬셋은 항목이 적어 그대로)
 VAL_SKIP = ("HR_B_TRAINING", "HR_B_HIRING")   # 검증용에서 뺀 시나리오 (교육·채용은 지금 범위 밖)
 VAL_PER_SPEC = 3                   # 명세마다 쓰는 문장 수 (LLM에는 VAL_ASK개를 받아 검사 통과한 것 중)
