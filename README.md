@@ -179,7 +179,7 @@ JevRA-AI/
 ## 주의 사항
 
 - API 키는 `.env`에서 관리하고 저장소에 올리지 않습니다. 변수 이름은 `.env.example`에 작성합니다.
-- `/health`만 확인할 때는 환경 변수가 없어도 됩니다. 정규화·챗봇은 `TYPESAFE_API_KEY`, 표준 갱신은 `BE_STANDARDS_URL`(필요하면 `BE_STANDARDS_TOKEN`), 되묻는 문장은 `CHATBOT_LLM_*`(없으면 정해 둔 문구)가 필요합니다.
+- `/health`만 확인할 때는 환경 변수가 없어도 됩니다. 정규화·챗봇은 `TYPESAFE_API_KEY`, 표준 갱신은 `BE_STANDARDS_URL`(필요하면 `BE_STANDARDS_TOKEN`), 챗봇 LLM은 `CHATBOT_LLM_*`(되묻는 문장, 없으면 정해 둔 문구)와 `CHATBOT_PARSE_MODEL`(조건 표기 추출 모델, 기본 gpt-4o, 같은 키·주소 사용, 없거나 실패하면 Jev 낱말 라벨)을 씁니다.
 - `.venv/`와 `__pycache__/`는 저장소에 올리지 않습니다.
 - 샘플 프로필(P01~P10)은 저장소에 올리지 않습니다.
 - 정답지(`data/gold/`)와 질문 세트(`data/questions/`)는 평가에만 사용합니다. 프롬프트에 평가 문장을 넣지 않습니다.
