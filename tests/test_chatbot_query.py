@@ -166,6 +166,10 @@ class BuildQueryTest(unittest.TestCase):
         out, _ = respond("그중에 자바 되는 사람만", resolved=JAVA, intent="available_staff", history=history)
         self.assertEqual(out["filters"], {"roleIds": ["R01"], "availability": MAY, "skillIds": ["S001"], "memberSkillIds": ["MS001"]})
         self.assertEqual(history[1]["query"]["filters"], {"roleIds": ["R01"], "availability": MAY})   # 이전 query는 그대로
+        self.assertEqual(respond("그중에 자바 되는 사람만", resolved=JAVA, intent="employee_search", history=history)[0]["intent"],
+                         "available_staff")                                     # 목적을 바꾸는 말이 없으면 앞 목적
+        self.assertEqual(respond("그중에 가나 물류 구축이랑 비슷한 경험", resolved=JAVA, intent="similar_experience", history=history)[0]["intent"],
+                         "similar_experience")                                  # "비슷" → 목적 바뀜
         pending = {"intent": None, "filters": {"skillIds": ["S001"]}, "target": {}, "clarify": "purpose", "clarifyCount": 1}
         out, _ = respond("비슷한 경험 찾는 거야", intent="similar_experience", pending=pending)
         self.assertEqual((out["intent"], out["filters"]["skillIds"]), ("similar_experience", ["S001"]))

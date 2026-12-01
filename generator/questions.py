@@ -137,7 +137,7 @@ MIX = {"dev": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambig
        "test": {"scenario": 96, "generic": 8, "pending": 10, "follow": 6, "switch": 6, "ambiguous": 12, "out": 12},
        "val": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},
        "dev2": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12},
-       "dev3": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "ambiguous": 12, "out": 12}}
+       "dev3": {"scenario": 96, "generic": 8, "pending": 10, "follow": 12, "switch": 6, "ambiguous": 12, "out": 12}}   # switch: 목적이 바뀌는 이어지는 질문 (12-01 추가)
 # 자연어 질의 JSON 수정안 v2의 intent (시나리오 코드 → intent)
 INTENT_NAME = {"HR_A_DIST": "skill_distribution", "HR_B_TRAINING": "training_targets", "HR_B_HIRING": "hiring_needs",
                "LEAD_A_SUPPORT": "short_term_support", "LEAD_B_REVIEW": "project_review", "LEAD_C_GROWTH": "growth_check",

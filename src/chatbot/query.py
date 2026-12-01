@@ -150,6 +150,10 @@ OTHER = {"label": "기타 (직접 입력)", "other": True}   # 되묻기 보기 
 MONTH = re.compile(r"다음\s*달|담달|이번\s*달|(?:\d{4}\s*년\s*|내년\s*)?\d{1,2}\s*월")
 PERIOD = re.compile(r"작년|올해|최근\s*\d+\s*년")
 ENDED = re.compile(r"끝난|끝나|끝났|종료|마친|완료된")
+# 이어지는 질문에서 목적을 바꾸는 말: LLM이 다른 목적을 골랐고 질문에 그 목적의 말이 있을 때만 바꾼다 (없으면 앞 목적)
+INTENT_WORDS = {"similar_experience": r"비슷", "skill_distribution": r"분포|구성|인원\s*수|몇\s*명",
+                "project_review": ENDED.pattern, "growth_check": r"평균|연차\s*대비|정체",
+                "available_staff": r"투입", "short_term_support": r"단기|지원\s*보낼"}
 
 
 # ---------------------------------------------------------------------------
@@ -461,8 +465,9 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         resolved.append({"text": name, "field": "employeeName", "standardIds": [], "status": "name"})
 
 
-    if base["intent"]:
-        intent = base["intent"]                                # 이어지는 질문은 앞 목적
+    if base["intent"]:                                         # 이어지는 질문은 앞 목적, 목적을 바꾸는 말이 있으면 바꿈
+        p = parsed["intent"]
+        intent = p if p != base["intent"] and re.search(INTENT_WORDS.get(p, r"$^"), q) else base["intent"]
     else:
         intent = parsed["intent"]
         if intent == "employee_search" and (filters.get("clientIds") or target.get("similarToProjectId")):
