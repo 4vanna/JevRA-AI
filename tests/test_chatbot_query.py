@@ -11,6 +11,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src", "chatbot"))
 import query as Q  # noqa: E402
 
+mock.patch.object(Q.llm_parse, "picks", side_effect=Q.LLMError("테스트")).start()   # LLM 표기 추출은 RouteTest에서만, 나머지는 Jev 낱말 라벨 경로
+
 ASKED = "2026-11-25"
 
 
@@ -33,6 +35,32 @@ def respond(question, branch="QUERY", resolved=(), intent="employee_search", nam
 
 JAVA = [R("자바", "skillIds", ["S001"])]
 MAY = {"from": "2027-05", "to": "2027-05"}
+
+
+class RouteTest(unittest.TestCase):
+    """LLM 표기 → 연결. 못 뽑았거나 연결에 실패하면 그 질문만 Jev 낱말 라벨로 다시"""
+    REQ = {"question": "PM으로 들어간 사람", "askedAt": ASKED, "history": []}
+    BASE = {"intent": None, "filters": {}, "target": {}}
+
+    def run_route(self, llm_result):
+        with mock.patch.object(Q.llm_parse, "picks", return_value={"work": [("PM", 1.0)]}), \
+                mock.patch.object(Q, "pick", return_value={}) as pick, \
+                mock.patch.object(Q, "conditions", side_effect=[llm_result, (JAVA, None)]):
+            return Q.resolve_conditions(self.REQ, self.BASE, [], {}), pick
+
+    def test_llm_linked_kept(self):
+        out, pick = self.run_route(([R("PM", "roleIds", ["R01"])], None))
+        self.assertEqual(out[0][0]["standardIds"], ["R01"])
+        pick.assert_not_called()
+
+    def test_unresolved_falls_back_to_jev(self):
+        out, pick = self.run_route(([R("PM", "roleIds")], None))          # 연결 실패 → Jev 낱말 라벨
+        self.assertEqual(out, (JAVA, None))
+        pick.assert_called_once()
+
+    def test_nothing_extracted_falls_back(self):
+        out, pick = self.run_route(([], None))
+        self.assertEqual(out, (JAVA, None))
 
 
 class PeriodTest(unittest.TestCase):

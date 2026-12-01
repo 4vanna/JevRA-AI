@@ -1,7 +1,9 @@
-"""챗봇 질문 → 응답 (query / clarify / notice). 질의 해석·정규화는 Jev와 규칙, 되묻는 문장만 LLM (JEV-118)
+"""챗봇 질문 → 응답 (query / clarify / notice). 판단(분기·목적·표준 ID 연결)은 Jev와 규칙, 글 다루기(조건 표기 추출·되묻는 문장)는 LLM
 
     입력 검사         빈 입력·2자 미만·500자 초과 → INVALID_INPUT
     첫 Jev 요청       분기(검색 / 목적 되묻기 / 대상 되묻기 / 범위 밖)·intent·낱말 라벨을 한 번에. 범위 밖이면 notice
+    조건 표기(LLM)    질문 속 조건 이름을 글자 그대로 뽑는다 (llm_parse, CHATBOT_PARSE_MODEL 기본 gpt-4o). 표준 ID는 만들지 않음
+                     못 뽑았거나 연결에 실패한 표기가 있으면 그 질문만 아래 Jev 낱말 라벨로 다시
     낱말 라벨(Jev)    낱말마다 "어느 종류(기술·고객사·도메인·일·사람 이름) 이름의 첫 낱말 / 이어지는 낱말 / 해당 없음".
                      이어지는 같은 종류 낱말을 묶어 조각으로 (경계는 Jev가 정함, 같은 종류가 여럿이어도 한 번에)
     조각 정리(규칙)   조사·일반어 떼기, 역할·직무·스킬셋은 표시 단어로, 표준 역할 이름 사전, "○○ 스킬셋·직무" 앞 구간
@@ -33,6 +35,7 @@ from candidates import index, resolve  # noqa: E402
 from judge import JevError, judge_row  # noqa: E402
 from judge import call as jev_call  # noqa: E402
 from llm import LLMError, llm_json  # noqa: E402
+import llm_parse  # noqa: E402
 from preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
 
 # 조건 칸 → 정규화 유형 (표준 항목 연결에 쓰는 판정 기준·후보 목록)
@@ -538,7 +541,7 @@ def conditions(question: str, picked: dict) -> tuple[list[dict], str | None]:
     others = {x for f, v in picked.items() if f not in ("work", "employeeName") for s, _ in v if (x := clean(s))}
     for f, v in picked.items():
         for s, c in v:
-            if not (s := clean(s)):
+            if not (s := s if f == "projectIds" else clean(s)):     # 프로젝트 이름(LLM)은 연도·차수까지 이름이라 자르지 않음
                 continue
             by_span[(s in BARE_JOB and modified(s, question, others)) or s].append((f, c))
     names = [s for s, p in by_span.items() if max(p, key=lambda x: x[1])[0] == "employeeName"]
@@ -569,6 +572,20 @@ def conditions(question: str, picked: dict) -> tuple[list[dict], str | None]:
     return [x for x in resolved if x] + ([proj] if proj else []) + marked, person_name(names[0], question) if names else None
 
 
+def resolve_conditions(req: dict, base: dict, ws: list, first: dict) -> tuple[list[dict], str | None]:
+    """조건 조각 → (resolved, 사람 이름). LLM이 조건 표기를 질문 글자 그대로 뽑고(llm_parse), 표준 ID 연결은 Jev.
+    안전장치: LLM이 아무것도 못 뽑았거나, 뽑은 표기 중 하나라도 연결에 실패하거나, LLM 호출이 실패하면
+    그 질문만 첫 Jev 요청의 낱말 라벨로 다시 한다 (낱말 라벨은 첫 요청에 이미 있어 Jev 요청이 늘지 않는다)."""
+    q = req["question"]
+    try:
+        resolved, name = conditions(q, llm_parse.picks(q, _user_message(req, base)))
+        if (resolved or name) and all(r["status"] != "unresolved" for r in resolved):
+            return resolved, name
+    except LLMError:
+        pass
+    return conditions(q, pick(q, ws, first))
+
+
 def build_query(req: dict, first: dict | None = None) -> dict:
     """요청 {question, askedAt, history, pending} → query {type, intent, filters, target, resolved, limit}.
     first: 이미 받은 첫 Jev 답 (respond가 분기와 함께 받음). 없으면 여기서 묻는다."""
@@ -576,7 +593,7 @@ def build_query(req: dict, first: dict | None = None) -> dict:
     base = _base(req)
     ws = words(q)
     first = first or ask(_user_message(req, base), ws)
-    resolved, name = conditions(q, pick(q, ws, first))
+    resolved, name = resolve_conditions(req, base, ws, first)
 
     projects = [r["text"] for r in resolved if r["field"] == "projectIds" and r["status"] == "linked"]
     filters = json.loads(json.dumps(base["filters"]))
