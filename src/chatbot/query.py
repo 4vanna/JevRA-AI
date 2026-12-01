@@ -26,7 +26,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize")]
-from candidates import index, record, resolve  # noqa: E402
+from candidates import FULL_LIST_MAX, index, record, resolve  # noqa: E402
 from llm import LLMError, env, llm_json  # noqa: E402
 from preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
 
@@ -48,7 +48,8 @@ BARE_JOB = {"개발자": "J05", "아키텍트": "J03"}   # 꾸밈말 없이 직�
 # 조건이 아닌 일반어 (LLM이 뽑아도 버림)
 STOP = {"사람", "사람들", "팀원", "팀원들", "인력", "경험", "기술", "역할", "직무", "스킬셋", "도메인", "고객사", "분야", "프로젝트"}
 CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
-PICK_TOP = 8                       # ID 고르기: 표마다 글자 비슷한 후보 수
+PICK_TOP = 8                       # ID 고르기: 표마다 글자 비슷한 후보 수. LLM이 고른 표가 작고(170개 이하) 글자가 하나도 안 겹치면 그 표는 전부
+                                   # (한글 "소프트웨어 아키텍쳐"는 영문 이름과 안 겹쳐 ID 순 앞 N개로 잘림. 늘 전부 주면 LLM이 "애매함"을 더 답해 개발용이 떨어짐)
 
 PARSE_MODEL = env("CHATBOT_PARSE_MODEL") or "gpt-4o"   # 질문 해석·ID 고르기 모델 (되묻는 문장은 CHATBOT_LLM_MODEL)
 PARSE_TIMEOUT = 10                 # 초. 정상 호출은 1~2초 (가끔 응답이 오래 없음 → 1번 더 시도, 그래도 안 되면 TEMPORARY_ERROR)
@@ -366,7 +367,9 @@ def link_conditions(question: str, conds: list[dict]) -> tuple[list[dict], str |
         cands = {}                                                     # 후보 ID → 칸 (종류를 잘못 골라도 찾게 모든 표에서)
         for f in [c["field"]] if c["marked"] else LINK_FIELDS:
             for t in filter(None, (text, c["alias"])):
-                for cid, _ in index(FIELD_TYPE[f]).search(_mention(0, f, t, q)["key"])[:PICK_TOP]:
+                found = index(FIELD_TYPE[f]).search(_mention(0, f, t, q)["key"])
+                full = f == c["field"] and len(index(FIELD_TYPE[f]).keys) <= FULL_LIST_MAX and not any(sim for _, sim in found)
+                for cid, _ in found if full else found[:PICK_TOP]:
                     cands.setdefault(cid, f)
         todo.append((c, cands))
     if todo:

@@ -83,6 +83,11 @@ class LinkTest(unittest.TestCase):
         (out, _), _ = self.link("가나물산 경험", [{"field": "clientIds", "text": "가나물산"}], {0: {"status": "linked", "ids": ["X"]}})
         self.assertEqual(out[0]["status"], "unresolved")                      # 후보에 없는 ID는 버림
 
+    def test_small_table_full_list(self):
+        """LLM이 고른 표가 작으면 후보를 자르지 않음 (한글 이름은 영문 표준 이름과 글자가 안 겹침)"""
+        (_, _), pick = self.link("소프트웨어 아키텍쳐 스킬셋 평균 대비", [{"field": "skillsetIds", "text": "소프트웨어 아키텍쳐", "marked": True}])
+        self.assertIn("SS10", pick.call_args.args[1][0][1])
+
     def test_link_results(self):
         q, c = "Spring 쓰는 사람", [{"field": "skillIds", "text": "Sprin"}]
         (out, _), pick = self.link(q, c, {0: {"status": "linked", "ids": ["S070"]}})
