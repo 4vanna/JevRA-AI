@@ -94,6 +94,14 @@ def _hits(p: dict, f: dict, similar: str | None) -> int:
     return n
 
 
+def job_ids(c: dict) -> list[str]:
+    """후보 직무 목록. jobIds(목록)가 기준, 옛 jobId(하나)도 받는다 (서버 전환 기간)"""
+    ids = c.get("jobIds")
+    if not isinstance(ids, list):
+        ids = [c.get("jobId")]
+    return list(dict.fromkeys(i for i in ids if isinstance(i, str) and i))
+
+
 def _names(ids, wanted) -> str:
     """조건에 든 것은 모두, 나머지는 MAX_LIST개만 이름으로"""
     ids = list(dict.fromkeys(ids or []))
@@ -110,8 +118,8 @@ def candidate_text(c: dict, projects: list[dict], query: dict) -> str:
     lines = []
     head = [f"경력 {c['careerYears']}년" if c.get("careerYears") is not None else "경력 정보 없음",
             f"투입 가능 {c['availableFrom']}부터" if c.get("availableFrom") else "투입 가능 시점 정보 없음"]
-    if c.get("jobId"):
-        head.append(f"직무 {name(c['jobId'])}")
+    if jobs := job_ids(c):
+        head.append(f"직무 {_names(jobs, set(f.get('jobIds') or []))}")
     if c.get("skillsetIds"):
         head.append(f"스킬셋 {_names(c['skillsetIds'], set(f.get('skillsetIds') or []))}")
     lines.append(" / ".join(head))
@@ -211,7 +219,7 @@ def match(c: dict, query: dict, asked_at: str) -> tuple[list[dict], list[dict]]:
             reasons += [_item(field, sid, projectIds=pids) for sid, pids in hits if pids]
         else:
             unmet += [_item(field, sid) for sid, _ in hits]
-    own = {"memberSkillIds": c.get("memberSkillIds") or [], "skillsetIds": c.get("skillsetIds") or [], "jobIds": [c.get("jobId")]}
+    own = {"memberSkillIds": c.get("memberSkillIds") or [], "skillsetIds": c.get("skillsetIds") or [], "jobIds": job_ids(c)}
     for field, have in own.items():
         for sid in f.get(field) or []:
             if field == "memberSkillIds" and sid in paired:

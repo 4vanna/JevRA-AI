@@ -50,6 +50,14 @@ class QuestionTest(unittest.TestCase):
         self.assertIn("기술 Java, ", lines[2])                                          # 조건 기술은 앞에, 나머지는 5개 + 외 N개
         self.assertTrue(lines[2].endswith("외 5개"))
 
+    def test_candidate_text_jobs(self):
+        q = {"filters": {"jobIds": ["J05"]}, "target": {}}
+        c = {"careerYears": 3, "availableFrom": "2027-01", "jobIds": ["J02", "J05"], "projects": []}
+        head = rank.candidate_text(c, [], q).splitlines()[0]
+        self.assertTrue(head.startswith(f"경력 3년 / 투입 가능 2027-01부터 / 직무 {rank.name('J05')}, {rank.name('J02')}"))   # 조건 직무 먼저
+        old = rank.candidate_text({"jobId": "J05", "projects": []}, [], q).splitlines()[0]
+        self.assertIn(f"직무 {rank.name('J05')}", old)
+
     def test_project_cap(self):
         c = {"projects": [P(f"P{i:04d}") for i in range(1, 12)]}
         text = rank.candidate_text(c, rank.evidence(c, JAVA_SK, ASKED), JAVA_SK)
@@ -155,6 +163,20 @@ class MatchTest(unittest.TestCase):
                                         "period": {"from": "2024-01", "to": "2024-12"}})
         self.assertEqual([r["field"] for r in reasons], ["jobIds"])
         self.assertEqual([u["field"] for u in unmet], ["roleIds", "skillsetIds"])          # 기간 밖 프로젝트의 역할은 근거 아님
+
+    def test_several_jobs(self):
+        c = {"jobIds": ["J02", "J05"], "projects": []}
+        reasons, unmet = self.match(c, {"jobIds": ["J05"]})
+        self.assertEqual(([r["standardId"] for r in reasons], unmet), (["J05"], []))      # 첫 직무가 아니어도 충족
+        _, unmet = self.match(c, {"jobIds": ["J01"]})
+        self.assertEqual([u["standardId"] for u in unmet], ["J01"])
+        _, unmet = self.match({"jobIds": [], "projects": []}, {"jobIds": ["J05"]})
+        self.assertEqual([u["standardId"] for u in unmet], ["J05"])
+
+    def test_old_job_id(self):
+        self.assertEqual(rank.job_ids({"jobId": "J05"}), ["J05"])                         # 옛 서버도 받음
+        self.assertEqual(rank.job_ids({"jobId": None}), [])
+        self.assertEqual(rank.job_ids({"jobIds": ["J02", "J02", None, ""], "jobId": "J09"}), ["J02"])   # 목록이 기준
 
     def test_similar(self):
         clients, _ = rank.project_links()
