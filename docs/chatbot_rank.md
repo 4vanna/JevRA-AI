@@ -21,7 +21,7 @@ BE가 챗봇 `query`로 DB를 조회한 사람 목록을 보내면, AI가 질문
            "target": {}, "limit": 20},
  "candidates": [
    {"employeeId": "E0012", "careerYears": 9, "availableFrom": "2027-02",
-    "jobId": "J05", "skillsetIds": ["SS10"], "memberSkillIds": ["MS132"],
+    "jobIds": ["J05"], "skillsetIds": ["SS10"], "memberSkillIds": ["MS132"],
     "projects": [{"projectId": "P0001", "roleIds": ["R05"], "skillIds": ["S001", "S161"], "start": "2024-01", "end": "2024-12"}]}
  ]}
 ```
@@ -39,7 +39,7 @@ BE가 챗봇 `query`로 DB를 조회한 사람 목록을 보내면, AI가 질문
 | `employeeId` | 구성원 ID | **필수** (없으면 그 후보는 판정 없이 맨 뒤) |
 | `careerYears` | 총 경력 연수 | `null` |
 | `availableFrom` | 투입 가능 시작 월 `YYYY-MM` | `null` (= 확인 필요) |
-| `jobId` · `skillsetIds` · `memberSkillIds` | 직무 · 스킬셋 · 보유기술 | `null` / `[]` |
+| `jobIds` · `skillsetIds` · `memberSkillIds` | 직무 · 스킬셋 · 보유기술 (직무는 여러 개일 수 있음. 옛 `jobId` 하나도 받음) | `[]` |
 | `projects[]` | 수행 이력. `projectId`, `roleIds`, `skillIds`, `start`, `end` (`YYYY-MM`, 본인 참여 기간) | `[]` |
 
 고객사·도메인은 보내지 않습니다. AI가 `projectId`로 표준 목록(`project_client`, `project_domain`)에서 찾습니다.
@@ -87,7 +87,7 @@ BE가 챗봇 `query`로 DB를 조회한 사람 목록을 보내면, AI가 질문
 | `skillIds` | 근거 프로젝트 `skillIds`에 있음 |
 | `memberSkillIds` | `memberSkillIds`에 있음 |
 | `roleIds` | 근거 프로젝트 `roleIds`에 있음 |
-| `jobIds` | `jobId`가 같음 |
+| `jobIds` | `jobIds`에 있음 |
 | `skillsetIds` | `skillsetIds`에 있음 |
 | `clientIds` · `projectIds` | 근거 프로젝트의 고객사 · ID가 같음 (SK이노베이션은 SK가 아님: 표준 ID로만 비교) |
 | `domainIds` | 근거 프로젝트의 도메인 중 **하나라도** 같음 (일반 표현이 여러 표준으로 풀림: "금융" → D07·D08) |
