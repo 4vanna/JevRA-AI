@@ -55,7 +55,7 @@ def build_db(asked_at: str) -> list[dict]:
     for path in sorted(glob.glob(os.path.join(ROOT, "data", "generated", "*.md"))):
         pre = preprocess_profile(parse_profile(path))
         rows, c = {}, {"employeeId": pre["member_id"], "careerYears": (pre.get("profile_career") or {}).get("total_years"),
-                       "jobId": None, "skillsetIds": [], "memberSkillIds": [], "projects": []}
+                       "jobIds": [], "skillsetIds": [], "memberSkillIds": [], "projects": []}
         for m in pre["mentions"]:
             sid = gold.get(m["mention_id"])
             if not sid:
@@ -73,8 +73,8 @@ def build_db(asked_at: str) -> list[dict]:
                 c["memberSkillIds"].append(sid)
             elif t == "SKILLSET" and sid not in c["skillsetIds"]:
                 c["skillsetIds"].append(sid)
-            elif t == "JOB" and not c["jobId"]:
-                c["jobId"] = sid
+            elif t == "JOB" and sid not in c["jobIds"]:
+                c["jobIds"].append(sid)
         c["projects"] = [p for p in rows.values() if p["projectId"]]
         last = max((p["end"] or "9999-12" for p in c["projects"]), default=None)
         if last == "9999-12":                    # 진행 중: 기준일 1~6개월 뒤 (사람마다 고정)

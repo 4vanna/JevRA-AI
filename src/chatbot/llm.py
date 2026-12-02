@@ -42,9 +42,11 @@ def config() -> tuple[str | None, str, str]:
     return env(p + "API_KEY"), env(p + "MODEL") or "gpt-4o-mini", env(p + "URL") or DEFAULT_URL
 
 
-def llm_json(system: str, user: str, retries: int = 4) -> dict:
-    """system + user → 답 속 JSON 객체. temperature 0, 캐시 사용."""
-    key, model, url = config()
+def llm_json(system: str, user: str, retries: int = 4, model: str | None = None, timeout: float = 60) -> dict:
+    """system + user → 답 속 JSON 객체. temperature 0, 캐시 사용. model: 이 호출만 다른 모델로 (없으면 설정 모델).
+    timeout: 호출 한 번의 시간 초과(초). 대신할 방법이 있는 호출은 짧게 (조건 표기: 5초 뒤 Jev로)."""
+    key, default, url = config()
+    model = model or default
     if not key:
         raise LLMError("CHATBOT_LLM_API_KEY(또는 GENERATOR_LLM_API_KEY)가 없음")
     path = os.path.join(CACHE, hashlib.sha256(f"{model}\n{system}\n{user}".encode()).hexdigest()[:32] + ".json")
@@ -58,7 +60,7 @@ def llm_json(system: str, user: str, retries: int = 4) -> dict:
     err = None
     for attempt in range(retries + 1):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 content = json.loads(r.read())["choices"][0]["message"]["content"]
             data = json.loads(re.search(r"\{.*\}", content, re.S).group(0))
             break

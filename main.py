@@ -9,7 +9,7 @@
     POST /api/v1/chat/rank                BE가 조회한 사람 목록 → 적합도 순 + 추천 이유·미충족 조건 (src/chatbot/rank.py)
 
 필드 이름은 camelCase. 코드 안은 snake_case라 응답·요청 경계에서만 바꾼다.
-키는 환경 변수 (TYPESAFE_API_KEY, CHATBOT_LLM_API_KEY, BE_STANDARDS_URL …)로 받는다. LLM은 챗봇이 되묻는 문장에만 쓴다.
+키는 환경 변수 (TYPESAFE_API_KEY, CHATBOT_LLM_API_KEY, BE_STANDARDS_URL …)로 받는다. LLM은 챗봇 질문 해석·표준 ID 고르기·되묻는 문장에 쓴다 (정규화·랭킹은 Jev).
 """
 import contextlib
 import logging

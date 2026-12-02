@@ -1,4 +1,4 @@
-"""챗봇 응답 만들기 (Jev·LLM 없이: 첫 Jev 요청·낱말 라벨·연결·되묻는 문장을 가짜로 바꿔 끼움)
+"""챗봇 응답 만들기 (LLM 없이: 질문 해석·ID 고르기·되묻는 문장을 가짜로 바꿔 끼움)
 
     python -m unittest tests/test_chatbot_query.py
 """
@@ -21,10 +21,10 @@ def R(text, field, ids=(), status=None, suggestions=()):
 
 
 def respond(question, branch="QUERY", resolved=(), intent="employee_search", name=None, history=None, pending=None, llm=None):
-    """첫 Jev 답(분기·intent)과 조건 연결 결과를 정해 두고 respond. llm: 되묻는 문장 LLM 답 (None이면 호출 실패)"""
-    first = {"branch": {"choice": branch, "confidence": 0.9}, "intent": {"choice": intent, "confidence": 0.9}}
-    with mock.patch.object(Q, "ask", return_value=first) as ask, mock.patch.object(Q, "pick", return_value={}), \
-            mock.patch.object(Q, "conditions", return_value=([dict(r) for r in resolved], name)), \
+    """질문 해석(분기·intent)과 조건 연결 결과를 정해 두고 respond. llm: 되묻는 문장 LLM 답 (None이면 호출 실패)"""
+    parsed = {"branch": branch, "intent": intent, "conditions": []}
+    with mock.patch.object(Q, "parse", return_value=parsed) as ask, \
+            mock.patch.object(Q, "link_conditions", return_value=([dict(r) for r in resolved], name)), \
             mock.patch.object(Q, "member_skill_ids", return_value={"S001": ["MS001"]}), \
             mock.patch.object(Q, "llm_json", **({"return_value": llm} if llm else {"side_effect": Q.LLMError("no key")})):
         out = Q.respond({"question": question, "askedAt": ASKED, "history": history or [], "pending": pending})
@@ -51,45 +51,62 @@ class PeriodTest(unittest.TestCase):
         self.assertEqual(Q.resolve_period("최근 3년", ASKED), {"from": "2023-11", "to": "2026-11"})
 
 
-class SpanRuleTest(unittest.TestCase):
-    """조각 자르기·정리 규칙"""
-    def test_spans_and_josa(self):
-        self.assertIn("자바", Q.spans("자바를 쓰는 사람"))                       # 조사를 뗀 조각도
-        self.assertEqual(Q.strip_josa("가나물산에서"), "가나물산")
+class LinkTest(unittest.TestCase):
+    """질문 해석 결과 거르기, 규칙 확정, LLM ID 고르기 결과 반영"""
+    def parse(self, q, conds, **kw):
+        with mock.patch.object(Q, "llm_json", return_value={"branch": "QUERY", "intent": "employee_search", "conditions": conds, **kw}):
+            return Q.parse({"question": q, "askedAt": ASKED}, {"intent": None, "filters": {}, "target": {}})
 
-    def test_clean(self):
-        self.assertEqual(Q.clean("자바 경험"), "자바")                            # 끝 일반어는 뗌
-        self.assertIsNone(Q.clean("팀원 중에서"))                                 # 일반어뿐
-        self.assertIsNone(Q.clean("자바를 쓰는 PM"))                              # 중간 단어에 조사 (구 경계를 넘음)
+    def test_parse_filters(self):
+        got = self.parse("공공 도메인 스킬셋 있는 자바 사람", [{"field": "domainIds", "text": "공공"}, {"field": "skillIds", "text": "자바"},
+                                                     {"field": "skillIds", "text": "파이썬"}, {"field": "roleIds", "text": "사람"}])
+        self.assertEqual([(c["field"], c["text"], c["marked"]) for c in got["conditions"]],
+                         [("skillsetIds", "공공", True), ("skillIds", "자바", False)])   # 표시 단어가 종류를 정함, 질문에 없는 표기·일반어는 버림
+        got = self.parse("자바 사람", [], branch="?", intent="?")
+        self.assertEqual((got["branch"], got["intent"]), ("QUERY", "employee_search"))           # 모르는 값은 기본값
 
-    def test_job_vs_role(self):
-        q = "5월에 투입 가능한 개발자"
-        self.assertEqual(Q.kinds_for("개발자", [("work", 0.9)], q)[0][0], "jobIds")           # 꾸밈말 없는 직군은 직무
-        self.assertEqual(Q.kinds_for("데이터 엔지니어", [("work", 0.9)], q)[0][0], "roleIds")
-        self.assertEqual(Q.modified("아키텍트", "시스템 아키텍트 해본 사람"), "시스템 아키텍트")   # 꾸밈말 → 역할로 합침
-        self.assertIsNone(Q.modified("개발자", "10년 차 이상 개발자"))
-        self.assertIsNone(Q.modified("개발자", "15년차 개발자 찾아줘"))                   # 수량 낱말은 꾸밈말이 아님
+    def test_rules(self):
+        self.assertEqual(Q.rule_ids("jobIds", "개발자", "개발자 찾아줘"), ("jobIds", ["J05"]))            # 꾸밈말 없는 직군
+        self.assertEqual(Q.rule_ids("domainIds", "금융", "금융 쪽 사람"), ("domainIds", ["D07", "D08"]))   # 일반 표현은 모두
+        self.assertEqual(Q.rule_ids("skillIds", "SA", "SA 해본 사람"), ("roleIds", ["R05"]))            # 종류를 잘못 골라도 다른 표 규칙으로
 
-    def test_skill_before_job(self):
-        """기술 + 직군 ("자바 개발자"): 낱말 라벨이 자바(기술)·개발자(일)로 나누면 개발자는 꾸밈말 없는 직무"""
-        picked = {"skillIds": [("자바", 0.9)], "work": [("개발자", 0.9)]}
-        echo = lambda q, items: [R(t, k[0][0], ["X"]) for t, k in items]
-        with mock.patch.object(Q, "link", side_effect=echo), mock.patch.object(Q, "project_link", return_value=None), \
-                mock.patch.object(Q, "marker_links", return_value=[]):
-            resolved, _ = Q.conditions("5월에 투입 가능한 자바 개발자", picked)
-        self.assertEqual(sorted((r["text"], r["field"]) for r in resolved), [("개발자", "jobIds"), ("자바", "skillIds")])
-        self.assertIsNone(Q.modified("개발자", "자바 개발자 찾아줘", {"자바"}))       # 다른 종류로 고른 말은 꾸밈말 아님
-        with mock.patch.object(Q, "judge_row") as jr:
-            self.assertEqual(Q._judge("개발자 찾아줘", [("jobIds", "개발자")])[0]["standardIds"], ["J05"])
-        jr.assert_not_called()                                              # 꾸밈말 없는 직군은 판정 없이 직무
+    def link(self, q, conds, links=None, error=False):
+        conds = [{"alias": "", "marked": False, **c} for c in conds]
+        kw = {"side_effect": Q.LLMError("x")} if error else {"return_value": links or {}}
+        with mock.patch.object(Q, "pick_ids", **kw) as pick:
+            return Q.link_conditions(q, conds), pick
 
-    def test_client_dictionary(self):
-        """Jev가 놓친 고객사도 표준 고객사 이름과 정확히 같으면 조건으로 ("경기도에서" → 경기도)"""
-        echo = lambda q, items: [R(s, k[0][0], ["X"]) for s, k in items]
-        with mock.patch.object(Q, "link", side_effect=echo), mock.patch.object(Q, "project_link", return_value=None), \
-                mock.patch.object(Q, "marker_links", return_value=[]):
-            resolved, _ = Q.conditions("경기도에서 SQLite 써본 사람", {"skillIds": [("SQLite", 0.9)]})
-        self.assertIn(("경기도", "clientIds"), [(r["text"], r["field"]) for r in resolved])
+    def test_link_by_llm(self):
+        (out, _), pick = self.link("가나물산 경험", [{"field": "clientIds", "text": "가나물산"}], {0: {"status": "linked", "ids": ["C01", "X"]}})
+        cands = pick.call_args.args[1][0][1]
+        self.assertIn("C01", cands)                                           # 모든 표에서 글자 비슷한 후보
+        (out, _), _ = self.link("가나물산 경험", [{"field": "clientIds", "text": "가나물산"}], {0: {"status": "linked", "ids": ["X"]}})
+        self.assertEqual(out[0]["status"], "unresolved")                      # 후보에 없는 ID는 버림
+
+    def test_small_table_full_list(self):
+        """LLM이 고른 표가 작으면 후보를 자르지 않음 (한글 이름은 영문 표준 이름과 글자가 안 겹침)"""
+        (_, _), pick = self.link("소프트웨어 아키텍쳐 스킬셋 평균 대비", [{"field": "skillsetIds", "text": "소프트웨어 아키텍쳐", "marked": True}])
+        self.assertIn("SS10", pick.call_args.args[1][0][1])
+
+    def test_link_results(self):
+        q, c = "Spring 쓰는 사람", [{"field": "skillIds", "text": "Sprin"}]
+        (out, _), pick = self.link(q, c, {0: {"status": "linked", "ids": ["S070"]}})
+        self.assertEqual((out[0]["status"], out[0]["standardIds"], out[0]["field"]), ("linked", ["S070"], "skillIds"))
+        ids = list(pick.call_args.args[1][0][1])[:2]
+        (out, _), _ = self.link(q, c, {0: {"status": "linked", "ids": ids}})
+        self.assertEqual((out[0]["status"], [x["standardId"] for x in out[0]["suggestions"]]), ("unresolved", ids))   # 여러 ID → 후보 되묻기
+        (out, _), _ = self.link(q, c, {0: {"status": "none", "ids": []}})
+        self.assertEqual((out[0]["status"], out[0]["suggestions"]), ("unresolved", []))
+        (out, _), _ = self.link(q, c, error=True)
+        self.assertEqual(out[0]["status"], "unresolved")
+        self.assertTrue(out[0]["suggestions"])                                 # 고르기 실패 → 글자 비슷한 후보로 되묻기
+
+    def test_link_rules_first(self):
+        (out, name), pick = self.link("가나 경기도 공공 프로젝트 해본 박우도", [{"field": "projectIds", "text": "경기도 공공 프로젝트"},
+                                                                    {"field": "employeeName", "text": "박우도"}])
+        pick.assert_not_called()                                               # 규칙으로 끝나면 LLM 고르기 없음
+        self.assertEqual([(r["text"], r["field"]) for r in out], [("경기도", "clientIds"), ("공공", "domainIds")])   # 고객사·도메인 + 프로젝트는 나눔
+        self.assertEqual(name, "박우도")
 
     def test_person_name(self):
         self.assertEqual(Q.person_name("박우", "박우도의 성과를 평균 대비 확인"), "박우도")    # 조사는 한 번만 (끝 글자 '도' 살림)
@@ -99,42 +116,6 @@ class SpanRuleTest(unittest.TestCase):
         self.assertEqual(Q.person_name("김민호", "김민호에게 맡길까"), "김민호")
         self.assertIsNone(Q.person_name("AA", "AA로 TypeScript 써본 사람"))                  # 한글 이름이 아님
         self.assertEqual(Q.person_name("유경", "유경은 연차 대비 어때?"), "유경은")          # ponytail: 3글자 낱말은 그대로
-
-
-def P(**probs):
-    """낱말 하나의 Jev 답 (보기별 확률). 나머지 확률은 O"""
-    return {"choice": max(probs, key=probs.get), "probabilities": {**probs, "O": 1 - sum(probs.values())}}
-
-
-class PickTest(unittest.TestCase):
-    """낱말 라벨 → 조각"""
-    def pick(self, q, labels):
-        ws = Q.words(q)
-        self.assertEqual(len(ws), len(labels))
-        return dict(Q.pick(q, ws, {f"t{i}": a for i, a in enumerate(labels) if a}))
-
-    def test_group(self):
-        q = "정지연이 공공 Domain 스킬셋 기준으로 평균보다 잘하고 있어?"
-        got = self.pick(q, [P(**{"B-employeeName": 0.9}), P(**{"B-work": 0.8}), P(**{"I-work": 0.7}), None, None, None, None, None])
-        self.assertEqual(got, {"employeeName": [("정지연", 1.0)], "work": [("공공 Domain", 1.0)]})   # 조사 떼고, 이어지는 낱말은 묶음
-
-    def test_two_of_a_kind(self):
-        got = self.pick("자바랑 파이썬 하는 사람", [P(**{"B-skillIds": 0.9}), P(**{"B-skillIds": 0.9}), None, None])
-        self.assertEqual(got, {"skillIds": [("자바", 1.0), ("파이썬", 1.0)]})       # 같은 종류 둘도 한 번에
-
-    def test_marker_and_punct(self):
-        q = "Cloud/Infra Engineering 직무, Middleware, Database Eng. 스킬셋"
-        w = lambda t: P(**{f"{t}-work": 0.9})
-        got = self.pick(q, [w("B"), w("I"), w("I"), w("B"), w("I"), w("I"), None])
-        self.assertEqual(got, {"work": [("Cloud/Infra Engineering", 1.0), ("Middleware, Database Eng", 1.0)]})   # 표시어는 떼고, 이름 속 쉼표는 그대로
-        d = lambda t: P(**{f"{t}-domainIds": 0.9})
-        self.assertEqual(self.pick("금융 도메인 인력 기술 구성", [d("B"), d("I"), None, None, None]), {"domainIds": [("금융", 1.0)]})   # 종류 이름도 뗌
-
-    def test_unsure_name(self):
-        """낯선 이름: O가 1순위여도 O가 아닐 확률이 IN_NAME 이상이면 이름. 종류 확률이 KIND_MIN 이상이면 모두 후보"""
-        got = self.pick("6월부터 Mspp 할 사람", [None, P(**{"B-work": 0.2, "B-skillIds": 0.15, "B-employeeName": 0.1}), None, None])
-        self.assertEqual(sorted(got), ["employeeName", "skillIds", "work"])
-        self.assertEqual(self.pick("6월부터 Mspp 할 사람", [None, P(**{"B-skillIds": 0.3}), None, None]), {})   # 0.3 < IN_NAME
 
 
 class LinkRuleTest(unittest.TestCase):
@@ -153,19 +134,6 @@ class LinkRuleTest(unittest.TestCase):
         self.assertTrue(Q._in_project("물류 구축(가나물산) 끝나고", "가나물산", "물류 구축"))
         self.assertFalse(Q._in_project("가나물산에서 PM 해본 물류 구축", "가나물산", "PM"))
 
-    def test_exact_project(self):
-        with mock.patch.object(Q, "judge_row", return_value=([], {})) as jr:
-            r = Q._judge("끝난 디지털대성 학습 콘텐츠 검색 고도화 기술", [("projectIds", "디지털대성 학습 콘텐츠 검색 고도화")])
-        self.assertEqual(r[0]["standardIds"], ["P0970"])               # 이름이 정확히 같은 프로젝트 하나 → 바로 확정
-        jr.assert_not_called()
-
-    def test_no_reuse(self):
-        """다른 질문의 Jev 답을 쓰지 않는다 (질문마다 따로, 실행 순서와 무관)"""
-        with mock.patch.object(Q, "judge_row", return_value=([], {})) as jr:
-            Q._judge("자바 하는 사람", [("skillIds", "자바")])
-        self.assertIs(jr.call_args.kwargs["reuse"], False)
-
-
 class BuildQueryTest(unittest.TestCase):
     """규칙으로 채우는 칸과 이전 조건 합치기"""
     def test_rules(self):
@@ -176,6 +144,8 @@ class BuildQueryTest(unittest.TestCase):
         out, _ = respond("15년차 개발자 찾아줘", resolved=[R("개발자", "jobIds", ["J05"])])
         self.assertEqual((out["filters"]["minCareerYears"], out["filters"]["jobIds"]), (15, ["J05"]))   # "N년차"도 N년 이상
         self.assertNotIn("minCareerYears", respond("2015년 프로젝트 해본 사람", resolved=JAVA)[0]["filters"])
+        for q in ("가나 '13년 차세대 구축이랑 비슷한 경험", "가나 2001년 차세대 시스템 구축 해본 사람"):
+            self.assertNotIn("minCareerYears", respond(q, resolved=JAVA)[0]["filters"])     # 프로젝트 이름 속 "차세대"는 연차가 아님
         out, _ = respond("가나 물류 구축 끝난 뒤 팀원 기술", resolved=[R("가나 물류 구축", "projectIds", ["P0001"])], intent="project_review")
         self.assertEqual(out["filters"], {"projectIds": ["P0001"], "projectStatus": "ended"})
 
@@ -201,6 +171,10 @@ class BuildQueryTest(unittest.TestCase):
         out, _ = respond("그중에 자바 되는 사람만", resolved=JAVA, intent="available_staff", history=history)
         self.assertEqual(out["filters"], {"roleIds": ["R01"], "availability": MAY, "skillIds": ["S001"], "memberSkillIds": ["MS001"]})
         self.assertEqual(history[1]["query"]["filters"], {"roleIds": ["R01"], "availability": MAY})   # 이전 query는 그대로
+        self.assertEqual(respond("그중에 자바 되는 사람만", resolved=JAVA, intent="employee_search", history=history)[0]["intent"],
+                         "available_staff")                                     # 목적을 바꾸는 말이 없으면 앞 목적
+        self.assertEqual(respond("그중에 가나 물류 구축이랑 비슷한 경험", resolved=JAVA, intent="similar_experience", history=history)[0]["intent"],
+                         "similar_experience")                                  # "비슷" → 목적 바뀜
         pending = {"intent": None, "filters": {"skillIds": ["S001"]}, "target": {}, "clarify": "purpose", "clarifyCount": 1}
         out, _ = respond("비슷한 경험 찾는 거야", intent="similar_experience", pending=pending)
         self.assertEqual((out["intent"], out["filters"]["skillIds"]), ("similar_experience", ["S001"]))
@@ -243,22 +217,19 @@ class RespondTest(unittest.TestCase):
         self.assertEqual(respond("3월에 투입 가능한 사람", intent="available_staff")[0]["type"], "query")
         self.assertEqual(respond("박우도 경력 정체인가", intent="growth_check", name="박우도")[0]["type"], "query")
 
-    def test_purpose_options_from_jev(self):
-        """목적 보기: Jev 목적 확률 상위 (0.1 이상) + 질문 조건 이름, 모자라면 정해 둔 보기"""
-        first = {"branch": {"choice": "CLARIFY_PURPOSE", "confidence": 0.9},
-                 "intent": {"choice": "employee_search", "confidence": 0.5,
-                            "probabilities": {"employee_search": 0.5, "skill_distribution": 0.3, "growth_check": 0.05}}}
+    def test_purpose_options(self):
+        """목적 보기: 정해 둔 목적 + 질문 조건 이름 + 기타"""
         with mock.patch.object(Q, "llm_json", side_effect=Q.LLMError("x")):
             out = Q.clarify({"question": "자바 하는 사람?", "askedAt": ASKED}, {"intent": "employee_search", "filters": {}, "target": {}, "resolved": JAVA},
-                            "purpose", first=first)
-        self.assertEqual([o.get("intent") for o in out["options"]], ["employee_search", "skill_distribution", "available_staff", None])
-        self.assertEqual(out["options"][0]["label"], "자바: 조건에 맞는 사람 찾기")
+                            "purpose")
+        self.assertEqual([o.get("intent") for o in out["options"]], ["available_staff", "short_term_support", "similar_experience", None])
+        self.assertEqual(out["options"][0]["label"], "자바: 투입 가능한 사람 찾기")
 
     def test_time_options_and_choose(self):
         """시점 보기 → 고르면 Jev 없이 바로 검색 (목적·조건은 pending 그대로)"""
         out, _ = respond("자바 투입 가능한 사람", resolved=JAVA, intent="available_staff")
         self.assertEqual([o["label"] for o in out["options"]][:2], ["2026년 11월 (이번 달)", "2026년 12월 (다음 달)"])
-        with mock.patch.object(Q, "ask") as ask:
+        with mock.patch.object(Q, "parse") as ask:
             got = Q.respond({"question": "2026년 12월 (다음 달)", "askedAt": ASKED, "pending": out["pending"], "option": out["options"][1]})
         ask.assert_not_called()
         self.assertEqual(Q.respond({"question": "x", "askedAt": ASKED, "pending": {**out["pending"], "limit": 3},
@@ -291,7 +262,7 @@ class RespondTest(unittest.TestCase):
         self.assertEqual((out["type"], out["filters"]["skillIds"]), ("query", ["S001"]))   # 못 찾은 건 resolved에만
 
     def test_temporary_error(self):
-        with mock.patch.object(Q, "jev_call", side_effect=Q.JevError("down")):
+        with mock.patch.object(Q, "llm_json", side_effect=Q.LLMError("down")):
             out = Q.respond({"question": "자바 하는 사람", "askedAt": ASKED})
         self.assertEqual(out, {"type": "notice", "reason": "TEMPORARY_ERROR"})
 
