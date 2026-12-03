@@ -6,9 +6,10 @@
     규칙 확정         일반 표현("금융" → 제1·제2금융), 꾸밈말 없는 직군("개발자"), 정규화 규칙(키 일치·역할 핵심어 "개발 DA" → DA).
                      LLM이 고른 종류 → 헷갈리기 쉬운 종류 → 나머지 표 순 (표시 단어가 있으면 그 표만)
                      "고객사 도메인 프로젝트"처럼 모든 낱말이 고객사·도메인이면 나눈다
-    ID 고르기 (LLM 2) 규칙으로 못 끝낸 표기만. 모든 표에서 글자 비슷한 후보(표마다 상위 8개) → 같은 것 / 없음 / 애매함
-                     후보에 없는 ID는 버림. 여러 ID는 도메인 일반 표현만. 애매하면 후보 되묻기 (LLM 실패도 후보 되묻기)
-    연결 확인         후보가 있는데 확정 못 함 → 후보 중 선택 되묻기 / 하나도 연결 안 됨 → NOT_FOUND
+    ID 고르기 (LLM 2) 규칙으로 못 끝낸 표기만. 모든 표에서 글자 비슷한 후보(표마다 상위 15개, 핵심 낱말·띄어쓴 낱말로도)
+                     + 표가 크면 Jev 가 뜻으로 찾은 후보 → 같은 것(same) / 관련된 것(related, 여러 ID = 모호한 조건) / 없음
+                     후보에 없는 ID는 버림. LLM 이 못 골라도 Jev 관련 확률이 높으면 관련으로
+    연결 확인         같은 것도 관련된 것도 없는 조건만 "못 찾았어요" 되묻기 (빼고 찾기 / 직접 입력)
     규칙              기간("다음 달", "5월"은 askedAt 기준), 끝난 프로젝트, N년 차 이상, N명
     되묻기            목적·대상 모호, 필수 칸(투입 시점·성장 확인 대상) 빔 → LLM이 되물을 문장 (실패하면 정해 둔 문구). 보기는 정해 둔 것
     이어지는 질문      history의 마지막 assistant query, 또는 pending 조건에 새 조건을 더한다 (목적은 앞 목적 그대로)
@@ -48,7 +49,7 @@ BARE_JOB = {"개발자": "J05", "아키텍트": "J03"}   # 꾸밈말 없이 직�
 # 조건이 아닌 일반어 (LLM이 뽑아도 버림)
 STOP = {"사람", "사람들", "팀원", "팀원들", "인력", "경험", "기술", "역할", "직무", "스킬셋", "도메인", "고객사", "분야", "프로젝트", "개발", "운영", "구축", "설계"}   # 개발·운영…: "Java 개발한"의 하는 일 (역할 이름은 "개발자", "운영 담당"처럼)
 CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
-PICK_TOP = 8                       # ID 고르기: 표마다 글자 비슷한 후보 수. LLM이 고른 표가 작고(170개 이하) 글자가 하나도 안 겹치면 그 표는 전부
+PICK_TOP = 15                      # ID 고르기: 표마다 글자 비슷한 후보 수. LLM이 고른 표가 작고(170개 이하) 글자가 하나도 안 겹치면 그 표는 전부
                                    # (한글 "소프트웨어 아키텍쳐"는 영문 이름과 안 겹쳐 ID 순 앞 N개로 잘림. 늘 전부 주면 LLM이 "애매함"을 더 답해 개발용이 떨어짐)
 
 # 질문 해석(LLM①) 모델. local 2026-12-03 개발용3 103문항 + 펼칠 정보 24문항: gpt-4o 목적 78.6% · 조건 재현율 0.886 · 정밀도 0.842 · 펼칠 정보 95.8%
@@ -160,13 +161,16 @@ employeeName도 conditions에 field로 적는다.
 답: {{"branch": "QUERY", "intent": "employee_search", "conditions": [{{"field": "projectIds", "text": "물류 정산 시스템을 처음부터 구축", "alias": "", "keywords": ["물류", "정산"]}}, {{"field": "skillIds", "text": "Go", "alias": "Go"}}, {{"field": "jobIds", "text": "개발자", "alias": ""}}], "expand": [], "scope": "all", "projectStatus": null}}
 질문: 라마전자 프로젝트 해 본 데이터 엔지니어들은 주로 어떤 업종 일을 했고 무슨 역할이었어?
 답: {{"branch": "QUERY", "intent": "employee_search", "conditions": [{{"field": "clientIds", "text": "라마전자", "alias": ""}}, {{"field": "roleIds", "text": "데이터 엔지니어", "alias": ""}}], "expand": ["domain", "role"], "scope": "all", "projectStatus": null}}"""
-PICK = """너는 회사 인력 검색 챗봇이다. 질문 속 조건 표기마다 후보 표준 항목 중 같은 것을 고른다. JSON 객체 하나로 답한다.
-- 후보 목록에 있는 ID만 쓴다. 표기와 같은 것을 가리키는 후보를 고른다 (줄임말·한글/영문 표기·오타·같은 뜻의 다른 말 포함).
-- 표기가 여러 후보를 함께 가리키는 일반 표현이면 모두 ("금융" → 제1금융, 제2금융).
-- 같은 것이 후보에 없으면 status "none". 둘 이상 중 어느 것인지 질문만으로 정할 수 없으면 status "ambiguous"와 그럴듯한 순서로 ids.
+PICK = """너는 회사 인력 검색 챗봇이다. 질문 속 조건 표기마다 후보 표준 항목 중 맞는 것을 고른다. JSON 객체 하나로 답한다.
+- 후보 목록에 있는 ID만 쓴다.
+- 표기와 같은 것이 있으면 status "same", 그것만 (줄임말·한글/영문 표기·오타·같은 뜻의 다른 말 포함).
+  여러 후보를 함께 가리키는 일반 표현이면 모두 ("금융" → 제1금융, 제2금융). 어느 것인지 정할 수 없으면 그럴듯한 것 모두.
+- 같은 것은 없지만 표기가 요구하는 경험을 직접 보여 주는 후보가 있으면 status "related", 그것 모두 ("결제 시스템 설계" → 결제·정산 시스템 프로젝트들).
+  이름 글자만 겹치고 그 경험과 관계없는 후보는 고르지 않는다. 애매하면 고르지 않는다.
+- 둘 다 없으면 status "none", ids 빈 목록.
 - 역할은 앞뒤 꾸밈말(업무 영역·단계 등)을 빼고 핵심 역할이 후보와 같으면 그 역할. 도메인·고객사는 같은 뜻의 다른 말이면 그것 (파이낸스 → 금융).
 - 프로젝트는 질문 속 이름이 표준 이름보다 짧아도(연도·차수·고객사 생략, 줄임말) 같은 사업이면 그 프로젝트.
-형식: {"links": [{"i": 0, "status": "linked|none|ambiguous", "ids": ["..."]}]}"""
+형식: {"links": [{"i": 0, "status": "same|related|none", "ids": ["..."]}]}"""
 
 DEFAULT_LIMIT = 20
 MAX_QUESTION = 500                 # 이보다 긴 질문은 INVALID_INPUT
@@ -429,32 +433,74 @@ def link_conditions(question: str, conds: list[dict]) -> tuple[list[dict], str |
             continue
         cands = {}                                                     # 후보 ID → 칸 (종류를 잘못 골라도 찾게 모든 표에서)
         for f in [c["field"]] if c["marked"] else LINK_FIELDS:
-            for t in filter(None, (text, c["alias"])):
+            # 핵심 낱말(LLM①)로 먼저, 그다음 문구·영문 표기·띄어쓴 낱말 ("결제시스템" → keywords 결제)
+            for t in dict.fromkeys(filter(None, (*c.get("keywords", []), text, c["alias"], *text.split()))):
                 found = index(FIELD_TYPE[f]).search(_mention(0, f, t, q)["key"])
                 full = f == c["field"] and len(index(FIELD_TYPE[f]).keys) <= FULL_LIST_MAX and not any(sim for _, sim in found)
                 for cid, _ in found if full else found[:PICK_TOP]:
                     cands.setdefault(cid, f)
+        c = {**c, "jev": {}}
+        if len(index(FIELD_TYPE[c["field"]]).keys) > FULL_LIST_MAX:   # 표가 커서 다 못 주면 Jev 가 뜻으로 찾은 후보도 ("고객센터 챗봇" → 고객 상담 AI)
+            c["jev"] = jev_candidates(FIELD_TYPE[c["field"]], text)
+            for cid in c["jev"]:
+                cands.setdefault(cid, c["field"])
         todo.append((c, cands))
     if todo:
         try:
             links = pick_ids(q, todo)
         except LLMError:
-            links = None                                               # 고르기 실패 → 글자 비슷한 후보로 되묻기
+            links = {}                                                 # 고르기 실패 → 못 찾음 (되묻기)
         for i, (c, cands) in enumerate(todo):
-            x = (links or {}).get(i) or {}
+            x = links.get(i) or {}
             ids = [j for j in x.get("ids") or [] if j in cands]
-            fields = {cands[j] for j in ids}
-            if links is None and cands:
-                f = next(iter(cands.values()))
-                out.append(_row(c["text"], f, [], "unresolved", [j for j in cands if cands[j] == f][:CANDIDATE_TOP]))
-            elif x.get("status") in ("linked", "ambiguous") and len(ids) == 1 or (x.get("status") == "linked" and fields == {"domainIds"} and ids):
-                out.append(_row(c["text"], fields.pop(), ids, "linked"))      # 하나면 확정, 여러 ID는 도메인 일반 표현만
-            elif ids:
-                f = cands[ids[0]]
-                out.append(_row(c["text"], f, [], "unresolved", [j for j in ids if cands[j] == f][:CANDIDATE_TOP]))
-            else:
+            if (not ids or x.get("status") not in ("same", "related")) and (jev := [j for j, p in c["jev"].items() if p >= JEV_RELATED]):
+                ids, x = jev, {"status": "related"}                    # LLM②가 못 골라도 Jev 가 확신하면 관련 ("택배 배송 추적" → 물류 시스템)
+            if not ids or x.get("status") not in ("same", "related"):
                 out.append(_row(c["text"], c["field"], [], "unresolved"))
+                continue
+            for f in dict.fromkeys(cands[j] for j in ids):             # 여러 표에 걸치면 표마다 한 줄 (같은 text)
+                out.append({**_row(c["text"], f, [j for j in ids if cands[j] == f], "linked"), "vague": x["status"] == "related" or len(ids) > 1,
+                            "related": x["status"] == "related"})   # related = 뜻만 비슷 (같은 것 여러 개와 구분)   # 여러 ID = 한 묶음 요구 (이름은 표기 그대로)
     return out, person
+
+
+JEV_CHUNK = 250        # Jev 질문 하나의 보기 수 (Jev 상한 255 - 없음 보기). 요청 크기 한도 때문에 질문 하나 = 요청 하나, 동시에 보냄
+JEV_MIN, JEV_TOP = 0.15, 10   # 뜻 후보: 확률 0.15 이상 중 상위 10개 이름 → LLM② 후보에 더함
+JEV_RELATED = 0.5             # LLM②가 못 골라도 Jev 2단계 관련 확률이 이 이상이면 관련으로 연결. ponytail: 6개 예문으로 정한 값, 정답셋 생기면 다시 잼
+
+
+def jev_candidates(kind: str, text: str) -> dict[str, float]:
+    """조건 표기와 뜻이 같은·관련 있는 표준 항목 (글자가 안 겹쳐도). 표 전체를 250개씩 나눠 Jev 에 동시에 묻는다. 실패하면 []"""
+    from concurrent.futures import ThreadPoolExecutor
+    import judge
+    by_name: dict[str, list[str]] = {}
+    for r in _standard()[TYPE_SECTION[kind]]:
+        if "id" in r and (n := next((v for k, v in r.items() if k != "id" and isinstance(v, str)), None)):
+            by_name.setdefault(n, []).append(r["id"])
+    names = list(by_name)
+
+    def ask(k: int) -> list[tuple[float, str]]:
+        opts = {f"o{i}": n for i, n in enumerate(names[k:k + JEV_CHUNK])}
+        q = {"q": {"type": "choice", "criteria": {**opts, "NONE": "이 목록에는 관련 항목 없음"},
+                   "instructions": f"「{text}」(으)로 볼 수 있는 항목을 고른다. 이름에 같은 낱말이 없어도 뜻·하는 일이 같으면 관련 있다. 없으면 NONE."}}
+        try:
+            a = judge._cached(judge.models()["default"], f"찾는 것: {text}", q, 0)["answers"]["q"]
+        except Exception:
+            return []
+        return [(p, opts[o]) for o, p in (a.get("probabilities") or {}).items() if o in opts and p >= JEV_MIN]
+
+    with ThreadPoolExecutor(12) as ex:
+        hits = sorted((h for part in ex.map(ask, range(0, len(names), JEV_CHUNK)) for h in part), reverse=True)[:JEV_TOP]
+    # 2단계: 추린 후보마다 따로 예/아니오 (1단계는 보기 하나를 고르는 거라 관련 항목이 여럿이면 확률이 나뉨)
+    top = [n for _, n in hits]
+    qs = {f"q{i}": {"type": "choice", "criteria": {"관련": f"「{text}」(으)로 볼 수 있다", "무관": f"「{text}」(으)로 볼 수 없다"},
+                    "instructions": f"항목 「{n}」은 「{text}」(으)로 볼 수 있는가? 이름 낱말이 달라도 뜻·하는 일이 같으면 관련."} for i, n in enumerate(top)}
+    try:
+        ans = judge._cached(judge.models()["default"], f"찾는 것: {text}", qs, 0)["answers"] if qs else {}
+    except Exception:
+        ans = {}
+    p_rel = {n: (ans.get(f"q{i}") or {}).get("probabilities", {}).get("관련", p) for i, (p, n) in enumerate(hits)}
+    return {i: round(p_rel[n], 3) for n in top for i in by_name[n]}   # 표준 ID → Jev 관련 확률
 
 
 def words(q: str) -> list[tuple[str, int, int]]:
@@ -506,7 +552,10 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         if r["field"] == "clientIds" and any(_in_project(q, r["text"], p) for p in projects):
             r.update(status="excluded", standardIds=[], hrReason="IN_PROJECT_NAME")   # 프로젝트 이름 속 고객사는 조건 아님
             continue
-        if r["field"] == "projectIds" and "비슷" in q:
+        if r["field"] == "skillIds" and len(r["standardIds"]) > 1:   # 기술 여러 개 = 그중 하나 (로컬 서버 personSkills)
+            filters.setdefault("personSkills", []).append(r["standardIds"])
+            continue
+        if r["field"] == "projectIds" and "비슷" in q and not r.get("related"):   # 같은 것이면 여러 개(차수 등)여도 첫 번째가 기준
             target["similarToProjectId"] = r["standardIds"][0]                        # 비슷한 경험의 기준 프로젝트
             continue
         bucket = filters.setdefault(r["field"], [])
@@ -580,7 +629,7 @@ def choose(req: dict) -> dict:
     p, o = req["pending"], req["option"]
     query = {"type": "query", "intent": o.get("intent") or p.get("intent") or "employee_search",
              "filters": json.loads(json.dumps(p.get("filters") or {})), "target": dict(p.get("target") or {}),
-             "resolved": [], "limit": p.get("limit") or DEFAULT_LIMIT}
+             "resolved": list(p.get("resolved") or []), "limit": p.get("limit") or DEFAULT_LIMIT}
     f, sid = o.get("field"), o.get("standardId")
     if f in FIELD_TYPE and sid:
         bucket = query["filters"].setdefault(f, [])
@@ -638,15 +687,11 @@ def linked_or_ask(req: dict, query: dict) -> dict:
     """흐름도 '표준 항목 연결' 분기. 확정 못 한 표기에 후보가 있으면 후보 중 선택을 되묻고 (clarify candidate),
     이번 질문의 조건이 하나도 연결되지 않았으면 해당 항목 없음 안내 (NOT_FOUND). 일부만 못 찾았으면 나머지로 검색
     (못 찾은 표기는 resolved에 unresolved로 남아 화면에 '확인하지 못한 조건'으로 보인다)."""
-    have = {i for r in query["resolved"] if r["status"] == "linked" for i in r["standardIds"]}
-    for r in query["resolved"]:                    # 이미 조건에 들어간 항목은 다시 묻지 않는다 ("스킬셋"만 따로 뽑힌 경우 등)
-        options = [{"label": x["name"], "field": r["field"], "standardId": x["standardId"]}
-                   for x in r["suggestions"] if x["standardId"] not in have][:CANDIDATE_TOP] if r["status"] == "unresolved" else []
-        if options:
-            return clarify(req, query, "candidate", f'"{r["text"]}"{josa(r["text"])} 어느 것을 말씀하시나요?', options)
-    tried = [r for r in query["resolved"] if r["status"] != "name"]
-    if tried and not any(r["status"] == "linked" for r in tried):
-        return {"type": "notice", "reason": "NOT_FOUND"}
+    linked = {r["text"] for r in query["resolved"] if r["status"] == "linked"}
+    for r in query["resolved"]:                    # 같은 것도 관련된 것도 없는 조건만 되묻기. "빼고 찾기"를 고르면 나머지로 검색 (choose)
+        if r["status"] == "unresolved" and r["text"] not in linked:
+            return clarify(req, query, "missing", f"「{r['text']}」에 해당하는 항목을 찾지 못했어요. 다른 말로 알려 주시거나, 이 조건을 빼고 찾을 수 있어요.",
+                           [{"label": f"「{r['text']}」 빼고 찾기"}], keep_intent=True)
     return query
 
 
@@ -662,7 +707,8 @@ def clarify(req: dict, query: dict, about: str, question: str | None = None, opt
     return {"type": "clarify", "about": about, "question": question or clarify_question(req, about),
             "options": opts + [OTHER], "resolved": query["resolved"],
             "pending": {"intent": query["intent"] if keep_intent or about == "candidate" else None, "filters": query["filters"],
-                        "target": query["target"], "limit": query.get("limit"), "clarify": about, "clarifyCount": count}}
+                        "target": query["target"], "limit": query.get("limit"), "clarify": about, "clarifyCount": count,
+                        "resolved": [r for r in query["resolved"] if r["status"] == "linked"]}}
 
 
 CLARIFY_ASK = {"purpose": "무엇을 하려고 찾는지 (신규 프로젝트 투입, 단기 지원, 비슷한 경험 등)",

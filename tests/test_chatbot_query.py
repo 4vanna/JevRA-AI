@@ -81,10 +81,10 @@ class LinkTest(unittest.TestCase):
         self.assertEqual(Q.rule_ids("domainIds", "금융", "금융 쪽 사람"), ("domainIds", ["D07", "D08"]))   # 일반 표현은 모두
         self.assertEqual(Q.rule_ids("skillIds", "SA", "SA 해본 사람"), ("roleIds", ["R05"]))            # 종류를 잘못 골라도 다른 표 규칙으로
 
-    def link(self, q, conds, links=None, error=False):
+    def link(self, q, conds, links=None, error=False, jev=None):
         conds = [{"alias": "", "marked": False, **c} for c in conds]
         kw = {"side_effect": Q.LLMError("x")} if error else {"return_value": links or {}}
-        with mock.patch.object(Q, "pick_ids", **kw) as pick:
+        with mock.patch.object(Q, "pick_ids", **kw) as pick, mock.patch.object(Q, "jev_candidates", return_value=jev or {}):
             return Q.link_conditions(q, conds), pick
 
     def test_link_by_llm(self):
@@ -101,16 +101,20 @@ class LinkTest(unittest.TestCase):
 
     def test_link_results(self):
         q, c = "Spring 쓰는 사람", [{"field": "skillIds", "text": "Sprin"}]
-        (out, _), pick = self.link(q, c, {0: {"status": "linked", "ids": ["S070"]}})
-        self.assertEqual((out[0]["status"], out[0]["standardIds"], out[0]["field"]), ("linked", ["S070"], "skillIds"))
-        ids = list(pick.call_args.args[1][0][1])[:2]
-        (out, _), _ = self.link(q, c, {0: {"status": "linked", "ids": ids}})
-        self.assertEqual((out[0]["status"], [x["standardId"] for x in out[0]["suggestions"]]), ("unresolved", ids))   # 여러 ID → 후보 되묻기
+        (out, _), pick = self.link(q, c, {0: {"status": "same", "ids": ["S070"]}})
+        self.assertEqual((out[0]["status"], out[0]["standardIds"], out[0]["field"], out[0]["vague"]), ("linked", ["S070"], "skillIds", False))
+        ids = [i for i, f in pick.call_args.args[1][0][1].items() if f == "skillIds"][:2]
+        (out, _), _ = self.link(q, c, {0: {"status": "related", "ids": ids}})
+        self.assertEqual((out[0]["status"], out[0]["standardIds"], out[0]["vague"], out[0]["related"]), ("linked", ids, True, True))   # 관련된 것 여러 개 = 모호한 조건 하나
         (out, _), _ = self.link(q, c, {0: {"status": "none", "ids": []}})
         self.assertEqual((out[0]["status"], out[0]["suggestions"]), ("unresolved", []))
         (out, _), _ = self.link(q, c, error=True)
-        self.assertEqual(out[0]["status"], "unresolved")
-        self.assertTrue(out[0]["suggestions"])                                 # 고르기 실패 → 글자 비슷한 후보로 되묻기
+        self.assertEqual(out[0]["status"], "unresolved")                        # 고르기 실패 → 못 찾음 (되묻기)
+
+    def test_link_jev_related(self):
+        q, c = "택배 배송 추적 해본 사람", [{"field": "projectIds", "text": "택배 배송 추적"}]
+        (out, _), _ = self.link(q, c, {0: {"status": "none", "ids": []}}, jev={"P0001": 0.8, "P0002": 0.2})
+        self.assertEqual((out[0]["status"], out[0]["standardIds"], out[0]["related"]), ("linked", ["P0001"], True))   # LLM 이 못 골라도 Jev 가 확신하면 관련
 
     def test_link_rules_first(self):
         (out, name), pick = self.link("가나 경기도 공공 프로젝트 해본 박우도", [{"field": "projectIds", "text": "경기도 공공 프로젝트"},
@@ -213,7 +217,7 @@ class RespondTest(unittest.TestCase):
         out, _ = respond("자바 하는 사람?", branch="CLARIFY_PURPOSE", resolved=JAVA)
         self.assertEqual((out["type"], out["about"], out["question"]), ("clarify", "purpose", Q.CLARIFY["purpose"][0]))
         self.assertEqual(out["pending"], {"intent": None, "filters": {"skillIds": ["S001"], "memberSkillIds": ["MS001"]},
-                                          "target": {}, "limit": 20, "clarify": "purpose", "clarifyCount": 1})
+                                          "target": {}, "limit": 20, "clarify": "purpose", "clarifyCount": 1, "resolved": JAVA})
         self.assertTrue(out["options"])
         pending = {**out["pending"], "clarifyCount": 2}
         self.assertEqual(respond("글쎄", branch="CLARIFY_PURPOSE", pending=pending)[0], {"type": "notice", "reason": "TOO_MANY_CLARIFY"})
@@ -266,15 +270,14 @@ class RespondTest(unittest.TestCase):
                 {"standardId": "P1483", "name": "NEW 2016년 ITO 사업 1차", "probability": 0.44}]
         out, _ = respond("자바 NEW ITO 사업 1차 해본 사람", resolved=JAVA + [R("NEW ITO 사업 1차", "projectIds", suggestions=sugg)],
                          intent="available_staff")
-        self.assertEqual((out["type"], out["about"]), ("clarify", "candidate"))
-        self.assertEqual([o.get("standardId") for o in out["options"]], ["P1903", "P1483", None])   # 후보 + 기타
-        self.assertEqual(out["pending"]["intent"], "available_staff")    # 목적은 이미 앎
-        out, _ = respond("자바 Java8 해본 사람", resolved=JAVA + [R("Java8", "skillIds", suggestions=[{"standardId": "S001", "name": "Java", "probability": 0.5}])])
-        self.assertEqual(out["type"], "query")                            # 이미 조건에 있는 후보는 묻지 않음
-        out, _ = respond("없는기술 해본 사람", resolved=[R("없는기술", "skillIds")])
-        self.assertEqual(out, {"type": "notice", "reason": "NOT_FOUND"})
-        out, _ = respond("자바 없는기술 해본 사람", resolved=JAVA + [R("없는기술", "skillIds")])
-        self.assertEqual((out["type"], out["filters"]["skillIds"]), ("query", ["S001"]))   # 못 찾은 건 resolved에만
+        self.assertEqual((out["type"], out["about"]), ("clarify", "missing"))   # 같은 것도 관련된 것도 없는 조건만 되묻기
+        self.assertEqual([o["label"] for o in out["options"]], ["「NEW ITO 사업 1차」 빼고 찾기", Q.OTHER["label"]])
+        self.assertEqual((out["pending"]["intent"], [r["text"] for r in out["pending"]["resolved"]]), ("available_staff", ["자바"]))   # 목적·연결된 조건은 이어감
+        out, _ = respond("자바 Java8 해본 사람", resolved=JAVA + [R("Java8", "skillIds"), R("Java8", "skillIds", ["S001"])])
+        self.assertEqual(out["type"], "query")                            # 같은 표기가 다른 표에서 연결됐으면 묻지 않음
+        skip = Q.choose({"question": "빼고 찾기", "askedAt": ASKED, "option": {"label": "「없는기술」 빼고 찾기"},
+                         "pending": {"intent": "employee_search", "filters": {"skillIds": ["S001"]}, "target": {}, "resolved": JAVA}})
+        self.assertEqual((skip["type"], skip["filters"], [r["text"] for r in skip["resolved"]]), ("query", {"skillIds": ["S001"]}, ["자바"]))   # 빼고 찾기 → 나머지로
 
     def test_temporary_error(self):
         with mock.patch.object(Q, "llm_json", side_effect=Q.LLMError("down")):
