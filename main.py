@@ -8,6 +8,7 @@
     POST /api/v1/chat                     질문 → query / clarify / notice (답변 문장은 만들지 않음: BE가 query로 DB를 조회해 그대로 보여 줌)
                                           query 에는 분기·찾을 것·보여줄 것·펼칠 정보(plan.py)와 조건 이름(resolved[].name)을 붙임
     POST /api/v1/chat/rank                BE가 조회한 사람 목록 → 적합도 순 + 추천 이유·미충족 조건 (src/chatbot/rank.py)
+    POST /api/v1/chat/score               BE가 조회한 사람 상세 → 조건별 Jev 적합도·산점도 축·추천 순 (src/chatbot/score.py, 프로토타입)
 
 필드 이름은 camelCase. 코드 안은 snake_case라 응답·요청 경계에서만 바꾼다.
 키는 환경 변수 (TYPESAFE_API_KEY, CHATBOT_LLM_API_KEY, BE_STANDARDS_URL …)로 받는다. LLM은 챗봇 질문 해석·표준 ID 고르기·되묻는 문장에 쓴다 (정규화·랭킹은 Jev).
@@ -31,6 +32,7 @@ import pipeline  # noqa: E402
 import plan  # noqa: E402
 import query  # noqa: E402
 import rank  # noqa: E402
+import score  # noqa: E402
 import standards  # noqa: E402
 from candidates import entity_types  # noqa: E402
 
@@ -191,3 +193,14 @@ def chat_rank(body: dict):
         cands = body.get("candidates") if isinstance(body.get("candidates"), list) else []
         return {"ranked": [{"employeeId": c.get("employeeId") if isinstance(c, dict) else None, "fitScore": None, "fitLabel": None,
                             "reasons": [], "unmet": []} for c in cands], "method": "fallback"}
+
+
+@app.post("/api/v1/chat/score")
+def chat_score(body: dict):
+    """{question, askedAt, query(챗봇 query 응답), details(BE 사람별 상세)} → 조건별 Jev 적합도·축·순위와 쓴 프롬프트·Jev 원본 답.
+    실패해도 200 (검색 결과를 막지 않음): error 와 빈 순위"""
+    try:
+        return score.score(body)
+    except Exception as e:
+        log.exception("chat/score")
+        return {"error": str(e), "ranked": [], "conditions": []}
