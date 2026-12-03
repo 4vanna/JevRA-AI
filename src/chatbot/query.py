@@ -46,23 +46,26 @@ NEAR = {"skillIds": ["skillIds", "roleIds"], "clientIds": ["clientIds", "domainI
 MARKERS = {"스킬셋": "skillsetIds", "직무": "jobIds"}       # "○○ (도메인) 스킬셋·직무": 표시 단어가 종류를 정한다
 BARE_JOB = {"개발자": "J05", "아키텍트": "J03"}   # 꾸밈말 없이 직군만 쓴 말은 직무 (명세 규칙, 바로 확정)
 # 조건이 아닌 일반어 (LLM이 뽑아도 버림)
-STOP = {"사람", "사람들", "팀원", "팀원들", "인력", "경험", "기술", "역할", "직무", "스킬셋", "도메인", "고객사", "분야", "프로젝트"}
+STOP = {"사람", "사람들", "팀원", "팀원들", "인력", "경험", "기술", "역할", "직무", "스킬셋", "도메인", "고객사", "분야", "프로젝트", "개발", "운영", "구축", "설계"}   # 개발·운영…: "Java 개발한"의 하는 일 (역할 이름은 "개발자", "운영 담당"처럼)
 CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
 PICK_TOP = 8                       # ID 고르기: 표마다 글자 비슷한 후보 수. LLM이 고른 표가 작고(170개 이하) 글자가 하나도 안 겹치면 그 표는 전부
                                    # (한글 "소프트웨어 아키텍쳐"는 영문 이름과 안 겹쳐 ID 순 앞 N개로 잘림. 늘 전부 주면 LLM이 "애매함"을 더 답해 개발용이 떨어짐)
 
-PARSE_MODEL = env("CHATBOT_PARSE_MODEL") or "gpt-4o"   # 질문 해석·ID 고르기 모델 (되묻는 문장은 CHATBOT_LLM_MODEL)
+# 질문 해석(LLM①) 모델. local 2026-12-03 개발용3 103문항 + 펼칠 정보 24문항: gpt-4o 목적 78.6% · 조건 재현율 0.886 · 정밀도 0.842 · 펼칠 정보 95.8%
+#   → gpt-4.1 80.6% · 0.895 · 0.864 · 95.8% (gpt-5-mini 는 이 호출 형식에서 HTTP 400)
+PARSE_MODEL = env("CHATBOT_PARSE_MODEL") or "gpt-4.1"
+PICK_MODEL = env("CHATBOT_PICK_MODEL") or "gpt-4o"      # 표준 ID 고르기(LLM②). 이번에 다시 재지 않아 그대로 (되묻는 문장은 CHATBOT_LLM_MODEL)
 PARSE_TIMEOUT = 10                 # 초. 정상 호출은 1~2초 (가끔 응답이 오래 없음 → 1번 더 시도, 그래도 안 되면 TEMPORARY_ERROR)
 PARSE_RETRIES = 1
 
 INTENTS = {   # 위에서부터 먼저 맞는 것 하나
-    "available_staff": "특정 시점(월)에 신규 프로젝트에 투입 가능한 인력. 시점이 있고 팀원 단기 지원이 아니면 이것",
-    "short_term_support": "팀장이 자기 팀원 중 단기로 지원 보낼 수 있는 사람",
+    "available_staff": "특정 시점(월)에 신규 프로젝트에 투입(배치)할 수 있는 인력. 새 프로젝트에 넣을 사람을 고른다",
+    "short_term_support": "팀장이 자기 팀원 중 다른 팀·프로젝트를 잠시 도우러 내보낼 수 있는 사람 (팀장의 팀원 범위)",
     "project_review": "끝난(종료된) 프로젝트에서 팀원들이 쓴 기술·역할 점검",
     "growth_check": "특정 사람이 평균이나 연차 대비 얼마나 잘하는지, 경력 정체 여부",
     "skill_distribution": "전사나 특정 도메인·직무·스킬셋 인력의 기술 구성·분포, 인원 수 (집계)",
-    "similar_experience": "특정 프로젝트와 비슷한 경험, 또는 특정 고객사(회사)의 프로젝트를 해본 경험이 있는 사람",
-    "employee_search": "그 밖에 기술·역할·도메인·직무·경력 조건에 맞는 사람 찾기 (고객사 경험 조건 없음)",
+    "similar_experience": "기준이 되는 특정 프로젝트와 비슷한 경험이 있는 사람 (그 프로젝트와 견주는 말이 있을 때만)",
+    "employee_search": "그 밖에 기술·역할·도메인·직무·고객사·프로젝트 경험·경력 조건에 맞는 사람 찾기",
 }
 BRANCH = {
     "QUERY": "검색 조건을 만들 수 있다: 무엇을 하려는지가 드러난다 — 조건에 맞는 사람 찾기, 투입 가능 인력, 단기 지원, "
@@ -89,8 +92,15 @@ PARSE = f"""너는 회사 인력·프로젝트 검색 챗봇의 질문에서 처
 - 이름 뒤 조사(은·는·이·가·을·를·로·으로·에서·랑·도)와 "쪽", "분야", "프로젝트", "직무", "스킬셋" 같은 말은 뺀다.
 - 프로젝트 이름은 하나로 통째로 적는다. 이름 안의 고객사·연도는 쪼개서 따로 적지 않는다.
   "OO 프로젝트"처럼 회사 이름 뒤에 "프로젝트"만 붙었으면 그 회사는 clientIds.
-- 기간·시점·인원 수·경력 연수는 적지 않는다 (따로 처리한다).
+- 기간·시점·인원 수·경력 연수는 conditions에 적지 않는다 (시점·기간은 따로 처리, 경력은 career 칸).
+- "Java 개발한", "운영해 본"처럼 하는 일을 말하는 동사("개발", "운영", "구축")는 역할·직무가 아니다. 적지 않는다.
 - 이전 대화가 있으면 이번 질문에서 새로 나온 이름만 적는다.
+- 이름이 아니어도 사람을 고를 요구(어떤 일의 경험: "결제 시스템 설계", "대규모 프로젝트 리딩")는 빠뜨리지 않는다.
+  text는 질문 글자 그대로, field는 가장 가까운 칸 (어떤 일의 경험은 projectIds).
+  이때 text는 그 일을 말하는 부분만 적는다. 따로 적은 다른 조건(기술·역할 이름)과 "경험", "풍부한", "~기반" 같은 꾸밈은 넣지 않는다.
+  keywords: 그 일을 프로젝트 이름에서 찾을 핵심 낱말 1~3개 (업무·대상). 붙여 쓴 말은 나눠 적는다.
+  "시스템", "프로젝트", "구축", "개발", "플랫폼"처럼 어느 프로젝트에나 있는 말은 넣지 않는다. 이름이 분명한 조건은 keywords를 비운다.
+  "A이나 B", "A 또는 B"처럼 둘 중 하나면 되는 경험은 조건 하나로 적는다 (text는 그 부분 전체, keywords는 둘의 핵심 낱말).
 
 branch (처리 방식, 하나):
 {_list(BRANCH)}
@@ -108,22 +118,48 @@ field:
 - projectIds: 특정 프로젝트 이름 ("~와 비슷한"의 기준 프로젝트도 여기)
 - employeeName: 특정 사람 이름 (이름 끝 글자를 조사로 보고 자르지 않는다)
 
-프로젝트 이름은 구체적인 사업 이름일 때만 projectIds. 고객사·도메인 이름 뒤에 "프로젝트"만 붙은 말은 프로젝트 이름이 아니다:
-  "다라공사 제조 프로젝트" → clientIds "다라공사", domainIds "제조". 이때 intent는 고객사가 있으면 similar_experience, 도메인만 있으면 employee_search.
+프로젝트 이름은 구체적인 사업 이름이거나 어떤 일의 경험 요구일 때 projectIds. 고객사·도메인 이름 뒤에 "프로젝트"만 붙은 말은 프로젝트 이름이 아니다:
+  "다라공사 제조 프로젝트" → clientIds "다라공사", domainIds "제조". 고객사·프로젝트 경험을 조건으로 사람을 찾는 것은 employee_search다.
+
+질문한 사람의 역할도 본다: 팀장이 자기 사람을 다른 곳에 내보내는 것은 short_term_support, 영업·PM·HR이 새 프로젝트에 넣을 사람을 찾는 것은 available_staff.
+  scope도 마찬가지로 "우리", "저희"가 누구를 가리키는지는 질문한 사람 기준이다.
 
 branch 주의: "우리 팀에 ○○ 필요해"처럼 사람을 찾는 말은 사내 구성원 검색(QUERY). 채용·교육 판단을 직접 물을 때만 OUT_OF_SCOPE.
   조건 없이 전사 인력 분포·구성을 묻는 것도 QUERY (skill_distribution). 사람 이름만 있고 무엇을 알고 싶은지 모호하면 CLARIFY_PURPOSE.
+  CLARIFY_PURPOSE는 intent를 하나로 정할 수 없을 때만이다. intent를 정할 수 있으면 조건이 적거나 없어도 QUERY (필요한 칸은 뒤에서 따로 되묻는다).
 
 alias: 그 이름의 영문·정식 표기를 알면 적는다 (파이썬 → Python, 쿠버 → Kubernetes). 모르면 빈 문자열.
 
-형식: {{"branch": "...", "intent": "...", "conditions": [{{"field": "...", "text": "...", "alias": "..."}}]}}
+expand (펼칠 정보): 찾은 사람들에 대해 알고 싶어 하는 관계. 아래 값만, 없으면 [].
+- skill: 기술·스택·언어·도구
+- role: 프로젝트에서 맡은 역할
+- domain: 산업·업종·도메인
+- client: 고객사·회사·기관
+- project: 프로젝트 목록·이력·경력 사항
+사람을 거르는 말은 expand가 아니라 conditions다: "보험 도메인 QA", "Go 개발자", "물류 프로젝트 해 본 사람", "경력 10년 이상"은 expand [].
+찾은 사람들의 그 관계를 묻거나 보여 달라고 하면 expand. 분포·점검 질문에서 세어 볼 대상도 expand.
+
+scope (찾는 범위): 질문한 사람이 자기 팀·자기 조직 사람 안에서만 찾으면 "my_team", 아니면 "all".
+  누구의 팀인지가 기준이다. 다른 팀을 가리키거나 회사 전체를 말하면 "all". "팀"이 들어간 직급·역할 이름은 범위가 아니다.
+career (총 경력 연수 조건, 년): {{"min": 이상, "max": 미만}} 또는 null. 숫자를 말하면 그대로, 수준을 말하면 아래 기준.
+  신입·주니어·초급 → {{"min": null, "max": 7}} / 중견·미들·중급 → {{"min": 7, "max": 15}} / 시니어·고급·베테랑 → {{"min": 15, "max": null}}
+  "N년 이상"·"N년차 이상" → min N · "N년 미만·이하" → max N(이하는 N+1) · "N년차 (안팎·정도)" → min N-2, max N+3.
+  경력 말이 없으면 null. 직급 이름(PM·PL·팀장급)은 경력이 아니다.
+projectStatus (프로젝트 진행 상태 조건): 이미 끝난 프로젝트만 보면 "ended", 지금 진행 중인 프로젝트만 보면 "ongoing", 상태를 따지지 않으면 null.
+  앞으로의 일정(언제 끝나면 투입 등)은 상태 조건이 아니다 (null). 부정("안 끝난")은 뜻대로 바꾼다.
+
+형식: {{"branch": "...", "intent": "...", "conditions": [{{"field": "...", "text": "...", "alias": "...", "keywords": []}}], "expand": [...], "scope": "all", "projectStatus": null, "career": null}}
 employeeName도 conditions에 field로 적는다.
 
 예시 (이름은 지어낸 것):
 질문: 가나물산 스마트 물류센터 WMS 고도화 2차 끝나고 QA 담당으로 들어간 팀원들 기술 보여줘
-답: {{"branch": "QUERY", "intent": "project_review", "conditions": [{{"field": "projectIds", "text": "가나물산 스마트 물류센터 WMS 고도화 2차", "alias": ""}}, {{"field": "roleIds", "text": "QA 담당", "alias": ""}}]}}
+답: {{"branch": "QUERY", "intent": "project_review", "conditions": [{{"field": "projectIds", "text": "가나물산 스마트 물류센터 WMS 고도화 2차", "alias": ""}}, {{"field": "roleIds", "text": "QA 담당", "alias": ""}}], "expand": ["skill"], "scope": "my_team", "projectStatus": "ended"}}
 질문: 3월부터 들어갈 수 있는 제3보험 쪽 엣지 플랫폼 엔지니어 중 노드js 되는 사람 5명
-답: {{"branch": "QUERY", "intent": "available_staff", "conditions": [{{"field": "domainIds", "text": "제3보험", "alias": ""}}, {{"field": "roleIds", "text": "엣지 플랫폼 엔지니어", "alias": ""}}, {{"field": "skillIds", "text": "노드js", "alias": "Node.js"}}]}}"""
+답: {{"branch": "QUERY", "intent": "available_staff", "conditions": [{{"field": "domainIds", "text": "제3보험", "alias": ""}}, {{"field": "roleIds", "text": "엣지 플랫폼 엔지니어", "alias": ""}}, {{"field": "skillIds", "text": "노드js", "alias": "Node.js"}}], "expand": [], "scope": "all", "projectStatus": null}}
+질문: 물류 정산 시스템을 처음부터 구축해 본 Go 개발자
+답: {{"branch": "QUERY", "intent": "employee_search", "conditions": [{{"field": "projectIds", "text": "물류 정산 시스템을 처음부터 구축", "alias": "", "keywords": ["물류", "정산"]}}, {{"field": "skillIds", "text": "Go", "alias": "Go"}}, {{"field": "jobIds", "text": "개발자", "alias": ""}}], "expand": [], "scope": "all", "projectStatus": null}}
+질문: 라마전자 프로젝트 해 본 데이터 엔지니어들은 주로 어떤 업종 일을 했고 무슨 역할이었어?
+답: {{"branch": "QUERY", "intent": "employee_search", "conditions": [{{"field": "clientIds", "text": "라마전자", "alias": ""}}, {{"field": "roleIds", "text": "데이터 엔지니어", "alias": ""}}], "expand": ["domain", "role"], "scope": "all", "projectStatus": null}}"""
 PICK = """너는 회사 인력 검색 챗봇이다. 질문 속 조건 표기마다 후보 표준 항목 중 같은 것을 고른다. JSON 객체 하나로 답한다.
 - 후보 목록에 있는 ID만 쓴다. 표기와 같은 것을 가리키는 후보를 고른다 (줄임말·한글/영문 표기·오타·같은 뜻의 다른 말 포함).
 - 표기가 여러 후보를 함께 가리키는 일반 표현이면 모두 ("금융" → 제1금융, 제2금융).
@@ -272,7 +308,7 @@ def _base(req: dict) -> dict:
 
 
 def _user_message(req: dict, base: dict) -> str:
-    lines = [f"질문 시각: {req.get('askedAt')}"]
+    lines = [f"질문 시각: {req.get('askedAt')}"] + ([f"질문한 사람: {req['role']}"] if req.get("role") else [])
     turns = [f"- {t['role']}: {t['text']}" for t in (req.get("history") or [])][-6:]
     if turns:
         lines += ["이전 대화:"] + turns
@@ -308,9 +344,36 @@ def parse(req: dict, base: dict) -> dict:
             if t and re.search(re.escape(t) + r"\s*(도메인\s*)?" + w, q):
                 field, marked = f, True
         if t and make_key(t) in make_key(q) and t not in STOP:
-            conds.append({"field": field, "text": t, "alias": str(c.get("alias") or "").strip(), "marked": marked})
-    return {"branch": a.get("branch") if a.get("branch") in BRANCH else "QUERY",
-            "intent": a.get("intent") if a.get("intent") in INTENTS else "employee_search", "conditions": conds}
+            kws = [k.strip() for k in c.get("keywords") or [] if isinstance(k, str) and k.strip() and make_key(k) in make_key(q)]   # 질문에 있는 낱말만
+            conds.append({"field": field, "text": t, "alias": str(c.get("alias") or "").strip(), "marked": marked, "keywords": kws})
+    for c in conds:                                            # 핵심 낱말에서 다른 조건 이름은 뺌 ("Java기반 결제…" → Java 는 기술 조건)
+        others = {make_key(o["text"]) for o in conds if o is not c}
+        c["keywords"] = [k for k in c.get("keywords", []) if make_key(k) not in others]
+    branch = a.get("branch") if a.get("branch") in BRANCH else "QUERY"
+    intent = a.get("intent") if a.get("intent") in INTENTS else "employee_search"
+    # local: 목업 구성원 이름이 사번(V015)이라 LLM이 사람으로 못 봄 → 사번은 사람 이름으로. ponytail: 실제 이름이 적재되면 삭제
+    for c in conds:                                            # 사번 모양이면 어느 칸으로 나왔든 사람 (LLM이 고객사로 보기도 함)
+        if EMPLOYEE_ID.fullmatch(c["text"]):
+            c["field"] = "employeeName"
+    if (emp := EMPLOYEE_ID.search(q)) and not any(c["field"] == "employeeName" for c in conds):
+        conds.append({"field": "employeeName", "text": emp[0], "alias": "", "marked": False})
+        branch = "QUERY" if branch == "CLARIFY_TARGET" else branch
+        if re.search(INTENT_WORDS["growth_check"], q):
+            intent = "growth_check"
+    expand = [e for e in dict.fromkeys(a.get("expand") or []) if e in EXPAND]   # 펼칠 정보 (LLM). 모르는 값은 버림
+    scope = a.get("scope") if a.get("scope") in ("all", "my_team") else None
+    status = a.get("projectStatus") if a.get("projectStatus") in ("ended", "ongoing") else None
+    num = lambda v: int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 60 else None   # 서버 칸이 정수
+    car = a.get("career") if isinstance(a.get("career"), dict) else {}
+    career = {"min": num(car.get("min")), "max": num(car.get("max"))}
+    return {"branch": branch, "intent": intent, "conditions": conds, "expand": expand, "scope": scope, "projectStatus": status,
+            "career": career if career["min"] is not None or career["max"] is not None else None}
+
+
+EXPAND = ("skill", "role", "domain", "client", "project")
+
+
+EMPLOYEE_ID = re.compile(r"\bV\d{3,}\b")
 
 
 def rule_ids(field: str, text: str, question: str, only: bool = False) -> tuple[str | None, list[str]]:
@@ -340,7 +403,7 @@ def pick_ids(question: str, todo: list[tuple[dict, dict]]) -> dict:
     for i, (c, cands) in enumerate(todo):
         lines.append(f"\n[{i}] 표기 「{c['text']}」 (종류 추정 {c['field']})")
         lines += [f"  {cid} ({f}) {record(FIELD_TYPE[f], cid)['name']}" for cid, f in cands.items()]
-    a = llm_json(PICK, "\n".join(lines), model=PARSE_MODEL, timeout=PARSE_TIMEOUT, retries=PARSE_RETRIES)
+    a = llm_json(PICK, "\n".join(lines), model=PICK_MODEL, timeout=PARSE_TIMEOUT, retries=PARSE_RETRIES)
     return {x.get("i"): x for x in a.get("links") or [] if isinstance(x, dict)}
 
 
@@ -349,7 +412,7 @@ def link_conditions(question: str, conds: list[dict]) -> tuple[list[dict], str |
     q, out, todo, person = question, [], [], None
     for c in conds:
         if c["field"] == "employeeName":
-            person = person or person_name(c["text"], q)
+            person = person or (c["text"] if EMPLOYEE_ID.fullmatch(c["text"]) else person_name(c["text"], q))   # local: 사번
             continue
         text = re.sub(r"\s*프로젝트$", "", c["text"]) or c["text"]
         if c["field"] == "projectIds" and text != c["text"]:          # "고객사 도메인 프로젝트" → 모든 낱말이 고객사·도메인이면 나눔
@@ -459,10 +522,17 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         filters["availability"] = avail
     if period and (span := resolve_period(period[0], asked)):
         filters["period"] = span
-    if ENDED.search(q):
-        filters["projectStatus"] = "ended"
-    if (years := num(r"(\d+)\s*년\s*(?:차(?!세대)|이상)")):    # "15년 이상", "15년차 (이상)" → 15년 이상 ("'13년 차세대"는 아님)
-        filters["minCareerYears"], filters["careerScope"] = years, "total"
+    if parsed.get("projectStatus"):                           # 프로젝트 상태·범위: 질문 해석(LLM). 이어지는 질문은 앞 조건을 그대로 둠
+        filters["projectStatus"] = parsed["projectStatus"]
+    if parsed.get("scope"):
+        filters["scope"] = parsed["scope"]
+    if c := parsed.get("career"):                              # 경력 (LLM①: 숫자·수준 → 년 범위). 이어지는 질문은 앞 조건을 그대로 둠
+        filters.pop("minCareerYears", None); filters.pop("maxCareerYears", None)
+        if c.get("min") is not None:
+            filters["minCareerYears"] = c["min"]
+        if c.get("max") is not None:
+            filters["maxCareerYears"] = c["max"]
+        filters["careerScope"] = "total"
     if name:
         target["employeeName"] = name
         resolved.append({"text": name, "field": "employeeName", "standardIds": [], "status": "name"})
@@ -472,13 +542,11 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         p = parsed["intent"]
         intent = p if p != base["intent"] and re.search(INTENT_WORDS.get(p, r"$^"), q) else base["intent"]
     else:
-        intent = parsed["intent"]
-        if intent == "employee_search" and (filters.get("clientIds") or target.get("similarToProjectId")):
-            intent = "similar_experience"                      # 고객사·프로젝트 경험으로 찾기
-        elif intent == "employee_search" and month:
-            intent = "available_staff"                         # 투입 시점이 있으면 투입 가능 인력
+        intent = parsed["intent"]                              # 목적은 질문 해석(LLM) 그대로
+    if intent == "short_term_support":
+        filters["scope"] = "my_team"                           # 단기 지원 = 팀장의 현재 팀원 안에서 (명세)
     return {"type": "query", "intent": intent, "filters": filters, "target": target, "resolved": resolved,
-            "limit": num(r"(\d+)\s*명") or base.get("limit") or DEFAULT_LIMIT}
+            "limit": num(r"(\d+)\s*명") or base.get("limit") or DEFAULT_LIMIT, "expand": parsed.get("expand", [])}
 
 
 def respond(req: dict) -> dict:

@@ -69,14 +69,14 @@ def _month(asked_at: str) -> str:
 def evidence(c: dict, query: dict, asked_at: str) -> list[dict]:
     """조건의 수행 시기·끝난 프로젝트에 맞는 프로젝트만. 각 프로젝트에 표준 목록의 고객사·도메인을 붙인다."""
     f = query.get("filters") or {}
-    period, ended = f.get("period"), f.get("projectStatus") == "ended"
+    period, status, now = f.get("period"), f.get("projectStatus"), _month(asked_at)
     clients, domains = project_links()
     out = []
     for p in c.get("projects") or []:
         start, end = p.get("start"), p.get("end")
         if period and ((end and end < period["from"]) or (start and start > period["to"])):
             continue
-        if ended and not (end and end < _month(asked_at)):
+        if status == "ended" and not (end and end < now) or status == "ongoing" and end and end < now:
             continue
         pid = p.get("projectId")
         out.append({**p, "clientIds": clients.get(pid, []), "domainIds": domains.get(pid, [])})
@@ -158,10 +158,11 @@ def state_text(req: dict) -> str:
         conds.append(f"투입 가능 {a['from']}" + (f"~{a['to']}" if a.get("to") and a["to"] != a["from"] else ""))
     if p := f.get("period"):
         conds.append(f"수행 시기 {p['from']}~{p['to']}")
-    if f.get("projectStatus") == "ended":
-        conds.append("끝난 프로젝트")
-    if f.get("minCareerYears"):
-        conds.append(f"경력 {f['minCareerYears']}년 이상")
+    if f.get("projectStatus"):
+        conds.append({"ended": "끝난 프로젝트", "ongoing": "진행 중인 프로젝트"}[f["projectStatus"]])
+    if f.get("minCareerYears") is not None or f.get("maxCareerYears") is not None:
+        lo, hi = f.get("minCareerYears"), f.get("maxCareerYears")
+        conds.append(f"경력 {lo:g}~{hi:g}년" if lo is not None and hi is not None else f"경력 {lo:g}년 이상" if lo is not None else f"경력 {hi:g}년 미만")
     return f"사용자 질문: {req['question']} / 기준일: {req['askedAt']} / 조건: {', '.join(conds) or '없음'}"
 
 

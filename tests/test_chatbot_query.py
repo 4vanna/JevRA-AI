@@ -20,9 +20,10 @@ def R(text, field, ids=(), status=None, suggestions=()):
             "confidence": 1.0 if ids else 0.6, "suggestions": list(suggestions), "hrReason": None if ids else "LOW_CONFIDENCE"}
 
 
-def respond(question, branch="QUERY", resolved=(), intent="employee_search", name=None, history=None, pending=None, llm=None):
-    """질문 해석(분기·intent)과 조건 연결 결과를 정해 두고 respond. llm: 되묻는 문장 LLM 답 (None이면 호출 실패)"""
-    parsed = {"branch": branch, "intent": intent, "conditions": []}
+def respond(question, branch="QUERY", resolved=(), intent="employee_search", name=None, history=None, pending=None, llm=None, **parsed_extra):
+    """질문 해석(분기·intent)과 조건 연결 결과를 정해 두고 respond. llm: 되묻는 문장 LLM 답 (None이면 호출 실패)
+    parsed_extra: 질문 해석이 함께 뽑는 칸 (career·projectStatus·scope·expand)"""
+    parsed = {"branch": branch, "intent": intent, "conditions": [], **parsed_extra}
     with mock.patch.object(Q, "parse", return_value=parsed) as ask, \
             mock.patch.object(Q, "link_conditions", return_value=([dict(r) for r in resolved], name)), \
             mock.patch.object(Q, "member_skill_ids", return_value={"S001": ["MS001"]}), \
@@ -64,6 +65,16 @@ class LinkTest(unittest.TestCase):
                          [("skillsetIds", "공공", True), ("skillIds", "자바", False)])   # 표시 단어가 종류를 정함, 질문에 없는 표기·일반어는 버림
         got = self.parse("자바 사람", [], branch="?", intent="?")
         self.assertEqual((got["branch"], got["intent"]), ("QUERY", "employee_search"))           # 모르는 값은 기본값
+
+    def test_parse_requirement_and_extras(self):
+        got = self.parse("Java기반 결제 시스템 설계 경험 풍부한 시니어, 끝난 프로젝트 기술 보여줘",
+                         [{"field": "skillIds", "text": "Java"}, {"field": "projectIds", "text": "결제 시스템 설계", "keywords": ["결제", "Java", "없는말"]}],
+                         expand=["skill", "?"], scope="?", projectStatus="ended", career={"min": 15, "max": None})
+        req = got["conditions"][1]
+        self.assertEqual((req["text"], req["keywords"]), ("결제 시스템 설계", ["결제"]))   # 경험 요구도 조건, 핵심 낱말은 질문에 있고 다른 조건이 아닌 것만
+        self.assertEqual((got["expand"], got["scope"], got["projectStatus"], got["career"]), (["skill"], None, "ended", {"min": 15, "max": None}))
+        got = self.parse("V181 연차 대비 어때", [])
+        self.assertEqual([(c["field"], c["text"]) for c in got["conditions"]], [("employeeName", "V181")])   # 사번도 사람
 
     def test_rules(self):
         self.assertEqual(Q.rule_ids("jobIds", "개발자", "개발자 찾아줘"), ("jobIds", ["J05"]))            # 꾸밈말 없는 직군
@@ -137,23 +148,27 @@ class LinkRuleTest(unittest.TestCase):
 class BuildQueryTest(unittest.TestCase):
     """규칙으로 채우는 칸과 이전 조건 합치기"""
     def test_rules(self):
-        out, _ = respond("5월에 투입 가능한 자바 되는 사람 10명, 10년 차 이상", resolved=JAVA, intent="available_staff")
+        out, _ = respond("5월에 투입 가능한 자바 되는 사람 10명, 10년 차 이상", resolved=JAVA, intent="available_staff", career={"min": 10, "max": None})
         self.assertEqual(out["filters"], {"skillIds": ["S001"], "memberSkillIds": ["MS001"], "availability": {"from": "2027-05", "to": "2027-05"},
                                           "minCareerYears": 10, "careerScope": "total"})
         self.assertEqual((out["intent"], out["limit"]), ("available_staff", 10))
-        out, _ = respond("15년차 개발자 찾아줘", resolved=[R("개발자", "jobIds", ["J05"])])
-        self.assertEqual((out["filters"]["minCareerYears"], out["filters"]["jobIds"]), (15, ["J05"]))   # "N년차"도 N년 이상
+        out, _ = respond("시니어 개발자 찾아줘", resolved=[R("개발자", "jobIds", ["J05"])], career={"min": 15, "max": None})
+        self.assertEqual((out["filters"]["minCareerYears"], out["filters"]["jobIds"]), (15, ["J05"]))   # 경력은 질문 해석(LLM)이 년 범위로
+        out, _ = respond("주니어 개발자", resolved=[R("개발자", "jobIds", ["J05"])], career={"min": None, "max": 7})
+        self.assertEqual((out["filters"].get("minCareerYears"), out["filters"]["maxCareerYears"]), (None, 7))
         self.assertNotIn("minCareerYears", respond("2015년 프로젝트 해본 사람", resolved=JAVA)[0]["filters"])
         for q in ("가나 '13년 차세대 구축이랑 비슷한 경험", "가나 2001년 차세대 시스템 구축 해본 사람"):
             self.assertNotIn("minCareerYears", respond(q, resolved=JAVA)[0]["filters"])     # 프로젝트 이름 속 "차세대"는 연차가 아님
-        out, _ = respond("가나 물류 구축 끝난 뒤 팀원 기술", resolved=[R("가나 물류 구축", "projectIds", ["P0001"])], intent="project_review")
-        self.assertEqual(out["filters"], {"projectIds": ["P0001"], "projectStatus": "ended"})
+        out, _ = respond("가나 물류 구축 끝난 뒤 팀원 기술", resolved=[R("가나 물류 구축", "projectIds", ["P0001"])], intent="project_review",
+                         projectStatus="ended", expand=["skill"])
+        self.assertEqual(out["filters"], {"projectIds": ["P0001"], "projectStatus": "ended"})   # 상태는 질문 해석(LLM)
+        self.assertEqual(out["expand"], ["skill"])
 
     def test_intent_rules(self):
         out, _ = respond("가나물산 경험 있는 사람", resolved=[R("가나물산", "clientIds", ["C01"])])
-        self.assertEqual(out["intent"], "similar_experience")            # 고객사 경험으로 찾기
-        out, _ = respond("다음 달 자바 되는 사람", resolved=JAVA)
-        self.assertEqual(out["intent"], "available_staff")               # 시점이 있으면 투입 가능 인력
+        self.assertEqual(out["intent"], "employee_search")               # 목적은 질문 해석(LLM) 그대로 (고객사 경험도 사람 찾기)
+        out, _ = respond("우리 팀에서 다음 달 지원 보낼 사람", resolved=JAVA, intent="short_term_support")
+        self.assertEqual((out["intent"], out["filters"]["scope"]), ("short_term_support", "my_team"))   # 단기 지원은 팀원 안에서
 
     def test_similar_and_client_in_project(self):
         out, _ = respond("[가나물산] 물류 구축이랑 비슷한 거 해본 사람",
