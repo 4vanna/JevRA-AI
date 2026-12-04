@@ -17,7 +17,8 @@
 도구 형식: TOOLS[이름](args, prev) → {"status": "ok" | "error", "error": 실패 이유, <REQUIRED 칸>, ...}
     prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다.
     search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
-    지금 TOOLS 는 전부 미구현 stub (도구 이슈에서 교체).
+    미구현 도구는 stub (도구 이슈에서 교체). 구현: compare_people (compare.py)
+    도구가 {"status": "clarify", "about", "question", "options"} 를 돌려주면 그 자리에서 멈추고 되묻는다 (pending 은 answer 가 붙임).
 
 결과 모양 (REQUIRED 칸 안. 적힌 키는 꼭 있어야 하고(SHAPE 가 검사), 다른 키는 더 넣어도 된다):
     search_people         candidates  [{"employeeId", "careerYears", "projects": [{"projectId", "roleIds", "skillIds", "start", "end"}],
@@ -40,6 +41,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+import compare
 from query import member_skill_ids, respond
 from preprocess import _standard
 
@@ -154,7 +156,7 @@ def _stub(issue: str):
 
 
 TOOLS = {"search_people": _stub("AI-1"), "evaluate_candidates": _stub("AI-2"), "get_career_evidence": _stub("AI-3"),
-         "aggregate_capabilities": _stub("AI-4"), "compare_people": _stub("AI-5")}
+         "aggregate_capabilities": _stub("AI-4"), "compare_people": compare.run}
 
 
 # ---------------------------------------------------------------------------
@@ -234,6 +236,8 @@ def check(step: dict, out: dict | None) -> str | None:
 
 def verify(s: State) -> State:
     for i, (step, out) in enumerate(zip(s["steps"], s["results"])):
+        if out and out.get("status") == "clarify":
+            break                                               # 되묻기 뒤 단계는 실행하지 않았다 (누락 아님)
         if kind := check(step, out):
             return {"problem": {"step": i, "tool": step["tool"], "kind": kind, "error": (out or {}).get("error")}}
     return {"problem": None}
@@ -253,7 +257,19 @@ def repair(s: State) -> State:
     return {"steps": steps, "results": s["results"][:i] + [None] * (len(steps) - i), "repairs": s["repairs"] + 1}
 
 
+def _clarify(s: State, out: dict) -> dict:
+    """도구가 되묻기를 요청: 질문 해석의 되묻기와 같은 모양. 보기를 고르면 query.choose 가 pending 에 더해 다시 검색"""
+    q = s["query"]
+    pending = {"intent": q.get("intent"), "filters": q.get("filters") or {}, "target": q.get("target") or {},
+               "resolved": q.get("resolved") or [], "clarify": out["about"], "clarifyCount": 1}
+    return {"type": "clarify", "about": out["about"], "question": out["question"],
+            "options": (out.get("options") or []) + [{"label": "기타 (직접 입력)", "other": True}],
+            "resolved": q.get("resolved") or [], "pending": pending}
+
+
 def answer(s: State) -> State:
+    if asked := next((out for out in s["results"] if out and out.get("status") == "clarify"), None):
+        return {"response": _clarify(s, asked)}
     p, r = s["problem"], s["route"]
     done = {st["tool"]: out for st, out in zip(s["steps"], s["results"]) if out and out.get("status") == "ok"}
     found = (done.get("search_people") or {}).get("candidates")
