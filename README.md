@@ -62,7 +62,7 @@ python -m unittest discover tests       # 단위 테스트 (네트워크 없이)
 python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
 ```
 
-- `data/test/`(시험용 프로필·정답지)는 최종 평가 1회용입니다. 개발 중에는 돌리지 않습니다. 생성 방법은 `generator/생성기준.md` 「시험용 데이터」.
+- `data/test/`(시험용 프로필·정답지)는 최종 평가 1회용입니다. 개발 중에는 돌리지 않습니다. (데이터 생성기 `generator/`는 2026-12-04에 삭제, 만든 데이터만 남김)
 - 응답은 `out/cache/judge/`에 저장되어, 같은 질문은 다시 호출하지 않습니다 (다시 돌리면 비용 0).
 - Jev 호출이 실패하면 `config/models.yml`의 `fallback`(Gemini Decision)으로 교체 호출하고, 그래도 실패하면 HR 검토로 넘깁니다.
 - 판정 순서: HR 별칭 → 호출 전 규칙 → 모델 별칭 → Jev. 별칭은 `out/alias/aliases.jsonl`에 쌓입니다 (모델 판정은 그 모델의 자동 확정 기준값 `thresholds.auto` 이상만). `eval/judge.py`는 외운 답을 막으려고 기본으로 별칭을 끄며, `--alias`로 켭니다.
@@ -73,8 +73,6 @@ python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만�
 ```bash
 python eval/compare.py                  # 질의 해석: 개발용·개발용2·검증용 요약 (검증용은 합계만)
 python eval/questions.py --set dev2     # 질의 해석 한 세트 자세히
-python eval/rank.py --set dev           # 후보 랭킹: 가상 프로필 가짜 DB, 규칙 정답 등급 대조
-python eval/rank.py --set dev --good-only   # 조건을 모두 충족한 사람끼리의 순서
 ```
 
 - 질문 세트(`data/questions/`)와 기준은 [docs/question_set.md](docs/question_set.md). 고칠 때는 개발용·개발용2만 보고, 검증용은 합계만 봅니다. 시험용은 쓰지 않습니다.
@@ -94,8 +92,7 @@ curl http://localhost:8000/health       # {"status":"ok"}
 | `POST /api/v1/standards/refresh` | BE에서 표준 목록·별칭을 다시 가져옴 (`BE_STANDARDS_URL`) | `src/standards.py` |
 | `POST /api/v1/normalize` | 프로필 1건 정규화 (MD 원문 또는 폼) | [docs/normalize_output.md](docs/normalize_output.md) |
 | `POST /api/v1/normalize/hr-decisions` | HR 확정 결과 → 별칭 저장, BE `entity_alias` 행 반환 | [docs/normalize_output.md](docs/normalize_output.md) |
-| `POST /api/v1/chat` | 질문 → 검색 조건(query) / 되묻기(clarify) / 안내(notice) | [docs/chatbot_query.md](docs/chatbot_query.md) |
-| `POST /api/v1/chat/rank` | BE가 조회한 사람 목록 → 적합도 순 + 추천 이유·미충족 조건 | [docs/chatbot_rank.md](docs/chatbot_rank.md) |
+| `POST /api/v1/chat` | 질문 → 에이전트: 해석 → 도구 실행 계획 → 실행 → 검증·보정 → 답변. 되묻기(clarify)·안내(notice)는 해석 단계에서 | `src/chatbot/agent.py`, 해석은 [docs/chatbot_query.md](docs/chatbot_query.md) |
 
 필드 이름은 camelCase입니다. 배포(이미지 빌드·자동 배포)는 [docs/deployment.md](docs/deployment.md)에 있습니다.
 
@@ -131,20 +128,12 @@ JevRA-AI/
 │  ├─ preprocess_output.md    # 전처리 결과 형식
 │  ├─ normalize_output.md     # 정규화 결과 형식 (BE 공유용)
 │  ├─ chatbot_query.md        # 챗봇 질의 해석 명세 (BE 공유용)
-│  ├─ chatbot_rank.md         # 챗봇 후보 랭킹 명세 (BE 공유용)
 │  ├─ question_set.md         # 챗봇 질문 세트 만드는 법
 │  └─ deployment.md           # 이미지 빌드·자동 배포
 ├─ config/                    # 시스템이 읽는 것
 │  ├─ standard.yml            # 표준 목록
 │  ├─ entity_types.yml        # Jev 판정 설정: 무엇을 물을지 (유형별 후보·문맥·기준)
 │  └─ models.yml              # 판정 모델 설정: 누구에게 물을지 (모델 버전·확신도 기준값)
-├─ generator/                 # 가상 데이터 생성 전용 (시스템은 안 읽음)
-│  ├─ variant_rules.yml       # 표기 변형 규칙
-│  ├─ variant_seeds.yml       # 규칙으로 못 만드는 표기 변형 seed
-│  ├─ 생성기준.md              # 생성기 작성 기준
-│  ├─ generate.py             # 가상 프로필·정답지 생성 스크립트
-│  ├─ questions.py            # 챗봇 질문 세트 생성
-│  └─ *_templates.yml         # 질문 세트별 문장 뼈대
 ├─ src/                       # 시스템 코드
 │  ├─ pipeline.py             # 전체 흐름 (LangGraph): 파싱 → 전처리 → 판정 → 재질의 → 출력
 │  ├─ standards.py            # 표준 목록·별칭을 BE에서 가져와 바꿈
@@ -158,16 +147,15 @@ JevRA-AI/
 │  │  ├─ alias.py             # 별칭: 이전 판정 재사용 (HR 판정 우선, BE entity_alias 반영)
 │  │  └─ decide.py            # 판정 후 분기 (자동 반영·재질의·HR) + 결과 형식
 │  └─ chatbot/
-│     ├─ query.py             # 질문 → query / clarify / notice (Jev·규칙)
-│     ├─ rank.py              # 후보 랭킹 (Jev ④) + 추천 이유·미충족 조건 (규칙)
-│     └─ llm.py               # 되묻는 문장만 쓰는 LLM 호출
+│     ├─ agent.py             # 챗봇 에이전트 (LangGraph): 해석 → 계획 → 도구 실행 → 검증·보정 → 답변
+│     ├─ query.py             # 질문 해석: query / clarify / notice (LLM①·규칙·LLM②)
+│     └─ llm.py               # 챗봇 LLM 호출
 ├─ eval/                      # 정답지 대조 평가 (시스템은 안 읽음)
 │  ├─ candidates.py           # 규칙 정확도·후보 적중률
 │  ├─ judge.py                # Jev 판정 평가 (기준값별 자동화율·위험 오류)
 │  ├─ pipeline.py             # 통과 테스트 (전체 흐름 + 정답지 대조)
 │  ├─ questions.py            # 챗봇 질의 해석 평가 (세트 하나)
-│  ├─ compare.py              # 챗봇 질의 해석 세트별 요약
-│  └─ rank.py                 # 챗봇 후보 랭킹 평가
+│  └─ compare.py              # 챗봇 질의 해석 세트별 요약
 ├─ tests/                     # 단위 테스트 (네트워크 없이: Jev·LLM은 가짜)
 └─ data/
    ├─ generated/              # 가상 프로필 V001.md ~ V200.md
