@@ -20,9 +20,9 @@ def R(text, field, ids=(), status=None, suggestions=()):
             "confidence": 1.0 if ids else 0.6, "suggestions": list(suggestions), "hrReason": None if ids else "LOW_CONFIDENCE"}
 
 
-def respond(question, branch="QUERY", resolved=(), intent="employee_search", name=None, history=None, pending=None, llm=None):
-    """질문 해석(분기·intent)과 조건 연결 결과를 정해 두고 respond. llm: 되묻는 문장 LLM 답 (None이면 호출 실패)"""
-    parsed = {"branch": branch, "intent": intent, "conditions": []}
+def respond(question, branch="QUERY", resolved=(), intent="employee_search", name=None, history=None, pending=None, llm=None, career=None, status=None):
+    """질문 해석(분기·intent·경력·프로젝트 상태)과 조건 연결 결과를 정해 두고 respond. llm: 되묻는 문장 LLM 답 (None이면 호출 실패)"""
+    parsed = {"branch": branch, "intent": intent, "conditions": [], "career": career, "projectStatus": status}
     with mock.patch.object(Q, "parse", return_value=parsed) as ask, \
             mock.patch.object(Q, "link_conditions", return_value=([dict(r) for r in resolved], name)), \
             mock.patch.object(Q, "member_skill_ids", return_value={"S001": ["MS001"]}), \
@@ -73,14 +73,14 @@ class LinkTest(unittest.TestCase):
     def link(self, q, conds, links=None, error=False):
         conds = [{"alias": "", "marked": False, **c} for c in conds]
         kw = {"side_effect": Q.LLMError("x")} if error else {"return_value": links or {}}
-        with mock.patch.object(Q, "pick_ids", **kw) as pick:
+        with mock.patch.object(Q, "pick_ids", **kw) as pick, mock.patch.object(Q, "jev_candidates", return_value={}):
             return Q.link_conditions(q, conds), pick
 
     def test_link_by_llm(self):
-        (out, _), pick = self.link("가나물산 경험", [{"field": "clientIds", "text": "가나물산"}], {0: {"status": "linked", "ids": ["C01", "X"]}})
+        (out, _), pick = self.link("가나물산 경험", [{"field": "clientIds", "text": "가나물산"}], {0: {"status": "same", "ids": ["C01", "X"]}})
         cands = pick.call_args.args[1][0][1]
         self.assertIn("C01", cands)                                           # 모든 표에서 글자 비슷한 후보
-        (out, _), _ = self.link("가나물산 경험", [{"field": "clientIds", "text": "가나물산"}], {0: {"status": "linked", "ids": ["X"]}})
+        (out, _), _ = self.link("가나물산 경험", [{"field": "clientIds", "text": "가나물산"}], {0: {"status": "same", "ids": ["X"]}})
         self.assertEqual(out[0]["status"], "unresolved")                      # 후보에 없는 ID는 버림
 
     def test_small_table_full_list(self):
@@ -90,11 +90,11 @@ class LinkTest(unittest.TestCase):
 
     def test_link_results(self):
         q, c = "Spring 쓰는 사람", [{"field": "skillIds", "text": "Sprin"}]
-        (out, _), pick = self.link(q, c, {0: {"status": "linked", "ids": ["S070"]}})
+        (out, _), pick = self.link(q, c, {0: {"status": "same", "ids": ["S070"]}})
         self.assertEqual((out[0]["status"], out[0]["standardIds"], out[0]["field"]), ("linked", ["S070"], "skillIds"))
         ids = list(pick.call_args.args[1][0][1])[:2]
-        (out, _), _ = self.link(q, c, {0: {"status": "linked", "ids": ids}})
-        self.assertEqual((out[0]["status"], [x["standardId"] for x in out[0]["suggestions"]]), ("unresolved", ids))   # 여러 ID → 후보 되묻기
+        (out, _), _ = self.link(q, c, {0: {"status": "same", "ids": ids}})
+        self.assertEqual((out[0]["status"], out[0]["standardIds"], out[0]["vague"]), ("linked", ids, True))   # 여러 ID → 한 묶음 조건
         (out, _), _ = self.link(q, c, {0: {"status": "none", "ids": []}})
         self.assertEqual((out[0]["status"], out[0]["suggestions"]), ("unresolved", []))
         (out, _), _ = self.link(q, c, error=True)
@@ -137,23 +137,23 @@ class LinkRuleTest(unittest.TestCase):
 class BuildQueryTest(unittest.TestCase):
     """규칙으로 채우는 칸과 이전 조건 합치기"""
     def test_rules(self):
-        out, _ = respond("5월에 투입 가능한 자바 되는 사람 10명, 10년 차 이상", resolved=JAVA, intent="available_staff")
+        out, _ = respond("5월에 투입 가능한 자바 되는 사람 10명, 10년 차 이상", resolved=JAVA, intent="available_staff", career={"min": 10, "max": None})
         self.assertEqual(out["filters"], {"skillIds": ["S001"], "memberSkillIds": ["MS001"], "availability": {"from": "2027-05", "to": "2027-05"},
                                           "minCareerYears": 10, "careerScope": "total"})
         self.assertEqual((out["intent"], out["limit"]), ("available_staff", 10))
-        out, _ = respond("15년차 개발자 찾아줘", resolved=[R("개발자", "jobIds", ["J05"])])
-        self.assertEqual((out["filters"]["minCareerYears"], out["filters"]["jobIds"]), (15, ["J05"]))   # "N년차"도 N년 이상
+        out, _ = respond("15년차 개발자 찾아줘", resolved=[R("개발자", "jobIds", ["J05"])], career={"min": 13, "max": 18})
+        self.assertEqual((out["filters"]["minCareerYears"], out["filters"]["maxCareerYears"], out["filters"]["jobIds"]), (13, 18, ["J05"]))   # "N년차" = 안팎 범위 (LLM①)
         self.assertNotIn("minCareerYears", respond("2015년 프로젝트 해본 사람", resolved=JAVA)[0]["filters"])
         for q in ("가나 '13년 차세대 구축이랑 비슷한 경험", "가나 2001년 차세대 시스템 구축 해본 사람"):
             self.assertNotIn("minCareerYears", respond(q, resolved=JAVA)[0]["filters"])     # 프로젝트 이름 속 "차세대"는 연차가 아님
-        out, _ = respond("가나 물류 구축 끝난 뒤 팀원 기술", resolved=[R("가나 물류 구축", "projectIds", ["P0001"])], intent="project_review")
+        out, _ = respond("가나 물류 구축 끝난 뒤 팀원 기술", resolved=[R("가나 물류 구축", "projectIds", ["P0001"])], intent="project_review",
+                         status="ended")                                  # 끝난 프로젝트: 질문 해석(LLM①)
         self.assertEqual(out["filters"], {"projectIds": ["P0001"], "projectStatus": "ended"})
 
     def test_intent_rules(self):
-        out, _ = respond("가나물산 경험 있는 사람", resolved=[R("가나물산", "clientIds", ["C01"])])
-        self.assertEqual(out["intent"], "similar_experience")            # 고객사 경험으로 찾기
-        out, _ = respond("다음 달 자바 되는 사람", resolved=JAVA)
-        self.assertEqual(out["intent"], "available_staff")               # 시점이 있으면 투입 가능 인력
+        for intent in ("employee_search", "similar_experience"):
+            out, _ = respond("가나물산 경험 있는 사람", resolved=[R("가나물산", "clientIds", ["C01"])], intent=intent)
+            self.assertEqual(out["intent"], intent)                       # 목적은 질문 해석(LLM①) 그대로
 
     def test_similar_and_client_in_project(self):
         out, _ = respond("[가나물산] 물류 구축이랑 비슷한 거 해본 사람",
@@ -198,7 +198,7 @@ class RespondTest(unittest.TestCase):
         out, _ = respond("자바 하는 사람?", branch="CLARIFY_PURPOSE", resolved=JAVA)
         self.assertEqual((out["type"], out["about"], out["question"]), ("clarify", "purpose", Q.CLARIFY["purpose"][0]))
         self.assertEqual(out["pending"], {"intent": None, "filters": {"skillIds": ["S001"], "memberSkillIds": ["MS001"]},
-                                          "target": {}, "limit": 20, "clarify": "purpose", "clarifyCount": 1})
+                                          "target": {}, "limit": 20, "clarify": "purpose", "clarifyCount": 1, "resolved": JAVA})
         self.assertTrue(out["options"])
         pending = {**out["pending"], "clarifyCount": 2}
         self.assertEqual(respond("글쎄", branch="CLARIFY_PURPOSE", pending=pending)[0], {"type": "notice", "reason": "TOO_MANY_CLARIFY"})
@@ -252,7 +252,7 @@ class RespondTest(unittest.TestCase):
         out, _ = respond("자바 NEW ITO 사업 1차 해본 사람", resolved=JAVA + [R("NEW ITO 사업 1차", "projectIds", suggestions=sugg)],
                          intent="available_staff")
         self.assertEqual((out["type"], out["about"]), ("clarify", "candidate"))
-        self.assertEqual([o.get("standardId") for o in out["options"]], ["P1903", "P1483", None])   # 후보 + 기타
+        self.assertEqual([o.get("standardId") for o in out["options"]], ["P1903", "P1483", None, None])   # 후보 + 빼고 찾기 + 기타
         self.assertEqual(out["pending"]["intent"], "available_staff")    # 목적은 이미 앎
         out, _ = respond("자바 Java8 해본 사람", resolved=JAVA + [R("Java8", "skillIds", suggestions=[{"standardId": "S001", "name": "Java", "probability": 0.5}])])
         self.assertEqual(out["type"], "query")                            # 이미 조건에 있는 후보는 묻지 않음
