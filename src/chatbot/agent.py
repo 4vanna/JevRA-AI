@@ -17,8 +17,8 @@
 도구 형식: TOOLS[이름](args, prev) → {"status": "ok" | "error", "error": 실패 이유, <REQUIRED 칸>, ...}
     prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다.
     search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
-    미구현 도구는 stub (도구 이슈에서 교체). 구현: get_career_evidence (evidence.py), aggregate_capabilities (aggregate.py),
-    compare_people (compare.py)
+    미구현 도구는 stub (도구 이슈에서 교체). 구현됨: evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),
+    aggregate_capabilities (aggregate.py), compare_people (compare.py)
 
 결과 모양 (REQUIRED 칸 안. 적힌 키는 꼭 있어야 하고(SHAPE 가 검사), 다른 키는 더 넣어도 된다):
     search_people         candidates  [{"employeeId", "careerYears", "projects": [{"projectId", "roleIds", "skillIds", "start", "end"}],
@@ -41,11 +41,12 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-import compare
-import aggregate
-import evidence
-from query import member_skill_ids, respond
+from query import member_skill_ids, respond   # 먼저: src 하위 폴더(preprocess·normalize)를 sys.path 에 넣는다
 from preprocess import _standard
+import aggregate
+import compare
+import evaluate
+import evidence
 
 MAX_REPAIR = 2
 
@@ -137,10 +138,10 @@ def route(q: dict, question: str) -> dict:
     return out
 
 
-def plan_steps(q: dict, r: dict) -> list[dict]:
-    """분기 → 도구 순서와 인자. 다시 부르면 같은 계획 (repair 가 인자를 되돌릴 때)"""
+def plan_steps(q: dict, r: dict, asked_at: str | None = None) -> list[dict]:
+    """분기 → 도구 순서와 인자. 다시 부르면 같은 계획 (repair 가 인자를 되돌릴 때). asked_at: 질문 날짜 (투입 시점·기간 판단)"""
     args = {"search_people": {"filters": q.get("filters") or {}, "target": q.get("target") or {}},
-            "evaluate_candidates": {"query": q},
+            "evaluate_candidates": {"query": q, "askedAt": asked_at},
             "get_career_evidence": {"expand": r["expand"]},
             "aggregate_capabilities": {"dimensions": r["expand"]},
             "compare_people": {"focus": r.get("focus")}}
@@ -157,7 +158,7 @@ def _stub(issue: str):
     return tool
 
 
-TOOLS = {"search_people": _stub("AI-1"), "evaluate_candidates": _stub("AI-2"), "get_career_evidence": evidence.run,
+TOOLS = {"search_people": _stub("AI-1"), "evaluate_candidates": evaluate.run, "get_career_evidence": evidence.run,
          "aggregate_capabilities": aggregate.run, "compare_people": compare.run}
 
 
@@ -192,7 +193,7 @@ def interpret(s: State) -> State:
 
 def plan(s: State) -> State:
     r = route(s["query"], s["req"].get("question") or "")
-    steps = plan_steps(s["query"], r)
+    steps = plan_steps(s["query"], r, s["req"].get("askedAt"))
     return {"route": r, "steps": steps, "results": [None] * len(steps), "repairs": 0}
 
 
@@ -253,7 +254,7 @@ def repair(s: State) -> State:
     """문제 단계부터 다시. 앞 단계 결과는 그대로 쓴다.
     ponytail: 원인 상관없이 같은 인자로 다시 실행. 원인별 보정(Jev 크기 거절 → 나눠 묻기 등)은 도구가 생기면 여기에 추가"""
     i = s["problem"]["step"]
-    steps = plan_steps(s["query"], s["route"])
+    steps = plan_steps(s["query"], s["route"], s["req"].get("askedAt"))
     return {"steps": steps, "results": s["results"][:i] + [None] * (len(steps) - i), "repairs": s["repairs"] + 1}
 
 
