@@ -30,7 +30,8 @@ PEOPLE = [person("V000", [("P0001", ["R01"], ["S001"], "2024-06"), ("P0002", ["R
 
 def run(dims, filters=None, people=PEOPLE):
     with mock.patch.object(agent, "names", return_value=NAMES):
-        out = aggregate_capabilities({"dimensions": dims, "filters": filters or {}}, {"search_people": {"candidates": people}})
+        found = {"candidates": people, "applied": {"filters": filters or {}, "target": {}}}
+        out = aggregate_capabilities({"dimensions": dims}, {"search_people": found})
     return out, {b["dimension"]: b for b in out["bars"]}
 
 

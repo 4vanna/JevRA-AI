@@ -139,7 +139,7 @@ def plan_steps(q: dict, r: dict) -> list[dict]:
     args = {"search_people": {"filters": q.get("filters") or {}, "target": q.get("target") or {}},
             "evaluate_candidates": {"query": q},
             "get_career_evidence": {"expand": r["expand"]},
-            "aggregate_capabilities": {"dimensions": r["expand"], "filters": q.get("filters") or {}},
+            "aggregate_capabilities": {"dimensions": r["expand"]},
             "compare_people": {"focus": r.get("focus")}}
     return [{"tool": t, "args": args[t]} for t in ORDER[r["branch"]]]
 

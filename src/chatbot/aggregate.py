@@ -1,7 +1,8 @@
 """분포 집계 도구 aggregate_capabilities (분기 ③ 점검·분포, JEV-192)
 
-    입력  args = {"dimensions": [skill·role·domain·client·project·job], "filters": 질문 조건}
+    입력  args = {"dimensions": [skill·role·domain·client·project·job]}
           prev["search_people"]["candidates"] = 검색된 사람들 (서버 사람별 상세)
+          prev["search_people"]["applied"]["filters"] = 검색에 실제로 쓴 조건 (프로젝트 조건을 여기서 읽음)
     출력  {"status": "ok", "bars": [{"dimension", "total", "rows": [{"id", "name", "count"}]}]}
           count = 그 값을 가진 사람 수 (같은 사람은 한 번만), 많은 순. total = 센 사람 수
 
@@ -46,7 +47,8 @@ def run(args: dict, prev: dict) -> dict:
     from agent import names              # agent 가 이 파일을 불러 도구로 등록하므로 순환을 피해 여기서
     dims = [d for d in dict.fromkeys(args.get("dimensions") or []) if d in PROJECT_FIELD or d in ("project", "job")]
     people = (prev.get("search_people") or {}).get("candidates") or []
-    filters, today = args.get("filters") or {}, datetime.date.today().isoformat()[:7]
+    filters = ((prev.get("search_people") or {}).get("applied") or {}).get("filters") or {}
+    today = datetime.date.today().isoformat()[:7]
     counted = []                         # [(사람, 세는 기록)] 프로젝트 조건이 있으면 맞는 기록이 있는 사람만
     for p in people:
         records = _records(p, filters, today)
