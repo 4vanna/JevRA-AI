@@ -8,16 +8,30 @@
     interpret  ⑤ 1~7: 입력 검사·질문 해석·표준 ID 연결·되묻기 (query.respond 그대로)
     plan       ⑤ 8: 목적 → 분기 ①~④ → 도구 순서 (③). 계획은 여기서 한 번
     execute    결과가 없는 단계만 순서대로 실행. 앞 단계 결과는 results 로 넘긴다
-    verify     코드로 판정: error(도구 실패) / missing(필수 결과 없음) / mismatch(요청 조건이 검색에 그대로 안 들어감)
+    verify     코드로 판정: error(도구 실패) / missing(필수 결과가 없거나 모양이 틀림) / mismatch(요청 조건이 검색에 그대로 안 들어감)
     repair     문제 단계부터 다시 실행: 그 단계 이후 결과를 지우고 인자를 계획대로 되돌린다
     answer     숫자는 도구 결과로 코드가 쓴다
 
 검색 0명은 정상 결과: 뒤 단계는 건너뛰고(skipped) 맞지 않은 조건을 안내한다. 조건을 풀거나 다시 검색하지 않는다.
 
-도구 형식: TOOLS[이름](args, prev) → {"status": "ok" | "error", <REQUIRED 칸>, ...}
+도구 형식: TOOLS[이름](args, prev) → {"status": "ok" | "error", "error": 실패 이유, <REQUIRED 칸>, ...}
     prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다.
     search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
-    지금 TOOLS 는 전부 미구현 stub (AI-1~5 에서 교체).
+    지금 TOOLS 는 전부 미구현 stub (도구 이슈에서 교체).
+
+결과 모양 (REQUIRED 칸 안. 적힌 키는 꼭 있어야 하고(SHAPE 가 검사), 다른 키는 더 넣어도 된다):
+    search_people         candidates  [{"employeeId", "careerYears", "projects": [{"projectId", "roleIds", "skillIds", "start", "end"}],
+                                        "skills": [{"skillId"}]}]   서버 사람별 상세 모양. 0명이면 []
+    evaluate_candidates   ranked      {"conditions": [{"key", "label"}],
+                                       "rows": [{"employeeId", "rank", "recommended", "scores": {조건 key: 0~1 | None}}],
+                                       "axes": [조건 key 0~2개]}
+                                       rows 는 순위 순 (rank 1부터, 순위 없으면 None). recommended 최대 TOP명.
+                                       scores = Jev 적합 확률, 판정 실패는 None (0 아님). 산점도는 axes 가 2개일 때만
+    get_career_evidence   evidence    [{"employeeId", "markdown", "nodes": [{"type", "id", "name", "source"}]}]
+                                       type = skill·role·domain·client·project (펼칠 것), source = graph | md
+    aggregate_capabilities bars       [{"dimension", "total", "rows": [{"id", "name", "count"}]}]   같은 사람은 한 번만 셈
+    compare_people        table       {"metrics": [{"key", "label"}], "people": [{"employeeId", "values": {지표 key: 값}}],
+                                       "average": {지표 key: 값}}
 """
 from __future__ import annotations
 
@@ -58,6 +72,36 @@ ORDER = {"people": ["search_people", "evaluate_candidates", "get_career_evidence
 # 도구마다 꼭 있어야 하는 결과 칸 (없으면 missing)
 REQUIRED = {"search_people": "candidates", "evaluate_candidates": "ranked", "get_career_evidence": "evidence",
             "aggregate_capabilities": "bars", "compare_people": "table"}
+TOP = 10    # 추천(카드·관계 그래프 강조) 최대 인원. 나머지는 산점도 회색 점
+
+
+def _rows(v, *keys) -> bool:
+    """dict 목록이고 원소마다 keys 가 있음"""
+    return isinstance(v, list) and all(isinstance(x, dict) and all(k in x for k in keys) for x in v)
+
+
+def _prob(v) -> bool:
+    return v is None or (isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 1)
+
+
+def _ranked(v) -> bool:
+    if not (isinstance(v, dict) and _rows(v.get("conditions"), "key", "label")
+            and _rows(v.get("rows"), "employeeId", "rank", "recommended", "scores") and isinstance(v.get("axes"), list)):
+        return False
+    keys = {c["key"] for c in v["conditions"]}
+    return (len(v["axes"]) <= 2 and set(v["axes"]) <= keys and sum(bool(r["recommended"]) for r in v["rows"]) <= TOP
+            and all(isinstance(r["scores"], dict) and set(r["scores"]) <= keys and all(map(_prob, r["scores"].values()))
+                    for r in v["rows"]))
+
+
+# 필수 칸 모양 검사 (위 "결과 모양"). 틀리면 missing
+SHAPE = {"candidates": lambda v: _rows(v, "employeeId", "projects") and all(_rows(x["projects"], "projectId") for x in v),
+         "ranked": _ranked,
+         "evidence": lambda v: _rows(v, "employeeId", "markdown", "nodes") and all(_rows(x["nodes"], "type", "id", "name", "source") for x in v),
+         "bars": lambda v: _rows(v, "dimension", "total", "rows") and all(_rows(b["rows"], "id", "name", "count") for b in v),
+         "table": lambda v: (isinstance(v, dict) and _rows(v.get("metrics"), "key", "label")
+                             and _rows(v.get("people"), "employeeId", "values") and isinstance(v.get("average"), dict))}
+
 LABEL = {"search_people": "사람 찾기", "evaluate_candidates": "항목별 평가", "get_career_evidence": "경력 근거",
          "aggregate_capabilities": "분포 집계", "compare_people": "비교"}
 
@@ -180,7 +224,8 @@ def check(step: dict, out: dict | None) -> str | None:
         return None
     if out.get("status") != "ok":
         return "error"
-    if REQUIRED[step["tool"]] not in out:
+    key = REQUIRED[step["tool"]]
+    if key not in out or not SHAPE[key](out[key]):
         return "missing"
     if step["tool"] == "search_people" and out.get("applied") != step["args"]:
         return "mismatch"

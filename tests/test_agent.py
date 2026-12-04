@@ -18,6 +18,30 @@ def query(**kw):
     return {**QUERY, "filters": dict(QUERY["filters"]), "resolved": [dict(r) for r in QUERY["resolved"]], **kw}
 
 
+def person(eid):
+    """사람 찾기 결과 한 명 (서버 사람별 상세 모양)"""
+    return {"employeeId": eid, "careerYears": 12, "skills": [{"skillId": "MS1"}],
+            "projects": [{"projectId": "P0001", "roleIds": ["R01"], "skillIds": ["S001"], "start": "2024-01", "end": None}]}
+
+
+# 도구별 결과 예시 = agent.py "결과 모양". 도구 담당자는 이 모양으로 돌려주면 된다
+EXAMPLE = {
+    "evaluate_candidates": {"ranked": {
+        "conditions": [{"key": "c0", "label": "Java"}, {"key": "c1", "label": "결제 시스템 설계 경험"}],
+        "rows": [{"employeeId": "V000", "rank": 1, "recommended": True, "scores": {"c0": 0.92, "c1": 0.71}},
+                 {"employeeId": "V001", "rank": 2, "recommended": True, "scores": {"c0": 0.80, "c1": None}}],   # None = 판정 실패
+        "axes": ["c0", "c1"]}},
+    "get_career_evidence": {"evidence": [
+        {"employeeId": "V000", "markdown": "# V000 경력 기술서 ...",
+         "nodes": [{"type": "domain", "id": "D01", "name": "통신", "source": "graph"}]}]},
+    "aggregate_capabilities": {"bars": [
+        {"dimension": "skill", "total": 2, "rows": [{"id": "S001", "name": "Java", "count": 2}]}]},
+    "compare_people": {"table": {
+        "metrics": [{"key": "java_projects", "label": "Java 프로젝트 수"}],
+        "people": [{"employeeId": "V014", "values": {"java_projects": 5}}], "average": {"java_projects": 3.2}}},
+}
+
+
 class Tools:
     """가짜 도구. calls: 부른 순서. fail: {도구: 실패할 횟수}. found: 검색 결과 사람 수. applied: 검색이 돌려줄 applied (기본은 args 그대로)"""
     def __init__(self, found=2, fail=None, applied=None):
@@ -31,10 +55,10 @@ class Tools:
                 self.fail[name] -= 1
                 return {"status": "error", "error": "가짜 실패"}
             if name == "search_people":
-                return {"status": "ok", "candidates": [{"employeeId": f"V{i:03d}"} for i in range(self.found)],
+                return {"status": "ok", "candidates": [person(f"V{i:03d}") for i in range(self.found)],
                         "applied": self.applied if self.applied is not None else args}
             assert "search_people" in prev, "앞 단계 결과가 넘어와야 한다"
-            return {"status": "ok", agent.REQUIRED[name]: []}
+            return {"status": "ok", **EXAMPLE[name]}
         return tool
 
 
@@ -127,6 +151,33 @@ class FlowTest(unittest.TestCase):
         t.table["aggregate_capabilities"] = lambda args, prev: {"status": "ok"}
         r = run(query(intent="skill_distribution"), t)
         self.assertEqual(r["problem"]["kind"], "missing")
+
+    def test_wrong_shape_is_missing(self):
+        """필수 칸이 있어도 모양이 틀리면 결과 누락 (뒤 도구·화면이 읽을 수 없음)"""
+        ranked = EXAMPLE["evaluate_candidates"]["ranked"]
+        wrong = {"search_people": {"candidates": [{"id": "V000"}]},                                    # employeeId 없음
+                 "evaluate_candidates": {"ranked": {**ranked, "axes": ["c0", "c1", "c2"]}},             # 축 3개
+                 "get_career_evidence": {"evidence": [{"employeeId": "V000", "markdown": "", "nodes": [{"id": "D01"}]}]}}
+        for tool, out in wrong.items():
+            with self.subTest(tool=tool):
+                t = Tools()
+                if tool == "search_people":
+                    t.table[tool] = lambda args, prev, out=out: {"status": "ok", "applied": args, **out}
+                else:
+                    t.table[tool] = lambda args, prev, out=out: {"status": "ok", **out}
+                r = run(query(), t)
+                self.assertEqual((r["type"], r["problem"]["tool"], r["problem"]["kind"]), ("notice", tool, "missing"))
+
+    def test_ranked_rules(self):
+        ranked = EXAMPLE["evaluate_candidates"]["ranked"]
+        ok = agent.SHAPE["ranked"]
+        self.assertTrue(ok(ranked))
+        self.assertTrue(ok({**ranked, "axes": []}))                                                  # 축 0개 = 산점도 없음
+        bad_score = {**ranked, "rows": [{**ranked["rows"][0], "scores": {"c0": 1.5}}]}               # 확률 범위 밖
+        unknown = {**ranked, "rows": [{**ranked["rows"][0], "scores": {"c9": 0.5}}]}                 # 없는 조건
+        too_many = {**ranked, "rows": [{**ranked["rows"][0], "employeeId": f"V{i}"} for i in range(agent.TOP + 1)]}
+        for bad in (bad_score, unknown, too_many):
+            self.assertFalse(ok(bad))
 
     def test_clarify_passes_through_without_tools(self):
         t = Tools()
