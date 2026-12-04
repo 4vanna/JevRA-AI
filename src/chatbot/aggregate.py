@@ -6,7 +6,7 @@
     출력  {"status": "ok", "bars": [{"dimension", "total", "rows": [{"id", "name", "count"}]}]}
           count = 그 값을 가진 사람 수 (같은 사람은 한 번만), 많은 순. total = 센 사람 수
 
-    어느 기록을 세나 (local 클라이언트 services/chat.ts 의 집계를 옮김)
+    어느 기록을 세나
         프로젝트 조건(filters.projectIds · projectStatus)이 있으면  그 조건에 맞는 프로젝트 참여 기록만 (끝난 프로젝트 점검)
                                                                    기술 = 그 프로젝트에서 쓴 기술. 맞는 기록이 없는 사람은 total 에서 뺌
         없으면                                                     모든 프로젝트 기록, 기술 = 보유 기술(skills)
