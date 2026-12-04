@@ -96,7 +96,7 @@ interpret ─(되묻기·안내)→ 끝
 | 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | 조건별 Jev Noul 적합 확률 → 축 2개 → 추천 최대 10명 |
 | 경력 근거 `get_career_evidence` | - | 미구현 (stub) |
 | 분포 집계 `aggregate_capabilities` | `src/chatbot/aggregate.py` | 검색된 사람의 기술·역할·도메인·고객사 등 차원별 인원 (화면은 트리맵) |
-| 비교 `compare_people` | - | 미구현 (stub) |
+| 비교 `compare_people` | `src/chatbot/compare.py` | 한 명 vs 비교 집단 평균 (평균 대비 산점도) |
 
 - 도구는 `run(args, prev)`로 만들고 `agent.py`의 `TOOLS`에 등록합니다. 결과 모양은 `agent.py` 맨 위 "결과 모양", 예시는 `tests/test_agent.py`의 `EXAMPLE`
 - 찾는 범위(내 팀·전사)는 서버가 로그인 권한으로 정합니다
