@@ -4,7 +4,7 @@
               직무·스킬셋("개발자")은 찾는 대상을 가리키는 일반어라 뺌. 조건이 없으면 Jev 없이 검색 순서
     Jev       후보 한 명당 요청 1번, 조건마다 Noul 질문 1개 「이 직원은 {조건}에 해당하는가?」 → 0~1 적합 확률 그대로
               후보 근거 = 경력 프로젝트를 표준 이름으로 풀어 쓴 글 (score.candidate_text). 실패하면 그 사람 점수는 None (0 아님)
-              JEV_LIMIT명까지만 평가 (검색 순서 앞부터). 넘는 사람은 None
+              검색된 사람 전원 평가 (실험: 앞 N명만 평가하면 추천 10명이 크게 바뀜, 180명도 5초). EVALUATE_JEV_LIMIT 로 상한을 둘 수 있음
     축        후보 간 점수 차이(표준편차)가 큰 조건 순. 노이즈의 MIN_SNR배 미만은 축 아님 (다 비슷하면 축 0개 = 산점도 없음)
               두 번째 축은 첫 축과 상관이 CORR_MAX 미만인 것 중 차이가 가장 큰 것 (같이 움직이면 산점도가 대각선 한 줄)
     순위      축 2개: 추천도 = 1 - (축 점수에서 (1,1)까지 거리)/√2 높은 순 / 축 1개: 그 조건 점수 순 / 축 0개: 검색 순서
@@ -23,7 +23,7 @@ from datetime import date
 import judge
 from score import MIN_SD, MIN_SNR, NOISE, TOP, base_conditions, candidate, candidate_text, evidence
 
-JEV_LIMIT = int(os.environ.get("EVALUATE_JEV_LIMIT", "60"))   # ponytail: v3 기준 60명. 평가 인원 실험 뒤 정함
+JEV_LIMIT = int(os.environ["EVALUATE_JEV_LIMIT"]) if os.environ.get("EVALUATE_JEV_LIMIT") else None   # 없으면 전원 (eval/evaluate_tool.py limit)
 WORKERS = 8                 # 동시 Jev 요청 수
 CORR_MAX = 0.9              # 두 축의 상관이 이 이상이면 두 번째 축으로 쓰지 않음
 CORR_MIN_N = 5              # 상관은 두 축 점수가 다 있는 사람이 이만큼 이상일 때만 따짐
@@ -103,12 +103,12 @@ def run(args: dict, prev: dict) -> dict:
     notes = []
     if not conds:
         notes.append("평가할 조건이 없어 검색 순서로 보여 줍니다.")
-    judged = people[:JEV_LIMIT] if conds else []
+    judged = people[:JEV_LIMIT] if conds else []                                   # JEV_LIMIT None = 전원
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
         scores = list(pool.map(lambda d: judge_one(d, q, conds, asked), judged))
     rows = [{"employeeId": d["employeeId"], "scores": s} for d, s in zip(judged, scores)]
     rows += [{"employeeId": d["employeeId"], "scores": {c["key"]: None for c in conds}} for d in people[len(judged):]]
-    if conds and len(people) > JEV_LIMIT:
+    if conds and JEV_LIMIT is not None and len(people) > JEV_LIMIT:
         notes.append(f"Jev 평가는 검색 순서 앞 {JEV_LIMIT}명까지만 했습니다. 나머지 {len(people) - JEV_LIMIT}명은 순위 없이 뒤에 보여 줍니다.")
     failed = sum(all(v is None for v in r["scores"].values()) for r in rows[:len(judged)]) if conds else 0
     if failed:
