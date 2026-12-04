@@ -60,12 +60,12 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(out["table"]["average"], {"level": None, "years": None})
         self.assertEqual(out["basis"]["peers"], 0)
 
-    def test_no_basis_asks_with_own_skills(self):
+    def test_no_basis_is_error_with_ask_options(self):
         me = person("V014", 7, {"MS200": 1, "MS132": 3})
         with mock.patch("query.member_skill_ids", return_value={"S001": ["MS132", "MS160"], "S002": ["MS200"], "MS132": None}):
             out = run({}, me=me)
-        self.assertEqual(out["status"], "clarify")
-        self.assertEqual(out["options"], [{"label": "Java", "field": "skillIds", "standardId": "S001"},
+        self.assertEqual(out["status"], "error")
+        self.assertEqual(out["ask"]["options"], [{"label": "Java", "field": "skillIds", "standardId": "S001"},
                                           {"label": "Python", "field": "skillIds", "standardId": "S002"}])
 
     def test_missing_peers_is_error(self):
@@ -88,15 +88,10 @@ class AgentCompareTest(unittest.TestCase):
         self.assertIsNone(r["problem"])
         self.assertEqual(r["results"]["compare_people"]["table"]["average"]["level"], 1.5)
 
-    def test_clarify_becomes_response_without_retry(self):
-        me = person("V014", 7)
-        r = self.ask(me, PEERS, {})
-        self.assertEqual(r["type"], "clarify")
-        self.assertEqual(r["about"], "basis")
-        self.assertEqual(r["options"][-1], {"label": "기타 (직접 입력)", "other": True})
-        self.assertEqual(r["pending"]["intent"], "growth_check")
-        self.assertEqual(r["pending"]["target"], {"employeeName": "V014"})
-
+    def test_no_basis_fails_after_retries(self):
+        r = self.ask(person("V014", 7), PEERS, {})                            # 도구 되묻기 전: 재실행 뒤 실패 안내
+        self.assertEqual(r["type"], "notice")
+        self.assertEqual(r["problem"]["tool"], "compare_people")
 
 if __name__ == "__main__":
     unittest.main()

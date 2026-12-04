@@ -4,13 +4,14 @@
           prev["search_people"] = {"candidates": [대상 1명], "peers": [비교 집단]}   peers 는 백엔드가 보냄 (#123 댓글의 형식)
               사람 = {"employeeId", "careerYears", "memberSkills": {MS ID: 숙련도 0~3}, "skillsets": {SS ID: {"level": 1~5, "years"}}}
     출력  {"status": "ok", "table": {...}, "points": [...], "basis": {...}}
-          비교 기준을 못 정하면 {"status": "clarify", "about": "basis", "question", "options"} (에이전트가 되묻기로 바꿈)
+          비교 기준을 못 정하면 {"status": "error", "error", "ask": {"about": "basis", "question", "options"}}
+              ponytail: 에이전트에 도구 되묻기가 아직 없어 error (재실행 뒤 실패 안내). 되묻기가 생기면 ask 를 그대로 쓴다
 
     비교 기준 (local 클라이언트 services/chat.ts compareOf 를 옮김, 위에서 먼저 맞는 것)
         1. 질문의 기술 → 보유기술(focus.memberSkillIds) 중 누군가 가진 첫 번째
         2. 질문의 스킬셋(focus.skillsetIds) 중 대상이 가진 첫 번째
         3. 대상이 가진 스킬셋 중 그 직무 경력(years)이 가장 긴 것
-        4. 없으면 되묻기: 대상의 보유기술(숙련도 높은 순 3개)을 보기로
+        4. 없으면 기준 없음 (되묻기용 보기 = 대상의 보유기술, 숙련도 높은 순 3개)
 
     지표 (두 개, 산점도 축과 같음)
         보유기술 기준  level = 숙련도 (0 없음 · 1 하 · 2 중 · 3 상, 대상에게 없으면 0)   years = 총 경력(년)
@@ -48,14 +49,15 @@ def _basis(me: dict, peers: list[dict], focus: dict) -> dict | None:
     return None
 
 
-def _clarify(me: dict) -> dict:
+def _no_basis(me: dict) -> dict:
     from query import member_skill_ids   # 보유기술 → 기술 ID (보기를 고르면 질문 조건 skillIds 로 들어감)
     to_skill = {m: s for s, ms in member_skill_ids().items() if s.startswith("S") for m in ms or []}
     from agent import names
     n, held = names(), me.get("memberSkills") or {}
     skills = dict.fromkeys(to_skill[m] for m in sorted(held, key=lambda m: -held[m]) if m in to_skill)
-    return {"status": "clarify", "about": "basis", "question": QUESTION,
-            "options": [{"label": n.get(s, s), "field": "skillIds", "standardId": s} for s in list(skills)[:OPTIONS]]}
+    return {"status": "error", "error": "비교 기준 없음: 질문에 기술·스킬셋이 없고 대상에게 스킬셋도 없음",
+            "ask": {"about": "basis", "question": QUESTION,
+                    "options": [{"label": n.get(s, s), "field": "skillIds", "standardId": s} for s in list(skills)[:OPTIONS]]}}
 
 
 def run(args: dict, prev: dict) -> dict:
@@ -69,7 +71,7 @@ def run(args: dict, prev: dict) -> dict:
     peers = [p for p in peers if p.get("employeeId") != me.get("employeeId")]
     b = _basis(me, peers, args.get("focus") or {})
     if not b:
-        return _clarify(me)
+        return _no_basis(me)
     from agent import names
     n = names()
     name = n.get(b["id"], b["id"])
