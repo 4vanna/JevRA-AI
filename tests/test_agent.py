@@ -61,6 +61,27 @@ class PlanTest(unittest.TestCase):
 
 
 class FlowTest(unittest.TestCase):
+    def test_every_branch_runs_to_the_end(self):
+        """분기 ①~④ (플로우차트 v7 ③): 도구 순서대로 끝까지, 검색 조건이 그대로 도구에 들어감"""
+        cases = [  # 분기, 해석 결과, 부른 도구, 보여줄 것
+            ("people", query(intent="available_staff", filters={"skillIds": ["S001"], "availability": {"from": "2027-01", "to": "2027-01"}}),
+             ["search_people", "evaluate_candidates", "get_career_evidence"], "graph"),
+            ("similar", query(intent="similar_experience", target={"similarToProjectId": "P0001"}),
+             ["search_people", "evaluate_candidates", "get_career_evidence"], "graph"),
+            ("aggregate", query(intent="skill_distribution", filters={"domainIds": ["D01"]}),
+             ["search_people", "aggregate_capabilities"], "aggregate"),
+            ("growth", query(intent="growth_check", target={"employeeName": "V014"}),
+             ["search_people", "compare_people"], "average"),
+        ]
+        for branch, q, tools, view in cases:
+            with self.subTest(branch=branch):
+                t = Tools()
+                r = run(q, t)
+                self.assertEqual((r["type"], r["branch"], r["view"], r["repairs"]), ("answer", branch, view, 0))
+                self.assertEqual(t.calls, tools)
+                self.assertEqual(list(r["results"]), tools)                     # 모든 단계 결과가 답변에
+                self.assertEqual(r["results"]["search_people"]["applied"]["target"], q["target"])
+
     def test_normal_run(self):
         t = Tools()
         r = run(query(), t)
