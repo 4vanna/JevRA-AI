@@ -28,8 +28,11 @@ PEOPLE = [person("V000", [("P0001", ["R01"], ["S001"], "2024-06"), ("P0002", ["R
           person("V003", [("P0002", ["R02"], ["S002"], None)], skills=["S002"])]
 
 
+GROUPS = {"S001": "프로그래밍 언어", "S002": "프로그래밍 언어", "MS1": "백엔드 개발_프로그래밍 언어", "C01": "SK그룹"}
+
+
 def run(dims, filters=None, people=PEOPLE):
-    with mock.patch.object(agent, "names", return_value=NAMES):
+    with mock.patch.object(agent, "names", return_value=NAMES), mock.patch("aggregate.groups", return_value=GROUPS):
         found = {"candidates": people, "applied": {"filters": filters or {}, "target": {}}}
         out = aggregate_capabilities({"dimensions": dims}, {"search_people": found})
     return out, {b["dimension"]: b for b in out["bars"]}
@@ -40,17 +43,25 @@ def counts(bar):
 
 
 class AggregateTest(unittest.TestCase):
+    def test_groups_from_standard(self):
+        import aggregate
+        g = aggregate.groups()
+        self.assertEqual(g["S001"], "프로그래밍 언어")                         # 실제 표준 목록: Java 의 종류
+        self.assertNotIn("R01", g)                                            # 역할은 분류 없음
+
     def test_distribution_counts_held_skills_once_per_person(self):
         out, bars = run(["skill", "role"])
         self.assertTrue(agent.SHAPE["bars"](out["bars"]))
         self.assertEqual(counts(bars["skill"]), {"MS1": 2, "S002": 2})           # 보유 기술 (V002 는 없음)
         self.assertEqual(counts(bars["role"]), {"R02": 4, "R01": 1})             # 모든 프로젝트 기록, 사람마다 한 번
         self.assertEqual(bars["skill"]["total"], 4)
-        self.assertEqual(bars["role"]["rows"][0], {"id": "R02", "name": "개발자", "count": 4})   # 많은 순, 이름 붙임
+        self.assertEqual(bars["role"]["rows"][0], {"id": "R02", "name": "개발자", "count": 4, "group": None})   # 많은 순, 이름 붙임
+        self.assertEqual(bars["skill"]["rows"][0]["group"], "백엔드 개발_프로그래밍 언어")   # 트리맵 묶음 = 표준 분류
 
     def test_project_review_counts_only_that_project_records(self):
         _, bars = run(["skill", "role"], {"projectIds": ["P0001"], "projectStatus": "ended"})
         self.assertEqual(counts(bars["skill"]), {"S001": 3, "S002": 1})          # 그 프로젝트에서 쓴 기술 (V000 의 S002 는 P0002)
+        self.assertEqual({r["group"] for r in bars["skill"]["rows"]}, {"프로그래밍 언어"})
         self.assertEqual(counts(bars["role"]), {"R02": 2, "R01": 1})
         self.assertEqual(bars["skill"]["total"], 3)                             # P0001 에 없는 V003 은 빠짐
 
@@ -62,6 +73,7 @@ class AggregateTest(unittest.TestCase):
         out, bars = run(["domain", "client", "job", "nope", "domain"])
         self.assertEqual([b["dimension"] for b in out["bars"]], ["domain", "client", "job"])
         self.assertEqual(counts(bars["domain"]), {"D01": 4})
+        self.assertEqual(bars["client"]["rows"][0]["group"], "SK그룹")
         self.assertEqual(counts(bars["job"]), {"J05": 2})
 
     def test_no_one_gives_empty_bars(self):

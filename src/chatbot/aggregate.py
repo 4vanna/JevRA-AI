@@ -3,14 +3,16 @@
     입력  args = {"dimensions": [skill·role·domain·client·project·job]}
           prev["search_people"]["candidates"] = 검색된 사람들 (서버 사람별 상세)
           prev["search_people"]["applied"]["filters"] = 검색에 실제로 쓴 조건 (프로젝트 조건을 여기서 읽음)
-    출력  {"status": "ok", "bars": [{"dimension", "total", "rows": [{"id", "name", "count"}]}]}
+    출력  {"status": "ok", "bars": [{"dimension", "total", "rows": [{"id", "name", "count", "group"}]}]}
+          화면은 트리맵: 네모 넓이 = count, group 이 같은 네모를 한 묶음으로 (group 이 None 이면 묶지 않음)
           count = 그 값을 가진 사람 수 (같은 사람은 한 번만), 많은 순. total = 센 사람 수
+          group = 표준 목록의 분류. 기술은 종류(프로그래밍 언어·클라우드 …), 보유기술은 기술 분류, 고객사는 그룹(SK그룹 …)
 
     어느 기록을 세나
         프로젝트 조건(filters.projectIds · projectStatus)이 있으면  그 조건에 맞는 프로젝트 참여 기록만 (끝난 프로젝트 점검)
                                                                    기술 = 그 프로젝트에서 쓴 기술. 맞는 기록이 없는 사람은 total 에서 뺌
         없으면                                                     모든 프로젝트 기록, 기술 = 보유 기술(skills)
-        job 은 사람 단위 값(candidates[].jobIds). 서버가 안 주면 빈 막대
+        job 은 사람 단위 값(candidates[].jobIds). 서버가 안 주면 빈 결과
 """
 from __future__ import annotations
 
@@ -18,6 +20,14 @@ import collections
 import datetime
 
 PROJECT_FIELD = {"role": "roleIds", "domain": "domainIds", "client": "clientIds", "skill": "skillIds"}
+GROUP_FIELD = {"skill": "kind", "member_skill": "category", "client": "group_name"}   # 표준 목록 섹션 → 트리맵 묶음 칸
+
+
+def groups() -> dict[str, str]:
+    """표준 ID → 트리맵 묶음 이름 (분류가 있는 섹션만)"""
+    from preprocess import _standard
+    st = _standard()
+    return {r["id"]: r[f] for sec, f in GROUP_FIELD.items() for r in st.get(sec) or [] if r.get(f)}
 
 
 def _records(person: dict, filters: dict, today: str) -> list[dict] | None:
@@ -54,10 +64,10 @@ def run(args: dict, prev: dict) -> dict:
         records = _records(p, filters, today)
         if records is None or records:
             counted.append((p, records))
-    n = names()
+    n, g = names(), groups()
     bars = []
     for dim in dims:
         count = collections.Counter(x for p, records in counted for x in _values(p, dim, records))
         rows = sorted(count.items(), key=lambda kv: (-kv[1], kv[0]))
-        bars.append({"dimension": dim, "total": len(counted), "rows": [{"id": i, "name": n.get(i, i), "count": c} for i, c in rows]})
+        bars.append({"dimension": dim, "total": len(counted), "rows": [{"id": i, "name": n.get(i, i), "count": c, "group": g.get(i)} for i, c in rows]})
     return {"status": "ok", "bars": bars}
