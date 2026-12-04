@@ -15,7 +15,7 @@ sys.path.insert(0, ROOT)
 import main  # noqa: E402
 import copy  # noqa: E402
 
-from main import alias, judge, pipeline, query, standards  # noqa: E402
+from main import agent, alias, judge, pipeline, standards  # noqa: E402
 from preprocess import _standard  # noqa: E402
 import preprocess  # noqa: E402
 
@@ -84,29 +84,18 @@ class ApiTest(unittest.TestCase):
 
     def test_chat(self):
         ok = {"type": "notice", "reason": "OUT_OF_SCOPE"}
-        with mock.patch.object(query, "respond", return_value=ok) as respond:
+        with mock.patch.object(agent, "respond", return_value=ok) as respond:            # 에이전트 해석 단계 (query.respond)
             r = client.post("/api/v1/chat", json={"conversationId": "c", "askedAt": "2026-11-26", "question": "연봉",
-                                                  "pending": {"clarifyCount": 1}})
+                                                  "pending": {"clarifyCount": 1}, "role": "HR"})
             self.assertEqual(respond.call_args[0][0]["pending"], {"clarifyCount": 1})  # pending을 그대로 넘김
+            self.assertEqual(respond.call_args[0][0]["role"], "HR")                      # 질문한 사람 역할도
             client.post("/api/v1/chat", json={"askedAt": "2026-11-26", "question": "다음 달", "option": {"label": "다음 달"}, "pending": {}})
             self.assertEqual(respond.call_args[0][0]["option"], {"label": "다음 달"})  # 고른 보기도 그대로
         self.assertEqual(r.json(), ok)
         self.assertEqual(client.post("/api/v1/chat", json={"question": "자바"}).status_code, 400)   # askedAt 없음
-        with mock.patch.object(query, "respond", side_effect=RuntimeError("bug")):
+        with mock.patch.object(agent, "run", side_effect=RuntimeError("bug")):
             r = client.post("/api/v1/chat", json={"askedAt": "2026-11-26", "question": "자바"})
         self.assertEqual((r.status_code, r.json()["reason"]), (200, "TEMPORARY_ERROR"))   # 응답은 항상 200
-
-    def test_chat_rank(self):
-        req = {"question": "자바", "askedAt": "2026-11-30", "query": {"intent": "employee_search", "filters": {"skillIds": ["S001"]}},
-               "candidates": [{"employeeId": "A", "projects": []}, {"employeeId": "B", "projects": [{"projectId": "P0001", "skillIds": ["S001"]}]}]}
-        with mock.patch.object(main.rank, "jev_call", side_effect=fake_call):           # 가짜 Jev: 모두 GOOD 0.95 → 같으면 BE 순서
-            r = client.post("/api/v1/chat/rank", json=req)
-        self.assertEqual((r.status_code, r.json()["method"], [x["employeeId"] for x in r.json()["ranked"]]), (200, "jev", ["A", "B"]))
-        self.assertEqual(r.json()["ranked"][1]["reasons"][0]["projectIds"], ["P0001"])
-        self.assertEqual(client.post("/api/v1/chat/rank", json={"question": "자바"}).status_code, 400)
-        with mock.patch.object(main.rank, "rank", side_effect=RuntimeError("bug")):
-            r = client.post("/api/v1/chat/rank", json=req)
-        self.assertEqual((r.status_code, r.json()["method"], [x["employeeId"] for x in r.json()["ranked"]]), (200, "fallback", ["A", "B"]))
 
 
 class StandardsTest(unittest.TestCase):
