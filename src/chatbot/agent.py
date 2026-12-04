@@ -17,7 +17,7 @@
 도구 형식: TOOLS[이름](args, prev) → {"status": "ok" | "error", "error": 실패 이유, <REQUIRED 칸>, ...}
     prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다.
     search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
-    지금 TOOLS 는 전부 미구현 stub (도구 이슈에서 교체).
+    미구현 도구는 stub (도구 이슈에서 교체). 구현: aggregate_capabilities (aggregate.py)
 
 결과 모양 (REQUIRED 칸 안. 적힌 키는 꼭 있어야 하고(SHAPE 가 검사), 다른 키는 더 넣어도 된다):
     search_people         candidates  [{"employeeId", "careerYears", "projects": [{"projectId", "roleIds", "skillIds", "start", "end"}],
@@ -40,6 +40,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+import aggregate
 from query import member_skill_ids, respond
 from preprocess import _standard
 
@@ -154,7 +155,7 @@ def _stub(issue: str):
 
 
 TOOLS = {"search_people": _stub("AI-1"), "evaluate_candidates": _stub("AI-2"), "get_career_evidence": _stub("AI-3"),
-         "aggregate_capabilities": _stub("AI-4"), "compare_people": _stub("AI-5")}
+         "aggregate_capabilities": aggregate.run, "compare_people": _stub("AI-5")}
 
 
 # ---------------------------------------------------------------------------
