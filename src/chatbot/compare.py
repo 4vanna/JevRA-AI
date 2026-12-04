@@ -7,7 +7,7 @@
           비교 기준을 못 정하면 {"status": "error", "error", "ask": {"about": "basis", "question", "options"}}
               ponytail: 에이전트에 도구 되묻기가 아직 없어 error (재실행 뒤 실패 안내). 되묻기가 생기면 ask 를 그대로 쓴다
 
-    비교 기준 (local 클라이언트 services/chat.ts compareOf 를 옮김, 위에서 먼저 맞는 것)
+    비교 기준 (위에서 먼저 맞는 것)
         1. 질문의 기술 → 보유기술(focus.memberSkillIds) 중 누군가 가진 첫 번째
         2. 질문의 스킬셋(focus.skillsetIds) 중 대상이 가진 첫 번째
         3. 대상이 가진 스킬셋 중 그 직무 경력(years)이 가장 긴 것
