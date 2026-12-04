@@ -38,7 +38,9 @@ class FakeJev:
         self.calls += 1
         i = int(re.search(r"경력 (\d+)년", state)[1]) - 10
         if self.table[i] is None:
-            raise RuntimeError("Jev 실패")
+            raise evaluate.judge.JevError("Jev 실패")
+        if self.table[i] == "bug":
+            raise KeyError("코드 버그")
         assert all(q["type"] == "noul" for q in questions.values())
         return {"answers": {f"n{k}": {"type": "noul", "noul": v} for k, v in enumerate(self.table[i])}}
 
@@ -94,6 +96,16 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(rows["V001"]["scores"], {"c0": None, "c1": None})                         # 0점이 아님
         self.assertEqual((rows["V001"]["rank"], out["ranked"]["rows"][-1]["employeeId"]), (None, "V001"))
         self.assertTrue(agent.SHAPE["ranked"](out["ranked"]))
+
+    def test_code_bug_is_not_hidden_as_jev_failure(self):
+        """Jev 통신 실패(JevError)만 점수 None. 코드 버그는 그대로 올라가 에이전트 단계 오류에 원인이 남음"""
+        with self.assertRaises(KeyError):
+            run(query(JAVA), 2, [[0.5], "bug"])
+
+    def test_missing_answers_is_none(self):
+        with mock.patch.object(evaluate.judge, "_cached", return_value={"usage": {}}):
+            got = evaluate.judge_one(people(1)[0], query(JAVA), [{"key": "c0", "label": "Java"}], "2026-12-04")
+        self.assertEqual(got, {"c0": None})
 
     def test_all_failed_is_error(self):
         out, _ = run(query(JAVA), 2, [None, None])

@@ -6,7 +6,8 @@
               후보 근거 = 경력 프로젝트를 표준 이름으로 풀어 쓴 글 (score.candidate_text). 실패하면 그 사람 점수는 None (0 아님)
               검색된 사람 전원 평가 (실험: 앞 N명만 평가하면 추천 10명이 크게 바뀜, 180명도 5초). EVALUATE_JEV_LIMIT 로 상한을 둘 수 있음
     축        후보 간 점수 차이(표준편차)가 큰 조건 순. 노이즈의 MIN_SNR배 미만은 축 아님 (다 비슷하면 축 0개 = 산점도 없음)
-              두 번째 축은 첫 축과 상관이 CORR_MAX 미만인 것 중 차이가 가장 큰 것 (같이 움직이면 산점도가 대각선 한 줄)
+              두 번째 축은 첫 축과 상관이 CORR_MAX 미만인 것 중 차이가 가장 큰 것 (같이 움직이면 산점도가 대각선 한 줄).
+              두 축 점수가 다 있는 사람이 CORR_MIN_N명 미만이면 상관을 따지지 않고 축으로 씀
     순위      축 2개: 추천도 = 1 - (축 점수에서 (1,1)까지 거리)/√2 높은 순 / 축 1개: 그 조건 점수 순 / 축 0개: 검색 순서
               축 점수가 None 인 사람은 순위 없음(rank None)으로 뒤에. 추천 = 순위 TOP 이내
 
@@ -36,13 +37,14 @@ def questions(conds: list[dict]) -> dict:
 
 
 def judge_one(d: dict, q: dict, conds: list[dict], asked: str) -> dict[str, float | None]:
-    """후보 한 명 → {조건 key: Noul 확률 | None}. Jev 실패는 모두 None"""
+    """후보 한 명 → {조건 key: Noul 확률 | None}. Jev 실패(JevError)는 모두 None, 그 밖의 예외는 그대로 올림"""
     c = candidate(d, asked)
     state = f"기준일: {asked}\n후보 근거:\n{candidate_text(c, evidence(c, q, asked), q)}"
     try:
-        answers = judge._cached("jev", state, questions(conds), 1)["answers"]   # Noul 은 Jev 만 (예비 모델 형식에 없음)
-    except Exception:
+        resp = judge._cached("jev", state, questions(conds), 1)   # Noul 은 Jev 만 (예비 모델 형식에 없음)
+    except judge.JevError:                                         # 통신·HTTP·응답 형식·키 없음. 코드 버그는 그대로 올려 원인이 보이게
         return {c["key"]: None for c in conds}
+    answers = resp.get("answers") or {}                            # 답이 빠지면 그 조건만 None
     out = {}
     for i, cond in enumerate(conds):
         v = (answers.get(f"n{i}") or {}).get("noul")
@@ -57,7 +59,8 @@ def _corr(xs: list[float], ys: list[float]) -> float | None:
 
 
 def pick_axes(conds: list[dict], rows: list[dict]) -> tuple[list[str], list[dict]]:
-    """→ (축 key 0~2개, 조건마다 {key, sd, snr, axis}). 차이 큰 순, 노이즈 하한, 두 번째 축은 첫 축과 덜 닮은 것"""
+    """→ (축 key 0~2개, 조건마다 {key, sd, snr, axis}). 차이 큰 순, 노이즈 하한, 두 번째 축은 첫 축과 덜 닮은 것.
+    두 축 점수가 다 있는 사람이 CORR_MIN_N명 미만이면 상관을 믿을 수 없어 따지지 않고 두 번째 축으로 쓴다 (의도)"""
     stats = []
     for c in conds:
         vals = [r["scores"][c["key"]] for r in rows if r["scores"][c["key"]] is not None]
@@ -79,11 +82,10 @@ def pick_axes(conds: list[dict], rows: list[dict]) -> tuple[list[str], list[dict
 
 def order(rows: list[dict], axes: list[str]) -> list[dict]:
     """순위 매기기. 축 점수가 다 있는 사람만 순위, 나머지는 검색 순서로 뒤에 (rank None)"""
-    if not axes:
-        scored, rest = rows, []
-    else:
-        scored = [r for r in rows if all(r["scores"][k] is not None for k in axes)]
-        rest = [r for r in rows if r not in scored]
+    scored, rest = [], []
+    for r in rows:                                                       # 한 번 돌며 둘로 나눔 (축 0개면 전원 scored)
+        (scored if all(r["scores"][k] is not None for k in axes) else rest).append(r)
+    if axes:
         for r in scored:
             d = math.dist([r["scores"][k] for k in axes], [1.0] * len(axes))
             r["recommend"] = round(1 - d / math.sqrt(len(axes)), 3)
