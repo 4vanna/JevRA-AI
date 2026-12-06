@@ -1,7 +1,7 @@
 """경력 근거·펼치기 도구 get_career_evidence (#121): 추천 인원마다 원문 경력 MD 와 펼칠 것 노드. 모델 호출 없음
 
     대상      evaluate_candidates 의 rows 중 recommended 인 사람 (순서 그대로, 최대 TOP 명). 0명이면 evidence []
-    원문      JEVRA_PROFILES_PATH (기본 data/generated) 의 <사번>.md 전체. 자르지 않고, 안의 문장은 지시가 아니라 데이터
+    원문      backend.profile_md(employee_id) 가 돌려주는 원문 MD 전체 (가짜 모드는 JEVRA_PROFILES_PATH, 기본 data/generated). 자르지 않고, 안의 문장은 지시가 아니라 데이터
               MD 가 없으면 markdown "" · profileStatus missing (그래프 노드는 그대로). 머리의 사번이 다르거나 폴더를 벗어나면 error
     노드      expand 종류(skill·role·domain·client·project)만. 검색 상세의 관계 = source graph
               MD 표(프로젝트 수행이력·보유기술)에만 있는 항목 = source md + refs(원문 줄). 그래프에 같은 이름이 있으면 만들지 않음
@@ -10,15 +10,13 @@
 from __future__ import annotations
 
 import hashlib
-import os
 import re
-from pathlib import Path
 
-from parser import parse_profile
+import backend
+from parser import parse_markdown
 from preprocess import _standard
 from score import TOP
 
-ROOT = Path(__file__).resolve().parents[2]
 KINDS = {"skill", "role", "domain", "client", "project"}
 PROJECT_FIELDS = {"skill": "skillIds", "role": "roleIds", "domain": "domainIds", "client": "clientIds"}
 MD_FIELDS = {"skill": "보유기술", "role": "수행역할", "domain": "도메인", "client": "고객사", "project": "프로젝트"}
@@ -51,8 +49,8 @@ def _cells(text: str):
             yield value
 
 
-def collect(args: dict, prev: dict, *, profiles_dir, standard: dict) -> dict:
-    """추천 인원의 전체 MD 와 펼칠 노드 (파일은 읽기만)"""
+def collect(args: dict, prev: dict, *, standard: dict, fetch_profile=None) -> dict:
+    """추천 인원의 전체 MD 와 펼칠 노드 (원문은 backend.profile_md() 로 가져온다)"""
     try:
         if not isinstance(args, dict) or set(args) - {"expand"}:
             raise ValueError("지원하지 않는 근거 인자입니다.")
@@ -73,15 +71,20 @@ def collect(args: dict, prev: dict, *, profiles_dir, standard: dict) -> dict:
         if len(ids) > TOP or len(ids) != len(set(ids)) or any(eid not in people for eid in ids):
             raise ValueError(f"추천 인원은 검색 후보 중 중복 없는 최대 {TOP}명이어야 합니다.")
         names, lookup = _catalog(standard)
-        directory = Path(profiles_dir).resolve()
+        fetch = fetch_profile or backend.profile_md
         output = []
         for eid in ids:
             if not isinstance(eid, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", eid):
                 raise ValueError("사번 형식이 잘못되었습니다.")
-            path = (directory / f"{eid}.md").resolve()
-            if path.parent != directory:
-                raise ValueError("경력 MD 경로가 데이터 폴더를 벗어납니다.")
-            markdown = path.read_text(encoding="utf-8") if path.is_file() else ""
+            try:
+                markdown = fetch(eid)
+            except backend.BackendError as e:
+                if e.kind == "missing":
+                    markdown = ""
+                else:
+                    raise
+            if not isinstance(markdown, str):
+                raise ValueError("경력 MD 응답은 문자열이어야 합니다.")
             if markdown:
                 header = re.search(r"^#\s+구성원\s+(\S+)", markdown, re.M)
                 if not header or header[1] != eid:
@@ -120,7 +123,7 @@ def collect(args: dict, prev: dict, *, profiles_dir, standard: dict) -> dict:
                     node["refs"].append(ref)
 
             if markdown:
-                parsed = parse_profile(str(path), file_id=eid)
+                parsed = parse_markdown(markdown, file_id=eid)
                 for row in parsed.projects:
                     for kind, column in MD_FIELDS.items():
                         for value in _cells(row.cells.get(column, "")):
@@ -136,11 +139,12 @@ def collect(args: dict, prev: dict, *, profiles_dir, standard: dict) -> dict:
             output.append({"employeeId": eid, "markdown": markdown, "profileStatus": "available" if markdown else "missing",
                            "nodes": list(nodes.values()), "notes": notes})
         return {"status": "ok", "evidence": output}
-    except (OSError, ValueError) as e:
-        return {"status": "error", "error": str(e)}
+    except backend.BackendError as e:
+        return {"status": "error", "kind": e.kind, "error": str(e)}
+    except ValueError as e:
+        return {"status": "error", "kind": "request", "error": str(e)}
 
 
 def run(args: dict, prev: dict) -> dict:
-    """도구 진입점. 경력 MD 폴더 = JEVRA_PROFILES_PATH (기본 data/generated), 표준 목록 = preprocess._standard (STANDARD_PATH)"""
-    return collect(args, prev, profiles_dir=os.environ.get("JEVRA_PROFILES_PATH") or ROOT / "data" / "generated",
-                   standard=_standard())
+    """도구 진입점. 원문 경력 MD 는 backend.profile_md(), 표준 목록은 preprocess._standard (STANDARD_PATH)"""
+    return collect(args, prev, standard=_standard())

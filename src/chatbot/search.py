@@ -1,6 +1,6 @@
 """사람 찾기 도구 search_people (#119): 질문 해석 조건(filters·target)으로 사람별 상세를 거른다. 네트워크·LLM 호출 없음
 
-    데이터    JEVRA_PEOPLE_PATH 의 JSON {candidates, projects?, teamEmployeeIds?, askedAt?} (서버 검색 API 가 나오기 전 임시)
+    데이터    backend.search(filters, scope) 가 돌려주는 {candidates, projects?, teamEmployeeIds?, askedAt?} (가짜 모드는 JEVRA_PEOPLE_PATH)
               candidates = 서버 사람별 상세 모양 [{employeeId, name?, careerYears, skills: [{skillId}], projects: [...]}]
     조건      기술·고객사·도메인·프로젝트 ID 는 모두(AND), 역할은 하나 이상(OR), personSkills 는 그룹 안 OR·그룹 간 AND
               memberSkillIds (기술 조건과 같은 이름의 보유기술 ID 들, query.py 가 붙임) 는 skills[] 의 MS ID 중 하나 이상
@@ -16,10 +16,10 @@ from __future__ import annotations
 
 import copy
 import datetime as dt
-import json
 import math
-import os
 import re
+
+import backend
 
 ID_FIELDS = ("skillIds", "roleIds", "domainIds", "clientIds", "projectIds")
 UNSUPPORTED = {"jobIds": "직무", "skillsetIds": "스킬셋"}      # 사람별 상세에 칸이 없음 → 거르지 않고 안내
@@ -213,20 +213,19 @@ def search(args, candidates, *, projects=(), team_employee_ids=None, asked_at=No
         return {"status": "ok", "candidates": sorted(found, key=lambda p: p["employeeId"]),
                 "applied": copy.deepcopy(args), "notes": notes}
     except ValueError as e:
-        return {"status": "error", "error": str(e)}
+        return {"status": "error", "kind": "request", "error": str(e)}
 
 
 def run(args: dict, prev: dict) -> dict:
-    """도구 진입점. 데이터 위치가 없으면 기본 샘플로 대신하지 않고 error"""
-    path = os.environ.get("JEVRA_PEOPLE_PATH")
-    if not path:
-        return {"status": "error", "error": "JEVRA_PEOPLE_PATH 에 사람별 상세 JSON 경로를 지정하세요."}
+    """도구 진입점. 사람별 상세는 backend.search() 에서 가져온다."""
     try:
-        with open(path, encoding="utf-8") as stream:
-            data = json.load(stream)
-    except (OSError, ValueError) as e:
-        return {"status": "error", "error": f"사람별 상세를 읽지 못했습니다: {e}"}
+        _validate(args)
+        data = backend.search(args.get("filters") or {}, args.get("scope", "all"))
+    except ValueError as e:
+        return {"status": "error", "kind": "request", "error": str(e)}
+    except backend.BackendError as e:
+        return {"status": "error", "kind": e.kind, "error": str(e)}
     if not isinstance(data, dict):
-        return {"status": "error", "error": "사람별 상세 JSON 은 {candidates, ...} 객체여야 합니다."}
+        return {"status": "error", "kind": "request", "error": "사람별 상세 응답은 {candidates, ...} 객체여야 합니다."}
     return search(args, data.get("candidates"), projects=data.get("projects") or [],
                   team_employee_ids=data.get("teamEmployeeIds"), asked_at=data.get("askedAt"))
