@@ -186,7 +186,8 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(t.calls, [])
 
     def test_stub_tools_end_with_notice(self):
-        with mock.patch.object(agent, "respond", return_value=query()):
+        with mock.patch.object(agent, "respond", return_value=query()), \
+                mock.patch.dict(agent.TOOLS, {"search_people": agent._stub("test")}):
             r = agent.run({"question": "Java 개발자", "askedAt": "2026-12-04"})
         self.assertEqual(r["type"], "notice")
         self.assertIn("미구현", r["steps"][0]["error"])

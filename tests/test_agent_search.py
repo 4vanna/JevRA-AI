@@ -1,0 +1,156 @@
+"""사람 찾기 도구 (src/chatbot/search.py). 네트워크·LLM 없이 준비된 사람별 상세로 검색 계약을 검사한다."""
+import copy
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/chatbot"))
+import agent  # noqa: E402
+import search  # noqa: E402
+
+
+def project(pid, skills, roles, **kw):
+    return {"projectId": pid, "skillIds": skills, "roleIds": roles, "clientIds": ["C1"],
+            "domainIds": ["D1"], "start": "2023-01", "end": "2024-12", **kw}
+
+
+def people():
+    return [
+        {"employeeId": "V001", "name": "김가", "careerYears": 12, "skills": [{"skillId": "S1"}],
+         "projects": [project("P1", ["S1"], ["AA"]), project("P2", ["S2"], ["TA"])]},
+        {"employeeId": "V002", "name": "이가", "careerYears": 7, "skills": [],
+         "projects": [project("P3", ["S1", "S2"], ["AA"])]},
+        {"employeeId": "V003", "name": "박가", "careerYears": None, "skills": [], "projects": []},
+    ]
+
+
+def ids(result):
+    return [p["employeeId"] for p in result["candidates"]]
+
+
+class SearchTest(unittest.TestCase):
+    def find(self, filters=None, target=None, data=None, **kw):
+        return search.search({"filters": filters or {}, "target": target or {}}, people() if data is None else data, **kw)
+
+    def test_detail_contract_and_no_mutation(self):
+        args, data = {"filters": {"skillIds": ["S1"]}, "target": {}}, people()
+        before = copy.deepcopy((args, data))
+        result = search.search(args, data)
+        self.assertEqual(ids(result), ["V001", "V002"])
+        self.assertEqual(result["candidates"][0]["projects"], data[0]["projects"])
+        self.assertEqual(result["applied"], args)
+        self.assertIsNone(agent.check({"tool": "search_people", "args": args}, result))
+        self.assertEqual((args, data), before)
+
+    def test_all_skill_conditions_and_role_alternatives(self):
+        self.assertEqual(len(self.find({"skillIds": ["S1", "S2"], "roleIds": ["AA", "DA"]})["candidates"]), 2)
+        self.assertEqual(self.find({"skillIds": ["S1", "S9"]})["candidates"], [])
+
+    def test_member_skills_come_from_skills_list(self):
+        """질문 해석은 기술 조건에 같은 이름의 보유기술 ID 들을 붙인다 (S001 → MS132, MS160). 하나만 있어도 만족"""
+        data = people()
+        data[0]["skills"].append({"skillId": "MS160"})
+        result = self.find({"skillIds": ["S1"], "memberSkillIds": ["MS132", "MS160"]}, data=data)
+        self.assertEqual(ids(result), ["V001"])
+
+    def test_job_and_skillset_are_not_filtered_but_noted(self):
+        result = self.find({"skillIds": ["S1"], "jobIds": ["J05"], "skillsetIds": ["SS01"]})
+        self.assertEqual(ids(result), ["V001", "V002"])
+        self.assertIn("직무·스킬셋", result["notes"][0])
+
+    def test_same_project_preserves_relation(self):
+        self.assertEqual(ids(self.find({"skillIds": ["S1", "S2"], "sameProject": True})), ["V002"])
+        data = people()
+        data[0]["skills"].append({"skillId": "S9"})
+        self.assertEqual(self.find({"skillIds": ["S9"], "sameProject": True}, data=data)["candidates"], [])
+
+    def test_or_groups(self):
+        self.assertEqual(len(self.find({"personSkills": [["S1", "S9"], ["S2"]]})["candidates"]), 2)
+
+    def test_name_and_career(self):
+        self.assertEqual(self.find(target={"employeeName": "V002"})["candidates"][0]["name"], "이가")
+        self.assertEqual(ids(self.find({"minCareerYears": 10, "maxCareerYears": 15})), ["V001"])
+        self.assertEqual(self.find(target={"employeeName": "없는사람"})["status"], "ok")
+        self.assertEqual(self.find(target={"employeeName": "없는사람"})["candidates"], [])
+
+    def test_similar_project_and_unknown_reference(self):
+        self.assertEqual(len(self.find(target={"similarToProjectId": "P1"})["candidates"]), 2)
+        self.assertEqual(self.find(target={"similarToProjectId": "unknown"})["status"], "error")
+
+    def test_team_empty_is_not_all_and_unknown_fails(self):
+        args = {"scope": "my_team", "filters": {}}
+        self.assertEqual(search.search(args, people())["status"], "error")
+        self.assertEqual(search.search(args, people(), team_employee_ids=[])["candidates"], [])
+        self.assertEqual(ids(search.search(args, people(), team_employee_ids=["V002"])), ["V002"])
+
+    def test_availability_unknown_and_overlap(self):
+        self.assertEqual(self.find({"availability": {"from": "2024-12", "to": "2025-01"}})["candidates"], [])
+        r = self.find({"availability": {"from": "2025-01", "to": "2025-02"}})
+        self.assertEqual(len(r["candidates"]), 2)
+        self.assertTrue(r["notes"])
+
+    def test_period_and_status(self):
+        self.assertEqual(len(self.find({"projectStatus": "ended"}, asked_at="2025-01-01")["candidates"]), 2)
+        self.assertEqual(self.find({"projectStatus": "ended"}, asked_at="2024-12-01")["candidates"], [])
+        self.assertEqual(self.find({"period": {"from": "2022-01", "to": "2022-12"}})["candidates"], [])
+
+    def test_open_end_project_is_ongoing(self):
+        """종료일 없는 프로젝트 = 진행 중: 진행 중 검색에 잡히고, 이후 기간에도 투입 중으로 본다"""
+        data = people()
+        data[1]["projects"].append(project("P4", ["S3"], ["AA"], start="2026-06", end=None))
+        self.assertEqual(ids(self.find({"projectStatus": "ongoing"}, data=data, asked_at="2026-12-04")), ["V002"])
+        self.assertEqual(ids(self.find({"period": {"from": "2027-01", "to": "2027-03"}}, data=data)), ["V002"])
+        self.assertEqual(ids(self.find({"availability": {"from": "2027-01", "to": "2027-01"}}, data=data)), ["V001"])
+
+    def test_invalid_conditions_fail_instead_of_relaxing(self):
+        for filters in ({"unknown": 1}, {"skillIds": "S1"}, {"minCareerYears": True},
+                        {"maxCareerYears": float("nan")}, {"personSkills": [[]]},
+                        {"availability": {"from": "2025-13", "to": "2026-01"}}, {"careerScope": "job"}):
+            with self.subTest(filters=filters):
+                self.assertEqual(self.find(filters)["status"], "error")
+
+    def test_configured_run_and_no_default_dataset(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(search.run({}, {})["status"], "error")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "people.json"
+            path.write_text(json.dumps({"candidates": people()}))
+            with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}):
+                self.assertEqual(len(search.run({"filters": {}}, {})["candidates"]), 3)
+            path.write_text("[]")
+            with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}):
+                self.assertEqual(search.run({"filters": {}}, {})["status"], "error")
+
+    def test_agent_executes_registered_search_and_skips_after_zero(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "people.json"
+            path.write_text(json.dumps({"candidates": people()}))
+            query = {"type": "query", "intent": "employee_search", "filters": {"skillIds": ["S404"]}, "target": {}}
+            with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}), \
+                    patch.object(agent, "respond", return_value=query):
+                result = agent.run({"question": "없는 기술 경험자"})
+            self.assertEqual(result["type"], "answer")
+            self.assertEqual(result["repairs"], 0)
+            self.assertEqual(result["steps"][1]["status"], "skipped")
+
+    def test_duplicate_ids_fail(self):
+        self.assertEqual(search.search({}, [people()[0]] * 2)["status"], "error")
+        self.assertEqual(search.search({}, [{"projects": []}])["status"], "error")
+
+    def test_malformed_person_is_excluded_not_whole_search(self):
+        """한 사람 데이터가 잘못돼도 나머지는 검색하고, 뺀 인원을 알린다"""
+        for broken in ({"employeeId": "V9", "projects": None},
+                       {"employeeId": "V9", "projects": [project("P1", [], [], start="2025-01", end="2024-01")]},
+                       {"employeeId": "V9", "projects": [project("P1", [], [], start="2025.01")]}):
+            with self.subTest(broken=broken):
+                result = search.search({}, people() + [broken])
+                self.assertEqual((result["status"], len(result["candidates"])), ("ok", 3))
+                self.assertIn("1명", result["notes"][-1])
+
+
+if __name__ == "__main__":
+    unittest.main()
