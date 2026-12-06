@@ -94,7 +94,7 @@ interpret ─(되묻기·안내)→ 끝
 |---|---|---|
 | 사람 찾기 `search_people` | `src/chatbot/search.py` | 질문 조건으로 사람별 상세를 거름, 0명도 정상. 서버 검색 API 전까지 `JEVRA_PEOPLE_PATH`의 JSON을 읽음 |
 | 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | 조건별 Jev Noul 적합 확률 → 축 2개 → 추천 최대 10명 |
-| 경력 근거 `get_career_evidence` | - | 미구현 (stub) |
+| 경력 근거 `get_career_evidence` | `src/chatbot/evidence.py` | 추천 인원의 원문 경력 MD 전체 + 펼칠 것 노드 (출처 graph / md). MD 폴더는 `JEVRA_PROFILES_PATH` (기본 `data/generated`) |
 | 분포 집계 `aggregate_capabilities` | `src/chatbot/aggregate.py` | 검색된 사람의 기술·역할·도메인·고객사 등 차원별 인원 (화면은 트리맵) |
 | 비교 `compare_people` | `src/chatbot/compare.py` | 한 명 vs 비교 집단 평균 (평균 대비 산점도) |
 
