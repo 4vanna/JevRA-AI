@@ -101,7 +101,10 @@ def standards(url: str | None = None) -> dict:
         with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
-        raise _http_error(e, "표준 목록") from e
+        try:
+            raise _http_error(e, "표준 목록") from e
+        finally:
+            e.close()
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         raise BackendError("network", f"표준 목록을 가져오지 못함: {e}") from e
     except ValueError as e:

@@ -92,9 +92,9 @@ interpret ─(되묻기·안내)→ 끝
 
 | 도구 | 파일 | 상태 |
 |---|---|---|
-| 사람 찾기 `search_people` | `src/chatbot/search.py` | 질문 조건으로 사람별 상세를 거름, 0명도 정상. 서버 검색 API 전까지 `JEVRA_PEOPLE_PATH`의 JSON을 읽음 |
+| 사람 찾기 `search_people` | `src/chatbot/search.py` | 질문 조건으로 사람별 상세를 거름, 0명도 정상. 데이터는 `backend.search()` (가짜 모드 `JEVRA_PEOPLE_PATH`) |
 | 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | 조건별 Jev Noul 적합 확률 → 축 2개 → 추천 최대 10명 |
-| 경력 근거 `get_career_evidence` | `src/chatbot/evidence.py` | 추천 인원의 원문 경력 MD 전체 + 펼칠 것 노드 (출처 graph / md). MD 폴더는 `JEVRA_PROFILES_PATH` (기본 `data/generated`) |
+| 경력 근거 `get_career_evidence` | `src/chatbot/evidence.py` | 추천 인원의 원문 경력 MD 전체 + 펼칠 것 노드 (출처 graph / md). 원문은 `backend.profile_md()` (가짜 모드 `JEVRA_PROFILES_PATH`, 기본 `data/generated`) |
 | 분포 집계 `aggregate_capabilities` | `src/chatbot/aggregate.py` | 검색된 사람의 기술·역할·도메인·고객사 등 차원별 인원 (화면은 트리맵) |
 | 비교 `compare_people` | `src/chatbot/compare.py` | 한 명 vs 비교 집단 평균 (평균 대비 산점도) |
 
@@ -184,6 +184,7 @@ JevRA-AI/
 │  │  └─ decide.py            # 판정 후 분기 (자동 반영·재질의·HR) + 결과 형식
 │  └─ chatbot/
 │     ├─ agent.py             # 챗봇 에이전트 (LangGraph): 해석 → 계획 → 도구 실행 → 검증·보정 → 답변
+│     ├─ backend.py           # 백엔드 호출 모듈: 표준 목록·검색·경력서·역량·보유자 (가짜 데이터·오류 분류)
 │     ├─ query.py             # 질문 해석: query / clarify / notice (LLM①·규칙·LLM②)
 │     ├─ evaluate.py          # 항목별 평가 도구: 조건별 Jev Noul 적합 확률 → 축 선택 → 추천 순위
 │     ├─ score.py             # 평가 조건 뽑기·후보 근거 문장 (evaluate.py가 씀), 옛 choice 평가
