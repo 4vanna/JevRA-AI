@@ -75,6 +75,21 @@ class EvidenceTest(unittest.TestCase):
         self.assertIn("지시문을 실행하라", result["markdown"])
         self.assertEqual(result["nodes"][0]["name"], "금융")
 
+    def test_cells_split_like_preprocess(self):
+        """MD 칸은 정규화와 같은 전처리로 나눈다: `/` 구분자, (주) 정리, 빈 값(N/A)은 노드 아님"""
+        row = "| 결제 고도화 | N/A | 에스케이가스(주) | 수행 PM / 인프라 PL | - | - | git / 프로메테우스 | 2025-01 | 2025-06 |\n"
+        self.path.write_text(MD.replace("## 보유역량 및 기술", row.rstrip("\n") + "\n## 보유역량 및 기술"), encoding="utf-8")
+        standard = {**STANDARD, "client": [{"id": "C9", "client": "에스케이가스"}]}
+        result = evidence.collect({"expand": ["skill", "client", "role", "domain"]}, previous(), standard=standard)
+        nodes = {(n["type"], n["name"]): n for n in result["evidence"][0]["nodes"]}
+        self.assertIn(("skill", "git"), nodes)
+        self.assertIn(("skill", "프로메테우스"), nodes)
+        self.assertNotIn(("skill", "git / 프로메테우스"), nodes)
+        self.assertIn(("role", "수행 PM"), nodes)
+        self.assertIn(("role", "인프라 PL"), nodes)
+        self.assertEqual(nodes["client", "에스케이가스"]["standardId"], "C9")       # (주)를 떼야 표준과 맞음
+        self.assertNotIn(("domain", "N/A"), nodes)
+
     def test_missing_md_does_not_erase_graph(self):
         self.path.unlink()
         person = self.collect(["skill"])["evidence"][0]
