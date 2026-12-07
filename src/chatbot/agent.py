@@ -28,7 +28,7 @@
 도구 형식: TOOLS[이름] 은 ToolSpec 명세 등록부 (호출하면 fn(args, prev) 실행).
     상태는 ok · error · ask · skipped 4개로 고정. error 에는 원인 kind 를 붙인다 (없으면 bug 로 봄).
     명세와 다른 입력은 도구를 부르지 않고 invalid_args 오류 (재실행 안 함).
-    prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다.
+    prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다. 데이터는 backend.py 로 직접 가져와도 된다 (compare_people).
     search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
     등록 도구 6개: search_people (search.py), evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),
                   aggregate_capabilities (aggregate.py), compare_people (compare.py), ask_user (agent.py, 처리는 #137)
@@ -265,7 +265,9 @@ def search_filters(q: dict) -> dict:
 
 def plan_steps(q: dict, r: dict, asked_at: str | None = None) -> list[dict]:
     """분기 → 도구 순서와 인자. 다시 부르면 같은 계획 (repair 가 인자를 되돌릴 때). asked_at: 질문 날짜 (투입 시점·기간 판단)"""
-    args = {"search_people": {"filters": search_filters(q), "target": q.get("target") or {}},
+    # 분기 ④: 기술·스킬셋은 거를 조건이 아니라 비교 기준(focus) → 검색은 대상만 (Java 없는 대상도 비교)
+    filters = {} if r["branch"] == "growth" else search_filters(q)
+    args = {"search_people": {"filters": filters, "target": q.get("target") or {}},
             "evaluate_candidates": {"query": q, "askedAt": asked_at},
             "get_career_evidence": {"expand": r["expand"]},
             "aggregate_capabilities": {"dimensions": r["expand"]},
