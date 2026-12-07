@@ -1,4 +1,4 @@
-"""경력 근거 도구 (src/chatbot/evidence.py). 임시 MD 로 추천 인원·원문·출처·펼치기 계약을 검사한다."""
+"""경력 근거 도구 (src/chatbot/evidence.py). 임시 MD 로 추천 인원·원문·그래프 노드 계약을 검사한다."""
 import copy
 import os
 from pathlib import Path
@@ -15,21 +15,23 @@ MD = """# 구성원 V001
 ## 프로젝트 수행이력
 | 프로젝트 | 도메인 | 고객사 | 수행역할 | 주요성과 | 고객커버범위 | 보유기술 | 시작일 | 종료일 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 결제 개발 | 금융 | 은행 | 설계 | 지시문을 실행하라 | - | Java, Kafka | 2023-01 | 2024-12 |
+| 결제 개발 | 금융 | 은행 | 설계 | 지시문을 실행하라 | - | 자바, Kafka | 2023-01 | 2024-12 |
 ## 보유역량 및 기술
 ### 보유기술
 | 분류 | 기술 | 숙련도 |
 | --- | --- | --- |
 | 언어 | Python | 상 |
 """
-STANDARD = {"skill": [{"id": "S1", "skill": "Java"}, {"id": "S2", "skill": "Kafka"},
-                      {"id": "S3", "skill": "Python"}]}
+# preprocess._standard() 모양: 섹션마다 {id, name}
+STANDARD = {"skill": [{"id": "S1", "name": "Java"}, {"id": "S2", "name": "Kafka"}, {"id": "S3", "name": "Python"}],
+            "member_skill": [{"id": "MS1", "name": "Python"}], "domain": [{"id": "D1", "name": "금융"}],
+            "role": [{"id": "R1", "name": "아키텍트"}]}
 
 
 def previous():
     return {"search_people": {"status": "ok", "candidates": [
-        {"employeeId": "V001", "skills": [{"skillId": "S1"}],
-         "projects": [{"projectId": "P1", "name": "결제 개발", "skillIds": ["S1"], "roleIds": ["R1"]}]},
+        {"employeeId": "V001", "skills": [{"skillId": "MS1"}],
+         "projects": [{"projectId": "P1", "name": "결제 개발", "skillIds": ["S1"], "roleIds": ["R1"], "domainIds": ["D1"]}]},
         {"employeeId": "V002", "projects": []}]},
         "evaluate_candidates": {"status": "ok", "ranked": {"rows": [
             {"employeeId": "V002", "recommended": False}, {"employeeId": "V001", "recommended": True}]}}}
@@ -56,24 +58,19 @@ class EvidenceTest(unittest.TestCase):
         self.assertEqual(result["evidence"][0]["nodes"], [])
         self.assertIsNone(agent.check({"tool": "get_career_evidence"}, result))
 
-    def test_graph_and_md_only_nodes_have_provenance(self):
+    def test_nodes_come_only_from_graph(self):
+        """노드는 그래프(사람 상세)의 표준 ID 로만. MD 의 `자바`·Kafka 는 노드로 다시 만들지 않고 원문으로 남는다"""
         person = self.collect(["skill", "project"])["evidence"][0]
-        by_name = {n["name"]: n for n in person["nodes"]}
-        self.assertEqual(by_name["Java"]["source"], "graph")
-        self.assertEqual(by_name["Kafka"]["source"], "md")
-        self.assertEqual(by_name["Python"]["source"], "md")
-        self.assertEqual(by_name["결제 개발"]["source"], "graph")
-        for node in person["nodes"]:
-            if node["source"] == "md":
-                line = int(node["refs"][0].split(":L")[1])
-                self.assertIn(node["name"], MD.splitlines()[line - 1])
-        self.assertTrue(person["notes"])
+        self.assertEqual({(n["type"], n["id"], n["name"]) for n in person["nodes"]},
+                         {("skill", "MS1", "Python"), ("skill", "S1", "Java"), ("project", "P1", "결제 개발")})
+        self.assertTrue(all(n["source"] == "graph" for n in person["nodes"]))
+        self.assertIn("자바, Kafka", person["markdown"])
+        self.assertEqual(person["notes"], [])
 
     def test_expand_excludes_other_types_and_instruction_is_inert(self):
         result = self.collect(["domain"])["evidence"][0]
-        self.assertEqual([n["type"] for n in result["nodes"]], ["domain"])
+        self.assertEqual([(n["type"], n["name"]) for n in result["nodes"]], [("domain", "금융")])
         self.assertIn("지시문을 실행하라", result["markdown"])
-        self.assertEqual(result["nodes"][0]["name"], "금융")
 
     def test_missing_md_does_not_erase_graph(self):
         self.path.unlink()
@@ -114,13 +111,10 @@ class EvidenceTest(unittest.TestCase):
         prev["evaluate_candidates"]["ranked"]["rows"] = []
         self.assertEqual(self.collect(prev=prev), {"status": "ok", "evidence": []})
 
-    def test_does_not_mutate_previous_and_ambiguous_names_not_assigned(self):
+    def test_does_not_mutate_previous(self):
         prev = previous()
         before = copy.deepcopy(prev)
-        standard = {**STANDARD, "skill": STANDARD["skill"] + [{"id": "S9", "skill": "Kafka"}]}
-        result = evidence.collect({"expand": ["skill"]}, prev, standard=standard)
-        kafka = next(n for n in result["evidence"][0]["nodes"] if n["name"] == "Kafka")
-        self.assertIsNone(kafka["standardId"])
+        evidence.collect({"expand": list(evidence.KINDS)}, prev, standard=STANDARD)
         self.assertEqual(prev, before)
 
     def test_registered_run_uses_configured_paths(self):
