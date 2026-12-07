@@ -61,6 +61,7 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual((out["status"], r["axes"], jev.calls), ("ok", ["c0", "c1"], 5))          # 후보 1명당 Jev 1번
         self.assertEqual([x["employeeId"] for x in r["rows"]][:2], ["V000", "V003"])               # (1,1)에 가까운 순
         self.assertEqual([c["label"] for c in r["conditions"]], ["Java", "결제 시스템 설계"])
+        self.assertEqual([(c["field"], c["ids"]) for c in r["conditions"]], [("skillIds", ["S001"]), ("projectIds", ["P0001", "P0002"])])
         self.assertTrue(agent.SHAPE["ranked"](r))
 
     def test_job_word_is_not_a_condition_and_one_condition_means_no_scatter(self):
@@ -164,6 +165,8 @@ class EvaluateTest(unittest.TestCase):
             r = agent.run({"question": "결제 시스템 설계해 본 Java 개발자", "askedAt": "2026-12-04"})
         self.assertEqual((r["type"], r["problem"]), ("answer", None))
         self.assertEqual(r["results"]["evaluate_candidates"]["ranked"]["axes"], ["c0", "c1"])
+        self.assertEqual(r["names"]["S001"], "Java")                              # 응답에 나온 표준 ID → 이름 (#135)
+        self.assertNotIn("V000", r["names"])                                      # 사번은 표준이 아님
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@
     순위      축 2개: 추천도 = 1 - (축 점수에서 (1,1)까지 거리)/√2 높은 순 / 축 1개: 그 조건 점수 순 / 축 0개: 검색 순서
               축 점수가 None 인 사람은 순위 없음(rank None)으로 뒤에. 추천 = 순위 TOP 이내
 
-결과 모양: agent.py "결과 모양"의 ranked. 화면용으로 axisStats(축 근거)·recommend(추천도)·notes 를 더 담는다.
+결과 모양: agent.py "결과 모양"의 ranked. 화면용으로 조건의 field·ids(표준 칸·ID), axisStats(축 근거)·recommend(추천도)·notes 를 더 담는다.
 """
 from __future__ import annotations
 
@@ -122,5 +122,6 @@ def run(args: dict, prev: dict) -> dict:
     if judged and failed == len(judged):
         return {"status": "error", "kind": "network", "error": "Jev 평가가 모두 실패했습니다."}   # 에이전트가 이 단계만 다시 실행
     axes, stats = pick_axes(conds, rows)
-    return {"status": "ok", "ranked": {"conditions": [{"key": c["key"], "label": c["label"], "kind": c["kind"]} for c in conds],
+    return {"status": "ok", "ranked": {"conditions": [{"key": c["key"], "label": c["label"], "kind": c["kind"], "field": c["field"], "ids": c["ids"]}
+                                                      for c in conds],   # field·ids: 화면이 조건 칩·그래프 노드를 그 표준 항목에 잇는다
                                        "rows": order(rows, axes), "axes": axes, "axisStats": stats, "notes": notes}}

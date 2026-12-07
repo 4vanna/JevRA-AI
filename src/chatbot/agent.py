@@ -13,6 +13,7 @@
                + 원인(cause): 도구 오류는 도구가 붙인 kind, 결과 누락·조건 불일치는 bug
     repair     원인이 network 이고 재실행 가능한 도구일 때만. 문제 단계부터 같은 인자로 다시 (그 단계 이후 결과를 지움)
     answer     숫자는 도구 결과로 코드가 쓴다. 실패 안내는 reason(NOTICE_REASON) + 완료된 단계 결과
+               names = 응답(질문 해석·도구 결과)에 나온 표준 ID → 이름 (#135)
 
 오류 원인 (도구 오류의 kind, ERROR_KINDS)
     network       통신 실패·시간 초과·Jev 전원 실패      그 단계만 재실행 (최대 MAX_REPAIR번) → 그래도 실패면 TEMPORARY_ERROR
@@ -626,6 +627,26 @@ def repair(s: State) -> State:
     return {"steps": steps, "results": s["results"][:i] + [None] * (len(steps) - i), "repairs": s["repairs"] + 1}
 
 
+def used_names(*values) -> dict[str, str]:
+    """응답에 나온 표준 ID → 이름 (화면이 ID 대신 이름을 보여 줌). 값·키를 모두 훑는다 (memberSkills 처럼 ID 가 키인 칸)"""
+    n, out = names(), {}
+
+    def walk(v):
+        if isinstance(v, str):
+            if v in n:
+                out[v] = n[v]
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                walk(k)
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    for v in values:
+        walk(v)
+    return dict(sorted(out.items()))
+
+
 def ask_back(s: State) -> dict:
     """도구 되묻기 → 해석 단계 되묻기(query.clarify)와 같은 clarify. pending.resume 으로 해석을 건너뛰고 잇는다 (사람 상세는 담지 않음)"""
     req, q, i = s["req"], s["query"], s["problem"]["step"]
@@ -670,7 +691,8 @@ def answer(s: State) -> State:
     return {"response": {"type": "notice" if p else "answer", **reason, "message": message, **r, "query": s["query"],
                          "steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
                                    for st, out in zip(s["steps"], s["results"])],
-                         "results": done, "unapplied": unapplied, "repairs": s["repairs"], "problem": p}}
+                         "results": done, "unapplied": unapplied, "names": used_names(s["query"], done),
+                         "repairs": s["repairs"], "problem": p}}
 
 
 def build():
