@@ -144,6 +144,15 @@ class EvaluateTest(unittest.TestCase):
         out, _ = run(query(JAVA, PAY), n, [[i / n, 1 - i / n * 0.5] for i in range(n)])
         self.assertEqual(sum(x["recommended"] for x in out["ranked"]["rows"]), evaluate.TOP)
 
+    def test_ended_ongoing_same_rule_as_search(self):
+        """끝남·진행 중 판단이 검색·집계와 같음 (#138): 기준월 이후 시작은 진행 중이 아님, 기준월에 끝나면 아직 진행 중"""
+        c = {"projects": [{"projectId": "P1", "start": "2026-01", "end": "2026-12-20"},     # 기준월(2026-12)에 끝남 → 진행 중
+                          {"projectId": "P2", "start": "2027-01", "end": None},             # 아직 시작 전 → 둘 다 아님
+                          {"projectId": "P3", "start": "2025-01", "end": "2025-06"}]}       # 끝남
+        pick = lambda status: [p["projectId"] for p in evaluate.evidence(c, {"filters": {"projectStatus": status}}, "2026-12-07")]
+        with mock.patch("score.project_links", return_value=({}, {})):
+            self.assertEqual((pick("ongoing"), pick("ended")), (["P1"], ["P3"]))
+
     def test_inside_agent(self):
         """에이전트 흐름 안에서: 사람 찾기(가짜) → 평가(진짜, 가짜 Jev) → 경력 근거(가짜)"""
         found = people(5)

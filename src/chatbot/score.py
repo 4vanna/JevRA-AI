@@ -72,7 +72,9 @@ def evidence(c: dict, query: dict, asked_at: str) -> list[dict]:
         start, end = p.get("start"), p.get("end")
         if period and ((end and end < period["from"]) or (start and start > period["to"])):
             continue
-        if status == "ended" and not (end and end < now) or status == "ongoing" and end and end < now:
+        started = bool(start) and start[:7] <= now                  # search.py·aggregate.py 와 같은 판단 (월 단위, #138)
+        ended, ongoing = started and bool(end) and end[:7] < now, started and (not end or end[:7] >= now)
+        if status == "ended" and not ended or status == "ongoing" and not ongoing:
             continue
         pid = p.get("projectId")
         out.append({**p, "clientIds": clients.get(pid, []), "domainIds": domains.get(pid, [])})

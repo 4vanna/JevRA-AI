@@ -130,7 +130,7 @@ class AgentCompareTest(unittest.TestCase):
         r = self.ask(V014, {"skillIds": ["S001"]})                           # route 가 S001 → 보유기술 MS132·MS160 로 focus
         self.assertIsNone(r["problem"])
         self.assertEqual(r["results"]["compare_people"]["table"]["average"]["level"], 1.5)
-        self.assertEqual(self.searched[0], {"filters": {}, "target": {"employeeName": "V014"}})   # Java 는 검색 조건이 아님
+        self.assertEqual(self.searched[0], {"filters": {}, "target": {"employeeName": "V014"}, "askedAt": "2026-12-04"})   # Java 는 검색 조건이 아님
 
     def test_no_basis_asks_then_resumes_compare(self):
         """비교 기준 없음 → clarify (보기 + 기타) → 보기를 고르면 질문을 다시 해석하지 않고 비교표 (#137)"""

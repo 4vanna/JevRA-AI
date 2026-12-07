@@ -57,10 +57,14 @@ class SearchTest(unittest.TestCase):
         result = self.find({"skillIds": ["S1"], "memberSkillIds": ["MS132", "MS160"]}, data=data)
         self.assertEqual(ids(result), ["V001"])
 
-    def test_job_and_skillset_are_not_filtered_but_noted(self):
-        result = self.find({"skillIds": ["S1"], "jobIds": ["J05"], "skillsetIds": ["SS01"]})
-        self.assertEqual(ids(result), ["V001", "V002"])
-        self.assertIn("직무·스킬셋", result["notes"][0])
+    def test_unsupported_conditions_are_unapplied_not_error(self):
+        """직무·스킬셋·자격증·직급·팀: 가짜 데이터로 못 거름 → 빼고 계속, applied 에서 빠지고 unapplied 로 (#138)"""
+        args = {"filters": {"skillIds": ["S1"], "jobIds": ["J05"], "certificationIds": ["CT01"]}, "target": {}}
+        result = search.search(args, people())
+        self.assertEqual((result["status"], ids(result)), ("ok", ["V001", "V002"]))
+        self.assertEqual(result["applied"]["filters"], {"skillIds": ["S1"]})
+        self.assertEqual(result["unapplied"], [{"field": "jobIds", "reason": "UNSUPPORTED"}, {"field": "certificationIds", "reason": "UNSUPPORTED"}])
+        self.assertIsNone(agent.check({"tool": "search_people", "args": args}, result))   # 못 거른 칸만 빠짐 → 정상
 
     def test_same_project_preserves_relation(self):
         self.assertEqual(ids(self.find({"skillIds": ["S1", "S2"], "sameProject": True})), ["V002"])
@@ -110,6 +114,19 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(len(r["candidates"]), 2)
         self.assertTrue(r["notes"])
 
+    def test_my_team_is_unapplied_in_fake_data(self):
+        """가짜 데이터에는 팀이 없어 내 팀 조건은 빼고 알림 (실제 BE 는 토큰으로 거름)"""
+        out = self.find({"myTeam": True})
+        self.assertEqual((len(out["candidates"]), out["unapplied"]), (3, [{"field": "myTeam", "reason": "UNSUPPORTED"}]))
+        self.assertEqual(self.find({"myTeam": False})["status"], "error")
+
+    def test_asked_at_from_args_is_the_reference_date(self):
+        """기준일은 질문 날짜(args.askedAt). 데이터 쪽 askedAt 보다 우선 (#138)"""
+        ended = {"filters": {"projectStatus": "ended"}, "target": {}}
+        self.assertEqual(len(search.search({**ended, "askedAt": "2025-01-01"}, people(), asked_at="2024-12-01")["candidates"]), 2)
+        self.assertEqual(search.search({**ended, "askedAt": "2024-12-01"}, people())["candidates"], [])
+        self.assertEqual(search.search({**ended, "askedAt": "2025-13-01"}, people())["status"], "error")
+
     def test_period_and_status(self):
         self.assertEqual(len(self.find({"projectStatus": "ended"}, asked_at="2025-01-01")["candidates"]), 2)
         self.assertEqual(self.find({"projectStatus": "ended"}, asked_at="2024-12-01")["candidates"], [])
@@ -153,6 +170,34 @@ class SearchTest(unittest.TestCase):
             self.assertEqual(result["type"], "answer")
             self.assertEqual(result["repairs"], 0)
             self.assertEqual(result["steps"][1]["status"], "skipped")
+
+    def test_agent_continues_and_tells_unapplied(self):
+        """직무·자격증 조건: 질문 전체가 실패하지 않고, 빼고 검색한 뒤 답변에 '반영하지 못했어요' (#138)"""
+        q = {"type": "query", "intent": "skill_distribution", "target": {}, "expand": ["skill"],
+             "filters": {"skillIds": ["S1"], "jobIds": ["J05"], "certificationIds": ["CT01"]},
+             "resolved": [{"text": "Java", "field": "skillIds", "standardIds": ["S1"], "status": "linked"},
+                          {"text": "개발자", "field": "jobIds", "standardIds": ["J05"], "status": "linked"},
+                          {"text": "정보처리기사", "field": "certificationIds", "standardIds": ["CT01"], "status": "linked"}]}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "people.json"
+            path.write_text(json.dumps({"candidates": people()}))
+            with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}), patch.object(agent, "respond", return_value=q):
+                r = agent.run({"question": "정보처리기사 있는 Java 개발자 기술 분포", "askedAt": "2026-12-04"})
+        self.assertEqual((r["type"], r["problem"]), ("answer", None))
+        self.assertEqual(r["message"], "조건에 맞는 2명을 찾았어요. 개발자, 정보처리기사 조건은 반영하지 못했어요.")
+        self.assertEqual([u["field"] for u in r["unapplied"]], ["jobIds", "certificationIds"])
+
+    def test_unresolved_condition_is_told_too(self):
+        """질문 해석이 표준을 못 찾은 조건(unresolved)도 답변에 '반영하지 못했어요' (조용히 빠지지 않게)"""
+        q = {"type": "query", "intent": "skill_distribution", "target": {}, "expand": ["skill"], "filters": {"skillIds": ["S1"]},
+             "resolved": [{"text": "Java", "field": "skillIds", "standardIds": ["S1"], "status": "linked"},
+                          {"text": "정보처리기사 자격증", "field": "skillIds", "standardIds": [], "status": "unresolved"}]}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "people.json"
+            path.write_text(json.dumps({"candidates": people()}))
+            with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}), patch.object(agent, "respond", return_value=q):
+                r = agent.run({"question": "정보처리기사 자격증 있는 Java 기술 분포", "askedAt": "2026-12-04"})
+        self.assertEqual(r["message"], "조건에 맞는 2명을 찾았어요. 정보처리기사 자격증 조건은 반영하지 못했어요.")
 
     def test_duplicate_ids_fail(self):
         self.assertEqual(search.search({}, [people()[0]] * 2)["status"], "error")

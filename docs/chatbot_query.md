@@ -80,7 +80,7 @@ intent는 7개입니다 (채용 `hiring_needs`·교육 대상 `training_targets`
 
 **고른 보기 보내기**: BE는 고른 보기 객체를 **그대로** 다음 요청의 `option`에, 그 `label`을 `question`에, 받은 `pending`을 그대로 실어 보냅니다. AI는 다시 해석하지 않고 보기 값을 조건에 더해 바로 `query`를 돌려줍니다. 기타를 고르면 `option`은 보내지 않고(또는 기타 객체 그대로) 사용자가 쓴 문장을 `question`으로 보냅니다: 새 질문처럼 해석합니다.
 
-`notice.reason`: `OUT_OF_SCOPE`(범위 밖, 채용·교육 질문 포함) · `NOT_FOUND`(질문 속 조건을 하나도 표준 항목에 연결하지 못함) · `INVALID_INPUT` · `TOO_MANY_CLARIFY` · `TEMPORARY_ERROR`.
+`notice.reason`: `OUT_OF_SCOPE`(범위 밖, 채용·교육 질문 포함) · `NOT_FOUND`(질문 속 조건을 하나도 표준 항목에 연결하지 못함) · `INVALID_INPUT` · `TOO_MANY_CLARIFY` · `TEMPORARY_ERROR` · `NO_TEAM`(단기 지원인데 질문한 사람에게 팀이 없음, BE 검색이 알려 줌).
 
 ## 칸
 
@@ -93,6 +93,11 @@ intent는 7개입니다 (채용 `hiring_needs`·교육 대상 `training_targets`
 | 도메인 (일반 표현은 해당 표준 전부: "금융" → D07·D08) | `filters.domainIds` | DOMAIN |
 | 고객사 (연결된 프로젝트 이름 속 고객사는 제외) | `filters.clientIds` | CLIENT |
 | 프로젝트 | `filters.projectIds` | PROJECT |
+| 자격증 ("정보처리기사", "PMP 자격증") | `filters.certificationIds` | CERT_NAME |
+| 팀 이름 ("AI Lab1팀". "우리 팀"·"내 팀"은 조건 아님) | `filters.teamIds` | TEAM |
+| 단기 지원 (목적 `short_term_support` = 팀장의 팀원 범위) | 검색에 `filters.myTeam: true` (에이전트가 붙임, BE가 토큰으로 거름) | - |
+
+자격증·팀은 질문 해석(LLM①) 프롬프트에 칸을 더하지 않는다 (더하면 기존 해석이 흔들려 틀린 ID가 늘었음, 2026-12-07 두 번 측정). 다른 표에서 못 찾은 표기가 자격증·팀 이름과 **정확히 같을 때만** 연결한다 (`own_ids`, "자격증" 꼬리말은 뗌). 개발용·개발용2·검증용 점수 변화 없음. 검색이 그 조건을 거르지 못하면 답변에 "반영하지 못했어요"로 알린다 (#138).
 | "~와 비슷한" 기준 프로젝트 | `target.similarToProjectId` | PROJECT |
 | 사람 이름 | `target.employeeName` (연결 안 함, BE가 구성원 ID로 바꿈) | - |
 | 투입 가능 시점 ("5월", "다음 달") | `filters.availability {from, to}` | - |

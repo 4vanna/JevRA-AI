@@ -28,7 +28,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize")]
-from candidates import FULL_LIST_MAX, index, record, resolve  # noqa: E402
+from candidates import FULL_LIST_MAX, index, key_of, record, resolve  # noqa: E402
 from llm import LLMError, env, llm_json  # noqa: E402
 from preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
 
@@ -40,11 +40,15 @@ TYPE_SECTION = {"SKILL": "skill", "ROLE": "role", "DOMAIN": "domain", "CLIENT": 
                 "CERT_NAME": "certification", "JOB": "job", "SKILLSET": "skillset", "JOB_GRADE": "job_grade", "TEAM": "team"}
 ITEM = {"SKILL": preprocess_skill, "CLIENT": preprocess_client, "PROJECT": preprocess_project, "ROLE": preprocess_role}
 GENERIC_TYPES = ("DOMAIN",)       # 여러 표준 이름에 걸치는 일반 표현을 모두로 푸는 유형 (금융 → 제1금융·제2금융)
-LINK_FIELDS = ("skillIds", "roleIds", "jobIds", "skillsetIds", "domainIds", "clientIds", "projectIds")   # LLM이 뽑는 조건 칸
+CROSS_FIELDS = ("skillIds", "roleIds", "jobIds", "skillsetIds", "domainIds", "clientIds", "projectIds")   # 못 찾으면 서로의 표도 찾는 칸
+OWN_FIELDS = ("certificationIds", "teamIds")       # 자격증·팀 (#138). 다른 표 탐색에 끼우지 않고 이름이 정확히 같을 때만 (own_ids)
+# ponytail: LLM① 프롬프트에 칸을 더하면 기존 해석이 흔들려(틀린 ID 증가, 2026-12-07 두 번 측정) 연결 단계 규칙으로만 찾는다
+LINK_FIELDS = (*CROSS_FIELDS, *OWN_FIELDS)          # LLM이 뽑는 조건 칸
 # 규칙 확정을 먼저 볼 헷갈리기 쉬운 종류 (그다음 프로젝트를 뺀 나머지 표)
 NEAR = {"skillIds": ["skillIds", "roleIds"], "clientIds": ["clientIds", "domainIds"], "domainIds": ["domainIds", "clientIds"],
         "roleIds": ["roleIds", "jobIds", "skillsetIds"], "jobIds": ["jobIds", "roleIds", "skillsetIds"],
-        "skillsetIds": ["skillsetIds", "roleIds", "jobIds"], "projectIds": ["projectIds", "clientIds"]}
+        "skillsetIds": ["skillsetIds", "roleIds", "jobIds"], "projectIds": ["projectIds", "clientIds"],
+        "certificationIds": ["certificationIds"], "teamIds": ["teamIds"]}
 MARKERS = {"스킬셋": "skillsetIds", "직무": "jobIds"}       # "○○ (도메인) 스킬셋·직무": 표시 단어가 종류를 정한다
 BARE_JOB = {"개발자": "J05", "아키텍트": "J03"}   # 꾸밈말 없이 직군만 쓴 말은 직무 (명세 규칙, 바로 확정)
 # 조건이 아닌 일반어 (LLM이 뽑아도 버림)
@@ -377,9 +381,18 @@ EXPAND = ("skill", "role", "domain", "client", "project")
 EMPLOYEE_ID = re.compile(r"\bV\d{3,}\b")
 
 
+def own_ids(text: str) -> tuple[str | None, list[str]]:
+    """자격증·팀: 다른 표에서 못 찾은 표기가 그 표의 이름과 정확히 같으면 확정 ("정보처리기사 자격증" → CE021, "AI Lab1팀" → T086)"""
+    name = re.sub(r"\s*(자격증|자격)$", "", text) or text
+    for f in OWN_FIELDS:
+        if ids := index(FIELD_TYPE[f]).exact.get(key_of(FIELD_TYPE[f], name)):
+            return f, sorted(ids)
+    return None, []
+
+
 def rule_ids(field: str, text: str, question: str, only: bool = False) -> tuple[str | None, list[str]]:
     """규칙 확정 → (칸, ID들). LLM이 고른 종류 → 헷갈리기 쉬운 종류 → 프로젝트를 뺀 나머지 표 순 (only: 그 표만)."""
-    for f in [field] if only else dict.fromkeys(NEAR[field] + list(LINK_FIELDS[:-1])):
+    for f in [field] if only else dict.fromkeys(NEAR[field] + list(CROSS_FIELDS[:-1])):
         ids = generic_ids(FIELD_TYPE[f], text, question)
         if not ids and f == "jobIds" and text in BARE_JOB:
             ids = [BARE_JOB[text]]
@@ -426,12 +439,15 @@ def link_conditions(question: str, conds: list[dict]) -> tuple[list[dict], str |
                 continue
         if c["field"] != "projectIds":
             text = c["text"]
-        f, ids = rule_ids(c["field"], text, q, only=c["marked"])
+        own = c["marked"] or c["field"] in OWN_FIELDS                 # 자격증·팀은 그 표에서만
+        f, ids = rule_ids(c["field"], text, q, only=own)
+        if not ids and not c["marked"]:
+            f, ids = own_ids(text)                                     # 못 찾은 표기 → 자격증·팀 이름과 정확히 같은지
         if ids:
             out.append(_row(c["text"], f, ids, "linked"))
             continue
         cands, sim = {}, {}                                            # 후보 ID → 칸 (종류를 잘못 골라도 찾게 모든 표에서), 글자 점수
-        for f in [c["field"]] if c["marked"] else LINK_FIELDS:
+        for f in [c["field"]] if own else CROSS_FIELDS:
             # 핵심 낱말(LLM①)로 먼저, 그다음 문구·영문 표기·띄어쓴 낱말 ("결제시스템" → keywords 결제)
             for t in dict.fromkeys(filter(None, (*c.get("keywords", []), text, c["alias"], *text.split()))):
                 found = index(FIELD_TYPE[f]).search(_mention(0, f, t, q)["key"])
