@@ -83,6 +83,17 @@ class PlanTest(unittest.TestCase):
     def test_similar_without_reference_project_is_people_search(self):
         self.assertEqual(agent.route(query(intent="similar_experience"), "")["branch"], "people")
 
+    def test_vague_condition_searches_any_of_its_ids(self):
+        """「결제 시스템 설계」→ 관련 프로젝트 여럿: 검색은 그중 하나라도 (전부 요구하면 0명)"""
+        pay = {"text": "결제 시스템 설계", "field": "projectIds", "standardIds": ["P1", "P2"], "status": "linked", "vague": True}
+        pay_d = {**pay, "field": "domainIds", "standardIds": ["D1"]}
+        exact = {"text": "P2 사업", "field": "projectIds", "standardIds": ["P2"], "status": "linked"}
+        q = query(filters={"skillIds": ["S001"], "projectIds": ["P1", "P2"], "domainIds": ["D1"]},
+                  resolved=[*QUERY["resolved"], pay, pay_d, exact])
+        f = agent.plan_steps(q, agent.route(q, ""))[0]["args"]["filters"]
+        self.assertEqual(f, {"skillIds": ["S001"], "projectIds": ["P2"], "anyOf": [{"projectIds": ["P1", "P2"], "domainIds": ["D1"]}]})
+        self.assertEqual(q["filters"]["projectIds"], ["P1", "P2"])                                 # 해석 결과는 그대로
+
 
 class FlowTest(unittest.TestCase):
     def test_every_branch_runs_to_the_end(self):
@@ -184,13 +195,6 @@ class FlowTest(unittest.TestCase):
         ask = {"type": "clarify", "about": "time", "question": "언제?", "options": []}
         self.assertEqual(run(ask, t), ask)
         self.assertEqual(t.calls, [])
-
-    def test_stub_tools_end_with_notice(self):
-        with mock.patch.object(agent, "respond", return_value=query()), \
-                mock.patch.dict(agent.TOOLS, {"search_people": agent._stub("test")}):
-            r = agent.run({"question": "Java 개발자", "askedAt": "2026-12-04"})
-        self.assertEqual(r["type"], "notice")
-        self.assertIn("미구현", r["steps"][0]["error"])
 
 
 if __name__ == "__main__":

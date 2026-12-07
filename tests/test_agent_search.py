@@ -71,6 +71,13 @@ class SearchTest(unittest.TestCase):
     def test_or_groups(self):
         self.assertEqual(len(self.find({"personSkills": [["S1", "S9"], ["S2"]]})["candidates"]), 2)
 
+    def test_any_of_groups(self):
+        """모호한 조건 = 묶음 안 하나라도. 묶음끼리·다른 조건과는 AND"""
+        self.assertEqual(ids(self.find({"anyOf": [{"projectIds": ["P1", "P9"]}]})), ["V001"])
+        self.assertEqual(ids(self.find({"anyOf": [{"projectIds": ["P9"], "domainIds": ["D1"]}]})), ["V001", "V002"])
+        self.assertEqual(self.find({"skillIds": ["S9"], "anyOf": [{"projectIds": ["P1"]}]})["candidates"], [])
+        self.assertEqual(self.find({"anyOf": [{"jobIds": ["J1"]}]})["status"], "error")
+
     def test_name_and_career(self):
         self.assertEqual(self.find(target={"employeeName": "V002"})["candidates"][0]["name"], "이가")
         self.assertEqual(ids(self.find({"minCareerYears": 10, "maxCareerYears": 15})), ["V001"])
