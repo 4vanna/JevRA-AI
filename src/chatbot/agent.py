@@ -17,7 +17,8 @@
 도구 형식: TOOLS[이름](args, prev) → {"status": "ok" | "error", "error": 실패 이유, <REQUIRED 칸>, ...}
     prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다.
     search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
-    미구현 도구는 stub (도구 이슈에서 교체). 구현됨: evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),search_people (search.py), aggregate_capabilities (aggregate.py), compare_people (compare.py)
+    구현: search_people (search.py), evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),
+          aggregate_capabilities (aggregate.py), compare_people (compare.py)
 
 결과 모양 (REQUIRED 칸 안. 적힌 키는 꼭 있어야 하고(SHAPE 가 검사), 다른 키는 더 넣어도 된다):
     search_people         candidates  [{"employeeId", "careerYears", "projects": [{"projectId", "roleIds", "skillIds", "start", "end"}],
@@ -138,9 +139,34 @@ def route(q: dict, question: str) -> dict:
     return out
 
 
+ID_FIELDS = ("skillIds", "roleIds", "domainIds", "clientIds", "projectIds")   # 검색이 ID 로 거르는 칸
+
+
+def search_filters(q: dict) -> dict:
+    """질문 해석 filters → 검색 조건. 모호한 조건(관련 ID 여러 개)은 칸에서 빼 anyOf 묶음으로: 그중 하나라도 해 본 사람.
+    그대로 두면 검색이 ID 를 전부(AND) 요구해 0명이 된다"""
+    f = {k: list(v) if isinstance(v, list) else v for k, v in (q.get("filters") or {}).items()}
+    rows = [x for x in q.get("resolved") or [] if x.get("status") == "linked" and x.get("field") in ID_FIELDS]
+    exact = {(x["field"], i) for x in rows if not x.get("vague") for i in x.get("standardIds") or []}
+    groups = {}
+    for x in rows:
+        if x.get("vague"):
+            g = groups.setdefault(x["text"], {})                      # 한 조건이 여러 칸에 걸치면 한 묶음
+            g.setdefault(x["field"], []).extend(x.get("standardIds") or [])
+    for g in groups.values():
+        for field, ids in g.items():
+            if field in f:
+                f[field] = [i for i in f[field] if i not in ids or (field, i) in exact]
+                if not f[field]:
+                    del f[field]
+    if groups := [g for g in groups.values() if any(g.values())]:
+        f["anyOf"] = groups
+    return f
+
+
 def plan_steps(q: dict, r: dict, asked_at: str | None = None) -> list[dict]:
     """분기 → 도구 순서와 인자. 다시 부르면 같은 계획 (repair 가 인자를 되돌릴 때). asked_at: 질문 날짜 (투입 시점·기간 판단)"""
-    args = {"search_people": {"filters": q.get("filters") or {}, "target": q.get("target") or {}},
+    args = {"search_people": {"filters": search_filters(q), "target": q.get("target") or {}},
             "evaluate_candidates": {"query": q, "askedAt": asked_at},
             "get_career_evidence": {"expand": r["expand"]},
             "aggregate_capabilities": {"dimensions": r["expand"]},
@@ -149,14 +175,8 @@ def plan_steps(q: dict, r: dict, asked_at: str | None = None) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# 도구 (stub: AI-1~5 에서 교체)
+# 도구
 # ---------------------------------------------------------------------------
-
-def _stub(issue: str):
-    def tool(args: dict, prev: dict) -> dict:
-        return {"status": "error", "error": f"미구현 ({issue})"}
-    return tool
-
 
 TOOLS = {"search_people": search.run, "evaluate_candidates": evaluate.run, "get_career_evidence": evidence.run,
          "aggregate_capabilities": aggregate.run, "compare_people": compare.run}

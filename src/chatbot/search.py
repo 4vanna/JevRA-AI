@@ -3,6 +3,7 @@
     데이터    JEVRA_PEOPLE_PATH 의 JSON {candidates, projects?, teamEmployeeIds?, askedAt?} (서버 검색 API 가 나오기 전 임시)
               candidates = 서버 사람별 상세 모양 [{employeeId, name?, careerYears, skills: [{skillId}], projects: [...]}]
     조건      기술·고객사·도메인·프로젝트 ID 는 모두(AND), 역할은 하나 이상(OR), personSkills 는 그룹 안 OR·그룹 간 AND
+              anyOf = [{칸: [ID…]}] 모호한 조건 하나 = 묶음 하나. 묶음 안 ID 중 하나라도 있으면 만족, 묶음끼리는 AND
               memberSkillIds (기술 조건과 같은 이름의 보유기술 ID 들, query.py 가 붙임) 는 skills[] 의 MS ID 중 하나 이상
               직무·스킬셋은 사람별 상세에 칸이 없어 거르지 않고 notes 로 알린다
               sameProject 면 한 프로젝트 안에서 프로젝트 조건을 다 만족 (보유기술로 대신하지 않음)
@@ -24,7 +25,7 @@ import re
 ID_FIELDS = ("skillIds", "roleIds", "domainIds", "clientIds", "projectIds")
 UNSUPPORTED = {"jobIds": "직무", "skillsetIds": "스킬셋"}      # 사람별 상세에 칸이 없음 → 거르지 않고 안내
 FILTERS = {*ID_FIELDS, *UNSUPPORTED, "memberSkillIds", "personSkills", "minCareerYears", "maxCareerYears", "careerScope",
-           "availability", "period", "projectStatus", "sameProject"}
+           "availability", "period", "projectStatus", "sameProject", "anyOf"}
 OPEN_END = "9999-12"        # 종료일 없음 = 진행 중
 
 
@@ -62,6 +63,10 @@ def _validate(args) -> tuple[dict, dict]:
     for key in (*ID_FIELDS, *UNSUPPORTED, "memberSkillIds"):
         if key in f:
             _ids(f[key])
+    if "anyOf" in f:
+        if not isinstance(f["anyOf"], list) or any(not isinstance(g, dict) or not g or set(g) - set(ID_FIELDS)
+                                                   or not all(_ids(v) for v in g.values()) for g in f["anyOf"]):
+            raise ValueError("anyOf 는 {ID 칸: [ID…]} 묶음의 목록이어야 합니다.")
     if "personSkills" in f:
         if not isinstance(f["personSkills"], list):
             raise ValueError("personSkills 는 OR 조건 그룹의 목록입니다.")
@@ -128,6 +133,8 @@ def _matches(values: dict[str, set], f: dict) -> bool:
                 return False
         elif not wanted <= values[key]:
             return False
+    if not all(any(set(ids) & values[key] for key, ids in group.items()) for group in f.get("anyOf") or []):
+        return False
     return all(set(group) & values["skillIds"] for group in f.get("personSkills") or [])
 
 

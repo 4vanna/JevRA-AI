@@ -9,7 +9,7 @@
           group = 표준 목록의 분류. 기술은 종류(프로그래밍 언어·클라우드 …), 보유기술은 기술 분류, 고객사는 그룹(SK그룹 …)
 
     어느 기록을 세나
-        프로젝트 조건(filters.projectIds · projectStatus)이 있으면  그 조건에 맞는 프로젝트 참여 기록만 (끝난 프로젝트 점검)
+        프로젝트 조건(filters.projectIds·anyOf 의 projectIds · projectStatus)이 있으면  그 조건에 맞는 프로젝트 참여 기록만 (끝난 프로젝트 점검)
                                                                    기술 = 그 프로젝트에서 쓴 기술. 맞는 기록이 없는 사람은 total 에서 뺌
         없으면                                                     모든 프로젝트 기록, 기술 = 보유 기술(skills)
         job 은 사람 단위 값(candidates[].jobIds). 서버가 안 주면 빈 결과
@@ -32,7 +32,8 @@ def groups() -> dict[str, str]:
 
 def _records(person: dict, filters: dict, today: str) -> list[dict] | None:
     """세는 프로젝트 기록. 프로젝트 조건이 없으면 None (전부 + 보유 기술)"""
-    ids, status = set(filters.get("projectIds") or []), filters.get("projectStatus")
+    ids = {*(filters.get("projectIds") or []), *(i for g in filters.get("anyOf") or [] for i in g.get("projectIds") or [])}
+    status = filters.get("projectStatus")
     if not ids and not status:
         return None
     ended = lambda p: bool(p.get("end")) and p["end"] < today
