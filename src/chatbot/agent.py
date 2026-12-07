@@ -277,7 +277,6 @@ _SPECS: dict[str, ToolSpec] = {
                         },
                         "additionalProperties": False,
                     },
-                    "scope": {"type": "string", "enum": ["all", "my_team"]},
                 },
                 "required": [],
                 "additionalProperties": False,

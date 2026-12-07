@@ -63,7 +63,8 @@ class RegistrySpecTest(unittest.TestCase):
     def test_invalid_args_rejected_before_calling_tool(self):
         bad_cases = [
             ("search_people", {"filters": "not-dict"}),
-            ("search_people", {"scope": "other"}),
+            ("search_people", {"target": {"unknown": "x"}}),
+            ("search_people", {"scope": "my_team"}),
             ("search_people", {"unknown": 1}),
             ("evaluate_candidates", {}),
             ("evaluate_candidates", {"query": "not-dict"}),

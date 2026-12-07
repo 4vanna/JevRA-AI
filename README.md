@@ -93,7 +93,7 @@ interpret ─(되묻기·안내)→ 끝
 <!-- TOOLS_TABLE:START -->
 | 도구 | 파일 | 입력 (`*` 필수) | 필수 결과 | 재실행 | 설명 |
 |---|---|---|---|---|---|
-| 사람 찾기 `search_people` | `src/chatbot/search.py` | `filters`, `target`, `scope` | `candidates` | O | 질문 조건으로 사람별 상세를 거름, 0명도 정상. 데이터는 `backend.search()` |
+| 사람 찾기 `search_people` | `src/chatbot/search.py` | `filters`, `target` | `candidates` | O | 질문 조건으로 사람별 상세를 거름, 0명도 정상. 데이터는 `backend.search()` |
 | 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | `query`*, `askedAt` | `ranked` | O | 조건별 Jev Noul 적합 확률 → 축 2개 → 추천 최대 10명 |
 | 경력 근거 `get_career_evidence` | `src/chatbot/evidence.py` | `expand` | `evidence` | O | 추천 인원의 원문 경력 MD 전체 + 펼칠 것 노드 (출처 graph / md, `backend.profile_md()`) |
 | 분포 집계 `aggregate_capabilities` | `src/chatbot/aggregate.py` | `dimensions`* | `bars` | X | 검색된 사람의 기술·역할·도메인·고객사·프로젝트·직무별 인원 (화면은 트리맵) |
