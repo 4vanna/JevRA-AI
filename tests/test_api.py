@@ -145,7 +145,8 @@ class StandardsTest(unittest.TestCase):
         for x in erd["project"]:
             x["contract_start_month"], x["contract_end_month"] = x.pop("start_date"), x.pop("end_date")
         erd["skill"][0]["korean_names"] = ["자바"]                                 # S001 Java
-        erd["entity_alias"] = [{"entity_type": "ROLE", "alias_text": "인프라SA", "standard_id": "R05", "is_active": True}]
+        erd["entity_alias"] = [{"entity_type": "ROLE", "alias_text": "인프라SA", "standard_id": "R05", "is_active": True,
+                                "created_at": "2026-12-07T10:00:00"}]
         with mock.patch.object(backend, "standards", return_value={"version": "erd1", "standard": erd}):
             r = client.post("/api/v1/standards/refresh")
         self.assertEqual((r.status_code, r.json()["counts"]["member_skill"], r.json()["counts"]["entity_alias"]), (200, len(erd["member_skill_catalog"]), 1))
@@ -156,6 +157,8 @@ class StandardsTest(unittest.TestCase):
         self.assertEqual(index("SKILL").exact[key_of("SKILL", "자바")], {erd["skill"][0]["id"]})   # 한글 기술명 → 규칙 확정
         role = {"type": "ROLE", "key": key_of("ROLE", "인프라SA"), "context": {}}
         self.assertEqual(alias.lookup(role)["decision"], "R05")                          # BE 별칭
+        hit = judge._from_alias({"mention_id": "F:1:role:0", "type": "ROLE"}, alias.lookup(role))   # BE 별칭으로 판정해도 안 터짐
+        self.assertEqual((hit["decision"], hit["reason"]), ("R05", "별칭: hr 판정 (2026-12-07T10:00:00)"))
 
         erd["entity_alias"][0]["is_active"] = False
         alias.save_hr({**role, "raw": "인프라SA", "mention_id": "F:1:role:0"}, "R17")    # AI에만 있는 HR 별칭
