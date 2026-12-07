@@ -31,10 +31,10 @@ PEOPLE = [person("V000", [("P0001", ["R01"], ["S001"], "2024-06"), ("P0002", ["R
 GROUPS = {"S001": "프로그래밍 언어", "S002": "프로그래밍 언어", "MS1": "백엔드 개발_프로그래밍 언어", "C01": "SK그룹"}
 
 
-def run(dims, filters=None, people=PEOPLE):
+def run(dims, filters=None, people=PEOPLE, asked_at=None):
     with mock.patch.object(agent, "names", return_value=NAMES), mock.patch("aggregate.groups", return_value=GROUPS):
         found = {"candidates": people, "applied": {"filters": filters or {}, "target": {}}}
-        out = aggregate_capabilities({"dimensions": dims}, {"search_people": found})
+        out = aggregate_capabilities({"dimensions": dims, **({"askedAt": asked_at} if asked_at else {})}, {"search_people": found})
     return out, {b["dimension"]: b for b in out["bars"]}
 
 
@@ -68,6 +68,13 @@ class AggregateTest(unittest.TestCase):
     def test_ended_status_drops_ongoing_records(self):
         _, bars = run(["project"], {"projectStatus": "ended"})
         self.assertEqual(counts(bars["project"]), {"P0001": 3})
+
+    def test_ended_uses_question_date(self):
+        """끝난 프로젝트는 질문 날짜 기준 (검색과 같은 규칙, #138): 2024-06 종료는 2024-06 기준으론 아직 진행 중"""
+        _, bars = run(["project"], {"projectStatus": "ended"}, asked_at="2024-06-15")
+        self.assertEqual(counts(bars["project"]), {})
+        _, bars = run(["project"], {"projectStatus": "ongoing"}, asked_at="2024-06-15")
+        self.assertEqual(counts(bars["project"]), {"P0001": 3, "P0002": 2})
 
     def test_only_asked_dimensions_and_unknown_dropped(self):
         out, bars = run(["domain", "client", "job", "nope", "domain"])

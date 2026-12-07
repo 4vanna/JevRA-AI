@@ -1,6 +1,6 @@
 """분포 집계 도구 aggregate_capabilities (분기 ③ 점검·분포, JEV-192)
 
-    입력  args = {"dimensions": [skill·role·domain·client·project·job]}
+    입력  args = {"dimensions": [skill·role·domain·client·project·job], "askedAt"?: 질문 날짜 (끝난·진행 중 판단 기준, 없으면 오늘)}
           prev["search_people"]["candidates"] = 검색된 사람들 (서버 사람별 상세)
           prev["search_people"]["applied"]["filters"] = 검색에 실제로 쓴 조건 (프로젝트 조건을 여기서 읽음)
     출력  {"status": "ok", "bars": [{"dimension", "total", "rows": [{"id", "name", "count", "group"}]}]}
@@ -36,10 +36,13 @@ def _records(person: dict, filters: dict, today: str) -> list[dict] | None:
     status = filters.get("projectStatus")
     if not ids and not status:
         return None
-    ended = lambda p: bool(p.get("end")) and p["end"] < today
+    # search.py 와 같은 판단 (월 단위): 끝남 = 시작 ≤ 기준월 이고 종료 < 기준월 / 진행 중 = 시작 ≤ 기준월 ≤ 종료(없으면 진행 중)
+    started = lambda p: bool(p.get("start")) and p["start"][:7] <= today
+    ended = lambda p: started(p) and bool(p.get("end")) and p["end"][:7] < today
+    ongoing = lambda p: started(p) and (not p.get("end") or p["end"][:7] >= today)
     return [p for p in person.get("projects") or []
             if (not ids or p.get("projectId") in ids)
-            and (status != "ended" or ended(p)) and (status != "ongoing" or not ended(p))]
+            and (status != "ended" or ended(p)) and (status != "ongoing" or ongoing(p))]
 
 
 def _values(person: dict, dim: str, records: list[dict] | None) -> set[str]:
@@ -59,7 +62,7 @@ def run(args: dict, prev: dict) -> dict:
     dims = [d for d in dict.fromkeys(args.get("dimensions") or []) if d in PROJECT_FIELD or d in ("project", "job")]
     people = (prev.get("search_people") or {}).get("candidates") or []
     filters = ((prev.get("search_people") or {}).get("applied") or {}).get("filters") or {}
-    today = datetime.date.today().isoformat()[:7]
+    today = (args.get("askedAt") or datetime.date.today().isoformat())[:7]
     counted = []                         # [(사람, 세는 기록)] 프로젝트 조건이 있으면 맞는 기록이 있는 사람만
     for p in people:
         records = _records(p, filters, today)
