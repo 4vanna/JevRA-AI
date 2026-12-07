@@ -86,7 +86,18 @@ class SearchTest(unittest.TestCase):
 
     def test_similar_project_and_unknown_reference(self):
         self.assertEqual(len(self.find(target={"similarToProjectId": "P1"})["candidates"]), 2)
-        self.assertEqual(self.find(target={"similarToProjectId": "unknown"})["status"], "error")
+        out = self.find(target={"similarToProjectId": "unknown"})                 # 기준 프로젝트 못 찾음 → 되묻기 (기타만)
+        self.assertEqual((out["status"], out["ask"]["about"], out["ask"]["options"]), ("ask", "project", []))
+
+    def test_same_name_asks_which_person(self):
+        """동명이인: 보기 = 사람 (고르면 에이전트가 그 사번으로 다시 검색, #137)"""
+        data = people()
+        data[1]["name"] = "김가"
+        out = self.find(target={"employeeName": "김가"}, data=data)
+        self.assertEqual(out["status"], "ask")
+        self.assertEqual(out["ask"]["options"], [{"label": "김가 (V001)", "employeeId": "V001"},
+                                                 {"label": "김가 (V002)", "employeeId": "V002"}])
+        self.assertEqual(self.find(target={"employeeName": "V002"}, data=data)["status"], "ok")   # 사번은 한 명
 
     def test_team_empty_is_not_all_and_unknown_fails(self):
         args = {"scope": "my_team", "filters": {}}
