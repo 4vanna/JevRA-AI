@@ -16,7 +16,7 @@
 
 도구 형식: TOOLS[이름] 은 ToolSpec 명세 등록부 (호출하면 fn(args, prev) 실행).
     상태는 ok · error · ask · skipped 4개로 고정. 명세와 다른 입력은 도구를 부르지 않고 invalid_args 오류 (재실행 안 함).
-    prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다.
+    prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다. 데이터는 backend.py 로 직접 가져와도 된다 (compare_people).
     search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
     등록 도구 6개: search_people (search.py), evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),
                   aggregate_capabilities (aggregate.py), compare_people (compare.py), ask_user (agent.py, 처리는 #137)
@@ -308,7 +308,7 @@ _SPECS: dict[str, ToolSpec] = {
         ToolSpec(
             name="get_career_evidence",
             label="경력 근거",
-            description="추천 인원의 원문 경력 MD 전체 + 펼칠 것 노드 (출처 graph / md, `backend.profile_md()`)",
+            description="추천 인원의 원문 경력 MD 전체 + 그래프에 있는 펼칠 것 노드 (그래프에 없는 경력은 원문 MD로, `backend.profile_md()`)",
             module="src/chatbot/evidence.py",
             input_schema={
                 "type": "object",
