@@ -1,6 +1,6 @@
 """사람 찾기 도구 search_people (#119): 질문 해석 조건(filters·target)으로 사람별 상세를 거른다. 네트워크·LLM 호출 없음
 
-    데이터    backend.search(filters, target) 가 돌려주는 {candidates, projects?, teamEmployeeIds?, askedAt?} (가짜 모드는 JEVRA_PEOPLE_PATH)
+    데이터    backend.search(filters, target) 가 돌려주는 {candidates, projects?, askedAt?} (가짜 모드는 JEVRA_PEOPLE_PATH)
               실제 백엔드(#141)면 BE 가 이미 거른 결과 {candidates, applied, unapplied, notes, filtered} → 다시 거르지 않고 동명이인만 확인
               candidates = 서버 사람별 상세 모양 [{employeeId, name?, careerYears, skills: [{skillId}], projects: [...]}]
     조건      기술·고객사·도메인·프로젝트 ID 는 모두(AND), 역할은 하나 이상(OR), personSkills 는 그룹 안 OR·그룹 간 AND
@@ -10,7 +10,7 @@
               sameProject 면 한 프로젝트 안에서 프로젝트 조건을 다 만족 (보유기술로 대신하지 않음)
     시기      period·projectStatus·비슷한 프로젝트(고객사·도메인 공유)는 해당하는 프로젝트만 골라 판단. 종료일 없음 = 진행 중
               availability = 그 기간에 겹치는 프로젝트가 없는 사람. 이력이 없거나 시작일 없는 프로젝트가 있으면 확인 불가로 제외 (notes)
-    범위      scope my_team 은 teamEmployeeIds 로만 제한, 목록이 없으면 error (전사로 넓히지 않음)
+    범위      AI 는 범위를 거르지 않는다. 보이는 직원은 BE 가 로그인 권한(토큰)으로 정해 보낸다 (#147)
     결과      {status: ok, candidates: 사번 순 전원 (0명도 ok), applied: args, notes}. 지원하지 않는·잘못된 조건은 빼지 않고 error
     되묻기    {status: ask, ask: {about, question, options}} (#137, 에이전트가 clarify 로 되묻고 고른 보기로 이어서 실행)
               동명이인: 이름(employeeName) 검색이 여러 명 → 보기 = 사람 (고르면 에이전트가 그 사번으로 다시 검색)
@@ -58,7 +58,7 @@ def _ids(value) -> set[str]:
 
 
 def _validate(args) -> tuple[dict, dict]:
-    if not isinstance(args, dict) or set(args) - {"filters", "target", "scope"}:
+    if not isinstance(args, dict) or set(args) - {"filters", "target"}:
         raise ValueError("지원하지 않는 검색 인자입니다.")
     f, t = args.get("filters") or {}, args.get("target") or {}
     if not isinstance(f, dict) or set(f) - FILTERS:
@@ -95,8 +95,6 @@ def _validate(args) -> tuple[dict, dict]:
             _span(f[key])
     if any(not isinstance(v, str) or not v.strip() for v in t.values()):
         raise ValueError("검색 대상은 비어 있지 않은 문자열이어야 합니다.")
-    if args.get("scope", "all") not in ("all", "my_team"):
-        raise ValueError("scope 는 all 또는 my_team 입니다.")
     return f, t
 
 
@@ -149,7 +147,7 @@ def _member_skill(person: dict, f: dict) -> bool:
     return not wanted or bool(wanted & {s.get("skillId") for s in person.get("skills") or []})
 
 
-def search(args, candidates, *, projects=(), team_employee_ids=None, asked_at=None) -> dict:
+def search(args, candidates, *, projects=(), asked_at=None) -> dict:
     """사람별 상세를 그대로 두고 조건에 맞는 사람 전원을 돌려준다. 정상 0명과 실행 실패를 구분한다."""
     try:
         f, target = _validate(args)
@@ -166,11 +164,6 @@ def search(args, candidates, *, projects=(), team_employee_ids=None, asked_at=No
                 bad += 1
                 continue
             people.append(p)
-        if args.get("scope") == "my_team":
-            if team_employee_ids is None:
-                raise ValueError("내 팀 범위를 확인할 수 없습니다. 전사로 넓히지 않습니다.")
-            allowed = _ids(team_employee_ids)
-            people = [p for p in people if p["employeeId"] in allowed]
         reference = None
         if pid := target.get("similarToProjectId"):
             reference = next((r for r in [*projects, *(r for p in people for r in p["projects"])] if r.get("projectId") == pid), None)
@@ -258,4 +251,4 @@ def run(args: dict, prev: dict) -> dict:
         return {**out, "applied": data["applied"] if isinstance(data.get("applied"), dict) else out["applied"],   # BE 가 실제로 거른 조건
                 "unapplied": data.get("unapplied") or []}
     return search(args, data.get("candidates"), projects=data.get("projects") or [],
-                  team_employee_ids=data.get("teamEmployeeIds"), asked_at=data.get("askedAt"))
+                  asked_at=data.get("askedAt"))

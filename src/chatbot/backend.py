@@ -167,7 +167,7 @@ def standards(url: str | None = None) -> dict:
 def search(filters: dict | None = None, target: dict | None = None) -> dict:
     """사람 검색 데이터.
     실제 백엔드: POST /employees/search → {candidates, applied, unapplied, notes, filtered: True} (BE 가 거름, 권한 범위 안)
-    가짜 데이터 모드: JEVRA_PEOPLE_PATH 의 JSON {candidates, projects?, teamEmployeeIds?, askedAt?} 을 돌려준다 (도구가 거름).
+    가짜 데이터 모드: JEVRA_PEOPLE_PATH 의 JSON {candidates, projects?, askedAt?} 을 돌려준다 (도구가 거름).
     """
     if filters is not None and not isinstance(filters, dict):
         raise BackendError("request", "filters 는 dict 여야 합니다.")

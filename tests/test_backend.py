@@ -147,11 +147,10 @@ class BackendFakeDataTest(unittest.TestCase):
             self.assertEqual(ctx.exception.kind, "missing")
 
             path = Path(directory) / "people.json"
-            path.write_text(json.dumps({"candidates": SAMPLE_PEOPLE, "teamEmployeeIds": ["V014"]}), encoding="utf-8")
+            path.write_text(json.dumps({"candidates": SAMPLE_PEOPLE}), encoding="utf-8")
             with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}):
                 out = backend.search({"skillIds": ["S001"]})
             self.assertEqual(len(out["candidates"]), 2)
-            self.assertEqual(out["teamEmployeeIds"], ["V014"])
 
             path.write_text("[]", encoding="utf-8")
             with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}):
