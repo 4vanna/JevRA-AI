@@ -245,7 +245,9 @@ def search_filters(q: dict) -> dict:
 
 def plan_steps(q: dict, r: dict, asked_at: str | None = None) -> list[dict]:
     """분기 → 도구 순서와 인자. 다시 부르면 같은 계획 (repair 가 인자를 되돌릴 때). asked_at: 질문 날짜 (투입 시점·기간 판단)"""
-    args = {"search_people": {"filters": search_filters(q), "target": q.get("target") or {}},
+    # 분기 ④: 기술·스킬셋은 거를 조건이 아니라 비교 기준(focus) → 검색은 대상만 (Java 없는 대상도 비교)
+    filters = {} if r["branch"] == "growth" else search_filters(q)
+    args = {"search_people": {"filters": filters, "target": q.get("target") or {}},
             "evaluate_candidates": {"query": q, "askedAt": asked_at},
             "get_career_evidence": {"expand": r["expand"]},
             "aggregate_capabilities": {"dimensions": r["expand"]},

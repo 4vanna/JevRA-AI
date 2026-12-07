@@ -90,7 +90,9 @@ class AgentCompareTest(unittest.TestCase):
     def ask(self, me, filters):
         q = {"type": "query", "intent": "growth_check", "filters": filters, "target": {"employeeName": "V014"},
              "resolved": [], "expand": []}
-        search = lambda args, prev: {"status": "ok", "candidates": [{"employeeId": "V014", "projects": []}], "applied": args}
+        self.searched = []
+        search = lambda args, prev: self.searched.append(args) or \
+            {"status": "ok", "candidates": [{"employeeId": "V014", "projects": []}], "applied": args}
         with mock.patch.object(agent, "respond", return_value=q), mock.patch.object(agent, "names", return_value=NAMES), \
                 mock.patch.dict(agent.TOOLS, {"search_people": search}), \
                 mock.patch.dict(backend.FAKE_CAPABILITIES, {**DATA, "V014": me}, clear=True):
@@ -101,6 +103,7 @@ class AgentCompareTest(unittest.TestCase):
         r = self.ask(V014, {"skillIds": ["S001"]})                           # route 가 S001 → 보유기술 MS132·MS160 로 focus
         self.assertIsNone(r["problem"])
         self.assertEqual(r["results"]["compare_people"]["table"]["average"]["level"], 1.5)
+        self.assertEqual(self.searched[0], {"filters": {}, "target": {"employeeName": "V014"}})   # Java 는 검색 조건이 아님
 
     def test_no_basis_fails_after_retries(self):
         r = self.ask(cap(7), {})                                             # 도구 되묻기 전: 재실행 뒤 실패 안내
