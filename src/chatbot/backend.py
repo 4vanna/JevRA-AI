@@ -247,7 +247,8 @@ def capabilities(employee_id: str) -> dict:
         skillsets = {}
         for s in d.get("jobSkillsets") or []:
             if isinstance(s, dict) and s.get("skillsetId") and s["skillsetId"] not in skillsets:
-                skillsets[s["skillsetId"]] = {k: v for k, v in (("level", s.get("level")), ("years", _years(s.get("careerMonths")))) if v is not None}
+                skillsets[s["skillsetId"]] = {k: v for k, v in (("level", s.get("level")), ("years", _years(s.get("careerMonths"))),
+                                                                 ("jobId", s.get("jobId"))) if v is not None}   # jobId: BE compare.skillset
         out = {"employeeId": employee_id, "skillsets": skillsets,
                "memberSkills": {s["memberSkillId"]: s["proficiency"] for s in d.get("currentSkills") or []
                                 if isinstance(s, dict) and s.get("memberSkillId") and isinstance(s.get("proficiency"), int)}}

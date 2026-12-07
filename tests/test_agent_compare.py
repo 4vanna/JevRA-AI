@@ -43,7 +43,7 @@ class CompareTest(unittest.TestCase):
         self.assertEqual([m["label"] for m in t["metrics"]], ["Java 숙련도", "총 경력(년)"])
         self.assertEqual(t["people"], [{"employeeId": "V014", "values": {"level": 3, "years": 7}}])
         self.assertEqual(t["average"], {"level": 1.5, "years": 7})              # V020·V021 (본인·Java 없는 V022 빼고)
-        self.assertEqual(out["basis"], {"type": "memberSkill", "id": "MS132", "name": "Java", "peers": 2})
+        self.assertEqual(out["basis"], {"type": "memberSkill", "id": "MS132", "name": "Java", "peers": 2, "jobId": None})
         self.assertEqual([(p["employeeId"], p["self"]) for p in out["points"]], [("V014", True), ("V020", False), ("V021", False)])
 
     def test_member_skill_nobody_has_is_skipped(self):
@@ -133,6 +133,7 @@ class AgentCompareTest(unittest.TestCase):
         c = r["compare"]                                                      # BE Answer.compare 모양 (#135)
         self.assertEqual((c["basis"], c["skillset"]["id"], c["target"]["id"], c["target"]["level"]), ("MEMBER_SKILL", "MS132", "V014", 3))
         self.assertEqual([(h["id"], h["level"], h["years"]) for h in c["holders"]], [("V020", 1, 5), ("V021", 2, 9)])
+        self.assertEqual((c["status"], c["skillset"]), ("OK", {"id": "MS132", "jobId": None, "name": "Java"}))
         self.assertEqual(self.searched[0], {"filters": {}, "target": {"employeeName": "V014"}, "askedAt": "2026-12-04"})   # Java 는 검색 조건이 아님
 
     def test_no_basis_asks_then_resumes_compare(self):
@@ -172,6 +173,12 @@ class AgentCompareTest(unittest.TestCase):
         r = self.ask(cap(7), {})
         again = self.ask(V014, {"skillIds": ["S001"]}, pending=r["pending"], option={"label": "기타 (직접 입력)", "other": True})
         self.assertEqual((again["type"], self.interpreted), ("answer", 1))
+
+    def test_not_enough_when_no_career(self):
+        """대상 경력 정보가 없으면 BE 와 같게 compare.status NOT_ENOUGH + message (#135)"""
+        c = agent.to_compare({"basis": {"type": "skillset", "id": "SS14", "name": "x", "jobId": "J05"},
+                              "points": [{"employeeId": "V001", "level": 2, "years": None, "self": True}]}, [])
+        self.assertEqual((c["status"], c["message"], c["skillset"]["jobId"]), ("NOT_ENOUGH", "이 직원은 비교할 경력 정보가 없어요.", "J05"))
 
     def test_target_not_in_backend_is_missing_without_retry(self):
         """백엔드에 대상 역량이 없음(missing) → 재실행 없이 NOT_FOUND 안내"""

@@ -51,7 +51,7 @@ def _basis(me: dict, focus: dict) -> dict | None:
         ss = max(mine, key=lambda s: (mine[s].get("years") or 0), default=None)
     if ss:
         return {"type": "skillset", "id": ss, "rows": backend.holders(skillset_id=ss),
-                "level": mine[ss].get("level"), "years": mine[ss].get("years")}
+                "level": mine[ss].get("level"), "years": mine[ss].get("years"), "jobId": mine[ss].get("jobId")}
     return None
 
 
@@ -98,7 +98,7 @@ def run(args: dict, prev: dict) -> dict:
         years = "years"
     holders = [r for r in b["rows"] if r.get("employeeId") != me["employeeId"]]   # 평균은 본인 제외
     return {"status": "ok",
-            "basis": {"type": b["type"], "id": b["id"], "name": name, "peers": len(holders)},
+            "basis": {"type": b["type"], "id": b["id"], "name": name, "peers": len(holders), "jobId": b.get("jobId")},
             "table": {"metrics": metrics,
                       "people": [{"employeeId": me["employeeId"], "values": {"level": b["level"], "years": b["years"]}}],
                       "average": {"level": _avg([r.get("level") for r in holders]), "years": _avg([r.get(years) for r in holders])}},

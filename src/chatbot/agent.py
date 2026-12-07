@@ -665,6 +665,7 @@ def ask_back(s: State) -> dict:
                         "resume": {"step": i, "query": q}}}
 
 
+RESULTS_MAX = 20     # results 에 싣는 사람 수 기본값 (BE 기존 응답과 같음, 질문에 "N명"이 있으면 그 수)
 DIST_KEY = {"skill": "skills", "role": "roles", "domain": "domains", "client": "clients", "project": "projects", "job": "jobs"}
 
 
@@ -677,9 +678,13 @@ def to_compare(c: dict, people: list[dict]) -> dict:
     holder = lambda x: {"id": x["employeeId"], "name": who.get(x["employeeId"]), "years": x.get("years"), "level": x.get("level"), "grade": ""}
     b = c["basis"]
     me = next((x for x in c.get("points") or [] if x.get("self")), None)
-    return {"status": "OK", "basis": "MEMBER_SKILL" if b["type"] == "memberSkill" else "SKILLSET",
-            "skillset": {"id": b["id"], "name": b["name"], "jobId": None},
-            "target": holder(me) if me else None, "holders": [holder(x) for x in c.get("points") or [] if not x.get("self")],
+    others = [holder(x) for x in c.get("points") or [] if not x.get("self")]
+    enough = bool(me) and me.get("years") is not None and bool(others)    # BE 와 같게: 비교할 경력·보유자가 없으면 NOT_ENOUGH
+    return {"status": "OK" if enough else "NOT_ENOUGH",
+            **({} if enough else {"message": "이 직원은 비교할 경력 정보가 없어요." if me and me.get("years") is None else "비교할 보유자가 없어요."}),
+            "basis": "MEMBER_SKILL" if b["type"] == "memberSkill" else "SKILLSET",
+            "skillset": {"id": b["id"], "jobId": b.get("jobId"), "name": b["name"]},          # BE: {id, jobId}. name 은 화면 표시용
+            "target": holder(me) if me else None, "holders": others,
             "average": (c.get("table") or {}).get("average")}
 
 
@@ -735,6 +740,7 @@ def answer(s: State) -> State:
     ranked = (done.get("evaluate_candidates") or {}).get("ranked")
     order = {row["employeeId"]: i for i, row in enumerate((ranked or {}).get("rows") or [])}
     people = sorted(found or [], key=lambda d: order.get(d.get("employeeId"), len(order)))   # 추천 순 (평가 없으면 검색 순)
+    people = people[:s["query"].get("limit") or RESULTS_MAX]          # BE 와 같게 앞 N명 (기본 20). score 에는 전원 (산점도)
     ev = (done.get("get_career_evidence") or {}).get("evidence")
     agent = {"steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
                        for st, out in zip(s["steps"], s["results"])],

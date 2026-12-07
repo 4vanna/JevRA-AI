@@ -186,6 +186,10 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(r["evidence"], [{"employeeId": "V000", "nodes": []}])                     # 원문은 FE 가 /profile 로
         self.assertEqual((r["compare"], r["distribution"], r["resolved"]), (None, None, r["query"]["resolved"]))
         self.assertEqual(r["agent"]["results"]["search_people"]["candidates"], [p["employeeId"] for p in found])   # 큰 값은 사번만
+        with mock.patch.object(agent, "respond", return_value={**query(JAVA, PAY), "limit": 2}), mock.patch.dict(agent.TOOLS, tools), \
+                mock.patch.object(evaluate.judge, "_cached", jev):
+            r = agent.run({"question": "Java 개발자 2명", "askedAt": "2026-12-04"})
+        self.assertEqual((len(r["results"]), len(r["score"]["rows"])), (2, 5))                    # results 는 앞 N명, score 는 전원
 
 
 if __name__ == "__main__":

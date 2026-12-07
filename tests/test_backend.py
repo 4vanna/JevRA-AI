@@ -373,7 +373,7 @@ class BackendRealApiTest(unittest.TestCase):
         self.assertEqual(backend.profile_md("V001"), "# 구성원 V001")
         self.assertEqual(backend.capabilities("V001"), {"employeeId": "V001", "careerYears": 12.5,
                                                         "memberSkills": {"MS132": 3, "MS081": 2},
-                                                        "skillsets": {"SS14": {"level": 3, "years": 2.5}, "SS01": {"level": 2}}})
+                                                        "skillsets": {"SS14": {"level": 3, "years": 2.5, "jobId": "J05"}, "SS01": {"level": 2, "jobId": "J05"}}})
         self.assertEqual(backend.holders(member_skill_id="MS132"),
                          [{"employeeId": "V001", "level": 3, "careerYears": 12.5}, {"employeeId": "V002", "level": 2, "years": 1.5}])
         self.assertEqual(fake.calls[-1]["url"], "http://be.local/api/v1/employees/holders?memberSkillId=MS132")
