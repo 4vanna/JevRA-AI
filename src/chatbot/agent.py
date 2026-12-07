@@ -308,7 +308,7 @@ _SPECS: dict[str, ToolSpec] = {
         ToolSpec(
             name="get_career_evidence",
             label="경력 근거",
-            description="추천 인원의 원문 경력 MD 전체 + 펼칠 것 노드 (출처 graph / md, `backend.profile_md()`)",
+            description="추천 인원의 원문 경력 MD 전체 + 그래프에 있는 펼칠 것 노드 (그래프에 없는 경력은 원문 MD로, `backend.profile_md()`)",
             module="src/chatbot/evidence.py",
             input_schema={
                 "type": "object",
