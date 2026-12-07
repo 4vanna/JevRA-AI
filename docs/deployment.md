@@ -6,6 +6,8 @@
 
 컨테이너 환경 변수 (쿠버네티스 Secret, 이미지·저장소에 넣지 않음): `TYPESAFE_API_KEY`(Jev), `CHATBOT_LLM_API_KEY`·`CHATBOT_LLM_MODEL`·`CHATBOT_LLM_URL`(챗봇 되묻는 문장, 없으면 정해 둔 문구), `CHATBOT_PARSE_MODEL`(챗봇 질문 해석·표준 ID 고르기 모델, 기본 gpt-4o, 같은 키·주소, 실패하면 `TEMPORARY_ERROR`), `GEMINI_API_KEY`(대체 판정 모델, 없으면 Jev 실패 시 바로 HR 검토).
 
+챗봇 도구의 BE 데이터 (#141): `BE_BASE_URL`(BE 주소, `/api/v1` 앞까지. 예: 클러스터 안 BE 서비스 주소)이 있으면 사람 검색(`POST /api/v1/employees/search`)·원문 경력서(`GET /employees/{id}/profile`)·구성원 역량(`GET /employees/{id}`)·보유자(`GET /employees/holders`)를 BE에서 가져온다 (`src/chatbot/backend.py`). 없으면 가짜 데이터(개발·테스트). 토큰은 `/api/v1/chat` 요청의 `Authorization: Bearer <사용자 토큰>`을 그 요청의 BE 호출에 그대로 쓰고(저장하지 않음, 보이는 범위는 BE 권한), 없으면 `BE_TOKEN`(개발용). `ai-secret`에 넣으면 `envFrom`으로 들어간다 (매니페스트 수정 없음).
+
 표준 목록 갱신 (BE DB가 원본): `BE_STANDARDS_URL`(BE의 표준 목록 내보내기 주소), `BE_STANDARDS_TOKEN`(있으면 Bearer). AI는 시작할 때 한 번, BE가 `POST /api/v1/standards/refresh`를 부를 때마다 이 주소에서 전체 목록을 가져와 바꾼다 (`src/standards.py`). BE 주소의 응답은 `{"version": "...", "standard": {...}}`이고 `standard`는 `config/standard.yml`과 같은 표·칸 이름 (camelCase여도 됨). 주소가 없거나 가져오기에 실패하면 지금 목록(처음에는 `config/standard.yml`)을 그대로 쓴다. 표가 빠지거나 비었으면 바꾸지 않는다. 지금 쓰는 버전은 `/api/v1/health`와 정규화 응답의 `standardVersion`. 복제본을 늘리면 refresh는 한 파드에만 닿으므로, 그때는 파드마다 부르거나 주기적으로 가져오게 바꾼다. `.env`는 `.dockerignore`로 이미지에서 빠진다.
 
 주의: HR 확정 별칭(`out/alias/aliases.jsonl`)과 호출 캐시(`out/cache`)는 컨테이너 안 파일이라 파드가 다시 뜨면 사라진다. 별칭 DB 저장(명세 '추가될 기능') 전까지는 볼륨을 붙이거나, 사라져도 되는 상태로 본다. 복제본을 늘리면 별칭이 파드마다 따로 쌓인다.
