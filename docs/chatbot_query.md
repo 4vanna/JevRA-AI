@@ -93,6 +93,10 @@ intent는 7개입니다 (채용 `hiring_needs`·교육 대상 `training_targets`
 | 도메인 (일반 표현은 해당 표준 전부: "금융" → D07·D08) | `filters.domainIds` | DOMAIN |
 | 고객사 (연결된 프로젝트 이름 속 고객사는 제외) | `filters.clientIds` | CLIENT |
 | 프로젝트 | `filters.projectIds` | PROJECT |
+| 자격증 ("정보처리기사", "PMP 자격증") | `filters.certificationIds` | CERT_NAME |
+| 팀 이름 ("AI Lab1팀". "우리 팀"·"내 팀"은 조건 아님) | `filters.teamIds` | TEAM |
+
+자격증·팀은 질문 해석(LLM①) 프롬프트에 칸을 더하지 않는다 (더하면 기존 해석이 흔들려 틀린 ID가 늘었음, 2026-12-07 두 번 측정). 다른 표에서 못 찾은 표기가 자격증·팀 이름과 **정확히 같을 때만** 연결한다 (`own_ids`, "자격증" 꼬리말은 뗌). 개발용·개발용2·검증용 점수 변화 없음. 검색이 그 조건을 거르지 못하면 답변에 "반영하지 못했어요"로 알린다 (#138).
 | "~와 비슷한" 기준 프로젝트 | `target.similarToProjectId` | PROJECT |
 | 사람 이름 | `target.employeeName` (연결 안 함, BE가 구성원 ID로 바꿈) | - |
 | 투입 가능 시점 ("5월", "다음 달") | `filters.availability {from, to}` | - |

@@ -76,6 +76,16 @@ class LinkTest(unittest.TestCase):
         with mock.patch.object(Q, "pick_ids", **kw) as pick, mock.patch.object(Q, "jev_candidates", return_value={}):
             return Q.link_conditions(q, conds), pick
 
+    def test_certification_and_team_by_exact_name(self):
+        """자격증·팀 (#138): LLM① 이 다른 칸으로 뽑아도, 다른 표에서 못 찾은 표기가 그 이름과 정확히 같으면 확정 (LLM② 안 부름)"""
+        (out, _), pick = self.link("정보처리기사 자격증 있는 AI Lab1팀 사람", [{"field": "skillIds", "text": "정보처리기사 자격증"},
+                                                                    {"field": "roleIds", "text": "AI Lab1팀"}])
+        self.assertEqual([(r["text"], r["field"], r["status"], r["standardIds"]) for r in out],
+                         [("정보처리기사 자격증", "certificationIds", "linked", ["CE021"]), ("AI Lab1팀", "teamIds", "linked", ["T086"])])
+        pick.assert_not_called()
+        self.assertEqual(Q.own_ids("우리 팀"), (None, []))                                      # 이름이 아닌 말은 연결 안 함
+        self.assertEqual(Q.rule_ids("certificationIds", "SA", "SA 자격증 있는 사람", only=True), (None, []))   # 역할 SA 로 넘어가지 않음
+
     def test_link_by_llm(self):
         (out, _), pick = self.link("가나물산 경험", [{"field": "clientIds", "text": "가나물산"}], {0: {"status": "same", "ids": ["C01", "X"]}})
         cands = pick.call_args.args[1][0][1]
