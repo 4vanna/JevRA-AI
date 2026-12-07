@@ -40,7 +40,9 @@
     상태는 ok · error · ask · skipped 4개로 고정. error 에는 원인 kind 를 붙인다 (없으면 bug 로 봄).
     명세와 다른 입력은 도구를 부르지 않고 invalid_args 오류 (재실행 안 함).
     prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다. 데이터는 backend.py 로 직접 가져와도 된다 (compare_people).
-    search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 에서 unapplied 칸만 뺀 것과 다르면 mismatch).
+    search_people 는 실제로 적용한 조건을 applied, 못 거른 조건을 unapplied [{field, reason}] 로 돌려준다
+        applied 가 args 에서 unapplied 칸만 뺀 것과 다르면 mismatch. 못 거른 조건은 빼고 계속하고 답변에 항상 알린다 (#138)
+    기준일: 질문 날짜(askedAt)를 검색·평가·집계에 같이 넘긴다 (끝난·진행 중 프로젝트 판단이 도구마다 같게)
     등록 도구 6개: search_people (search.py), evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),
                   aggregate_capabilities (aggregate.py), compare_people (compare.py), ask_user (agent.py, 처리는 #137)
 
@@ -279,10 +281,11 @@ def plan_steps(q: dict, r: dict, asked_at: str | None = None) -> list[dict]:
     """분기 → 도구 순서와 인자. 다시 부르면 같은 계획 (repair 가 인자를 되돌릴 때). asked_at: 질문 날짜 (투입 시점·기간 판단)"""
     # 분기 ④: 기술·스킬셋은 거를 조건이 아니라 비교 기준(focus) → 검색은 대상만 (Java 없는 대상도 비교)
     filters = {} if r["branch"] == "growth" else search_filters(q)
-    args = {"search_people": {"filters": filters, "target": q.get("target") or {}},
+    day = {"askedAt": asked_at} if asked_at else {}                 # 기준일 = 질문 날짜 (모든 도구 같게, #138)
+    args = {"search_people": {"filters": filters, "target": q.get("target") or {}, **day},
             "evaluate_candidates": {"query": q, "askedAt": asked_at},
             "get_career_evidence": {"expand": r["expand"]},
-            "aggregate_capabilities": {"dimensions": r["expand"]},
+            "aggregate_capabilities": {"dimensions": r["expand"], **day},
             "compare_people": {"focus": r.get("focus")}}
     return [{"tool": t, "args": args[t]} for t in ORDER[r["branch"]]]
 
@@ -311,6 +314,7 @@ _SPECS: dict[str, ToolSpec] = {
                         },
                         "additionalProperties": False,
                     },
+                    "askedAt": {"type": "string"},
                 },
                 "required": [],
                 "additionalProperties": False,
@@ -372,6 +376,7 @@ _SPECS: dict[str, ToolSpec] = {
                         "type": "array",
                         "items": {"type": "string", "enum": ["skill", "role", "domain", "client", "project", "job"]},
                     },
+                    "askedAt": {"type": "string"},
                 },
                 "required": ["dimensions"],
                 "additionalProperties": False,
@@ -557,18 +562,34 @@ def check(step: dict, out: dict | None) -> str | None:
     shape = spec.shape if spec else SHAPE.get(key)
     if key and (key not in out or (shape and not shape(out[key]))):
         return "missing"
-    if step["tool"] == "search_people" and out.get("applied") != _expected(step["args"], out):
+    if step["tool"] == "search_people" and not _same_conditions(step["args"], out):
         return "mismatch"
     return None
 
 
-def _expected(args: dict, out: dict) -> dict:
-    """검색이 돌려줘야 할 applied = 요청 조건에서 백엔드가 못 거른 칸(unapplied)만 뺀 것. 그 밖의 차이는 mismatch
-    (못 거른 조건 안내·판정은 #138)"""
+def _same_conditions(args: dict, out: dict) -> bool:
+    """검색이 실제로 거른 조건(applied)이 요청 조건에서 못 거른 칸(unapplied)만 뺀 것과 같은지. 그 밖의 차이는 mismatch.
+    filters·target 만 비교한다 (기준일 askedAt 은 조건이 아님)"""
     skip = {u.get("field") for u in out.get("unapplied") or [] if isinstance(u, dict)}
-    if not skip:
-        return args
-    return {**args, "filters": {k: v for k, v in (args.get("filters") or {}).items() if k not in skip}}
+    got = out.get("applied") if isinstance(out.get("applied"), dict) else {}
+    want = ({k: v for k, v in (args.get("filters") or {}).items() if k not in skip}, args.get("target") or {})
+    return (got.get("filters") or {}, got.get("target") or {}) == want
+
+
+FIELD_LABEL = {"skillIds": "기술", "roleIds": "역할", "domainIds": "도메인", "clientIds": "고객사", "projectIds": "프로젝트",
+               **search.UNSUPPORTED, "availability": "투입 시기", "period": "기간", "projectStatus": "프로젝트 상태",
+               "minCareerYears": "경력", "maxCareerYears": "경력"}
+
+
+def unapplied_names(q: dict, unapplied) -> list[str]:
+    """반영하지 못한 조건 → 사용자가 말한 낱말. 답변에 "○○ 조건은 반영하지 못했어요" 로 (#138)
+    = 질문 해석이 표준을 못 찾은 조건(unresolved) + 검색이 못 거른 칸(unapplied, 낱말이 없으면 칸 이름)"""
+    out = [x["text"] for x in q.get("resolved") or [] if x.get("status") == "unresolved" and x.get("text")]
+    for u in unapplied or []:
+        f = u.get("field") if isinstance(u, dict) else None
+        said = [x["text"] for x in q.get("resolved") or [] if x.get("field") == f and x.get("text")]   # 사용자가 말한 낱말
+        out += said or [FIELD_LABEL.get(f, f)]
+    return list(dict.fromkeys(x for x in out if x))
 
 
 def cause(kind: str, out: dict | None) -> str:
@@ -624,6 +645,8 @@ def answer(s: State) -> State:
         return {"response": ask_back(s)}
     done = {st["tool"]: out for st, out in zip(s["steps"], s["results"]) if out and out.get("status") == "ok"}
     found = (done.get("search_people") or {}).get("candidates")
+    unapplied = (done.get("search_people") or {}).get("unapplied") or []
+    skip, missed = {u.get("field") for u in unapplied if isinstance(u, dict)}, unapplied_names(s["query"], unapplied)
     if p:
         label = LABEL.get(p["tool"], p["tool"])
         if s["repairs"]:
@@ -631,15 +654,18 @@ def answer(s: State) -> State:
         else:
             message = f"{label} 단계를 완료하지 못했어요. 완료된 결과만 보여 드려요."
     elif found == []:
-        conds = [x.get("name") or x["text"] for x in s["query"].get("resolved") or [] if x.get("status") in ("linked", "name")]
+        conds = [x.get("name") or x["text"] for x in s["query"].get("resolved") or [] if x.get("status") in ("linked", "name")
+                 and x.get("field") not in skip]
         message = "조건에 맞는 사람이 없어요." + (f" 조건: {', '.join(conds)}" if conds else "")
     else:
         message = f"조건에 맞는 {len(found)}명을 찾았어요."
+    if missed and not p:                                          # 못 거른 조건은 빼고 진행했음을 항상 알린다
+        message += f" {', '.join(missed)} 조건은 반영하지 못했어요."
     reason = {"reason": NOTICE_REASON[p["cause"]]} if p and p["cause"] in NOTICE_REASON else {}
     return {"response": {"type": "notice" if p else "answer", **reason, "message": message, **r, "query": s["query"],
                          "steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
                                    for st, out in zip(s["steps"], s["results"])],
-                         "results": done, "repairs": s["repairs"], "problem": p}}
+                         "results": done, "unapplied": unapplied, "repairs": s["repairs"], "problem": p}}
 
 
 def build():

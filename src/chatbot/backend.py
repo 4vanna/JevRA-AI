@@ -1,7 +1,7 @@
 """백엔드 호출 모듈 (#140, JEV-204): 도구가 쓰는 백엔드 데이터를 한곳에서 가져온다.
 
     standards()                                  표준 목록 내보내기 (실제 API: BE_STANDARDS_URL, BE_STANDARDS_TOKEN)
-    search(filters, target)                      사람 검색        POST /api/v1/employees/search      (가짜 모드: JEVRA_PEOPLE_PATH JSON)
+    search(filters, target, asked_at)            사람 검색        POST /api/v1/employees/search      (가짜 모드: JEVRA_PEOPLE_PATH JSON)
     profile_md(employee_id)                      원문 경력서 MD    GET  /api/v1/employees/{id}/profile (가짜 모드: JEVRA_PROFILES_PATH, 기본 data/generated)
     capabilities(employee_id)                    구성원 역량      GET  /api/v1/employees/{id}         (가짜 모드: FAKE_CAPABILITIES)
     holders(member_skill_id | skillset_id)       보유자 목록      GET  /api/v1/employees/holders      (가짜 모드: FAKE_CAPABILITIES)
@@ -140,6 +140,7 @@ def _person(d: dict) -> dict:
                  "end": None if p.get("isOngoing") else p.get("endDate") or p.get("endMonth")}
                 for p in d.get("participations") or [] if isinstance(p, dict) and p.get("projectId")]
     return {"employeeId": d["employeeId"], "name": d.get("name"), "careerYears": (d.get("career") or {}).get("totalYears"),
+            "jobIds": _ids(d.get("jobSkillsets"), "jobId"),                # 집계 직무 분포 (aggregate job)
             "skills": [{"skillId": i} for i in _ids(held, "memberSkillId") + _ids(held, "standardSkillId")], "projects": projects}
 
 
@@ -164,7 +165,7 @@ def standards(url: str | None = None) -> dict:
         raise BackendError("network", f"표준 목록 응답이 JSON 이 아님: {e}") from e
 
 
-def search(filters: dict | None = None, target: dict | None = None) -> dict:
+def search(filters: dict | None = None, target: dict | None = None, asked_at: str | None = None) -> dict:
     """사람 검색 데이터.
     실제 백엔드: POST /employees/search → {candidates, applied, unapplied, notes, filtered: True} (BE 가 거름, 권한 범위 안)
     가짜 데이터 모드: JEVRA_PEOPLE_PATH 의 JSON {candidates, projects?, askedAt?} 을 돌려준다 (도구가 거름).
@@ -174,7 +175,8 @@ def search(filters: dict | None = None, target: dict | None = None) -> dict:
     if target is not None and not isinstance(target, dict):
         raise BackendError("request", "target 은 dict 여야 합니다.")
     if _base():
-        r = _call("/employees/search", "사람 검색", body={"filters": filters or {}, "target": target or {}})
+        body = {"filters": filters or {}, "target": target or {}, **({"askedAt": asked_at} if asked_at else {})}   # 기준일 = 질문 날짜
+        r = _call("/employees/search", "사람 검색", body=body)
         if not isinstance(r, dict) or not isinstance(r.get("items"), list):
             raise BackendError("request", "사람 검색 응답에 items 목록이 없습니다.")
         return {"candidates": [_person(d) for d in r["items"] if isinstance(d, dict) and d.get("employeeId")],

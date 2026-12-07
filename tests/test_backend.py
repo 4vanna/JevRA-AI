@@ -226,7 +226,7 @@ class ToolsWithMockedBackendTest(unittest.TestCase):
             out = search.run({"filters": {"skillIds": ["S001"]}, "target": {}}, {})
         self.assertEqual(out["status"], "ok")
         self.assertEqual([p["employeeId"] for p in out["candidates"]], ["V014", "V020"])
-        mocked.assert_called_once_with({"skillIds": ["S001"]}, {})
+        mocked.assert_called_once_with({"skillIds": ["S001"]}, {}, None)
 
         for kind in backend.ERROR_KINDS:
             with self.subTest(kind=kind):
@@ -329,16 +329,17 @@ class BackendRealApiTest(unittest.TestCase):
     def test_search_converts_detail_and_keeps_be_applied(self):
         fake = self.be({"/employees/search": {"items": [BE_DETAIL], "applied": {"filters": {"skillIds": ["S001"]}, "target": {}},
                                               "unapplied": [{"field": "certificationIds", "reason": "UNSUPPORTED"}], "notes": []}})
-        out = backend.search({"skillIds": ["S001"], "certificationIds": ["X"]}, {})
+        out = backend.search({"skillIds": ["S001"], "certificationIds": ["X"]}, {}, "2026-12-07")
         self.assertEqual(fake.calls[0]["url"], "http://be.local/api/v1/employees/search")
-        self.assertEqual((fake.calls[0]["method"], fake.calls[0]["body"]),
-                         ("POST", {"filters": {"skillIds": ["S001"], "certificationIds": ["X"]}, "target": {}}))
+        self.assertEqual((fake.calls[0]["method"], fake.calls[0]["body"]),                         # 기준일도 BE 로 (#138)
+                         ("POST", {"filters": {"skillIds": ["S001"], "certificationIds": ["X"]}, "target": {}, "askedAt": "2026-12-07"}))
         p = out["candidates"][0]
         self.assertEqual((p["employeeId"], p["name"], p["careerYears"]), ("V001", "유경은", 12.5))
         self.assertEqual(p["skills"], [{"skillId": "MS132"}, {"skillId": "MS081"}, {"skillId": "S001"}])
         self.assertEqual(p["projects"][0], {"projectId": "P1036", "roleIds": ["R02", "R01"], "skillIds": ["S031"], "clientIds": ["C60"],
                                             "domainIds": ["D09"], "start": "2023-01-07", "end": "2023-11-12"})
         self.assertEqual((p["projects"][1]["start"], p["projects"][1]["end"]), ("2026-06", None))      # 진행 중 = 종료 없음
+        self.assertEqual(p["jobIds"], ["J05"])                                                           # 집계 직무 분포용
         self.assertTrue(out["filtered"])
         self.assertEqual(out["unapplied"], [{"field": "certificationIds", "reason": "UNSUPPORTED"}])
 
@@ -350,7 +351,7 @@ class BackendRealApiTest(unittest.TestCase):
         args = {"filters": {"skillIds": ["S999"], "jobIds": ["J01"]}, "target": {}}               # AI 기준이면 0명이지만 BE 결과 그대로
         out = search.run(args, {})
         self.assertEqual((out["status"], [x["employeeId"] for x in out["candidates"]], out["applied"]), ("ok", ["V001"], applied))
-        self.assertIn("jobIds", out["notes"][-1])
+        self.assertEqual(out["unapplied"], [{"field": "jobIds", "reason": "UNSUPPORTED"}])
         self.assertIsNone(agent.check({"tool": "search_people", "args": args}, out))              # 못 거른 칸만 빠짐 → 정상
         out["applied"] = {"filters": {}, "target": {}}                                             # 말없이 빠진 조건 → 불일치
         self.assertEqual(agent.check({"tool": "search_people", "args": args}, out), "mismatch")
