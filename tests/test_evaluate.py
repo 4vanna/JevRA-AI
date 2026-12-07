@@ -154,6 +154,13 @@ class EvaluateTest(unittest.TestCase):
         with mock.patch("score.project_links", return_value=({}, {})):
             self.assertEqual((pick("ongoing"), pick("ended")), (["P1"], ["P3"]))
 
+    def test_available_from_is_month_after_latest_end(self):
+        """투입 가능 = 진행 중 프로젝트의 가장 늦은 종료월 다음 달 (검색이 종료월을 포함하므로, BE 와 같은 기준)"""
+        c = lambda ps: evaluate.candidate({"projects": ps}, "2026-12-07")["availableFrom"]
+        self.assertEqual(c([{"start": "2026-01", "end": "2026-12"}]), "2027-01")                    # 해를 넘김
+        self.assertEqual(c([{"start": "2026-01", "end": "2027-03"}, {"start": "2026-06", "end": "2026-12"}]), "2027-04")
+        self.assertEqual((c([]), c([{"start": "2026-01", "end": None}])), ("2026-12", None))
+
     def test_inside_agent(self):
         """에이전트 흐름 안에서: 사람 찾기(가짜) → 평가(진짜, 가짜 Jev) → 경력 근거(가짜)"""
         found = people(5)

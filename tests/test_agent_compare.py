@@ -130,10 +130,9 @@ class AgentCompareTest(unittest.TestCase):
         r = self.ask(V014, {"skillIds": ["S001"]})                           # route 가 S001 → 보유기술 MS132·MS160 로 focus
         self.assertIsNone(r["agent"]["problem"])
         self.assertEqual(r["agent"]["results"]["compare_people"]["table"]["average"]["level"], 1.5)
-        c = r["compare"]                                                      # BE Answer.compare 모양 (#135)
-        self.assertEqual((c["basis"], c["skillset"]["id"], c["target"]["id"], c["target"]["level"]), ("MEMBER_SKILL", "MS132", "V014", 3))
-        self.assertEqual([(h["id"], h["level"], h["years"]) for h in c["holders"]], [("V020", 1, 5), ("V021", 2, 9)])
-        self.assertEqual((c["status"], c["skillset"]), ("OK", {"id": "MS132", "jobId": None, "name": "Java"}))
+        c = r["compare"]                                                      # BE Answer.compare 모양 (#135): 비교군 2명 < 5 → NOT_ENOUGH
+        self.assertEqual((c["status"], c["basis"], c["skillset"], c["target"], c["holders"]),
+                         ("NOT_ENOUGH", "MEMBER_SKILL", {"id": "MS132", "jobId": None, "name": "Java"}, None, []))
         self.assertEqual(self.searched[0], {"filters": {}, "target": {"employeeName": "V014"}, "askedAt": "2026-12-04"})   # Java 는 검색 조건이 아님
 
     def test_no_basis_asks_then_resumes_compare(self):
@@ -173,6 +172,18 @@ class AgentCompareTest(unittest.TestCase):
         r = self.ask(cap(7), {})
         again = self.ask(V014, {"skillIds": ["S001"]}, pending=r["pending"], option={"label": "기타 (직접 입력)", "other": True})
         self.assertEqual((again["type"], self.interpreted), ("answer", 1))
+
+    def test_be_compare_shape_named_anonymous_grade(self):
+        """BE compare 규칙: 범위 안 {id, name, years(소수 1자리), level, grade}, 범위 밖 {years(정수), level}, 순서 섞음"""
+        pts = [{"employeeId": "V001", "level": 3, "years": 4.24, "grade": "G3", "self": True},
+               *({"employeeId": f"V0{i}", "name": f"사람{i}", "level": 2, "years": 5.06, "grade": "G2", "self": False} for i in range(10, 14)),
+               {"employeeId": None, "level": 1, "years": 2.4, "self": False}]                       # 범위 밖 익명
+        c = agent.to_compare({"basis": {"type": "skillset", "id": "SS14", "name": "x", "jobId": "J05"}, "points": pts}, [{"employeeId": "V001", "name": "유경은"}])
+        self.assertEqual((c["status"], c["target"]), ("OK", {"id": "V001", "name": "유경은", "years": 4.2, "level": 3, "grade": "G3"}))
+        self.assertEqual(sorted(map(str, c["holders"])), sorted(map(str, [*({"id": f"V0{i}", "name": f"사람{i}", "years": 5.1, "level": 2, "grade": "G2"}
+                                                                            for i in range(10, 14)), {"years": 2, "level": 1}])))
+        c = agent.to_compare({"basis": {"type": "skillset", "id": "SS14", "name": "x"}, "points": pts[:5]}, [])   # 비교군 4명
+        self.assertEqual((c["status"], c["target"], c["holders"]), ("NOT_ENOUGH", None, []))
 
     def test_not_enough_when_no_career(self):
         """대상 경력 정보가 없으면 BE 와 같게 compare.status NOT_ENOUGH + message (#135)"""

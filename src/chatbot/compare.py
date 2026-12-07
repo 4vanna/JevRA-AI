@@ -44,14 +44,15 @@ def _basis(me: dict, focus: dict) -> dict | None:
     for ms in focus.get("memberSkillIds") or []:
         rows = backend.holders(member_skill_id=ms)
         if ms in mine_ms or rows:
-            return {"type": "memberSkill", "id": ms, "rows": rows, "level": mine_ms.get(ms, 0), "years": me.get("careerYears")}
+            return {"type": "memberSkill", "id": ms, "rows": rows, "level": mine_ms.get(ms, 0), "years": me.get("careerYears"), "grade": None}
     mine = me.get("skillsets") or {}
     ss = next((s for s in focus.get("skillsetIds") or [] if s in mine), None)
     if not ss and not _asked(focus):                                   # 질문한 것이 있으면 다른 스킬셋으로 바꾸지 않음
         ss = max(mine, key=lambda s: (mine[s].get("years") or 0), default=None)
     if ss:
         return {"type": "skillset", "id": ss, "rows": backend.holders(skillset_id=ss),
-                "level": mine[ss].get("level"), "years": mine[ss].get("years"), "jobId": mine[ss].get("jobId")}
+                "level": mine[ss].get("level"), "years": mine[ss].get("years"), "jobId": mine[ss].get("jobId"),
+                "grade": mine[ss].get("jobGradeId")}
     return None
 
 
@@ -102,5 +103,6 @@ def run(args: dict, prev: dict) -> dict:
             "table": {"metrics": metrics,
                       "people": [{"employeeId": me["employeeId"], "values": {"level": b["level"], "years": b["years"]}}],
                       "average": {"level": _avg([r.get("level") for r in holders]), "years": _avg([r.get(years) for r in holders])}},
-            "points": [{"employeeId": me["employeeId"], "level": b["level"], "years": b["years"], "self": True}]
-                      + [{"employeeId": r["employeeId"], "level": r.get("level"), "years": r.get(years), "self": False} for r in holders]}
+            "points": [{"employeeId": me["employeeId"], "level": b["level"], "years": b["years"], "grade": b.get("grade"), "self": True}]
+                      + [{"employeeId": r.get("employeeId"), "name": r.get("name"), "level": r.get("level"), "years": r.get(years),
+                          "grade": r.get("grade") if b["type"] == "skillset" else None, "self": False} for r in holders]}

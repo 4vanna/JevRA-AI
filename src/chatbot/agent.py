@@ -72,6 +72,7 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass
+import random
 from datetime import date
 import json
 import logging
@@ -671,22 +672,33 @@ RESULTS_MAX = 20     # results 에 싣는 사람 수 기본값 (BE 기존 응답
 DIST_KEY = {"skill": "skills", "role": "roles", "domain": "domains", "client": "clients", "project": "projects", "job": "jobs"}
 
 
-def to_compare(c: dict, people: list[dict]) -> dict:
-    """compare_people 결과 → BE Answer.compare 모양 {status, basis, skillset, target, holders} (FE GraphView Holder 기준, #135)
-    ponytail: 안쪽 칸 이름은 BE 확인 대기 (skillset {id, name, jobId}·holder {id, name, years, level, grade})"""
+MIN_PEERS = 5        # 비교군이 이보다 적으면 NOT_ENOUGH (BE compare 와 같음)
+
+
+def to_compare(c: dict, people: list[dict]) -> dict | None:
+    """compare_people 결과 → BE Answer.compare 모양 (#135, BE 답 2026-12-07)
+    {status OK | NOT_ENOUGH, message?, basis SKILLSET | MEMBER_SKILL, skillset {id, jobId}, target, holders}
+    target·범위 안 holder = {id, name, years(소수 1자리), level, grade} / 범위 밖(사번 없음) = {years(정수), level} 익명
+    grade = 스킬셋 기준이면 직무등급(jobGradeId), 보유기술 기준이면 None. holders 는 본인 제외, 순서를 섞는다 (익명 보호)
+    대상 경력이 없거나 비교군이 MIN_PEERS 명 미만이면 NOT_ENOUGH (target None, holders [])"""
     if not isinstance(c.get("basis"), dict):
         return None
     who = {p.get("employeeId"): p.get("name") for p in people}
-    holder = lambda x: {"id": x["employeeId"], "name": who.get(x["employeeId"]), "years": x.get("years"), "level": x.get("level"), "grade": ""}
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    named = lambda x: {"id": x["employeeId"], "name": x.get("name") or who.get(x["employeeId"]),
+                       "years": round(x["years"], 1) if num(x.get("years")) else None, "level": x.get("level"), "grade": x.get("grade")}
+    anon = lambda x: {"years": round(x["years"]) if num(x.get("years")) else None, "level": x.get("level")}
     b = c["basis"]
     me = next((x for x in c.get("points") or [] if x.get("self")), None)
-    others = [holder(x) for x in c.get("points") or [] if not x.get("self")]
-    enough = bool(me) and me.get("years") is not None and bool(others)    # BE 와 같게: 비교할 경력·보유자가 없으면 NOT_ENOUGH
+    holders = [named(x) if x.get("employeeId") else anon(x) for x in c.get("points") or [] if not x.get("self")]
+    random.shuffle(holders)
+    no_career = not me or me.get("years") is None
+    enough = not no_career and len(holders) >= MIN_PEERS
     return {"status": "OK" if enough else "NOT_ENOUGH",
-            **({} if enough else {"message": "이 직원은 비교할 경력 정보가 없어요." if me and me.get("years") is None else "비교할 보유자가 없어요."}),
+            **({} if enough else {"message": "이 직원은 비교할 경력 정보가 없어요." if no_career else f"비교할 보유자가 {MIN_PEERS}명보다 적어요."}),
             "basis": "MEMBER_SKILL" if b["type"] == "memberSkill" else "SKILLSET",
             "skillset": {"id": b["id"], "jobId": b.get("jobId"), "name": b["name"]},          # BE: {id, jobId}. name 은 화면 표시용
-            "target": holder(me) if me else None, "holders": others,
+            "target": named(me) if enough else None, "holders": holders if enough else [],
             "average": (c.get("table") or {}).get("average")}
 
 

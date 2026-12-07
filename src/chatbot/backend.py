@@ -250,7 +250,8 @@ def capabilities(employee_id: str) -> dict:
         for s in d.get("jobSkillsets") or []:
             if isinstance(s, dict) and s.get("skillsetId") and s["skillsetId"] not in skillsets:
                 skillsets[s["skillsetId"]] = {k: v for k, v in (("level", s.get("level")), ("years", _years(s.get("careerMonths"))),
-                                                                 ("jobId", s.get("jobId"))) if v is not None}   # jobId: BE compare.skillset
+                                                                 ("jobId", s.get("jobId")), ("jobGradeId", s.get("jobGradeId")))
+                                              if v is not None}   # jobId: BE compare.skillset, jobGradeId: compare.target.grade
         out = {"employeeId": employee_id, "skillsets": skillsets,
                "memberSkills": {s["memberSkillId"]: s["proficiency"] for s in d.get("currentSkills") or []
                                 if isinstance(s, dict) and s.get("memberSkillId") and isinstance(s.get("proficiency"), int)}}
@@ -287,9 +288,12 @@ def holders(*, member_skill_id: str | None = None, skillset_id: str | None = Non
                   params={"memberSkillId": member_skill_id} if has_ms else {"skillsetId": skillset_id})
         out = []
         for x in (r.get("items") if isinstance(r, dict) else None) or []:
-            if not isinstance(x, dict) or not x.get("employeeId") or x.get("level") is None:
+            if not isinstance(x, dict) or x.get("level") is None:
                 continue
-            row = {"employeeId": x["employeeId"], "level": x["level"]}
+            row = {"employeeId": x.get("employeeId"), "level": x["level"]}    # 사번 없음 = 범위 밖 익명 (BE)
+            for k, v in (("name", x.get("name")), ("grade", x.get("jobGradeId", x.get("grade")))):
+                if v is not None:
+                    row[k] = v
             if (cy := x.get("careerYears", x.get("totalYears"))) is not None:
                 row["careerYears"] = cy
             if (y := _years(x.get("careerMonths"))) is not None:
