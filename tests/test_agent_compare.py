@@ -88,10 +88,15 @@ class AgentCompareTest(unittest.TestCase):
         self.assertIsNone(r["problem"])
         self.assertEqual(r["results"]["compare_people"]["table"]["average"]["level"], 1.5)
 
-    def test_no_basis_fails_after_retries(self):
-        r = self.ask(person("V014", 7), PEERS, {})                            # 도구 되묻기 전: 재실행 뒤 실패 안내
+    def test_no_basis_asks_without_retry(self):
+        r = self.ask(person("V014", 7), PEERS, {})                            # 사용자가 골라야 함: 재실행 없이 멈춤 (이어서 실행은 #137)
         self.assertEqual(r["type"], "notice")
-        self.assertEqual(r["problem"]["tool"], "compare_people")
+        self.assertEqual((r["problem"]["tool"], r["problem"]["kind"], r["repairs"]), ("compare_people", "ask", 0))
+        self.assertNotIn("reason", r)
+
+    def test_no_peers_is_missing_without_retry(self):
+        r = self.ask(V014, None, {"skillIds": ["S001"]})
+        self.assertEqual((r["problem"]["cause"], r["repairs"], r["reason"]), ("missing", 0, "NOT_FOUND"))
 
 if __name__ == "__main__":
     unittest.main()
