@@ -338,7 +338,7 @@ class BackendRealApiTest(unittest.TestCase):
         p = out["candidates"][0]
         self.assertEqual((p["employeeId"], p["name"], p["careerYears"]), ("V001", "유경은", 12.5))
         self.assertEqual(p["skills"], [{"skillId": "MS132"}, {"skillId": "MS081"}, {"skillId": "S001"}])
-        self.assertEqual(p["projects"][0], {"projectId": "P1036", "roleIds": ["R02", "R01"], "skillIds": ["S031"], "clientIds": ["C60"],
+        self.assertEqual(p["projects"][0], {"projectId": "P1036", "name": None, "roleIds": ["R02", "R01"], "skillIds": ["S031"], "clientIds": ["C60"],
                                             "domainIds": ["D09"], "start": "2023-01-07", "end": "2023-11-12"})
         self.assertEqual((p["projects"][1]["start"], p["projects"][1]["end"]), ("2026-06", None))      # 진행 중 = 종료 없음
         self.assertEqual(p["jobIds"], ["J05"])                                                           # 집계 직무 분포용

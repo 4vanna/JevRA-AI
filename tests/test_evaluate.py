@@ -181,7 +181,10 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual((r["type"], r["status"], r["message"]), ("answer", "OK", "조건에 맞는 5명을 찾았어요."))
         self.assertEqual([p["employeeId"] for p in r["results"]], [x["employeeId"] for x in r["score"]["rows"]])   # 추천 순
         self.assertEqual([p["employeeId"] for p in r["results"]][:2], ["V001", "V003"])            # (1,1)에 가까운 순
-        self.assertEqual(r["results"][0]["projects"], found[1]["projects"])                        # 사람 상세 그대로
+        self.assertEqual(sorted(r["results"][0]), ["availableFrom", "careerYears", "employeeId", "jobIds", "memberSkillIds", "name",
+                                                   "projects", "skillsetIds"])                       # BE /chat results 항목 칸
+        self.assertEqual(r["results"][0]["projects"][0]["projectId"], found[1]["projects"][0]["projectId"])
+        self.assertEqual(r["results"][0]["availableFrom"], "2026-12")                              # 진행 중 프로젝트 없음 → 기준월 (평가 도구와 같은 계산)
         self.assertEqual(r["score"]["rows"][0]["employeeId"], "V001")
         self.assertEqual(r["evidence"], [{"employeeId": "V000", "nodes": []}])                     # 원문은 FE 가 /profile 로
         self.assertEqual((r["compare"], r["distribution"], r["resolved"]), (None, None, r["query"]["resolved"]))

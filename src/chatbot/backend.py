@@ -143,13 +143,15 @@ def _person(d: dict) -> dict:
     """BE 상세(EmployeeDetailResponse) → 도구가 쓰는 사람별 상세 {employeeId, name, careerYears, skills, projects}.
     보유기술은 보유기술 ID(MS)와 표준 기술 ID(S)를 둘 다 skills 에 (검색·평가가 둘 다 본다). 진행 중이면 end 없음"""
     held = [s for s in d.get("currentSkills") or [] if isinstance(s, dict)]
-    projects = [{"projectId": p["projectId"], "roleIds": _ids(p.get("roles"), "roleId"), "skillIds": _ids(p.get("skills"), "skillId"),
+    projects = [{"projectId": p["projectId"], "name": p.get("projectName"),
+                 "roleIds": _ids(p.get("roles"), "roleId"), "skillIds": _ids(p.get("skills"), "skillId"),
                  "clientIds": _ids(p.get("clients"), "clientId"), "domainIds": _ids(p.get("domains"), "domainId"),
                  "start": p.get("startDate") or p.get("startMonth"),
                  "end": None if p.get("isOngoing") else p.get("endDate") or p.get("endMonth")}
                 for p in d.get("participations") or [] if isinstance(p, dict) and p.get("projectId")]
     return {"employeeId": d["employeeId"], "name": d.get("name"), "careerYears": (d.get("career") or {}).get("totalYears"),
             "jobIds": _ids(d.get("jobSkillsets"), "jobId"),                # 집계 직무 분포 (aggregate job)
+            "skillsetIds": _ids(d.get("jobSkillsets"), "skillsetId"),
             "skills": [{"skillId": i} for i in _ids(held, "memberSkillId") + _ids(held, "standardSkillId")], "projects": projects}
 
 

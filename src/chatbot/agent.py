@@ -72,6 +72,7 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass
+from datetime import date
 import json
 import logging
 from pathlib import Path
@@ -89,6 +90,7 @@ import evaluate
 import evidence
 import judge
 import search
+from score import candidate
 
 log = logging.getLogger("jevra.agent")       # main.py 의 jevra 로거 아래
 
@@ -699,6 +701,18 @@ def to_distribution(bars: list[dict]) -> dict | None:
     return out
 
 
+def to_result(d: dict, n: dict[str, str], asked_at: str) -> dict:
+    """사람 상세 → BE Answer.results 항목 모양 (#135, BE /chat 응답 기준)
+    {employeeId, name, careerYears, availableFrom, jobIds, skillsetIds, memberSkillIds, projects[{projectId, name, …}]}
+    availableFrom = 평가 도구와 같은 계산 (score.candidate: 진행 중 프로젝트의 가장 늦은 종료월, 없으면 기준월, 종료 미정이면 None)
+    ponytail: fitScore·fitLabel·reasons·unmet 필요 여부는 BE 확인 대기 (평가는 score 에)"""
+    held = [s.get("skillId") for s in d.get("skills") or [] if isinstance(s, dict) and s.get("skillId")]
+    return {"employeeId": d.get("employeeId"), "name": d.get("name"), "careerYears": d.get("careerYears"),
+            "availableFrom": candidate(d, asked_at)["availableFrom"], "jobIds": d.get("jobIds") or [], "skillsetIds": d.get("skillsetIds") or [],
+            "memberSkillIds": [i for i in held if i.startswith("MS")],
+            "projects": [{**p, "name": p.get("name") or n.get(p.get("projectId"))} for p in d.get("projects") or []]}
+
+
 def slim(done: dict) -> dict:
     """agent.results 에 둘 도구 원본: 응답 다른 칸과 겹치는 큰 값(사람 상세·원문 MD)은 뺀다"""
     out = dict(done)
@@ -742,12 +756,14 @@ def answer(s: State) -> State:
     people = sorted(found or [], key=lambda d: order.get(d.get("employeeId"), len(order)))   # 추천 순 (평가 없으면 검색 순)
     people = people[:s["query"].get("limit") or RESULTS_MAX]          # BE 와 같게 앞 N명 (기본 20). score 에는 전원 (산점도)
     ev = (done.get("get_career_evidence") or {}).get("evidence")
+    all_names = names()
     agent = {"steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
                        for st, out in zip(s["steps"], s["results"])],
              "repairs": s["repairs"], "problem": p, "results": slim(done)}
     return {"response": {"type": "notice" if p and not no_team else "answer", **({} if p and not no_team else {"status": "NO_TEAM" if no_team else "OK"}),
                          **reason, "message": message, **r, "query": s["query"], "resolved": s["query"].get("resolved") or [],
-                         "results": people, "score": ranked,
+                         "results": [to_result(d, all_names, s["req"].get("askedAt") or date.today().isoformat()) for d in people],
+                         "score": ranked,
                          "evidence": [{k: v for k, v in e.items() if k != "markdown"} for e in ev] if ev is not None else None,  # 원문은 FE 가 /profile 로
                          "compare": to_compare(done["compare_people"], people) if "compare_people" in done else None,
                          "distribution": to_distribution(done["aggregate_capabilities"].get("bars")) if "aggregate_capabilities" in done else None,
