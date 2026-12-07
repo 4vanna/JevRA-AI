@@ -6,6 +6,7 @@
     POST /api/v1/normalize                프로필 1건 정규화 (MD 원문 또는 폼)
     POST /api/v1/normalize/hr-decisions   HR 확정 결과 → 별칭 저장
     POST /api/v1/chat                     질문 → 에이전트 (src/chatbot/agent.py): 해석 → 도구 실행 계획 → 실행 → 검증·보정 → 답변
+                                          Authorization: Bearer <사용자 토큰> 이 오면 그 요청의 BE 호출에 그대로 쓴다 (backend.TOKEN)
                                           되묻기(clarify)·안내(notice)는 해석 단계에서 바로
 
 필드 이름은 camelCase. 코드 안은 snake_case라 응답·요청 경계에서만 바꾼다.
@@ -169,13 +170,17 @@ def hr_decisions(body: dict):
 # ---------------------------------------------------------------------------
 
 @app.post("/api/v1/chat")
-def chat(body: dict):
+def chat(body: dict, request: Request):
     if "question" not in body or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(body.get("askedAt") or "")):
         return error(400, "INVALID_INPUT", "question 또는 askedAt(YYYY-MM-DD) 없음")
     req = {"question": body["question"] if isinstance(body["question"], str) else "", "askedAt": body["askedAt"],
            "history": body.get("history") or [], "pending": body.get("pending"), "option": body.get("option"), "role": body.get("role")}
+    auth = request.headers.get("authorization") or ""
+    token = backend.TOKEN.set(auth[7:].strip() if auth[:7].lower() == "bearer " else None)   # 이 요청의 BE 호출에만 (저장하지 않음)
     try:
         return agent.run(req)
     except Exception:                                  # 명세: 응답은 항상 200. 예상 못한 오류도 일시 오류 안내로
         log.exception("chat %s", body.get("conversationId"))
         return {"type": "notice", "reason": "TEMPORARY_ERROR"}
+    finally:
+        backend.TOKEN.reset(token)
