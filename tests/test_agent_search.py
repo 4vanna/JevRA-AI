@@ -114,6 +114,12 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(len(r["candidates"]), 2)
         self.assertTrue(r["notes"])
 
+    def test_my_team_is_unapplied_in_fake_data(self):
+        """가짜 데이터에는 팀이 없어 내 팀 조건은 빼고 알림 (실제 BE 는 토큰으로 거름)"""
+        out = self.find({"myTeam": True})
+        self.assertEqual((len(out["candidates"]), out["unapplied"]), (3, [{"field": "myTeam", "reason": "UNSUPPORTED"}]))
+        self.assertEqual(self.find({"myTeam": False})["status"], "error")
+
     def test_asked_at_from_args_is_the_reference_date(self):
         """기준일은 질문 날짜(args.askedAt). 데이터 쪽 askedAt 보다 우선 (#138)"""
         ended = {"filters": {"projectStatus": "ended"}, "target": {}}

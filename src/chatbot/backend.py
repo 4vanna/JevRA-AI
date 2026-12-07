@@ -89,12 +89,21 @@ FAKE_CAPABILITIES: dict[str, dict] = {
 }
 
 
-def _http_error(e: urllib.error.HTTPError, label: str) -> BackendError:
+def _http_error(e: urllib.error.HTTPError, label: str, code: str | None = None) -> BackendError:
+    """code: BE 오류 본문의 code (예: NO_TEAM). 에이전트가 안내 reason 을 고를 때 쓴다"""
     if e.code == 404:
-        return BackendError("missing", f"{label}을(를) 찾을 수 없음 (HTTP {e.code}): {e}")
+        return BackendError("missing", f"{label}을(를) 찾을 수 없음 (HTTP {e.code}): {e}", code=code)
     if e.code in RETRY_HTTP or e.code >= 500:
-        return BackendError("network", f"{label}을(를) 가져오지 못함 (HTTP {e.code}): {e}")
-    return BackendError("request", f"{label} 요청 오류 (HTTP {e.code}): {e}")
+        return BackendError("network", f"{label}을(를) 가져오지 못함 (HTTP {e.code}): {e}", code=code)
+    return BackendError("request", f"{label} 요청 오류 (HTTP {e.code}): {e}", code=code)
+
+
+def _error_code(e: urllib.error.HTTPError) -> str | None:
+    try:
+        code = json.loads(e.read()).get("code")
+    except (ValueError, AttributeError, OSError):
+        return None
+    return code if isinstance(code, str) else None
 
 
 def _base() -> str:
@@ -113,7 +122,7 @@ def _call(path: str, label: str, *, body: dict | None = None, params: dict | Non
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         try:
-            raise _http_error(e, label) from e
+            raise _http_error(e, label, _error_code(e)) from e
         finally:
             e.close()
     except (urllib.error.URLError, TimeoutError, OSError) as e:

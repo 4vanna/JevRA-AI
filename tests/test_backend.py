@@ -79,8 +79,10 @@ class _FakeResponse:
         return False
 
 
-def _http_error(code: int) -> urllib.error.HTTPError:
-    return urllib.error.HTTPError("http://be.local/standards", code, "err", {}, None)
+def _http_error(code: int, body: dict | None = None) -> urllib.error.HTTPError:
+    import io
+    fp = io.BytesIO(json.dumps(body).encode()) if body else None
+    return urllib.error.HTTPError("http://be.local/standards", code, "err", {}, fp)
 
 
 class BackendStandardsTest(unittest.TestCase):
@@ -395,6 +397,16 @@ class BackendRealApiTest(unittest.TestCase):
         finally:
             backend.TOKEN.reset(t)
         self.assertEqual([c["auth"] for c in fake.calls], ["Bearer dev-token", "Bearer user-token"])
+
+    def test_short_term_support_sends_my_team_and_no_team_notice(self):
+        """단기 지원 = 내 팀원만 (myTeam). 질문한 사람에게 팀이 없으면 BE 400 NO_TEAM → NO_TEAM 안내 (#138)"""
+        q = {"type": "query", "intent": "short_term_support", "filters": {"skillIds": ["S001"]}, "target": {}, "resolved": [], "expand": []}
+        fake = self.be({"/employees/search": _http_error(400, {"code": "NO_TEAM", "detail": "요청자에게 소속된 팀이 없어"})})
+        with patch.object(agent, "respond", return_value=q):
+            r = agent.run({"question": "다음 달 지원 나갈 팀원", "askedAt": "2026-12-07"})
+        self.assertEqual(fake.calls[0]["body"]["filters"], {"skillIds": ["S001"], "myTeam": True})
+        self.assertEqual((r["type"], r["reason"], r["repairs"]), ("notice", "NO_TEAM", 0))
+        self.assertIn("팀이 없어", r["message"])
 
     def test_chat_header_token_reaches_tools(self):
         """/chat 의 Authorization 이 에이전트 도구 안의 BE 호출까지 간다 (LangGraph 가 다른 스레드에서 돌려도)"""

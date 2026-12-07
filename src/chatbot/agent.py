@@ -19,6 +19,7 @@
     request       도구가 거른 입력 오류·미지원 조건       재실행 안 함 → INVALID_INPUT
     invalid_args  명세와 다른 입력 (도구를 부르지 않음)   재실행 안 함 → INVALID_INPUT
     missing       데이터 없음 (서버 404, peers 없음 등)  재실행 안 함 → NOT_FOUND
+    (BE 오류 code 가 NO_TEAM 이면 원인과 상관없이 NO_TEAM: 단기 지원인데 질문한 사람에게 팀이 없음)
     ask           사용자가 골라야 함                     재실행 안 함, 되묻기 (아래 도구 되묻기)
     bug           코드 버그·결과 모양 틀림·원인 없는 오류  재실행 안 함 → TEMPORARY_ERROR, 로그에 남김
     Jev 일부 실패는 도구 안에서 처리한다 (evaluate: 실패한 사람만 한 번 더, 그래도 실패면 None 으로 두고 계속).
@@ -274,6 +275,8 @@ def search_filters(q: dict) -> dict:
                     del f[field]
     if groups := [g for g in groups.values() if any(g.values())]:
         f["anyOf"] = groups
+    if q.get("intent") == "short_term_support":
+        f["myTeam"] = True                                            # 단기 지원 = 팀장의 팀원 범위 (BE 가 토큰으로 거름, #138)
     return f
 
 
@@ -603,7 +606,7 @@ def verify(s: State) -> State:
     for i, (step, out) in enumerate(zip(s["steps"], s["results"])):
         if kind := check(step, out):
             return {"problem": {"step": i, "tool": step["tool"], "kind": kind, "cause": cause(kind, out or {}),
-                                "error": (out or {}).get("error")}}
+                                "error": (out or {}).get("error"), "code": (out or {}).get("code")}}
     return {"problem": None}
 
 
@@ -647,7 +650,9 @@ def answer(s: State) -> State:
     found = (done.get("search_people") or {}).get("candidates")
     unapplied = (done.get("search_people") or {}).get("unapplied") or []
     skip, missed = {u.get("field") for u in unapplied if isinstance(u, dict)}, unapplied_names(s["query"], unapplied)
-    if p:
+    if p and p.get("code") == "NO_TEAM":
+        message = "로그인한 계정에 연결된 팀이 없어 팀원 안에서 찾을 수 없어요."
+    elif p:
         label = LABEL.get(p["tool"], p["tool"])
         if s["repairs"]:
             message = f"{label} 단계를 {s['repairs']}번 다시 실행했지만 완료하지 못했어요. 완료된 결과만 보여 드려요."
@@ -661,7 +666,7 @@ def answer(s: State) -> State:
         message = f"조건에 맞는 {len(found)}명을 찾았어요."
     if missed and not p:                                          # 못 거른 조건은 빼고 진행했음을 항상 알린다
         message += f" {', '.join(missed)} 조건은 반영하지 못했어요."
-    reason = {"reason": NOTICE_REASON[p["cause"]]} if p and p["cause"] in NOTICE_REASON else {}
+    reason = {"reason": "NO_TEAM" if p.get("code") == "NO_TEAM" else NOTICE_REASON[p["cause"]]} if p and p["cause"] in NOTICE_REASON else {}
     return {"response": {"type": "notice" if p else "answer", **reason, "message": message, **r, "query": s["query"],
                          "steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
                                    for st, out in zip(s["steps"], s["results"])],

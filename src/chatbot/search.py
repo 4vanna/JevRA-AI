@@ -11,6 +11,7 @@
     시기      period·projectStatus·비슷한 프로젝트(고객사·도메인 공유)는 해당하는 프로젝트만 골라 판단. 종료일 없음 = 진행 중
               availability = 그 기간에 겹치는 프로젝트가 없는 사람. 이력이 없거나 시작일 없는 프로젝트가 있으면 확인 불가로 제외 (notes)
     범위      AI 는 범위를 거르지 않는다. 보이는 직원은 BE 가 로그인 권한(토큰)으로 정해 보낸다 (#147)
+              myTeam: true (단기 지원) = 질문한 사람의 팀원만. BE 가 토큰으로 거름, 팀이 없으면 BE 400 NO_TEAM. 가짜 모드는 unapplied
     결과      {status: ok, candidates: 사번 순 전원 (0명도 ok), applied: 실제로 거른 조건, unapplied: [{field, reason}], notes}
               applied = args 에서 unapplied 칸만 뺀 것 (실제 백엔드는 BE 가 준 applied). 모르는 칸·잘못된 값은 error
     기준일    args.askedAt (질문 날짜, 없으면 오늘): 끝난·진행 중 프로젝트 판단. 실제 백엔드에도 그대로 보낸다
@@ -29,7 +30,8 @@ import re
 import backend
 
 ID_FIELDS = ("skillIds", "roleIds", "domainIds", "clientIds", "projectIds")
-UNSUPPORTED = {"jobIds": "직무", "skillsetIds": "스킬셋", "certificationIds": "자격증", "jobGradeIds": "직급", "teamIds": "팀"}
+UNSUPPORTED = {"jobIds": "직무", "skillsetIds": "스킬셋", "certificationIds": "자격증", "jobGradeIds": "직급", "teamIds": "팀",
+               "myTeam": "내 팀"}
 # 가짜 데이터(사람별 상세)에 칸이 없음 → 거르지 않고 unapplied (실제 백엔드는 BE 가 거를 수 있는 건 거름)
 FILTERS = {*ID_FIELDS, *UNSUPPORTED, "memberSkillIds", "personSkills", "minCareerYears", "maxCareerYears", "careerScope",
            "availability", "period", "projectStatus", "sameProject", "anyOf"}
@@ -70,7 +72,7 @@ def _validate(args) -> tuple[dict, dict]:
         raise ValueError("지원하지 않는 검색 조건입니다.")
     if not isinstance(t, dict) or set(t) - {"employeeName", "similarToProjectId"}:
         raise ValueError("지원하지 않는 검색 대상입니다.")
-    for key in (*ID_FIELDS, *UNSUPPORTED, "memberSkillIds"):
+    for key in (*ID_FIELDS, *(k for k in UNSUPPORTED if k != "myTeam"), "memberSkillIds"):
         if key in f:
             _ids(f[key])
     if "anyOf" in f:
@@ -93,6 +95,8 @@ def _validate(args) -> tuple[dict, dict]:
         raise ValueError("지금은 전체 경력(total)만 지원합니다.")
     if "sameProject" in f and not isinstance(f["sameProject"], bool):
         raise ValueError("sameProject 는 true / false 입니다.")
+    if "myTeam" in f and f["myTeam"] is not True:
+        raise ValueError("myTeam 은 true 만 씁니다.")
     if "projectStatus" in f and f["projectStatus"] not in ("ended", "ongoing"):
         raise ValueError("projectStatus 는 ended 또는 ongoing 입니다.")
     for key in ("availability", "period"):
@@ -245,8 +249,8 @@ def run(args: dict, prev: dict) -> dict:
         data = backend.search(args.get("filters") or {}, args.get("target") or {}, args.get("askedAt"))
     except ValueError as e:
         return {"status": "error", "kind": "request", "error": str(e)}
-    except backend.BackendError as e:
-        return {"status": "error", "kind": e.kind, "error": str(e)}
+    except backend.BackendError as e:                          # code: BE 오류 code (NO_TEAM 이면 에이전트가 NO_TEAM 안내)
+        return {"status": "error", "kind": e.kind, "error": str(e), **({"code": e.code} if e.code else {})}
     if not isinstance(data, dict):
         return {"status": "error", "kind": "request", "error": "사람별 상세 응답은 {candidates, ...} 객체여야 합니다."}
     if data.get("filtered"):                                   # 실제 백엔드가 거른 결과: 다시 거르지 않음
