@@ -132,31 +132,31 @@ class BackendFakeDataTest(unittest.TestCase):
     def test_search_reads_json_and_classifies_errors(self):
         with patch.dict(os.environ, {}, clear=True):
             with self.assertRaises(backend.BackendError) as ctx:
-                backend.search({}, "all")
+                backend.search({})
         self.assertEqual(ctx.exception.kind, "missing")
 
         with self.assertRaises(backend.BackendError) as ctx:
-            backend.search({}, "invalid_scope")
+            backend.search({}, "not-a-dict")
         self.assertEqual(ctx.exception.kind, "request")
 
         with tempfile.TemporaryDirectory() as directory:
             missing_path = Path(directory) / "none.json"
             with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(missing_path)}):
                 with self.assertRaises(backend.BackendError) as ctx:
-                    backend.search({}, "all")
+                    backend.search({})
             self.assertEqual(ctx.exception.kind, "missing")
 
             path = Path(directory) / "people.json"
             path.write_text(json.dumps({"candidates": SAMPLE_PEOPLE, "teamEmployeeIds": ["V014"]}), encoding="utf-8")
             with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}):
-                out = backend.search({"skillIds": ["S001"]}, "my_team")
+                out = backend.search({"skillIds": ["S001"]})
             self.assertEqual(len(out["candidates"]), 2)
             self.assertEqual(out["teamEmployeeIds"], ["V014"])
 
             path.write_text("[]", encoding="utf-8")
             with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}):
                 with self.assertRaises(backend.BackendError) as ctx:
-                    backend.search({}, "all")
+                    backend.search({})
             self.assertEqual(ctx.exception.kind, "request")
 
     def test_profile_md_default_and_errors(self):
@@ -227,7 +227,7 @@ class ToolsWithMockedBackendTest(unittest.TestCase):
             out = search.run({"filters": {"skillIds": ["S001"]}, "target": {}}, {})
         self.assertEqual(out["status"], "ok")
         self.assertEqual([p["employeeId"] for p in out["candidates"]], ["V014", "V020"])
-        mocked.assert_called_once_with({"skillIds": ["S001"]}, "all")
+        mocked.assert_called_once_with({"skillIds": ["S001"]}, {})
 
         for kind in backend.ERROR_KINDS:
             with self.subTest(kind=kind):
@@ -280,6 +280,137 @@ class ToolsWithMockedBackendTest(unittest.TestCase):
                     res = agent.run({"question": "테스트", "askedAt": "2026-12-07"})
                 self.assertEqual((res["type"], res["branch"], res["repairs"]), ("answer", branch, 0))
                 self.assertIsNone(res["problem"])
+
+
+# 실제 BE 응답 (배포 Swagger 모양 그대로, 2026-12-07)
+BE_DETAIL = {
+    "employeeId": "V001", "name": "유경은", "currentTeam": {"teamId": "T086", "name": "AI Lab1팀"},
+    "career": {"totalYears": 12.5, "tenureYears": 3.0},
+    "jobSkillsets": [{"jobId": "J05", "skillsetId": "SS14", "level": 3, "careerMonths": 30},
+                     {"jobId": "J05", "skillsetId": "SS01", "level": 2, "careerMonths": None}],
+    "currentSkills": [{"memberSkillId": "MS132", "standardSkillId": "S001", "proficiency": 3},
+                      {"memberSkillId": "MS081", "standardSkillId": None, "proficiency": 2}],
+    "participations": [
+        {"projectId": "P1036", "clients": [{"clientId": "C60", "name": "쇼박스"}], "domains": [{"domainId": "D09", "name": "미디어/콘텐츠"}],
+         "startDate": "2023-01-07", "endDate": "2023-11-12", "isOngoing": False,
+         "roles": [{"roleId": "R02", "name": "PL"}, {"roleId": "R01", "name": "PM"}], "skills": [{"skillId": "S031", "name": "CSS"}]},
+        {"projectId": "P2000", "clients": [], "domains": [], "startMonth": "2026-06", "isOngoing": True, "roles": [], "skills": []}],
+}
+
+
+class FakeBe:
+    """urlopen 대신: 경로별 응답을 돌려주고 받은 요청(주소·메서드·헤더·본문)을 남긴다"""
+    def __init__(self, routes):
+        self.routes, self.calls = routes, []
+
+    def __call__(self, req, timeout=None):
+        url = req.full_url
+        self.calls.append({"url": url, "method": req.get_method(), "auth": req.get_header("Authorization"),
+                           "body": json.loads(req.data) if req.data else None})
+        for prefix, out in self.routes.items():
+            if url.split("?")[0].endswith(prefix):
+                if isinstance(out, Exception):
+                    raise out
+                if callable(out):                                 # 요청 본문으로 응답을 만듦 (검색: 받은 조건을 applied 로)
+                    out = out(self.calls[-1]["body"])
+                return _FakeResponse(json.dumps(out).encode("utf-8"))
+        raise _http_error(404)
+
+
+class BackendRealApiTest(unittest.TestCase):
+    """BE_BASE_URL 이 있으면 실제 BE API 를 부르고 도구가 쓰는 모양으로 바꾼다 (#141)"""
+    def be(self, routes, **env):
+        fake = FakeBe(routes)
+        patches = [patch.dict(os.environ, {"BE_BASE_URL": "http://be.local/", **env}), patch("urllib.request.urlopen", fake)]
+        for x in patches:
+            x.start()
+            self.addCleanup(x.stop)
+        return fake
+
+    def test_search_converts_detail_and_keeps_be_applied(self):
+        fake = self.be({"/employees/search": {"items": [BE_DETAIL], "applied": {"filters": {"skillIds": ["S001"]}, "target": {}},
+                                              "unapplied": [{"field": "certificationIds", "reason": "UNSUPPORTED"}], "notes": []}})
+        out = backend.search({"skillIds": ["S001"], "certificationIds": ["X"]}, {})
+        self.assertEqual(fake.calls[0]["url"], "http://be.local/api/v1/employees/search")
+        self.assertEqual((fake.calls[0]["method"], fake.calls[0]["body"]),
+                         ("POST", {"filters": {"skillIds": ["S001"], "certificationIds": ["X"]}, "target": {}}))
+        p = out["candidates"][0]
+        self.assertEqual((p["employeeId"], p["name"], p["careerYears"]), ("V001", "유경은", 12.5))
+        self.assertEqual(p["skills"], [{"skillId": "MS132"}, {"skillId": "MS081"}, {"skillId": "S001"}])
+        self.assertEqual(p["projects"][0], {"projectId": "P1036", "roleIds": ["R02", "R01"], "skillIds": ["S031"], "clientIds": ["C60"],
+                                            "domainIds": ["D09"], "start": "2023-01-07", "end": "2023-11-12"})
+        self.assertEqual((p["projects"][1]["start"], p["projects"][1]["end"]), ("2026-06", None))      # 진행 중 = 종료 없음
+        self.assertTrue(out["filtered"])
+        self.assertEqual(out["unapplied"], [{"field": "certificationIds", "reason": "UNSUPPORTED"}])
+
+    def test_search_tool_does_not_refilter_and_reports_unapplied(self):
+        """BE 가 거른 결과를 그대로 (AI 기준으로 다시 거르지 않음), 못 거른 조건은 notes 로"""
+        applied = {"filters": {"skillIds": ["S999"]}, "target": {}}                                # BE 는 못 거른 칸만 빼고 돌려줌
+        self.be({"/employees/search": {"items": [BE_DETAIL], "applied": applied,
+                                       "unapplied": [{"field": "jobIds", "reason": "UNSUPPORTED"}]}})
+        args = {"filters": {"skillIds": ["S999"], "jobIds": ["J01"]}, "target": {}}               # AI 기준이면 0명이지만 BE 결과 그대로
+        out = search.run(args, {})
+        self.assertEqual((out["status"], [x["employeeId"] for x in out["candidates"]], out["applied"]), ("ok", ["V001"], applied))
+        self.assertIn("jobIds", out["notes"][-1])
+        self.assertIsNone(agent.check({"tool": "search_people", "args": args}, out))              # 못 거른 칸만 빠짐 → 정상
+        out["applied"] = {"filters": {}, "target": {}}                                             # 말없이 빠진 조건 → 불일치
+        self.assertEqual(agent.check({"tool": "search_people", "args": args}, out), "mismatch")
+
+    def test_search_tool_asks_on_same_name_from_be(self):
+        two = [BE_DETAIL, {**BE_DETAIL, "employeeId": "V077"}]
+        self.be({"/employees/search": {"items": two, "applied": {}, "unapplied": []}})
+        out = search.run({"filters": {}, "target": {"employeeName": "유경은"}}, {})
+        self.assertEqual((out["status"], [o["employeeId"] for o in out["ask"]["options"]]), ("ask", ["V001", "V077"]))
+
+    def test_profile_capabilities_holders(self):
+        fake = self.be({"/employees/V001/profile": {"employeeId": "V001", "markdown": "# 구성원 V001"},
+                        "/employees/V001": BE_DETAIL,
+                        "/employees/holders": {"items": [{"employeeId": "V001", "level": 3, "careerYears": 12.5},
+                                                         {"employeeId": "V002", "level": 2, "careerMonths": 18},
+                                                         {"employeeId": "V003"}]}})
+        self.assertEqual(backend.profile_md("V001"), "# 구성원 V001")
+        self.assertEqual(backend.capabilities("V001"), {"employeeId": "V001", "careerYears": 12.5,
+                                                        "memberSkills": {"MS132": 3, "MS081": 2},
+                                                        "skillsets": {"SS14": {"level": 3, "years": 2.5}, "SS01": {"level": 2}}})
+        self.assertEqual(backend.holders(member_skill_id="MS132"),
+                         [{"employeeId": "V001", "level": 3, "careerYears": 12.5}, {"employeeId": "V002", "level": 2, "years": 1.5}])
+        self.assertEqual(fake.calls[-1]["url"], "http://be.local/api/v1/employees/holders?memberSkillId=MS132")
+
+    def test_missing_markdown_and_http_errors(self):
+        self.be({"/employees/V001/profile": {"employeeId": "V001", "markdown": None},
+                 "/employees/V500": _http_error(503), "/employees/V401": _http_error(401)})
+        for call, kind in ((lambda: backend.profile_md("V001"), "missing"), (lambda: backend.capabilities("V404"), "missing"),
+                           (lambda: backend.capabilities("V500"), "network"), (lambda: backend.capabilities("V401"), "request")):
+            with self.subTest(kind=kind):
+                with self.assertRaises(backend.BackendError) as ctx:
+                    call()
+                self.assertEqual(ctx.exception.kind, kind)
+
+    def test_token_from_request_then_dev_env(self):
+        fake = self.be({"/employees/V001/profile": {"markdown": "md"}}, BE_TOKEN="dev-token")
+        backend.profile_md("V001")
+        t = backend.TOKEN.set("user-token")
+        try:
+            backend.profile_md("V001")
+        finally:
+            backend.TOKEN.reset(t)
+        self.assertEqual([c["auth"] for c in fake.calls], ["Bearer dev-token", "Bearer user-token"])
+
+    def test_chat_header_token_reaches_tools(self):
+        """/chat 의 Authorization 이 에이전트 도구 안의 BE 호출까지 간다 (LangGraph 가 다른 스레드에서 돌려도)"""
+        sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
+        import main
+        from fastapi.testclient import TestClient
+        fake = self.be({"/employees/search": lambda body: {"items": [BE_DETAIL], "applied": body, "unapplied": []},
+                        "/employees/V001": BE_DETAIL, "/employees/holders": {"items": [{"employeeId": "V002", "level": 2}]}})
+        q = {"type": "query", "intent": "growth_check", "filters": {"skillIds": ["S001"]}, "target": {"employeeName": "V001"},
+             "resolved": [], "expand": []}
+        with patch.object(agent, "respond", return_value=q):
+            r = TestClient(main.app).post("/api/v1/chat", json={"question": "V001 Java 비교", "askedAt": "2026-12-07"},
+                                          headers={"Authorization": "Bearer user-token"}).json()
+        self.assertEqual(r["type"], "answer")
+        self.assertEqual({c["auth"] for c in fake.calls}, {"Bearer user-token"})
+        self.assertIsNone(backend.TOKEN.get())                                                     # 요청이 끝나면 지움
 
 
 if __name__ == "__main__":

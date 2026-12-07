@@ -1,26 +1,32 @@
 """백엔드 호출 모듈 (#140, JEV-204): 도구가 쓰는 백엔드 데이터를 한곳에서 가져온다.
 
     standards()                                  표준 목록 내보내기 (실제 API: BE_STANDARDS_URL, BE_STANDARDS_TOKEN)
-    search(filters, scope)                       사람 검색 (가짜 모드: JEVRA_PEOPLE_PATH JSON)
-    profile_md(employee_id)                      원문 경력서 MD (가짜 모드: JEVRA_PROFILES_PATH, 기본 data/generated)
-    capabilities(employee_id)                    구성원 역량 (가짜 모드: FAKE_CAPABILITIES)
-    holders(member_skill_id | skillset_id)       보유자 목록 (가짜 모드: FAKE_CAPABILITIES)
+    search(filters, target)                      사람 검색        POST /api/v1/employees/search      (가짜 모드: JEVRA_PEOPLE_PATH JSON)
+    profile_md(employee_id)                      원문 경력서 MD    GET  /api/v1/employees/{id}/profile (가짜 모드: JEVRA_PROFILES_PATH, 기본 data/generated)
+    capabilities(employee_id)                    구성원 역량      GET  /api/v1/employees/{id}         (가짜 모드: FAKE_CAPABILITIES)
+    holders(member_skill_id | skillset_id)       보유자 목록      GET  /api/v1/employees/holders      (가짜 모드: FAKE_CAPABILITIES)
+
+실제 백엔드 (#141): BE_BASE_URL (BE 주소, /api/v1 앞까지)이 있으면 위 API를 부르고, 없으면 가짜 데이터 모드.
+    토큰  TOKEN(contextvar) = /chat 요청의 사용자 토큰 (main.py 가 넣음) → 없으면 BE_TOKEN (개발용). 보이는 범위는 BE 가 토큰 권한으로 정한다
+    변환  BE 응답을 도구가 쓰는 모양으로 (agent.py 결과 모양). search 는 BE 가 거른 결과라 {filtered: True} 를 붙인다 (도구가 다시 거르지 않음)
 
 오류 분류 (BackendError.kind, #136 보정 규칙에서 그대로 사용):
     network   통신 실패·시간 초과·서버 일시 오류 (429·5xx) — 재실행 대상
     request   요청 오류·잘못된 인자·설정·4xx — 재실행 안 함
     missing   데이터 누락 (대상·경력서·파일 없음·404) — 재실행 안 함
 
-범위 밖: 실제 백엔드 API 연결·권한·주소 환경 변수 결정(#141), Jev·LLM 호출(judge.py·llm.py).
+범위 밖: Jev·LLM 호출(judge.py·llm.py).
 """
 from __future__ import annotations
 
+import contextvars
 import copy
 import json
 import os
 from pathlib import Path
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,6 +35,7 @@ TIMEOUT_S = 30
 RETRY_HTTP = (429, 500, 502, 503, 504)
 ERROR_KINDS = ("network", "request", "missing")
 EMPLOYEE_ID_RE = re.compile(r"[A-Za-z0-9_-]+")
+TOKEN: contextvars.ContextVar[str | None] = contextvars.ContextVar("be_token", default=None)   # 요청한 사용자의 BE 토큰
 
 
 class BackendError(RuntimeError):
@@ -90,6 +97,52 @@ def _http_error(e: urllib.error.HTTPError, label: str) -> BackendError:
     return BackendError("request", f"{label} 요청 오류 (HTTP {e.code}): {e}")
 
 
+def _base() -> str:
+    return (os.environ.get("BE_BASE_URL") or "").rstrip("/")
+
+
+def _call(path: str, label: str, *, body: dict | None = None, params: dict | None = None):
+    """실제 BE API 호출 (GET, body 가 있으면 POST) → JSON. 오류는 BackendError (kind 는 _http_error 규칙)"""
+    url = f"{_base()}/api/v1{path}" + (f"?{urllib.parse.urlencode(params)}" if params else "")
+    token = TOKEN.get() or os.environ.get("BE_TOKEN")
+    headers = {"Content-Type": "application/json", **({"Authorization": f"Bearer {token}"} if token else {})}
+    req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode("utf-8"), headers=headers,
+                                 method="GET" if body is None else "POST")
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        try:
+            raise _http_error(e, label) from e
+        finally:
+            e.close()
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        raise BackendError("network", f"{label}을(를) 가져오지 못함: {e}") from e
+    except ValueError as e:
+        raise BackendError("network", f"{label} 응답이 JSON 이 아님: {e}") from e
+
+
+def _ids(rows, key: str) -> list[str]:
+    return list(dict.fromkeys(r[key] for r in rows or [] if isinstance(r, dict) and isinstance(r.get(key), str) and r[key]))
+
+
+def _years(months) -> float | None:
+    return round(months / 12, 1) if isinstance(months, (int, float)) and not isinstance(months, bool) else None
+
+
+def _person(d: dict) -> dict:
+    """BE 상세(EmployeeDetailResponse) → 도구가 쓰는 사람별 상세 {employeeId, name, careerYears, skills, projects}.
+    보유기술은 보유기술 ID(MS)와 표준 기술 ID(S)를 둘 다 skills 에 (검색·평가가 둘 다 본다). 진행 중이면 end 없음"""
+    held = [s for s in d.get("currentSkills") or [] if isinstance(s, dict)]
+    projects = [{"projectId": p["projectId"], "roleIds": _ids(p.get("roles"), "roleId"), "skillIds": _ids(p.get("skills"), "skillId"),
+                 "clientIds": _ids(p.get("clients"), "clientId"), "domainIds": _ids(p.get("domains"), "domainId"),
+                 "start": p.get("startDate") or p.get("startMonth"),
+                 "end": None if p.get("isOngoing") else p.get("endDate") or p.get("endMonth")}
+                for p in d.get("participations") or [] if isinstance(p, dict) and p.get("projectId")]
+    return {"employeeId": d["employeeId"], "name": d.get("name"), "careerYears": (d.get("career") or {}).get("totalYears"),
+            "skills": [{"skillId": i} for i in _ids(held, "memberSkillId") + _ids(held, "standardSkillId")], "projects": projects}
+
+
 def standards(url: str | None = None) -> dict:
     """BE 표준 목록 내보내기 API 호출 (GET BE_STANDARDS_URL → {"version", "standard"})."""
     url = url or os.environ.get("BE_STANDARDS_URL")
@@ -111,14 +164,21 @@ def standards(url: str | None = None) -> dict:
         raise BackendError("network", f"표준 목록 응답이 JSON 이 아님: {e}") from e
 
 
-def search(filters: dict | None = None, scope: str = "all") -> dict:
+def search(filters: dict | None = None, target: dict | None = None) -> dict:
     """사람 검색 데이터.
-    가짜 데이터 모드: JEVRA_PEOPLE_PATH 의 JSON {candidates, projects?, teamEmployeeIds?, askedAt?} 을 돌려준다.
+    실제 백엔드: POST /employees/search → {candidates, applied, unapplied, notes, filtered: True} (BE 가 거름, 권한 범위 안)
+    가짜 데이터 모드: JEVRA_PEOPLE_PATH 의 JSON {candidates, projects?, teamEmployeeIds?, askedAt?} 을 돌려준다 (도구가 거름).
     """
     if filters is not None and not isinstance(filters, dict):
         raise BackendError("request", "filters 는 dict 여야 합니다.")
-    if scope not in ("all", "my_team"):
-        raise BackendError("request", "scope 는 all 또는 my_team 입니다.")
+    if target is not None and not isinstance(target, dict):
+        raise BackendError("request", "target 은 dict 여야 합니다.")
+    if _base():
+        r = _call("/employees/search", "사람 검색", body={"filters": filters or {}, "target": target or {}})
+        if not isinstance(r, dict) or not isinstance(r.get("items"), list):
+            raise BackendError("request", "사람 검색 응답에 items 목록이 없습니다.")
+        return {"candidates": [_person(d) for d in r["items"] if isinstance(d, dict) and d.get("employeeId")],
+                "applied": r.get("applied"), "unapplied": r.get("unapplied") or [], "notes": r.get("notes") or [], "filtered": True}
     path = os.environ.get("JEVRA_PEOPLE_PATH")
     if not path:
         raise BackendError("missing", "JEVRA_PEOPLE_PATH 에 사람별 상세 JSON 경로를 지정하세요.")
@@ -143,6 +203,12 @@ def profile_md(employee_id: str) -> str:
     """
     if not isinstance(employee_id, str) or not EMPLOYEE_ID_RE.fullmatch(employee_id):
         raise BackendError("request", "사번 형식이 잘못되었습니다.")
+    if _base():
+        r = _call(f"/employees/{employee_id}/profile", "원문 경력서")
+        md = r.get("markdown") if isinstance(r, dict) else None
+        if not isinstance(md, str) or not md:
+            raise BackendError("missing", f"원문 경력서가 없습니다: {employee_id}")
+        return md
     directory = Path(os.environ.get("JEVRA_PROFILES_PATH") or DEFAULT_PROFILES_DIR).resolve()
     path = (directory / f"{employee_id}.md").resolve()
     if path.parent != directory:
@@ -161,6 +227,22 @@ def capabilities(employee_id: str) -> dict:
     """구성원 역량: {employeeId, careerYears?, memberSkills: {MS ID: 0~3}, skillsets: {SS ID: {level, years}}}."""
     if not isinstance(employee_id, str) or not employee_id.strip():
         raise BackendError("request", "사번이 필요합니다.")
+    if _base():
+        if not EMPLOYEE_ID_RE.fullmatch(employee_id):
+            raise BackendError("request", "사번 형식이 잘못되었습니다.")
+        d = _call(f"/employees/{employee_id}", "구성원 역량")
+        if not isinstance(d, dict):
+            raise BackendError("request", "구성원 상세 응답이 객체가 아닙니다.")
+        skillsets = {}
+        for s in d.get("jobSkillsets") or []:
+            if isinstance(s, dict) and s.get("skillsetId") and s["skillsetId"] not in skillsets:
+                skillsets[s["skillsetId"]] = {k: v for k, v in (("level", s.get("level")), ("years", _years(s.get("careerMonths")))) if v is not None}
+        out = {"employeeId": employee_id, "skillsets": skillsets,
+               "memberSkills": {s["memberSkillId"]: s["proficiency"] for s in d.get("currentSkills") or []
+                                if isinstance(s, dict) and s.get("memberSkillId") and isinstance(s.get("proficiency"), int)}}
+        if (years := (d.get("career") or {}).get("totalYears")) is not None:
+            out["careerYears"] = years
+        return out
     raw = FAKE_CAPABILITIES.get(employee_id)
     if raw is None:
         raise BackendError("missing", f"구성원 역량을 찾을 수 없습니다: {employee_id}")
@@ -186,6 +268,20 @@ def holders(*, member_skill_id: str | None = None, skillset_id: str | None = Non
     has_ss = isinstance(skillset_id, str) and bool(skillset_id.strip())
     if has_ms == has_ss or (member_skill_id is not None and not has_ms) or (skillset_id is not None and not has_ss):
         raise BackendError("request", "member_skill_id 와 skillset_id 중 하나만 비어 있지 않은 문자열로 지정해야 합니다.")
+    if _base():
+        r = _call("/employees/holders", "보유자 목록",
+                  params={"memberSkillId": member_skill_id} if has_ms else {"skillsetId": skillset_id})
+        out = []
+        for x in (r.get("items") if isinstance(r, dict) else None) or []:
+            if not isinstance(x, dict) or not x.get("employeeId") or x.get("level") is None:
+                continue
+            row = {"employeeId": x["employeeId"], "level": x["level"]}
+            if (cy := x.get("careerYears", x.get("totalYears"))) is not None:
+                row["careerYears"] = cy
+            if (y := _years(x.get("careerMonths"))) is not None:
+                row["years"] = y
+            out.append(row)
+        return out
     rows = []
     for eid, raw in sorted(FAKE_CAPABILITIES.items()):
         if has_ms:

@@ -1,6 +1,7 @@
 """사람 찾기 도구 search_people (#119): 질문 해석 조건(filters·target)으로 사람별 상세를 거른다. 네트워크·LLM 호출 없음
 
-    데이터    backend.search(filters, scope) 가 돌려주는 {candidates, projects?, teamEmployeeIds?, askedAt?} (가짜 모드는 JEVRA_PEOPLE_PATH)
+    데이터    backend.search(filters, target) 가 돌려주는 {candidates, projects?, teamEmployeeIds?, askedAt?} (가짜 모드는 JEVRA_PEOPLE_PATH)
+              실제 백엔드(#141)면 BE 가 이미 거른 결과 {candidates, applied, unapplied, notes, filtered} → 다시 거르지 않고 동명이인만 확인
               candidates = 서버 사람별 상세 모양 [{employeeId, name?, careerYears, skills: [{skillId}], projects: [...]}]
     조건      기술·고객사·도메인·프로젝트 ID 는 모두(AND), 역할은 하나 이상(OR), personSkills 는 그룹 안 OR·그룹 간 AND
               anyOf = [{칸: [ID…]}] 모호한 조건 하나 = 묶음 하나. 묶음 안 ID 중 하나라도 있으면 만족, 묶음끼리는 AND
@@ -223,27 +224,38 @@ def search(args, candidates, *, projects=(), team_employee_ids=None, asked_at=No
             notes.append(f"투입 가능 여부를 확인할 수 없는 {unknown}명을 제외했습니다.")
         if bad:
             notes.append(f"상세 데이터 형식이 잘못된 {bad}명을 제외했습니다.")
-        found = sorted(found, key=lambda p: p["employeeId"])
-        if (name := target.get("employeeName")) and len(found) > 1:
-            return {"status": "ask", "applied": copy.deepcopy(args), "notes": notes,
-                    "ask": {"about": "person", "question": f"「{name}」 이름의 구성원이 {len(found)}명이에요. 어느 분인가요?",
-                            "options": [{"label": f"{p.get('name') or p['employeeId']} ({p['employeeId']})", "employeeId": p["employeeId"]}
-                                        for p in found[:SAME_NAME_OPTIONS]]}}
-        return {"status": "ok", "candidates": found, "applied": copy.deepcopy(args), "notes": notes}
+        return _result(args, target, found, notes)
     except ValueError as e:
         return {"status": "error", "kind": "request", "error": str(e)}
+
+
+def _result(args: dict, target: dict, found: list, notes: list) -> dict:
+    """사번 순 결과. 이름 검색이 여러 명이면 되묻기 (#137)"""
+    found = sorted(found, key=lambda p: p["employeeId"])
+    if (name := target.get("employeeName")) and len(found) > 1:
+        return {"status": "ask", "applied": copy.deepcopy(args), "notes": notes,
+                "ask": {"about": "person", "question": f"「{name}」 이름의 구성원이 {len(found)}명이에요. 어느 분인가요?",
+                        "options": [{"label": f"{p.get('name') or p['employeeId']} ({p['employeeId']})", "employeeId": p["employeeId"]}
+                                    for p in found[:SAME_NAME_OPTIONS]]}}
+    return {"status": "ok", "candidates": found, "applied": copy.deepcopy(args), "notes": notes}
 
 
 def run(args: dict, prev: dict) -> dict:
     """도구 진입점. 사람별 상세는 backend.search() 에서 가져온다."""
     try:
         _validate(args)
-        data = backend.search(args.get("filters") or {}, args.get("scope", "all"))
+        data = backend.search(args.get("filters") or {}, args.get("target") or {})
     except ValueError as e:
         return {"status": "error", "kind": "request", "error": str(e)}
     except backend.BackendError as e:
         return {"status": "error", "kind": e.kind, "error": str(e)}
     if not isinstance(data, dict):
         return {"status": "error", "kind": "request", "error": "사람별 상세 응답은 {candidates, ...} 객체여야 합니다."}
+    if data.get("filtered"):                                   # 실제 백엔드가 거른 결과: 다시 거르지 않음
+        notes = list(data.get("notes") or []) + [f"{u.get('field')} 조건은 반영하지 못했습니다 ({u.get('reason')})."
+                                                 for u in data.get("unapplied") or [] if isinstance(u, dict)]
+        out = _result(args, args.get("target") or {}, data.get("candidates") or [], notes)
+        return {**out, "applied": data["applied"] if isinstance(data.get("applied"), dict) else out["applied"],   # BE 가 실제로 거른 조건
+                "unapplied": data.get("unapplied") or []}
     return search(args, data.get("candidates"), projects=data.get("projects") or [],
                   team_employee_ids=data.get("teamEmployeeIds"), asked_at=data.get("askedAt"))
