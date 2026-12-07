@@ -99,11 +99,10 @@ class SearchTest(unittest.TestCase):
                                                  {"label": "김가 (V002)", "employeeId": "V002"}])
         self.assertEqual(self.find(target={"employeeName": "V002"}, data=data)["status"], "ok")   # 사번은 한 명
 
-    def test_team_empty_is_not_all_and_unknown_fails(self):
-        args = {"scope": "my_team", "filters": {}}
-        self.assertEqual(search.search(args, people())["status"], "error")
-        self.assertEqual(search.search(args, people(), team_employee_ids=[])["candidates"], [])
-        self.assertEqual(ids(search.search(args, people(), team_employee_ids=["V002"])), ["V002"])
+    def test_scope_is_not_an_argument(self):
+        """범위는 BE 권한이 정한다 (#147): scope 는 받지 않고, 받은 사람 전원을 대상으로"""
+        self.assertEqual(search.search({"scope": "my_team", "filters": {}}, people())["status"], "error")
+        self.assertEqual(len(self.find()["candidates"]), 3)
 
     def test_availability_unknown_and_overlap(self):
         self.assertEqual(self.find({"availability": {"from": "2024-12", "to": "2025-01"}})["candidates"], [])
