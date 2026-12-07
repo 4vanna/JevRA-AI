@@ -14,11 +14,16 @@
 
 검색 0명은 정상 결과: 뒤 단계는 건너뛰고(skipped) 맞지 않은 조건을 안내한다. 조건을 풀거나 다시 검색하지 않는다.
 
-도구 형식: TOOLS[이름](args, prev) → {"status": "ok" | "error", "error": 실패 이유, <REQUIRED 칸>, ...}
+도구 형식: TOOLS[이름] 은 ToolSpec 명세 등록부 (호출하면 fn(args, prev) 실행).
+    상태는 ok · error · ask · skipped 4개로 고정. 명세와 다른 입력은 도구를 부르지 않고 invalid_args 오류 (재실행 안 함).
     prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다.
     search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
-    구현: search_people (search.py), evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),
-          aggregate_capabilities (aggregate.py), compare_people (compare.py)
+    등록 도구 6개: search_people (search.py), evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),
+                  aggregate_capabilities (aggregate.py), compare_people (compare.py), ask_user (agent.py, 처리는 #137)
+
+단독 실행 · README 표 생성:
+    python src/chatbot/agent.py <도구이름> --args args.json --prev prev.json
+    python src/chatbot/agent.py --sync-readme
 
 결과 모양 (REQUIRED 칸 안. 적힌 키는 꼭 있어야 하고(SHAPE 가 검사), 다른 키는 더 넣어도 된다):
     search_people         candidates  [{"employeeId", "careerYears", "projects": [{"projectId", "roleIds", "skillIds", "start", "end"}],
@@ -36,8 +41,11 @@
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
+import json
+from pathlib import Path
 import re
-from typing import TypedDict
+from typing import Any, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
@@ -75,10 +83,11 @@ ORDER = {"people": ["search_people", "evaluate_candidates", "get_career_evidence
          "similar": ["search_people", "evaluate_candidates", "get_career_evidence"],
          "aggregate": ["search_people", "aggregate_capabilities"],
          "growth": ["search_people", "compare_people"]}
-# 도구마다 꼭 있어야 하는 결과 칸 (없으면 missing)
-REQUIRED = {"search_people": "candidates", "evaluate_candidates": "ranked", "get_career_evidence": "evidence",
-            "aggregate_capabilities": "bars", "compare_people": "table"}
+TOOL_STATUSES = ("ok", "error", "ask", "skipped")    # 도구 결과 상태 4종 고정
 TOP = 10    # 추천(카드·관계 그래프 강조) 최대 인원. 나머지는 산점도 회색 점
+ROOT = Path(__file__).resolve().parents[2]
+README_START = "<!-- TOOLS_TABLE:START -->"
+README_END = "<!-- TOOLS_TABLE:END -->"
 
 
 def _rows(v, *keys) -> bool:
@@ -100,16 +109,86 @@ def _ranked(v) -> bool:
                     for r in v["rows"]))
 
 
-# 필수 칸 모양 검사 (위 "결과 모양"). 틀리면 missing
-SHAPE = {"candidates": lambda v: _rows(v, "employeeId", "projects") and all(_rows(x["projects"], "projectId") for x in v),
-         "ranked": _ranked,
-         "evidence": lambda v: _rows(v, "employeeId", "markdown", "nodes") and all(_rows(x["nodes"], "type", "id", "name", "source") for x in v),
-         "bars": lambda v: _rows(v, "dimension", "total", "rows") and all(_rows(b["rows"], "id", "name", "count") for b in v),
-         "table": lambda v: (isinstance(v, dict) and _rows(v.get("metrics"), "key", "label")
-                             and _rows(v.get("people"), "employeeId", "values") and isinstance(v.get("average"), dict))}
+def _ask_shape(v) -> bool:
+    return (isinstance(v, dict) and isinstance(v.get("about"), str) and bool(v["about"].strip())
+            and isinstance(v.get("question"), str) and bool(v["question"].strip())
+            and isinstance(v.get("options"), list) and all(isinstance(o, dict) for o in v["options"]))
 
-LABEL = {"search_people": "사람 찾기", "evaluate_candidates": "항목별 평가", "get_career_evidence": "경력 근거",
-         "aggregate_capabilities": "분포 집계", "compare_people": "비교"}
+
+def _ask_user(args: dict, prev: dict) -> dict:
+    """사용자에게 선택지를 제시해 되묻기를 요청한다 (이어서 실행 처리는 #137)."""
+    return {"status": "ask", "ask": {"about": args["about"], "question": args["question"], "options": list(args["options"])}}
+
+
+@dataclass(frozen=True)
+class ToolSpec:
+    """도구 명세. TOOLS[이름]은 명세이자 (args, prev)로 바로 호출할 수 있는 callable."""
+    name: str
+    label: str
+    description: str
+    module: str
+    input_schema: dict
+    required_key: str | None
+    shape: Callable[[Any], bool] | None
+    retryable: bool
+    fn: Callable[[dict, dict], dict]
+
+    def __call__(self, args: dict, prev: dict) -> dict:
+        return self.fn(args, prev)
+
+    def to_dict(self) -> dict:
+        return {"name": self.name, "label": self.label, "description": self.description, "module": self.module,
+                "inputSchema": self.input_schema, "requiredKey": self.required_key, "retryable": self.retryable}
+
+
+def _type_ok(value: Any, expected: str) -> bool:
+    if expected == "object":
+        return isinstance(value, dict)
+    if expected == "array":
+        return isinstance(value, list)
+    if expected == "string":
+        return isinstance(value, str)
+    if expected == "boolean":
+        return isinstance(value, bool)
+    if expected == "integer":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if expected == "number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if expected == "null":
+        return value is None
+    return False
+
+
+def _validate_value(value: Any, schema: dict, path: str) -> str | None:
+    expected = schema.get("type")
+    if expected is not None:
+        types = [expected] if isinstance(expected, str) else list(expected)
+        if not any(_type_ok(value, t) for t in types):
+            return f"{path} 타입이 {' | '.join(types)} 이어야 합니다."
+    if "enum" in schema and value not in schema["enum"]:
+        return f"{path} 값은 {', '.join(map(str, schema['enum']))} 중 하나여야 합니다."
+    if isinstance(value, dict):
+        for req in schema.get("required") or ():
+            if req not in value:
+                return f"{path}.{req} 필수 값이 없습니다."
+        props = schema.get("properties") or {}
+        if schema.get("additionalProperties") is False:
+            if extra := sorted(set(value) - set(props)):
+                return f"{path} 에 지원하지 않는 키가 있습니다: {', '.join(extra)}"
+        for key, sub in props.items():
+            if key in value:
+                if err := _validate_value(value[key], sub, f"{path}.{key}"):
+                    return err
+    elif isinstance(value, list) and "items" in schema:
+        for idx, item in enumerate(value):
+            if err := _validate_value(item, schema["items"], f"{path}[{idx}]"):
+                return err
+    return None
+
+
+def validate_args(spec: ToolSpec, args: Any) -> str | None:
+    """도구 입력이 명세의 input_schema 와 맞는지 검사. 맞으면 None, 틀리면 이유 문장."""
+    return _validate_value(args, spec.input_schema, "args")
 
 
 def names() -> dict[str, str]:
@@ -175,11 +254,170 @@ def plan_steps(q: dict, r: dict, asked_at: str | None = None) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# 도구
+# 도구 명세 등록부 (6개: 실행 도구 5개 + ask_user)
 # ---------------------------------------------------------------------------
 
-TOOLS = {"search_people": search.run, "evaluate_candidates": evaluate.run, "get_career_evidence": evidence.run,
-         "aggregate_capabilities": aggregate.run, "compare_people": compare.run}
+_SPECS: dict[str, ToolSpec] = {
+    spec.name: spec
+    for spec in (
+        ToolSpec(
+            name="search_people",
+            label="사람 찾기",
+            description="질문 조건으로 사람별 상세를 거름, 0명도 정상. 데이터는 `backend.search()`",
+            module="src/chatbot/search.py",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "filters": {"type": "object"},
+                    "target": {
+                        "type": "object",
+                        "properties": {
+                            "employeeName": {"type": "string"},
+                            "similarToProjectId": {"type": "string"},
+                        },
+                        "additionalProperties": False,
+                    },
+                },
+                "required": [],
+                "additionalProperties": False,
+            },
+            required_key="candidates",
+            shape=lambda v: _rows(v, "employeeId", "projects") and all(_rows(x["projects"], "projectId") for x in v),
+            retryable=True,
+            fn=search.run,
+        ),
+        ToolSpec(
+            name="evaluate_candidates",
+            label="항목별 평가",
+            description="조건별 Jev Noul 적합 확률 → 축 2개 → 추천 최대 10명",
+            module="src/chatbot/evaluate.py",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "query": {"type": "object"},
+                    "askedAt": {"type": ["string", "null"]},
+                },
+                "required": ["query"],
+                "additionalProperties": False,
+            },
+            required_key="ranked",
+            shape=_ranked,
+            retryable=True,
+            fn=evaluate.run,
+        ),
+        ToolSpec(
+            name="get_career_evidence",
+            label="경력 근거",
+            description="추천 인원의 원문 경력 MD 전체 + 펼칠 것 노드 (출처 graph / md, `backend.profile_md()`)",
+            module="src/chatbot/evidence.py",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "expand": {
+                        "type": "array",
+                        "items": {"type": "string", "enum": ["skill", "role", "domain", "client", "project"]},
+                    },
+                },
+                "required": [],
+                "additionalProperties": False,
+            },
+            required_key="evidence",
+            shape=lambda v: _rows(v, "employeeId", "markdown", "nodes") and all(_rows(x["nodes"], "type", "id", "name", "source") for x in v),
+            retryable=True,
+            fn=evidence.run,
+        ),
+        ToolSpec(
+            name="aggregate_capabilities",
+            label="분포 집계",
+            description="검색된 사람의 기술·역할·도메인·고객사·프로젝트·직무별 인원 (화면은 트리맵)",
+            module="src/chatbot/aggregate.py",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "dimensions": {
+                        "type": "array",
+                        "items": {"type": "string", "enum": ["skill", "role", "domain", "client", "project", "job"]},
+                    },
+                },
+                "required": ["dimensions"],
+                "additionalProperties": False,
+            },
+            required_key="bars",
+            shape=lambda v: _rows(v, "dimension", "total", "rows") and all(_rows(b["rows"], "id", "name", "count") for b in v),
+            retryable=False,
+            fn=aggregate.run,
+        ),
+        ToolSpec(
+            name="compare_people",
+            label="비교",
+            description="한 명 vs 비교 집단 평균 (비교표·평균 대비 산점도)",
+            module="src/chatbot/compare.py",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "focus": {"type": ["object", "null"]},
+                },
+                "required": [],
+                "additionalProperties": False,
+            },
+            required_key="table",
+            shape=lambda v: (isinstance(v, dict) and _rows(v.get("metrics"), "key", "label")
+                             and _rows(v.get("people"), "employeeId", "values") and isinstance(v.get("average"), dict)),
+            retryable=True,
+            fn=compare.run,
+        ),
+        ToolSpec(
+            name="ask_user",
+            label="되묻기",
+            description="사용자에게 선택지(보기)를 제시해 되묻기 요청 (이어서 실행은 #137)",
+            module="src/chatbot/agent.py",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "about": {"type": "string"},
+                    "question": {"type": "string"},
+                    "options": {"type": "array", "items": {"type": "object"}},
+                },
+                "required": ["about", "question", "options"],
+                "additionalProperties": False,
+            },
+            required_key="ask",
+            shape=_ask_shape,
+            retryable=False,
+            fn=_ask_user,
+        ),
+    )
+}
+
+TOOLS: dict[str, ToolSpec] = dict(_SPECS)
+REQUIRED = {name: spec.required_key for name, spec in _SPECS.items() if spec.required_key}
+SHAPE = {spec.required_key: spec.shape for spec in _SPECS.values() if spec.required_key and spec.shape}
+LABEL = {name: spec.label for name, spec in _SPECS.items()}
+
+
+def tool_spec(name: str) -> ToolSpec | None:
+    """등록된 도구 명세. 테스트에서 TOOLS[name]을 함수로 패치한 경우에도 원래 명세를 돌려준다."""
+    entry = TOOLS.get(name)
+    if isinstance(entry, ToolSpec):
+        return entry
+    return _SPECS.get(name)
+
+
+def run_tool(name: str, args: Any, prev: dict | None = None) -> dict:
+    """도구 하나를 명세로 입력 검사한 뒤 실행한다. 입력이 틀리면 도구를 부르지 않고 invalid_args 오류."""
+    entry = TOOLS.get(name)
+    if entry is None:
+        return {"status": "error", "kind": "invalid_args", "error": f"알 수 없는 도구: {name}"}
+    spec = tool_spec(name)
+    if spec is not None and (err := validate_args(spec, args)):
+        return {"status": "error", "kind": "invalid_args", "error": f"{name} 입력 오류: {err}"}
+    try:
+        out = entry(args, prev if prev is not None else {})
+    except Exception as e:
+        return {"status": "error", "error": f"{type(e).__name__}: {e}"}
+    if not isinstance(out, dict) or out.get("status") not in TOOL_STATUSES:
+        return {"status": "error", "error": f"{name} 결과 상태는 {' / '.join(TOOL_STATUSES)} 중 하나여야 합니다."}
+    return out
 
 # ---------------------------------------------------------------------------
 # 그래프
@@ -230,10 +468,7 @@ def execute(s: State) -> State:
             results[i] = {"status": "skipped", "reason": "NO_CANDIDATES"}
             continue
         prev = {st["tool"]: r for st, r in zip(s["steps"][:i], results[:i])}
-        try:
-            out = TOOLS[step["tool"]](step["args"], prev)
-        except Exception as e:
-            out = {"status": "error", "error": f"{type(e).__name__}: {e}"}
+        out = run_tool(step["tool"], step["args"], prev)
         results[i] = out
         if out.get("status") != "ok":
             break                                               # 뒤 단계는 이 결과가 필요하다
@@ -242,14 +477,21 @@ def execute(s: State) -> State:
 
 def check(step: dict, out: dict | None) -> str | None:
     """단계 하나 → 문제 종류 (없으면 None)"""
-    if out is None:
+    if not isinstance(out, dict):
         return "missing"
-    if out.get("status") == "skipped":
+    status = out.get("status")
+    if status not in TOOL_STATUSES:
+        return "missing"
+    if status == "skipped":
         return None
-    if out.get("status") != "ok":
-        return "error"
-    key = REQUIRED[step["tool"]]
-    if key not in out or not SHAPE[key](out[key]):
+    if status == "error":
+        return "invalid_args" if out.get("kind") == "invalid_args" else "error"
+    if status == "ask":
+        return "ask" if _ask_shape(out.get("ask")) else "missing"
+    spec = tool_spec(step["tool"])
+    key = spec.required_key if spec else REQUIRED.get(step["tool"])
+    shape = spec.shape if spec else SHAPE.get(key)
+    if key and (key not in out or (shape and not shape(out[key]))):
         return "missing"
     if step["tool"] == "search_people" and out.get("applied") != step["args"]:
         return "mismatch"
@@ -264,7 +506,8 @@ def verify(s: State) -> State:
 
 
 def after_verify(s: State) -> str:
-    if not s["problem"]:
+    p = s["problem"]
+    if not p or p["kind"] in ("invalid_args", "ask"):
         return "answer"
     return "repair" if s["repairs"] < MAX_REPAIR else "answer"
 
@@ -282,7 +525,11 @@ def answer(s: State) -> State:
     done = {st["tool"]: out for st, out in zip(s["steps"], s["results"]) if out and out.get("status") == "ok"}
     found = (done.get("search_people") or {}).get("candidates")
     if p:
-        message = f"{LABEL[p['tool']]} 단계를 {s['repairs']}번 다시 실행했지만 완료하지 못했어요. 완료된 결과만 보여 드려요."
+        label = LABEL.get(p["tool"], p["tool"])
+        if s["repairs"]:
+            message = f"{label} 단계를 {s['repairs']}번 다시 실행했지만 완료하지 못했어요. 완료된 결과만 보여 드려요."
+        else:
+            message = f"{label} 단계를 완료하지 못했어요. 완료된 결과만 보여 드려요."
     elif found == []:
         conds = [x.get("name") or x["text"] for x in s["query"].get("resolved") or [] if x.get("status") in ("linked", "name")]
         message = "조건에 맞는 사람이 없어요." + (f" 조건: {', '.join(conds)}" if conds else "")
@@ -315,3 +562,101 @@ GRAPH = build()
 def run(req: dict) -> dict:
     """챗봇 요청 → 응답 (query 해석은 끝까지 실행, 되묻기·안내는 그대로)"""
     return GRAPH.invoke({"req": req})["response"]
+
+
+# ---------------------------------------------------------------------------
+# README 도구 표 자동 생성 · 단독 실행 CLI
+# ---------------------------------------------------------------------------
+
+def render_tools_table() -> str:
+    """도구 명세 등록부(_SPECS)에서 README 도구 표를 생성한다."""
+    lines = ["| 도구 | 파일 | 입력 (`*` 필수) | 필수 결과 | 재실행 | 설명 |", "|---|---|---|---|---|---|"]
+    for spec in _SPECS.values():
+        props = spec.input_schema.get("properties") or {}
+        req = set(spec.input_schema.get("required") or ())
+        inputs = ", ".join(f"`{k}`*" if k in req else f"`{k}`" for k in props) or "-"
+        required_key = f"`{spec.required_key}`" if spec.required_key else "-"
+        retry = "O" if spec.retryable else "X"
+        lines.append(f"| {spec.label} `{spec.name}` | `{spec.module}` | {inputs} | {required_key} | {retry} | {spec.description} |")
+    return "\n".join(lines)
+
+
+def _replace_readme_table(content: str) -> str:
+    if README_START not in content or README_END not in content:
+        raise ValueError(f"README 에 {README_START} / {README_END} 표시가 없습니다.")
+    head, rest = content.split(README_START, 1)
+    _, tail = rest.split(README_END, 1)
+    return f"{head}{README_START}\n{render_tools_table()}\n{README_END}{tail}"
+
+
+def sync_readme(path: Path | str = ROOT / "README.md") -> bool:
+    """README 의 도구 표를 등록부 명세로 갱신한다. 내용이 바뀌었으면 True."""
+    target = Path(path)
+    before = target.read_text(encoding="utf-8")
+    after = _replace_readme_table(before)
+    if after == before:
+        return False
+    target.write_text(after, encoding="utf-8")
+    return True
+
+
+def check_readme(path: Path | str = ROOT / "README.md") -> bool:
+    """README 도구 표가 등록부 명세와 일치하면 True."""
+    target = Path(path)
+    content = target.read_text(encoding="utf-8")
+    return _replace_readme_table(content) == content
+
+
+def _load_json(path: str | None, default: Any) -> Any:
+    if not path:
+        return default
+    with open(path, encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """도구 단독 실행(--args, --prev), 명세 목록(--list), README 도구 표 갱신(--sync-readme)."""
+    import argparse
+
+    ap = argparse.ArgumentParser(description="챗봇 에이전트 도구 단독 실행 및 README 표 생성")
+    ap.add_argument("tool", nargs="?", help="실행할 도구 이름 (예: search_people, aggregate_capabilities)")
+    ap.add_argument("--args", dest="args_path", help="도구 입력 JSON 파일 경로")
+    ap.add_argument("--prev", dest="prev_path", help="앞 단계 결과(prev) JSON 파일 경로")
+    ap.add_argument("--list", action="store_true", help="등록된 도구 명세 목록(JSON) 출력")
+    ap.add_argument("--sync-readme", action="store_true", help="명세 등록부로 README.md 도구 표 갱신")
+    ap.add_argument("--check-readme", action="store_true", help="README.md 도구 표가 최신인지 검사")
+    ap.add_argument("--readme", default=str(ROOT / "README.md"), help="대상 README 경로")
+    ns = ap.parse_args(argv)
+
+    if ns.list:
+        print(json.dumps([spec.to_dict() for spec in _SPECS.values()], ensure_ascii=False, indent=2))
+        return 0
+    if ns.sync_readme:
+        changed = sync_readme(ns.readme)
+        print("README 도구 표 갱신 완료" if changed else "README 도구 표가 이미 최신입니다.")
+        return 0
+    if ns.check_readme:
+        ok = check_readme(ns.readme)
+        if not ok:
+            print("README 도구 표가 명세와 다릅니다. --sync-readme 로 갱신하세요.")
+        return 0 if ok else 1
+    if not ns.tool:
+        ap.error("실행할 도구 이름 또는 --list / --sync-readme / --check-readme 를 지정하세요.")
+    try:
+        args_data = _load_json(ns.args_path, {})
+        prev_data = _load_json(ns.prev_path, {})
+    except (OSError, ValueError) as e:
+        out = {"status": "error", "kind": "invalid_args", "error": f"JSON 파일을 읽지 못했습니다: {e}"}
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 1
+    if not isinstance(prev_data, dict):
+        out = {"status": "error", "kind": "invalid_args", "error": "--prev JSON 은 객체({도구 이름: 결과})여야 합니다."}
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 1
+    out = run_tool(ns.tool, args_data, prev_data)
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0 if out.get("status") != "error" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
