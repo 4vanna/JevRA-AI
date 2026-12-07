@@ -311,6 +311,8 @@ class FakeBe:
             if url.split("?")[0].endswith(prefix):
                 if isinstance(out, Exception):
                     raise out
+                if callable(out):                                 # 요청 본문으로 응답을 만듦 (검색: 받은 조건을 applied 로)
+                    out = out(self.calls[-1]["body"])
                 return _FakeResponse(json.dumps(out).encode("utf-8"))
         raise _http_error(404)
 
@@ -343,12 +345,16 @@ class BackendRealApiTest(unittest.TestCase):
 
     def test_search_tool_does_not_refilter_and_reports_unapplied(self):
         """BE 가 거른 결과를 그대로 (AI 기준으로 다시 거르지 않음), 못 거른 조건은 notes 로"""
-        self.be({"/employees/search": {"items": [BE_DETAIL], "applied": {}, "unapplied": [{"field": "certificationIds", "reason": "UNSUPPORTED"}]}})
-        args = {"filters": {"skillIds": ["S999"]}, "target": {}}                                   # AI 기준이면 0명이지만 BE 결과 그대로
+        applied = {"filters": {"skillIds": ["S999"]}, "target": {}}                                # BE 는 못 거른 칸만 빼고 돌려줌
+        self.be({"/employees/search": {"items": [BE_DETAIL], "applied": applied,
+                                       "unapplied": [{"field": "jobIds", "reason": "UNSUPPORTED"}]}})
+        args = {"filters": {"skillIds": ["S999"], "jobIds": ["J01"]}, "target": {}}               # AI 기준이면 0명이지만 BE 결과 그대로
         out = search.run(args, {})
-        self.assertEqual((out["status"], [x["employeeId"] for x in out["candidates"]], out["applied"]), ("ok", ["V001"], args))
-        self.assertIn("certificationIds", out["notes"][-1])
-        self.assertIsNone(agent.check({"tool": "search_people", "args": args}, out))
+        self.assertEqual((out["status"], [x["employeeId"] for x in out["candidates"]], out["applied"]), ("ok", ["V001"], applied))
+        self.assertIn("jobIds", out["notes"][-1])
+        self.assertIsNone(agent.check({"tool": "search_people", "args": args}, out))              # 못 거른 칸만 빠짐 → 정상
+        out["applied"] = {"filters": {}, "target": {}}                                             # 말없이 빠진 조건 → 불일치
+        self.assertEqual(agent.check({"tool": "search_people", "args": args}, out), "mismatch")
 
     def test_search_tool_asks_on_same_name_from_be(self):
         two = [BE_DETAIL, {**BE_DETAIL, "employeeId": "V077"}]
@@ -395,7 +401,7 @@ class BackendRealApiTest(unittest.TestCase):
         sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
         import main
         from fastapi.testclient import TestClient
-        fake = self.be({"/employees/search": {"items": [BE_DETAIL], "applied": {}, "unapplied": []},
+        fake = self.be({"/employees/search": lambda body: {"items": [BE_DETAIL], "applied": body, "unapplied": []},
                         "/employees/V001": BE_DETAIL, "/employees/holders": {"items": [{"employeeId": "V002", "level": 2}]}})
         q = {"type": "query", "intent": "growth_check", "filters": {"skillIds": ["S001"]}, "target": {"employeeName": "V001"},
              "resolved": [], "expand": []}

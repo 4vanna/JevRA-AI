@@ -40,7 +40,7 @@
     상태는 ok · error · ask · skipped 4개로 고정. error 에는 원인 kind 를 붙인다 (없으면 bug 로 봄).
     명세와 다른 입력은 도구를 부르지 않고 invalid_args 오류 (재실행 안 함).
     prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다. 데이터는 backend.py 로 직접 가져와도 된다 (compare_people).
-    search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
+    search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 에서 unapplied 칸만 뺀 것과 다르면 mismatch).
     등록 도구 6개: search_people (search.py), evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),
                   aggregate_capabilities (aggregate.py), compare_people (compare.py), ask_user (agent.py, 처리는 #137)
 
@@ -557,9 +557,18 @@ def check(step: dict, out: dict | None) -> str | None:
     shape = spec.shape if spec else SHAPE.get(key)
     if key and (key not in out or (shape and not shape(out[key]))):
         return "missing"
-    if step["tool"] == "search_people" and out.get("applied") != step["args"]:
+    if step["tool"] == "search_people" and out.get("applied") != _expected(step["args"], out):
         return "mismatch"
     return None
+
+
+def _expected(args: dict, out: dict) -> dict:
+    """검색이 돌려줘야 할 applied = 요청 조건에서 백엔드가 못 거른 칸(unapplied)만 뺀 것. 그 밖의 차이는 mismatch
+    (못 거른 조건 안내·판정은 #138)"""
+    skip = {u.get("field") for u in out.get("unapplied") or [] if isinstance(u, dict)}
+    if not skip:
+        return args
+    return {**args, "filters": {k: v for k, v in (args.get("filters") or {}).items() if k not in skip}}
 
 
 def cause(kind: str, out: dict | None) -> str:

@@ -254,8 +254,8 @@ def run(args: dict, prev: dict) -> dict:
     if data.get("filtered"):                                   # 실제 백엔드가 거른 결과: 다시 거르지 않음
         notes = list(data.get("notes") or []) + [f"{u.get('field')} 조건은 반영하지 못했습니다 ({u.get('reason')})."
                                                  for u in data.get("unapplied") or [] if isinstance(u, dict)]
-        # ponytail: applied 는 아직 args 그대로 (BE applied·unapplied 로 조건 반영을 판정하는 건 #138)
-        return {**_result(args, args.get("target") or {}, data.get("candidates") or [], notes),
+        out = _result(args, args.get("target") or {}, data.get("candidates") or [], notes)
+        return {**out, "applied": data["applied"] if isinstance(data.get("applied"), dict) else out["applied"],   # BE 가 실제로 거른 조건
                 "unapplied": data.get("unapplied") or []}
     return search(args, data.get("candidates"), projects=data.get("projects") or [],
                   team_employee_ids=data.get("teamEmployeeIds"), asked_at=data.get("askedAt"))
