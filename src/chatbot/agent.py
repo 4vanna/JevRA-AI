@@ -29,7 +29,7 @@
                                        rows 는 순위 순 (rank 1부터, 순위 없으면 None). recommended 최대 TOP명.
                                        scores = Jev 적합 확률, 판정 실패는 None (0 아님). 산점도는 axes 가 2개일 때만
     get_career_evidence   evidence    [{"employeeId", "markdown", "nodes": [{"type", "id", "name", "source"}]}]
-                                       type = skill·role·domain·client·project (펼칠 것), source = graph | md
+                                       type = skill·role·domain·client·project (펼칠 것), source = graph (그래프에 없는 경력은 markdown 원문)
     aggregate_capabilities bars       [{"dimension", "total", "rows": [{"id", "name", "count"}]}]   같은 사람은 한 번만 셈
     compare_people        table       {"metrics": [{"key", "label"}], "people": [{"employeeId", "values": {지표 key: 값}}],
                                        "average": {지표 key: 값}}
