@@ -15,7 +15,7 @@ sys.path.insert(0, ROOT)
 import main  # noqa: E402
 import copy  # noqa: E402
 
-from main import agent, alias, judge, pipeline, standards  # noqa: E402
+from main import agent, alias, backend, judge, pipeline, standards  # noqa: E402
 from preprocess import _standard  # noqa: E402
 import preprocess  # noqa: E402
 
@@ -124,14 +124,14 @@ class StandardsTest(unittest.TestCase):
         hr = lambda: client.post("/api/v1/normalize/hr-decisions", json={"decisions": [{"mention": mention, "decision": "C99"}]}).json()
         self.assertEqual(hr()["skipped"][0]["reason"], "UNKNOWN_ID")                     # 등록 전: AI 목록에 없음
 
-        with mock.patch.object(standards, "fetch", return_value={"version": "v2", "standard": new}):
+        with mock.patch.object(backend, "standards", return_value={"version": "v2", "standard": new}):
             r = client.post("/api/v1/standards/refresh")
         self.assertEqual((r.status_code, r.json()["version"], r.json()["counts"]["client"]), (200, "v2", 81))
         self.assertEqual(client.get("/api/v1/health").json()["standardVersion"], "v2")
         self.assertEqual(hr()["saved"], 1)                                                  # 갱신 뒤: 새 ID 저장
 
         broken = {k: v for k, v in new.items() if k != "skill"}
-        with mock.patch.object(standards, "fetch", return_value={"version": "v3", "standard": broken}):
+        with mock.patch.object(backend, "standards", return_value={"version": "v3", "standard": broken}):
             r = client.post("/api/v1/standards/refresh")
         self.assertEqual((r.status_code, r.json()["error"]["code"]), (422, "STANDARDS_INVALID"))
         self.assertEqual(standards.VERSION, "v2")                                            # 틀린 목록이면 그대로
@@ -146,7 +146,7 @@ class StandardsTest(unittest.TestCase):
             x["contract_start_month"], x["contract_end_month"] = x.pop("start_date"), x.pop("end_date")
         erd["skill"][0]["korean_names"] = ["자바"]                                 # S001 Java
         erd["entity_alias"] = [{"entity_type": "ROLE", "alias_text": "인프라SA", "standard_id": "R05", "is_active": True}]
-        with mock.patch.object(standards, "fetch", return_value={"version": "erd1", "standard": erd}):
+        with mock.patch.object(backend, "standards", return_value={"version": "erd1", "standard": erd}):
             r = client.post("/api/v1/standards/refresh")
         self.assertEqual((r.status_code, r.json()["counts"]["member_skill"], r.json()["counts"]["entity_alias"]), (200, len(erd["member_skill_catalog"]), 1))
         std = preprocess._standard()
@@ -159,7 +159,7 @@ class StandardsTest(unittest.TestCase):
 
         erd["entity_alias"][0]["is_active"] = False
         alias.save_hr({**role, "raw": "인프라SA", "mention_id": "F:1:role:0"}, "R17")    # AI에만 있는 HR 별칭
-        with mock.patch.object(standards, "fetch", return_value={"version": "erd2", "standard": erd}):
+        with mock.patch.object(backend, "standards", return_value={"version": "erd2", "standard": erd}):
             client.post("/api/v1/standards/refresh")
         self.assertIsNone(alias.lookup(role))                                            # BE에서 비활성화 → AI 별칭도 안 씀
 
@@ -173,6 +173,11 @@ class StandardsTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"BE_STANDARDS_URL": ""}):
             r = client.post("/api/v1/standards/refresh")
         self.assertEqual((r.status_code, r.json()["error"]["code"]), (503, "STANDARDS_NOT_CONFIGURED"))
+
+    def test_fetch_failed(self):
+        with mock.patch.object(backend, "standards", side_effect=backend.BackendError("network", "타임아웃")):
+            r = client.post("/api/v1/standards/refresh")
+        self.assertEqual((r.status_code, r.json()["error"]["code"]), (502, "STANDARDS_FETCH_FAILED"))
 
 
 if __name__ == "__main__":

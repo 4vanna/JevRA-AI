@@ -1,10 +1,10 @@
-"""표준 목록 갱신: BE DB가 원본, AI는 가져와서 쓴다 (BE 요청 5, 2026-11-26)
+"""표준 목록 갱신: BE DB가 원본, AI는 backend.standards()로 가져와 적용한다 (BE 요청 5, 2026-11-26)
 
     BE_STANDARDS_URL     BE의 표준 목록 내보내기 주소. GET → {"version": "...", "standard": {"client": [...], "project": [...], ...}}
                          standard는 config/standard.yml과 같은 모양 (같은 표·칸 이름, 전체 목록)
     BE_STANDARDS_TOKEN   (있으면) Authorization: Bearer <값>
 
-서버가 시작할 때 한 번, BE가 POST /api/v1/standards/refresh로 알릴 때마다 가져온다.
+서버가 시작할 때 한 번, BE가 POST /api/v1/standards/refresh로 알릴 때마다 가져온다 (호출은 src/chatbot/backend.py).
 주소가 없거나 가져오기에 실패하면 지금 쓰는 목록을 그대로 둔다 (처음에는 저장소 config/standard.yml).
 받은 목록은 out/standard/standard.json에 쓰고 STANDARD_PATH를 그 파일로 바꾼 뒤, 표준 목록에서 만든 캐시를 모두 비운다.
 """
@@ -14,7 +14,6 @@ import functools
 import json
 import os
 import sys
-import urllib.request
 
 import preprocess
 
@@ -23,27 +22,13 @@ RUNTIME_PATH = os.path.join(ROOT, "out", "standard", "standard.json")
 VERSION = "repo"            # 지금 쓰는 표준 목록 버전 (BE가 준 version, 저장소 파일이면 "repo")
 # 표준 목록에서 만든 캐시가 있는 모듈 (이름으로 찾아 불러온 것만 비운다)
 CACHED = ("preprocess", "candidates", "judge", "alias", "decide", "query")
-TIMEOUT_S = 30
 
 
 class StandardsError(RuntimeError):
-    """가져오기 실패(code=FETCH_FAILED) 또는 모양이 틀림(code=INVALID). 지금 쓰는 목록은 그대로"""
+    """표준 목록 모양이 틀림(code=INVALID). 지금 쓰는 목록은 그대로"""
     def __init__(self, code: str, message: str):
         super().__init__(message)
         self.code = code
-
-
-def fetch(url: str | None = None) -> dict:
-    url = url or os.environ.get("BE_STANDARDS_URL")
-    if not url:
-        raise StandardsError("NOT_CONFIGURED", "BE_STANDARDS_URL 없음")
-    token = os.environ.get("BE_STANDARDS_TOKEN")
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"} if token else {})
-    try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
-            return json.loads(r.read())
-    except (OSError, ValueError) as e:            # 연결 실패·HTTP 오류·JSON 아님
-        raise StandardsError("FETCH_FAILED", f"표준 목록을 가져오지 못함: {e}") from e
 
 
 ERD_TABLES = {"certification_master": "certification", "member_skill_catalog": "member_skill"}   # BE ERD 표 이름 → AI 표 이름

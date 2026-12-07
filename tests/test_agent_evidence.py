@@ -39,12 +39,14 @@ class EvidenceTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
+        env = patch.dict(os.environ, {"JEVRA_PROFILES_PATH": self.temp.name})
+        env.start()
+        self.addCleanup(env.stop)
         self.path = Path(self.temp.name) / "V001.md"
         self.path.write_text(MD, encoding="utf-8")
 
     def collect(self, expand=None, prev=None):
-        return evidence.collect({"expand": expand or []}, previous() if prev is None else prev,
-                                profiles_dir=self.temp.name, standard=STANDARD)
+        return evidence.collect({"expand": expand or []}, previous() if prev is None else prev, standard=STANDARD)
 
     def test_full_markdown_and_only_recommended(self):
         self.path.write_text(MD + "\n원문 그대로\n" * 3000, encoding="utf-8")
@@ -116,7 +118,7 @@ class EvidenceTest(unittest.TestCase):
         prev = previous()
         before = copy.deepcopy(prev)
         standard = {**STANDARD, "skill": STANDARD["skill"] + [{"id": "S9", "skill": "Kafka"}]}
-        result = evidence.collect({"expand": ["skill"]}, prev, profiles_dir=self.temp.name, standard=standard)
+        result = evidence.collect({"expand": ["skill"]}, prev, standard=standard)
         kafka = next(n for n in result["evidence"][0]["nodes"] if n["name"] == "Kafka")
         self.assertIsNone(kafka["standardId"])
         self.assertEqual(prev, before)

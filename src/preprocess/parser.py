@@ -100,10 +100,8 @@ def _parse_list_line(profile: ParsedProfile, subsection: str | None, line: str, 
             profile.awards[-1]["reasons"].append(re.sub(r"^\s+-\s*", "", line))
 
 
-def parse_profile(path: str, file_id: str | None = None) -> ParsedProfile:
-    file_id = file_id or os.path.splitext(os.path.basename(path))[0]
-    with open(path, encoding="utf-8") as f:
-        lines = f.read().split("\n")
+def parse_markdown(text: str, file_id: str) -> ParsedProfile:
+    lines = text.split("\n")
 
     profile = ParsedProfile(file_id=file_id, person_id=None)
     section = subsection = None
@@ -160,6 +158,12 @@ def parse_profile(path: str, file_id: str | None = None) -> ParsedProfile:
     if not profile.projects:
         profile.warnings.append(f"{file_id}: 프로젝트 수행이력 행이 없음")
     return profile
+
+
+def parse_profile(path: str, file_id: str | None = None) -> ParsedProfile:
+    file_id = file_id or os.path.splitext(os.path.basename(path))[0]
+    with open(path, encoding="utf-8") as f:
+        return parse_markdown(f.read(), file_id)
 
 
 # 폼 입력 ------------------------------------------------------------------

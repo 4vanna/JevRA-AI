@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(ROOT, "src", d) for d in ("chatbot", "normalize", "preprocess")] + [os.path.join(ROOT, "src")]
 import agent  # noqa: E402
 import alias  # noqa: E402
+import backend  # noqa: E402
 import judge  # noqa: E402
 import pipeline  # noqa: E402
 import standards  # noqa: E402
@@ -39,8 +40,8 @@ async def lifespan(app):
     """시작할 때 BE에서 표준 목록을 한 번 가져온다. 주소가 없거나 실패하면 저장소 config/standard.yml로 시작"""
     if os.environ.get("BE_STANDARDS_URL"):
         try:
-            log.info("표준 목록 %s", standards.apply(snake(standards.fetch()))["version"])
-        except standards.StandardsError as e:
+            log.info("표준 목록 %s", standards.apply(snake(backend.standards()))["version"])
+        except (backend.BackendError, standards.StandardsError) as e:
             log.error("표준 목록을 못 가져와 저장소 파일로 시작: %s", e)
     yield
 
@@ -97,7 +98,11 @@ def health_v1():
 def standards_refresh():
     """HR이 새 표준을 BE에 등록한 뒤 BE가 부른다. AI가 BE_STANDARDS_URL에서 전체 목록을 가져와 바꾼다 (본문 없음)."""
     try:
-        return standards.apply(snake(standards.fetch()))
+        return standards.apply(snake(backend.standards()))
+    except backend.BackendError as e:
+        code = "NOT_CONFIGURED" if e.code == "NOT_CONFIGURED" else "FETCH_FAILED"
+        status = 503 if code == "NOT_CONFIGURED" else 502
+        return error(status, "STANDARDS_" + code, str(e))
     except standards.StandardsError as e:
         status = {"NOT_CONFIGURED": 503, "FETCH_FAILED": 502}.get(e.code, 422)
         return error(status, "STANDARDS_" + e.code, str(e))
