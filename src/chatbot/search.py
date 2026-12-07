@@ -11,6 +11,9 @@
               availability = 그 기간에 겹치는 프로젝트가 없는 사람. 이력이 없거나 시작일 없는 프로젝트가 있으면 확인 불가로 제외 (notes)
     범위      scope my_team 은 teamEmployeeIds 로만 제한, 목록이 없으면 error (전사로 넓히지 않음)
     결과      {status: ok, candidates: 사번 순 전원 (0명도 ok), applied: args, notes}. 지원하지 않는·잘못된 조건은 빼지 않고 error
+    되묻기    {status: ask, ask: {about, question, options}} (#137, 에이전트가 clarify 로 되묻고 고른 보기로 이어서 실행)
+              동명이인: 이름(employeeName) 검색이 여러 명 → 보기 = 사람 (고르면 그 사람만, 검색을 다시 하지 않음. candidates 를 같이 담는다)
+              기준 프로젝트의 고객사·도메인을 못 찾음 → 보기 없이 기타(직접 입력)만
               데이터가 잘못된 사람은 그 사람만 빼고 notes 로 알린다 (사번 없음·중복은 error)
 """
 from __future__ import annotations
@@ -27,6 +30,7 @@ UNSUPPORTED = {"jobIds": "직무", "skillsetIds": "스킬셋"}      # 사람별 
 FILTERS = {*ID_FIELDS, *UNSUPPORTED, "memberSkillIds", "personSkills", "minCareerYears", "maxCareerYears", "careerScope",
            "availability", "period", "projectStatus", "sameProject", "anyOf"}
 OPEN_END = "9999-12"        # 종료일 없음 = 진행 중
+SAME_NAME_OPTIONS = 3       # 동명이인 되묻기 보기 수 (+ 기타)
 
 
 def _month(value) -> str:
@@ -170,7 +174,9 @@ def search(args, candidates, *, projects=(), team_employee_ids=None, asked_at=No
         if pid := target.get("similarToProjectId"):
             reference = next((r for r in [*projects, *(r for p in people for r in p["projects"])] if r.get("projectId") == pid), None)
             if reference is None or not (reference.get("clientIds") or reference.get("domainIds")):
-                raise ValueError("기준 프로젝트의 고객사·도메인을 확인할 수 없습니다.")
+                return {"status": "ask", "applied": copy.deepcopy(args),
+                        "ask": {"about": "project", "question": "기준 프로젝트의 고객사·도메인을 찾지 못했어요. 비교할 다른 프로젝트를 알려 주세요.",
+                                "options": []}}
         now = _month(asked_at or dt.date.today().isoformat())
         found, unknown = [], 0
         for person in people:
@@ -217,8 +223,13 @@ def search(args, candidates, *, projects=(), team_employee_ids=None, asked_at=No
             notes.append(f"투입 가능 여부를 확인할 수 없는 {unknown}명을 제외했습니다.")
         if bad:
             notes.append(f"상세 데이터 형식이 잘못된 {bad}명을 제외했습니다.")
-        return {"status": "ok", "candidates": sorted(found, key=lambda p: p["employeeId"]),
-                "applied": copy.deepcopy(args), "notes": notes}
+        found = sorted(found, key=lambda p: p["employeeId"])
+        if (name := target.get("employeeName")) and len(found) > 1:
+            return {"status": "ask", "candidates": found, "applied": copy.deepcopy(args), "notes": notes,
+                    "ask": {"about": "person", "question": f"「{name}」 이름의 구성원이 {len(found)}명이에요. 어느 분인가요?",
+                            "options": [{"label": f"{p.get('name') or p['employeeId']} ({p['employeeId']})", "employeeId": p["employeeId"]}
+                                        for p in found[:SAME_NAME_OPTIONS]]}}
+        return {"status": "ok", "candidates": found, "applied": copy.deepcopy(args), "notes": notes}
     except ValueError as e:
         return {"status": "error", "kind": "request", "error": str(e)}
 
