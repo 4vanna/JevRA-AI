@@ -4,8 +4,8 @@
           prev["search_people"] = {"candidates": [대상 1명], "peers": [비교 집단]}   peers 는 백엔드가 보냄 (#123 댓글의 형식)
               사람 = {"employeeId", "careerYears", "memberSkills": {MS ID: 숙련도 0~3}, "skillsets": {SS ID: {"level": 1~5, "years"}}}
     출력  {"status": "ok", "table": {...}, "points": [...], "basis": {...}}
-          비교 기준을 못 정하면 {"status": "error", "error", "ask": {"about": "basis", "question", "options"}}
-              ponytail: 에이전트에 도구 되묻기가 아직 없어 error (재실행 뒤 실패 안내). 되묻기가 생기면 ask 를 그대로 쓴다
+          비교 기준을 못 정하면 {"status": "error", "kind": "ask", "error", "ask": {"about": "basis", "question", "options"}}
+              에이전트는 재실행하지 않고 멈춘다 (이어서 실행은 #137). 비교할 사람·peers 가 없으면 kind missing (재실행 안 함)
 
     비교 기준 (위에서 먼저 맞는 것)
         1. 질문의 기술 → 보유기술(focus.memberSkillIds) 중 누군가 가진 첫 번째
@@ -55,7 +55,7 @@ def _no_basis(me: dict) -> dict:
     from agent import names
     n, held = names(), me.get("memberSkills") or {}
     skills = dict.fromkeys(to_skill[m] for m in sorted(held, key=lambda m: -held[m]) if m in to_skill)
-    return {"status": "error", "error": "비교 기준 없음: 질문에 기술·스킬셋이 없고 대상에게 스킬셋도 없음",
+    return {"status": "error", "kind": "ask", "error": "비교 기준 없음: 질문에 기술·스킬셋이 없고 대상에게 스킬셋도 없음",
             "ask": {"about": "basis", "question": QUESTION,
                     "options": [{"label": n.get(s, s), "field": "skillIds", "standardId": s} for s in list(skills)[:OPTIONS]]}}
 
@@ -64,9 +64,9 @@ def run(args: dict, prev: dict) -> dict:
     found = prev.get("search_people") or {}
     people, peers = found.get("candidates") or [], found.get("peers")
     if not people:
-        return {"status": "error", "error": "비교할 사람 없음"}
+        return {"status": "error", "kind": "missing", "error": "비교할 사람 없음"}
     if peers is None:
-        return {"status": "error", "error": "비교 집단(peers) 없음: 서버 검색 결과에 peers 가 필요"}
+        return {"status": "error", "kind": "missing", "error": "비교 집단(peers) 없음: 서버 검색 결과에 peers 가 필요"}
     me = people[0]                        # ponytail: 이름 검색이 여러 명이면 첫 사람. 동명이인 되묻기는 search_people 쪽
     peers = [p for p in peers if p.get("employeeId") != me.get("employeeId")]
     b = _basis(me, peers, args.get("focus") or {})

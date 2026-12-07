@@ -75,14 +75,16 @@ python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만�
 
 ```text
 interpret ─(되묻기·안내)→ 끝
-    └→ plan → execute → verify ─(정상)→ answer
+    └→ plan → execute → verify ─(정상·다시 해도 같은 문제)→ answer
                  ↑          │
-                 └─ repair ←┘ (실행 오류·결과 누락·조건 불일치, 최대 2회)
+                 └─ repair ←┘ (통신 실패만, 최대 2회)
 ```
 
 - interpret: 질문 해석 (`query.py`). 목적·조건 → 표준 ID 연결, 못 찾으면 되묻기
 - plan: 목적 → 분기 ①~④ → 도구 실행 순서 (처음에 한 번)
 - verify: 도구 결과를 코드로 검사. 검색 0명은 정상 결과 (조건을 풀어 다시 검색하지 않음)
+- repair: 오류 원인(`kind`)별로 처리. 통신 실패(`network`)만 그 단계를 다시 실행하고, 입력 오류·미지원 조건(`request`·`invalid_args`)·데이터 없음(`missing`)·코드 버그(`bug`)는 다시 하지 않고 바로 안내 (`INVALID_INPUT`·`NOT_FOUND`·`TEMPORARY_ERROR` + 완료된 단계 결과). 사용자가 골라야 하면(`ask`) 되묻기
+- Jev 일부 실패는 평가 도구 안에서 실패한 사람만 한 번 더 묻고, 그래도 실패하면 그 사람 점수를 None으로 두고 계속
 
 | 분기 | 도구 순서 |
 |---|---|
