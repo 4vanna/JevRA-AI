@@ -244,7 +244,8 @@ class ToolsWithMockedBackendTest(unittest.TestCase):
             out = evidence.run({"expand": ["skill"]}, prev)
         self.assertEqual(out["status"], "ok")
         self.assertEqual(out["evidence"][0]["profileStatus"], "available")
-        self.assertTrue(any(n["name"] == "Kafka" and n["source"] == "md" for n in out["evidence"][0]["nodes"]))
+        self.assertEqual(out["evidence"][0]["markdown"], SAMPLE_MD)                       # 그래프에 없는 경력은 원문으로
+        self.assertTrue(all(n["source"] == "graph" for n in out["evidence"][0]["nodes"]))
         mocked.assert_called_once_with("V014")
 
         with patch.object(backend, "profile_md", side_effect=backend.BackendError("missing", "없음")):
