@@ -1,7 +1,8 @@
 # JevRA AI
 
-프로필 정규화(파싱 → 전처리 → 표준 ID 판정)와 챗봇(질의 해석 → 후보 랭킹)을 맡는 AI API 서버 저장소입니다.
-판정·해석·랭킹은 Jev(TypeSafe AI)와 규칙이 하고, LLM은 챗봇이 되묻는 문장에만 씁니다.
+프로필 정규화(파싱 → 전처리 → 표준 ID 판정)와 챗봇(질문 해석 → 도구 실행 → 답변)을 맡는 AI API 서버 저장소입니다.
+- 정규화 판정과 챗봇 항목별 평가는 Jev(TypeSafe AI)와 규칙이 합니다.
+- 챗봇 질문 해석·표준 ID 고르기·되묻는 문장은 LLM이 씁니다.
 
 ## 실행 환경
 
@@ -62,22 +63,61 @@ python -m unittest discover tests       # 단위 테스트 (네트워크 없이)
 python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
 ```
 
-- `data/test/`(시험용 프로필·정답지)는 최종 평가 1회용입니다. 개발 중에는 돌리지 않습니다. 생성 방법은 `generator/생성기준.md` 「시험용 데이터」.
+- `data/test/`(시험용 프로필·정답지)는 최종 평가 1회용입니다. 개발 중에는 돌리지 않습니다. (데이터 생성기 `generator/`는 2026-12-04에 삭제, 만든 데이터만 남김)
 - 응답은 `out/cache/judge/`에 저장되어, 같은 질문은 다시 호출하지 않습니다 (다시 돌리면 비용 0).
 - Jev 호출이 실패하면 `config/models.yml`의 `fallback`(Gemini Decision)으로 교체 호출하고, 그래도 실패하면 HR 검토로 넘깁니다.
 - 판정 순서: HR 별칭 → 호출 전 규칙 → 모델 별칭 → Jev. 별칭은 `out/alias/aliases.jsonl`에 쌓입니다 (모델 판정은 그 모델의 자동 확정 기준값 `thresholds.auto` 이상만). `eval/judge.py`는 외운 답을 막으려고 기본으로 별칭을 끄며, `--alias`로 켭니다.
 - Gemini 무료 등급 키는 보낸 내용이 Google 학습에 쓰이므로 가상 프로필에만 씁니다. 실제 구성원 프로필은 유료 등급 키로만 보냅니다.
+
+## 챗봇 흐름
+
+`POST /api/v1/chat`은 에이전트(`src/chatbot/agent.py`, LangGraph)가 처리합니다 (플로우차트 v7).
+
+```text
+interpret ─(되묻기·안내)→ 끝
+    └→ plan → execute → verify ─(정상·다시 해도 같은 문제)→ answer
+                 ↑          │
+                 └─ repair ←┘ (통신 실패만, 최대 2회)
+```
+
+- interpret: 질문 해석 (`query.py`). 목적·조건 → 표준 ID 연결, 못 찾으면 되묻기
+- plan: 목적 → 분기 ①~④ → 도구 실행 순서 (처음에 한 번)
+- verify: 도구 결과를 코드로 검사. 검색 0명은 정상 결과 (조건을 풀어 다시 검색하지 않음)
+- repair: 오류 원인(`kind`)별로 처리. 통신 실패(`network`)만 그 단계를 다시 실행하고, 입력 오류·미지원 조건(`request`·`invalid_args`)·데이터 없음(`missing`)·코드 버그(`bug`)는 다시 하지 않고 바로 안내 (`INVALID_INPUT`·`NOT_FOUND`·`TEMPORARY_ERROR` + 완료된 단계 결과). 사용자가 골라야 하면(`ask`) 되묻기
+- Jev 일부 실패는 평가 도구 안에서 실패한 사람만 한 번 더 묻고, 그래도 실패하면 그 사람 점수를 None으로 두고 계속
+
+| 분기 | 도구 순서 |
+|---|---|
+| ① 사람 찾기 · ② 비슷한 경험 | search_people → evaluate_candidates → get_career_evidence |
+| ③ 점검·분포 | search_people → aggregate_capabilities |
+| ④ 성장 확인 | search_people → compare_people |
+
+<!-- TOOLS_TABLE:START -->
+| 도구 | 파일 | 입력 (`*` 필수) | 필수 결과 | 재실행 | 설명 |
+|---|---|---|---|---|---|
+| 사람 찾기 `search_people` | `src/chatbot/search.py` | `filters`, `target`, `askedAt` | `candidates` | O | 질문 조건으로 사람별 상세를 거름, 0명도 정상. 데이터는 `backend.search()` |
+| 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | `query`*, `askedAt` | `ranked` | O | 조건별 Jev Noul 적합 확률 → 축 2개 → 추천 최대 10명 |
+| 경력 근거 `get_career_evidence` | `src/chatbot/evidence.py` | `expand` | `evidence` | O | 추천 인원의 원문 경력 MD 전체 + 그래프에 있는 펼칠 것 노드 (그래프에 없는 경력은 원문 MD로, `backend.profile_md()`) |
+| 분포 집계 `aggregate_capabilities` | `src/chatbot/aggregate.py` | `dimensions`*, `askedAt` | `bars` | X | 검색된 사람의 기술·역할·도메인·고객사·프로젝트·직무별 인원 (화면은 트리맵) |
+| 비교 `compare_people` | `src/chatbot/compare.py` | `focus` | `table` | O | 한 명 vs 비교 집단 평균 (비교표·평균 대비 산점도) |
+| 되묻기 `ask_user` | `src/chatbot/agent.py` | `about`*, `question`*, `options`* | `ask` | X | 사용자에게 선택지(보기)를 제시해 되묻기 요청 (이어서 실행은 #137) |
+<!-- TOOLS_TABLE:END -->
+
+- 도구는 `run(args, prev)`로 만들고 `agent.py`의 `TOOLS` 명세 등록부에 등록합니다. 도구 표는 `python src/chatbot/agent.py --sync-readme`로 자동 생성하며, 결과 모양은 `agent.py` 맨 위 "결과 모양", 예시는 `tests/test_agent.py`의 `EXAMPLE`
+- 도구 단독 실행: `python src/chatbot/agent.py <도구이름> --args args.json --prev prev.json` (목록은 `--list`)
+- 찾는 범위(내 팀·전사)는 서버가 로그인 권한으로 정합니다
 
 ## 챗봇 평가
 
 ```bash
 python eval/compare.py                  # 질의 해석: 개발용·개발용2·검증용 요약 (검증용은 합계만)
 python eval/questions.py --set dev2     # 질의 해석 한 세트 자세히
-python eval/rank.py --set dev           # 후보 랭킹: 가상 프로필 가짜 DB, 규칙 정답 등급 대조
-python eval/rank.py --set dev --good-only   # 조건을 모두 충족한 사람끼리의 순서
+python eval/evaluate_tool.py noise      # 항목별 평가: Noul 노이즈 (같은 사람·조건 3회, 캐시 끔, 약 $0.01)
+python eval/evaluate_tool.py limit      # 항목별 평가: 평가 인원 (앞 N명만 평가 vs 전원, 상위 10명 겹침)
 ```
 
 - 질문 세트(`data/questions/`)와 기준은 [docs/question_set.md](docs/question_set.md). 고칠 때는 개발용·개발용2만 보고, 검증용은 합계만 봅니다. 시험용은 쓰지 않습니다.
+- 평가 실험의 후보는 가상 프로필 200명이고, 사람 찾기 도구가 없어 "조건 하나라도 맞는 사람"으로 근사합니다. 결과(2026-12-04): Noul 노이즈 평균 0.007·상위 10% 0.014 → 기준값 0.02 유지 / 앞 N명만 평가하면 추천 10명이 크게 바뀌어 전원 평가 (180명 5초, 1센트 미만)
 
 ## API 서버 실행
 
@@ -94,8 +134,7 @@ curl http://localhost:8000/health       # {"status":"ok"}
 | `POST /api/v1/standards/refresh` | BE에서 표준 목록·별칭을 다시 가져옴 (`BE_STANDARDS_URL`) | `src/standards.py` |
 | `POST /api/v1/normalize` | 프로필 1건 정규화 (MD 원문 또는 폼) | [docs/normalize_output.md](docs/normalize_output.md) |
 | `POST /api/v1/normalize/hr-decisions` | HR 확정 결과 → 별칭 저장, BE `entity_alias` 행 반환 | [docs/normalize_output.md](docs/normalize_output.md) |
-| `POST /api/v1/chat` | 질문 → 검색 조건(query) / 되묻기(clarify) / 안내(notice) | [docs/chatbot_query.md](docs/chatbot_query.md) |
-| `POST /api/v1/chat/rank` | BE가 조회한 사람 목록 → 적합도 순 + 추천 이유·미충족 조건 | [docs/chatbot_rank.md](docs/chatbot_rank.md) |
+| `POST /api/v1/chat` | 질문 → 에이전트: 해석 → 도구 실행 계획 → 실행 → 검증·보정 → 답변. 되묻기(clarify)·안내(notice)는 해석 단계에서 | `src/chatbot/agent.py`, 해석은 [docs/chatbot_query.md](docs/chatbot_query.md) |
 
 필드 이름은 camelCase입니다. 배포(이미지 빌드·자동 배포)는 [docs/deployment.md](docs/deployment.md)에 있습니다.
 
@@ -122,7 +161,7 @@ JevRA-AI/
 ├─ requirements.txt           # Python 의존성
 ├─ .env.example               # API 키 이름만 (값은 비움)
 ├─ .gitignore
-├─ main.py                    # FastAPI 서버 (정규화·HR 확정·표준 갱신·챗봇·랭킹 API)
+├─ main.py                    # FastAPI 서버 (정규화·HR 확정·표준 갱신·챗봇 API)
 ├─ Dockerfile                 # API 서버 이미지 빌드·실행 설정
 ├─ .dockerignore              # Docker 빌드 제외 파일
 ├─ k8s/ai.yaml                # 쿠버네티스 배포 설정
@@ -131,20 +170,12 @@ JevRA-AI/
 │  ├─ preprocess_output.md    # 전처리 결과 형식
 │  ├─ normalize_output.md     # 정규화 결과 형식 (BE 공유용)
 │  ├─ chatbot_query.md        # 챗봇 질의 해석 명세 (BE 공유용)
-│  ├─ chatbot_rank.md         # 챗봇 후보 랭킹 명세 (BE 공유용)
 │  ├─ question_set.md         # 챗봇 질문 세트 만드는 법
 │  └─ deployment.md           # 이미지 빌드·자동 배포
 ├─ config/                    # 시스템이 읽는 것
 │  ├─ standard.yml            # 표준 목록
 │  ├─ entity_types.yml        # Jev 판정 설정: 무엇을 물을지 (유형별 후보·문맥·기준)
 │  └─ models.yml              # 판정 모델 설정: 누구에게 물을지 (모델 버전·확신도 기준값)
-├─ generator/                 # 가상 데이터 생성 전용 (시스템은 안 읽음)
-│  ├─ variant_rules.yml       # 표기 변형 규칙
-│  ├─ variant_seeds.yml       # 규칙으로 못 만드는 표기 변형 seed
-│  ├─ 생성기준.md              # 생성기 작성 기준
-│  ├─ generate.py             # 가상 프로필·정답지 생성 스크립트
-│  ├─ questions.py            # 챗봇 질문 세트 생성
-│  └─ *_templates.yml         # 질문 세트별 문장 뼈대
 ├─ src/                       # 시스템 코드
 │  ├─ pipeline.py             # 전체 흐름 (LangGraph): 파싱 → 전처리 → 판정 → 재질의 → 출력
 │  ├─ standards.py            # 표준 목록·별칭을 BE에서 가져와 바꿈
@@ -158,16 +189,19 @@ JevRA-AI/
 │  │  ├─ alias.py             # 별칭: 이전 판정 재사용 (HR 판정 우선, BE entity_alias 반영)
 │  │  └─ decide.py            # 판정 후 분기 (자동 반영·재질의·HR) + 결과 형식
 │  └─ chatbot/
-│     ├─ query.py             # 질문 → query / clarify / notice (Jev·규칙)
-│     ├─ rank.py              # 후보 랭킹 (Jev ④) + 추천 이유·미충족 조건 (규칙)
-│     └─ llm.py               # 되묻는 문장만 쓰는 LLM 호출
+│     ├─ agent.py             # 챗봇 에이전트 (LangGraph): 해석 → 계획 → 도구 실행 → 검증·보정 → 답변
+│     ├─ backend.py           # 백엔드 호출 모듈: 표준 목록·검색·경력서·역량·보유자 (가짜 데이터·오류 분류)
+│     ├─ query.py             # 질문 해석: query / clarify / notice (LLM①·규칙·LLM②)
+│     ├─ evaluate.py          # 항목별 평가 도구: 조건별 Jev Noul 적합 확률 → 축 선택 → 추천 순위
+│     ├─ score.py             # 평가 조건 뽑기·후보 근거 문장 (evaluate.py가 씀), 옛 choice 평가
+│     └─ llm.py               # 챗봇 LLM 호출
 ├─ eval/                      # 정답지 대조 평가 (시스템은 안 읽음)
 │  ├─ candidates.py           # 규칙 정확도·후보 적중률
 │  ├─ judge.py                # Jev 판정 평가 (기준값별 자동화율·위험 오류)
 │  ├─ pipeline.py             # 통과 테스트 (전체 흐름 + 정답지 대조)
 │  ├─ questions.py            # 챗봇 질의 해석 평가 (세트 하나)
 │  ├─ compare.py              # 챗봇 질의 해석 세트별 요약
-│  └─ rank.py                 # 챗봇 후보 랭킹 평가
+│  └─ evaluate_tool.py        # 항목별 평가 실험 (Noul 노이즈·평가 인원)
 ├─ tests/                     # 단위 테스트 (네트워크 없이: Jev·LLM은 가짜)
 └─ data/
    ├─ generated/              # 가상 프로필 V001.md ~ V200.md
@@ -179,7 +213,7 @@ JevRA-AI/
 ## 주의 사항
 
 - API 키는 `.env`에서 관리하고 저장소에 올리지 않습니다. 변수 이름은 `.env.example`에 작성합니다.
-- `/health`만 확인할 때는 환경 변수가 없어도 됩니다. 정규화·챗봇은 `TYPESAFE_API_KEY`, 표준 갱신은 `BE_STANDARDS_URL`(필요하면 `BE_STANDARDS_TOKEN`), 챗봇 LLM은 `CHATBOT_LLM_*`(되묻는 문장, 없으면 정해 둔 문구)와 `CHATBOT_PARSE_MODEL`(질문 해석·표준 ID 고르기 모델, 기본 gpt-4o, 같은 키·주소 사용, 실패하면 잠시 후 다시 안내)을 씁니다.
+- `/health`만 확인할 때는 환경 변수가 없어도 됩니다. 정규화·챗봇은 `TYPESAFE_API_KEY`, 표준 갱신은 `BE_STANDARDS_URL`(필요하면 `BE_STANDARDS_TOKEN`), 챗봇 LLM은 `CHATBOT_LLM_*`(키·주소, 되묻는 문장 모델. 없으면 정해 둔 문구), `CHATBOT_PARSE_MODEL`(질문 해석, 기본 gpt-4.1), `CHATBOT_PICK_MODEL`(표준 ID 고르기, 기본 gpt-4o)을 씁니다. 같은 키·주소를 쓰고, 해석이 실패하면 잠시 후 다시 안내합니다. 항목별 평가 인원 상한은 `EVALUATE_JEV_LIMIT`(없으면 전원)입니다.
 - `.venv/`와 `__pycache__/`는 저장소에 올리지 않습니다.
 - 샘플 프로필(P01~P10)은 저장소에 올리지 않습니다.
 - 정답지(`data/gold/`)와 질문 세트(`data/questions/`)는 평가에만 사용합니다. 프롬프트에 평가 문장을 넣지 않습니다.

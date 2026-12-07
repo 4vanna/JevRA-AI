@@ -91,7 +91,8 @@ def _put_be(table: dict, r: dict) -> None:
     if r.get("standard_id") not in LABELS and r.get("standard_id") not in _ids(t):
         return
     table[k] = {"type": t, "key": key, "context": k[2], "decision": r["standard_id"], "source": "hr",
-                "confidence": 1.0, "raw": r.get("alias_text"), "from_be": True}
+                "confidence": 1.0, "decided_at": r.get("decided_at") or r.get("created_at") or "",   # 판정 근거 문구에 씀 (없으면 KeyError)
+                "raw": r.get("alias_text"), "from_be": True}
 
 
 def set_be_aliases(rows: list) -> None:
