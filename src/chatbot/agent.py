@@ -563,3 +563,101 @@ GRAPH = build()
 def run(req: dict) -> dict:
     """챗봇 요청 → 응답 (query 해석은 끝까지 실행, 되묻기·안내는 그대로)"""
     return GRAPH.invoke({"req": req})["response"]
+
+
+# ---------------------------------------------------------------------------
+# README 도구 표 자동 생성 · 단독 실행 CLI
+# ---------------------------------------------------------------------------
+
+def render_tools_table() -> str:
+    """도구 명세 등록부(_SPECS)에서 README 도구 표를 생성한다."""
+    lines = ["| 도구 | 파일 | 입력 (`*` 필수) | 필수 결과 | 재실행 | 설명 |", "|---|---|---|---|---|---|"]
+    for spec in _SPECS.values():
+        props = spec.input_schema.get("properties") or {}
+        req = set(spec.input_schema.get("required") or ())
+        inputs = ", ".join(f"`{k}`*" if k in req else f"`{k}`" for k in props) or "-"
+        required_key = f"`{spec.required_key}`" if spec.required_key else "-"
+        retry = "O" if spec.retryable else "X"
+        lines.append(f"| {spec.label} `{spec.name}` | `{spec.module}` | {inputs} | {required_key} | {retry} | {spec.description} |")
+    return "\n".join(lines)
+
+
+def _replace_readme_table(content: str) -> str:
+    if README_START not in content or README_END not in content:
+        raise ValueError(f"README 에 {README_START} / {README_END} 표시가 없습니다.")
+    head, rest = content.split(README_START, 1)
+    _, tail = rest.split(README_END, 1)
+    return f"{head}{README_START}\n{render_tools_table()}\n{README_END}{tail}"
+
+
+def sync_readme(path: Path | str = ROOT / "README.md") -> bool:
+    """README 의 도구 표를 등록부 명세로 갱신한다. 내용이 바뀌었으면 True."""
+    target = Path(path)
+    before = target.read_text(encoding="utf-8")
+    after = _replace_readme_table(before)
+    if after == before:
+        return False
+    target.write_text(after, encoding="utf-8")
+    return True
+
+
+def check_readme(path: Path | str = ROOT / "README.md") -> bool:
+    """README 도구 표가 등록부 명세와 일치하면 True."""
+    target = Path(path)
+    content = target.read_text(encoding="utf-8")
+    return _replace_readme_table(content) == content
+
+
+def _load_json(path: str | None, default: Any) -> Any:
+    if not path:
+        return default
+    with open(path, encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """도구 단독 실행(--args, --prev), 명세 목록(--list), README 도구 표 갱신(--sync-readme)."""
+    import argparse
+
+    ap = argparse.ArgumentParser(description="챗봇 에이전트 도구 단독 실행 및 README 표 생성")
+    ap.add_argument("tool", nargs="?", help="실행할 도구 이름 (예: search_people, aggregate_capabilities)")
+    ap.add_argument("--args", dest="args_path", help="도구 입력 JSON 파일 경로")
+    ap.add_argument("--prev", dest="prev_path", help="앞 단계 결과(prev) JSON 파일 경로")
+    ap.add_argument("--list", action="store_true", help="등록된 도구 명세 목록(JSON) 출력")
+    ap.add_argument("--sync-readme", action="store_true", help="명세 등록부로 README.md 도구 표 갱신")
+    ap.add_argument("--check-readme", action="store_true", help="README.md 도구 표가 최신인지 검사")
+    ap.add_argument("--readme", default=str(ROOT / "README.md"), help="대상 README 경로")
+    ns = ap.parse_args(argv)
+
+    if ns.list:
+        print(json.dumps([spec.to_dict() for spec in _SPECS.values()], ensure_ascii=False, indent=2))
+        return 0
+    if ns.sync_readme:
+        changed = sync_readme(ns.readme)
+        print("README 도구 표 갱신 완료" if changed else "README 도구 표가 이미 최신입니다.")
+        return 0
+    if ns.check_readme:
+        ok = check_readme(ns.readme)
+        if not ok:
+            print("README 도구 표가 명세와 다릅니다. --sync-readme 로 갱신하세요.")
+        return 0 if ok else 1
+    if not ns.tool:
+        ap.error("실행할 도구 이름 또는 --list / --sync-readme / --check-readme 를 지정하세요.")
+    try:
+        args_data = _load_json(ns.args_path, {})
+        prev_data = _load_json(ns.prev_path, {})
+    except (OSError, ValueError) as e:
+        out = {"status": "error", "kind": "invalid_args", "error": f"JSON 파일을 읽지 못했습니다: {e}"}
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 1
+    if not isinstance(prev_data, dict):
+        out = {"status": "error", "kind": "invalid_args", "error": "--prev JSON 은 객체({도구 이름: 결과})여야 합니다."}
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 1
+    out = run_tool(ns.tool, args_data, prev_data)
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0 if out.get("status") != "error" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
