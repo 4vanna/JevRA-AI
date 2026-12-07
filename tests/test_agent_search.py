@@ -90,14 +90,13 @@ class SearchTest(unittest.TestCase):
         self.assertEqual((out["status"], out["ask"]["about"], out["ask"]["options"]), ("ask", "project", []))
 
     def test_same_name_asks_which_person(self):
-        """동명이인: 보기 = 사람, 고르면 다시 검색하지 않도록 candidates 를 같이 담는다 (#137)"""
+        """동명이인: 보기 = 사람 (고르면 에이전트가 그 사번으로 다시 검색, #137)"""
         data = people()
         data[1]["name"] = "김가"
         out = self.find(target={"employeeName": "김가"}, data=data)
         self.assertEqual(out["status"], "ask")
         self.assertEqual(out["ask"]["options"], [{"label": "김가 (V001)", "employeeId": "V001"},
                                                  {"label": "김가 (V002)", "employeeId": "V002"}])
-        self.assertEqual(ids(out), ["V001", "V002"])
         self.assertEqual(self.find(target={"employeeName": "V002"}, data=data)["status"], "ok")   # 사번은 한 명
 
     def test_team_empty_is_not_all_and_unknown_fails(self):

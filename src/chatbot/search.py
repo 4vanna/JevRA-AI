@@ -12,7 +12,7 @@
     범위      scope my_team 은 teamEmployeeIds 로만 제한, 목록이 없으면 error (전사로 넓히지 않음)
     결과      {status: ok, candidates: 사번 순 전원 (0명도 ok), applied: args, notes}. 지원하지 않는·잘못된 조건은 빼지 않고 error
     되묻기    {status: ask, ask: {about, question, options}} (#137, 에이전트가 clarify 로 되묻고 고른 보기로 이어서 실행)
-              동명이인: 이름(employeeName) 검색이 여러 명 → 보기 = 사람 (고르면 그 사람만, 검색을 다시 하지 않음. candidates 를 같이 담는다)
+              동명이인: 이름(employeeName) 검색이 여러 명 → 보기 = 사람 (고르면 에이전트가 그 사번으로 다시 검색)
               기준 프로젝트의 고객사·도메인을 못 찾음 → 보기 없이 기타(직접 입력)만
               데이터가 잘못된 사람은 그 사람만 빼고 notes 로 알린다 (사번 없음·중복은 error)
 """
@@ -225,7 +225,7 @@ def search(args, candidates, *, projects=(), team_employee_ids=None, asked_at=No
             notes.append(f"상세 데이터 형식이 잘못된 {bad}명을 제외했습니다.")
         found = sorted(found, key=lambda p: p["employeeId"])
         if (name := target.get("employeeName")) and len(found) > 1:
-            return {"status": "ask", "candidates": found, "applied": copy.deepcopy(args), "notes": notes,
+            return {"status": "ask", "applied": copy.deepcopy(args), "notes": notes,
                     "ask": {"about": "person", "question": f"「{name}」 이름의 구성원이 {len(found)}명이에요. 어느 분인가요?",
                             "options": [{"label": f"{p.get('name') or p['employeeId']} ({p['employeeId']})", "employeeId": p["employeeId"]}
                                         for p in found[:SAME_NAME_OPTIONS]]}}
