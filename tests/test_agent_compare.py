@@ -2,6 +2,7 @@
 
     python -m unittest tests.test_agent_compare
 """
+import json
 import os
 import sys
 import unittest
@@ -114,12 +115,15 @@ class AgentCompareTest(unittest.TestCase):
              "resolved": [], "expand": []}
         self.searched = []
         search = lambda args, prev: self.searched.append(args) or \
-            {"status": "ok", "candidates": [{"employeeId": "V014", "projects": []}], "applied": args,
+            {"status": "ok", "candidates": [{"employeeId": args["target"]["employeeName"], "projects": []}], "applied": args,
              **({**search_out, "applied": args} if search_out else {})}
-        with mock.patch.object(agent, "respond", return_value=q), mock.patch.object(agent, "names", return_value=NAMES), \
+        respond = mock.Mock(return_value=q)
+        with mock.patch.object(agent, "respond", respond), mock.patch.object(agent, "names", return_value=NAMES), \
                 mock.patch.dict(agent.TOOLS, {"search_people": search}), \
                 mock.patch.dict(backend.FAKE_CAPABILITIES, {**DATA, "V014": me} if search_out is None else DATA, clear=True):
-            return agent.run({"question": "V014 Java 평균 대비", "askedAt": "2026-12-04", "pending": pending, "option": option})
+            out = agent.run({"question": "V014 Java 평균 대비", "askedAt": "2026-12-04", "pending": pending, "option": option})
+        self.interpreted = respond.call_count
+        return out
 
     def test_growth_branch_end_to_end(self):
         """검색 결과에 비교 집단(peers) 없이 분기 ④가 비교표까지"""
@@ -129,17 +133,18 @@ class AgentCompareTest(unittest.TestCase):
         self.assertEqual(self.searched[0], {"filters": {}, "target": {"employeeName": "V014"}})   # Java 는 검색 조건이 아님
 
     def test_no_basis_asks_then_resumes_compare(self):
-        """비교 기준 없음 → clarify (보기 + 기타) → 보기를 고르면 검색은 다시 안 부르고 비교만 → 비교표 (#137)"""
+        """비교 기준 없음 → clarify (보기 + 기타) → 보기를 고르면 질문을 다시 해석하지 않고 비교표 (#137)"""
         me = cap(7, {"MS132": 3})                                            # 질문에 기술 없음, 스킬셋 없음 → 기준 없음
         ms = {"S001": ["MS132", "MS160"], "MS132": None}
         with mock.patch("query.member_skill_ids", return_value=ms), mock.patch.object(agent, "member_skill_ids", return_value=ms):
             r = self.ask(me, {})
             self.assertEqual((r["type"], r["about"], r["pending"]["clarifyCount"]), ("clarify", "basis", 1))
             self.assertEqual(r["options"], [{"label": "Java", "field": "skillIds", "standardId": "S001"}, {"label": "기타 (직접 입력)", "other": True}])
-            self.assertEqual(r["pending"]["resume"]["step"], 1)
+            self.assertEqual(set(r["pending"]["resume"]), {"step", "query"})   # 사람 상세·도구 결과는 담지 않음
+            self.assertLess(len(json.dumps(r["pending"], ensure_ascii=False)), 2000)
             again = self.ask(me, {}, pending=r["pending"], option=r["options"][0])
         self.assertEqual(again["type"], "answer")
-        self.assertEqual(self.searched, [])                                  # 앞 단계(검색)를 다시 부르지 않음
+        self.assertEqual((self.interpreted, len(self.searched)), (0, 1))      # 해석(LLM)은 안 부르고 검색만 다시
         self.assertEqual(again["results"]["compare_people"]["basis"]["id"], "MS132")
         self.assertEqual(again["results"]["compare_people"]["table"]["average"]["level"], 1.5)
 
@@ -149,23 +154,21 @@ class AgentCompareTest(unittest.TestCase):
         self.assertEqual(r, {"type": "notice", "reason": "TOO_MANY_CLARIFY"})
 
     def test_same_name_asks_then_uses_picked_person(self):
-        """동명이인 → 사람 보기 → 고른 사람으로 비교, 검색은 다시 안 부름"""
-        two = [{"employeeId": "V014", "name": "김가", "projects": []}, {"employeeId": "V020", "name": "김가", "projects": []}]
-        ask = {"status": "ask", "candidates": two, "applied": None, "notes": [],
+        """동명이인 → 사람 보기 → 고른 사번으로 검색 → 그 사람으로 비교"""
+        ask = {"status": "ask", "applied": None, "notes": [],
                "ask": {"about": "person", "question": "어느 분인가요?",
                        "options": [{"label": "김가 (V014)", "employeeId": "V014"}, {"label": "김가 (V020)", "employeeId": "V020"}]}}
         r = self.ask(V014, {"skillIds": ["S001"]}, search_out=ask)
         self.assertEqual((r["type"], r["about"], r["pending"]["resume"]["step"]), ("clarify", "person", 0))
         again = self.ask(V014, {"skillIds": ["S001"]}, pending=r["pending"], option=r["options"][1])
-        self.assertEqual(self.searched, [])
+        self.assertEqual((self.interpreted, self.searched[0]["target"]), (0, {"employeeName": "V020"}))
         self.assertEqual(again["results"]["compare_people"]["table"]["people"][0]["employeeId"], "V020")
 
     def test_other_option_reinterprets(self):
         """기타를 고르면 새 질문처럼 해석 (resume 하지 않음)"""
         r = self.ask(cap(7), {})
         again = self.ask(V014, {"skillIds": ["S001"]}, pending=r["pending"], option={"label": "기타 (직접 입력)", "other": True})
-        self.assertEqual(again["type"], "answer")
-        self.assertEqual(len(self.searched), 1)
+        self.assertEqual((again["type"], self.interpreted), ("answer", 1))
 
     def test_target_not_in_backend_is_missing_without_retry(self):
         """백엔드에 대상 역량이 없음(missing) → 재실행 없이 NOT_FOUND 안내"""

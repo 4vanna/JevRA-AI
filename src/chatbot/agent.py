@@ -6,7 +6,7 @@
                              └─ repair ←┘ (통신 실패만, 최대 MAX_REPAIR번. 넘으면 answer 가 실패 안내)
 
     interpret  ⑤ 1~7: 입력 검사·질문 해석·표준 ID 연결·되묻기 (query.respond 그대로)
-               도구 되묻기의 답(pending.resume + 고른 보기)이면 다시 해석하지 않고 멈춘 단계부터 (resume)
+               도구 되묻기의 답(pending.resume + 고른 보기)이면 질문을 다시 해석하지 않음 (resume)
     plan       ⑤ 8: 목적 → 분기 ①~④ → 도구 순서 (③). 계획은 여기서 한 번
     execute    결과가 없는 단계만 순서대로 실행. 앞 단계 결과는 results 로 넘긴다
     verify     코드로 판정: error(도구 실패) / missing(필수 결과가 없거나 모양이 틀림) / mismatch(요청 조건이 검색에 그대로 안 들어감)
@@ -26,9 +26,13 @@
 
 도구 되묻기 (#137): 도구 결과 status ask (compare 비교 기준 없음, search 동명이인·기준 프로젝트 못 찾음)
     → 해석 단계 되묻기와 같은 clarify (보기 + 기타, pending). 횟수는 pending.clarifyCount 를 해석 단계와 합쳐 MAX_CLARIFY번까지
-    pending.resume = {step: 멈춘 단계, query, results: 앞 단계 결과, stopped: 멈춘 단계 결과}. BE 는 pending 을 그대로 다시 보낸다
-    보기를 고르면: 사람(employeeId) → 멈춘 검색 결과에서 그 사람만 / 표준 ID(field·standardId) → 조건에 더해 멈춘 단계부터 다시
-    앞 단계(검색·평가)는 다시 부르지 않는다. 기타를 고르면 새 질문처럼 해석 (pending 의 조건을 이어서)
+    pending.resume = {step: 멈춘 단계, query: 질문 해석 결과}. BE 는 pending 을 그대로 다시 보낸다
+        사람 상세·도구 결과는 담지 않는다 (사람 1명 상세가 수 KB~30KB, BE 가 큰 pending 을 못 받음)
+    보기를 고르면 질문 해석(LLM)을 건너뛰고 고른 값을 조건에 더해 도구를 다시 실행한다
+        사람(employeeId) → 그 사번으로 검색 (동명이인) / 표준 ID(field·standardId) → 조건에 추가 (비교 기준)
+        ponytail: 검색은 다시 부른다 (사번·이름 하나라 가벼움). 지금 되묻기는 모두 평가(Jev) 앞이라 평가를 다시 부르지 않음.
+                  평가 뒤에서 되묻는 도구가 생기면 앞 단계 결과를 BE·캐시에 두는 방식이 필요
+    기타를 고르면 새 질문처럼 해석 (pending 의 조건을 이어서)
 
 검색 0명은 정상 결과: 뒤 단계는 건너뛰고(skipped) 맞지 않은 조건을 안내한다. 조건을 풀거나 다시 검색하지 않는다.
 
@@ -470,25 +474,23 @@ class State(TypedDict, total=False):
     results: list           # steps 와 같은 순서. 아직 안 했으면 None
     problem: dict | None    # verify: {step, tool, kind, cause, error}
     repairs: int
-    resume: list            # 도구 되묻기의 답: 멈춘 단계까지 결과 (plan 이 이어 붙임)
     response: dict          # 최종 응답
 
 
 def resume(req: dict) -> State:
-    """도구 되묻기의 답 → 질문을 다시 해석하지 않고 멈춘 단계부터. 앞 단계 결과는 pending.resume 그대로"""
+    """도구 되묻기의 답 → 질문을 다시 해석하지 않고, 고른 값을 조건에 더해 도구를 다시 실행"""
     r, o = req["pending"]["resume"], req["option"]
-    if not (isinstance(r.get("query"), dict) and isinstance(r.get("results"), list) and isinstance(r.get("stopped"), dict)):
+    if not isinstance(r.get("query"), dict):
         return {"response": {"type": "notice", "reason": "INVALID_INPUT"}}
-    q, results, stopped = copy.deepcopy(r["query"]), copy.deepcopy(r["results"]), r["stopped"]
-    if o.get("employeeId"):                     # 동명이인: 멈춘 검색 결과에서 고른 사람만 (검색을 다시 하지 않음)
-        picked = [c for c in stopped.get("candidates") or [] if c.get("employeeId") == o["employeeId"]]
-        results.append({**{k: v for k, v in stopped.items() if k != "ask"}, "status": "ok", "candidates": copy.deepcopy(picked)})
-    elif o.get("field") and o.get("standardId"):  # 비교 기준 등: 고른 표준 ID 를 조건에 더해 멈춘 단계부터 다시
+    q = copy.deepcopy(r["query"])
+    if o.get("employeeId"):                     # 동명이인: 고른 사번으로 검색 (이름 대신)
+        q.setdefault("target", {})["employeeName"] = o["employeeId"]
+    elif o.get("field") and o.get("standardId"):  # 비교 기준 등: 고른 표준 ID 를 조건에 더함
         bucket = q.setdefault("filters", {}).setdefault(o["field"], [])
         bucket += [o["standardId"]] if o["standardId"] not in bucket else []
         q.setdefault("resolved", []).append({"text": o.get("label"), "field": o["field"], "standardIds": [o["standardId"]],
                                              "status": "linked", "name": o.get("label")})
-    return {"query": q, "resume": results}
+    return {"query": q}
 
 
 def interpret(s: State) -> State:
@@ -511,10 +513,7 @@ def interpret(s: State) -> State:
 def plan(s: State) -> State:
     r = route(s["query"], s["req"].get("question") or "")
     steps = plan_steps(s["query"], r, s["req"].get("askedAt"))
-    results = [None] * len(steps)
-    done = (s.get("resume") or [])[:len(steps)]
-    results[:len(done)] = done                                  # 도구 되묻기의 답: 앞 단계는 다시 부르지 않음
-    return {"route": r, "steps": steps, "results": results, "repairs": 0}
+    return {"route": r, "steps": steps, "results": [None] * len(steps), "repairs": 0}
 
 
 def _no_one(results: list) -> bool:
@@ -595,7 +594,7 @@ def repair(s: State) -> State:
 
 
 def ask_back(s: State) -> dict:
-    """도구 되묻기 → 해석 단계 되묻기(query.clarify)와 같은 clarify. pending.resume 으로 멈춘 단계부터 잇는다"""
+    """도구 되묻기 → 해석 단계 되묻기(query.clarify)와 같은 clarify. pending.resume 으로 해석을 건너뛰고 잇는다 (사람 상세는 담지 않음)"""
     req, q, i = s["req"], s["query"], s["problem"]["step"]
     stopped = s["results"][i]
     count = ((req.get("pending") or {}).get("clarifyCount") or 0) + 1      # 해석 단계 되묻기와 합쳐 센다
@@ -607,7 +606,7 @@ def ask_back(s: State) -> dict:
             "pending": {"intent": q.get("intent"), "filters": q.get("filters") or {}, "target": q.get("target") or {},
                         "limit": q.get("limit"), "clarify": ask["about"], "clarifyCount": count,
                         "resolved": [x for x in q.get("resolved") or [] if x.get("status") == "linked"],
-                        "resume": {"step": i, "query": q, "results": s["results"][:i], "stopped": stopped}}}
+                        "resume": {"step": i, "query": q}}}
 
 
 def answer(s: State) -> State:
