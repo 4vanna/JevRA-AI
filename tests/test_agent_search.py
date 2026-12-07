@@ -168,8 +168,8 @@ class SearchTest(unittest.TestCase):
                     patch.object(agent, "respond", return_value=query):
                 result = agent.run({"question": "없는 기술 경험자"})
             self.assertEqual(result["type"], "answer")
-            self.assertEqual(result["repairs"], 0)
-            self.assertEqual(result["steps"][1]["status"], "skipped")
+            self.assertEqual(result["agent"]["repairs"], 0)
+            self.assertEqual(result["agent"]["steps"][1]["status"], "skipped")
 
     def test_agent_continues_and_tells_unapplied(self):
         """직무·자격증 조건: 질문 전체가 실패하지 않고, 빼고 검색한 뒤 답변에 '반영하지 못했어요' (#138)"""
@@ -183,7 +183,7 @@ class SearchTest(unittest.TestCase):
             path.write_text(json.dumps({"candidates": people()}))
             with patch.dict(os.environ, {"JEVRA_PEOPLE_PATH": str(path)}), patch.object(agent, "respond", return_value=q):
                 r = agent.run({"question": "정보처리기사 있는 Java 개발자 기술 분포", "askedAt": "2026-12-04"})
-        self.assertEqual((r["type"], r["problem"]), ("answer", None))
+        self.assertEqual((r["type"], r["agent"]["problem"]), ("answer", None))
         self.assertEqual(r["message"], "조건에 맞는 2명을 찾았어요. 개발자, 정보처리기사 조건은 반영하지 못했어요.")
         self.assertEqual([u["field"] for u in r["unapplied"]], ["jobIds", "certificationIds"])
 

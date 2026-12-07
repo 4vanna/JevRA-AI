@@ -279,8 +279,8 @@ class ToolsWithMockedBackendTest(unittest.TestCase):
                         patch.object(backend, "profile_md", side_effect=lambda eid: SAMPLE_MD if eid == "V014" else f"# 구성원 {eid}\n"), \
                         patch.object(judge, "_cached", side_effect=fake_noul):
                     res = agent.run({"question": "테스트", "askedAt": "2026-12-07"})
-                self.assertEqual((res["type"], res["branch"], res["repairs"]), ("answer", branch, 0))
-                self.assertIsNone(res["problem"])
+                self.assertEqual((res["type"], res["branch"], res["agent"]["repairs"]), ("answer", branch, 0))
+                self.assertIsNone(res["agent"]["problem"])
 
 
 # 실제 BE 응답 (배포 Swagger 모양 그대로, 2026-12-07)
@@ -338,7 +338,7 @@ class BackendRealApiTest(unittest.TestCase):
         p = out["candidates"][0]
         self.assertEqual((p["employeeId"], p["name"], p["careerYears"]), ("V001", "유경은", 12.5))
         self.assertEqual(p["skills"], [{"skillId": "MS132"}, {"skillId": "MS081"}, {"skillId": "S001"}])
-        self.assertEqual(p["projects"][0], {"projectId": "P1036", "roleIds": ["R02", "R01"], "skillIds": ["S031"], "clientIds": ["C60"],
+        self.assertEqual(p["projects"][0], {"projectId": "P1036", "name": None, "roleIds": ["R02", "R01"], "skillIds": ["S031"], "clientIds": ["C60"],
                                             "domainIds": ["D09"], "start": "2023-01-07", "end": "2023-11-12"})
         self.assertEqual((p["projects"][1]["start"], p["projects"][1]["end"]), ("2026-06", None))      # 진행 중 = 종료 없음
         self.assertEqual(p["jobIds"], ["J05"])                                                           # 집계 직무 분포용
@@ -367,15 +367,18 @@ class BackendRealApiTest(unittest.TestCase):
     def test_profile_capabilities_holders(self):
         fake = self.be({"/employees/V001/profile": {"employeeId": "V001", "markdown": "# 구성원 V001"},
                         "/employees/V001": BE_DETAIL,
-                        "/employees/holders": {"items": [{"employeeId": "V001", "level": 3, "careerYears": 12.5},
-                                                         {"employeeId": "V002", "level": 2, "careerMonths": 18},
-                                                         {"employeeId": "V003"}]}})
+                        "/employees/holders": {"items": [{"employeeId": "V001", "name": "유경은", "level": 3, "careerYears": 12.5},
+                                                         {"employeeId": "V002", "level": 2, "careerMonths": 18, "jobGradeId": "G3"},
+                                                         {"employeeId": "V003"},
+                                                         {"years": 7, "level": 1}]}})       # 범위 밖 익명 (BE #143)
         self.assertEqual(backend.profile_md("V001"), "# 구성원 V001")
         self.assertEqual(backend.capabilities("V001"), {"employeeId": "V001", "careerYears": 12.5,
                                                         "memberSkills": {"MS132": 3, "MS081": 2},
-                                                        "skillsets": {"SS14": {"level": 3, "years": 2.5}, "SS01": {"level": 2}}})
+                                                        "skillsets": {"SS14": {"level": 3, "years": 2.5, "jobId": "J05"}, "SS01": {"level": 2, "jobId": "J05"}}})
         self.assertEqual(backend.holders(member_skill_id="MS132"),
-                         [{"employeeId": "V001", "level": 3, "careerYears": 12.5}, {"employeeId": "V002", "level": 2, "years": 1.5}])
+                         [{"employeeId": "V001", "name": "유경은", "level": 3, "careerYears": 12.5},
+                          {"employeeId": "V002", "level": 2, "grade": "G3", "years": 1.5},
+                          {"employeeId": None, "level": 1, "careerYears": 7}])
         self.assertEqual(fake.calls[-1]["url"], "http://be.local/api/v1/employees/holders?memberSkillId=MS132")
 
     def test_missing_markdown_and_http_errors(self):
@@ -405,7 +408,7 @@ class BackendRealApiTest(unittest.TestCase):
         with patch.object(agent, "respond", return_value=q):
             r = agent.run({"question": "다음 달 지원 나갈 팀원", "askedAt": "2026-12-07"})
         self.assertEqual(fake.calls[0]["body"]["filters"], {"skillIds": ["S001"], "myTeam": True})
-        self.assertEqual((r["type"], r["reason"], r["repairs"]), ("notice", "NO_TEAM", 0))
+        self.assertEqual((r["type"], r["status"], r["results"], r["agent"]["repairs"]), ("answer", "NO_TEAM", [], 0))   # BE Answer.status
         self.assertIn("팀이 없어", r["message"])
 
     def test_chat_header_token_reaches_tools(self):

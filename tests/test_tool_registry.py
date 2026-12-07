@@ -96,8 +96,8 @@ class RegistrySpecTest(unittest.TestCase):
             res = agent.run({"question": "테스트", "askedAt": "2026-12-07"})
         self.assertEqual(called, [])
         self.assertEqual(res["type"], "notice")
-        self.assertEqual(res["repairs"], 0)
-        self.assertEqual(res["problem"]["kind"], "invalid_args")
+        self.assertEqual(res["agent"]["repairs"], 0)
+        self.assertEqual(res["agent"]["problem"]["kind"], "invalid_args")
 
     def test_fixed_four_statuses_and_ask_user_tool(self):
         with mock.patch.dict(agent.TOOLS, {"search_people": lambda a, p: {"status": "weird"}}):

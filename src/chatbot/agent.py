@@ -13,6 +13,9 @@
                + 원인(cause): 도구 오류는 도구가 붙인 kind, 결과 누락·조건 불일치는 bug
     repair     원인이 network 이고 재실행 가능한 도구일 때만. 문제 단계부터 같은 인자로 다시 (그 단계 이후 결과를 지움)
     answer     숫자는 도구 결과로 코드가 쓴다. 실패 안내는 reason(NOTICE_REASON) + 완료된 단계 결과
+               응답 = BE Answer 모양 (#135, BE 가 그대로 중계): type·status(OK | NO_TEAM)·message·query·resolved·unapplied·names
+                      results(사람 상세, 추천 순) · score(평가) · evidence(근거 노드, 원문은 FE 가 /profile) · compare · distribution
+                      agent = {steps, repairs, problem, results(도구 원본, 큰 값은 뺌)}. graph 는 BE 가 results 로 만든다
 
 오류 원인 (도구 오류의 kind, ERROR_KINDS)
     network       통신 실패·시간 초과·Jev 전원 실패      그 단계만 재실행 (최대 MAX_REPAIR번) → 그래도 실패면 TEMPORARY_ERROR
@@ -69,6 +72,8 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass
+import random
+from datetime import date
 import json
 import logging
 from pathlib import Path
@@ -86,6 +91,7 @@ import evaluate
 import evidence
 import judge
 import search
+from score import candidate
 
 log = logging.getLogger("jevra.agent")       # main.py 의 jevra 로거 아래
 
@@ -626,6 +632,26 @@ def repair(s: State) -> State:
     return {"steps": steps, "results": s["results"][:i] + [None] * (len(steps) - i), "repairs": s["repairs"] + 1}
 
 
+def used_names(*values) -> dict[str, str]:
+    """응답에 나온 표준 ID → 이름 (화면이 ID 대신 이름을 보여 줌). 값·키를 모두 훑는다 (memberSkills 처럼 ID 가 키인 칸)"""
+    n, out = names(), {}
+
+    def walk(v):
+        if isinstance(v, str):
+            if v in n:
+                out[v] = n[v]
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                walk(k)
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    for v in values:
+        walk(v)
+    return dict(sorted(out.items()))
+
+
 def ask_back(s: State) -> dict:
     """도구 되묻기 → 해석 단계 되묻기(query.clarify)와 같은 clarify. pending.resume 으로 해석을 건너뛰고 잇는다 (사람 상세는 담지 않음)"""
     req, q, i = s["req"], s["query"], s["problem"]["step"]
@@ -642,11 +668,80 @@ def ask_back(s: State) -> dict:
                         "resume": {"step": i, "query": q}}}
 
 
+RESULTS_MAX = 20     # results 에 싣는 사람 수 기본값 (BE 기존 응답과 같음, 질문에 "N명"이 있으면 그 수)
+DIST_KEY = {"skill": "skills", "role": "roles", "domain": "domains", "client": "clients", "project": "projects", "job": "jobs"}
+
+
+MIN_PEERS = 5        # 비교군이 이보다 적으면 NOT_ENOUGH (BE compare 와 같음)
+
+
+def to_compare(c: dict, people: list[dict]) -> dict | None:
+    """compare_people 결과 → BE Answer.compare 모양 (#135, BE 답 2026-12-07)
+    {status OK | NOT_ENOUGH, message?, basis SKILLSET | MEMBER_SKILL, skillset {id, jobId}, target, holders}
+    target·범위 안 holder = {id, name, years(소수 1자리), level, grade} / 범위 밖(사번 없음) = {years(정수), level} 익명
+    grade = 스킬셋 기준이면 직무등급(jobGradeId), 보유기술 기준이면 None. holders 는 본인 제외, 순서를 섞는다 (익명 보호)
+    대상 경력이 없거나 비교군이 MIN_PEERS 명 미만이면 NOT_ENOUGH (target None, holders [])"""
+    if not isinstance(c.get("basis"), dict):
+        return None
+    who = {p.get("employeeId"): p.get("name") for p in people}
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    named = lambda x: {"id": x["employeeId"], "name": x.get("name") or who.get(x["employeeId"]),
+                       "years": round(x["years"], 1) if num(x.get("years")) else None, "level": x.get("level"), "grade": x.get("grade")}
+    anon = lambda x: {"years": round(x["years"]) if num(x.get("years")) else None, "level": x.get("level")}
+    b = c["basis"]
+    me = next((x for x in c.get("points") or [] if x.get("self")), None)
+    holders = [named(x) if x.get("employeeId") else anon(x) for x in c.get("points") or [] if not x.get("self")]
+    random.shuffle(holders)
+    no_career = not me or me.get("years") is None
+    enough = not no_career and len(holders) >= MIN_PEERS
+    return {"status": "OK" if enough else "NOT_ENOUGH",
+            **({} if enough else {"message": "이 직원은 비교할 경력 정보가 없어요." if no_career else f"비교할 보유자가 {MIN_PEERS}명보다 적어요."}),
+            "basis": "MEMBER_SKILL" if b["type"] == "memberSkill" else "SKILLSET",
+            "skillset": {"id": b["id"], "jobId": b.get("jobId"), "name": b["name"]},          # BE: {id, jobId}. name 은 화면 표시용
+            "target": named(me) if enough else None, "holders": holders if enough else [],
+            "average": (c.get("table") or {}).get("average")}
+
+
+def to_distribution(bars: list[dict]) -> dict | None:
+    """aggregate_capabilities 결과 → BE Answer.distribution 모양 {totalEmployees, skills, roles, …} (#135)"""
+    if not isinstance(bars, list):
+        return None
+    out = {"totalEmployees": max((b["total"] for b in bars), default=0)}
+    for b in bars:
+        out[DIST_KEY.get(b["dimension"], b["dimension"])] = [{"id": x["id"], "name": x["name"], "count": x["count"], "group": x.get("group")}
+                                                            for x in b["rows"]]
+    return out
+
+
+def to_result(d: dict, n: dict[str, str], asked_at: str) -> dict:
+    """사람 상세 → BE Answer.results 항목 모양 (#135, BE /chat 응답 기준)
+    {employeeId, name, careerYears, availableFrom, jobIds, skillsetIds, memberSkillIds, projects[{projectId, name, …}]}
+    availableFrom = 평가 도구와 같은 계산 (score.candidate: 진행 중 프로젝트의 가장 늦은 종료월, 없으면 기준월, 종료 미정이면 None)
+    ponytail: fitScore·fitLabel·reasons·unmet 필요 여부는 BE 확인 대기 (평가는 score 에)"""
+    held = [s.get("skillId") for s in d.get("skills") or [] if isinstance(s, dict) and s.get("skillId")]
+    return {"employeeId": d.get("employeeId"), "name": d.get("name"), "careerYears": d.get("careerYears"),
+            "availableFrom": candidate(d, asked_at)["availableFrom"], "jobIds": d.get("jobIds") or [], "skillsetIds": d.get("skillsetIds") or [],
+            "memberSkillIds": [i for i in held if i.startswith("MS")],
+            "projects": [{**p, "name": p.get("name") or n.get(p.get("projectId"))} for p in d.get("projects") or []]}
+
+
+def slim(done: dict) -> dict:
+    """agent.results 에 둘 도구 원본: 응답 다른 칸과 겹치는 큰 값(사람 상세·원문 MD)은 뺀다"""
+    out = dict(done)
+    if "search_people" in out:
+        out["search_people"] = {**out["search_people"], "candidates": [c.get("employeeId") for c in out["search_people"].get("candidates") or []]}
+    if "get_career_evidence" in out:
+        out["get_career_evidence"] = {**out["get_career_evidence"],
+                                      "evidence": [{k: v for k, v in e.items() if k != "markdown"} for e in out["get_career_evidence"].get("evidence") or []]}
+    return out
+
+
 def answer(s: State) -> State:
     p, r = s["problem"], s["route"]
     if p and p["cause"] == "ask":
         return {"response": ask_back(s)}
-    done = {st["tool"]: out for st, out in zip(s["steps"], s["results"]) if out and out.get("status") == "ok"}
+    done = {st["tool"]: out for i, (st, out) in enumerate(zip(s["steps"], s["results"]))
+            if out and out.get("status") == "ok" and not (p and p["step"] == i)}   # 검증에서 문제난 단계 결과는 화면에 쓰지 않음
     found = (done.get("search_people") or {}).get("candidates")
     unapplied = (done.get("search_people") or {}).get("unapplied") or []
     skip, missed = {u.get("field") for u in unapplied if isinstance(u, dict)}, unapplied_names(s["query"], unapplied)
@@ -666,11 +761,26 @@ def answer(s: State) -> State:
         message = f"조건에 맞는 {len(found)}명을 찾았어요."
     if missed and not p:                                          # 못 거른 조건은 빼고 진행했음을 항상 알린다
         message += f" {', '.join(missed)} 조건은 반영하지 못했어요."
-    reason = {"reason": "NO_TEAM" if p.get("code") == "NO_TEAM" else NOTICE_REASON[p["cause"]]} if p and p["cause"] in NOTICE_REASON else {}
-    return {"response": {"type": "notice" if p else "answer", **reason, "message": message, **r, "query": s["query"],
-                         "steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
-                                   for st, out in zip(s["steps"], s["results"])],
-                         "results": done, "unapplied": unapplied, "repairs": s["repairs"], "problem": p}}
+    no_team = bool(p and p.get("code") == "NO_TEAM")               # 단기 지원인데 팀이 없음 → answer + status NO_TEAM (BE Answer)
+    reason = {"reason": NOTICE_REASON[p["cause"]]} if p and not no_team and p["cause"] in NOTICE_REASON else {}
+    ranked = (done.get("evaluate_candidates") or {}).get("ranked")
+    order = {row["employeeId"]: i for i, row in enumerate((ranked or {}).get("rows") or [])}
+    people = sorted(found or [], key=lambda d: order.get(d.get("employeeId"), len(order)))   # 추천 순 (평가 없으면 검색 순)
+    people = people[:s["query"].get("limit") or RESULTS_MAX]          # BE 와 같게 앞 N명 (기본 20). score 에는 전원 (산점도)
+    ev = (done.get("get_career_evidence") or {}).get("evidence")
+    all_names = names()
+    agent = {"steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
+                       for st, out in zip(s["steps"], s["results"])],
+             "repairs": s["repairs"], "problem": p, "results": slim(done)}
+    return {"response": {"type": "notice" if p and not no_team else "answer", **({} if p and not no_team else {"status": "NO_TEAM" if no_team else "OK"}),
+                         **reason, "message": message, **r, "query": {**s["query"], **r},   # 분기 정보는 query 안에도 (BE Answer 에 칸이 없어 중계 때 남게)
+                         "resolved": s["query"].get("resolved") or [],
+                         "results": [to_result(d, all_names, s["req"].get("askedAt") or date.today().isoformat()) for d in people],
+                         "score": ranked,
+                         "evidence": [{k: v for k, v in e.items() if k != "markdown"} for e in ev] if ev is not None else None,  # 원문은 FE 가 /profile 로
+                         "compare": to_compare(done["compare_people"], people) if "compare_people" in done else None,
+                         "distribution": to_distribution(done["aggregate_capabilities"].get("bars")) if "aggregate_capabilities" in done else None,
+                         "unapplied": unapplied, "names": used_names(s["query"], done), "agent": agent}}
 
 
 def build():

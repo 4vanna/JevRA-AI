@@ -96,10 +96,13 @@ class AggregateTest(unittest.TestCase):
         with mock.patch.object(agent, "respond", return_value=q), mock.patch.object(agent, "names", return_value=NAMES), \
                 mock.patch.dict(agent.TOOLS, {"search_people": search}):
             r = agent.run({"question": "결제 고도화 끝난 프로젝트 점검", "askedAt": "2026-12-04"})
-        self.assertIsNone(r["problem"])
-        bars = {b["dimension"]: b for b in r["results"]["aggregate_capabilities"]["bars"]}
+        self.assertIsNone(r["agent"]["problem"])
+        bars = {b["dimension"]: b for b in r["agent"]["results"]["aggregate_capabilities"]["bars"]}
         self.assertEqual(list(bars), ["skill", "role"])                         # 점검 기본 펼칠 것
         self.assertEqual(counts(bars["skill"]), {"S001": 3, "S002": 1})
+        d = r["distribution"]                                                 # BE Answer.distribution 모양 (#135)
+        self.assertEqual((d["totalEmployees"], {x["id"]: x["count"] for x in d["skills"]}), (3, {"S001": 3, "S002": 1}))
+        self.assertIn("roles", d)
 
 
 if __name__ == "__main__":

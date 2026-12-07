@@ -141,12 +141,14 @@ def career_label(f: dict) -> str:
 
 
 def candidate(d: dict, asked_at: str) -> dict:
-    """BE 사람별 상세(employee-detail) → 후보 모양. 투입 가능 = 진행 중 프로젝트 중 가장 늦은 종료 (없으면 지금, 종료 미정이면 모름)"""
+    """BE 사람별 상세(employee-detail) → 후보 모양. 투입 가능 = 진행 중 프로젝트 중 가장 늦은 종료월의 다음 달
+    (없으면 기준월, 종료 미정이면 모름). 검색이 종료월을 포함([start, end])하므로 그다음 달부터 (BE 와 같은 기준)"""
     projects = [{"projectId": p.get("projectId"), "roleIds": p.get("roleIds") or [], "skillIds": p.get("skillIds") or [],
                  "start": _ym(p.get("start")), "end": _ym(p.get("end"))} for p in d.get("projects") or []]
     now = asked_at[:7]
     busy = [p["end"] for p in projects if p["start"] and p["start"] <= now and (not p["end"] or p["end"] >= now)]
-    avail = None if any(e is None for e in busy) else (max(busy) if busy else now)
+    nxt = lambda ym: f"{int(ym[:4]) + int(ym[5:7]) // 12}-{int(ym[5:7]) % 12 + 1:02d}"
+    avail = None if any(e is None for e in busy) else (nxt(max(busy)) if busy else now)
     return {"employeeId": d.get("employeeId"), "careerYears": d.get("careerYears"), "availableFrom": avail,
             "memberSkillIds": [s["skillId"] for s in d.get("skills") or [] if str(s.get("skillId", "")).startswith("MS")],
             "projects": projects}

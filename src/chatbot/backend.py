@@ -143,13 +143,15 @@ def _person(d: dict) -> dict:
     """BE 상세(EmployeeDetailResponse) → 도구가 쓰는 사람별 상세 {employeeId, name, careerYears, skills, projects}.
     보유기술은 보유기술 ID(MS)와 표준 기술 ID(S)를 둘 다 skills 에 (검색·평가가 둘 다 본다). 진행 중이면 end 없음"""
     held = [s for s in d.get("currentSkills") or [] if isinstance(s, dict)]
-    projects = [{"projectId": p["projectId"], "roleIds": _ids(p.get("roles"), "roleId"), "skillIds": _ids(p.get("skills"), "skillId"),
+    projects = [{"projectId": p["projectId"], "name": p.get("projectName"),
+                 "roleIds": _ids(p.get("roles"), "roleId"), "skillIds": _ids(p.get("skills"), "skillId"),
                  "clientIds": _ids(p.get("clients"), "clientId"), "domainIds": _ids(p.get("domains"), "domainId"),
                  "start": p.get("startDate") or p.get("startMonth"),
                  "end": None if p.get("isOngoing") else p.get("endDate") or p.get("endMonth")}
                 for p in d.get("participations") or [] if isinstance(p, dict) and p.get("projectId")]
     return {"employeeId": d["employeeId"], "name": d.get("name"), "careerYears": (d.get("career") or {}).get("totalYears"),
             "jobIds": _ids(d.get("jobSkillsets"), "jobId"),                # 집계 직무 분포 (aggregate job)
+            "skillsetIds": _ids(d.get("jobSkillsets"), "skillsetId"),
             "skills": [{"skillId": i} for i in _ids(held, "memberSkillId") + _ids(held, "standardSkillId")], "projects": projects}
 
 
@@ -247,7 +249,9 @@ def capabilities(employee_id: str) -> dict:
         skillsets = {}
         for s in d.get("jobSkillsets") or []:
             if isinstance(s, dict) and s.get("skillsetId") and s["skillsetId"] not in skillsets:
-                skillsets[s["skillsetId"]] = {k: v for k, v in (("level", s.get("level")), ("years", _years(s.get("careerMonths")))) if v is not None}
+                skillsets[s["skillsetId"]] = {k: v for k, v in (("level", s.get("level")), ("years", _years(s.get("careerMonths"))),
+                                                                 ("jobId", s.get("jobId")), ("jobGradeId", s.get("jobGradeId")))
+                                              if v is not None}   # jobId: BE compare.skillset, jobGradeId: compare.target.grade
         out = {"employeeId": employee_id, "skillsets": skillsets,
                "memberSkills": {s["memberSkillId"]: s["proficiency"] for s in d.get("currentSkills") or []
                                 if isinstance(s, dict) and s.get("memberSkillId") and isinstance(s.get("proficiency"), int)}}
@@ -284,13 +288,18 @@ def holders(*, member_skill_id: str | None = None, skillset_id: str | None = Non
                   params={"memberSkillId": member_skill_id} if has_ms else {"skillsetId": skillset_id})
         out = []
         for x in (r.get("items") if isinstance(r, dict) else None) or []:
-            if not isinstance(x, dict) or not x.get("employeeId") or x.get("level") is None:
+            if not isinstance(x, dict) or x.get("level") is None:
                 continue
-            row = {"employeeId": x["employeeId"], "level": x["level"]}
+            row = {"employeeId": x.get("employeeId"), "level": x["level"]}    # 사번 없음 = 범위 밖 익명 (BE)
+            for k, v in (("name", x.get("name")), ("grade", x.get("jobGradeId", x.get("grade")))):
+                if v is not None:
+                    row[k] = v
             if (cy := x.get("careerYears", x.get("totalYears"))) is not None:
                 row["careerYears"] = cy
             if (y := _years(x.get("careerMonths"))) is not None:
                 row["years"] = y
+            if x.get("years") is not None and not x.get("employeeId"):    # 익명: 연차가 years 하나로 옴 (보유기술=총 경력, 스킬셋=직무 경력)
+                row["careerYears" if has_ms else "years"] = x["years"]
             out.append(row)
         return out
     rows = []
