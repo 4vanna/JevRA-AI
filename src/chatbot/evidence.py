@@ -66,7 +66,8 @@ def collect(args: dict, prev: dict, *, standard: dict, fetch_profile=None) -> di
                     raise
             if not isinstance(markdown, str):
                 raise ValueError("경력 MD 응답은 문자열이어야 합니다.")
-            if markdown and parse_markdown(markdown, file_id=eid).person_id != eid:
+            # 클라이언트 경력 템플릿 MD 는 `# 구성원 <사번>` 제목이 없어 person_id 가 None → 사번 검사 생략
+            if markdown and parse_markdown(markdown, file_id=eid).person_id not in (None, eid):
                 raise ValueError(f"경력 MD 의 사번이 {eid} 와 다릅니다.")
             nodes = {}
 

@@ -753,13 +753,18 @@ def preprocess_certification(r: TableRow) -> dict:
 
 
 def preprocess_activity(file_id: str, a: dict) -> dict:
-    """괄호 안: `사내 전문가 활동 · 강의 · 2026-04-10~2026-04-10`"""
+    """괄호 안: `사내 전문가 활동 · 강의 · 2026-04-10~2026-04-10`.
+    클라이언트 템플릿 표는 기간이 따로 (`period`), `구분 · 유형` 칸은 `사내 · 강의` 또는 `발표`처럼 구분이 빠질 수 있다."""
     parts = [clean_text(p) for p in a["meta"].split("·")]
     scope = next((s for s in ("사내", "대외") if parts[0].startswith(s)), None)
-    start_raw, _, end_raw = (parts[2] if len(parts) > 2 else "").partition("~")
+    if "period" in a:
+        period, kinds = a["period"], parts[1:] if scope else parts
+    else:
+        period, kinds = parts[2] if len(parts) > 2 else "", parts[1:]
+    start_raw, _, end_raw = clean_text(period).partition("~")
     start, end = preprocess_date(start_raw), preprocess_date(end_raw)
     return {"row_id": f"{file_id}:{a['line']}", "title": tidy(a["title"]), "scope": scope,
-            "activity_type": parts[1] if len(parts) > 1 else None,
+            "activity_type": kinds[0] if kinds and kinds[0] else None,
             "start_date": start, "end_date": end,
             "description": _joined(a["description"]),
             "errors": check_period(start, end) + ([] if scope else ["사내/대외 구분 없음"])}
@@ -774,6 +779,10 @@ AWARD_HEAD = r"(.+?)\s*\((\d{4}[-./]\d{1,2}[-./]\d{1,2})(?:\s*/\s*(.+))?\)\s*$" 
 
 
 def preprocess_award(file_id: str, a: dict) -> dict:
+    if "date" in a:   # 클라이언트 템플릿 표: 포상명·수상일·수여 주체가 칸으로 나뉨
+        return {"row_id": f"{file_id}:{a['line']}", "title": tidy(a["head"]),
+                "award_date": preprocess_date(a["date"]), "awarded_by": tidy(a["by"]),
+                "reason": _joined(a["reasons"]), "errors": []}
     m = re.match(AWARD_HEAD, a["head"])
     return {"row_id": f"{file_id}:{a['line']}",
             "title": tidy(m.group(1) if m else a["head"]),              # tidy는 ㈜ 등 standard 표기를 유지

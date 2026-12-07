@@ -83,6 +83,14 @@ class EvidenceTest(unittest.TestCase):
         self.path.write_text(MD.replace("V001", "V999"))
         self.assertEqual(self.collect()["status"], "error")
 
+    def test_client_template_md_without_member_header(self):
+        """클라이언트 경력 템플릿은 `# 구성원 <사번>` 제목이 없다 → 사번 불일치로 막지 않는다 (#160)"""
+        md = "<!-- JevRA career template v1 -->\n# JevRA 경력 템플릿\n\n## 보유기술 [skills]\n| 보유 기술 | 숙련도 |\n| --- | --- |\n| 자바 | 상 |\n"
+        self.path.write_text(md, encoding="utf-8")
+        result = self.collect()
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["evidence"][0]["markdown"], md)
+
     def test_unknown_recommendation_and_duplicate_rejected(self):
         for rows in ([{"employeeId": "V999", "recommended": True}],
                      [{"employeeId": "V001", "recommended": True}] * 2):
