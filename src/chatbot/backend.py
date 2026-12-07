@@ -298,6 +298,8 @@ def holders(*, member_skill_id: str | None = None, skillset_id: str | None = Non
                 row["careerYears"] = cy
             if (y := _years(x.get("careerMonths"))) is not None:
                 row["years"] = y
+            if x.get("years") is not None and not x.get("employeeId"):    # 익명: 연차가 years 하나로 옴 (보유기술=총 경력, 스킬셋=직무 경력)
+                row["careerYears" if has_ms else "years"] = x["years"]
             out.append(row)
         return out
     rows = []

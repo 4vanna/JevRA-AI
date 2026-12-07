@@ -773,7 +773,8 @@ def answer(s: State) -> State:
                        for st, out in zip(s["steps"], s["results"])],
              "repairs": s["repairs"], "problem": p, "results": slim(done)}
     return {"response": {"type": "notice" if p and not no_team else "answer", **({} if p and not no_team else {"status": "NO_TEAM" if no_team else "OK"}),
-                         **reason, "message": message, **r, "query": s["query"], "resolved": s["query"].get("resolved") or [],
+                         **reason, "message": message, **r, "query": {**s["query"], **r},   # 분기 정보는 query 안에도 (BE Answer 에 칸이 없어 중계 때 남게)
+                         "resolved": s["query"].get("resolved") or [],
                          "results": [to_result(d, all_names, s["req"].get("askedAt") or date.today().isoformat()) for d in people],
                          "score": ranked,
                          "evidence": [{k: v for k, v in e.items() if k != "markdown"} for e in ev] if ev is not None else None,  # 원문은 FE 가 /profile 로

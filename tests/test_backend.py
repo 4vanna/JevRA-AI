@@ -367,15 +367,18 @@ class BackendRealApiTest(unittest.TestCase):
     def test_profile_capabilities_holders(self):
         fake = self.be({"/employees/V001/profile": {"employeeId": "V001", "markdown": "# 구성원 V001"},
                         "/employees/V001": BE_DETAIL,
-                        "/employees/holders": {"items": [{"employeeId": "V001", "level": 3, "careerYears": 12.5},
-                                                         {"employeeId": "V002", "level": 2, "careerMonths": 18},
-                                                         {"employeeId": "V003"}]}})
+                        "/employees/holders": {"items": [{"employeeId": "V001", "name": "유경은", "level": 3, "careerYears": 12.5},
+                                                         {"employeeId": "V002", "level": 2, "careerMonths": 18, "jobGradeId": "G3"},
+                                                         {"employeeId": "V003"},
+                                                         {"years": 7, "level": 1}]}})       # 범위 밖 익명 (BE #143)
         self.assertEqual(backend.profile_md("V001"), "# 구성원 V001")
         self.assertEqual(backend.capabilities("V001"), {"employeeId": "V001", "careerYears": 12.5,
                                                         "memberSkills": {"MS132": 3, "MS081": 2},
                                                         "skillsets": {"SS14": {"level": 3, "years": 2.5, "jobId": "J05"}, "SS01": {"level": 2, "jobId": "J05"}}})
         self.assertEqual(backend.holders(member_skill_id="MS132"),
-                         [{"employeeId": "V001", "level": 3, "careerYears": 12.5}, {"employeeId": "V002", "level": 2, "years": 1.5}])
+                         [{"employeeId": "V001", "name": "유경은", "level": 3, "careerYears": 12.5},
+                          {"employeeId": "V002", "level": 2, "grade": "G3", "years": 1.5},
+                          {"employeeId": None, "level": 1, "careerYears": 7}])
         self.assertEqual(fake.calls[-1]["url"], "http://be.local/api/v1/employees/holders?memberSkillId=MS132")
 
     def test_missing_markdown_and_http_errors(self):
