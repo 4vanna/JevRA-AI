@@ -113,13 +113,13 @@ class RegistrySpecTest(unittest.TestCase):
         self.assertEqual(ask_out["status"], "ask")
         self.assertEqual(agent.check({"tool": "ask_user", "args": {}}, ask_out), "ask")
 
-        # ask 상태는 재실행하지 않고 멈춘다 (이어서 실행 처리는 #137)
+        # ask 상태는 재실행하지 않고 되묻는다 (clarify, 이어서 실행은 pending.resume)
         q = {"type": "query", "intent": "employee_search", "filters": {}, "target": {}, "resolved": [], "expand": []}
         steps = [{"tool": "ask_user", "args": {"about": "basis", "question": "골라 주세요", "options": []}}]
         with mock.patch.object(agent, "respond", return_value=q), \
                 mock.patch.object(agent, "plan_steps", return_value=steps):
             res = agent.run({"question": "테스트", "askedAt": "2026-12-07"})
-        self.assertEqual((res["repairs"], res["problem"]["kind"]), (0, "ask"))
+        self.assertEqual((res["type"], res["about"], res["pending"]["resume"]["step"]), ("clarify", "basis", 0))
 
 
 class StandaloneCliTest(unittest.TestCase):

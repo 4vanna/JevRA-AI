@@ -1,11 +1,12 @@
 """챗봇 에이전트 (LangGraph): 질문 → 해석·계획 → 도구 실행 → 검증 → 답변  (플로우차트 v7 ①)
 
     START → interpret ─(되묻기·안내)──────────────────────────→ END
-                └→ plan → execute → verify ─(정상·다시 해도 같은 문제)→ answer → END
+                └→ plan → execute → verify ─(정상·다시 해도 같은 문제)→ answer → END   (도구 되묻기면 answer 가 clarify)
                              ↑          │
                              └─ repair ←┘ (통신 실패만, 최대 MAX_REPAIR번. 넘으면 answer 가 실패 안내)
 
     interpret  ⑤ 1~7: 입력 검사·질문 해석·표준 ID 연결·되묻기 (query.respond 그대로)
+               도구 되묻기의 답(pending.resume + 고른 보기)이면 다시 해석하지 않고 멈춘 단계부터 (resume)
     plan       ⑤ 8: 목적 → 분기 ①~④ → 도구 순서 (③). 계획은 여기서 한 번
     execute    결과가 없는 단계만 순서대로 실행. 앞 단계 결과는 results 로 넘긴다
     verify     코드로 판정: error(도구 실패) / missing(필수 결과가 없거나 모양이 틀림) / mismatch(요청 조건이 검색에 그대로 안 들어감)
@@ -18,10 +19,16 @@
     request       도구가 거른 입력 오류·미지원 조건       재실행 안 함 → INVALID_INPUT
     invalid_args  명세와 다른 입력 (도구를 부르지 않음)   재실행 안 함 → INVALID_INPUT
     missing       데이터 없음 (서버 404, peers 없음 등)  재실행 안 함 → NOT_FOUND
-    ask           사용자가 골라야 함                     재실행 안 함, 되묻기 (이어서 실행은 #137)
+    ask           사용자가 골라야 함                     재실행 안 함, 되묻기 (아래 도구 되묻기)
     bug           코드 버그·결과 모양 틀림·원인 없는 오류  재실행 안 함 → TEMPORARY_ERROR, 로그에 남김
     Jev 일부 실패는 도구 안에서 처리한다 (evaluate: 실패한 사람만 한 번 더, 그래도 실패면 None 으로 두고 계속).
     조건을 빼고 계속할 수 있는 경우도 도구가 ok + notes 로 돌려준다 (search: 지원 안 하는 조건, evidence: MD 없음).
+
+도구 되묻기 (#137): 도구 결과 status ask (compare 비교 기준 없음, search 동명이인·기준 프로젝트 못 찾음)
+    → 해석 단계 되묻기와 같은 clarify (보기 + 기타, pending). 횟수는 pending.clarifyCount 를 해석 단계와 합쳐 MAX_CLARIFY번까지
+    pending.resume = {step: 멈춘 단계, query, results: 앞 단계 결과, stopped: 멈춘 단계 결과}. BE 는 pending 을 그대로 다시 보낸다
+    보기를 고르면: 사람(employeeId) → 멈춘 검색 결과에서 그 사람만 / 표준 ID(field·standardId) → 조건에 더해 멈춘 단계부터 다시
+    앞 단계(검색·평가)는 다시 부르지 않는다. 기타를 고르면 새 질문처럼 해석 (pending 의 조건을 이어서)
 
 검색 0명은 정상 결과: 뒤 단계는 건너뛰고(skipped) 맞지 않은 조건을 안내한다. 조건을 풀거나 다시 검색하지 않는다.
 
@@ -53,6 +60,7 @@
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 import json
 import logging
@@ -62,7 +70,7 @@ from typing import Any, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from query import member_skill_ids, respond   # 먼저: src 하위 폴더(preprocess·normalize)를 sys.path 에 넣는다
+from query import MAX_CLARIFY, OTHER, member_skill_ids, respond   # 먼저: src 하위 폴더(preprocess·normalize)를 sys.path 에 넣는다
 from preprocess import _standard
 import aggregate
 import backend
@@ -462,10 +470,31 @@ class State(TypedDict, total=False):
     results: list           # steps 와 같은 순서. 아직 안 했으면 None
     problem: dict | None    # verify: {step, tool, kind, cause, error}
     repairs: int
+    resume: list            # 도구 되묻기의 답: 멈춘 단계까지 결과 (plan 이 이어 붙임)
     response: dict          # 최종 응답
 
 
+def resume(req: dict) -> State:
+    """도구 되묻기의 답 → 질문을 다시 해석하지 않고 멈춘 단계부터. 앞 단계 결과는 pending.resume 그대로"""
+    r, o = req["pending"]["resume"], req["option"]
+    if not (isinstance(r.get("query"), dict) and isinstance(r.get("results"), list) and isinstance(r.get("stopped"), dict)):
+        return {"response": {"type": "notice", "reason": "INVALID_INPUT"}}
+    q, results, stopped = copy.deepcopy(r["query"]), copy.deepcopy(r["results"]), r["stopped"]
+    if o.get("employeeId"):                     # 동명이인: 멈춘 검색 결과에서 고른 사람만 (검색을 다시 하지 않음)
+        picked = [c for c in stopped.get("candidates") or [] if c.get("employeeId") == o["employeeId"]]
+        results.append({**{k: v for k, v in stopped.items() if k != "ask"}, "status": "ok", "candidates": copy.deepcopy(picked)})
+    elif o.get("field") and o.get("standardId"):  # 비교 기준 등: 고른 표준 ID 를 조건에 더해 멈춘 단계부터 다시
+        bucket = q.setdefault("filters", {}).setdefault(o["field"], [])
+        bucket += [o["standardId"]] if o["standardId"] not in bucket else []
+        q.setdefault("resolved", []).append({"text": o.get("label"), "field": o["field"], "standardIds": [o["standardId"]],
+                                             "status": "linked", "name": o.get("label")})
+    return {"query": q, "resume": results}
+
+
 def interpret(s: State) -> State:
+    p, o = s["req"].get("pending") or {}, s["req"].get("option")
+    if isinstance(p.get("resume"), dict) and isinstance(o, dict) and not o.get("other"):
+        return resume(s["req"])
     try:
         r = respond(s["req"])
     except Exception:
@@ -482,7 +511,10 @@ def interpret(s: State) -> State:
 def plan(s: State) -> State:
     r = route(s["query"], s["req"].get("question") or "")
     steps = plan_steps(s["query"], r, s["req"].get("askedAt"))
-    return {"route": r, "steps": steps, "results": [None] * len(steps), "repairs": 0}
+    results = [None] * len(steps)
+    done = (s.get("resume") or [])[:len(steps)]
+    results[:len(done)] = done                                  # 도구 되묻기의 답: 앞 단계는 다시 부르지 않음
+    return {"route": r, "steps": steps, "results": results, "repairs": 0}
 
 
 def _no_one(results: list) -> bool:
@@ -562,8 +594,26 @@ def repair(s: State) -> State:
     return {"steps": steps, "results": s["results"][:i] + [None] * (len(steps) - i), "repairs": s["repairs"] + 1}
 
 
+def ask_back(s: State) -> dict:
+    """도구 되묻기 → 해석 단계 되묻기(query.clarify)와 같은 clarify. pending.resume 으로 멈춘 단계부터 잇는다"""
+    req, q, i = s["req"], s["query"], s["problem"]["step"]
+    stopped = s["results"][i]
+    count = ((req.get("pending") or {}).get("clarifyCount") or 0) + 1      # 해석 단계 되묻기와 합쳐 센다
+    if count > MAX_CLARIFY:
+        return {"type": "notice", "reason": "TOO_MANY_CLARIFY"}
+    ask = stopped["ask"]
+    return {"type": "clarify", "about": ask["about"], "question": ask["question"], "options": list(ask["options"]) + [OTHER],
+            "resolved": q.get("resolved") or [],
+            "pending": {"intent": q.get("intent"), "filters": q.get("filters") or {}, "target": q.get("target") or {},
+                        "limit": q.get("limit"), "clarify": ask["about"], "clarifyCount": count,
+                        "resolved": [x for x in q.get("resolved") or [] if x.get("status") == "linked"],
+                        "resume": {"step": i, "query": q, "results": s["results"][:i], "stopped": stopped}}}
+
+
 def answer(s: State) -> State:
     p, r = s["problem"], s["route"]
+    if p and p["cause"] == "ask":
+        return {"response": ask_back(s)}
     done = {st["tool"]: out for st, out in zip(s["steps"], s["results"]) if out and out.get("status") == "ok"}
     found = (done.get("search_people") or {}).get("candidates")
     if p:

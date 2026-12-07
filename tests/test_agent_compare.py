@@ -69,9 +69,31 @@ class CompareTest(unittest.TestCase):
     def test_no_basis_is_error_with_ask_options(self):
         with mock.patch("query.member_skill_ids", return_value={"S001": ["MS132", "MS160"], "S002": ["MS200"], "MS132": None}):
             out = run({}, me=cap(7, {"MS200": 1, "MS132": 3}))
-        self.assertEqual(out["status"], "error")
+        self.assertEqual(out["status"], "ask")
         self.assertEqual(out["ask"]["options"], [{"label": "Java", "field": "skillIds", "standardId": "S001"},
                                                  {"label": "Python", "field": "skillIds", "standardId": "S002"}])
+
+    def test_asked_skill_nobody_has_asks_instead_of_switching(self):
+        """질문한 기술 보유자가 없으면 다른 스킬셋으로 몰래 바꾸지 않고 되묻는다"""
+        rust = {"skillIds": ["S009"], "memberSkillIds": ["MS999"], "skillsetIds": [], "names": ["Rust"]}
+        with mock.patch("query.member_skill_ids", return_value={"S001": ["MS132", "MS160"], "S009": ["MS999"]}):
+            out = run(rust)                                              # V014 는 SS01 이 있지만 그걸로 바꾸지 않음
+        self.assertEqual((out["status"], out["ask"]["about"]), ("ask", "basis"))
+        self.assertIn("Rust", out["ask"]["question"])
+        self.assertEqual(out["ask"]["options"], [{"label": "Java", "field": "skillIds", "standardId": "S001"}])
+
+    def test_asked_skillset_target_lacks_asks(self):
+        with mock.patch("query.member_skill_ids", return_value={"S001": ["MS132", "MS160"]}):
+            out = run({"skillsetIds": ["SS02"]})                          # V014 는 SS02 없음 (SS01 로 바꾸지 않음)
+        self.assertEqual(out["status"], "ask")
+        self.assertIn("Infra PM", out["ask"]["question"])
+
+    def test_label_is_the_compared_skill_after_answer(self):
+        """되묻기 답으로 기술이 [Rust, Java]가 돼도 지표 이름은 실제로 비교한 Java"""
+        focus = {"skillIds": ["S009", "S001"], "memberSkillIds": ["MS999", "MS132", "MS160"], "skillsetIds": [], "names": ["Rust", "Java"]}
+        with mock.patch("query.member_skill_ids", return_value={"S001": ["MS132", "MS160"], "S009": ["MS999"]}):
+            out = run(focus)
+        self.assertEqual(out["table"]["metrics"][0]["label"], "Java 숙련도")
 
     def test_no_target_is_error(self):
         self.assertEqual(compare.run({"focus": JAVA}, {"search_people": {"candidates": []}})["status"], "error")
@@ -87,16 +109,17 @@ class CompareTest(unittest.TestCase):
 
 
 class AgentCompareTest(unittest.TestCase):
-    def ask(self, me, filters):
+    def ask(self, me, filters, pending=None, option=None, search_out=None):
         q = {"type": "query", "intent": "growth_check", "filters": filters, "target": {"employeeName": "V014"},
              "resolved": [], "expand": []}
         self.searched = []
         search = lambda args, prev: self.searched.append(args) or \
-            {"status": "ok", "candidates": [{"employeeId": "V014", "projects": []}], "applied": args}
+            {"status": "ok", "candidates": [{"employeeId": "V014", "projects": []}], "applied": args,
+             **({**search_out, "applied": args} if search_out else {})}
         with mock.patch.object(agent, "respond", return_value=q), mock.patch.object(agent, "names", return_value=NAMES), \
                 mock.patch.dict(agent.TOOLS, {"search_people": search}), \
-                mock.patch.dict(backend.FAKE_CAPABILITIES, {**DATA, "V014": me}, clear=True):
-            return agent.run({"question": "V014 Java 평균 대비", "askedAt": "2026-12-04"})
+                mock.patch.dict(backend.FAKE_CAPABILITIES, {**DATA, "V014": me} if search_out is None else DATA, clear=True):
+            return agent.run({"question": "V014 Java 평균 대비", "askedAt": "2026-12-04", "pending": pending, "option": option})
 
     def test_growth_branch_end_to_end(self):
         """검색 결과에 비교 집단(peers) 없이 분기 ④가 비교표까지"""
@@ -105,11 +128,44 @@ class AgentCompareTest(unittest.TestCase):
         self.assertEqual(r["results"]["compare_people"]["table"]["average"]["level"], 1.5)
         self.assertEqual(self.searched[0], {"filters": {}, "target": {"employeeName": "V014"}})   # Java 는 검색 조건이 아님
 
-    def test_no_basis_asks_without_retry(self):
-        r = self.ask(cap(7), {})                                             # 사용자가 골라야 함: 재실행 없이 멈춤 (이어서 실행은 #137)
-        self.assertEqual(r["type"], "notice")
-        self.assertEqual((r["problem"]["tool"], r["problem"]["kind"], r["repairs"]), ("compare_people", "ask", 0))
-        self.assertNotIn("reason", r)
+    def test_no_basis_asks_then_resumes_compare(self):
+        """비교 기준 없음 → clarify (보기 + 기타) → 보기를 고르면 검색은 다시 안 부르고 비교만 → 비교표 (#137)"""
+        me = cap(7, {"MS132": 3})                                            # 질문에 기술 없음, 스킬셋 없음 → 기준 없음
+        ms = {"S001": ["MS132", "MS160"], "MS132": None}
+        with mock.patch("query.member_skill_ids", return_value=ms), mock.patch.object(agent, "member_skill_ids", return_value=ms):
+            r = self.ask(me, {})
+            self.assertEqual((r["type"], r["about"], r["pending"]["clarifyCount"]), ("clarify", "basis", 1))
+            self.assertEqual(r["options"], [{"label": "Java", "field": "skillIds", "standardId": "S001"}, {"label": "기타 (직접 입력)", "other": True}])
+            self.assertEqual(r["pending"]["resume"]["step"], 1)
+            again = self.ask(me, {}, pending=r["pending"], option=r["options"][0])
+        self.assertEqual(again["type"], "answer")
+        self.assertEqual(self.searched, [])                                  # 앞 단계(검색)를 다시 부르지 않음
+        self.assertEqual(again["results"]["compare_people"]["basis"]["id"], "MS132")
+        self.assertEqual(again["results"]["compare_people"]["table"]["average"]["level"], 1.5)
+
+    def test_third_ask_is_too_many(self):
+        """해석 단계 되묻기와 합쳐 세서 2번을 넘으면 TOO_MANY_CLARIFY"""
+        r = self.ask(cap(7), {}, pending={"clarifyCount": 2, "intent": "growth_check"})
+        self.assertEqual(r, {"type": "notice", "reason": "TOO_MANY_CLARIFY"})
+
+    def test_same_name_asks_then_uses_picked_person(self):
+        """동명이인 → 사람 보기 → 고른 사람으로 비교, 검색은 다시 안 부름"""
+        two = [{"employeeId": "V014", "name": "김가", "projects": []}, {"employeeId": "V020", "name": "김가", "projects": []}]
+        ask = {"status": "ask", "candidates": two, "applied": None, "notes": [],
+               "ask": {"about": "person", "question": "어느 분인가요?",
+                       "options": [{"label": "김가 (V014)", "employeeId": "V014"}, {"label": "김가 (V020)", "employeeId": "V020"}]}}
+        r = self.ask(V014, {"skillIds": ["S001"]}, search_out=ask)
+        self.assertEqual((r["type"], r["about"], r["pending"]["resume"]["step"]), ("clarify", "person", 0))
+        again = self.ask(V014, {"skillIds": ["S001"]}, pending=r["pending"], option=r["options"][1])
+        self.assertEqual(self.searched, [])
+        self.assertEqual(again["results"]["compare_people"]["table"]["people"][0]["employeeId"], "V020")
+
+    def test_other_option_reinterprets(self):
+        """기타를 고르면 새 질문처럼 해석 (resume 하지 않음)"""
+        r = self.ask(cap(7), {})
+        again = self.ask(V014, {"skillIds": ["S001"]}, pending=r["pending"], option={"label": "기타 (직접 입력)", "other": True})
+        self.assertEqual(again["type"], "answer")
+        self.assertEqual(len(self.searched), 1)
 
     def test_target_not_in_backend_is_missing_without_retry(self):
         """백엔드에 대상 역량이 없음(missing) → 재실행 없이 NOT_FOUND 안내"""
