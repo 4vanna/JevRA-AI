@@ -5,7 +5,8 @@
               MD 가 없으면 markdown "" · profileStatus missing (그래프 노드는 그대로). 머리의 사번이 다르거나 폴더를 벗어나면 error
     노드      expand 종류(skill·role·domain·client·project)만. 검색 상세의 관계 = source graph
               MD 표(프로젝트 수행이력·보유기술)에만 있는 항목 = source md + refs(원문 줄). 그래프에 같은 이름이 있으면 만들지 않음
-              표준 이름·ID 가 정확히 하나와 맞을 때만 표준 ID, 아니면 md: ID 와 standardId None (임의로 고르지 않음)
+              MD 칸 나누기·빈 값·(주) 정리는 정규화와 같은 전처리(preprocess_career_row·preprocess_member_skill) 결과 그대로
+              이름 비교는 make_key. 표준 하나와 맞을 때만 표준 ID, 아니면 md: ID 와 standardId None (임의로 고르지 않음)
 """
 from __future__ import annotations
 
@@ -13,17 +14,16 @@ import hashlib
 import re
 
 import backend
-from parser import parse_markdown
-from preprocess import _standard
+from parser import ParsedProfile, parse_markdown
+from preprocess import _standard, make_key, preprocess_career_row, preprocess_member_skill
 from score import TOP
 
 KINDS = {"skill", "role", "domain", "client", "project"}
 PROJECT_FIELDS = {"skill": "skillIds", "role": "roleIds", "domain": "domainIds", "client": "clientIds"}
-MD_FIELDS = {"skill": "보유기술", "role": "수행역할", "domain": "도메인", "client": "고객사", "project": "프로젝트"}
 
 
 def _catalog(standard: dict) -> tuple[dict, dict]:
-    """표준 목록 → (종류·ID → 이름, 종류·이름(또는 ID) → ID 들)"""
+    """표준 목록 → (종류·ID → 이름, 종류·make_key(이름 또는 ID) → ID 들)"""
     names, lookup = {}, {}
     for kind in KINDS:
         for row in standard.get(kind) or []:
@@ -33,20 +33,32 @@ def _catalog(standard: dict) -> tuple[dict, dict]:
                 continue
             names[kind, sid] = label
             for text in (sid, label):
-                lookup.setdefault((kind, text.casefold().strip()), set()).add(sid)
+                lookup.setdefault((kind, make_key(text)), set()).add(sid)
     for row in standard.get("member_skill") or []:       # 보유기술(MS)은 프로젝트 기술(S)과 다른 ID 로 둔다
         sid, label = row.get("id"), row.get("name") or row.get("skill")
         if isinstance(sid, str) and isinstance(label, str):
             names["skill", sid] = label
-            lookup.setdefault(("skill", label.casefold().strip()), set()).add(sid)
+            lookup.setdefault(("skill", make_key(label)), set()).add(sid)
     return names, lookup
 
 
-def _cells(text: str):
-    for value in re.split(r"<br\s*/?>|[,;\n]", text, flags=re.I):
-        value = value.strip().removeprefix("- ").strip()
-        if value and value not in ("-", "없음"):
-            yield value
+def _md_items(parsed: ParsedProfile) -> list[tuple[str, str, list[str], int]]:
+    """MD 표 → [(종류, 보여 줄 이름, 표준과 맞춰 볼 이름들, 원문 줄)]. 역할은 표준 역할 이름(role_core)도 맞춰 본다.
+    역할 칸의 사업 서술문·직책만(팀장)은 역할이 아니라 뺀다 (정규화도 역할로 저장하지 않음)"""
+    out = []
+    for row in parsed.projects:
+        r = preprocess_career_row(row)
+        if r["project"]:
+            out.append(("project", r["project"]["name"], [r["project"]["name"]], row.line))
+        out += [("domain", d, [d], row.line) for d in r["domains"]]
+        out += [("client", c["name"], [c["name"]], row.line) for c in r["clients"]]
+        out += [("role", x["clean"], [x["role_core"], x["clean"]], row.line) for x in r["roles"]
+                if not x["is_description"] and not x["title_only"]]
+        out += [("skill", s["name"], [s["name"]], row.line) for s in r["skills"]]
+    for row in parsed.formal_skills:
+        if item := preprocess_member_skill(row)["skill"]:
+            out.append(("skill", item["clean"], [item["clean"]], row.line))
+    return out
 
 
 def collect(args: dict, prev: dict, *, standard: dict, fetch_profile=None) -> dict:
@@ -85,11 +97,10 @@ def collect(args: dict, prev: dict, *, standard: dict, fetch_profile=None) -> di
                     raise
             if not isinstance(markdown, str):
                 raise ValueError("경력 MD 응답은 문자열이어야 합니다.")
-            if markdown:
-                header = re.search(r"^#\s+구성원\s+(\S+)", markdown, re.M)
-                if not header or header[1] != eid:
-                    raise ValueError(f"경력 MD 의 사번이 {eid} 와 다릅니다.")
-            nodes, graph_names = {}, set()
+            parsed = parse_markdown(markdown, file_id=eid) if markdown else None
+            if parsed and parsed.person_id != eid:
+                raise ValueError(f"경력 MD 의 사번이 {eid} 와 다릅니다.")
+            nodes, graph_keys = {}, set()
 
             def graph_node(kind, sid, label=None):
                 if kind not in expand:
@@ -98,7 +109,7 @@ def collect(args: dict, prev: dict, *, standard: dict, fetch_profile=None) -> di
                     raise ValueError("관계 항목 ID 는 문자열이어야 합니다.")
                 name = label or names.get((kind, sid), sid)
                 nodes[kind, sid, "graph"] = {"type": kind, "id": sid, "name": name, "source": "graph"}
-                graph_names.add((kind, name.casefold().strip()))
+                graph_keys.add((kind, make_key(name)))
 
             person = people[eid]
             for skill in person.get("skills") or []:
@@ -109,12 +120,13 @@ def collect(args: dict, prev: dict, *, standard: dict, fetch_profile=None) -> di
                     for sid in project.get(field) or []:
                         graph_node(kind, sid)
 
-            def md_node(kind, value, line):
-                if kind not in expand or (kind, value.casefold().strip()) in graph_names:
+            def md_node(kind, value, texts, line):
+                keys = [k for t in texts if t and (k := make_key(t))]
+                if kind not in expand or not keys or any((kind, k) in graph_keys for k in keys):
                     return
-                matched = lookup.get((kind, value.casefold().strip()), set())
+                matched = set().union(*(lookup.get((kind, k), set()) for k in keys))
                 sid = next(iter(matched)) if len(matched) == 1 else "md:" + hashlib.sha256(    # 같은 이름 표준이 여럿이면 고르지 않음
-                    f"{eid}:{kind}:{value}".encode()).hexdigest()[:20]
+                    f"{eid}:{kind}:{keys[-1]}".encode()).hexdigest()[:20]
                 if (kind, sid, "graph") in nodes:
                     return
                 node = nodes.setdefault((kind, sid, "md"), {"type": kind, "id": sid, "name": value, "source": "md",
@@ -122,15 +134,9 @@ def collect(args: dict, prev: dict, *, standard: dict, fetch_profile=None) -> di
                 if (ref := f"profile:{eid}:L{line}") not in node["refs"]:
                     node["refs"].append(ref)
 
-            if markdown:
-                parsed = parse_markdown(markdown, file_id=eid)
-                for row in parsed.projects:
-                    for kind, column in MD_FIELDS.items():
-                        for value in _cells(row.cells.get(column, "")):
-                            md_node(kind, value, row.line)
-                for row in parsed.formal_skills:
-                    for value in _cells(row.cells.get("기술", "")):
-                        md_node("skill", value, row.line)
+            if parsed:
+                for kind, value, texts, line in _md_items(parsed):
+                    md_node(kind, value, texts, line)
             notes = []
             if not markdown:
                 notes.append("원문 경력 MD 가 없거나 비어 있습니다.")
