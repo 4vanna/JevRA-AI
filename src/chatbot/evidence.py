@@ -34,30 +34,31 @@ def _catalog(standard: dict) -> tuple[dict, dict]:
             names[kind, sid] = label
             for text in (sid, label):
                 lookup.setdefault((kind, make_key(text)), set()).add(sid)
-    for row in standard.get("member_skill") or []:       # 보유기술(MS)은 프로젝트 기술(S)과 다른 ID 로 둔다
+    for row in standard.get("member_skill") or []:       # 보유기술(MS)은 프로젝트 기술(S)과 따로 찾는다 (같은 이름이 둘 다 있음)
         sid, label = row.get("id"), row.get("name") or row.get("skill")
         if isinstance(sid, str) and isinstance(label, str):
             names["skill", sid] = label
-            lookup.setdefault(("skill", make_key(label)), set()).add(sid)
+            lookup.setdefault(("member_skill", make_key(label)), set()).add(sid)
     return names, lookup
 
 
-def _md_items(parsed: ParsedProfile) -> list[tuple[str, str, list[str], int]]:
-    """MD 표 → [(종류, 보여 줄 이름, 표준과 맞춰 볼 이름들, 원문 줄)]. 역할은 표준 역할 이름(role_core)도 맞춰 본다.
+def _md_items(parsed: ParsedProfile) -> list[tuple[str, str, str, list[str], int]]:
+    """MD 표 → [(노드 종류, 표준 찾을 표, 보여 줄 이름, 표준과 맞춰 볼 이름들, 원문 줄)]. 역할은 표준 역할 이름(role_core)도 맞춰 본다.
+    프로젝트 표의 기술 = 프로젝트 기술(skill), 보유기술 표 = 보유기술(member_skill).
     역할 칸의 사업 서술문·직책만(팀장)은 역할이 아니라 뺀다 (정규화도 역할로 저장하지 않음)"""
     out = []
     for row in parsed.projects:
         r = preprocess_career_row(row)
         if r["project"]:
-            out.append(("project", r["project"]["name"], [r["project"]["name"]], row.line))
-        out += [("domain", d, [d], row.line) for d in r["domains"]]
-        out += [("client", c["name"], [c["name"]], row.line) for c in r["clients"]]
-        out += [("role", x["clean"], [x["role_core"], x["clean"]], row.line) for x in r["roles"]
+            out.append(("project", "project", r["project"]["name"], [r["project"]["name"]], row.line))
+        out += [("domain", "domain", d, [d], row.line) for d in r["domains"]]
+        out += [("client", "client", c["name"], [c["name"]], row.line) for c in r["clients"]]
+        out += [("role", "role", x["clean"], [x["role_core"], x["clean"]], row.line) for x in r["roles"]
                 if not x["is_description"] and not x["title_only"]]
-        out += [("skill", s["name"], [s["name"]], row.line) for s in r["skills"]]
+        out += [("skill", "skill", s["name"], [s["name"]], row.line) for s in r["skills"]]
     for row in parsed.formal_skills:
         if item := preprocess_member_skill(row)["skill"]:
-            out.append(("skill", item["clean"], [item["clean"]], row.line))
+            out.append(("skill", "member_skill", item["clean"], [item["clean"]], row.line))
     return out
 
 
@@ -120,11 +121,11 @@ def collect(args: dict, prev: dict, *, standard: dict, fetch_profile=None) -> di
                     for sid in project.get(field) or []:
                         graph_node(kind, sid)
 
-            def md_node(kind, value, texts, line):
+            def md_node(kind, table, value, texts, line):
                 keys = [k for t in texts if t and (k := make_key(t))]
                 if kind not in expand or not keys or any((kind, k) in graph_keys for k in keys):
                     return
-                matched = set().union(*(lookup.get((kind, k), set()) for k in keys))
+                matched = set().union(*(lookup.get((table, k), set()) for k in keys))
                 sid = next(iter(matched)) if len(matched) == 1 else "md:" + hashlib.sha256(    # 같은 이름 표준이 여럿이면 고르지 않음
                     f"{eid}:{kind}:{keys[-1]}".encode()).hexdigest()[:20]
                 if (kind, sid, "graph") in nodes:
@@ -135,8 +136,8 @@ def collect(args: dict, prev: dict, *, standard: dict, fetch_profile=None) -> di
                     node["refs"].append(ref)
 
             if parsed:
-                for kind, value, texts, line in _md_items(parsed):
-                    md_node(kind, value, texts, line)
+                for kind, table, value, texts, line in _md_items(parsed):
+                    md_node(kind, table, value, texts, line)
             notes = []
             if not markdown:
                 notes.append("원문 경력 MD 가 없거나 비어 있습니다.")
