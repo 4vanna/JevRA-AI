@@ -105,10 +105,17 @@ class AgentCompareTest(unittest.TestCase):
         self.assertEqual(r["results"]["compare_people"]["table"]["average"]["level"], 1.5)
         self.assertEqual(self.searched[0], {"filters": {}, "target": {"employeeName": "V014"}})   # Java 는 검색 조건이 아님
 
-    def test_no_basis_fails_after_retries(self):
-        r = self.ask(cap(7), {})                                             # 도구 되묻기 전: 재실행 뒤 실패 안내
+    def test_no_basis_asks_without_retry(self):
+        r = self.ask(cap(7), {})                                             # 사용자가 골라야 함: 재실행 없이 멈춤 (이어서 실행은 #137)
         self.assertEqual(r["type"], "notice")
-        self.assertEqual(r["problem"]["tool"], "compare_people")
+        self.assertEqual((r["problem"]["tool"], r["problem"]["kind"], r["repairs"]), ("compare_people", "ask", 0))
+        self.assertNotIn("reason", r)
+
+    def test_target_not_in_backend_is_missing_without_retry(self):
+        """백엔드에 대상 역량이 없음(missing) → 재실행 없이 NOT_FOUND 안내"""
+        with mock.patch.object(backend, "capabilities", side_effect=backend.BackendError("missing", "구성원 없음")):
+            r = self.ask(V014, {"skillIds": ["S001"]})
+        self.assertEqual((r["problem"]["cause"], r["repairs"], r["reason"]), ("missing", 0, "NOT_FOUND"))
 
 
 if __name__ == "__main__":

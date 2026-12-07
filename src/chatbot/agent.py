@@ -1,21 +1,33 @@
 """챗봇 에이전트 (LangGraph): 질문 → 해석·계획 → 도구 실행 → 검증 → 답변  (플로우차트 v7 ①)
 
     START → interpret ─(되묻기·안내)──────────────────────────→ END
-                └→ plan → execute → verify ─(정상)→ answer → END
+                └→ plan → execute → verify ─(정상·다시 해도 같은 문제)→ answer → END
                              ↑          │
-                             └─ repair ←┘ (오류·누락·조건 불일치, 최대 MAX_REPAIR번. 넘으면 answer 가 실패 안내)
+                             └─ repair ←┘ (통신 실패만, 최대 MAX_REPAIR번. 넘으면 answer 가 실패 안내)
 
     interpret  ⑤ 1~7: 입력 검사·질문 해석·표준 ID 연결·되묻기 (query.respond 그대로)
     plan       ⑤ 8: 목적 → 분기 ①~④ → 도구 순서 (③). 계획은 여기서 한 번
     execute    결과가 없는 단계만 순서대로 실행. 앞 단계 결과는 results 로 넘긴다
     verify     코드로 판정: error(도구 실패) / missing(필수 결과가 없거나 모양이 틀림) / mismatch(요청 조건이 검색에 그대로 안 들어감)
-    repair     문제 단계부터 다시 실행: 그 단계 이후 결과를 지우고 인자를 계획대로 되돌린다
-    answer     숫자는 도구 결과로 코드가 쓴다
+               + 원인(cause): 도구 오류는 도구가 붙인 kind, 결과 누락·조건 불일치는 bug
+    repair     원인이 network 이고 재실행 가능한 도구일 때만. 문제 단계부터 같은 인자로 다시 (그 단계 이후 결과를 지움)
+    answer     숫자는 도구 결과로 코드가 쓴다. 실패 안내는 reason(NOTICE_REASON) + 완료된 단계 결과
+
+오류 원인 (도구 오류의 kind, ERROR_KINDS)
+    network       통신 실패·시간 초과·Jev 전원 실패      그 단계만 재실행 (최대 MAX_REPAIR번) → 그래도 실패면 TEMPORARY_ERROR
+    request       도구가 거른 입력 오류·미지원 조건       재실행 안 함 → INVALID_INPUT
+    invalid_args  명세와 다른 입력 (도구를 부르지 않음)   재실행 안 함 → INVALID_INPUT
+    missing       데이터 없음 (서버 404, peers 없음 등)  재실행 안 함 → NOT_FOUND
+    ask           사용자가 골라야 함                     재실행 안 함, 되묻기 (이어서 실행은 #137)
+    bug           코드 버그·결과 모양 틀림·원인 없는 오류  재실행 안 함 → TEMPORARY_ERROR, 로그에 남김
+    Jev 일부 실패는 도구 안에서 처리한다 (evaluate: 실패한 사람만 한 번 더, 그래도 실패면 None 으로 두고 계속).
+    조건을 빼고 계속할 수 있는 경우도 도구가 ok + notes 로 돌려준다 (search: 지원 안 하는 조건, evidence: MD 없음).
 
 검색 0명은 정상 결과: 뒤 단계는 건너뛰고(skipped) 맞지 않은 조건을 안내한다. 조건을 풀거나 다시 검색하지 않는다.
 
 도구 형식: TOOLS[이름] 은 ToolSpec 명세 등록부 (호출하면 fn(args, prev) 실행).
-    상태는 ok · error · ask · skipped 4개로 고정. 명세와 다른 입력은 도구를 부르지 않고 invalid_args 오류 (재실행 안 함).
+    상태는 ok · error · ask · skipped 4개로 고정. error 에는 원인 kind 를 붙인다 (없으면 bug 로 봄).
+    명세와 다른 입력은 도구를 부르지 않고 invalid_args 오류 (재실행 안 함).
     prev = 앞 단계 결과 {도구 이름: 결과}. 도구끼리는 서로 부르지 않는다. 데이터는 backend.py 로 직접 가져와도 된다 (compare_people).
     search_people 는 실제로 적용한 조건을 applied 로 돌려준다 (args 와 다르면 mismatch).
     등록 도구 6개: search_people (search.py), evaluate_candidates (evaluate.py), get_career_evidence (evidence.py),
@@ -43,6 +55,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import logging
 from pathlib import Path
 import re
 from typing import Any, Callable, TypedDict
@@ -52,12 +65,19 @@ from langgraph.graph import END, START, StateGraph
 from query import member_skill_ids, respond   # 먼저: src 하위 폴더(preprocess·normalize)를 sys.path 에 넣는다
 from preprocess import _standard
 import aggregate
+import backend
 import compare
 import evaluate
 import evidence
+import judge
 import search
 
+log = logging.getLogger("jevra.agent")       # main.py 의 jevra 로거 아래
+
 MAX_REPAIR = 2
+ERROR_KINDS = ("network", "request", "invalid_args", "missing", "ask", "bug")    # 도구 오류 원인. 재실행은 network 만
+NOTICE_REASON = {"network": "TEMPORARY_ERROR", "bug": "TEMPORARY_ERROR", "request": "INVALID_INPUT",
+                 "invalid_args": "INVALID_INPUT", "missing": "NOT_FOUND"}       # 원인 → 실패 안내 reason (ask 는 되묻기)
 
 # ---------------------------------------------------------------------------
 # 분기 (흐름 v5.1: 목적 7개 → 분기 4개. 분기마다 찾을 것·보여줄 것·기본 펼칠 것, intent 는 세부 목적으로 그대로 둠)
@@ -415,10 +435,19 @@ def run_tool(name: str, args: Any, prev: dict | None = None) -> dict:
         return {"status": "error", "kind": "invalid_args", "error": f"{name} 입력 오류: {err}"}
     try:
         out = entry(args, prev if prev is not None else {})
-    except Exception as e:
-        return {"status": "error", "error": f"{type(e).__name__}: {e}"}
+    except (backend.BackendError, judge.JevError, OSError) as e:                 # 통신·서버 응답 실패
+        kind = e.kind if isinstance(e, backend.BackendError) else "network"
+        log.warning("%s 실패 (%s): %s", name, kind, e)
+        return {"status": "error", "kind": kind, "error": f"{type(e).__name__}: {e}"}
+    except Exception as e:                                                       # 코드 버그: 다시 해도 같다
+        log.exception("%s 실행 중 버그", name)
+        return {"status": "error", "kind": "bug", "error": f"{type(e).__name__}: {e}"}
     if not isinstance(out, dict) or out.get("status") not in TOOL_STATUSES:
-        return {"status": "error", "error": f"{name} 결과 상태는 {' / '.join(TOOL_STATUSES)} 중 하나여야 합니다."}
+        log.error("%s 결과 상태가 잘못됨: %r", name, out.get("status") if isinstance(out, dict) else out)
+        return {"status": "error", "kind": "bug", "error": f"{name} 결과 상태는 {' / '.join(TOOL_STATUSES)} 중 하나여야 합니다."}
+    if out["status"] == "error" and out.get("kind") not in ERROR_KINDS:
+        log.error("%s 오류에 원인(kind)이 없음: %s", name, out.get("error"))
+        out = {**out, "kind": "bug"}
     return out
 
 # ---------------------------------------------------------------------------
@@ -431,7 +460,7 @@ class State(TypedDict, total=False):
     route: dict             # 분기·보여줄 것·펼칠 것
     steps: list             # [{tool, args}]
     results: list           # steps 와 같은 순서. 아직 안 했으면 None
-    problem: dict | None    # verify: {step, tool, kind, error}
+    problem: dict | None    # verify: {step, tool, kind, cause, error}
     repairs: int
     response: dict          # 최종 응답
 
@@ -487,6 +516,8 @@ def check(step: dict, out: dict | None) -> str | None:
     if status == "skipped":
         return None
     if status == "error":
+        if out.get("kind") == "ask":                                              # 도구가 보기를 붙여 되물음 (compare 비교 기준)
+            return "ask" if _ask_shape(out.get("ask")) else "missing"
         return "invalid_args" if out.get("kind") == "invalid_args" else "error"
     if status == "ask":
         return "ask" if _ask_shape(out.get("ask")) else "missing"
@@ -500,23 +531,32 @@ def check(step: dict, out: dict | None) -> str | None:
     return None
 
 
+def cause(kind: str, out: dict | None) -> str:
+    """문제 종류 → 원인 (ERROR_KINDS). 도구 오류는 도구가 붙인 kind, 결과 누락·조건 불일치는 코드 문제라 bug"""
+    if kind == "error":
+        return out["kind"] if out.get("kind") in ERROR_KINDS else "bug"
+    return kind if kind in ("invalid_args", "ask") else "bug"
+
+
 def verify(s: State) -> State:
     for i, (step, out) in enumerate(zip(s["steps"], s["results"])):
         if kind := check(step, out):
-            return {"problem": {"step": i, "tool": step["tool"], "kind": kind, "error": (out or {}).get("error")}}
+            return {"problem": {"step": i, "tool": step["tool"], "kind": kind, "cause": cause(kind, out or {}),
+                                "error": (out or {}).get("error")}}
     return {"problem": None}
 
 
 def after_verify(s: State) -> str:
+    """재실행은 통신 실패(network)이고 명세가 재실행 가능한 도구일 때만. 다른 원인은 다시 해도 같아 바로 안내"""
     p = s["problem"]
-    if not p or p["kind"] in ("invalid_args", "ask"):
+    spec = tool_spec(p["tool"]) if p else None
+    if not p or p["cause"] != "network" or (spec and not spec.retryable) or s["repairs"] >= MAX_REPAIR:
         return "answer"
-    return "repair" if s["repairs"] < MAX_REPAIR else "answer"
+    return "repair"
 
 
 def repair(s: State) -> State:
-    """문제 단계부터 다시. 앞 단계 결과는 그대로 쓴다.
-    ponytail: 원인 상관없이 같은 인자로 다시 실행. 원인별 보정(Jev 크기 거절 → 나눠 묻기 등)은 도구가 생기면 여기에 추가"""
+    """문제 단계부터 같은 인자로 다시. 앞 단계 결과는 그대로 쓴다"""
     i = s["problem"]["step"]
     steps = plan_steps(s["query"], s["route"], s["req"].get("askedAt"))
     return {"steps": steps, "results": s["results"][:i] + [None] * (len(steps) - i), "repairs": s["repairs"] + 1}
@@ -537,7 +577,8 @@ def answer(s: State) -> State:
         message = "조건에 맞는 사람이 없어요." + (f" 조건: {', '.join(conds)}" if conds else "")
     else:
         message = f"조건에 맞는 {len(found)}명을 찾았어요."
-    return {"response": {"type": "notice" if p else "answer", "message": message, **r, "query": s["query"],
+    reason = {"reason": NOTICE_REASON[p["cause"]]} if p and p["cause"] in NOTICE_REASON else {}
+    return {"response": {"type": "notice" if p else "answer", **reason, "message": message, **r, "query": s["query"],
                          "steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
                                    for st, out in zip(s["steps"], s["results"])],
                          "results": done, "repairs": s["repairs"], "problem": p}}
