@@ -43,9 +43,10 @@ EXAMPLE = {
 
 
 class Tools:
-    """가짜 도구. calls: 부른 순서. fail: {도구: 실패할 횟수}. found: 검색 결과 사람 수. applied: 검색이 돌려줄 applied (기본은 args 그대로)"""
-    def __init__(self, found=2, fail=None, applied=None):
-        self.calls, self.fail, self.found, self.applied = [], dict(fail or {}), found, applied
+    """가짜 도구. calls: 부른 순서. fail: {도구: 실패할 횟수}, kind: 실패 원인. found: 검색 결과 사람 수.
+    applied: 검색이 돌려줄 applied (기본은 args 그대로)"""
+    def __init__(self, found=2, fail=None, applied=None, kind="network"):
+        self.calls, self.fail, self.found, self.applied, self.kind = [], dict(fail or {}), found, applied, kind
         self.table = {t: self.make(t) for t in agent.TOOLS}
 
     def make(self, name):
@@ -53,7 +54,7 @@ class Tools:
             self.calls.append(name)
             if self.fail.get(name):
                 self.fail[name] -= 1
-                return {"status": "error", "error": "가짜 실패"}
+                return {"status": "error", "kind": self.kind, "error": "가짜 실패"}
             if name == "search_people":
                 return {"status": "ok", "candidates": [person(f"V{i:03d}") for i in range(self.found)],
                         "applied": self.applied if self.applied is not None else args}
@@ -135,7 +136,7 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(r["repairs"], 0)
         self.assertIn("없어요", r["message"])
 
-    def test_failed_step_reruns_only_from_there(self):
+    def test_network_failure_reruns_only_from_there(self):
         t = Tools(fail={"evaluate_candidates": 1})
         r = run(query(), t)
         self.assertEqual(r["type"], "answer")
@@ -148,14 +149,48 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(r["type"], "notice")
         self.assertEqual(r["repairs"], agent.MAX_REPAIR)
         self.assertEqual(t.calls.count("evaluate_candidates"), agent.MAX_REPAIR + 1)
-        self.assertEqual(r["problem"]["kind"], "error")
+        self.assertEqual((r["problem"]["kind"], r["problem"]["cause"], r["reason"]), ("error", "network", "TEMPORARY_ERROR"))
         self.assertIn("search_people", r["results"])                 # 완료된 결과는 남긴다
+
+    def test_same_error_is_not_retried(self):
+        """다시 해도 같은 오류(입력 오류·미지원 조건·데이터 없음·버그)는 재실행 0번, 원인별 reason 으로 바로 안내"""
+        cases = {"request": "INVALID_INPUT", "invalid_args": "INVALID_INPUT", "missing": "NOT_FOUND", "bug": "TEMPORARY_ERROR",
+                 None: "TEMPORARY_ERROR"}                                                # 원인 없는 오류는 bug 로 본다
+        for kind, reason in cases.items():
+            with self.subTest(kind=kind):
+                t = Tools(fail={"evaluate_candidates": 99}, kind=kind)
+                r = run(query(), t)
+                self.assertEqual(t.calls, ["search_people", "evaluate_candidates"])
+                self.assertEqual((r["type"], r["repairs"], r["problem"]["cause"], r["reason"]),
+                                 ("notice", 0, kind or "bug", reason))
+                self.assertIn("search_people", r["results"])
+
+    def test_exception_is_split_into_network_and_bug(self):
+        """도구 예외: 통신 오류(OSError·JevError·BackendError)는 network 로 재실행, 그 밖은 bug 로 로그만 남기고 재실행 안 함"""
+        for exc, kind, calls in [(TimeoutError("시간 초과"), "network", agent.MAX_REPAIR + 1),
+                                 (agent.judge.JevError("Jev 연결 실패"), "network", agent.MAX_REPAIR + 1),
+                                 (agent.backend.BackendError("missing", "없음"), "missing", 1),
+                                 (KeyError("ranked"), "bug", 1)]:
+            with self.subTest(kind=kind, exc=type(exc).__name__):
+                t = Tools()
+                def boom(args, prev, exc=exc):
+                    t.calls.append("evaluate_candidates")
+                    raise exc
+                t.table["evaluate_candidates"] = boom
+                with self.assertLogs(agent.log, "WARNING"):
+                    r = run(query(), t)
+                self.assertEqual((t.calls.count("evaluate_candidates"), r["problem"]["cause"]), (calls, kind))
+
+    def test_not_retryable_tool_is_not_retried(self):
+        t = Tools(fail={"aggregate_capabilities": 1})                                   # 명세 retryable=False
+        r = run(query(intent="skill_distribution"), t)
+        self.assertEqual((t.calls.count("aggregate_capabilities"), r["repairs"], r["reason"]), (1, 0, "TEMPORARY_ERROR"))
 
     def test_search_that_drops_a_condition_is_mismatch(self):
         t = Tools(applied={"filters": {}, "target": {}})
         r = run(query(), t)
-        self.assertEqual(r["problem"]["kind"], "mismatch")
-        self.assertEqual(t.calls.count("search_people"), agent.MAX_REPAIR + 1)
+        self.assertEqual((r["problem"]["kind"], r["problem"]["cause"]), ("mismatch", "bug"))
+        self.assertEqual(t.calls.count("search_people"), 1)                   # 같은 인자로 다시 해도 같다
 
     def test_missing_required_output(self):
         t = Tools()

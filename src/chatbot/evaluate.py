@@ -3,7 +3,8 @@
     조건      질문 해석에서 연결된 조건 전부 (score.base_conditions: 기술·고객사·도메인·역할·프로젝트·모호한 요구·비슷한 경험·경력·투입 시점)
               직무·스킬셋("개발자")은 찾는 대상을 가리키는 일반어라 뺌. 조건이 없으면 Jev 없이 검색 순서
     Jev       후보 한 명당 요청 1번, 조건마다 Noul 질문 1개 「이 직원은 {조건}에 해당하는가?」 → 0~1 적합 확률 그대로
-              후보 근거 = 경력 프로젝트를 표준 이름으로 풀어 쓴 글 (score.candidate_text). 실패하면 그 사람 점수는 None (0 아님)
+              후보 근거 = 경력 프로젝트를 표준 이름으로 풀어 쓴 글 (score.candidate_text). 실패한 사람만 한 번 더 묻고, 그래도 실패하면 그 사람 점수는 None (0 아님)
+              전원 실패면 오류 kind network (에이전트가 이 단계를 다시 실행)
               검색된 사람 전원 평가 (실험: 앞 N명만 평가하면 추천 10명이 크게 바뀜, 180명도 5초). EVALUATE_JEV_LIMIT 로 상한을 둘 수 있음
     축        후보 간 점수 차이(표준편차)가 큰 조건 순. 노이즈의 MIN_SNR배 미만은 축 아님 (다 비슷하면 축 0개 = 산점도 없음)
               두 번째 축은 첫 축과 상관이 CORR_MAX 미만인 것 중 차이가 가장 큰 것 (같이 움직이면 산점도가 대각선 한 줄).
@@ -108,6 +109,9 @@ def run(args: dict, prev: dict) -> dict:
     judged = people[:JEV_LIMIT] if conds else []                                   # JEV_LIMIT None = 전원
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
         scores = list(pool.map(lambda d: judge_one(d, q, conds, asked), judged))
+        again = [i for i, s in enumerate(scores) if s and all(v is None for v in s.values())]    # 실패한 사람만 한 번 더
+        for i, s in zip(again, pool.map(lambda i: judge_one(judged[i], q, conds, asked), again)):
+            scores[i] = s
     rows = [{"employeeId": d["employeeId"], "scores": s} for d, s in zip(judged, scores)]
     rows += [{"employeeId": d["employeeId"], "scores": {c["key"]: None for c in conds}} for d in people[len(judged):]]
     if conds and JEV_LIMIT is not None and len(people) > JEV_LIMIT:
@@ -116,7 +120,7 @@ def run(args: dict, prev: dict) -> dict:
     if failed:
         notes.append(f"{failed}명은 Jev 평가에 실패해 순위 없이 뒤에 보여 줍니다.")
     if judged and failed == len(judged):
-        return {"status": "error", "error": "Jev 평가가 모두 실패했습니다."}        # 에이전트가 이 단계만 다시 실행
+        return {"status": "error", "kind": "network", "error": "Jev 평가가 모두 실패했습니다."}   # 에이전트가 이 단계만 다시 실행
     axes, stats = pick_axes(conds, rows)
     return {"status": "ok", "ranked": {"conditions": [{"key": c["key"], "label": c["label"], "kind": c["kind"]} for c in conds],
                                        "rows": order(rows, axes), "axes": axes, "axisStats": stats, "notes": notes}}

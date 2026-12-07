@@ -75,14 +75,16 @@ python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만�
 
 ```text
 interpret ─(되묻기·안내)→ 끝
-    └→ plan → execute → verify ─(정상)→ answer
+    └→ plan → execute → verify ─(정상·다시 해도 같은 문제)→ answer
                  ↑          │
-                 └─ repair ←┘ (실행 오류·결과 누락·조건 불일치, 최대 2회)
+                 └─ repair ←┘ (통신 실패만, 최대 2회)
 ```
 
 - interpret: 질문 해석 (`query.py`). 목적·조건 → 표준 ID 연결, 못 찾으면 되묻기
 - plan: 목적 → 분기 ①~④ → 도구 실행 순서 (처음에 한 번)
 - verify: 도구 결과를 코드로 검사. 검색 0명은 정상 결과 (조건을 풀어 다시 검색하지 않음)
+- repair: 오류 원인(`kind`)별로 처리. 통신 실패(`network`)만 그 단계를 다시 실행하고, 입력 오류·미지원 조건(`request`·`invalid_args`)·데이터 없음(`missing`)·코드 버그(`bug`)는 다시 하지 않고 바로 안내 (`INVALID_INPUT`·`NOT_FOUND`·`TEMPORARY_ERROR` + 완료된 단계 결과). 사용자가 골라야 하면(`ask`) 되묻기
+- Jev 일부 실패는 평가 도구 안에서 실패한 사람만 한 번 더 묻고, 그래도 실패하면 그 사람 점수를 None으로 두고 계속
 
 | 분기 | 도구 순서 |
 |---|---|
@@ -95,7 +97,7 @@ interpret ─(되묻기·안내)→ 끝
 |---|---|---|---|---|---|
 | 사람 찾기 `search_people` | `src/chatbot/search.py` | `filters`, `target` | `candidates` | O | 질문 조건으로 사람별 상세를 거름, 0명도 정상. 데이터는 `backend.search()` |
 | 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | `query`*, `askedAt` | `ranked` | O | 조건별 Jev Noul 적합 확률 → 축 2개 → 추천 최대 10명 |
-| 경력 근거 `get_career_evidence` | `src/chatbot/evidence.py` | 추천 인원의 원문 경력 MD 전체 + 그래프에 있는 펼칠 것 노드 (그래프에 없는 경력은 원문 MD로). 원문은 `backend.profile_md()` (가짜 모드 `JEVRA_PROFILES_PATH`, 기본 `data/generated`) |
+| 경력 근거 `get_career_evidence` | `src/chatbot/evidence.py` | `expand` | `evidence` | O | 추천 인원의 원문 경력 MD 전체 + 그래프에 있는 펼칠 것 노드 (그래프에 없는 경력은 원문 MD로, `backend.profile_md()`) |
 | 분포 집계 `aggregate_capabilities` | `src/chatbot/aggregate.py` | `dimensions`* | `bars` | X | 검색된 사람의 기술·역할·도메인·고객사·프로젝트·직무별 인원 (화면은 트리맵) |
 | 비교 `compare_people` | `src/chatbot/compare.py` | `focus` | `table` | O | 한 명 vs 비교 집단 평균 (비교표·평균 대비 산점도) |
 | 되묻기 `ask_user` | `src/chatbot/agent.py` | `about`*, `question`*, `options`* | `ask` | X | 사용자에게 선택지(보기)를 제시해 되묻기 요청 (이어서 실행은 #137) |
