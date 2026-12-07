@@ -279,8 +279,8 @@ class ToolsWithMockedBackendTest(unittest.TestCase):
                         patch.object(backend, "profile_md", side_effect=lambda eid: SAMPLE_MD if eid == "V014" else f"# 구성원 {eid}\n"), \
                         patch.object(judge, "_cached", side_effect=fake_noul):
                     res = agent.run({"question": "테스트", "askedAt": "2026-12-07"})
-                self.assertEqual((res["type"], res["branch"], res["repairs"]), ("answer", branch, 0))
-                self.assertIsNone(res["problem"])
+                self.assertEqual((res["type"], res["branch"], res["agent"]["repairs"]), ("answer", branch, 0))
+                self.assertIsNone(res["agent"]["problem"])
 
 
 # 실제 BE 응답 (배포 Swagger 모양 그대로, 2026-12-07)
@@ -405,7 +405,7 @@ class BackendRealApiTest(unittest.TestCase):
         with patch.object(agent, "respond", return_value=q):
             r = agent.run({"question": "다음 달 지원 나갈 팀원", "askedAt": "2026-12-07"})
         self.assertEqual(fake.calls[0]["body"]["filters"], {"skillIds": ["S001"], "myTeam": True})
-        self.assertEqual((r["type"], r["reason"], r["repairs"]), ("notice", "NO_TEAM", 0))
+        self.assertEqual((r["type"], r["status"], r["results"], r["agent"]["repairs"]), ("answer", "NO_TEAM", [], 0))   # BE Answer.status
         self.assertIn("팀이 없어", r["message"])
 
     def test_chat_header_token_reaches_tools(self):

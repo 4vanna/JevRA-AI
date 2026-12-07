@@ -13,7 +13,9 @@
                + 원인(cause): 도구 오류는 도구가 붙인 kind, 결과 누락·조건 불일치는 bug
     repair     원인이 network 이고 재실행 가능한 도구일 때만. 문제 단계부터 같은 인자로 다시 (그 단계 이후 결과를 지움)
     answer     숫자는 도구 결과로 코드가 쓴다. 실패 안내는 reason(NOTICE_REASON) + 완료된 단계 결과
-               names = 응답(질문 해석·도구 결과)에 나온 표준 ID → 이름 (#135)
+               응답 = BE Answer 모양 (#135, BE 가 그대로 중계): type·status(OK | NO_TEAM)·message·query·resolved·unapplied·names
+                      results(사람 상세, 추천 순) · score(평가) · evidence(근거 노드, 원문은 FE 가 /profile) · compare · distribution
+                      agent = {steps, repairs, problem, results(도구 원본, 큰 값은 뺌)}. graph 는 BE 가 results 로 만든다
 
 오류 원인 (도구 오류의 kind, ERROR_KINDS)
     network       통신 실패·시간 초과·Jev 전원 실패      그 단계만 재실행 (최대 MAX_REPAIR번) → 그래도 실패면 TEMPORARY_ERROR
@@ -663,11 +665,52 @@ def ask_back(s: State) -> dict:
                         "resume": {"step": i, "query": q}}}
 
 
+DIST_KEY = {"skill": "skills", "role": "roles", "domain": "domains", "client": "clients", "project": "projects", "job": "jobs"}
+
+
+def to_compare(c: dict, people: list[dict]) -> dict:
+    """compare_people 결과 → BE Answer.compare 모양 {status, basis, skillset, target, holders} (FE GraphView Holder 기준, #135)
+    ponytail: 안쪽 칸 이름은 BE 확인 대기 (skillset {id, name, jobId}·holder {id, name, years, level, grade})"""
+    if not isinstance(c.get("basis"), dict):
+        return None
+    who = {p.get("employeeId"): p.get("name") for p in people}
+    holder = lambda x: {"id": x["employeeId"], "name": who.get(x["employeeId"]), "years": x.get("years"), "level": x.get("level"), "grade": ""}
+    b = c["basis"]
+    me = next((x for x in c.get("points") or [] if x.get("self")), None)
+    return {"status": "OK", "basis": "MEMBER_SKILL" if b["type"] == "memberSkill" else "SKILLSET",
+            "skillset": {"id": b["id"], "name": b["name"], "jobId": None},
+            "target": holder(me) if me else None, "holders": [holder(x) for x in c.get("points") or [] if not x.get("self")],
+            "average": (c.get("table") or {}).get("average")}
+
+
+def to_distribution(bars: list[dict]) -> dict | None:
+    """aggregate_capabilities 결과 → BE Answer.distribution 모양 {totalEmployees, skills, roles, …} (#135)"""
+    if not isinstance(bars, list):
+        return None
+    out = {"totalEmployees": max((b["total"] for b in bars), default=0)}
+    for b in bars:
+        out[DIST_KEY.get(b["dimension"], b["dimension"])] = [{"id": x["id"], "name": x["name"], "count": x["count"], "group": x.get("group")}
+                                                            for x in b["rows"]]
+    return out
+
+
+def slim(done: dict) -> dict:
+    """agent.results 에 둘 도구 원본: 응답 다른 칸과 겹치는 큰 값(사람 상세·원문 MD)은 뺀다"""
+    out = dict(done)
+    if "search_people" in out:
+        out["search_people"] = {**out["search_people"], "candidates": [c.get("employeeId") for c in out["search_people"].get("candidates") or []]}
+    if "get_career_evidence" in out:
+        out["get_career_evidence"] = {**out["get_career_evidence"],
+                                      "evidence": [{k: v for k, v in e.items() if k != "markdown"} for e in out["get_career_evidence"].get("evidence") or []]}
+    return out
+
+
 def answer(s: State) -> State:
     p, r = s["problem"], s["route"]
     if p and p["cause"] == "ask":
         return {"response": ask_back(s)}
-    done = {st["tool"]: out for st, out in zip(s["steps"], s["results"]) if out and out.get("status") == "ok"}
+    done = {st["tool"]: out for i, (st, out) in enumerate(zip(s["steps"], s["results"]))
+            if out and out.get("status") == "ok" and not (p and p["step"] == i)}   # 검증에서 문제난 단계 결과는 화면에 쓰지 않음
     found = (done.get("search_people") or {}).get("candidates")
     unapplied = (done.get("search_people") or {}).get("unapplied") or []
     skip, missed = {u.get("field") for u in unapplied if isinstance(u, dict)}, unapplied_names(s["query"], unapplied)
@@ -687,12 +730,22 @@ def answer(s: State) -> State:
         message = f"조건에 맞는 {len(found)}명을 찾았어요."
     if missed and not p:                                          # 못 거른 조건은 빼고 진행했음을 항상 알린다
         message += f" {', '.join(missed)} 조건은 반영하지 못했어요."
-    reason = {"reason": "NO_TEAM" if p.get("code") == "NO_TEAM" else NOTICE_REASON[p["cause"]]} if p and p["cause"] in NOTICE_REASON else {}
-    return {"response": {"type": "notice" if p else "answer", **reason, "message": message, **r, "query": s["query"],
-                         "steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
-                                   for st, out in zip(s["steps"], s["results"])],
-                         "results": done, "unapplied": unapplied, "names": used_names(s["query"], done),
-                         "repairs": s["repairs"], "problem": p}}
+    no_team = bool(p and p.get("code") == "NO_TEAM")               # 단기 지원인데 팀이 없음 → answer + status NO_TEAM (BE Answer)
+    reason = {"reason": NOTICE_REASON[p["cause"]]} if p and not no_team and p["cause"] in NOTICE_REASON else {}
+    ranked = (done.get("evaluate_candidates") or {}).get("ranked")
+    order = {row["employeeId"]: i for i, row in enumerate((ranked or {}).get("rows") or [])}
+    people = sorted(found or [], key=lambda d: order.get(d.get("employeeId"), len(order)))   # 추천 순 (평가 없으면 검색 순)
+    ev = (done.get("get_career_evidence") or {}).get("evidence")
+    agent = {"steps": [{"tool": st["tool"], "status": (out or {}).get("status"), "error": (out or {}).get("error")}
+                       for st, out in zip(s["steps"], s["results"])],
+             "repairs": s["repairs"], "problem": p, "results": slim(done)}
+    return {"response": {"type": "notice" if p and not no_team else "answer", **({} if p and not no_team else {"status": "NO_TEAM" if no_team else "OK"}),
+                         **reason, "message": message, **r, "query": s["query"], "resolved": s["query"].get("resolved") or [],
+                         "results": people, "score": ranked,
+                         "evidence": [{k: v for k, v in e.items() if k != "markdown"} for e in ev] if ev is not None else None,  # 원문은 FE 가 /profile 로
+                         "compare": to_compare(done["compare_people"], people) if "compare_people" in done else None,
+                         "distribution": to_distribution(done["aggregate_capabilities"].get("bars")) if "aggregate_capabilities" in done else None,
+                         "unapplied": unapplied, "names": used_names(s["query"], done), "agent": agent}}
 
 
 def build():

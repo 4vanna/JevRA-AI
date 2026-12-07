@@ -129,9 +129,9 @@ class EvaluateTest(unittest.TestCase):
         with mock.patch.object(agent, "respond", return_value=query(JAVA)), mock.patch.dict(agent.TOOLS, tools), \
                 mock.patch.object(evaluate.judge, "_cached", jev):
             r = agent.run({"question": "Java 개발자", "askedAt": "2026-12-04"})
-        self.assertEqual((r["type"], r["reason"], r["repairs"]), ("notice", "TEMPORARY_ERROR", agent.MAX_REPAIR))
+        self.assertEqual((r["type"], r["reason"], r["agent"]["repairs"]), ("notice", "TEMPORARY_ERROR", agent.MAX_REPAIR))
         self.assertEqual(jev.calls, 2 * 2 * (agent.MAX_REPAIR + 1))                               # 2명 × (처음 + 한 번 더) × 실행 횟수
-        self.assertIn("search_people", r["results"])
+        self.assertIn("search_people", r["agent"]["results"])
 
     def test_jev_limit(self):
         with mock.patch.object(evaluate, "JEV_LIMIT", 3):
@@ -158,15 +158,34 @@ class EvaluateTest(unittest.TestCase):
         """에이전트 흐름 안에서: 사람 찾기(가짜) → 평가(진짜, 가짜 Jev) → 경력 근거(가짜)"""
         found = people(5)
         tools = {"search_people": lambda args, prev: {"status": "ok", "candidates": found, "applied": args},
-                 "get_career_evidence": lambda args, prev: {"status": "ok", "evidence": []}}
+                 "get_career_evidence": lambda args, prev: {"status": "ok", "evidence": [
+                     {"employeeId": "V000", "markdown": "# 원문", "nodes": [{"type": "skill", "id": "S001", "name": "Java", "source": "graph"}]}]}}
         jev = FakeJev([[0.9, 0.9], [0.2, 0.8], [0.8, 0.1], [0.5, 0.5], [0.1, 0.2]])
         with mock.patch.object(agent, "respond", return_value=query(JAVA, PAY)), mock.patch.dict(agent.TOOLS, tools), \
                 mock.patch.object(evaluate.judge, "_cached", jev):
             r = agent.run({"question": "결제 시스템 설계해 본 Java 개발자", "askedAt": "2026-12-04"})
-        self.assertEqual((r["type"], r["problem"]), ("answer", None))
-        self.assertEqual(r["results"]["evaluate_candidates"]["ranked"]["axes"], ["c0", "c1"])
+        self.assertEqual((r["type"], r["agent"]["problem"]), ("answer", None))
+        self.assertEqual(r["agent"]["results"]["evaluate_candidates"]["ranked"]["axes"], ["c0", "c1"])
         self.assertEqual(r["names"]["S001"], "Java")                              # 응답에 나온 표준 ID → 이름 (#135)
         self.assertNotIn("V000", r["names"])                                      # 사번은 표준이 아님
+
+    def test_answer_is_be_answer_shape(self):
+        """응답 = BE Answer 모양 (#135): results 는 추천 순 사람 상세, score 는 평가, evidence 는 원문 없이 노드만"""
+        found = people(5)
+        tools = {"search_people": lambda args, prev: {"status": "ok", "candidates": found, "applied": args},
+                 "get_career_evidence": lambda args, prev: {"status": "ok", "evidence": [{"employeeId": "V000", "markdown": "# 원문", "nodes": []}]}}
+        jev = FakeJev([[0.2, 0.8], [0.9, 0.9], [0.8, 0.1], [0.5, 0.5], [0.1, 0.2]])           # V001 이 1등
+        with mock.patch.object(agent, "respond", return_value=query(JAVA, PAY)), mock.patch.dict(agent.TOOLS, tools), \
+                mock.patch.object(evaluate.judge, "_cached", jev):
+            r = agent.run({"question": "결제 시스템 설계해 본 Java 개발자", "askedAt": "2026-12-04"})
+        self.assertEqual((r["type"], r["status"], r["message"]), ("answer", "OK", "조건에 맞는 5명을 찾았어요."))
+        self.assertEqual([p["employeeId"] for p in r["results"]], [x["employeeId"] for x in r["score"]["rows"]])   # 추천 순
+        self.assertEqual([p["employeeId"] for p in r["results"]][:2], ["V001", "V003"])            # (1,1)에 가까운 순
+        self.assertEqual(r["results"][0]["projects"], found[1]["projects"])                        # 사람 상세 그대로
+        self.assertEqual(r["score"]["rows"][0]["employeeId"], "V001")
+        self.assertEqual(r["evidence"], [{"employeeId": "V000", "nodes": []}])                     # 원문은 FE 가 /profile 로
+        self.assertEqual((r["compare"], r["distribution"], r["resolved"]), (None, None, r["query"]["resolved"]))
+        self.assertEqual(r["agent"]["results"]["search_people"]["candidates"], [p["employeeId"] for p in found])   # 큰 값은 사번만
 
 
 if __name__ == "__main__":

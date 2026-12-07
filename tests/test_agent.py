@@ -113,10 +113,10 @@ class FlowTest(unittest.TestCase):
             with self.subTest(branch=branch):
                 t = Tools()
                 r = run(q, t)
-                self.assertEqual((r["type"], r["branch"], r["view"], r["repairs"]), ("answer", branch, view, 0))
+                self.assertEqual((r["type"], r["branch"], r["view"], r["agent"]["repairs"]), ("answer", branch, view, 0))
                 self.assertEqual(t.calls, tools)
-                self.assertEqual(list(r["results"]), tools)                     # 모든 단계 결과가 답변에
-                self.assertEqual(r["results"]["search_people"]["applied"]["target"], q["target"])
+                self.assertEqual(list(r["agent"]["results"]), tools)                     # 모든 단계 결과가 답변에
+                self.assertEqual(r["agent"]["results"]["search_people"]["applied"]["target"], q["target"])
 
     def test_normal_run(self):
         t = Tools()
@@ -124,7 +124,7 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(r["type"], "answer")
         self.assertEqual(t.calls, ["search_people", "evaluate_candidates", "get_career_evidence"])
         self.assertIn("2명", r["message"])
-        self.assertEqual(r["repairs"], 0)
+        self.assertEqual(r["agent"]["repairs"], 0)
         self.assertNotIn("memberSkillIds", r["query"]["filters"])
 
     def test_zero_people_is_normal_no_retry(self):
@@ -132,25 +132,25 @@ class FlowTest(unittest.TestCase):
         r = run(query(), t)
         self.assertEqual(r["type"], "answer")
         self.assertEqual(t.calls, ["search_people"])             # 다시 검색하지 않고 뒤 단계도 안 부름
-        self.assertEqual([s["status"] for s in r["steps"]], ["ok", "skipped", "skipped"])
-        self.assertEqual(r["repairs"], 0)
+        self.assertEqual([s["status"] for s in r["agent"]["steps"]], ["ok", "skipped", "skipped"])
+        self.assertEqual(r["agent"]["repairs"], 0)
         self.assertIn("없어요", r["message"])
 
     def test_network_failure_reruns_only_from_there(self):
         t = Tools(fail={"evaluate_candidates": 1})
         r = run(query(), t)
         self.assertEqual(r["type"], "answer")
-        self.assertEqual(r["repairs"], 1)
+        self.assertEqual(r["agent"]["repairs"], 1)
         self.assertEqual(t.calls, ["search_people", "evaluate_candidates", "evaluate_candidates", "get_career_evidence"])
 
     def test_gives_up_after_max_repairs(self):
         t = Tools(fail={"evaluate_candidates": 99})
         r = run(query(), t)
         self.assertEqual(r["type"], "notice")
-        self.assertEqual(r["repairs"], agent.MAX_REPAIR)
+        self.assertEqual(r["agent"]["repairs"], agent.MAX_REPAIR)
         self.assertEqual(t.calls.count("evaluate_candidates"), agent.MAX_REPAIR + 1)
-        self.assertEqual((r["problem"]["kind"], r["problem"]["cause"], r["reason"]), ("error", "network", "TEMPORARY_ERROR"))
-        self.assertIn("search_people", r["results"])                 # 완료된 결과는 남긴다
+        self.assertEqual((r["agent"]["problem"]["kind"], r["agent"]["problem"]["cause"], r["reason"]), ("error", "network", "TEMPORARY_ERROR"))
+        self.assertIn("search_people", r["agent"]["results"])                 # 완료된 결과는 남긴다
 
     def test_same_error_is_not_retried(self):
         """다시 해도 같은 오류(입력 오류·미지원 조건·데이터 없음·버그)는 재실행 0번, 원인별 reason 으로 바로 안내"""
@@ -161,9 +161,9 @@ class FlowTest(unittest.TestCase):
                 t = Tools(fail={"evaluate_candidates": 99}, kind=kind)
                 r = run(query(), t)
                 self.assertEqual(t.calls, ["search_people", "evaluate_candidates"])
-                self.assertEqual((r["type"], r["repairs"], r["problem"]["cause"], r["reason"]),
+                self.assertEqual((r["type"], r["agent"]["repairs"], r["agent"]["problem"]["cause"], r["reason"]),
                                  ("notice", 0, kind or "bug", reason))
-                self.assertIn("search_people", r["results"])
+                self.assertIn("search_people", r["agent"]["results"])
 
     def test_exception_is_split_into_network_and_bug(self):
         """도구 예외: 통신 오류(OSError·JevError·BackendError)는 network 로 재실행, 그 밖은 bug 로 로그만 남기고 재실행 안 함"""
@@ -179,24 +179,24 @@ class FlowTest(unittest.TestCase):
                 t.table["evaluate_candidates"] = boom
                 with self.assertLogs(agent.log, "WARNING"):
                     r = run(query(), t)
-                self.assertEqual((t.calls.count("evaluate_candidates"), r["problem"]["cause"]), (calls, kind))
+                self.assertEqual((t.calls.count("evaluate_candidates"), r["agent"]["problem"]["cause"]), (calls, kind))
 
     def test_not_retryable_tool_is_not_retried(self):
         t = Tools(fail={"aggregate_capabilities": 1})                                   # 명세 retryable=False
         r = run(query(intent="skill_distribution"), t)
-        self.assertEqual((t.calls.count("aggregate_capabilities"), r["repairs"], r["reason"]), (1, 0, "TEMPORARY_ERROR"))
+        self.assertEqual((t.calls.count("aggregate_capabilities"), r["agent"]["repairs"], r["reason"]), (1, 0, "TEMPORARY_ERROR"))
 
     def test_search_that_drops_a_condition_is_mismatch(self):
         t = Tools(applied={"filters": {}, "target": {}})
         r = run(query(), t)
-        self.assertEqual((r["problem"]["kind"], r["problem"]["cause"]), ("mismatch", "bug"))
+        self.assertEqual((r["agent"]["problem"]["kind"], r["agent"]["problem"]["cause"]), ("mismatch", "bug"))
         self.assertEqual(t.calls.count("search_people"), 1)                   # 같은 인자로 다시 해도 같다
 
     def test_missing_required_output(self):
         t = Tools()
         t.table["aggregate_capabilities"] = lambda args, prev: {"status": "ok"}
         r = run(query(intent="skill_distribution"), t)
-        self.assertEqual(r["problem"]["kind"], "missing")
+        self.assertEqual(r["agent"]["problem"]["kind"], "missing")
 
     def test_wrong_shape_is_missing(self):
         """필수 칸이 있어도 모양이 틀리면 결과 누락 (뒤 도구·화면이 읽을 수 없음)"""
@@ -212,7 +212,7 @@ class FlowTest(unittest.TestCase):
                 else:
                     t.table[tool] = lambda args, prev, out=out: {"status": "ok", **out}
                 r = run(query(), t)
-                self.assertEqual((r["type"], r["problem"]["tool"], r["problem"]["kind"]), ("notice", tool, "missing"))
+                self.assertEqual((r["type"], r["agent"]["problem"]["tool"], r["agent"]["problem"]["kind"]), ("notice", tool, "missing"))
 
     def test_ranked_rules(self):
         ranked = EXAMPLE["evaluate_candidates"]["ranked"]
