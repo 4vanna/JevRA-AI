@@ -812,14 +812,15 @@ class Participation:
     end: date | None             # None = 진행 중 (종료일 칸 `현재`)
 
 
-# 연차 구간 (이름, 비율, 전체 경력 년 [하한, 상한)) — 신입~고연차를 고르게 (#232)
+# 연차 구간 (이름, 비율, 전체 경력 년 [하한, 상한)) — 신입~고연차를 고르게 (#170)
 CAREER_BANDS = [("신입", 0.10, 0.1, 1), ("저연차", 0.20, 1, 4), ("중간", 0.30, 4, 10),
                 ("시니어", 0.25, 10, 20), ("고연차", 0.15, 20, 30)]
 SKILLSET_COUNT = {"신입": (1, 1), "저연차": (1, 2), "중간": (1, 3), "시니어": (2, 5), "고연차": (3, 9)}
-GRADE_BY_YEARS = [(3, "G1"), (9, "G2"), (15, "G3"), (22, "G4"), (math.inf, "G5")]   # 전체 경력(년) 이하 → 직무등급
-LEVEL_BY_YEARS = [(2, 1), (5, 2), (9, 3), (15, 4), (math.inf, 5)]                    # 직무별 경력(년) 미만 → 스킬셋 수준
-PROFICIENCY_BY_BAND = {"신입": (0.8, 0.2, 0.0), "저연차": (0.6, 0.35, 0.05), "중간": (0.3, 0.5, 0.2),
-                       "시니어": (0.15, 0.45, 0.4), "고연차": (0.1, 0.35, 0.55)}     # 프로젝트와 안 이어진 보유기술의 (하, 중, 상)
+# 등급 규칙 (#170): (경력 단계 + 관련 프로젝트 행 단계) / 2 내림 — 둘 다 높아야 높다. 값은 각 단계의 상한(미만).
+GRADE_CUTS = ([3, 9, 15, 22, math.inf], [3, 8, 16, 26, math.inf])     # 직무등급 G1~G5: 전체 경력(년), 전체 프로젝트 행
+LEVEL_CUTS = ([2, 5, 9, 15, math.inf], [2, 4, 8, 14, math.inf])      # 스킬셋 Lv1~5: 직무별 경력(년), 그 스킬셋 관련 행
+PROFICIENCY_CUTS = ([3, 10, math.inf], [2, 4, math.inf])             # 숙련도 하·중·상: 전체 경력(년), 그 보유기술 관련 행
+MAIN_ROLE_BOOST = 8          # 사람마다 주 역할 1~3개를 정해 프로젝트 행 역할을 그쪽으로 (같은 사람은 비슷한 일을 한다)
 
 
 @dataclass
@@ -838,7 +839,7 @@ class Person:
 
 
 def make_person(rng: Random, pid: str, band: tuple) -> Person:
-    """경력을 먼저 뽑고 입사일·프로젝트 수를 거기에 맞춘다 (#232: 경력이 길수록 프로젝트가 많다).
+    """경력을 먼저 뽑고 입사일·프로젝트 수를 거기에 맞춘다 (#170: 경력이 길수록 프로젝트가 많다).
     입사 전 경력은 신입 0, 나머지 40%만 최대 8년(전체의 40% 이하)."""
     name, _, lo, hi = band
     total_m = _clamp(rng.uniform(lo, hi) * 12, max(1, int(lo * 12)), int(hi * 12) - 1)
@@ -846,7 +847,7 @@ def make_person(rng: Random, pid: str, band: tuple) -> Person:
     tenure_m = max(1, total_m - extra_m)
     y, m = divmod(BASE_DATE.year * 12 + BASE_DATE.month - 1 - tenure_m, 12)
     hired = date(y, m + 1, rng.randint(1, 28))
-    quota = rng.randint(0, 2) if tenure_m < 12 else _clamp(tenure_m / 12 * rng.uniform(1.0, 1.5), 1, 60)
+    quota = rng.randint(1, 2) if tenure_m < 12 else _clamp(tenure_m / 12 * rng.uniform(1.0, 1.5), 1, 60)
     return Person(pid, name, hired, tenure_m, tenure_m + extra_m, quota)
 
 
@@ -856,9 +857,48 @@ def part_months(start: date, end: date | None) -> int:
     return (end.year - start.year) * 12 + end.month - start.month + 1
 
 
-def proficiency(rows: int, months: int) -> str:
-    """프로젝트와 이어진 보유기술의 숙련도 (#232): 그 기술을 쓴 프로젝트 행 수 또는 개월 합이 많을수록 높다"""
-    return "상" if rows >= 4 or months >= 36 else "중" if rows >= 2 or months >= 12 else "하"
+def _rank(years: float, rows: int, cuts: tuple[list, list]) -> int:
+    """경력 단계와 관련 행 단계(각각 1부터)의 평균 내림 → 1부터의 등급"""
+    step = lambda v, cs: next(i for i, c in enumerate(cs, 1) if v < c)
+    return (step(years, cuts[0]) + step(rows, cuts[1])) // 2
+
+
+def job_grade(years: float, rows: int) -> str:
+    """직무등급 G1~G5: 전체 경력 + 전체 프로젝트 행 수"""
+    return f"G{_rank(years, rows, GRADE_CUTS)}"
+
+
+def skillset_level(years: float, rows: int) -> int:
+    """스킬셋 수준 1~5: 직무별 경력 + 그 스킬셋 관련 프로젝트 행 수"""
+    return _rank(years, rows, LEVEL_CUTS)
+
+
+def proficiency(years: float, rows: int) -> str:
+    """보유기술 숙련도: 전체 경력 + 그 보유기술 관련 프로젝트 행 수. 관련 행이 없으면 최대 중"""
+    return "하중상"[_rank(years, rows, PROFICIENCY_CUTS) - 1]
+
+
+def row_skillsets(r: dict, ev: dict) -> set[str]:
+    """프로젝트 행 하나(보이는 역할·도메인 ID)가 근거가 되는 스킬셋 (config/evidence.yml)"""
+    out = set().union(*(ev["role_skillset"].get(x, ()) for x in r["roles"]))
+    if r["roles"] & set(ev["domain_roles"]):
+        out |= {ev["domain_skillset"][d] for d in r["domains"] if d in ev["domain_skillset"]}
+    return out
+
+
+def related_rows(rows: list[dict], idx: dict) -> tuple[collections.Counter, collections.Counter]:
+    """보이는 프로젝트 행 → (스킬셋별 관련 행 수, 보유기술별 관련 행 수).
+    보유기술 관련 행 = 같은 이름 기술(S…)을 쓴 행 + 그 분류의 스킬셋 근거가 있는 행."""
+    ss_rows, ms_rows = collections.Counter(), collections.Counter()
+    for r in rows:
+        ss = row_skillsets(r, idx["evidence"])
+        ss_rows.update(ss)
+        names = {idx["skillset_by_id"][s]["skillset"] for s in ss}
+        ms = {m for s in r["skills"] for m in idx["s2ms"].get(s, ())}
+        ms |= {m["id"] for c in idx["tech_category"] if names & set(c["skillsets"])
+               for m in idx["member_skill"].get(c["category"], ())}
+        ms_rows.update(ms)
+    return ss_rows, ms_rows
 
 
 def make_people(rng: Random, prefix: str, count: int) -> list[Person]:
@@ -905,7 +945,7 @@ def assign_projects(rng: Random, std: dict, people: list[Person], top_clients: s
                     seeded_projects: set[str], final_client: dict, dates: dict) -> tuple[set[str], set[str]]:
     """공동 프로젝트(2~30명, 일부 50명 이상)를 먼저 채우고 남은 행은 단독 프로젝트로 채운다.
     공동:단독 프로젝트 수 비율은 약 24:76, 고객사 행의 60%는 상위 15곳에 배정한다.
-    프로젝트는 그 사람의 입사 뒤에도 계약이 이어진 것만 배정한다 (#232)."""
+    프로젝트는 그 사람의 입사 뒤에도 계약이 이어진 것만 배정한다 (#170)."""
     projects = [p for p in std["project"] if p["start_date"] <= BASE_MONTH]
     pools = {True: [], False: []}                 # 상위 15곳 프로젝트 / 나머지, 각각 무작위 순서
     for p in rng.sample(projects, len(projects)):
@@ -1189,7 +1229,7 @@ class Writer:
             text = rng.choice(["SQL튜너", "성능 컨설턴트", "데이터 라벨러"])
             return text, [(text, "HR_REVIEW:NEW", ["RL-UNKNOWN"])]
         n = rng.randint(2, 3) if rng.random() < prob["RL-COMBO"] else 1
-        roles = rng.choices(idx["roles"], idx["role_weights"], k=n * 2)
+        roles = rng.choices(idx["roles"], self.role_weights, k=n * 2)
         roles = list({r["id"]: r for r in roles}.values())[:n]
         forms = [self.v.pick("role", r, (1, 6)) for r in roles]
         if len(forms) == 1 and rng.random() < prob["RL-VERBOSE"]:
@@ -1256,11 +1296,16 @@ class Writer:
         rng = self.rng
         self.lines, self.trace, self.slots, self.file_id = [], [], [], person.pid
 
-        hired, tenure_m, total_m = person.hired, person.tenure_m, person.total_m   # make_person (#232)
-        self.used = collections.Counter()            # 프로젝트 행에 보인 기술 ID → 행 수 (보유기술 숙련도에 씀)
-        self.used_months = collections.Counter()     # 같은 기술 ID → 수행 개월 합
+        hired, tenure_m, total_m = person.hired, person.tenure_m, person.total_m   # make_person (#170)
+        roles = self.idx["roles"]
+        self.main = list(dict.fromkeys(r["id"] for r in rng.choices(roles, self.idx["role_weights"], k=rng.randint(1, 3))))
+        self.role_weights = [w * (MAIN_ROLE_BOOST if r["id"] in self.main else 1)
+                             for r, w in zip(roles, self.idx["role_weights"])]
+        built = self._project_rows(person, shared_ids)       # 프로젝트 칸을 먼저 만들어 보이는 근거로 등급을 정한다 (#170)
+        visible = [b["evidence"] for b in built]
+        ss_rows, ms_rows = related_rows(visible, self.idx)
 
-        jobs = self._jobs(total_m, hired, person.band)
+        jobs = self._jobs(person, ss_rows, len(visible))
         self.add(f"# 구성원 {person.pid}", "## 프로필", "", "### 경력 및 직무 전문성 요약", "")
         self.add(*table(["전체 경력", "근속연수"], [[f"{total_m / 12:.1f}년", f"{tenure_m / 12:.1f}년"]]), "")
         self.gold_table(["직무", "직무등급", "스킬셋", "스킬셋 수준", "직무별 경력", "스킬셋 부여일", "직무 표준 정의", "스킬셋 표준 역할 범위"],
@@ -1271,7 +1316,7 @@ class Writer:
         self._assignments(hired, person)
 
         self.add("## 프로젝트 수행이력", "", "_본인이 기술한 프로젝트별 수행역할·주요성과·활용기술 (역량 근거)._", "")
-        self._projects(person, shared_ids)
+        self._emit_projects(built)
 
         self.add("## 보유역량 및 기술", "", "### 핵심역량", "")
         summary = {"skillsets": [j["skillset"]["name"] for j in jobs]}
@@ -1288,7 +1333,7 @@ class Writer:
                                           self.tok(sid, "level_reason")]))
         self.gold_table(["직무", "직무등급", "스킬셋", "스킬셋레벨", "경력", "설명", "레벨사유"], rows)
         self.add("### 보유기술", "")
-        self._member_skills(jobs, person)
+        self._member_skills(person, ms_rows, {r for b in built for r in b["evidence"]["skills"]})
 
         self.add("## 자격 및 전문활동", "", "### 자격증", "")
         self._certifications(hired)
@@ -1304,31 +1349,26 @@ class Writer:
                  ("skillset", self.pick("skillset", j["skillset"]))]
         return [f.text for _, f in forms] + rest, forms
 
-    def _jobs(self, total_m: int, hired: date, band: str) -> list[dict]:
-        """스킬셋 (#232): 개수는 연차 구간별, 첫 스킬셋(주 직무)의 직무별 경력 = 전체 경력, 나머지는 그 10~70%.
-        수준은 직무별 경력 구간(LEVEL_BY_YEARS)에 30% 확률로 ±1. 부여일은 입사일·그 직무 시작·2015년 뒤.
-        직무등급은 사람마다 하나, 전체 경력 구간(GRADE_BY_YEARS) · 경계 1년 안이면 50% 이웃 등급."""
-        rng, idx = self.rng, self.idx
-        grade = idx["job_grade"][self._grade(total_m / 12)]
+    def _jobs(self, person: Person, ss_rows: collections.Counter, n_rows: int) -> list[dict]:
+        """스킬셋 (#170): 보이는 프로젝트 행의 역할 근거(config/evidence.yml)가 많은 순으로 고른다. 개수는 연차 구간별,
+        근거가 모자라면 주 역할의 스킬셋 → 무작위로 채움. 첫 스킬셋(주 직무)의 직무별 경력 = 전체 경력, 나머지는 그 10~70%.
+        수준 = skillset_level(직무별 경력, 그 스킬셋 관련 행), 직무등급 = job_grade(전체 경력, 전체 행) — 사람마다 하나.
+        부여일은 입사일·그 직무 시작·2015년 뒤."""
+        rng, idx, total_m = self.rng, self.idx, person.total_m
+        grade = idx["job_grade"][job_grade(total_m / 12, n_rows)]
+        order = sorted(rng.sample(sorted(ss_rows), len(ss_rows)), key=lambda s: -ss_rows[s])
+        order += [s for r in self.main for s in idx["evidence"]["role_skillset"].get(r, ()) if s not in order]
+        order += [s["id"] for s in rng.sample(self.std["skillset"], len(self.std["skillset"])) if s["id"] not in order]
         out = []
-        for i, ss in enumerate(rng.sample(self.std["skillset"], rng.randint(*SKILLSET_COUNT[band]))):
+        for i, sid in enumerate(order[:rng.randint(*SKILLSET_COUNT[person.band])]):
+            ss = idx["skillset_by_id"][sid]
             months = total_m if i == 0 else rng.randint(max(1, total_m // 10), max(1, total_m * 7 // 10))
-            level = next(lv for y, lv in LEVEL_BY_YEARS if months / 12 < y)
-            if rng.random() < 0.3:
-                level = _clamp(level + rng.choice((-1, 1)), 1, 5)
             since = BASE_DATE - timedelta(days=round(months * 30.44))
-            out.append({"skillset": ss, "job": idx["job"][ss["job_id"]], "grade": grade, "level": level,
-                        "career": ym_text(months),
-                        "granted": rand_date(rng, min(max(hired, since, date(2015, 1, 1)), BASE_DATE), BASE_DATE).isoformat()})
+            out.append({"skillset": ss, "job": idx["job"][ss["job_id"]], "grade": grade,
+                        "level": skillset_level(months / 12, ss_rows[sid]), "career": ym_text(months),
+                        "granted": rand_date(rng, min(max(person.hired, since, date(2015, 1, 1)), BASE_DATE),
+                                             BASE_DATE).isoformat()})
         return out
-
-    def _grade(self, years: float) -> str:
-        k = next(i for i, (lim, _) in enumerate(GRADE_BY_YEARS) if years <= lim)
-        if k > 0 and years - GRADE_BY_YEARS[k - 1][0] < 1 and self.rng.random() < 0.5:
-            k -= 1
-        elif k < len(GRADE_BY_YEARS) - 1 and GRADE_BY_YEARS[k][0] - years < 1 and self.rng.random() < 0.5:
-            k += 1
-        return GRADE_BY_YEARS[k][1]
 
     def _assignments(self, hired: date, person: Person) -> None:
         """발령 이력: 입사일~기준일을 n개 구간으로 나누고, 그 연도에 쓰인 팀을 고른다. 최신순.
@@ -1338,7 +1378,7 @@ class Writer:
         역할이 붙는 출처는 본인 작성 프로젝트·PMS뿐이고, 그 항목은 발령 기간에 겹친 본인 프로젝트명을 먼저 쓴다."""
         rng = self.rng
         days = (BASE_DATE - hired).days
-        n = min(_clamp(days / 365 * rng.uniform(0.8, 1.5), 1, 48), max(1, days // 30))   # 근속에 비례 (#232)
+        n = min(_clamp(days / 365 * rng.uniform(0.8, 1.5), 1, 48), max(1, days // 30))   # 근속에 비례 (#170)
         cuts = sorted(rng.sample(range(1, days), n - 1)) if n > 1 else []
         starts = [hired] + [hired + timedelta(days=c) for c in cuts]
         sources, weights = zip(*ASSIGNMENT_SOURCES.items())
@@ -1386,82 +1426,69 @@ class Writer:
             rows.append(([form.text, s.isoformat(), end, work], [("team", form)]))
         self.gold_table(["팀 이름", "시작일", "종료일", "수행업무 및 조직 맥락"], rows[::-1])
 
-    def _projects(self, person: Person, shared_ids: set[str]) -> None:
-        grouped = collections.defaultdict(list)
+    def _project_rows(self, person: Person, shared_ids: set[str]) -> list[dict]:
+        """프로젝트 행 칸·정답을 미리 만든다 (줄 번호는 _emit_projects에서). evidence = 원문에 보이는 기술·역할·도메인 ID"""
+        built = []
         for part in sorted(person.rows, key=lambda p: p.start, reverse=True):
-            title = next(t for t, y in PERIOD_GROUPS if part.start.year >= y)
-            grouped[title].append(part)
+            project = part.project
+            cells, golds = {}, {}
+            for column, build in (("project", lambda: self.project_cell(part, project["id"] in shared_ids)),
+                                  ("domain", lambda: self.domain_cell(project)),
+                                  ("client", lambda: self.client_cell(project)),
+                                  ("role", lambda: self.role_cell(project)),
+                                  ("skills", lambda: self.skill_cell(project))):
+                b = self.blank(column)
+                cells[column], golds[column] = (b, []) if b is not None else build()
+            sid = self.slot("achievement", {"project": project["name"], "business_type": project["business_type"],
+                                            "roles": [self.v.names["role"][g[1]] for g in golds["role"]
+                                                      if g[1] in self.v.names["role"]]},
+                            {"text": "<br>".join(self.rng.sample(ACHIEVEMENT_FALLBACK, self.rng.randint(1, 2)))})
+            self._visible_gold(part, cells, golds)
+            ids = lambda col, p: {g for _, g, _ in golds[col] if isinstance(g, str) and g.startswith(p)}
+            start, end = self.date_cells(part)
+            built.append({"title": next(t for t, y in PERIOD_GROUPS if part.start.year >= y), "cells": cells,
+                          "golds": golds, "sid": sid, "dates": (start, end),
+                          "evidence": {"skills": ids("skills", "S"), "roles": ids("role", "R"), "domains": ids("domain", "D")}})
+        return built
+
+    def _emit_projects(self, built: list[dict]) -> None:
         header = ["프로젝트", "도메인", "고객사", "수행역할", "주요성과", "고객커버범위", "보유기술", "시작일", "종료일"]
         for title, _ in PERIOD_GROUPS:
             self.add(f"### {title}", "")
-            if not grouped[title]:
+            group = [b for b in built if b["title"] == title]
+            if not group:
                 self.add("_(데이터 없음)_", "")
                 continue
             self.add(row(header), "| " + " | ".join("---" for _ in header) + " |")
-            for part in grouped[title]:
-                project = part.project
-                cells, golds = {}, {}
-                for column, build in (("project", lambda: self.project_cell(part, project["id"] in shared_ids)),
-                                      ("domain", lambda: self.domain_cell(project)),
-                                      ("client", lambda: self.client_cell(project)),
-                                      ("role", lambda: self.role_cell(project)),
-                                      ("skills", lambda: self.skill_cell(project))):
-                    b = self.blank(column)
-                    cells[column], golds[column] = (b, []) if b is not None else build()
-                sid = self.slot("achievement", {"project": project["name"], "business_type": project["business_type"],
-                                                "roles": [self.v.names["role"][g[1]] for g in golds["role"]
-                                                          if g[1] in self.v.names["role"]]},
-                                {"text": "<br>".join(self.rng.sample(ACHIEVEMENT_FALLBACK, self.rng.randint(1, 2)))})
-                self._visible_gold(part, cells, golds)
-                seen_s = {g for _, g, _ in golds["skills"] if isinstance(g, str) and g.startswith("S")}
-                self.used.update(seen_s)
-                self.used_months.update({s: part_months(part.start, part.end) for s in seen_s})
-                start, end = self.date_cells(part)
+            for b in group:
+                cells, golds = b["cells"], b["golds"]
                 line = len(self.lines) + 1
                 self.add(row([cells["project"], cells["domain"], cells["client"], cells["role"],
-                              self.tok(sid), "-", cells["skills"], start, end]))
+                              self.tok(b["sid"]), "-", cells["skills"], *b["dates"]]))
                 for column in ("project", "domain", "client", "role", "skills"):
                     for i, (raw, gold, rules) in enumerate(golds[column]):
                         self.gold(column, line, raw, gold, rules, i)
                 self.stats["프로젝트 행"] += 1
             self.add("")
 
-    def _member_skills(self, jobs: list[dict], person: Person) -> None:
-        """보유기술 (#232): 프로젝트에서 쓴 기술과 같은 이름의 보유기술(query.member_skill_ids 와 같은 비교)을 먼저 넣고
-        숙련도 = proficiency(그 기술을 쓴 프로젝트 행 수, 개월 합). 나머지는 분류를 고르고(본인 스킬셋 분류 가중)
-        그 분류의 standard member_skill에서 고르며 숙련도는 연차 구간별 비율(PROFICIENCY_BY_BAND).
-        개수는 경력에 비례. 프로젝트와 이어진 보유기술이 없을 때만 10% 데이터 없음."""
-        rng = self.rng
-        linked: dict[str, str] = {}                  # 보유기술 → 숙련도 (이어진 기술이 여럿이면 가장 높은 것)
-        for s, c in self.used.items():
-            for ms in self.idx["s2ms"].get(s, []):
-                linked[ms] = max(linked.get(ms, "하"), proficiency(c, self.used_months[s]), key="하중상".index)
-        if not linked and rng.random() < 0.10:
+    def _member_skills(self, person: Person, ms_rows: collections.Counter, used: set[str]) -> None:
+        """보유기술 (#170): 프로젝트에서 쓴 기술과 같은 이름의 보유기술(query.member_skill_ids 와 같은 비교)은 반드시,
+        그다음 관련 행(related_rows)이 있는 보유기술, 모자라면 아무 보유기술(관련 행 0 → 숙련도 최대 중).
+        숙련도 = proficiency(전체 경력, 관련 행 수). 개수는 경력에 비례. 쓴 기술이 없을 때만 10% 데이터 없음."""
+        rng, idx = self.rng, self.idx
+        must = sorted({m for s in used for m in idx["s2ms"].get(s, ())})
+        if not must and rng.random() < 0.10:
             self.add("_(데이터 없음)_", "")
             return
-        rows, seen = [], set()
-        for ms, prof in sorted(linked.items()):
-            rec = self.idx["member_skill_by_id"][ms]
-            seen.add(ms)
+        n = max(len(must), _clamp(rng.triangular(2, 8, 4) + person.total_m / 12 * 0.8, 1, 92))
+        rest = [m for m in rng.sample(sorted(ms_rows), len(ms_rows)) if m not in must]
+        rest += [m for m in rng.sample(sorted(idx["member_skill_by_id"]), len(idx["member_skill_by_id"]))
+                 if m not in must and m not in ms_rows]
+        rows = []
+        for ms in (must + rest)[:n]:
+            rec = idx["member_skill_by_id"][ms]
             form = self.pick("member_skill", rec)
-            rows.append(([rec["category"], form.text, prof], [("member_skill", form)]))
-        n = max(len(rows), _clamp(rng.triangular(2, 8, 4) + person.total_m / 12 * 0.8, 1, 92))
-        names = {j["skillset"]["name"] for j in jobs}
-        cats = self.idx["tech_category"]
-        weights = [3 if names & set(c["skillsets"]) else 1 for c in cats]
-        for _ in range(n * 3):
-            if len(rows) >= n:
-                break
-            cat = rng.choices(cats, weights)[0]
-            skills = self.idx["member_skill"].get(cat["category"])
-            if not skills:
-                continue
-            rec = rng.choice(skills)
-            if rec["id"] not in seen:
-                seen.add(rec["id"])
-                form = self.pick("member_skill", rec)
-                prof = rng.choices(["하", "중", "상"], PROFICIENCY_BY_BAND[person.band])[0]
-                rows.append(([rec["category"], form.text, prof], [("member_skill", form)]))
+            rows.append(([rec["category"], form.text, proficiency(person.total_m / 12, ms_rows[ms])], [("member_skill", form)]))
         rng.shuffle(rows)
         self.gold_table(["분류", "기술", "숙련도"], rows)
 
@@ -1728,6 +1755,8 @@ def fill_slots(text: str, trace: list[dict], slots: list[dict], use_llm: bool) -
             if v and (chk.get("contains", "") not in v or (chk.get("forbid") and re.search(chk["forbid"], v))):
                 v = None
             stats["LLM 칸" if v else "fallback 칸"] += 1
+            if not v:
+                stats[f"fallback:{s['kind']}.{field}"] += 1
             values[f"⟦{s['id']}:{field}⟧"] = v or fb
     swap = lambda t: re.sub(r"⟦s\d+:\w+⟧", lambda m: values[m.group(0)], t)    # 값에는 | ·줄바꿈이 없다 (_clean)
     return swap(text), [{**t, "raw": swap(t["raw"])} for t in trace], stats
@@ -1753,6 +1782,8 @@ def build_index(std: dict) -> dict:
         idx["member_skill"][m["category"]].append(m)
     idx["member_skill_by_id"] = {m["id"]: m for m in std["member_skill"]}
     idx["job_grade"] = {g["id"]: g for g in std["job_grade"]}
+    idx["skillset_by_id"] = {s["id"]: s for s in std["skillset"]}
+    idx["evidence"] = load_yaml("config", "evidence.yml")          # 프로젝트 행 → 스킬셋 근거 (#170)
     # 프로젝트 기술(S…) → 같은 이름의 보유기술(MS…). 챗봇 query.member_skill_ids 와 같은 비교 (이름 끝 Framework 뗌)
     key = lambda n: re.sub(r"frameworks?$", "", make_key(n))
     by_key: dict[str, list[str]] = collections.defaultdict(list)
@@ -1906,6 +1937,9 @@ def main() -> None:
     if use_llm:
         print()
     print("  " + ", ".join(f"{k} {stats[k]}" for k in ("LLM 호출 성공", "LLM 호출 실패·키 없음", "LLM 칸", "fallback 칸") if stats[k]))
+    fb = sorted(((k[9:], v) for k, v in stats.items() if k.startswith("fallback:")), key=lambda x: -x[1])
+    if fb:
+        print("  fallback 칸 종류: " + ", ".join(f"{k} {v}" for k, v in fb))
 
     summarize(people, shared, solo, top_clients, trace_all, stats)
     known = None
