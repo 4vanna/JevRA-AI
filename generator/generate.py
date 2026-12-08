@@ -820,7 +820,7 @@ SKILLSET_COUNT = {"신입": (1, 1), "저연차": (1, 2), "중간": (1, 3), "시�
 GRADE_CUTS = ([3, 9, 15, 22, math.inf], [3, 8, 16, 26, math.inf])     # 직무등급 G1~G5: 전체 경력(년), 전체 프로젝트 행
 LEVEL_CUTS = ([2, 5, 9, 15, math.inf], [2, 4, 8, 14, math.inf])      # 스킬셋 Lv1~5: 직무별 경력(년), 그 스킬셋 관련 행
 PROFICIENCY_CUTS = ([3, 10, math.inf], [2, 4, math.inf])             # 숙련도 하·중·상: 전체 경력(년), 그 보유기술 관련 행
-MAIN_ROLE_BOOST = 8          # 사람마다 주 역할 1~3개를 정해 프로젝트 행 역할을 그쪽으로 (같은 사람은 비슷한 일을 한다)
+MAIN_ROLE_SHARE = 0.5        # 프로젝트 행 역할의 절반은 그 사람 주 역할(1~3개)에서, 절반은 샘플 비중에서 (같은 사람은 비슷한 일을 한다)
 
 
 @dataclass
@@ -1298,8 +1298,10 @@ class Writer:
 
         hired, tenure_m, total_m = person.hired, person.tenure_m, person.total_m   # make_person (#170)
         roles = self.idx["roles"]
-        self.main = list(dict.fromkeys(r["id"] for r in rng.choices(roles, self.idx["role_weights"], k=rng.randint(1, 3))))
-        self.role_weights = [w * (MAIN_ROLE_BOOST if r["id"] in self.main else 1)
+        # 주 역할은 23개에서 고르게 (샘플 비중으로 뽑으면 주 직무가 PM 73%로 쏠림, #170)
+        self.main = list(dict.fromkeys(r["id"] for r in rng.choices(roles, k=rng.randint(1, 3))))
+        total = sum(self.idx["role_weights"])
+        self.role_weights = [(1 - MAIN_ROLE_SHARE) * w / total + (MAIN_ROLE_SHARE / len(self.main) if r["id"] in self.main else 0)
                              for r, w in zip(roles, self.idx["role_weights"])]
         built = self._project_rows(person, shared_ids)       # 프로젝트 칸을 먼저 만들어 보이는 근거로 등급을 정한다 (#170)
         visible = [b["evidence"] for b in built]
@@ -1844,8 +1846,9 @@ def build_gold(out_dir: str, file_ids: list[str], trace: list[dict], path: str, 
             golds = list(dict.fromkeys(t["gold"] for t in hits))
             if not golds:
                 problems["정답 없는 mention"] += 1
-            elif len(golds) > 1:
-                problems["정답이 둘 이상인 mention"] += 1
+            elif len(golds) > 1:              # 전처리가 다른 역할을 합친 경우 (예: AI 엔지니어 + 시스템 엔지니어) → mention 원문 조각의 정답
+                problems["정답이 둘 이상인 mention (원문 조각 정답 사용)"] += 1
+                golds = list(dict.fromkeys(t["gold"] for t in hits if key_of(t["raw"]) == m["key"])) or golds[:1]
             levels = [t["level"] for t in hits if t["level"]]
             records.append({"mention_id": m["mention_id"], "file_id": fid, "line": int(line),
                             "field": m["source_field"], "raw": m["raw"],
