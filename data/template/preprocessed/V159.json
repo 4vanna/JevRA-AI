@@ -1,0 +1,1649 @@
+{
+  "file_id": "V159",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V159:8",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.1년",
+        "근속연수": "2.1년"
+      }
+    },
+    {
+      "id": "V159:13",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Architect",
+        "직무등급": "Associate",
+        "스킬셋": "infra architect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 1개월",
+        "스킬셋 부여일": "2025-06-14",
+        "설명": "• Infra Architect로서 복잡한 시스템 구조를 설계하며, 최적의 인프라 솔루션을 개발하고 있습니다.<br>• 다양한 프로젝트 경험을 기반으로 안정적인 시스템 개발에 기여하고 있으며, 복잡한 요구사항을 충족하는 데에 주력하고 있습니다."
+      }
+    },
+    {
+      "id": "V159:25",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V159:26",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V159:27",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Hybrid Cloud Architecture Design",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V159:28",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Infrastructure Design (On-Premise/Baremetal)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V159:29",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V159:30",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 및 통제",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V159:31",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "제안서 / Value Proposition 작성 및 제출",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V159:32",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "D 구현",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V159:33",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "hw 가상화 및 컨테이너화",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V159:38",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "고객사": "국민연금공단",
+        "도메인": "공공",
+        "수행역할": "Ta",
+        "시작일": "20241215",
+        "종료일": "20241222",
+        "보유기술": "젠킨스<br>Lnux & Pytest<br>Pytest",
+        "고객커버범위": "-",
+        "주요성과": "분산 처리 시스템 적용으로 성능 40% 향상<br>이관 후 안정성 확보"
+      }
+    },
+    {
+      "id": "V159:39",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국교육과정평가원 업무 Data 마이그레이션",
+        "고객사": "교과평",
+        "도메인": "공공기관",
+        "수행역할": "인프라 PM",
+        "시작일": "20240920",
+        "종료일": "20241003",
+        "보유기술": "Pyhon / Apache NiFi / Pandas",
+        "고객커버범위": "-",
+        "주요성과": "데이터 정합성 검증을 통한 품질 100% 달성<br>스케줄 이행률 95% 초과"
+      }
+    },
+    {
+      "id": "V159:44",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스서비스 1팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2026-07-21",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 서비스 개선안 제시 — 서비스 기획자"
+      }
+    },
+    {
+      "id": "V159:45",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Tech center1팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2025-07-05",
+        "종료일": "2026-07-20",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 프로젝트 계획 및 실행 — 프로젝트 매니저<br>- 자원 관리 — 팀 리더"
+      }
+    },
+    {
+      "id": "V159:46",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "erp사업개발팀",
+        "발령 기간": "0년 10개월",
+        "시작일": "2024-09-11",
+        "종료일": "2025-07-04",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- ERP 시스템 구축<br>- 사업 관리<br>- 고객 요구 분석"
+      }
+    },
+    {
+      "id": "V159:51",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Project Management Professional",
+        "발급기관": "PMI",
+        "구분": "국제인증",
+        "취득일": "2024-02-25"
+      }
+    },
+    {
+      "id": "V159:52",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "네관사 2급",
+        "발급기관": "한국정보통신자격협회",
+        "구분": "국가인증",
+        "취득일": "2026-07-26"
+      }
+    },
+    {
+      "id": "V159:53",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "리눅스마스터 2급",
+        "발급기관": "한국정보통신진흥협회",
+        "구분": "국가인증",
+        "취득일": "2025-11-27"
+      }
+    },
+    {
+      "id": "V159:54",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "컴퓨터시스템응용기술사",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2024-12-01"
+      }
+    },
+    {
+      "id": "V159:55",
+      "member_id": null,
+      "file_id": "V159",
+      "line": 55,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "PMP",
+        "발급기관": "PMI",
+        "구분": "국제인증",
+        "취득일": "2025-09-16"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V159:8",
+    "total_years": 2.1,
+    "tenure_years": 2.1
+  },
+  "profile_job": [
+    {
+      "row_id": "V159:13",
+      "job": {
+        "raw": "Architect",
+        "clean": "Architect",
+        "key": "architect"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "infra architect",
+        "clean": "infra architect",
+        "key": "infraarchitect"
+      },
+      "level": 1,
+      "career": "2년 1개월",
+      "career_months": 25,
+      "granted_date": {
+        "raw": "2025-06-14",
+        "value": "2025-06-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V159:44",
+      "team": {
+        "raw": "서비스서비스 1팀",
+        "clean": "서비스서비스 1팀",
+        "key": "서비스서비스1팀"
+      },
+      "assignment_item": [
+        "서비스 기획자"
+      ],
+      "start_date": {
+        "raw": "2026-07-21",
+        "value": "2026-07-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V159:45",
+      "team": {
+        "raw": "Tech center1팀",
+        "clean": "Tech center1팀",
+        "key": "techcenter1팀"
+      },
+      "assignment_item": [
+        "프로젝트 매니저",
+        "팀 리더"
+      ],
+      "start_date": {
+        "raw": "2025-07-05",
+        "value": "2025-07-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-07-20",
+        "value": "2026-07-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V159:46",
+      "team": {
+        "raw": "erp사업개발팀",
+        "clean": "erp사업개발팀",
+        "key": "erp사업개발팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-09-11",
+        "value": "2024-09-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-07-04",
+        "value": "2025-07-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V159:38",
+      "file_id": "V159",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "clean": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "key": "국민연금공단공공데이터연계전환2차구축",
+        "name": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "year": null,
+        "name_without_year": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국민연금공단공공데이터연계전환2차구축",
+        "key_without_suffix": "국민연금공단공공데이터연계전환2차구축",
+        "program_name_key": "국민연금공단공공데이터연계"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "국민연금공단",
+          "clean": "국민연금공단",
+          "key": "국민연금공단",
+          "name": "국민연금공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Ta",
+          "clean": "Ta",
+          "key": "ta",
+          "role_core": "TA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        },
+        {
+          "raw": "Lnux",
+          "clean": "Lnux",
+          "key": "lnux",
+          "name": "Lnux"
+        },
+        {
+          "raw": "Pytest",
+          "clean": "Pytest",
+          "key": "pytest",
+          "name": "Pytest"
+        }
+      ],
+      "achievement": "분산 처리 시스템 적용으로 성능 40% 향상<br>이관 후 안정성 확보",
+      "start_date": {
+        "raw": "20241215",
+        "value": "2024-12-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241222",
+        "value": "2024-12-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V159:39",
+      "file_id": "V159",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "한국교육과정평가원 업무 Data 마이그레이션",
+        "clean": "한국교육과정평가원 업무 Data 마이그레이션",
+        "key": "한국교육과정평가원업무data마이그레이션",
+        "name": "한국교육과정평가원 업무 Data 마이그레이션",
+        "year": null,
+        "name_without_year": "한국교육과정평가원 업무 Data 마이그레이션",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국교육과정평가원업무data마이그레이션",
+        "key_without_suffix": "한국교육과정평가원업무data마이그레이션",
+        "program_name_key": "한국교육과정평가원업무data"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "교과평",
+          "clean": "교과평",
+          "key": "교과평",
+          "name": "교과평",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PM",
+          "clean": "인프라 PM",
+          "key": "인프라pm",
+          "role_core": "PM",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Pyhon",
+          "clean": "Pyhon",
+          "key": "pyhon",
+          "name": "Pyhon"
+        },
+        {
+          "raw": "Apache NiFi",
+          "clean": "Apache NiFi",
+          "key": "apachenifi",
+          "name": "Apache NiFi"
+        },
+        {
+          "raw": "Pandas",
+          "clean": "Pandas",
+          "key": "pandas",
+          "name": "Pandas"
+        }
+      ],
+      "achievement": "데이터 정합성 검증을 통한 품질 100% 달성<br>스케줄 이행률 95% 초과",
+      "start_date": {
+        "raw": "20240920",
+        "value": "2024-09-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241003",
+        "value": "2024-10-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V159:18",
+      "sentence": "복잡한 시스템 설계 및 구축에 대한 이해"
+    },
+    {
+      "row_id": "V159:19",
+      "sentence": "신뢰성 있는 인프라 솔루션 제시 능력"
+    },
+    {
+      "row_id": "V159:20",
+      "sentence": "프로젝트 리더십 및 협업 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V159:25",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V159:26",
+      "category": null,
+      "skill": {
+        "raw": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "clean": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "key": "iaaspaas적용provisioning&configuration"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V159:27",
+      "category": null,
+      "skill": {
+        "raw": "Hybrid Cloud Architecture Design",
+        "clean": "Hybrid Cloud Architecture Design",
+        "key": "hybridcloudarchitecturedesign"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V159:28",
+      "category": null,
+      "skill": {
+        "raw": "Infrastructure Design (On-Premise/Baremetal)",
+        "clean": "Infrastructure Design (On-Premise/Baremetal)",
+        "key": "infrastructuredesignonpremisebaremetal"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V159:29",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V159:30",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 및 통제",
+        "clean": "프로젝트 관리 및 통제",
+        "key": "프로젝트관리및통제"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V159:31",
+      "category": null,
+      "skill": {
+        "raw": "제안서 / Value Proposition 작성 및 제출",
+        "clean": "제안서 / Value Proposition 작성 및 제출",
+        "key": "제안서valueproposition작성및제출"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V159:32",
+      "category": null,
+      "skill": {
+        "raw": "D 구현",
+        "clean": "D 구현",
+        "key": "d구현"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V159:33",
+      "category": null,
+      "skill": {
+        "raw": "hw 가상화 및 컨테이너화",
+        "clean": "hw 가상화 및 컨테이너화",
+        "key": "hw가상화및컨테이너화"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V159:51",
+      "name": {
+        "raw": "Project Management Professional",
+        "clean": "Project Management Professional",
+        "key": "projectmanagementprofessional"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "PMI",
+        "clean": "PMI",
+        "key": "pmi",
+        "name": "PMI",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-02-25",
+        "value": "2024-02-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V159:52",
+      "name": {
+        "raw": "네관사 2급",
+        "clean": "네관사 2급",
+        "key": "네관사2급"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국정보통신자격협회",
+        "clean": "한국정보통신자격협회",
+        "key": "한국정보통신자격협회",
+        "name": "한국정보통신자격협회",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-07-26",
+        "value": "2026-07-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V159:53",
+      "name": {
+        "raw": "리눅스마스터 2급",
+        "clean": "리눅스마스터 2급",
+        "key": "리눅스마스터2급"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국정보통신진흥협회",
+        "clean": "한국정보통신진흥협회",
+        "key": "한국정보통신진흥협회",
+        "name": "한국정보통신진흥협회",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-11-27",
+        "value": "2025-11-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V159:54",
+      "name": {
+        "raw": "컴퓨터시스템응용기술사",
+        "clean": "컴퓨터시스템응용기술사",
+        "key": "컴퓨터시스템응용기술사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-12-01",
+        "value": "2024-12-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V159:55",
+      "name": {
+        "raw": "PMP",
+        "clean": "PMP",
+        "key": "pmp"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "PMI",
+        "clean": "PMI",
+        "key": "pmi",
+        "name": "PMI",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-09-16",
+        "value": "2025-09-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V159:65",
+      "title": "우수 프로젝트 공로상",
+      "award_date": {
+        "raw": "2026-08-13",
+        "value": "2026-08-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "구축사업 관리부",
+      "reason": "올해 가장 성공적인 구축 프로젝트로 선정",
+      "errors": []
+    },
+    {
+      "row_id": "V159:66",
+      "title": "팀 성과 특별상",
+      "award_date": {
+        "raw": "2025-03-26",
+        "value": "2025-03-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사팀",
+      "reason": "팀 전체의 합동 노력으로 고객 만족도 크게 향상",
+      "errors": []
+    },
+    {
+      "row_id": "V159:67",
+      "title": "혁신 아이디어 공로상",
+      "award_date": {
+        "raw": "2026-06-22",
+        "value": "2026-06-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "기술 혁신 센터",
+      "reason": "서비스 품질 개선을 위한 혁신 아이디어 제공",
+      "errors": []
+    },
+    {
+      "row_id": "V159:68",
+      "title": "서비스 우수상",
+      "award_date": {
+        "raw": "2026-04-23",
+        "value": "2026-04-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "서비스 품질 관리팀",
+      "reason": "고객 요구에 맞춘 서비스 개선 기여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V159:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V159:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+      "clean": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+      "key": "국민연금공단공공데이터연계전환2차구축",
+      "attrs": {
+        "name": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "year": null,
+        "name_without_year": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국민연금공단공공데이터연계전환2차구축",
+        "key_without_suffix": "국민연금공단공공데이터연계전환2차구축",
+        "program_name_key": "국민연금공단공공데이터연계"
+      },
+      "context": {
+        "project": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-15",
+        "end": "2024-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V159:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "국민연금공단",
+      "clean": "국민연금공단",
+      "key": "국민연금공단",
+      "attrs": {
+        "name": "국민연금공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-15",
+        "end": "2024-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:38:role:0",
+      "type": "ROLE",
+      "row_id": "V159:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Ta",
+      "clean": "Ta",
+      "key": "ta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-15",
+        "end": "2024-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V159:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-15",
+        "end": "2024-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V159:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Lnux",
+      "clean": "Lnux",
+      "key": "lnux",
+      "attrs": {
+        "name": "Lnux"
+      },
+      "context": {
+        "project": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-15",
+        "end": "2024-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V159:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Pytest",
+      "clean": "Pytest",
+      "key": "pytest",
+      "attrs": {
+        "name": "Pytest"
+      },
+      "context": {
+        "project": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-15",
+        "end": "2024-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V159:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-15",
+        "end": "2024-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V159:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국교육과정평가원 업무 Data 마이그레이션",
+      "clean": "한국교육과정평가원 업무 Data 마이그레이션",
+      "key": "한국교육과정평가원업무data마이그레이션",
+      "attrs": {
+        "name": "한국교육과정평가원 업무 Data 마이그레이션",
+        "year": null,
+        "name_without_year": "한국교육과정평가원 업무 Data 마이그레이션",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국교육과정평가원업무data마이그레이션",
+        "key_without_suffix": "한국교육과정평가원업무data마이그레이션",
+        "program_name_key": "한국교육과정평가원업무data"
+      },
+      "context": {
+        "project": "한국교육과정평가원 업무 Data 마이그레이션",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-20",
+        "end": "2024-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V159:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "교과평",
+      "clean": "교과평",
+      "key": "교과평",
+      "attrs": {
+        "name": "교과평",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국교육과정평가원 업무 Data 마이그레이션",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-20",
+        "end": "2024-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:39:role:0",
+      "type": "ROLE",
+      "row_id": "V159:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PM",
+      "clean": "인프라 PM",
+      "key": "인프라pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국교육과정평가원 업무 Data 마이그레이션",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-20",
+        "end": "2024-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V159:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Pyhon",
+      "clean": "Pyhon",
+      "key": "pyhon",
+      "attrs": {
+        "name": "Pyhon"
+      },
+      "context": {
+        "project": "한국교육과정평가원 업무 Data 마이그레이션",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-20",
+        "end": "2024-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V159:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Apache NiFi",
+      "clean": "Apache NiFi",
+      "key": "apachenifi",
+      "attrs": {
+        "name": "Apache NiFi"
+      },
+      "context": {
+        "project": "한국교육과정평가원 업무 Data 마이그레이션",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-20",
+        "end": "2024-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:39:skills:2",
+      "type": "SKILL",
+      "row_id": "V159:39",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Pandas",
+      "clean": "Pandas",
+      "key": "pandas",
+      "attrs": {
+        "name": "Pandas"
+      },
+      "context": {
+        "project": "한국교육과정평가원 업무 Data 마이그레이션",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-20",
+        "end": "2024-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V159:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "한국교육과정평가원 업무 Data 마이그레이션",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-20",
+        "end": "2024-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V159:44:team:0",
+      "type": "TEAM",
+      "row_id": "V159:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스서비스 1팀",
+      "clean": "서비스서비스 1팀",
+      "key": "서비스서비스1팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-07-21",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V159:45:team:0",
+      "type": "TEAM",
+      "row_id": "V159:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Tech center1팀",
+      "clean": "Tech center1팀",
+      "key": "techcenter1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-07-05",
+        "end": "2026-07-20",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V159:46:team:0",
+      "type": "TEAM",
+      "row_id": "V159:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "erp사업개발팀",
+      "clean": "erp사업개발팀",
+      "key": "erp사업개발팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-09-11",
+        "end": "2025-07-04",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V159:13:job:0",
+      "type": "JOB",
+      "row_id": "V159:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Architect",
+      "clean": "Architect",
+      "key": "architect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "infra architect"
+      }
+    },
+    {
+      "mention_id": "V159:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V159:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "infra architect"
+      }
+    },
+    {
+      "mention_id": "V159:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V159:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "infra architect",
+      "clean": "infra architect",
+      "key": "infraarchitect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "infra architect"
+      }
+    },
+    {
+      "mention_id": "V159:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V159:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V159:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V159:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "IaaS/PaaS 적용(Provisioning & Configuration)",
+      "clean": "IaaS/PaaS 적용(Provisioning & Configuration)",
+      "key": "iaaspaas적용provisioning&configuration",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V159:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V159:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Hybrid Cloud Architecture Design",
+      "clean": "Hybrid Cloud Architecture Design",
+      "key": "hybridcloudarchitecturedesign",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V159:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V159:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Infrastructure Design (On-Premise/Baremetal)",
+      "clean": "Infrastructure Design (On-Premise/Baremetal)",
+      "key": "infrastructuredesignonpremisebaremetal",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V159:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V159:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V159:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V159:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 및 통제",
+      "clean": "프로젝트 관리 및 통제",
+      "key": "프로젝트관리및통제",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V159:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V159:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "제안서 / Value Proposition 작성 및 제출",
+      "clean": "제안서 / Value Proposition 작성 및 제출",
+      "key": "제안서valueproposition작성및제출",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V159:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V159:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "D 구현",
+      "clean": "D 구현",
+      "key": "d구현",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V159:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V159:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "hw 가상화 및 컨테이너화",
+      "clean": "hw 가상화 및 컨테이너화",
+      "key": "hw가상화및컨테이너화",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V159:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V159:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Project Management Professional",
+      "clean": "Project Management Professional",
+      "key": "projectmanagementprofessional",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2024-02-25",
+        "name": "Project Management Professional",
+        "issuer": "PMI"
+      }
+    },
+    {
+      "mention_id": "V159:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V159:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "네관사 2급",
+      "clean": "네관사 2급",
+      "key": "네관사2급",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2026-07-26",
+        "name": "네관사 2급",
+        "issuer": "한국정보통신자격협회"
+      }
+    },
+    {
+      "mention_id": "V159:53:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V159:53",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "리눅스마스터 2급",
+      "clean": "리눅스마스터 2급",
+      "key": "리눅스마스터2급",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-11-27",
+        "name": "리눅스마스터 2급",
+        "issuer": "한국정보통신진흥협회"
+      }
+    },
+    {
+      "mention_id": "V159:54:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V159:54",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "컴퓨터시스템응용기술사",
+      "clean": "컴퓨터시스템응용기술사",
+      "key": "컴퓨터시스템응용기술사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2024-12-01",
+        "name": "컴퓨터시스템응용기술사",
+        "issuer": "한국산업인력공단"
+      }
+    },
+    {
+      "mention_id": "V159:55:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V159:55",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "PMP",
+      "clean": "PMP",
+      "key": "pmp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2025-09-16",
+        "name": "PMP",
+        "issuer": "PMI"
+      }
+    }
+  ]
+}

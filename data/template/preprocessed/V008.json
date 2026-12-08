@@ -1,0 +1,1170 @@
+{
+  "file_id": "V008",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V008:8",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.5년",
+        "근속연수": "1.8년"
+      }
+    },
+    {
+      "id": "V008:13",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "Associate",
+        "스킬셋": "Application PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 6개월",
+        "스킬셋 부여일": "2026-04-07",
+        "설명": "• 애플리케이션 프로젝트 관리에 필요한 기초적인 이해 보유<br>• 팀원 관리 및 일정 조율에 대한 기초 역량 있음<br>• 프로젝트 관리에 대한 경험이 부족하여 기초 레벨로 평가<br>• 기본적인 업무 수행이 가능하나 심화 지식은 필요함"
+      }
+    },
+    {
+      "id": "V008:25",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 및 통제",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V008:26",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 품질관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V008:27",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "iOS",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V008:28",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Flutter",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V008:29",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "제안서 / Value Proposition 작성 및 제출",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V008:30",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "android",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V008:35",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "고객사": "대전광역시 IT팀",
+        "도메인": "공공",
+        "수행역할": "인프라 PL",
+        "시작일": "20250606",
+        "종료일": "20251130",
+        "보유기술": "Apache Airflow<br>JUPYTERLAB<br>Nexcore",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 20% 단축<br>프로세스 효율성 개선으로 비용 15% 절감"
+      }
+    },
+    {
+      "id": "V008:36",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+        "고객사": "SK브로드",
+        "도메인": "통신",
+        "수행역할": "모바일 앱 개발",
+        "시작일": "20250115",
+        "종료일": "20250614",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "장애 탐지 정확도 95% 이상 달성<br>운영 안정성 확보로 고객 만족도 향상"
+      }
+    },
+    {
+      "id": "V008:41",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 41,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "TechCenter3팀",
+        "발령 기간": "2년 1개월",
+        "시작일": "2025-09-20",
+        "종료일": "2027-10-26",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 대전광역시 2025년 행정 데이터 연계 고도화 — 장애 대응 담당"
+      }
+    },
+    {
+      "id": "V008:42",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 42,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "ICT Cloud1",
+        "발령 기간": "0년 8개월",
+        "시작일": "2025-01-06",
+        "종료일": "2025-09-19",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK브로드밴드 2024년 네트워크 장애 관제 전환 운영 — 모바일 개발자<br>- 대전광역시 2025년 행정 데이터 연계 고도화 — 장애 대응 담당"
+      }
+    },
+    {
+      "id": "V008:47",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 47,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "ocp-dba 9i",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2023-10-10"
+      }
+    },
+    {
+      "id": "V008:48",
+      "member_id": null,
+      "file_id": "V008",
+      "line": 48,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "ocp-dba 9i",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2026-10-04"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V008:8",
+    "total_years": 2.5,
+    "tenure_years": 1.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V008:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Application PM",
+        "clean": "Application PM",
+        "key": "applicationpm"
+      },
+      "level": 1,
+      "career": "2년 6개월",
+      "career_months": 30,
+      "granted_date": {
+        "raw": "2026-04-07",
+        "value": "2026-04-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V008:41",
+      "team": {
+        "raw": "TechCenter3팀",
+        "clean": "TechCenter3팀",
+        "key": "techcenter3팀"
+      },
+      "assignment_item": [
+        "장애 대응 담당"
+      ],
+      "start_date": {
+        "raw": "2025-09-20",
+        "value": "2025-09-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-10-26",
+        "value": "2027-10-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V008:42",
+      "team": {
+        "raw": "ICT Cloud1",
+        "clean": "ICT Cloud1",
+        "key": "ictcloud1"
+      },
+      "assignment_item": [
+        "모바일 개발자",
+        "장애 대응 담당"
+      ],
+      "start_date": {
+        "raw": "2025-01-06",
+        "value": "2025-01-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-09-19",
+        "value": "2025-09-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V008:35",
+      "file_id": "V008",
+      "line": 35,
+      "period_group": null,
+      "project": {
+        "raw": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "clean": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "key": "대전광역시2025년행정데이터연계고도화인터페이스",
+        "name": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "year": 2025,
+        "name_without_year": "대전광역시 행정 데이터 연계 고도화_인터페이스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "대전광역시행정데이터연계고도화인터페이스",
+        "key_without_suffix": "대전광역시2025년행정데이터연계고도화",
+        "program_name_key": "대전광역시행정데이터연계인터페이스"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "대전광역시 IT팀",
+          "clean": "대전광역시 IT팀",
+          "key": "대전광역시it팀",
+          "name": "대전광역시 IT팀",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Apache Airflow",
+          "clean": "Apache Airflow",
+          "key": "apacheairflow",
+          "name": "Apache Airflow"
+        },
+        {
+          "raw": "JUPYTERLAB",
+          "clean": "JUPYTERLAB",
+          "key": "jupyterlab",
+          "name": "JUPYTERLAB"
+        },
+        {
+          "raw": "Nexcore",
+          "clean": "Nexcore",
+          "key": "nexcore",
+          "name": "Nexcore"
+        }
+      ],
+      "achievement": "프로젝트 일정 20% 단축<br>프로세스 효율성 개선으로 비용 15% 절감",
+      "start_date": {
+        "raw": "20250606",
+        "value": "2025-06-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251130",
+        "value": "2025-11-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V008:36",
+      "file_id": "V008",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+        "clean": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+        "key": "sk브로드밴드2024년네트워크장애관제전환운영",
+        "name": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+        "year": 2024,
+        "name_without_year": "SK브로드밴드 네트워크 장애 관제전환 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드네트워크장애관제전환운영",
+        "key_without_suffix": "sk브로드밴드2024년네트워크장애관제전환운영",
+        "program_name_key": "sk브로드밴드네트워크장애관제"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK브로드",
+          "clean": "SK브로드",
+          "key": "sk브로드",
+          "name": "SK브로드",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "모바일 앱 개발",
+          "clean": "모바일 앱 개발",
+          "key": "모바일앱개발",
+          "role_core": "개발자",
+          "detail": "모바일 앱",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "장애 탐지 정확도 95% 이상 달성<br>운영 안정성 확보로 고객 만족도 향상",
+      "start_date": {
+        "raw": "20250115",
+        "value": "2025-01-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250614",
+        "value": "2025-06-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V008:18",
+      "sentence": "프로젝트 관리의 전반적인 이해와 적용 능력 보유"
+    },
+    {
+      "row_id": "V008:19",
+      "sentence": "팀원 간 효율적인 협업을 위한 커뮤니케이션 기술"
+    },
+    {
+      "row_id": "V008:20",
+      "sentence": "비용 절감을 위한 프로세스 개선 방안 제안 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V008:25",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 및 통제",
+        "clean": "프로젝트 관리 및 통제",
+        "key": "프로젝트관리및통제"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V008:26",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 품질관리",
+        "clean": "프로젝트 품질관리",
+        "key": "프로젝트품질관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V008:27",
+      "category": null,
+      "skill": {
+        "raw": "iOS",
+        "clean": "iOS",
+        "key": "ios"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V008:28",
+      "category": null,
+      "skill": {
+        "raw": "Flutter",
+        "clean": "Flutter",
+        "key": "flutter"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V008:29",
+      "category": null,
+      "skill": {
+        "raw": "제안서 / Value Proposition 작성 및 제출",
+        "clean": "제안서 / Value Proposition 작성 및 제출",
+        "key": "제안서valueproposition작성및제출"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V008:30",
+      "category": null,
+      "skill": {
+        "raw": "android",
+        "clean": "android",
+        "key": "android"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V008:47",
+      "name": {
+        "raw": "ocp-dba 9i",
+        "clean": "ocp-dba 9i",
+        "key": "ocpdba9i"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Oracle",
+        "clean": "Oracle",
+        "key": "oracle",
+        "name": "Oracle",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-10-10",
+        "value": "2023-10-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V008:48",
+      "name": {
+        "raw": "ocp-dba 9i",
+        "clean": "ocp-dba 9i",
+        "key": "ocpdba9i"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Oracle",
+        "clean": "Oracle",
+        "key": "oracle",
+        "name": "Oracle",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-10-04",
+        "value": "2026-10-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V008:58",
+      "title": "우수 프로젝트 관리 공로",
+      "award_date": {
+        "raw": "2025-01-06",
+        "value": "2025-01-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "대전광역시",
+      "reason": "프로젝트 관리 및 성과 달성에서의 기여가 인정됨",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V008:35:project:0",
+      "type": "PROJECT",
+      "row_id": "V008:35",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+      "clean": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+      "key": "대전광역시2025년행정데이터연계고도화인터페이스",
+      "attrs": {
+        "name": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "year": 2025,
+        "name_without_year": "대전광역시 행정 데이터 연계 고도화_인터페이스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "대전광역시행정데이터연계고도화인터페이스",
+        "key_without_suffix": "대전광역시2025년행정데이터연계고도화",
+        "program_name_key": "대전광역시행정데이터연계인터페이스"
+      },
+      "context": {
+        "project": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "clients": [
+          "대전광역시 IT팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-06-06",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:35:client:0",
+      "type": "CLIENT",
+      "row_id": "V008:35",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "대전광역시 IT팀",
+      "clean": "대전광역시 IT팀",
+      "key": "대전광역시it팀",
+      "attrs": {
+        "name": "대전광역시 IT팀",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "clients": [
+          "대전광역시 IT팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-06-06",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:35:role:0",
+      "type": "ROLE",
+      "row_id": "V008:35",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "clients": [
+          "대전광역시 IT팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-06-06",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:35:skills:0",
+      "type": "SKILL",
+      "row_id": "V008:35",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Apache Airflow",
+      "clean": "Apache Airflow",
+      "key": "apacheairflow",
+      "attrs": {
+        "name": "Apache Airflow"
+      },
+      "context": {
+        "project": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "clients": [
+          "대전광역시 IT팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-06-06",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:35:skills:1",
+      "type": "SKILL",
+      "row_id": "V008:35",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JUPYTERLAB",
+      "clean": "JUPYTERLAB",
+      "key": "jupyterlab",
+      "attrs": {
+        "name": "JUPYTERLAB"
+      },
+      "context": {
+        "project": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "clients": [
+          "대전광역시 IT팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-06-06",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:35:skills:2",
+      "type": "SKILL",
+      "row_id": "V008:35",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Nexcore",
+      "clean": "Nexcore",
+      "key": "nexcore",
+      "attrs": {
+        "name": "Nexcore"
+      },
+      "context": {
+        "project": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "clients": [
+          "대전광역시 IT팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-06-06",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:35:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V008:35",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "대전광역시 2025년 행정 데이터 연계 고도화_인터페이스",
+        "clients": [
+          "대전광역시 IT팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-06-06",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V008:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+      "clean": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+      "key": "sk브로드밴드2024년네트워크장애관제전환운영",
+      "attrs": {
+        "name": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+        "year": 2024,
+        "name_without_year": "SK브로드밴드 네트워크 장애 관제전환 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드네트워크장애관제전환운영",
+        "key_without_suffix": "sk브로드밴드2024년네트워크장애관제전환운영",
+        "program_name_key": "sk브로드밴드네트워크장애관제"
+      },
+      "context": {
+        "project": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-06-14",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V008:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK브로드",
+      "clean": "SK브로드",
+      "key": "sk브로드",
+      "attrs": {
+        "name": "SK브로드",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-06-14",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:36:role:0",
+      "type": "ROLE",
+      "row_id": "V008:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "모바일 앱 개발",
+      "clean": "모바일 앱 개발",
+      "key": "모바일앱개발",
+      "attrs": {
+        "role_core": "개발자",
+        "detail": "모바일 앱",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-06-14",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V008:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "SK브로드밴드 2024년 네트워크 장애 관제전환 운영",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-06-14",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V008:41:team:0",
+      "type": "TEAM",
+      "row_id": "V008:41",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "TechCenter3팀",
+      "clean": "TechCenter3팀",
+      "key": "techcenter3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-09-20",
+        "end": "2027-10-26",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V008:42:team:0",
+      "type": "TEAM",
+      "row_id": "V008:42",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "ICT Cloud1",
+      "clean": "ICT Cloud1",
+      "key": "ictcloud1",
+      "attrs": {},
+      "context": {
+        "start": "2025-01-06",
+        "end": "2025-09-19",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V008:13:job:0",
+      "type": "JOB",
+      "row_id": "V008:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "Application PM"
+      }
+    },
+    {
+      "mention_id": "V008:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V008:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "Application PM"
+      }
+    },
+    {
+      "mention_id": "V008:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V008:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Application PM",
+      "clean": "Application PM",
+      "key": "applicationpm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "Application PM"
+      }
+    },
+    {
+      "mention_id": "V008:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V008:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 및 통제",
+      "clean": "프로젝트 관리 및 통제",
+      "key": "프로젝트관리및통제",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V008:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V008:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 품질관리",
+      "clean": "프로젝트 품질관리",
+      "key": "프로젝트품질관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V008:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V008:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "iOS",
+      "clean": "iOS",
+      "key": "ios",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V008:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V008:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Flutter",
+      "clean": "Flutter",
+      "key": "flutter",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V008:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V008:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "제안서 / Value Proposition 작성 및 제출",
+      "clean": "제안서 / Value Proposition 작성 및 제출",
+      "key": "제안서valueproposition작성및제출",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V008:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V008:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "android",
+      "clean": "android",
+      "key": "android",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V008:47:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V008:47",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "ocp-dba 9i",
+      "clean": "ocp-dba 9i",
+      "key": "ocpdba9i",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2023-10-10",
+        "name": "ocp-dba 9i",
+        "issuer": "Oracle"
+      }
+    },
+    {
+      "mention_id": "V008:48:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V008:48",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "ocp-dba 9i",
+      "clean": "ocp-dba 9i",
+      "key": "ocpdba9i",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-10-04",
+        "name": "ocp-dba 9i",
+        "issuer": "Oracle"
+      }
+    }
+  ]
+}

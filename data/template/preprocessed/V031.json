@@ -1,0 +1,1849 @@
+{
+  "file_id": "V031",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V031:8",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.8년",
+        "근속연수": "2.8년"
+      }
+    },
+    {
+      "id": "V031:13",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "MobileDevelopment",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 9개월",
+        "스킬셋 부여일": "2024-05-03",
+        "설명": "• 모바일 애플리케이션 설계 및 개발 경험 보유<br>• 다양한 플랫폼에 대한 적응력<br>• 모바일 개발 관련 프로젝트를 통해 기본적인 개발 기술을 함양"
+      }
+    },
+    {
+      "id": "V031:14",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "Associate",
+        "스킬셋": "Application PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 8개월",
+        "스킬셋 부여일": "2025-07-26",
+        "설명": "• 프로젝트 일정 관리 및 자원 배분 경험<br>• 팀원과의 원활한 소통 능력<br>• 소규모 프로젝트에서의 관리 경험을 통해 실무 능력 쌓음"
+      }
+    },
+    {
+      "id": "V031:26",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Flutter",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V031:27",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "위험 및 이슈관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V031:28",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 품질관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V031:29",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "REACT NATIVE",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V031:30",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 및 통제",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V031:31",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "iOS",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V031:32",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "android",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V031:33",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Kubernetes",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V031:38",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "고객사": "SK플랫",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "데이터 라벨러",
+        "시작일": "20240305",
+        "종료일": "20240525",
+        "보유기술": "Trivy & 쿠버네티스/젠킨스, Nexus repository/젠킨스",
+        "고객커버범위": "-",
+        "주요성과": "서비스 이용자 증가율 50% 상승<br>운영 안정성 99.9% 유지"
+      }
+    },
+    {
+      "id": "V031:39",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "고객사": "Showbx",
+        "도메인": "미디어/콘텐츠",
+        "수행역할": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 모바일 앱 개발 역할 수행",
+        "시작일": "20240222",
+        "종료일": "20240331",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "검색 정확도 20% 향상<br>사용자 만족도 95% 달성"
+      }
+    },
+    {
+      "id": "V031:40",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "고객사": "네이버클라우드",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "PM담당",
+        "시작일": "20240116",
+        "종료일": "20240411",
+        "보유기술": "nexus repository , HAProxy, HAProxy",
+        "고객커버범위": "-",
+        "주요성과": "프로비저닝 속도 40% 개선<br>운영 비용 15% 절감"
+      }
+    },
+    {
+      "id": "V031:45",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Applciation개발2팀",
+        "발령 기간": "2년 2개월",
+        "시작일": "2026-06-28",
+        "종료일": "2028-08-24",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 모바일 애플리케이션 개발 — 개발 담당"
+      }
+    },
+    {
+      "id": "V031:46",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "DataAnalytics팀",
+        "발령 기간": "0년 9개월",
+        "시작일": "2025-09-29",
+        "종료일": "2026-06-27",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 데이터 분석 시스템 구축 — 개발 담당<br>- 프로젝트 관리 — PM<br>- 신규 서비스 기획 — 기획 담당"
+      }
+    },
+    {
+      "id": "V031:47",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조서비스 3팀",
+        "발령 기간": "1년 6개월",
+        "시작일": "2024-04-07",
+        "종료일": "2025-09-28",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 네이버클라우드 클라우드 자원 프로비저닝 고도화 — PM<br>- SK플래닛 서비스 운영 관제 고도화 — 운영 지원"
+      }
+    },
+    {
+      "id": "V031:48",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 48,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공서비스3 팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2024-01-16",
+        "종료일": "2024-04-06",
+        "수행업무 및 조직 맥락": ""
+      }
+    },
+    {
+      "id": "V031:53",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "네트워크관리사 1급",
+        "발급기관": "한국정보통신자격협회",
+        "구분": "국가인증",
+        "취득일": "2024-12-08"
+      }
+    },
+    {
+      "id": "V031:54",
+      "member_id": null,
+      "file_id": "V031",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "HashiCorp Certfied: Terraform Associate",
+        "발급기관": "HashiCorp",
+        "구분": "Vendor인증",
+        "취득일": "2023-05-18"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V031:8",
+    "total_years": 2.8,
+    "tenure_years": 2.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V031:13",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "MobileDevelopment",
+        "clean": "MobileDevelopment",
+        "key": "mobiledevelopment"
+      },
+      "level": 1,
+      "career": "2년 9개월",
+      "career_months": 33,
+      "granted_date": {
+        "raw": "2024-05-03",
+        "value": "2024-05-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V031:14",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Application PM",
+        "clean": "Application PM",
+        "key": "applicationpm"
+      },
+      "level": 1,
+      "career": "1년 8개월",
+      "career_months": 20,
+      "granted_date": {
+        "raw": "2025-07-26",
+        "value": "2025-07-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V031:45",
+      "team": {
+        "raw": "Applciation개발2팀",
+        "clean": "Applciation개발2팀",
+        "key": "applciation개발2팀"
+      },
+      "assignment_item": [
+        "개발 담당"
+      ],
+      "start_date": {
+        "raw": "2026-06-28",
+        "value": "2026-06-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2028-08-24",
+        "value": "2028-08-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V031:46",
+      "team": {
+        "raw": "DataAnalytics팀",
+        "clean": "DataAnalytics팀",
+        "key": "dataanalytics팀"
+      },
+      "assignment_item": [
+        "개발 담당",
+        "PM",
+        "기획 담당"
+      ],
+      "start_date": {
+        "raw": "2025-09-29",
+        "value": "2025-09-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-27",
+        "value": "2026-06-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V031:47",
+      "team": {
+        "raw": "제조서비스 3팀",
+        "clean": "제조서비스 3팀",
+        "key": "제조서비스3팀"
+      },
+      "assignment_item": [
+        "PM",
+        "운영 지원"
+      ],
+      "start_date": {
+        "raw": "2024-04-07",
+        "value": "2024-04-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-09-28",
+        "value": "2025-09-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V031:48",
+      "team": {
+        "raw": "공공서비스3 팀",
+        "clean": "공공서비스3 팀",
+        "key": "공공서비스3팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-01-16",
+        "value": "2024-01-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-04-06",
+        "value": "2024-04-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V031:38",
+      "file_id": "V031",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "clean": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "key": "sk플래닛서비스운영관제고도화wf1팀",
+        "name": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "year": null,
+        "name_without_year": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "운영",
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk플래닛서비스운영관제고도화wf1팀",
+        "key_without_suffix": "sk플래닛서비스운영관제고도화",
+        "program_name_key": "sk플래닛서비스관제wf1팀"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK플랫",
+          "clean": "SK플랫",
+          "key": "sk플랫",
+          "name": "SK플랫",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데이터 라벨러",
+          "clean": "데이터 라벨러",
+          "key": "데이터라벨러",
+          "role_core": null,
+          "detail": "데이터 라벨러",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Trivy",
+          "clean": "Trivy",
+          "key": "trivy",
+          "name": "Trivy"
+        },
+        {
+          "raw": "쿠버네티스",
+          "clean": "쿠버네티스",
+          "key": "쿠버네티스",
+          "name": "쿠버네티스"
+        },
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        },
+        {
+          "raw": "Nexus repository",
+          "clean": "Nexus repository",
+          "key": "nexusrepository",
+          "name": "Nexus repository"
+        }
+      ],
+      "achievement": "서비스 이용자 증가율 50% 상승<br>운영 안정성 99.9% 유지",
+      "start_date": {
+        "raw": "20240305",
+        "value": "2024-03-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240525",
+        "value": "2024-05-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": true,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V031:39",
+      "file_id": "V031",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clean": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "key": "쇼박스2023년콘텐츠자산검색고도화wf1팀",
+        "name": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "year": 2023,
+        "name_without_year": "쇼박스 콘텐츠 자산 검색 고도화-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "쇼박스콘텐츠자산검색고도화wf1팀",
+        "key_without_suffix": "쇼박스2023년콘텐츠자산검색고도화",
+        "program_name_key": "쇼박스콘텐츠자산검색wf1팀"
+      },
+      "domains": [
+        "미디어/콘텐츠"
+      ],
+      "clients": [
+        {
+          "raw": "Showbx",
+          "clean": "Showbx",
+          "key": "showbx",
+          "name": "Showbx",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 모바일 앱 개발 역할 수행",
+          "clean": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 모바일 앱 개발 역할 수행",
+          "key": "프로젝트전체일정과인력을관리하며고객보고를맡은모바일앱개발역할수행",
+          "role_core": "개발자",
+          "detail": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 모바일 앱 역할 수행",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "검색 정확도 20% 향상<br>사용자 만족도 95% 달성",
+      "start_date": {
+        "raw": "20240222",
+        "value": "2024-02-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240331",
+        "value": "2024-03-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V031:40",
+      "file_id": "V031",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "‘23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clean": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "key": "23년네이버클라우드클라우드자원프로비저닝고도화",
+        "name": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "year": 2023,
+        "name_without_year": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "네이버클라우드클라우드자원프로비저닝고도화",
+        "key_without_suffix": "23년네이버클라우드클라우드자원프로비저닝고도화",
+        "program_name_key": "네이버클라우드클라우드자원프로비저닝"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "네이버클라우드",
+          "clean": "네이버클라우드",
+          "key": "네이버클라우드",
+          "name": "네이버클라우드",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PM담당",
+          "clean": "PM담당",
+          "key": "pm담당",
+          "role_core": "PM",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "nexus repository",
+          "clean": "nexus repository",
+          "key": "nexusrepository",
+          "name": "nexus repository"
+        },
+        {
+          "raw": "HAProxy",
+          "clean": "HAProxy",
+          "key": "haproxy",
+          "name": "HAProxy"
+        }
+      ],
+      "achievement": "프로비저닝 속도 40% 개선<br>운영 비용 15% 절감",
+      "start_date": {
+        "raw": "20240116",
+        "value": "2024-01-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240411",
+        "value": "2024-04-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V031:19",
+      "sentence": "모바일 개발에 대한 깊은 이해와 경험 보유"
+    },
+    {
+      "row_id": "V031:20",
+      "sentence": "효율적인 프로젝트 관리를 위한 주도적 기술 습득"
+    },
+    {
+      "row_id": "V031:21",
+      "sentence": "팀성과를 극대화하는 협업 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V031:26",
+      "category": null,
+      "skill": {
+        "raw": "Flutter",
+        "clean": "Flutter",
+        "key": "flutter"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V031:27",
+      "category": null,
+      "skill": {
+        "raw": "위험 및 이슈관리",
+        "clean": "위험 및 이슈관리",
+        "key": "위험및이슈관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V031:28",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 품질관리",
+        "clean": "프로젝트 품질관리",
+        "key": "프로젝트품질관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V031:29",
+      "category": null,
+      "skill": {
+        "raw": "REACT NATIVE",
+        "clean": "REACT NATIVE",
+        "key": "reactnative"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V031:30",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 및 통제",
+        "clean": "프로젝트 관리 및 통제",
+        "key": "프로젝트관리및통제"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V031:31",
+      "category": null,
+      "skill": {
+        "raw": "iOS",
+        "clean": "iOS",
+        "key": "ios"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V031:32",
+      "category": null,
+      "skill": {
+        "raw": "android",
+        "clean": "android",
+        "key": "android"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V031:33",
+      "category": null,
+      "skill": {
+        "raw": "Kubernetes",
+        "clean": "Kubernetes",
+        "key": "kubernetes"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V031:53",
+      "name": {
+        "raw": "네트워크관리사 1급",
+        "clean": "네트워크관리사 1급",
+        "key": "네트워크관리사1급"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국정보통신자격협회",
+        "clean": "한국정보통신자격협회",
+        "key": "한국정보통신자격협회",
+        "name": "한국정보통신자격협회",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-12-08",
+        "value": "2024-12-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V031:54",
+      "name": {
+        "raw": "HashiCorp Certfied: Terraform Associate",
+        "clean": "HashiCorp Certfied: Terraform Associate",
+        "key": "hashicorpcertfiedterraformassociate"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "HashiCorp",
+        "clean": "HashiCorp",
+        "key": "hashicorp",
+        "name": "HashiCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-05-18",
+        "value": "2023-05-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V031:59",
+      "title": "기술 세미나 발표",
+      "scope": "대외",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2024-04-13",
+        "value": "2024-04-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-04-13",
+        "value": "2024-04-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "최신 모바일 기술에 대한 세미나에서 발표자로 참여",
+      "errors": []
+    },
+    {
+      "row_id": "V031:60",
+      "title": "산업 전시회 참여",
+      "scope": "대외",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-08-03",
+        "value": "2026-08-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-08-04",
+        "value": "2026-08-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "업계 최신 동향을 파악하기 위한 전시회에 참석",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V031:65",
+      "title": "우수 프로젝트 포상",
+      "award_date": {
+        "raw": "2024-08-08",
+        "value": "2024-08-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "프로젝트 성공적으로 완료한 공로로 인정받음",
+      "errors": []
+    },
+    {
+      "row_id": "V031:66",
+      "title": "모바일 서비스 혁신상",
+      "award_date": {
+        "raw": "2025-01-15",
+        "value": "2025-01-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "IT 혁신센터",
+      "reason": "2023년 모바일 서비스 개선을 위한 기여로 수여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V031:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V031:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+      "clean": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+      "key": "sk플래닛서비스운영관제고도화wf1팀",
+      "attrs": {
+        "name": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "year": null,
+        "name_without_year": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "운영",
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk플래닛서비스운영관제고도화wf1팀",
+        "key_without_suffix": "sk플래닛서비스운영관제고도화",
+        "program_name_key": "sk플래닛서비스관제wf1팀"
+      },
+      "context": {
+        "project": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-05",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V031:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK플랫",
+      "clean": "SK플랫",
+      "key": "sk플랫",
+      "attrs": {
+        "name": "SK플랫",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-05",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:38:role:0",
+      "type": "ROLE",
+      "row_id": "V031:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데이터 라벨러",
+      "clean": "데이터 라벨러",
+      "key": "데이터라벨러",
+      "attrs": {
+        "role_core": null,
+        "detail": "데이터 라벨러",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-05",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V031:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Trivy",
+      "clean": "Trivy",
+      "key": "trivy",
+      "attrs": {
+        "name": "Trivy"
+      },
+      "context": {
+        "project": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-05",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V031:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "쿠버네티스",
+      "clean": "쿠버네티스",
+      "key": "쿠버네티스",
+      "attrs": {
+        "name": "쿠버네티스"
+      },
+      "context": {
+        "project": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-05",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V031:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-05",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:38:skills:3",
+      "type": "SKILL",
+      "row_id": "V031:38",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Nexus repository",
+      "clean": "Nexus repository",
+      "key": "nexusrepository",
+      "attrs": {
+        "name": "Nexus repository"
+      },
+      "context": {
+        "project": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-05",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V031:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "SK플래닛 서비스 운영 관제 고도화-WF1팀",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-05",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V031:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+      "clean": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+      "key": "쇼박스2023년콘텐츠자산검색고도화wf1팀",
+      "attrs": {
+        "name": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "year": 2023,
+        "name_without_year": "쇼박스 콘텐츠 자산 검색 고도화-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "쇼박스콘텐츠자산검색고도화wf1팀",
+        "key_without_suffix": "쇼박스2023년콘텐츠자산검색고도화",
+        "program_name_key": "쇼박스콘텐츠자산검색wf1팀"
+      },
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2024-02-22",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V031:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "Showbx",
+      "clean": "Showbx",
+      "key": "showbx",
+      "attrs": {
+        "name": "Showbx",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2024-02-22",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:39:role:0",
+      "type": "ROLE",
+      "row_id": "V031:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 모바일 앱 개발 역할 수행",
+      "clean": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 모바일 앱 개발 역할 수행",
+      "key": "프로젝트전체일정과인력을관리하며고객보고를맡은모바일앱개발역할수행",
+      "attrs": {
+        "role_core": "개발자",
+        "detail": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 모바일 앱 역할 수행",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2024-02-22",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V031:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "미디어/콘텐츠",
+      "clean": "미디어/콘텐츠",
+      "key": "미디어콘텐츠",
+      "attrs": {},
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2024-02-22",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V031:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+      "clean": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+      "key": "23년네이버클라우드클라우드자원프로비저닝고도화",
+      "attrs": {
+        "name": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "year": 2023,
+        "name_without_year": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "네이버클라우드클라우드자원프로비저닝고도화",
+        "key_without_suffix": "23년네이버클라우드클라우드자원프로비저닝고도화",
+        "program_name_key": "네이버클라우드클라우드자원프로비저닝"
+      },
+      "context": {
+        "project": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-16",
+        "end": "2024-04-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V031:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "네이버클라우드",
+      "clean": "네이버클라우드",
+      "key": "네이버클라우드",
+      "attrs": {
+        "name": "네이버클라우드",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-16",
+        "end": "2024-04-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:40:role:0",
+      "type": "ROLE",
+      "row_id": "V031:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PM담당",
+      "clean": "PM담당",
+      "key": "pm담당",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-16",
+        "end": "2024-04-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V031:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "nexus repository",
+      "clean": "nexus repository",
+      "key": "nexusrepository",
+      "attrs": {
+        "name": "nexus repository"
+      },
+      "context": {
+        "project": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-16",
+        "end": "2024-04-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V031:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "HAProxy",
+      "clean": "HAProxy",
+      "key": "haproxy",
+      "attrs": {
+        "name": "HAProxy"
+      },
+      "context": {
+        "project": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-16",
+        "end": "2024-04-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V031:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "'23년 네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-16",
+        "end": "2024-04-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V031:45:team:0",
+      "type": "TEAM",
+      "row_id": "V031:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Applciation개발2팀",
+      "clean": "Applciation개발2팀",
+      "key": "applciation개발2팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-06-28",
+        "end": "2028-08-24",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V031:46:team:0",
+      "type": "TEAM",
+      "row_id": "V031:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "DataAnalytics팀",
+      "clean": "DataAnalytics팀",
+      "key": "dataanalytics팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-09-29",
+        "end": "2026-06-27",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V031:47:team:0",
+      "type": "TEAM",
+      "row_id": "V031:47",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "제조서비스 3팀",
+      "clean": "제조서비스 3팀",
+      "key": "제조서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-04-07",
+        "end": "2025-09-28",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V031:48:team:0",
+      "type": "TEAM",
+      "row_id": "V031:48",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공서비스3 팀",
+      "clean": "공공서비스3 팀",
+      "key": "공공서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-01-16",
+        "end": "2024-04-06",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V031:13:job:0",
+      "type": "JOB",
+      "row_id": "V031:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V031:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V031:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V031:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V031:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "MobileDevelopment",
+      "clean": "MobileDevelopment",
+      "key": "mobiledevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V031:14:job:0",
+      "type": "JOB",
+      "row_id": "V031:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "Application PM"
+      }
+    },
+    {
+      "mention_id": "V031:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V031:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "Application PM"
+      }
+    },
+    {
+      "mention_id": "V031:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V031:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Application PM",
+      "clean": "Application PM",
+      "key": "applicationpm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "Application PM"
+      }
+    },
+    {
+      "mention_id": "V031:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V031:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Flutter",
+      "clean": "Flutter",
+      "key": "flutter",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V031:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V031:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "위험 및 이슈관리",
+      "clean": "위험 및 이슈관리",
+      "key": "위험및이슈관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V031:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V031:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 품질관리",
+      "clean": "프로젝트 품질관리",
+      "key": "프로젝트품질관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V031:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V031:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "REACT NATIVE",
+      "clean": "REACT NATIVE",
+      "key": "reactnative",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V031:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V031:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 및 통제",
+      "clean": "프로젝트 관리 및 통제",
+      "key": "프로젝트관리및통제",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V031:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V031:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "iOS",
+      "clean": "iOS",
+      "key": "ios",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V031:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V031:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "android",
+      "clean": "android",
+      "key": "android",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V031:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V031:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Kubernetes",
+      "clean": "Kubernetes",
+      "key": "kubernetes",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V031:53:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V031:53",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "네트워크관리사 1급",
+      "clean": "네트워크관리사 1급",
+      "key": "네트워크관리사1급",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2024-12-08",
+        "name": "네트워크관리사 1급",
+        "issuer": "한국정보통신자격협회"
+      }
+    },
+    {
+      "mention_id": "V031:54:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V031:54",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "HashiCorp Certfied: Terraform Associate",
+      "clean": "HashiCorp Certfied: Terraform Associate",
+      "key": "hashicorpcertfiedterraformassociate",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2023-05-18",
+        "name": "HashiCorp Certfied: Terraform Associate",
+        "issuer": "HashiCorp"
+      }
+    }
+  ]
+}

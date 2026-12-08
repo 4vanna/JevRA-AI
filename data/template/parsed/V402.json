@@ -1,0 +1,390 @@
+{
+  "file_id": "V402",
+  "person_id": null,
+  "projects": [
+    {
+      "file_id": "V402",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "(주)SK스퀘어",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "PM; 개발",
+        "시작일": "20260110",
+        "종료일": "현재",
+        "보유기술": "Docker 7 & Ansible / Spring Security 3.x, Nexcore",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 준수<br>팀원 간의 원활한 소통 진행"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 42,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "국립공원공단 업무 데이터 마이그레이션 2차 구축_SFDC",
+        "고객사": "KNPS",
+        "도메인": "공공기관",
+        "수행역할": "백엔드 개발자",
+        "시작일": "20241128",
+        "종료일": "20250120",
+        "보유기술": "Airflow/깃<br>Transport layer security",
+        "고객커버범위": "-",
+        "주요성과": "업무 데이터 이전 시간 40% 단축<br>시스템 안정성 99.9% 유지"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 43,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "없음",
+        "고객사": "KKO",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "2013~2014 ERP 유지보수 사업 수행 / 백엔드 개발자 / 매년 3억 이상 규모",
+        "시작일": "20240125",
+        "종료일": "20240630",
+        "보유기술": "pip",
+        "고객커버범위": "-",
+        "주요성과": "검색 품질 분석 정확도 30% 향상<br>사용자 피드백 긍정적 비율 85% 달성"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 44,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "NEW 2023년 콘텐츠 판권 관리",
+        "고객사": "뉴엔터",
+        "도메인": "미디어, 콘텐츠",
+        "수행역할": "프로젝트 PM",
+        "시작일": "20230804",
+        "종료일": "20240229",
+        "보유기술": "Rediss/Ansible / Mockito",
+        "고객커버범위": "-",
+        "주요성과": "콘텐츠 판권 관리 시스템의 효율성 증대<br>신규 기능 추가로 활용도 향상"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 45,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "통합 회원 관리 1차 구축_20234205",
+        "고객사": "SK텔레콤",
+        "도메인": "통신",
+        "수행역할": "Backend Developer 역할",
+        "시작일": "20230303",
+        "종료일": "20231031",
+        "보유기술": "oauth 2.0 , Spring Boot<br>그라파나<br>Jest, HyperText Markup Language / js (JavaScript)",
+        "고객커버범위": "-",
+        "주요성과": "통합 회원 관리 시스템 구축 완료<br>기능 안정성 확보"
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "file_id": "V402",
+      "line": 50,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Digital channel2팀",
+        "발령 기간": "0년 11개월",
+        "시작일": "2025-11-15",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- SK스퀘어 2026년 공시 자료 관리 운영 — PM<br>- 공시 자료 관리 — 백엔드 개발자"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 51,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조사업2",
+        "발령 기간": "1년 2개월",
+        "시작일": "2024-09-21",
+        "종료일": "2025-11-14",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 국립공원공단 업무 데이터 마이그레이션 2차 구축 — 사업관리자<br>- 업무 데이터 마이그레이션 — 백엔드 개발자"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 52,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "SCM서비스2 팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2024-08-14",
+        "종료일": "2024-09-20",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SCM 시스템 관리 — 운영 지원<br>- 프로젝트 진행 — 개발 담당"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 53,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업2 팀",
+        "발령 기간": "1년 7개월",
+        "시작일": "2023-01-10",
+        "종료일": "2024-08-13",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 운영 관리<br>- 전반적인 팀 지원"
+      }
+    }
+  ],
+  "formal_skills": [
+    {
+      "file_id": "V402",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SAP / BTP (BUSINESS TECHNOLOGY PLATFORM)",
+        "숙련도": "중"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "docker",
+        "숙련도": "중"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 소통관리",
+        "숙련도": "중"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spring Cloud",
+        "숙련도": "중"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Javascript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "HTML",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 34,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "위험 및 이슈관리",
+        "숙련도": "중"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 35,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "중"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 36,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "개발 및 배포 (모놀리식, MSA 등)",
+        "숙련도": "중"
+      }
+    }
+  ],
+  "job_skillsets": [],
+  "career_summary": [
+    {
+      "file_id": "V402",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "5.7년",
+        "근속연수": "3.8년"
+      }
+    }
+  ],
+  "profile_jobs": [
+    {
+      "file_id": "V402",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "SW개발",
+        "직무등급": "PRO",
+        "스킬셋": "Back end Development",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "5년 8개월",
+        "스킬셋 부여일": "2025-12-11",
+        "설명": "• Back-end Development에서 안정적인 코드 작성 능력<br>• 시스템 최적화 경험 보유<br>• 주요 기능 구현 및 코드 리뷰 참여에 기반한 평가"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "Infrastructure PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 9개월",
+        "스킬셋 부여일": "2026-10-27",
+        "설명": "• Infra PM으로 시스템 인프라 구축 경험<br>• 요구사항 수집 및 협의 능력 배양 중<br>• 프로젝트 PM 참여를 통한 기본적인 관리 스킬 습득"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 15,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "Application PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 10개월",
+        "스킬셋 부여일": "2026-01-05",
+        "설명": "• Application PM으로 앱 관리 경험<br>• 사용자 피드백 반영을 위한 커뮤니케이션<br>• 관리 경험이 부족하나 협업을 통한 학습 중"
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "file_id": "V402",
+      "line": 58,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "사내 데이터 사이언티스트 인증",
+        "발급기관": "사내",
+        "구분": "기타",
+        "취득일": "2024-09-12"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 59,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보통신 산업기사",
+        "발급기관": "한국방송통신전파진흥원",
+        "구분": "국가인증",
+        "취득일": "2022-10-22"
+      }
+    },
+    {
+      "file_id": "V402",
+      "line": 60,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "ASE (accredited systems engineer)ProLiant + Linux",
+        "발급기관": "HP",
+        "구분": "Vendor인증",
+        "취득일": "2023-03-27"
+      }
+    }
+  ],
+  "competencies": [
+    {
+      "line": 20,
+      "text": "효율적인 백엔드 개발 능력 보유"
+    },
+    {
+      "line": 21,
+      "text": "프로젝트 관리 스킬 배양 중"
+    },
+    {
+      "line": 22,
+      "text": "다양한 시스템 구성 경험"
+    }
+  ],
+  "activities": [],
+  "awards": [
+    {
+      "line": 70,
+      "head": "2024 우수 프로젝트 상",
+      "date": "2024-08-07",
+      "by": "사내 혁신위원회",
+      "reasons": [
+        "효율적인 프로젝트 관리로 전체 일정 단축 성과"
+      ]
+    },
+    {
+      "line": 71,
+      "head": "2023 최우수 팀원 상",
+      "date": "2023-05-16",
+      "by": "제조사업부",
+      "reasons": [
+        "팀워크 및 기여도 우수"
+      ]
+    },
+    {
+      "line": 72,
+      "head": "2023년 고객 만족 우수",
+      "date": "2023-11-15",
+      "by": "고객 지원팀",
+      "reasons": [
+        "신속하고 효과적인 대응으로 고객 만족도 향상"
+      ]
+    }
+  ],
+  "warnings": []
+}

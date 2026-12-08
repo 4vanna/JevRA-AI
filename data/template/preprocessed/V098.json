@@ -1,0 +1,3373 @@
+{
+  "file_id": "V098",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V098:8",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "4.8년",
+        "근속연수": "4.8년"
+      }
+    },
+    {
+      "id": "V098:13",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "PRO",
+        "스킬셋": "Data Center Engineering",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "4년 10개월",
+        "스킬셋 부여일": "2025-08-18",
+        "설명": "• 데이터 센터 엔지니어링 분야에서 기본적인 지식과 경험을 보유하고 있으며, 인프라 구축 및 유지관리 업무를 지원합니다.<br>• 개념적인 이해가 있으며, 실무 경험이 제한적입니다."
+      }
+    },
+    {
+      "id": "V098:14",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "애플리케이션 PM",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "2년 1개월",
+        "스킬셋 부여일": "2025-12-07",
+        "설명": "• 프로젝트 관리에 대한 체계적인 접근 방식을 적용하며, 팀원이 협업하여 목표를 달성하도록 지원합니다.<br>• 중간 수준의 경험을 보유하여 프로젝트의 범위와 일정을 조율할 수 있습니다."
+      }
+    },
+    {
+      "id": "V098:15",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 15,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "PRO",
+        "스킬셋": "System / Network Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 5개월",
+        "스킬셋 부여일": "2025-07-22",
+        "설명": "• 시스템 및 네트워크 엔지니어링에 대한 기본 지식을 갖추고 있으며, 기본적인 문제 해결능력을 개발하고 있습니다.<br>• 실무 경험이 부족함에도 기본적인 기술 이해도를 보유하고 있습니다."
+      }
+    },
+    {
+      "id": "V098:27",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V098:28",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V098:29",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "nginx",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V098:30",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "spring",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V098:31",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Solutions - Openstack , Vmware",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V098:32",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Vpn",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V098:33",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "MPLS, MSPP",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V098:34",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 34,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "VM , Hypervisor  KVM, vSphere, Hyper-V",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V098:35",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 35,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "모니터링 (환경/TOOL)",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V098:40",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2024년 생산 설비 데이터 허브 고도화",
+        "고객사": "주성 엔지니어링",
+        "도메인": "제조 대외",
+        "수행역할": "Infra Engineer",
+        "시작일": "20240606",
+        "종료일": "20250212",
+        "보유기술": "apachespark, POSTGRES, 인프라 구축 / Pyhon",
+        "고객커버범위": "-",
+        "주요성과": "생산 설비 데이터 처리 자동화<br>운영 효율성 25% 증가"
+      }
+    },
+    {
+      "id": "V098:41",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "고객사": "㈜카카오뱅크",
+        "도메인": "1금융",
+        "수행역할": "PM으로서 프로젝트 전반을 조율하고 팀원들과의 협업을 통해 성공적으로 이상 거래 탐지 시스템을 전환하는 과정에서 컴플라이언스 요구사항을 충족하였습니다.",
+        "시작일": "20240107",
+        "종료일": "20240430",
+        "보유기술": "Postman , Ansible , 깃 & 그라파나, aFstAPI",
+        "고객커버범위": "-",
+        "주요성과": "카카오뱅크 이상 거래 탐지 시스템 구축에 있어, 정확한 탐지율 95%를 달성<br>기존 시스템보다 처리 속도 20% 향상"
+      }
+    },
+    {
+      "id": "V098:42",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 42,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "고객사": "뉴엔터",
+        "도메인": "미디어/콘텐츠",
+        "수행역할": "인프라 PL",
+        "시작일": "0년 10개월",
+        "종료일": "",
+        "보유기술": "Ansible, 깃/maven & Spring Boot / APACHE JMETER , Spring Security 3.x",
+        "고객커버범위": "-",
+        "주요성과": "콘텐츠 정산 기간 단축 15%<br>이상 거래 제보 처리 개선"
+      }
+    },
+    {
+      "id": "V098:43",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 43,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "고객사": "주성 엔지니어링",
+        "도메인": "제조대외",
+        "수행역할": "",
+        "시작일": "20220106",
+        "종료일": "20220717",
+        "보유기술": "springboot, maven",
+        "고객커버범위": "-",
+        "주요성과": "생산 관리 프로세스 표준화<br>비용 절감 10% 달성"
+      }
+    },
+    {
+      "id": "V098:44",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 44,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "고객사": "메가스터디교육(주)",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "수석 인프라 엔지니어",
+        "시작일": "20211227",
+        "종료일": "20220222",
+        "보유기술": "Orcle PL/SQL (PL/SQL), OAUTH 2.0",
+        "고객커버범위": "-",
+        "주요성과": "온라인 수강 관련 시스템 안정성 99% 유지<br>사용자 경험 향상"
+      }
+    },
+    {
+      "id": "V098:45",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 45,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "고객사": "한국 토지주택공사",
+        "도메인": "공공",
+        "수행역할": "제안 담당",
+        "시작일": "20211219",
+        "종료일": "20220630",
+        "보유기술": "제이미터, Spring Framework 3.x, NGINX 8 / JUNIT & oracledb , 깃",
+        "고객커버범위": "-",
+        "주요성과": "기록 관리 시스템 구축 완료<br>업무 효율성 30% 증가"
+      }
+    },
+    {
+      "id": "V098:50",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 50,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "digital Channel1 팀",
+        "발령 기간": "1년 8개월",
+        "시작일": "2025-12-07",
+        "종료일": "2027-07-26",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 디지털 채널 운영 — 서비스 기획<br>- 데이터 분석 — 운영 지원<br>- 고객 지원 — 장애 대응 담당"
+      }
+    },
+    {
+      "id": "V098:51",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 51,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Applciation개발2팀",
+        "발령 기간": "0년 10개월",
+        "시작일": "2025-02-08",
+        "종료일": "2025-12-06",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 주성엔지니어링 2024년 생산 설비 데이터 허브 고도화 — 인프라 엔지니어"
+      }
+    },
+    {
+      "id": "V098:52",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 52,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "국방_soc사업팀",
+        "발령 기간": "0년 8개월",
+        "시작일": "2024-05-26",
+        "종료일": "2025-02-07",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 주성엔지니어링 2024년 생산 설비 데이터 허브 고도화 — PM<br>- 인프라 설계 — 품질 보증"
+      }
+    },
+    {
+      "id": "V098:53",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 53,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Applciation개발2팀",
+        "발령 기간": "1년 4개월",
+        "시작일": "2023-01-24",
+        "종료일": "2024-05-25",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 카카오뱅크 이상 거래 탐지 전환 1차 구축 — 개발 담당<br>- 시스템 설계 — 단위업무 PL<br>- 테스트 — 성능 최적화"
+      }
+    },
+    {
+      "id": "V098:54",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 54,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Vitality 그룹",
+        "발령 기간": "0년 9개월",
+        "시작일": "2022-04-20",
+        "종료일": "2023-01-23",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 프로젝트 관리<br>- 시스템 설계<br>- 문서화 관리"
+      }
+    },
+    {
+      "id": "V098:55",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 55,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "품질경영팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2022-03-16",
+        "종료일": "2022-04-19",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국토지주택공사 문서 기록 관리 구축 — 제안 담당"
+      }
+    },
+    {
+      "id": "V098:56",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 56,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "품질경영팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2021-12-19",
+        "종료일": "2022-03-15",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- NEW 2022년 콘텐츠 유통 정산 운영 — 프로젝트 매니저<br>- 주성엔지니어링 2022년 반도체 장비 생산 관리 운영 — 운영 지원<br>- 메가스터디교육 온라인 수강 관리 고도화 — 장애 대응 담당"
+      }
+    },
+    {
+      "id": "V098:61",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 61,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Sun Certifed System Administrator (SCSA)",
+        "발급기관": "Sun Microsystems",
+        "구분": "Vendor인증",
+        "취득일": "2025-08-23"
+      }
+    },
+    {
+      "id": "V098:62",
+      "member_id": null,
+      "file_id": "V098",
+      "line": 62,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2022-07-15"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V098:8",
+    "total_years": 4.8,
+    "tenure_years": 4.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V098:13",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Data Center Engineering",
+        "clean": "Data Center Engineering",
+        "key": "datacenterengineering"
+      },
+      "level": 2,
+      "career": "4년 10개월",
+      "career_months": 58,
+      "granted_date": {
+        "raw": "2025-08-18",
+        "value": "2025-08-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V098:14",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "애플리케이션 PM",
+        "clean": "애플리케이션 PM",
+        "key": "애플리케이션pm"
+      },
+      "level": 2,
+      "career": "2년 1개월",
+      "career_months": 25,
+      "granted_date": {
+        "raw": "2025-12-07",
+        "value": "2025-12-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V098:15",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "System / Network Engineering",
+        "clean": "System / Network Engineering",
+        "key": "systemnetworkengineering"
+      },
+      "level": 1,
+      "career": "1년 5개월",
+      "career_months": 17,
+      "granted_date": {
+        "raw": "2025-07-22",
+        "value": "2025-07-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V098:50",
+      "team": {
+        "raw": "digital Channel1 팀",
+        "clean": "digital Channel1 팀",
+        "key": "digitalchannel1팀"
+      },
+      "assignment_item": [
+        "서비스 기획",
+        "운영 지원",
+        "장애 대응 담당"
+      ],
+      "start_date": {
+        "raw": "2025-12-07",
+        "value": "2025-12-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-07-26",
+        "value": "2027-07-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V098:51",
+      "team": {
+        "raw": "Applciation개발2팀",
+        "clean": "Applciation개발2팀",
+        "key": "applciation개발2팀"
+      },
+      "assignment_item": [
+        "인프라 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2025-02-08",
+        "value": "2025-02-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-12-06",
+        "value": "2025-12-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V098:52",
+      "team": {
+        "raw": "국방_soc사업팀",
+        "clean": "국방_soc사업팀",
+        "key": "국방soc사업팀"
+      },
+      "assignment_item": [
+        "PM",
+        "품질 보증"
+      ],
+      "start_date": {
+        "raw": "2024-05-26",
+        "value": "2024-05-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-02-07",
+        "value": "2025-02-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V098:53",
+      "team": {
+        "raw": "Applciation개발2팀",
+        "clean": "Applciation개발2팀",
+        "key": "applciation개발2팀"
+      },
+      "assignment_item": [
+        "개발 담당",
+        "단위업무 PL",
+        "성능 최적화"
+      ],
+      "start_date": {
+        "raw": "2023-01-24",
+        "value": "2023-01-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-05-25",
+        "value": "2024-05-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V098:54",
+      "team": {
+        "raw": "Vitality 그룹",
+        "clean": "Vitality 그룹",
+        "key": "vitality그룹"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2022-04-20",
+        "value": "2022-04-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-01-23",
+        "value": "2023-01-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V098:55",
+      "team": {
+        "raw": "품질경영팀",
+        "clean": "품질경영팀",
+        "key": "품질경영팀"
+      },
+      "assignment_item": [
+        "제안 담당"
+      ],
+      "start_date": {
+        "raw": "2022-03-16",
+        "value": "2022-03-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2022-04-19",
+        "value": "2022-04-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V098:56",
+      "team": {
+        "raw": "품질경영팀",
+        "clean": "품질경영팀",
+        "key": "품질경영팀"
+      },
+      "assignment_item": [
+        "프로젝트 매니저",
+        "운영 지원",
+        "장애 대응 담당"
+      ],
+      "start_date": {
+        "raw": "2021-12-19",
+        "value": "2021-12-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2022-03-15",
+        "value": "2022-03-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V098:40",
+      "file_id": "V098",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "2024년 생산 설비 데이터 허브 고도화",
+        "clean": "2024년 생산 설비 데이터 허브 고도화",
+        "key": "2024년생산설비데이터허브고도화",
+        "name": "2024년 생산 설비 데이터 허브 고도화",
+        "year": 2024,
+        "name_without_year": "생산 설비 데이터 허브 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "생산설비데이터허브고도화",
+        "key_without_suffix": "2024년생산설비데이터허브고도화",
+        "program_name_key": "생산설비데이터허브"
+      },
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "주성 엔지니어링",
+          "clean": "주성 엔지니어링",
+          "key": "주성엔지니어링",
+          "name": "주성 엔지니어링",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Infra Engineer",
+          "clean": "Infra Engineer",
+          "key": "infraengineer",
+          "role_core": "인프라 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "apachespark",
+          "clean": "apachespark",
+          "key": "apachespark",
+          "name": "apachespark"
+        },
+        {
+          "raw": "POSTGRES",
+          "clean": "POSTGRES",
+          "key": "postgres",
+          "name": "POSTGRES"
+        },
+        {
+          "raw": "인프라 구축",
+          "clean": "인프라 구축",
+          "key": "인프라구축",
+          "name": "인프라 구축"
+        },
+        {
+          "raw": "Pyhon",
+          "clean": "Pyhon",
+          "key": "pyhon",
+          "name": "Pyhon"
+        }
+      ],
+      "achievement": "생산 설비 데이터 처리 자동화<br>운영 효율성 25% 증가",
+      "start_date": {
+        "raw": "20240606",
+        "value": "2024-06-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250212",
+        "value": "2025-02-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V098:41",
+      "file_id": "V098",
+      "line": 41,
+      "period_group": null,
+      "project": {
+        "raw": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clean": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "key": "카카오뱅크이상거래탐지전환1차구축",
+        "name": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "year": null,
+        "name_without_year": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크이상거래탐지전환1차구축",
+        "key_without_suffix": "카카오뱅크이상거래탐지전환1차구축",
+        "program_name_key": "카카오뱅크이상거래탐지"
+      },
+      "domains": [
+        "1금융"
+      ],
+      "clients": [
+        {
+          "raw": "㈜카카오뱅크",
+          "clean": "(주)카카오뱅크",
+          "key": "카카오뱅크",
+          "name": "카카오뱅크",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PM으로서 프로젝트 전반을 조율하고 팀원들과의 협업을 통해 성공적으로 이상 거래 탐지 시스템을 전환하는 과정에서 컴플라이언스 요구사항을 충족하였습니다.",
+          "clean": "PM으로서 프로젝트 전반을 조율하고 팀원들과의 협업을 통해 성공적으로 이상 거래 탐지 시스템을 전환하는 과정에서 컴플라이언스 요구사항을 충족하였습니다.",
+          "key": "pm으로서프로젝트전반을조율하고팀원들과의협업을통해성공적으로이상거래탐지시스템을전환하는과정에서컴플라이언스요구사항을충족하였습니다",
+          "role_core": "PM",
+          "detail": "으로서 프로젝트 전반을 조율하고 팀원들과의 협업을 통해 성공적으로 이상 거래 탐지 시스템을 전환하는 과정에서 컴플라이언스 요구사항을 충족하였습니다.",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Postman",
+          "clean": "Postman",
+          "key": "postman",
+          "name": "Postman"
+        },
+        {
+          "raw": "Ansible",
+          "clean": "Ansible",
+          "key": "ansible",
+          "name": "Ansible"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "그라파나",
+          "clean": "그라파나",
+          "key": "그라파나",
+          "name": "그라파나"
+        },
+        {
+          "raw": "aFstAPI",
+          "clean": "aFstAPI",
+          "key": "afstapi",
+          "name": "aFstAPI"
+        }
+      ],
+      "achievement": "카카오뱅크 이상 거래 탐지 시스템 구축에 있어, 정확한 탐지율 95%를 달성<br>기존 시스템보다 처리 속도 20% 향상",
+      "start_date": {
+        "raw": "20240107",
+        "value": "2024-01-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240430",
+        "value": "2024-04-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V098:42",
+      "file_id": "V098",
+      "line": 42,
+      "period_group": null,
+      "project": {
+        "raw": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clean": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "key": "new22년콘텐츠유통정산운영1팀",
+        "name": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "year": 2022,
+        "name_without_year": "NEW 콘텐츠 유통 정산 운영-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "new콘텐츠유통정산운영1팀",
+        "key_without_suffix": "new22년콘텐츠유통정산운영",
+        "program_name_key": "new콘텐츠유통정산1팀"
+      },
+      "domains": [
+        "미디어/콘텐츠"
+      ],
+      "clients": [
+        {
+          "raw": "뉴엔터",
+          "clean": "뉴엔터",
+          "key": "뉴엔터",
+          "name": "뉴엔터",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Ansible",
+          "clean": "Ansible",
+          "key": "ansible",
+          "name": "Ansible"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "maven",
+          "clean": "maven",
+          "key": "maven",
+          "name": "maven"
+        },
+        {
+          "raw": "Spring Boot",
+          "clean": "Spring Boot",
+          "key": "springboot",
+          "name": "Spring Boot"
+        },
+        {
+          "raw": "APACHE JMETER",
+          "clean": "APACHE JMETER",
+          "key": "apachejmeter",
+          "name": "APACHE JMETER"
+        },
+        {
+          "raw": "Spring Security 3.x",
+          "clean": "Spring Security 3.x",
+          "key": "springsecurity3.x",
+          "name": "Spring Security 3.x"
+        }
+      ],
+      "achievement": "콘텐츠 정산 기간 단축 15%<br>이상 거래 제보 처리 개선",
+      "start_date": {
+        "raw": "0년 10개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V098:43",
+      "file_id": "V098",
+      "line": 43,
+      "period_group": null,
+      "project": {
+        "raw": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "clean": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "key": "2022년반도체장비운영4프로젝트분석설계",
+        "name": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "year": 2022,
+        "name_without_year": "반도체장비운영4 프로젝트_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "반도체장비운영4프로젝트분석설계",
+        "key_without_suffix": "2022년반도체장비운영4프로젝트",
+        "program_name_key": "반도체장비4프로젝트분석설계"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [
+        {
+          "raw": "주성 엔지니어링",
+          "clean": "주성 엔지니어링",
+          "key": "주성엔지니어링",
+          "name": "주성 엔지니어링",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [],
+      "skills": [
+        {
+          "raw": "springboot",
+          "clean": "springboot",
+          "key": "springboot",
+          "name": "springboot"
+        },
+        {
+          "raw": "maven",
+          "clean": "maven",
+          "key": "maven",
+          "name": "maven"
+        }
+      ],
+      "achievement": "생산 관리 프로세스 표준화<br>비용 절감 10% 달성",
+      "start_date": {
+        "raw": "20220106",
+        "value": "2022-01-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220717",
+        "value": "2022-07-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V098:44",
+      "file_id": "V098",
+      "line": 44,
+      "period_group": null,
+      "project": {
+        "raw": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "clean": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "key": "21년메가스터디교육온라인수강관리고도화",
+        "name": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "year": 2021,
+        "name_without_year": "[메가스터디교육] 온라인 수강 관리 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "메가스터디교육온라인수강관리고도화",
+        "key_without_suffix": "21년메가스터디교육온라인수강관리고도화",
+        "program_name_key": "메가스터디교육온라인수강관리"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "메가스터디교육(주)",
+          "clean": "메가스터디교육(주)",
+          "key": "메가스터디교육",
+          "name": "메가스터디교육",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "수석 인프라 엔지니어",
+          "clean": "수석 인프라 엔지니어",
+          "key": "수석인프라엔지니어",
+          "role_core": "인프라 엔지니어",
+          "detail": null,
+          "titles": [
+            "수석"
+          ],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Orcle PL/SQL (PL/SQL)",
+          "clean": "Orcle PL/SQL (PL/SQL)",
+          "key": "orcleplsqlplsql",
+          "name": "Orcle PL/SQL (PL/SQL)"
+        },
+        {
+          "raw": "OAUTH 2.0",
+          "clean": "OAUTH 2.0",
+          "key": "oauth2.0",
+          "name": "OAUTH 2.0"
+        }
+      ],
+      "achievement": "온라인 수강 관련 시스템 안정성 99% 유지<br>사용자 경험 향상",
+      "start_date": {
+        "raw": "20211227",
+        "value": "2021-12-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220222",
+        "value": "2022-02-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V098:45",
+      "file_id": "V098",
+      "line": 45,
+      "period_group": null,
+      "project": {
+        "raw": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clean": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "key": "한국토지주택공사문서기록관리구축분석설계",
+        "name": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "year": null,
+        "name_without_year": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국토지주택공사문서기록관리구축분석설계",
+        "key_without_suffix": "한국토지주택공사문서기록관리구축",
+        "program_name_key": "한국토지주택공사문서기록관리분석설계"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "한국 토지주택공사",
+          "clean": "한국 토지주택공사",
+          "key": "한국토지주택공사",
+          "name": "한국 토지주택공사",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "제안 담당",
+          "clean": "제안 담당",
+          "key": "제안담당",
+          "role_core": "제안 담당",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "제이미터",
+          "clean": "제이미터",
+          "key": "제이미터",
+          "name": "제이미터"
+        },
+        {
+          "raw": "Spring Framework 3.x",
+          "clean": "Spring Framework 3.x",
+          "key": "springframework3.x",
+          "name": "Spring Framework 3.x"
+        },
+        {
+          "raw": "NGINX 8",
+          "clean": "NGINX 8",
+          "key": "nginx",
+          "name": "NGINX"
+        },
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "oracledb",
+          "clean": "oracledb",
+          "key": "oracledb",
+          "name": "oracledb"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "기록 관리 시스템 구축 완료<br>업무 효율성 30% 증가",
+      "start_date": {
+        "raw": "20211219",
+        "value": "2021-12-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220630",
+        "value": "2022-06-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V098:20",
+      "sentence": "기술적 문제 해결 능력 보유"
+    },
+    {
+      "row_id": "V098:21",
+      "sentence": "프로젝트 관리 경험 풍부"
+    },
+    {
+      "row_id": "V098:22",
+      "sentence": "팀 협업 및 조율 능력 우수"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V098:27",
+      "category": null,
+      "skill": {
+        "raw": "python",
+        "clean": "python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V098:28",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V098:29",
+      "category": null,
+      "skill": {
+        "raw": "nginx",
+        "clean": "nginx",
+        "key": "nginx"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V098:30",
+      "category": null,
+      "skill": {
+        "raw": "spring",
+        "clean": "spring",
+        "key": "spring"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V098:31",
+      "category": null,
+      "skill": {
+        "raw": "Solutions - Openstack , Vmware",
+        "clean": "Solutions - Openstack , Vmware",
+        "key": "solutionsopenstackvmware"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V098:32",
+      "category": null,
+      "skill": {
+        "raw": "Vpn",
+        "clean": "Vpn",
+        "key": "vpn"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V098:33",
+      "category": null,
+      "skill": {
+        "raw": "MPLS, MSPP",
+        "clean": "MPLS, MSPP",
+        "key": "mplsmspp"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V098:34",
+      "category": null,
+      "skill": {
+        "raw": "VM , Hypervisor  KVM, vSphere, Hyper-V",
+        "clean": "VM , Hypervisor KVM, vSphere, Hyper-V",
+        "key": "vmhypervisorkvmvspherehyperv"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V098:35",
+      "category": null,
+      "skill": {
+        "raw": "모니터링 (환경/TOOL)",
+        "clean": "모니터링 (환경/TOOL)",
+        "key": "모니터링환경tool"
+      },
+      "proficiency": "중"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V098:61",
+      "name": {
+        "raw": "Sun Certifed System Administrator (SCSA)",
+        "clean": "Sun Certifed System Administrator (SCSA)",
+        "key": "suncertifedsystemadministratorscsa"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Sun Microsystems",
+        "clean": "Sun Microsystems",
+        "key": "sunmicrosystems",
+        "name": "Sun Microsystems",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-08-23",
+        "value": "2025-08-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V098:62",
+      "name": {
+        "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "key": "azuresolutionsarchitectexpert"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-07-15",
+        "value": "2022-07-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V098:72",
+      "title": "우수 프로젝트 팀 선정",
+      "award_date": {
+        "raw": "2026-10-08",
+        "value": "2026-10-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "프로젝트 관리팀",
+      "reason": "프로젝트 성공적인 수행 및 팀원 협업을 통한 성과를 인정받았습니다.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V098:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V098:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2024년 생산 설비 데이터 허브 고도화",
+      "clean": "2024년 생산 설비 데이터 허브 고도화",
+      "key": "2024년생산설비데이터허브고도화",
+      "attrs": {
+        "name": "2024년 생산 설비 데이터 허브 고도화",
+        "year": 2024,
+        "name_without_year": "생산 설비 데이터 허브 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "생산설비데이터허브고도화",
+        "key_without_suffix": "2024년생산설비데이터허브고도화",
+        "program_name_key": "생산설비데이터허브"
+      },
+      "context": {
+        "project": "2024년 생산 설비 데이터 허브 고도화",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-06-06",
+        "end": "2025-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V098:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "주성 엔지니어링",
+      "clean": "주성 엔지니어링",
+      "key": "주성엔지니어링",
+      "attrs": {
+        "name": "주성 엔지니어링",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2024년 생산 설비 데이터 허브 고도화",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-06-06",
+        "end": "2025-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:40:role:0",
+      "type": "ROLE",
+      "row_id": "V098:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Infra Engineer",
+      "clean": "Infra Engineer",
+      "key": "infraengineer",
+      "attrs": {
+        "role_core": "인프라 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2024년 생산 설비 데이터 허브 고도화",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-06-06",
+        "end": "2025-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V098:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "apachespark",
+      "clean": "apachespark",
+      "key": "apachespark",
+      "attrs": {
+        "name": "apachespark"
+      },
+      "context": {
+        "project": "2024년 생산 설비 데이터 허브 고도화",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-06-06",
+        "end": "2025-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V098:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "POSTGRES",
+      "clean": "POSTGRES",
+      "key": "postgres",
+      "attrs": {
+        "name": "POSTGRES"
+      },
+      "context": {
+        "project": "2024년 생산 설비 데이터 허브 고도화",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-06-06",
+        "end": "2025-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:40:skills:2",
+      "type": "SKILL",
+      "row_id": "V098:40",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "인프라 구축",
+      "clean": "인프라 구축",
+      "key": "인프라구축",
+      "attrs": {
+        "name": "인프라 구축"
+      },
+      "context": {
+        "project": "2024년 생산 설비 데이터 허브 고도화",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-06-06",
+        "end": "2025-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:40:skills:3",
+      "type": "SKILL",
+      "row_id": "V098:40",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Pyhon",
+      "clean": "Pyhon",
+      "key": "pyhon",
+      "attrs": {
+        "name": "Pyhon"
+      },
+      "context": {
+        "project": "2024년 생산 설비 데이터 허브 고도화",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-06-06",
+        "end": "2025-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V098:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "2024년 생산 설비 데이터 허브 고도화",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-06-06",
+        "end": "2025-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:41:project:0",
+      "type": "PROJECT",
+      "row_id": "V098:41",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+      "clean": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+      "key": "카카오뱅크이상거래탐지전환1차구축",
+      "attrs": {
+        "name": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "year": null,
+        "name_without_year": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크이상거래탐지전환1차구축",
+        "key_without_suffix": "카카오뱅크이상거래탐지전환1차구축",
+        "program_name_key": "카카오뱅크이상거래탐지"
+      },
+      "context": {
+        "project": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-01-07",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V098:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜카카오뱅크",
+      "clean": "(주)카카오뱅크",
+      "key": "카카오뱅크",
+      "attrs": {
+        "name": "카카오뱅크",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-01-07",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:41:role:0",
+      "type": "ROLE",
+      "row_id": "V098:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PM으로서 프로젝트 전반을 조율하고 팀원들과의 협업을 통해 성공적으로 이상 거래 탐지 시스템을 전환하는 과정에서 컴플라이언스 요구사항을 충족하였습니다.",
+      "clean": "PM으로서 프로젝트 전반을 조율하고 팀원들과의 협업을 통해 성공적으로 이상 거래 탐지 시스템을 전환하는 과정에서 컴플라이언스 요구사항을 충족하였습니다.",
+      "key": "pm으로서프로젝트전반을조율하고팀원들과의협업을통해성공적으로이상거래탐지시스템을전환하는과정에서컴플라이언스요구사항을충족하였습니다",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "으로서 프로젝트 전반을 조율하고 팀원들과의 협업을 통해 성공적으로 이상 거래 탐지 시스템을 전환하는 과정에서 컴플라이언스 요구사항을 충족하였습니다.",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-01-07",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:41:skills:0",
+      "type": "SKILL",
+      "row_id": "V098:41",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Postman",
+      "clean": "Postman",
+      "key": "postman",
+      "attrs": {
+        "name": "Postman"
+      },
+      "context": {
+        "project": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-01-07",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:41:skills:1",
+      "type": "SKILL",
+      "row_id": "V098:41",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Ansible",
+      "clean": "Ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "Ansible"
+      },
+      "context": {
+        "project": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-01-07",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:41:skills:2",
+      "type": "SKILL",
+      "row_id": "V098:41",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-01-07",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:41:skills:3",
+      "type": "SKILL",
+      "row_id": "V098:41",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "그라파나",
+      "clean": "그라파나",
+      "key": "그라파나",
+      "attrs": {
+        "name": "그라파나"
+      },
+      "context": {
+        "project": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-01-07",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:41:skills:4",
+      "type": "SKILL",
+      "row_id": "V098:41",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "aFstAPI",
+      "clean": "aFstAPI",
+      "key": "afstapi",
+      "attrs": {
+        "name": "aFstAPI"
+      },
+      "context": {
+        "project": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-01-07",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V098:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "1금융",
+      "clean": "1금융",
+      "key": "1금융",
+      "attrs": {},
+      "context": {
+        "project": "[카카오뱅크] 이상 거래 탐지 전환 1차구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-01-07",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:project:0",
+      "type": "PROJECT",
+      "row_id": "V098:42",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+      "clean": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+      "key": "new22년콘텐츠유통정산운영1팀",
+      "attrs": {
+        "name": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "year": 2022,
+        "name_without_year": "NEW 콘텐츠 유통 정산 운영-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "new콘텐츠유통정산운영1팀",
+        "key_without_suffix": "new22년콘텐츠유통정산운영",
+        "program_name_key": "new콘텐츠유통정산1팀"
+      },
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:client:0",
+      "type": "CLIENT",
+      "row_id": "V098:42",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "뉴엔터",
+      "clean": "뉴엔터",
+      "key": "뉴엔터",
+      "attrs": {
+        "name": "뉴엔터",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:role:0",
+      "type": "ROLE",
+      "row_id": "V098:42",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:skills:0",
+      "type": "SKILL",
+      "row_id": "V098:42",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Ansible",
+      "clean": "Ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "Ansible"
+      },
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:skills:1",
+      "type": "SKILL",
+      "row_id": "V098:42",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:skills:2",
+      "type": "SKILL",
+      "row_id": "V098:42",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "maven",
+      "clean": "maven",
+      "key": "maven",
+      "attrs": {
+        "name": "maven"
+      },
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:skills:3",
+      "type": "SKILL",
+      "row_id": "V098:42",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Spring Boot",
+      "clean": "Spring Boot",
+      "key": "springboot",
+      "attrs": {
+        "name": "Spring Boot"
+      },
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:skills:4",
+      "type": "SKILL",
+      "row_id": "V098:42",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "APACHE JMETER",
+      "clean": "APACHE JMETER",
+      "key": "apachejmeter",
+      "attrs": {
+        "name": "APACHE JMETER"
+      },
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:skills:5",
+      "type": "SKILL",
+      "row_id": "V098:42",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "Spring Security 3.x",
+      "clean": "Spring Security 3.x",
+      "key": "springsecurity3.x",
+      "attrs": {
+        "name": "Spring Security 3.x"
+      },
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:42:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V098:42",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "미디어/콘텐츠",
+      "clean": "미디어/콘텐츠",
+      "key": "미디어콘텐츠",
+      "attrs": {},
+      "context": {
+        "project": "NEW 22년 콘텐츠 유통 정산 운영-1팀",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:43:project:0",
+      "type": "PROJECT",
+      "row_id": "V098:43",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2022년_반도체장비운영4 프로젝트_분석설계",
+      "clean": "2022년_반도체장비운영4 프로젝트_분석설계",
+      "key": "2022년반도체장비운영4프로젝트분석설계",
+      "attrs": {
+        "name": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "year": 2022,
+        "name_without_year": "반도체장비운영4 프로젝트_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "반도체장비운영4프로젝트분석설계",
+        "key_without_suffix": "2022년반도체장비운영4프로젝트",
+        "program_name_key": "반도체장비4프로젝트분석설계"
+      },
+      "context": {
+        "project": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2022-01-06",
+        "end": "2022-07-17",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:43:client:0",
+      "type": "CLIENT",
+      "row_id": "V098:43",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "주성 엔지니어링",
+      "clean": "주성 엔지니어링",
+      "key": "주성엔지니어링",
+      "attrs": {
+        "name": "주성 엔지니어링",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2022-01-06",
+        "end": "2022-07-17",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:43:skills:0",
+      "type": "SKILL",
+      "row_id": "V098:43",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "springboot",
+      "clean": "springboot",
+      "key": "springboot",
+      "attrs": {
+        "name": "springboot"
+      },
+      "context": {
+        "project": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2022-01-06",
+        "end": "2022-07-17",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:43:skills:1",
+      "type": "SKILL",
+      "row_id": "V098:43",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "maven",
+      "clean": "maven",
+      "key": "maven",
+      "attrs": {
+        "name": "maven"
+      },
+      "context": {
+        "project": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2022-01-06",
+        "end": "2022-07-17",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:43:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V098:43",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "2022년_반도체장비운영4 프로젝트_분석설계",
+        "clients": [
+          "주성 엔지니어링"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2022-01-06",
+        "end": "2022-07-17",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:44:project:0",
+      "type": "PROJECT",
+      "row_id": "V098:44",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+      "clean": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+      "key": "21년메가스터디교육온라인수강관리고도화",
+      "attrs": {
+        "name": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "year": 2021,
+        "name_without_year": "[메가스터디교육] 온라인 수강 관리 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "메가스터디교육온라인수강관리고도화",
+        "key_without_suffix": "21년메가스터디교육온라인수강관리고도화",
+        "program_name_key": "메가스터디교육온라인수강관리"
+      },
+      "context": {
+        "project": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2021-12-27",
+        "end": "2022-02-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:44:client:0",
+      "type": "CLIENT",
+      "row_id": "V098:44",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "메가스터디교육(주)",
+      "clean": "메가스터디교육(주)",
+      "key": "메가스터디교육",
+      "attrs": {
+        "name": "메가스터디교육",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2021-12-27",
+        "end": "2022-02-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:44:role:0",
+      "type": "ROLE",
+      "row_id": "V098:44",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "수석 인프라 엔지니어",
+      "clean": "수석 인프라 엔지니어",
+      "key": "수석인프라엔지니어",
+      "attrs": {
+        "role_core": "인프라 엔지니어",
+        "detail": null,
+        "titles": [
+          "수석"
+        ],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2021-12-27",
+        "end": "2022-02-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:44:skills:0",
+      "type": "SKILL",
+      "row_id": "V098:44",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Orcle PL/SQL (PL/SQL)",
+      "clean": "Orcle PL/SQL (PL/SQL)",
+      "key": "orcleplsqlplsql",
+      "attrs": {
+        "name": "Orcle PL/SQL (PL/SQL)"
+      },
+      "context": {
+        "project": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2021-12-27",
+        "end": "2022-02-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:44:skills:1",
+      "type": "SKILL",
+      "row_id": "V098:44",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "OAUTH 2.0",
+      "clean": "OAUTH 2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "OAUTH 2.0"
+      },
+      "context": {
+        "project": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2021-12-27",
+        "end": "2022-02-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:44:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V098:44",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "'21년 [메가스터디교육] 온라인 수강 관리 고도화",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2021-12-27",
+        "end": "2022-02-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:project:0",
+      "type": "PROJECT",
+      "row_id": "V098:45",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+      "clean": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+      "key": "한국토지주택공사문서기록관리구축분석설계",
+      "attrs": {
+        "name": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "year": null,
+        "name_without_year": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국토지주택공사문서기록관리구축분석설계",
+        "key_without_suffix": "한국토지주택공사문서기록관리구축",
+        "program_name_key": "한국토지주택공사문서기록관리분석설계"
+      },
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:client:0",
+      "type": "CLIENT",
+      "row_id": "V098:45",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국 토지주택공사",
+      "clean": "한국 토지주택공사",
+      "key": "한국토지주택공사",
+      "attrs": {
+        "name": "한국 토지주택공사",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:role:0",
+      "type": "ROLE",
+      "row_id": "V098:45",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "제안 담당",
+      "clean": "제안 담당",
+      "key": "제안담당",
+      "attrs": {
+        "role_core": "제안 담당",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:skills:0",
+      "type": "SKILL",
+      "row_id": "V098:45",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "제이미터",
+      "clean": "제이미터",
+      "key": "제이미터",
+      "attrs": {
+        "name": "제이미터"
+      },
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:skills:1",
+      "type": "SKILL",
+      "row_id": "V098:45",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Spring Framework 3.x",
+      "clean": "Spring Framework 3.x",
+      "key": "springframework3.x",
+      "attrs": {
+        "name": "Spring Framework 3.x"
+      },
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:skills:2",
+      "type": "SKILL",
+      "row_id": "V098:45",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "NGINX 8",
+      "clean": "NGINX 8",
+      "key": "nginx",
+      "attrs": {
+        "name": "NGINX"
+      },
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:skills:3",
+      "type": "SKILL",
+      "row_id": "V098:45",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:skills:4",
+      "type": "SKILL",
+      "row_id": "V098:45",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "oracledb",
+      "clean": "oracledb",
+      "key": "oracledb",
+      "attrs": {
+        "name": "oracledb"
+      },
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:skills:5",
+      "type": "SKILL",
+      "row_id": "V098:45",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:45:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V098:45",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-12-19",
+        "end": "2022-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V098:50:team:0",
+      "type": "TEAM",
+      "row_id": "V098:50",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "digital Channel1 팀",
+      "clean": "digital Channel1 팀",
+      "key": "digitalchannel1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-12-07",
+        "end": "2027-07-26",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V098:51:team:0",
+      "type": "TEAM",
+      "row_id": "V098:51",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Applciation개발2팀",
+      "clean": "Applciation개발2팀",
+      "key": "applciation개발2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-02-08",
+        "end": "2025-12-06",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V098:52:team:0",
+      "type": "TEAM",
+      "row_id": "V098:52",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "국방_soc사업팀",
+      "clean": "국방_soc사업팀",
+      "key": "국방soc사업팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-05-26",
+        "end": "2025-02-07",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V098:53:team:0",
+      "type": "TEAM",
+      "row_id": "V098:53",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Applciation개발2팀",
+      "clean": "Applciation개발2팀",
+      "key": "applciation개발2팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-01-24",
+        "end": "2024-05-25",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V098:54:team:0",
+      "type": "TEAM",
+      "row_id": "V098:54",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Vitality 그룹",
+      "clean": "Vitality 그룹",
+      "key": "vitality그룹",
+      "attrs": {},
+      "context": {
+        "start": "2022-04-20",
+        "end": "2023-01-23",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V098:55:team:0",
+      "type": "TEAM",
+      "row_id": "V098:55",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "품질경영팀",
+      "clean": "품질경영팀",
+      "key": "품질경영팀",
+      "attrs": {},
+      "context": {
+        "start": "2022-03-16",
+        "end": "2022-04-19",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V098:56:team:0",
+      "type": "TEAM",
+      "row_id": "V098:56",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "품질경영팀",
+      "clean": "품질경영팀",
+      "key": "품질경영팀",
+      "attrs": {},
+      "context": {
+        "start": "2021-12-19",
+        "end": "2022-03-15",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V098:13:job:0",
+      "type": "JOB",
+      "row_id": "V098:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "PRO",
+        "skillset": "Data Center Engineering"
+      }
+    },
+    {
+      "mention_id": "V098:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V098:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "PRO",
+        "skillset": "Data Center Engineering"
+      }
+    },
+    {
+      "mention_id": "V098:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V098:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Data Center Engineering",
+      "clean": "Data Center Engineering",
+      "key": "datacenterengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "PRO",
+        "skillset": "Data Center Engineering"
+      }
+    },
+    {
+      "mention_id": "V098:14:job:0",
+      "type": "JOB",
+      "row_id": "V098:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V098:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V098:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V098:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V098:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "애플리케이션 PM",
+      "clean": "애플리케이션 PM",
+      "key": "애플리케이션pm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V098:15:job:0",
+      "type": "JOB",
+      "row_id": "V098:15",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "PRO",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V098:15:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V098:15",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "PRO",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V098:15:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V098:15",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "System / Network Engineering",
+      "clean": "System / Network Engineering",
+      "key": "systemnetworkengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "PRO",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V098:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V098:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "python",
+      "clean": "python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V098:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V098:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V098:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V098:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "nginx",
+      "clean": "nginx",
+      "key": "nginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V098:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V098:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "spring",
+      "clean": "spring",
+      "key": "spring",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V098:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V098:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Solutions - Openstack , Vmware",
+      "clean": "Solutions - Openstack , Vmware",
+      "key": "solutionsopenstackvmware",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V098:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V098:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Vpn",
+      "clean": "Vpn",
+      "key": "vpn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V098:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V098:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "MPLS, MSPP",
+      "clean": "MPLS, MSPP",
+      "key": "mplsmspp",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V098:34:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V098:34",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "VM , Hypervisor  KVM, vSphere, Hyper-V",
+      "clean": "VM , Hypervisor KVM, vSphere, Hyper-V",
+      "key": "vmhypervisorkvmvspherehyperv",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V098:35:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V098:35",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "모니터링 (환경/TOOL)",
+      "clean": "모니터링 (환경/TOOL)",
+      "key": "모니터링환경tool",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V098:61:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V098:61",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Sun Certifed System Administrator (SCSA)",
+      "clean": "Sun Certifed System Administrator (SCSA)",
+      "key": "suncertifedsystemadministratorscsa",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-08-23",
+        "name": "Sun Certifed System Administrator (SCSA)",
+        "issuer": "Sun Microsystems"
+      }
+    },
+    {
+      "mention_id": "V098:62:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V098:62",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "key": "azuresolutionsarchitectexpert",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-07-15",
+        "name": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "issuer": "Microsoft"
+      }
+    }
+  ]
+}

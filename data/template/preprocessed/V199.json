@@ -1,0 +1,911 @@
+{
+  "file_id": "V199",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V199:8",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.9년",
+        "근속연수": "0.9년"
+      }
+    },
+    {
+      "id": "V199:13",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "AI",
+        "직무등급": "Associate",
+        "스킬셋": "AI/Data Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 11개월",
+        "스킬셋 부여일": "2026-08-29",
+        "설명": "• AI 및 데이터 개발에 필요한 기초 지식을 보유하고 있습니다.<br>• 데이터 모델링 및 분석 도구 사용의 기본적인 기술을 익혔습니다.<br>• 위 업무에 대한 경험을 통해 기초적인 데이터 분석 능력을 갖추었음을 증명합니다.<br>• AI 관련 프로젝트에 참여하여 실제 데이터를 다룬 경험이 있습니다."
+      }
+    },
+    {
+      "id": "V199:25",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sciklet-learn",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V199:26",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영(성능 최적화)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V199:27",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영(보안)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V199:28",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "수집",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V199:29",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Pytorch",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V199:34",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "대전광역시'25년 행정 데이터 연계 운영",
+        "고객사": "",
+        "도메인": "공공",
+        "수행역할": "데이터 분석가",
+        "시작일": "20251125",
+        "종료일": "20251212",
+        "보유기술": "APACHE AIRFLOW/JUPYTERLAB, Apache NiFi/pyspark",
+        "고객커버범위": "-",
+        "주요성과": "데이터 분석을 통해 시 정부의 의사결정 지원 시스템 개선<br>신뢰성 있는 데이터 제공으로 사용자 만족도 향상"
+      }
+    },
+    {
+      "id": "V199:39",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 39,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조서비스1 팀",
+        "발령 기간": "0년 11개월",
+        "시작일": "2025-11-20",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 대전광역시 2025년 행정 데이터 연계 운영 — 데이터 분석가"
+      }
+    },
+    {
+      "id": "V199:44",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보시스템감리사",
+        "발급기관": "한국지능정보사회진흥원",
+        "구분": "국가인증",
+        "취득일": "2025-04-21"
+      }
+    },
+    {
+      "id": "V199:45",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 45,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Azure DevOps Engineer Expert",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2024-07-18"
+      }
+    },
+    {
+      "id": "V199:46",
+      "member_id": null,
+      "file_id": "V199",
+      "line": 46,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Itil Foundation Certificate",
+        "발급기관": "Office of Government Commerce",
+        "구분": "국제인증",
+        "취득일": "2023-03-04"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V199:8",
+    "total_years": 0.9,
+    "tenure_years": 0.9
+  },
+  "profile_job": [
+    {
+      "row_id": "V199:13",
+      "job": {
+        "raw": "AI",
+        "clean": "AI",
+        "key": "ai"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "AI/Data Development",
+        "clean": "AI/Data Development",
+        "key": "aidatadevelopment"
+      },
+      "level": 1,
+      "career": "0년 11개월",
+      "career_months": 11,
+      "granted_date": {
+        "raw": "2026-08-29",
+        "value": "2026-08-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V199:39",
+      "team": {
+        "raw": "제조서비스1 팀",
+        "clean": "제조서비스1 팀",
+        "key": "제조서비스1팀"
+      },
+      "assignment_item": [
+        "데이터 분석가"
+      ],
+      "start_date": {
+        "raw": "2025-11-20",
+        "value": "2025-11-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V199:34",
+      "file_id": "V199",
+      "line": 34,
+      "period_group": null,
+      "project": {
+        "raw": "대전광역시'25년 행정 데이터 연계 운영",
+        "clean": "대전광역시'25년 행정 데이터 연계 운영",
+        "key": "대전광역시25년행정데이터연계운영",
+        "name": "대전광역시'25년 행정 데이터 연계 운영",
+        "year": 2025,
+        "name_without_year": "대전광역시 행정 데이터 연계 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "대전광역시행정데이터연계운영",
+        "key_without_suffix": "대전광역시25년행정데이터연계운영",
+        "program_name_key": "대전광역시행정데이터연계"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [],
+      "roles": [
+        {
+          "raw": "데이터 분석가",
+          "clean": "데이터 분석가",
+          "key": "데이터분석가",
+          "role_core": "데이터 분석가",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "APACHE AIRFLOW",
+          "clean": "APACHE AIRFLOW",
+          "key": "apacheairflow",
+          "name": "APACHE AIRFLOW"
+        },
+        {
+          "raw": "JUPYTERLAB",
+          "clean": "JUPYTERLAB",
+          "key": "jupyterlab",
+          "name": "JUPYTERLAB"
+        },
+        {
+          "raw": "Apache NiFi",
+          "clean": "Apache NiFi",
+          "key": "apachenifi",
+          "name": "Apache NiFi"
+        },
+        {
+          "raw": "pyspark",
+          "clean": "pyspark",
+          "key": "pyspark",
+          "name": "pyspark"
+        }
+      ],
+      "achievement": "데이터 분석을 통해 시 정부의 의사결정 지원 시스템 개선<br>신뢰성 있는 데이터 제공으로 사용자 만족도 향상",
+      "start_date": {
+        "raw": "20251125",
+        "value": "2025-11-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251212",
+        "value": "2025-12-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": null,
+      "flags": {
+        "internal_unclear": true,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V199:18",
+      "sentence": "AI 및 데이터 개발 분야에서의 전문성을 바탕으로 프로젝트를 성공적으로 수행할 수 있음."
+    },
+    {
+      "row_id": "V199:19",
+      "sentence": "데이터 시각화 및 분석 기법에 대한 깊은 이해를 가지고 있으며, 이를 실제 문제에 적용하는 능력이 뛰어남."
+    },
+    {
+      "row_id": "V199:20",
+      "sentence": "효과적인 데이터 기반 의사결정을 위한 다양한 기술 스택을 활용할 수 있음."
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V199:25",
+      "category": null,
+      "skill": {
+        "raw": "sciklet-learn",
+        "clean": "sciklet-learn",
+        "key": "scikletlearn"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V199:26",
+      "category": null,
+      "skill": {
+        "raw": "운영(성능 최적화)",
+        "clean": "운영(성능 최적화)",
+        "key": "운영성능최적화"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V199:27",
+      "category": null,
+      "skill": {
+        "raw": "운영(보안)",
+        "clean": "운영(보안)",
+        "key": "운영보안"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V199:28",
+      "category": null,
+      "skill": {
+        "raw": "수집",
+        "clean": "수집",
+        "key": "수집"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V199:29",
+      "category": null,
+      "skill": {
+        "raw": "Pytorch",
+        "clean": "Pytorch",
+        "key": "pytorch"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V199:44",
+      "name": {
+        "raw": "정보시스템감리사",
+        "clean": "정보시스템감리사",
+        "key": "정보시스템감리사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국지능정보사회진흥원",
+        "clean": "한국지능정보사회진흥원",
+        "key": "한국지능정보사회진흥원",
+        "name": "한국지능정보사회진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-04-21",
+        "value": "2025-04-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V199:45",
+      "name": {
+        "raw": "Azure DevOps Engineer Expert",
+        "clean": "Azure DevOps Engineer Expert",
+        "key": "azuredevopsengineerexpert"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-07-18",
+        "value": "2024-07-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V199:46",
+      "name": {
+        "raw": "Itil Foundation Certificate",
+        "clean": "Itil Foundation Certificate",
+        "key": "itilfoundationcertificate"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "Office of Government Commerce",
+        "clean": "Office of Government Commerce",
+        "key": "officeofgovernmentcommerce",
+        "name": "Office of Government Commerce",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-03-04",
+        "value": "2023-03-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V199:56",
+      "title": "우수 프로젝트 팀원",
+      "award_date": {
+        "raw": "2026-05-06",
+        "value": "2026-05-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "팀 리더",
+      "reason": "프로젝트 성공에 기여한 공로로 우수 팀원으로 선정되었습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V199:57",
+      "title": "데이터 분석 최우수상",
+      "award_date": {
+        "raw": "2026-09-30",
+        "value": "2026-09-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "대전광역시청",
+      "reason": "시 행정데이터를 활용하여 우수한 분석 결과를 도출한 공로로 수여되었습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V199:58",
+      "title": "AI 혁신상",
+      "award_date": {
+        "raw": "2026-02-27",
+        "value": "2026-02-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "AI 개발 부서",
+      "reason": "최신 AI 기술을 성공적으로 프로젝트에 적용한 공로로 수상하였습니다.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V199:34:project:0",
+      "type": "PROJECT",
+      "row_id": "V199:34",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "대전광역시'25년 행정 데이터 연계 운영",
+      "clean": "대전광역시'25년 행정 데이터 연계 운영",
+      "key": "대전광역시25년행정데이터연계운영",
+      "attrs": {
+        "name": "대전광역시'25년 행정 데이터 연계 운영",
+        "year": 2025,
+        "name_without_year": "대전광역시 행정 데이터 연계 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "대전광역시행정데이터연계운영",
+        "key_without_suffix": "대전광역시25년행정데이터연계운영",
+        "program_name_key": "대전광역시행정데이터연계"
+      },
+      "context": {
+        "project": "대전광역시'25년 행정 데이터 연계 운영",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V199:34:role:0",
+      "type": "ROLE",
+      "row_id": "V199:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데이터 분석가",
+      "clean": "데이터 분석가",
+      "key": "데이터분석가",
+      "attrs": {
+        "role_core": "데이터 분석가",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "대전광역시'25년 행정 데이터 연계 운영",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V199:34:skills:0",
+      "type": "SKILL",
+      "row_id": "V199:34",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "APACHE AIRFLOW",
+      "clean": "APACHE AIRFLOW",
+      "key": "apacheairflow",
+      "attrs": {
+        "name": "APACHE AIRFLOW"
+      },
+      "context": {
+        "project": "대전광역시'25년 행정 데이터 연계 운영",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V199:34:skills:1",
+      "type": "SKILL",
+      "row_id": "V199:34",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JUPYTERLAB",
+      "clean": "JUPYTERLAB",
+      "key": "jupyterlab",
+      "attrs": {
+        "name": "JUPYTERLAB"
+      },
+      "context": {
+        "project": "대전광역시'25년 행정 데이터 연계 운영",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V199:34:skills:2",
+      "type": "SKILL",
+      "row_id": "V199:34",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Apache NiFi",
+      "clean": "Apache NiFi",
+      "key": "apachenifi",
+      "attrs": {
+        "name": "Apache NiFi"
+      },
+      "context": {
+        "project": "대전광역시'25년 행정 데이터 연계 운영",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V199:34:skills:3",
+      "type": "SKILL",
+      "row_id": "V199:34",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "pyspark",
+      "clean": "pyspark",
+      "key": "pyspark",
+      "attrs": {
+        "name": "pyspark"
+      },
+      "context": {
+        "project": "대전광역시'25년 행정 데이터 연계 운영",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V199:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V199:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "대전광역시'25년 행정 데이터 연계 운영",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V199:39:team:0",
+      "type": "TEAM",
+      "row_id": "V199:39",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "제조서비스1 팀",
+      "clean": "제조서비스1 팀",
+      "key": "제조서비스1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-11-20",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V199:13:job:0",
+      "type": "JOB",
+      "row_id": "V199:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "AI",
+      "clean": "AI",
+      "key": "ai",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V199:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V199:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V199:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V199:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "AI/Data Development",
+      "clean": "AI/Data Development",
+      "key": "aidatadevelopment",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V199:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V199:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sciklet-learn",
+      "clean": "sciklet-learn",
+      "key": "scikletlearn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V199:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V199:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영(성능 최적화)",
+      "clean": "운영(성능 최적화)",
+      "key": "운영성능최적화",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V199:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V199:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영(보안)",
+      "clean": "운영(보안)",
+      "key": "운영보안",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V199:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V199:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "수집",
+      "clean": "수집",
+      "key": "수집",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V199:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V199:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Pytorch",
+      "clean": "Pytorch",
+      "key": "pytorch",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V199:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V199:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보시스템감리사",
+      "clean": "정보시스템감리사",
+      "key": "정보시스템감리사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-04-21",
+        "name": "정보시스템감리사",
+        "issuer": "한국지능정보사회진흥원"
+      }
+    },
+    {
+      "mention_id": "V199:45:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V199:45",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Azure DevOps Engineer Expert",
+      "clean": "Azure DevOps Engineer Expert",
+      "key": "azuredevopsengineerexpert",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-07-18",
+        "name": "Azure DevOps Engineer Expert",
+        "issuer": "Microsoft"
+      }
+    },
+    {
+      "mention_id": "V199:46:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V199:46",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Itil Foundation Certificate",
+      "clean": "Itil Foundation Certificate",
+      "key": "itilfoundationcertificate",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2023-03-04",
+        "name": "Itil Foundation Certificate",
+        "issuer": "Office of Government Commerce"
+      }
+    }
+  ]
+}

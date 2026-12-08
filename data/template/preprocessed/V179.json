@@ -1,0 +1,792 @@
+{
+  "file_id": "V179",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V179:8",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.6년",
+        "근속연수": "0.6년"
+      }
+    },
+    {
+      "id": "V179:13",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "System / Network Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 7개월",
+        "스킬셋 부여일": "2026-08-14",
+        "설명": "• 클라우드 시스템 구축 및 운영 지원<br>• 네트워크 성능 모니터링 및 문제 해결<br>• 시스템 자동화 및 스크립트 작성<br>• 기본적인 클라우드 인프라 구축 경험이 있음<br>• 신속한 문제 해결을 위한 능력을 보유"
+      }
+    },
+    {
+      "id": "V179:25",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "서버커널설정/변경",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V179:26",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Solaris",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V179:27",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "방화벽",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V179:28",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Vpn",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V179:33",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "고객사": "YuraCorp",
+        "도메인": "제조 대외",
+        "수행역할": "Tech Support",
+        "시작일": "20260305",
+        "종료일": "20260331",
+        "보유기술": "JUPYTERLAB, POSTGRES",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 기간 내 데이터 전환 95% 완료<br>시스템 안정성 10% 향상<br>운영 효율성 20% 증가"
+      }
+    },
+    {
+      "id": "V179:38",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 38,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "전략기획",
+        "발령 기간": "0년 10개월",
+        "시작일": "2026-03-03",
+        "종료일": "2027-01-15",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 유라코퍼레이션 2024년 실적 정산 데이터 전환 2차 구축 — 기술지원 엔지니어"
+      }
+    },
+    {
+      "id": "V179:43",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 43,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "OCP-DBA 8",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2025-06-16"
+      }
+    },
+    {
+      "id": "V179:44",
+      "member_id": null,
+      "file_id": "V179",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "무선설비기사",
+        "발급기관": "한국방송통신전파진흥원",
+        "구분": "국가인증",
+        "취득일": "2025-07-28"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V179:8",
+    "total_years": 0.6,
+    "tenure_years": 0.6
+  },
+  "profile_job": [
+    {
+      "row_id": "V179:13",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "System / Network Engineering",
+        "clean": "System / Network Engineering",
+        "key": "systemnetworkengineering"
+      },
+      "level": 1,
+      "career": "0년 7개월",
+      "career_months": 7,
+      "granted_date": {
+        "raw": "2026-08-14",
+        "value": "2026-08-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V179:38",
+      "team": {
+        "raw": "전략기획",
+        "clean": "전략기획",
+        "key": "전략기획"
+      },
+      "assignment_item": [
+        "기술지원 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2026-03-03",
+        "value": "2026-03-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-01-15",
+        "value": "2027-01-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V179:33",
+      "file_id": "V179",
+      "line": 33,
+      "period_group": null,
+      "project": {
+        "raw": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "clean": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "key": "유라코퍼레이션실적정산데이터전환2차구축",
+        "name": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "year": null,
+        "name_without_year": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유라코퍼레이션실적정산데이터전환2차구축",
+        "key_without_suffix": "유라코퍼레이션실적정산데이터전환2차구축",
+        "program_name_key": "유라코퍼레이션실적정산데이터"
+      },
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "YuraCorp",
+          "clean": "YuraCorp",
+          "key": "yuracorp",
+          "name": "YuraCorp",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Tech Support",
+          "clean": "Tech Support",
+          "key": "techsupport",
+          "role_core": null,
+          "detail": "Tech Support",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "JUPYTERLAB",
+          "clean": "JUPYTERLAB",
+          "key": "jupyterlab",
+          "name": "JUPYTERLAB"
+        },
+        {
+          "raw": "POSTGRES",
+          "clean": "POSTGRES",
+          "key": "postgres",
+          "name": "POSTGRES"
+        }
+      ],
+      "achievement": "프로젝트 기간 내 데이터 전환 95% 완료<br>시스템 안정성 10% 향상<br>운영 효율성 20% 증가",
+      "start_date": {
+        "raw": "20260305",
+        "value": "2026-03-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20260331",
+        "value": "2026-03-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": true,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V179:18",
+      "sentence": "복잡한 시스템 아키텍처를 구성하고 최적화할 수 있는 능력"
+    },
+    {
+      "row_id": "V179:19",
+      "sentence": "네트워크 성능 문제를 빠르게 진단하고 해결하는 기술"
+    },
+    {
+      "row_id": "V179:20",
+      "sentence": "클라우드 환경의 보안 및 운영 효율을 극대화하는 역량"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V179:25",
+      "category": null,
+      "skill": {
+        "raw": "서버커널설정/변경",
+        "clean": "서버커널설정/변경",
+        "key": "서버커널설정변경"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V179:26",
+      "category": null,
+      "skill": {
+        "raw": "Solaris",
+        "clean": "Solaris",
+        "key": "solaris"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V179:27",
+      "category": null,
+      "skill": {
+        "raw": "방화벽",
+        "clean": "방화벽",
+        "key": "방화벽"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V179:28",
+      "category": null,
+      "skill": {
+        "raw": "Vpn",
+        "clean": "Vpn",
+        "key": "vpn"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V179:43",
+      "name": {
+        "raw": "OCP-DBA 8",
+        "clean": "OCP-DBA 8",
+        "key": "ocpdba8"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Oracle",
+        "clean": "Oracle",
+        "key": "oracle",
+        "name": "Oracle",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-06-16",
+        "value": "2025-06-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V179:44",
+      "name": {
+        "raw": "무선설비기사",
+        "clean": "무선설비기사",
+        "key": "무선설비기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국방송통신전파진흥원",
+        "clean": "한국방송통신전파진흥원",
+        "key": "한국방송통신전파진흥원",
+        "name": "한국방송통신전파진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-07-28",
+        "value": "2025-07-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V179:54",
+      "title": "우수 프로젝트 수행상",
+      "award_date": {
+        "raw": "2026-08-17",
+        "value": "2026-08-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "전략기획팀",
+      "reason": "프로젝트 목표를 초과 달성하여 팀의 성과에 기여함",
+      "errors": []
+    },
+    {
+      "row_id": "V179:55",
+      "title": "기술 우수상",
+      "award_date": {
+        "raw": "2026-07-22",
+        "value": "2026-07-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "기술지원 부문",
+      "reason": "고객 요청에 대한 빠른 대응과 높은 품질의 기술 지원을 제공함",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V179:33:project:0",
+      "type": "PROJECT",
+      "row_id": "V179:33",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+      "clean": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+      "key": "유라코퍼레이션실적정산데이터전환2차구축",
+      "attrs": {
+        "name": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "year": null,
+        "name_without_year": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유라코퍼레이션실적정산데이터전환2차구축",
+        "key_without_suffix": "유라코퍼레이션실적정산데이터전환2차구축",
+        "program_name_key": "유라코퍼레이션실적정산데이터"
+      },
+      "context": {
+        "project": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-03-05",
+        "end": "2026-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V179:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V179:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "YuraCorp",
+      "clean": "YuraCorp",
+      "key": "yuracorp",
+      "attrs": {
+        "name": "YuraCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-03-05",
+        "end": "2026-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V179:33:role:0",
+      "type": "ROLE",
+      "row_id": "V179:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Tech Support",
+      "clean": "Tech Support",
+      "key": "techsupport",
+      "attrs": {
+        "role_core": null,
+        "detail": "Tech Support",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-03-05",
+        "end": "2026-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V179:33:skills:0",
+      "type": "SKILL",
+      "row_id": "V179:33",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "JUPYTERLAB",
+      "clean": "JUPYTERLAB",
+      "key": "jupyterlab",
+      "attrs": {
+        "name": "JUPYTERLAB"
+      },
+      "context": {
+        "project": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-03-05",
+        "end": "2026-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V179:33:skills:1",
+      "type": "SKILL",
+      "row_id": "V179:33",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "POSTGRES",
+      "clean": "POSTGRES",
+      "key": "postgres",
+      "attrs": {
+        "name": "POSTGRES"
+      },
+      "context": {
+        "project": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-03-05",
+        "end": "2026-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V179:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V179:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "유라코퍼레이션 실적 정산 데이터 전환 2차 구축",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-03-05",
+        "end": "2026-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V179:38:team:0",
+      "type": "TEAM",
+      "row_id": "V179:38",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "전략기획",
+      "clean": "전략기획",
+      "key": "전략기획",
+      "attrs": {},
+      "context": {
+        "start": "2026-03-03",
+        "end": "2027-01-15",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V179:13:job:0",
+      "type": "JOB",
+      "row_id": "V179:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V179:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V179:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V179:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V179:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "System / Network Engineering",
+      "clean": "System / Network Engineering",
+      "key": "systemnetworkengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V179:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V179:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "서버커널설정/변경",
+      "clean": "서버커널설정/변경",
+      "key": "서버커널설정변경",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V179:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V179:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Solaris",
+      "clean": "Solaris",
+      "key": "solaris",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V179:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V179:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "방화벽",
+      "clean": "방화벽",
+      "key": "방화벽",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V179:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V179:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Vpn",
+      "clean": "Vpn",
+      "key": "vpn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V179:43:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V179:43",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "OCP-DBA 8",
+      "clean": "OCP-DBA 8",
+      "key": "ocpdba8",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-06-16",
+        "name": "OCP-DBA 8",
+        "issuer": "Oracle"
+      }
+    },
+    {
+      "mention_id": "V179:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V179:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "무선설비기사",
+      "clean": "무선설비기사",
+      "key": "무선설비기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-07-28",
+        "name": "무선설비기사",
+        "issuer": "한국방송통신전파진흥원"
+      }
+    }
+  ]
+}

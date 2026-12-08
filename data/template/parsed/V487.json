@@ -1,0 +1,337 @@
+{
+  "file_id": "V487",
+  "person_id": null,
+  "projects": [
+    {
+      "file_id": "V487",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "고객사": "철도공",
+        "도메인": "공공기관",
+        "수행역할": "QA/테스트 엔지니어; 개발",
+        "시작일": "20250301",
+        "종료일": "20251031",
+        "보유기술": "깃/HyperText Markup Language/Lnux<br>js (JavaScript)",
+        "고객커버범위": "-",
+        "주요성과": "시간당 문서 처리량 40% 증가<br>오픈 후 사용자 만족도 95% 유지"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘24년 한국환경공단 업무 데이터 마이그레이션 PJT",
+        "고객사": "한국환경 공단",
+        "도메인": "공공",
+        "수행역할": "Application Architect",
+        "시작일": "20240915",
+        "종료일": "20241025",
+        "보유기술": "DBeaver / pip",
+        "고객커버범위": "-",
+        "주요성과": "한국환경공단 데이터 마이그레이션 성공<br>프로젝트 기간 내 완료"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2024년_문서기록운영1",
+        "고객사": "토주공",
+        "도메인": "공공",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20240524",
+        "종료일": "20241228",
+        "보유기술": "Spring Security 3.x/linux & springboot",
+        "고객커버범위": "-",
+        "주요성과": "서비스 가용성 99.9% 유지<br>정기적 시스템 점검 및 개선"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[노랑풍선] 2024년 여행 정산 관리 운영",
+        "고객사": "㈜노랑풍선",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "운영SA, 데이터 엔지니어담당, QA/테스트 엔지니어",
+        "시작일": "20240126",
+        "종료일": "20241213",
+        "보유기술": "maven, Spring Boot, JENKINS/Spring Security 3.x",
+        "고객커버범위": "-",
+        "주요성과": "자동화 프로세스 도입으로 업무 효율성 30% 향상<br>고객 서비스 대응 시간 20% 단축"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK플래닛 '23년 설비 정비 관리 전환 운영 용역",
+        "고객사": "SK플랫",
+        "도메인": "제조(대내) Process",
+        "수행역할": "운영 담당",
+        "시작일": "0년 2개월",
+        "종료일": "",
+        "보유기술": "Lnux, NPM, Transport layer security, docker, Transport layer security",
+        "고객커버범위": "-",
+        "주요성과": "시스템 안정화로 장애 발생률 0% 달성<br>정기 교육 실시로 운영 인력 전문성 강화"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "22년 예스24 전자책 콘텐츠 검색 고도화",
+        "고객사": "㈜예스이십사",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "Project Management Office",
+        "시작일": "20220907",
+        "종료일": "20220930",
+        "보유기술": "NPM/prometheus , Pytest",
+        "고객커버범위": "-",
+        "주요성과": "검색 속도 50% 개선<br>사용자 인터페이스 최적화로 접근성 증대"
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "file_id": "V487",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "DataEngineering제3팀",
+        "발령 기간": "2년 5개월",
+        "시작일": "2025-11-03",
+        "종료일": "2028-03-31",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 데이터 품질 보증 — QA/테스트 엔지니어"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "전략기획",
+        "발령 기간": "1년 6개월",
+        "시작일": "2024-05-13",
+        "종료일": "2025-11-02",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 한국환경공단 업무 데이터 마이그레이션 — AA"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Cloud Engineering1 팀",
+        "발령 기간": "0년 11개월",
+        "시작일": "2023-06-25",
+        "종료일": "2024-05-12",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 노랑풍선 2024년 여행 정산 관리 운영 — 운영 지원<br>- SK플래닛 2023년 설비 정비 관리 전환 운영 — 장애 대응 담당<br>- 신규 사업 제안 — PL"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 48,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Data center제3팀",
+        "발령 기간": "1년 3개월",
+        "시작일": "2022-04-07",
+        "종료일": "2023-06-24",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 예스24 전자책 콘텐츠 검색 고도화 — QA/테스트 엔지니어"
+      }
+    }
+  ],
+  "formal_skills": [
+    {
+      "file_id": "V487",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "DOCKER",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "HTML",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JavaScript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "중"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "중"
+      }
+    }
+  ],
+  "job_skillsets": [],
+  "career_summary": [
+    {
+      "file_id": "V487",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "4.5년",
+        "근속연수": "4.5년"
+      }
+    }
+  ],
+  "profile_jobs": [
+    {
+      "file_id": "V487",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Quality Management",
+        "직무등급": "PRO",
+        "스킬셋": "Software Qality Assurance",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "4년 6개월",
+        "스킬셋 부여일": "2023-01-04",
+        "설명": "• Software Quality Assurance를 통한 품질 관리.<br>• 품질 보증 업무에 대한 경험이 충분하여 2단계로 평가."
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "file_id": "V487",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보통신 기술사",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2023-02-20"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Azure Adminstrator Associate",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2021-05-06"
+      }
+    },
+    {
+      "file_id": "V487",
+      "line": 55,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "빅데이터분석 기사",
+        "발급기관": "한국데이터산업진흥원",
+        "구분": "국가인증",
+        "취득일": "2022-06-14"
+      }
+    }
+  ],
+  "competencies": [
+    {
+      "line": 18,
+      "text": "품질 관리 프로세스에 대한 깊은 이해."
+    },
+    {
+      "line": 19,
+      "text": "문서화 및 결과 분석 능력."
+    },
+    {
+      "line": 20,
+      "text": "팀과의 협업을 통해 최상의 품질 보장."
+    }
+  ],
+  "activities": [],
+  "awards": [
+    {
+      "line": 65,
+      "head": "우수 프로젝트 수행상",
+      "date": "2026-09-19",
+      "by": "프로젝트 관리팀",
+      "reasons": [
+        "2026년에 우수한 프로젝트 성과를 달성한 기여로 수여됨."
+      ]
+    },
+    {
+      "line": 66,
+      "head": "팀 운영 혁신상",
+      "date": "2024-09-14",
+      "by": "경영진",
+      "reasons": [
+        "2024년에 팀의 운영 방식을 혁신적으로 개선한 데 대한 공로로 수여됨."
+      ]
+    },
+    {
+      "line": 67,
+      "head": "품질 우수상",
+      "date": "2023-08-03",
+      "by": "QA 팀",
+      "reasons": [
+        "2023년에 QA 업무에서 뛰어난 성과를 보인 데 대한 포상."
+      ]
+    }
+  ],
+  "warnings": []
+}

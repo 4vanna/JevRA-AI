@@ -1,0 +1,961 @@
+{
+  "file_id": "V239",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V239:8",
+      "member_id": null,
+      "file_id": "V239",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.7년",
+        "근속연수": "0.7년"
+      }
+    },
+    {
+      "id": "V239:13",
+      "member_id": null,
+      "file_id": "V239",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infrastructure Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "System / Network Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 8개월",
+        "스킬셋 부여일": "2026-04-05",
+        "설명": "• 클라우드 기반 인프라 설계 및 구축<br>• 시스템 성능 최적화 방안 제시<br>• 신규 프로젝트 참여로 시스템 설계 경험 축적<br>• 실무 프로젝트에서 실질적인 성과 창출"
+      }
+    },
+    {
+      "id": "V239:30",
+      "member_id": null,
+      "file_id": "V239",
+      "line": 30,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "유라코퍼레이션 유라코퍼레이션 ‘25년 실적 정산 데이터 전환 운영",
+        "고객사": "YuraCorp",
+        "도메인": "제조대외",
+        "수행역할": "기술지원 엔지니어",
+        "시작일": "20260225",
+        "종료일": "20260228",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "기술 지원으로 시스템 안정성 95% 유지<br>정산 데이터 전환 신속성 향상"
+      }
+    },
+    {
+      "id": "V239:31",
+      "member_id": null,
+      "file_id": "V239",
+      "line": 31,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "고객사": "SK플랫",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "인프라 PL",
+        "시작일": "0년 3개월",
+        "종료일": "",
+        "보유기술": "깃 / Pytest, 태블로",
+        "고객커버범위": "-",
+        "주요성과": "신속한 장애 대응 체계 구축<br>시스템 가동률 99.9% 달성<br>업데이트 주기 단축"
+      }
+    },
+    {
+      "id": "V239:36",
+      "member_id": null,
+      "file_id": "V239",
+      "line": 36,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스서비스3팀",
+        "발령 기간": "2년 5개월",
+        "시작일": "2026-02-10",
+        "종료일": "2028-07-14",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- SK플래닛 검색 품질 분석 고도화 시스템 유지보수 — 기술지원 엔지니어<br>- 유라코퍼레이션 2025년 실적 정산 데이터 전환 운영 — PL"
+      }
+    },
+    {
+      "id": "V239:41",
+      "member_id": null,
+      "file_id": "V239",
+      "line": 41,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CISM",
+        "발급기관": "ISACA",
+        "구분": "국제인증",
+        "취득일": "2024-02-11"
+      }
+    },
+    {
+      "id": "V239:42",
+      "member_id": null,
+      "file_id": "V239",
+      "line": 42,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2026-02-13"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V239:8",
+    "total_years": 0.7,
+    "tenure_years": 0.7
+  },
+  "profile_job": [
+    {
+      "row_id": "V239:13",
+      "job": {
+        "raw": "Cloud/Infrastructure Engineering",
+        "clean": "Cloud/Infrastructure Engineering",
+        "key": "cloudinfrastructureengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "System / Network Engineering",
+        "clean": "System / Network Engineering",
+        "key": "systemnetworkengineering"
+      },
+      "level": 1,
+      "career": "0년 8개월",
+      "career_months": 8,
+      "granted_date": {
+        "raw": "2026-04-05",
+        "value": "2026-04-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V239:36",
+      "team": {
+        "raw": "서비스서비스3팀",
+        "clean": "서비스서비스3팀",
+        "key": "서비스서비스3팀"
+      },
+      "assignment_item": [
+        "기술지원 엔지니어",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2026-02-10",
+        "value": "2026-02-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2028-07-14",
+        "value": "2028-07-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V239:30",
+      "file_id": "V239",
+      "line": 30,
+      "period_group": null,
+      "project": {
+        "raw": "유라코퍼레이션 유라코퍼레이션 ‘25년 실적 정산 데이터 전환 운영",
+        "clean": "유라코퍼레이션 유라코퍼레이션 '25년 실적 정산 데이터 전환 운영",
+        "key": "유라코퍼레이션유라코퍼레이션25년실적정산데이터전환운영",
+        "name": "유라코퍼레이션 유라코퍼레이션 '25년 실적 정산 데이터 전환 운영",
+        "year": 2025,
+        "name_without_year": "유라코퍼레이션 유라코퍼레이션 실적 정산 데이터 전환 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "유라코퍼레이션유라코퍼레이션실적정산데이터전환운영",
+        "key_without_suffix": "유라코퍼레이션유라코퍼레이션25년실적정산데이터전환운영",
+        "program_name_key": "유라코퍼레이션유라코퍼레이션실적정산데이터"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [
+        {
+          "raw": "YuraCorp",
+          "clean": "YuraCorp",
+          "key": "yuracorp",
+          "name": "YuraCorp",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "기술지원 엔지니어",
+          "clean": "기술지원 엔지니어",
+          "key": "기술지원엔지니어",
+          "role_core": "기술지원 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "기술 지원으로 시스템 안정성 95% 유지<br>정산 데이터 전환 신속성 향상",
+      "start_date": {
+        "raw": "20260225",
+        "value": "2026-02-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20260228",
+        "value": "2026-02-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V239:31",
+      "file_id": "V239",
+      "line": 31,
+      "period_group": null,
+      "project": {
+        "raw": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "clean": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "key": "sk플래닛검색품질분석고도화시스템유지보수개발prj",
+        "name": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "year": null,
+        "name_without_year": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화",
+          "유지보수",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk플래닛검색품질분석고도화시스템유지보수개발prj",
+        "key_without_suffix": "sk플래닛검색품질분석고도화시스템유지보수개발prj",
+        "program_name_key": "sk플래닛검색품질분석시스템prj"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK플랫",
+          "clean": "SK플랫",
+          "key": "sk플랫",
+          "name": "SK플랫",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "Pytest",
+          "clean": "Pytest",
+          "key": "pytest",
+          "name": "Pytest"
+        },
+        {
+          "raw": "태블로",
+          "clean": "태블로",
+          "key": "태블로",
+          "name": "태블로"
+        }
+      ],
+      "achievement": "신속한 장애 대응 체계 구축<br>시스템 가동률 99.9% 달성<br>업데이트 주기 단축",
+      "start_date": {
+        "raw": "0년 3개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V239:18",
+      "sentence": "범위 넓은 시스템 및 네트워크 구조 이해 능력 보유."
+    },
+    {
+      "row_id": "V239:19",
+      "sentence": "운영 중 발생하는 문제에 대한 빠른 대처 역량."
+    },
+    {
+      "row_id": "V239:20",
+      "sentence": "팀 내 협업과 커뮤니케이션에 강점을 가지고 있음."
+    }
+  ],
+  "member_job": [],
+  "member_skill": [],
+  "certification": [
+    {
+      "row_id": "V239:41",
+      "name": {
+        "raw": "CISM",
+        "clean": "CISM",
+        "key": "cism"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "ISACA",
+        "clean": "ISACA",
+        "key": "isaca",
+        "name": "ISACA",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-02-11",
+        "value": "2024-02-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V239:42",
+      "name": {
+        "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "key": "azuresolutionsarchitectexpert"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-02-13",
+        "value": "2026-02-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V239:47",
+      "title": "기술자문",
+      "scope": "사내",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2026-08-22",
+        "value": "2026-08-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-08-22",
+        "value": "2026-08-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 기술 팀에게 최신 시스템 엔지니어링 트렌드에 관한 조언 제공",
+      "errors": []
+    },
+    {
+      "row_id": "V239:48",
+      "title": "강의",
+      "scope": "대외",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-06-27",
+        "value": "2026-06-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-27",
+        "value": "2026-06-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "외부 세미나에서 클라우드 인프라 관리 및 최적화에 관한 강의 진행",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V239:53",
+      "title": "우수 사원 상",
+      "award_date": {
+        "raw": "2026-04-21",
+        "value": "2026-04-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "서비스 운영 부서",
+      "reason": "시스템 안정성 향상에 기여한 공로로 수여",
+      "errors": []
+    },
+    {
+      "row_id": "V239:54",
+      "title": "최우수 프로젝트 팀상",
+      "award_date": {
+        "raw": "2026-08-20",
+        "value": "2026-08-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "프로젝트 관리 위원회",
+      "reason": "유라코퍼레이션 실적 정산 프로젝트 성공에 기여한 점 인정",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V239:30:project:0",
+      "type": "PROJECT",
+      "row_id": "V239:30",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "유라코퍼레이션 유라코퍼레이션 ‘25년 실적 정산 데이터 전환 운영",
+      "clean": "유라코퍼레이션 유라코퍼레이션 '25년 실적 정산 데이터 전환 운영",
+      "key": "유라코퍼레이션유라코퍼레이션25년실적정산데이터전환운영",
+      "attrs": {
+        "name": "유라코퍼레이션 유라코퍼레이션 '25년 실적 정산 데이터 전환 운영",
+        "year": 2025,
+        "name_without_year": "유라코퍼레이션 유라코퍼레이션 실적 정산 데이터 전환 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "유라코퍼레이션유라코퍼레이션실적정산데이터전환운영",
+        "key_without_suffix": "유라코퍼레이션유라코퍼레이션25년실적정산데이터전환운영",
+        "program_name_key": "유라코퍼레이션유라코퍼레이션실적정산데이터"
+      },
+      "context": {
+        "project": "유라코퍼레이션 유라코퍼레이션 '25년 실적 정산 데이터 전환 운영",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2026-02-25",
+        "end": "2026-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:30:client:0",
+      "type": "CLIENT",
+      "row_id": "V239:30",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "YuraCorp",
+      "clean": "YuraCorp",
+      "key": "yuracorp",
+      "attrs": {
+        "name": "YuraCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "유라코퍼레이션 유라코퍼레이션 '25년 실적 정산 데이터 전환 운영",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2026-02-25",
+        "end": "2026-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:30:role:0",
+      "type": "ROLE",
+      "row_id": "V239:30",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "기술지원 엔지니어",
+      "clean": "기술지원 엔지니어",
+      "key": "기술지원엔지니어",
+      "attrs": {
+        "role_core": "기술지원 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "유라코퍼레이션 유라코퍼레이션 '25년 실적 정산 데이터 전환 운영",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2026-02-25",
+        "end": "2026-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:30:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V239:30",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "유라코퍼레이션 유라코퍼레이션 '25년 실적 정산 데이터 전환 운영",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2026-02-25",
+        "end": "2026-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:31:project:0",
+      "type": "PROJECT",
+      "row_id": "V239:31",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+      "clean": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+      "key": "sk플래닛검색품질분석고도화시스템유지보수개발prj",
+      "attrs": {
+        "name": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "year": null,
+        "name_without_year": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화",
+          "유지보수",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk플래닛검색품질분석고도화시스템유지보수개발prj",
+        "key_without_suffix": "sk플래닛검색품질분석고도화시스템유지보수개발prj",
+        "program_name_key": "sk플래닛검색품질분석시스템prj"
+      },
+      "context": {
+        "project": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:31:client:0",
+      "type": "CLIENT",
+      "row_id": "V239:31",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK플랫",
+      "clean": "SK플랫",
+      "key": "sk플랫",
+      "attrs": {
+        "name": "SK플랫",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:31:role:0",
+      "type": "ROLE",
+      "row_id": "V239:31",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:31:skills:0",
+      "type": "SKILL",
+      "row_id": "V239:31",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:31:skills:1",
+      "type": "SKILL",
+      "row_id": "V239:31",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Pytest",
+      "clean": "Pytest",
+      "key": "pytest",
+      "attrs": {
+        "name": "Pytest"
+      },
+      "context": {
+        "project": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:31:skills:2",
+      "type": "SKILL",
+      "row_id": "V239:31",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "태블로",
+      "clean": "태블로",
+      "key": "태블로",
+      "attrs": {
+        "name": "태블로"
+      },
+      "context": {
+        "project": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:31:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V239:31",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "SK플래닛 검색 품질 분석 고도화 시스템 유지보수_개발 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V239:36:team:0",
+      "type": "TEAM",
+      "row_id": "V239:36",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스서비스3팀",
+      "clean": "서비스서비스3팀",
+      "key": "서비스서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-02-10",
+        "end": "2028-07-14",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V239:13:job:0",
+      "type": "JOB",
+      "row_id": "V239:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infrastructure Engineering",
+      "clean": "Cloud/Infrastructure Engineering",
+      "key": "cloudinfrastructureengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V239:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V239:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V239:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V239:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "System / Network Engineering",
+      "clean": "System / Network Engineering",
+      "key": "systemnetworkengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V239:41:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V239:41",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "CISM",
+      "clean": "CISM",
+      "key": "cism",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2024-02-11",
+        "name": "CISM",
+        "issuer": "ISACA"
+      }
+    },
+    {
+      "mention_id": "V239:42:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V239:42",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "key": "azuresolutionsarchitectexpert",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-02-13",
+        "name": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "issuer": "Microsoft"
+      }
+    }
+  ]
+}

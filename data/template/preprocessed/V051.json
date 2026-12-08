@@ -1,0 +1,1580 @@
+{
+  "file_id": "V051",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V051:8",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.1년",
+        "근속연수": "1.7년"
+      }
+    },
+    {
+      "id": "V051:13",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "Associate",
+        "스킬셋": "애플리케이션PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 1개월",
+        "스킬셋 부여일": "2026-07-23",
+        "설명": "• 프로젝트 관리 분야에서 전문성을 갖춘 지원으로 Application PM 역할에 최적화된 경험 보유<br>• 다양한 팀과 조율할 수 있는 능력으로 원활한 프로젝트 진행 가능<br>• 프로젝트 리더로서의 경험을 통해 체계적 관리 능력 배양<br>• 지속적인 개선 활동을 통해 효율성 증대"
+      }
+    },
+    {
+      "id": "V051:25",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "spring",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V051:26",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "VPN",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V051:27",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "서버커널설정/변경",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V051:28",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "분산/고성능/고용량 스토리지",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V051:29",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "모니터링 (환경/TOOL)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V051:30",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V051:35",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "경기도 업무 데이터 마이그레션 2차",
+        "고객사": "경기Gov",
+        "도메인": "공공",
+        "수행역할": "경기도 업무 데이터 마이그레이션 차 프로젝트에서 인프라 PL로서 전체 일정 관리 및 리소스 조율을 담당하였습니다.",
+        "시작일": "20250407",
+        "종료일": "20251011",
+        "보유기술": "tls/Zabbix<br>Bash/Pandas",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 기간 단축<br>데이터 이관 성공적 수행"
+      }
+    },
+    {
+      "id": "V051:36",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "고객사": "네이버정보전략팀",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "2015~2018 NMS 유지보수 사업 수행 / 인프라 엔지니어 / 매년 18억 이상 규모",
+        "시작일": "20250228",
+        "종료일": "20250413",
+        "보유기술": "oauth2.0<br>Spring Framework 3.x/Rediss/mockito",
+        "고객커버범위": "-",
+        "주요성과": "운영 안정성 향상<br>장애 발생률 감소"
+      }
+    },
+    {
+      "id": "V051:41",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 41,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "보안사업 1팀",
+        "발령 기간": "1년 1개월",
+        "시작일": "2025-09-23",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 경기도 업무 데이터 마이그레이션 2차 — PL<br>- 설계 및 배포 — 인프라 엔지니어<br>- 모니터링 — 장애 대응"
+      }
+    },
+    {
+      "id": "V051:42",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 42,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업3팀",
+        "발령 기간": "0년 7개월",
+        "시작일": "2025-02-28",
+        "종료일": "2025-09-22",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 경기도 업무 데이터 마이그레이션 2차 — PL"
+      }
+    },
+    {
+      "id": "V051:47",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 47,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS DVA",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2025-08-17"
+      }
+    },
+    {
+      "id": "V051:48",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 48,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "SAP Certifed Application Associate",
+        "발급기관": "SAP",
+        "구분": "Vendor인증",
+        "취득일": "2023-12-06"
+      }
+    },
+    {
+      "id": "V051:49",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 49,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "cisa",
+        "발급기관": "ISACA",
+        "구분": "국제인증",
+        "취득일": "2023-08-10"
+      }
+    },
+    {
+      "id": "V051:50",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Microsoft Certified Database Administrator",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2022-06-16"
+      }
+    },
+    {
+      "id": "V051:51",
+      "member_id": null,
+      "file_id": "V051",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보시스템감리사",
+        "발급기관": "한국지능정보사회진흥원",
+        "구분": "국가인증",
+        "취득일": "2024-09-25"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V051:8",
+    "total_years": 2.1,
+    "tenure_years": 1.7
+  },
+  "profile_job": [
+    {
+      "row_id": "V051:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "애플리케이션PM",
+        "clean": "애플리케이션PM",
+        "key": "애플리케이션pm"
+      },
+      "level": 1,
+      "career": "2년 1개월",
+      "career_months": 25,
+      "granted_date": {
+        "raw": "2026-07-23",
+        "value": "2026-07-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V051:41",
+      "team": {
+        "raw": "보안사업 1팀",
+        "clean": "보안사업 1팀",
+        "key": "보안사업1팀"
+      },
+      "assignment_item": [
+        "PL",
+        "인프라 엔지니어",
+        "장애 대응"
+      ],
+      "start_date": {
+        "raw": "2025-09-23",
+        "value": "2025-09-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V051:42",
+      "team": {
+        "raw": "서비스사업3팀",
+        "clean": "서비스사업3팀",
+        "key": "서비스사업3팀"
+      },
+      "assignment_item": [
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2025-02-28",
+        "value": "2025-02-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-09-22",
+        "value": "2025-09-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V051:35",
+      "file_id": "V051",
+      "line": 35,
+      "period_group": null,
+      "project": {
+        "raw": "경기도 업무 데이터 마이그레션 2차",
+        "clean": "경기도 업무 데이터 마이그레션 2차",
+        "key": "경기도업무데이터마이그레션2차",
+        "name": "경기도 업무 데이터 마이그레션 2차",
+        "year": null,
+        "name_without_year": "경기도 업무 데이터 마이그레션 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "경기도업무데이터마이그레션2차",
+        "key_without_suffix": "경기도업무데이터마이그레션2차",
+        "program_name_key": "경기도업무데이터마이그레션"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "경기Gov",
+          "clean": "경기Gov",
+          "key": "경기gov",
+          "name": "경기Gov",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "경기도 업무 데이터 마이그레이션 차 프로젝트에서 인프라 PL로서 전체 일정 관리 및 리소스 조율을 담당하였습니다.",
+          "clean": "경기도 업무 데이터 마이그레이션 차 프로젝트에서 인프라 PL로서 전체 일정 관리 및 리소스 조율을 담당하였습니다.",
+          "key": "경기도업무데이터마이그레이션차프로젝트에서인프라pl로서전체일정관리및리소스조율을담당하였습니다",
+          "role_core": "PL",
+          "detail": "경기도 업무 데이터 마이그레이션 차 프로젝트에서 인프라 로서 전체 일정 관리 및 리소스 조율을 담당하였습니다.",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "tls",
+          "clean": "tls",
+          "key": "tls",
+          "name": "tls"
+        },
+        {
+          "raw": "Zabbix",
+          "clean": "Zabbix",
+          "key": "zabbix",
+          "name": "Zabbix"
+        },
+        {
+          "raw": "Bash",
+          "clean": "Bash",
+          "key": "bash",
+          "name": "Bash"
+        },
+        {
+          "raw": "Pandas",
+          "clean": "Pandas",
+          "key": "pandas",
+          "name": "Pandas"
+        }
+      ],
+      "achievement": "프로젝트 기간 단축<br>데이터 이관 성공적 수행",
+      "start_date": {
+        "raw": "20250407",
+        "value": "2025-04-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251011",
+        "value": "2025-10-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V051:36",
+      "file_id": "V051",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "clean": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "key": "서비스운영관제구축기반기능개선wf1팀네이버",
+        "name": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "year": null,
+        "name_without_year": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영",
+          "구축",
+          "개선"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "서비스운영관제구축기반기능개선wf1팀네이버",
+        "key_without_suffix": "서비스운영관제구축기반기능개선wf1팀네이버",
+        "program_name_key": "서비스관제기반기능wf1팀네이버"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "네이버정보전략팀",
+          "clean": "네이버정보전략팀",
+          "key": "네이버정보전략팀",
+          "name": "네이버정보전략팀",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "2015~2018 NMS 유지보수 사업 수행",
+          "clean": "2015~2018 NMS 유지보수 사업 수행",
+          "key": "20152018nms유지보수사업수행",
+          "role_core": null,
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": true,
+          "merged_raws": []
+        },
+        {
+          "raw": "인프라 엔지니어",
+          "clean": "인프라 엔지니어",
+          "key": "인프라엔지니어",
+          "role_core": "인프라 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        },
+        {
+          "raw": "매년 18억 이상 규모",
+          "clean": "매년 18억 이상 규모",
+          "key": "매년18억이상규모",
+          "role_core": null,
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": true,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "oauth2.0",
+          "clean": "oauth2.0",
+          "key": "oauth2.0",
+          "name": "oauth2.0"
+        },
+        {
+          "raw": "Spring Framework 3.x",
+          "clean": "Spring Framework 3.x",
+          "key": "springframework3.x",
+          "name": "Spring Framework 3.x"
+        },
+        {
+          "raw": "Rediss",
+          "clean": "Rediss",
+          "key": "rediss",
+          "name": "Rediss"
+        },
+        {
+          "raw": "mockito",
+          "clean": "mockito",
+          "key": "mockito",
+          "name": "mockito"
+        }
+      ],
+      "achievement": "운영 안정성 향상<br>장애 발생률 감소",
+      "start_date": {
+        "raw": "20250228",
+        "value": "2025-02-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250413",
+        "value": "2025-04-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": true
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V051:18",
+      "sentence": "프로젝트 관리에 있어 탁월한 커뮤니케이션 능력 보유"
+    },
+    {
+      "row_id": "V051:19",
+      "sentence": "문제 해결을 위한 창의적 접근 방식 제시"
+    },
+    {
+      "row_id": "V051:20",
+      "sentence": "팀워크를 통한 효과적인 협업 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V051:25",
+      "category": null,
+      "skill": {
+        "raw": "spring",
+        "clean": "spring",
+        "key": "spring"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V051:26",
+      "category": null,
+      "skill": {
+        "raw": "VPN",
+        "clean": "VPN",
+        "key": "vpn"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V051:27",
+      "category": null,
+      "skill": {
+        "raw": "서버커널설정/변경",
+        "clean": "서버커널설정/변경",
+        "key": "서버커널설정변경"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V051:28",
+      "category": null,
+      "skill": {
+        "raw": "분산/고성능/고용량 스토리지",
+        "clean": "분산/고성능/고용량 스토리지",
+        "key": "분산고성능고용량스토리지"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V051:29",
+      "category": null,
+      "skill": {
+        "raw": "모니터링 (환경/TOOL)",
+        "clean": "모니터링 (환경/TOOL)",
+        "key": "모니터링환경tool"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V051:30",
+      "category": null,
+      "skill": {
+        "raw": "Redis",
+        "clean": "Redis",
+        "key": "redis"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V051:47",
+      "name": {
+        "raw": "AWS DVA",
+        "clean": "AWS DVA",
+        "key": "awsdva"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-08-17",
+        "value": "2025-08-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V051:48",
+      "name": {
+        "raw": "SAP Certifed Application Associate",
+        "clean": "SAP Certifed Application Associate",
+        "key": "sapcertifedapplicationassociate"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "SAP",
+        "clean": "SAP",
+        "key": "sap",
+        "name": "SAP",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-12-06",
+        "value": "2023-12-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V051:49",
+      "name": {
+        "raw": "cisa",
+        "clean": "cisa",
+        "key": "cisa"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "ISACA",
+        "clean": "ISACA",
+        "key": "isaca",
+        "name": "ISACA",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-08-10",
+        "value": "2023-08-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V051:50",
+      "name": {
+        "raw": "Microsoft Certified Database Administrator",
+        "clean": "Microsoft Certified Database Administrator",
+        "key": "microsoftcertifieddatabaseadministrator"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-06-16",
+        "value": "2022-06-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V051:51",
+      "name": {
+        "raw": "정보시스템감리사",
+        "clean": "정보시스템감리사",
+        "key": "정보시스템감리사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국지능정보사회진흥원",
+        "clean": "한국지능정보사회진흥원",
+        "key": "한국지능정보사회진흥원",
+        "name": "한국지능정보사회진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-09-25",
+        "value": "2024-09-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V051:56",
+      "title": "프로젝트 관리 워크숍 발표",
+      "scope": "대외",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2025-10-23",
+        "value": "2025-10-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-10-25",
+        "value": "2025-10-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "고객사의 프로젝트 관리 효율성을 높이기 위한 노하우를 공유하는 발표 진행",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V051:61",
+      "title": "우수 프로젝트 본사장 상",
+      "award_date": {
+        "raw": "2026-07-15",
+        "value": "2026-07-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "본사장",
+      "reason": "프로젝트 성공적인 수행과 고객 만족도를 높인 공로로 수여",
+      "errors": []
+    },
+    {
+      "row_id": "V051:62",
+      "title": "최우수 팀원 상",
+      "award_date": {
+        "raw": "2025-04-06",
+        "value": "2025-04-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "서비스사업부",
+      "reason": "팀워크를 통한 성과 달성을 인정받아 수여",
+      "errors": []
+    },
+    {
+      "row_id": "V051:63",
+      "title": "기술 혁신 공로 상",
+      "award_date": {
+        "raw": "2026-06-09",
+        "value": "2026-06-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "기술부",
+      "reason": "신기술 도입 및 적용을 통해 프로젝트 효율성을 향상시킨 기여로 수여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V051:35:project:0",
+      "type": "PROJECT",
+      "row_id": "V051:35",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "경기도 업무 데이터 마이그레션 2차",
+      "clean": "경기도 업무 데이터 마이그레션 2차",
+      "key": "경기도업무데이터마이그레션2차",
+      "attrs": {
+        "name": "경기도 업무 데이터 마이그레션 2차",
+        "year": null,
+        "name_without_year": "경기도 업무 데이터 마이그레션 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "경기도업무데이터마이그레션2차",
+        "key_without_suffix": "경기도업무데이터마이그레션2차",
+        "program_name_key": "경기도업무데이터마이그레션"
+      },
+      "context": {
+        "project": "경기도 업무 데이터 마이그레션 2차",
+        "clients": [
+          "경기Gov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-04-07",
+        "end": "2025-10-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:35:client:0",
+      "type": "CLIENT",
+      "row_id": "V051:35",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "경기Gov",
+      "clean": "경기Gov",
+      "key": "경기gov",
+      "attrs": {
+        "name": "경기Gov",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "경기도 업무 데이터 마이그레션 2차",
+        "clients": [
+          "경기Gov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-04-07",
+        "end": "2025-10-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:35:role:0",
+      "type": "ROLE",
+      "row_id": "V051:35",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "경기도 업무 데이터 마이그레이션 차 프로젝트에서 인프라 PL로서 전체 일정 관리 및 리소스 조율을 담당하였습니다.",
+      "clean": "경기도 업무 데이터 마이그레이션 차 프로젝트에서 인프라 PL로서 전체 일정 관리 및 리소스 조율을 담당하였습니다.",
+      "key": "경기도업무데이터마이그레이션차프로젝트에서인프라pl로서전체일정관리및리소스조율을담당하였습니다",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "경기도 업무 데이터 마이그레이션 차 프로젝트에서 인프라 로서 전체 일정 관리 및 리소스 조율을 담당하였습니다.",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "경기도 업무 데이터 마이그레션 2차",
+        "clients": [
+          "경기Gov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-04-07",
+        "end": "2025-10-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:35:skills:0",
+      "type": "SKILL",
+      "row_id": "V051:35",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "tls",
+      "clean": "tls",
+      "key": "tls",
+      "attrs": {
+        "name": "tls"
+      },
+      "context": {
+        "project": "경기도 업무 데이터 마이그레션 2차",
+        "clients": [
+          "경기Gov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-04-07",
+        "end": "2025-10-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:35:skills:1",
+      "type": "SKILL",
+      "row_id": "V051:35",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Zabbix",
+      "clean": "Zabbix",
+      "key": "zabbix",
+      "attrs": {
+        "name": "Zabbix"
+      },
+      "context": {
+        "project": "경기도 업무 데이터 마이그레션 2차",
+        "clients": [
+          "경기Gov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-04-07",
+        "end": "2025-10-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:35:skills:2",
+      "type": "SKILL",
+      "row_id": "V051:35",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Bash",
+      "clean": "Bash",
+      "key": "bash",
+      "attrs": {
+        "name": "Bash"
+      },
+      "context": {
+        "project": "경기도 업무 데이터 마이그레션 2차",
+        "clients": [
+          "경기Gov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-04-07",
+        "end": "2025-10-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:35:skills:3",
+      "type": "SKILL",
+      "row_id": "V051:35",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Pandas",
+      "clean": "Pandas",
+      "key": "pandas",
+      "attrs": {
+        "name": "Pandas"
+      },
+      "context": {
+        "project": "경기도 업무 데이터 마이그레션 2차",
+        "clients": [
+          "경기Gov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-04-07",
+        "end": "2025-10-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:35:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V051:35",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "경기도 업무 데이터 마이그레션 2차",
+        "clients": [
+          "경기Gov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-04-07",
+        "end": "2025-10-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V051:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+      "clean": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+      "key": "서비스운영관제구축기반기능개선wf1팀네이버",
+      "attrs": {
+        "name": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "year": null,
+        "name_without_year": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영",
+          "구축",
+          "개선"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "서비스운영관제구축기반기능개선wf1팀네이버",
+        "key_without_suffix": "서비스운영관제구축기반기능개선wf1팀네이버",
+        "program_name_key": "서비스관제기반기능wf1팀네이버"
+      },
+      "context": {
+        "project": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "clients": [
+          "네이버정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-02-28",
+        "end": "2025-04-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V051:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "네이버정보전략팀",
+      "clean": "네이버정보전략팀",
+      "key": "네이버정보전략팀",
+      "attrs": {
+        "name": "네이버정보전략팀",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "clients": [
+          "네이버정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-02-28",
+        "end": "2025-04-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:36:role:0",
+      "type": "ROLE",
+      "row_id": "V051:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 엔지니어",
+      "clean": "인프라 엔지니어",
+      "key": "인프라엔지니어",
+      "attrs": {
+        "role_core": "인프라 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "clients": [
+          "네이버정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-02-28",
+        "end": "2025-04-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V051:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "oauth2.0",
+      "clean": "oauth2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "oauth2.0"
+      },
+      "context": {
+        "project": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "clients": [
+          "네이버정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-02-28",
+        "end": "2025-04-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V051:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Spring Framework 3.x",
+      "clean": "Spring Framework 3.x",
+      "key": "springframework3.x",
+      "attrs": {
+        "name": "Spring Framework 3.x"
+      },
+      "context": {
+        "project": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "clients": [
+          "네이버정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-02-28",
+        "end": "2025-04-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V051:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Rediss",
+      "clean": "Rediss",
+      "key": "rediss",
+      "attrs": {
+        "name": "Rediss"
+      },
+      "context": {
+        "project": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "clients": [
+          "네이버정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-02-28",
+        "end": "2025-04-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:36:skills:3",
+      "type": "SKILL",
+      "row_id": "V051:36",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "mockito",
+      "clean": "mockito",
+      "key": "mockito",
+      "attrs": {
+        "name": "mockito"
+      },
+      "context": {
+        "project": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "clients": [
+          "네이버정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-02-28",
+        "end": "2025-04-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V051:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "서비스 운영 관제 구축 기반 기능 개선-WF1팀(네이버)",
+        "clients": [
+          "네이버정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-02-28",
+        "end": "2025-04-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V051:41:team:0",
+      "type": "TEAM",
+      "row_id": "V051:41",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "보안사업 1팀",
+      "clean": "보안사업 1팀",
+      "key": "보안사업1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-09-23",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V051:42:team:0",
+      "type": "TEAM",
+      "row_id": "V051:42",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스사업3팀",
+      "clean": "서비스사업3팀",
+      "key": "서비스사업3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-02-28",
+        "end": "2025-09-22",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V051:13:job:0",
+      "type": "JOB",
+      "row_id": "V051:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V051:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V051:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V051:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V051:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "애플리케이션PM",
+      "clean": "애플리케이션PM",
+      "key": "애플리케이션pm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V051:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V051:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "spring",
+      "clean": "spring",
+      "key": "spring",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V051:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V051:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "VPN",
+      "clean": "VPN",
+      "key": "vpn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V051:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V051:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "서버커널설정/변경",
+      "clean": "서버커널설정/변경",
+      "key": "서버커널설정변경",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V051:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V051:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "분산/고성능/고용량 스토리지",
+      "clean": "분산/고성능/고용량 스토리지",
+      "key": "분산고성능고용량스토리지",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V051:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V051:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "모니터링 (환경/TOOL)",
+      "clean": "모니터링 (환경/TOOL)",
+      "key": "모니터링환경tool",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V051:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V051:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Redis",
+      "clean": "Redis",
+      "key": "redis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V051:47:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V051:47",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AWS DVA",
+      "clean": "AWS DVA",
+      "key": "awsdva",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-08-17",
+        "name": "AWS DVA",
+        "issuer": "Amazon Web Services"
+      }
+    },
+    {
+      "mention_id": "V051:48:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V051:48",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "SAP Certifed Application Associate",
+      "clean": "SAP Certifed Application Associate",
+      "key": "sapcertifedapplicationassociate",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2023-12-06",
+        "name": "SAP Certifed Application Associate",
+        "issuer": "SAP"
+      }
+    },
+    {
+      "mention_id": "V051:49:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V051:49",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "cisa",
+      "clean": "cisa",
+      "key": "cisa",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2023-08-10",
+        "name": "cisa",
+        "issuer": "ISACA"
+      }
+    },
+    {
+      "mention_id": "V051:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V051:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Microsoft Certified Database Administrator",
+      "clean": "Microsoft Certified Database Administrator",
+      "key": "microsoftcertifieddatabaseadministrator",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-06-16",
+        "name": "Microsoft Certified Database Administrator",
+        "issuer": "Microsoft"
+      }
+    },
+    {
+      "mention_id": "V051:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V051:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보시스템감리사",
+      "clean": "정보시스템감리사",
+      "key": "정보시스템감리사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2024-09-25",
+        "name": "정보시스템감리사",
+        "issuer": "한국지능정보사회진흥원"
+      }
+    }
+  ]
+}

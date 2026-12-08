@@ -15,7 +15,7 @@ import unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "src", "preprocess")]
 from parser import load_parsed, parse_profile  # noqa: E402
-from preprocess import assignment_items, preprocess_profile  # noqa: E402
+from preprocess import assignment_items, preprocess_profile, preprocess_roles, preprocess_skills  # noqa: E402
 import run  # noqa: E402
 
 SAMPLE_DIR = os.environ.get("SAMPLE_DIR", os.path.join(ROOT, "..", "..", "Test", "masked_profiles_10"))
@@ -85,6 +85,19 @@ class AssignmentItemTest(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(assignment_items(""), [])
         self.assertEqual(assignment_items("[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 시스템 운영"), [])
+
+
+class CellSplitTest(unittest.TestCase):
+    def test_html_entity_before_split(self):
+        """템플릿의 `&amp;`가 기술 칸 `;` 구분자에 걸려 깨지지 않는다"""
+        self.assertEqual([s["raw"] for s in preprocess_skills("마이바티스 &amp; maven<br>Ansible")],
+                         ["마이바티스", "maven", "Ansible"])
+
+    def test_generic_role_core_not_merged(self):
+        """일반 핵심어(엔지니어)만 같은 다른 역할은 따로, standard 역할 핵심어(PM)는 합친다"""
+        roles = preprocess_roles("AI 엔지니어<br>시스템 엔지니어")
+        self.assertEqual([(r["raw"], r["merged_raws"]) for r in roles], [("AI 엔지니어", []), ("시스템 엔지니어", [])])
+        self.assertEqual([(r["raw"], r["merged_raws"]) for r in preprocess_roles("운영 PM<br>PM")], [("운영 PM", ["PM"])])
 
 
 class FormLineTest(unittest.TestCase):

@@ -1,0 +1,832 @@
+{
+  "file_id": "V384",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V384:8",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.6년",
+        "근속연수": "0.6년"
+      }
+    },
+    {
+      "id": "V384:13",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Biz.Supporting",
+        "직무등급": "Associate",
+        "스킬셋": "Strategy Planning",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 7개월",
+        "스킬셋 부여일": "2026-10-18",
+        "설명": "• 전략 기획 및 실행 지원<br>• 프로젝트 관리 및 분석<br>• 팀 내 고객 요구사항 조율<br>• 전략적 사고와 문제 해결 능력을 기반으로 한 성과 지향적 접근<br>• 정확한 데이터 분석 및 실행력으로 높은 평가받음"
+      }
+    },
+    {
+      "id": "V384:25",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영(성능 최적화)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V384:26",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "업무 프로세스 분석",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V384:27",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "사업 전략 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V384:28",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "신사업 기획",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V384:33",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "'26년 '26년 26년 증권사업팀 활동관리",
+        "고객사": "SKAXCo",
+        "도메인": "2금융권",
+        "수행역할": "Data Architect",
+        "시작일": "20260312",
+        "종료일": "20261130",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "운영 프로세스 개선을 통해 효율성 20% 증가<br>내부 감사에서 높은 평가"
+      }
+    },
+    {
+      "id": "V384:34",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "SK브밴",
+        "도메인": "통신",
+        "수행역할": "개발 BA",
+        "시작일": "20260312",
+        "종료일": "현재",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "구독자 관리 시스템 성능 최적화<br>장애 발생률 15% 감소"
+      }
+    },
+    {
+      "id": "V384:39",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 39,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공사업2",
+        "발령 기간": "0년 8개월",
+        "시작일": "2026-03-12",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK브로드밴드 2026년 유무선 가입자 관리 유지관리 — 장애 대응 담당"
+      }
+    },
+    {
+      "id": "V384:44",
+      "member_id": null,
+      "file_id": "V384",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Google Cloud Professional Cloud Architect",
+        "발급기관": "Google Cloud",
+        "구분": "Vendor인증",
+        "취득일": "2024-11-08"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V384:8",
+    "total_years": 0.6,
+    "tenure_years": 0.6
+  },
+  "profile_job": [
+    {
+      "row_id": "V384:13",
+      "job": {
+        "raw": "Biz.Supporting",
+        "clean": "Biz.Supporting",
+        "key": "biz.supporting"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Strategy Planning",
+        "clean": "Strategy Planning",
+        "key": "strategyplanning"
+      },
+      "level": 1,
+      "career": "0년 7개월",
+      "career_months": 7,
+      "granted_date": {
+        "raw": "2026-10-18",
+        "value": "2026-10-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V384:39",
+      "team": {
+        "raw": "공공사업2",
+        "clean": "공공사업2",
+        "key": "공공사업2"
+      },
+      "assignment_item": [
+        "장애 대응 담당"
+      ],
+      "start_date": {
+        "raw": "2026-03-12",
+        "value": "2026-03-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V384:33",
+      "file_id": "V384",
+      "line": 33,
+      "period_group": null,
+      "project": {
+        "raw": "'26년 '26년 26년 증권사업팀 활동관리",
+        "clean": "'26년 '26년 26년 증권사업팀 활동관리",
+        "key": "26년26년26년증권사업팀활동관리",
+        "name": "'26년 '26년 26년 증권사업팀 활동관리",
+        "year": 2026,
+        "name_without_year": "'26년 26년 증권사업팀 활동관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "26년26년증권사업팀활동관리",
+        "key_without_suffix": "26년26년26년증권사업팀활동관리",
+        "program_name_key": "증권사업팀활동관리"
+      },
+      "domains": [
+        "2금융권"
+      ],
+      "clients": [
+        {
+          "raw": "SKAXCo",
+          "clean": "SKAXCo",
+          "key": "skaxco",
+          "name": "SKAXCo",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Data Architect",
+          "clean": "Data Architect",
+          "key": "dataarchitect",
+          "role_core": "DA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "운영 프로세스 개선을 통해 효율성 20% 증가<br>내부 감사에서 높은 평가",
+      "start_date": {
+        "raw": "20260312",
+        "value": "2026-03-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20261130",
+        "value": "2026-11-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V384:34",
+      "file_id": "V384",
+      "line": 34,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK브밴",
+          "clean": "SK브밴",
+          "key": "sk브밴",
+          "name": "SK브밴",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "개발 BA",
+          "clean": "개발 BA",
+          "key": "개발ba",
+          "role_core": "BA",
+          "detail": "개발",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "구독자 관리 시스템 성능 최적화<br>장애 발생률 15% 감소",
+      "start_date": {
+        "raw": "20260312",
+        "value": "2026-03-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V384:18",
+      "sentence": "문제 해결 능력을 바탕으로 한 전략적 기획"
+    },
+    {
+      "row_id": "V384:19",
+      "sentence": "팀원 간의 원활한 소통을 통한 협업능력"
+    },
+    {
+      "row_id": "V384:20",
+      "sentence": "데이터 분석을 통한 인사이트 도출"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V384:25",
+      "category": null,
+      "skill": {
+        "raw": "운영(성능 최적화)",
+        "clean": "운영(성능 최적화)",
+        "key": "운영성능최적화"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V384:26",
+      "category": null,
+      "skill": {
+        "raw": "업무 프로세스 분석",
+        "clean": "업무 프로세스 분석",
+        "key": "업무프로세스분석"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V384:27",
+      "category": null,
+      "skill": {
+        "raw": "사업 전략 수립",
+        "clean": "사업 전략 수립",
+        "key": "사업전략수립"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V384:28",
+      "category": null,
+      "skill": {
+        "raw": "신사업 기획",
+        "clean": "신사업 기획",
+        "key": "신사업기획"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V384:44",
+      "name": {
+        "raw": "Google Cloud Professional Cloud Architect",
+        "clean": "Google Cloud Professional Cloud Architect",
+        "key": "googlecloudprofessionalcloudarchitect"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Google Cloud",
+        "clean": "Google Cloud",
+        "key": "googlecloud",
+        "name": "Google Cloud",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-11-08",
+        "value": "2024-11-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V384:54",
+      "title": "우수 성과자 포상",
+      "award_date": {
+        "raw": "2026-07-24",
+        "value": "2026-07-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "상무",
+      "reason": "프로젝트 성공적 수행으로 팀의 성과 향상에 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V384:55",
+      "title": "베스트 팀상",
+      "award_date": {
+        "raw": "2026-09-27",
+        "value": "2026-09-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "사업부",
+      "reason": "탁월한 팀워크와 협업으로 프로젝트 목표 달성",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V384:33:project:0",
+      "type": "PROJECT",
+      "row_id": "V384:33",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "'26년 '26년 26년 증권사업팀 활동관리",
+      "clean": "'26년 '26년 26년 증권사업팀 활동관리",
+      "key": "26년26년26년증권사업팀활동관리",
+      "attrs": {
+        "name": "'26년 '26년 26년 증권사업팀 활동관리",
+        "year": 2026,
+        "name_without_year": "'26년 26년 증권사업팀 활동관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "26년26년증권사업팀활동관리",
+        "key_without_suffix": "26년26년26년증권사업팀활동관리",
+        "program_name_key": "증권사업팀활동관리"
+      },
+      "context": {
+        "project": "'26년 '26년 26년 증권사업팀 활동관리",
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "2금융권"
+        ],
+        "start": "2026-03-12",
+        "end": "2026-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V384:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V384:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKAXCo",
+      "clean": "SKAXCo",
+      "key": "skaxco",
+      "attrs": {
+        "name": "SKAXCo",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'26년 '26년 26년 증권사업팀 활동관리",
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "2금융권"
+        ],
+        "start": "2026-03-12",
+        "end": "2026-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V384:33:role:0",
+      "type": "ROLE",
+      "row_id": "V384:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Data Architect",
+      "clean": "Data Architect",
+      "key": "dataarchitect",
+      "attrs": {
+        "role_core": "DA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'26년 '26년 26년 증권사업팀 활동관리",
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "2금융권"
+        ],
+        "start": "2026-03-12",
+        "end": "2026-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V384:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V384:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "2금융권",
+      "clean": "2금융권",
+      "key": "2금융권",
+      "attrs": {},
+      "context": {
+        "project": "'26년 '26년 26년 증권사업팀 활동관리",
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "2금융권"
+        ],
+        "start": "2026-03-12",
+        "end": "2026-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V384:34:client:0",
+      "type": "CLIENT",
+      "row_id": "V384:34",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK브밴",
+      "clean": "SK브밴",
+      "key": "sk브밴",
+      "attrs": {
+        "name": "SK브밴",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-03-12",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V384:34:role:0",
+      "type": "ROLE",
+      "row_id": "V384:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "개발 BA",
+      "clean": "개발 BA",
+      "key": "개발ba",
+      "attrs": {
+        "role_core": "BA",
+        "detail": "개발",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-03-12",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V384:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V384:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-03-12",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V384:39:team:0",
+      "type": "TEAM",
+      "row_id": "V384:39",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공사업2",
+      "clean": "공공사업2",
+      "key": "공공사업2",
+      "attrs": {},
+      "context": {
+        "start": "2026-03-12",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V384:13:job:0",
+      "type": "JOB",
+      "row_id": "V384:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Biz.Supporting",
+      "clean": "Biz.Supporting",
+      "key": "biz.supporting",
+      "attrs": {},
+      "context": {
+        "job": "Biz.Supporting",
+        "job_grade": "Associate",
+        "skillset": "Strategy Planning"
+      }
+    },
+    {
+      "mention_id": "V384:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V384:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Biz.Supporting",
+        "job_grade": "Associate",
+        "skillset": "Strategy Planning"
+      }
+    },
+    {
+      "mention_id": "V384:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V384:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Strategy Planning",
+      "clean": "Strategy Planning",
+      "key": "strategyplanning",
+      "attrs": {},
+      "context": {
+        "job": "Biz.Supporting",
+        "job_grade": "Associate",
+        "skillset": "Strategy Planning"
+      }
+    },
+    {
+      "mention_id": "V384:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V384:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영(성능 최적화)",
+      "clean": "운영(성능 최적화)",
+      "key": "운영성능최적화",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V384:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V384:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "업무 프로세스 분석",
+      "clean": "업무 프로세스 분석",
+      "key": "업무프로세스분석",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V384:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V384:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "사업 전략 수립",
+      "clean": "사업 전략 수립",
+      "key": "사업전략수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V384:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V384:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "신사업 기획",
+      "clean": "신사업 기획",
+      "key": "신사업기획",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V384:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V384:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Google Cloud Professional Cloud Architect",
+      "clean": "Google Cloud Professional Cloud Architect",
+      "key": "googlecloudprofessionalcloudarchitect",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-11-08",
+        "name": "Google Cloud Professional Cloud Architect",
+        "issuer": "Google Cloud"
+      }
+    }
+  ]
+}

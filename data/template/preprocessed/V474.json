@@ -1,0 +1,1400 @@
+{
+  "file_id": "V474",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V474:8",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.6년",
+        "근속연수": "1.6년"
+      }
+    },
+    {
+      "id": "V474:13",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Quality Management",
+        "직무등급": "Associate",
+        "스킬셋": "Software Qality Assurance",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 7개월",
+        "스킬셋 부여일": "2026-01-01",
+        "설명": "• 소프트웨어 품질 보증 프로세스 개선으로 품질 향상<br>• 테스트 케이스 설계 및 실행을 통해 결함 최소화<br>• 기초적인 품질 관리 역량 보유 및 실무 경험"
+      }
+    },
+    {
+      "id": "V474:14",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "AI",
+        "직무등급": "Associate",
+        "스킬셋": "AI/Data Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 0개월",
+        "스킬셋 부여일": "2026-04-22",
+        "설명": "• AI 모델 개발 및 데이터 파이프라인 구축 능력<br>• 데이터를 기반으로 한 예측 분석 수행 경험<br>• AI 및 데이터 개발에 대한 기본 개념 이해"
+      }
+    },
+    {
+      "id": "V474:26",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "개발방법론 선정, 테일러링 및 가이드",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V474:27",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Dbms 성능이슈 해결",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V474:28",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V474:29",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "결함 관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V474:30",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V474:31",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Application / WAS 장애 원인 분석 및 이슈 해결",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V474:32",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SELENIUM",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V474:37",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "고객사": "SK브로드밴드 본사",
+        "도메인": "통신",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20250415",
+        "종료일": "20250430",
+        "보유기술": "pip & KAFKA CONNECT<br>APACHE NIFI , postman, TABLEAU",
+        "고객커버범위": "-",
+        "주요성과": "기능 개선으로 사용자 만족도 40% 향상<br>업무 처리 속도 20% 단축"
+      }
+    },
+    {
+      "id": "V474:38",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "고객사": "건보심평원",
+        "도메인": "공공",
+        "수행역할": "데이터 엔지니어",
+        "시작일": "20250312",
+        "종료일": "20250819",
+        "보유기술": "젠킨스, ORT (ONNX Runtime)<br>Pyhon",
+        "고객커버범위": "-",
+        "주요성과": "정산 데이터 전환으로 정확도 98% 달성<br>프로세스 자동화로 인력 소요 감소"
+      }
+    },
+    {
+      "id": "V474:43",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 43,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공사업2",
+        "발령 기간": "1년 5개월",
+        "시작일": "2025-06-11",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 건강보험심사평가원 2024년 실적 정산 데이터 전환 구축 — 데이터 엔지니어<br>- 데이터 전환 설계 — PL"
+      }
+    },
+    {
+      "id": "V474:44",
+      "member_id": null,
+      "file_id": "V474",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Gen.ai서비스2팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2025-03-12",
+        "종료일": "2025-06-10",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- AI 모델 개발<br>- 품질 점검"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V474:8",
+    "total_years": 1.6,
+    "tenure_years": 1.6
+  },
+  "profile_job": [
+    {
+      "row_id": "V474:13",
+      "job": {
+        "raw": "Quality Management",
+        "clean": "Quality Management",
+        "key": "qualitymanagement"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Software Qality Assurance",
+        "clean": "Software Qality Assurance",
+        "key": "softwareqalityassurance"
+      },
+      "level": 1,
+      "career": "1년 7개월",
+      "career_months": 19,
+      "granted_date": {
+        "raw": "2026-01-01",
+        "value": "2026-01-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V474:14",
+      "job": {
+        "raw": "AI",
+        "clean": "AI",
+        "key": "ai"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "AI/Data Development",
+        "clean": "AI/Data Development",
+        "key": "aidatadevelopment"
+      },
+      "level": 1,
+      "career": "1년 0개월",
+      "career_months": 12,
+      "granted_date": {
+        "raw": "2026-04-22",
+        "value": "2026-04-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V474:43",
+      "team": {
+        "raw": "공공사업2",
+        "clean": "공공사업2",
+        "key": "공공사업2"
+      },
+      "assignment_item": [
+        "데이터 엔지니어",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2025-06-11",
+        "value": "2025-06-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V474:44",
+      "team": {
+        "raw": "Gen.ai서비스2팀",
+        "clean": "Gen.ai서비스2팀",
+        "key": "gen.ai서비스2팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-03-12",
+        "value": "2025-03-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-06-10",
+        "value": "2025-06-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V474:37",
+      "file_id": "V474",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clean": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "key": "sk브로드밴드서비스품질데이터허브구축기반기회개선",
+        "name": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "year": null,
+        "name_without_year": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축",
+          "개선"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드서비스품질데이터허브구축기반기회개선",
+        "key_without_suffix": "sk브로드밴드서비스품질데이터허브구축기반기회개선",
+        "program_name_key": "sk브로드밴드서비스품질데이터허브기반기회"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK브로드밴드 본사",
+          "clean": "SK브로드밴드 본사",
+          "key": "sk브로드밴드본사",
+          "name": "SK브로드밴드 본사",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "QA/테스트 엔지니어",
+          "clean": "QA/테스트 엔지니어",
+          "key": "qa테스트엔지니어",
+          "role_core": "QA/테스트 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "pip",
+          "clean": "pip",
+          "key": "pip",
+          "name": "pip"
+        },
+        {
+          "raw": "KAFKA CONNECT",
+          "clean": "KAFKA CONNECT",
+          "key": "kafkaconnect",
+          "name": "KAFKA CONNECT"
+        },
+        {
+          "raw": "APACHE NIFI",
+          "clean": "APACHE NIFI",
+          "key": "apachenifi",
+          "name": "APACHE NIFI"
+        },
+        {
+          "raw": "postman",
+          "clean": "postman",
+          "key": "postman",
+          "name": "postman"
+        },
+        {
+          "raw": "TABLEAU",
+          "clean": "TABLEAU",
+          "key": "tableau",
+          "name": "TABLEAU"
+        }
+      ],
+      "achievement": "기능 개선으로 사용자 만족도 40% 향상<br>업무 처리 속도 20% 단축",
+      "start_date": {
+        "raw": "20250415",
+        "value": "2025-04-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250430",
+        "value": "2025-04-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V474:38",
+      "file_id": "V474",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "clean": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "key": "건강보험심사평가원2024년실적정산다이터전환구축",
+        "name": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "year": 2024,
+        "name_without_year": "건강보험심사평가원 실적 정산 다이터 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "건강보험심사평가원실적정산다이터전환구축",
+        "key_without_suffix": "건강보험심사평가원2024년실적정산다이터전환구축",
+        "program_name_key": "건강보험심사평가원실적정산다이터"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "건보심평원",
+          "clean": "건보심평원",
+          "key": "건보심평원",
+          "name": "건보심평원",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데이터 엔지니어",
+          "clean": "데이터 엔지니어",
+          "key": "데이터엔지니어",
+          "role_core": "데이터 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        },
+        {
+          "raw": "ORT (ONNX Runtime)",
+          "clean": "ORT (ONNX Runtime)",
+          "key": "ortonnxruntime",
+          "name": "ORT (ONNX Runtime)"
+        },
+        {
+          "raw": "Pyhon",
+          "clean": "Pyhon",
+          "key": "pyhon",
+          "name": "Pyhon"
+        }
+      ],
+      "achievement": "정산 데이터 전환으로 정확도 98% 달성<br>프로세스 자동화로 인력 소요 감소",
+      "start_date": {
+        "raw": "20250312",
+        "value": "2025-03-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250819",
+        "value": "2025-08-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V474:19",
+      "sentence": "소프트웨어 품질 보증 관련 기술 및 방법론 숙련"
+    },
+    {
+      "row_id": "V474:20",
+      "sentence": "AI 및 데이터 개발에 대한 실무 경험 보유"
+    },
+    {
+      "row_id": "V474:21",
+      "sentence": "문제 해결 및 데이터 분석 능력 강화"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V474:26",
+      "category": null,
+      "skill": {
+        "raw": "개발방법론 선정, 테일러링 및 가이드",
+        "clean": "개발방법론 선정, 테일러링 및 가이드",
+        "key": "개발방법론선정테일러링및가이드"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V474:27",
+      "category": null,
+      "skill": {
+        "raw": "Dbms 성능이슈 해결",
+        "clean": "Dbms 성능이슈 해결",
+        "key": "dbms성능이슈해결"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V474:28",
+      "category": null,
+      "skill": {
+        "raw": "python",
+        "clean": "python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V474:29",
+      "category": null,
+      "skill": {
+        "raw": "결함 관리",
+        "clean": "결함 관리",
+        "key": "결함관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V474:30",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+        "clean": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+        "key": "프로젝트관리프로세스테일러링계획수립및가이드"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V474:31",
+      "category": null,
+      "skill": {
+        "raw": "Application / WAS 장애 원인 분석 및 이슈 해결",
+        "clean": "Application / WAS 장애 원인 분석 및 이슈 해결",
+        "key": "applicationwas장애원인분석및이슈해결"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V474:32",
+      "category": null,
+      "skill": {
+        "raw": "SELENIUM",
+        "clean": "SELENIUM",
+        "key": "selenium"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V474:59",
+      "title": "우수 프로젝트 팀원",
+      "award_date": {
+        "raw": "2026-03-28",
+        "value": "2026-03-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "공공사업2팀",
+      "reason": "프로젝트 성공적 수행에 기여한 공로",
+      "errors": []
+    },
+    {
+      "row_id": "V474:60",
+      "title": "데이터 처리 우수상",
+      "award_date": {
+        "raw": "2026-07-14",
+        "value": "2026-07-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "건강보험심사평가원",
+      "reason": "정확한 데이터 정산을 통한 업무 효율화",
+      "errors": []
+    },
+    {
+      "row_id": "V474:61",
+      "title": "품질 향상 공로상",
+      "award_date": {
+        "raw": "2026-08-16",
+        "value": "2026-08-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK브로드밴드",
+      "reason": "품질 개선 시책을 통한 업무 개선 성과",
+      "errors": []
+    },
+    {
+      "row_id": "V474:62",
+      "title": "프로젝트 성과상",
+      "award_date": {
+        "raw": "2026-06-13",
+        "value": "2026-06-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Gen.AI서비스2팀",
+      "reason": "AI 서비스 기획 프로젝트에 대한 기여를 인정받음",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V474:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V474:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+      "clean": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+      "key": "sk브로드밴드서비스품질데이터허브구축기반기회개선",
+      "attrs": {
+        "name": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "year": null,
+        "name_without_year": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축",
+          "개선"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드서비스품질데이터허브구축기반기회개선",
+        "key_without_suffix": "sk브로드밴드서비스품질데이터허브구축기반기회개선",
+        "program_name_key": "sk브로드밴드서비스품질데이터허브기반기회"
+      },
+      "context": {
+        "project": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-04-15",
+        "end": "2025-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V474:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK브로드밴드 본사",
+      "clean": "SK브로드밴드 본사",
+      "key": "sk브로드밴드본사",
+      "attrs": {
+        "name": "SK브로드밴드 본사",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-04-15",
+        "end": "2025-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:37:role:0",
+      "type": "ROLE",
+      "row_id": "V474:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "QA/테스트 엔지니어",
+      "clean": "QA/테스트 엔지니어",
+      "key": "qa테스트엔지니어",
+      "attrs": {
+        "role_core": "QA/테스트 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-04-15",
+        "end": "2025-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V474:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "pip",
+      "clean": "pip",
+      "key": "pip",
+      "attrs": {
+        "name": "pip"
+      },
+      "context": {
+        "project": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-04-15",
+        "end": "2025-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V474:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "KAFKA CONNECT",
+      "clean": "KAFKA CONNECT",
+      "key": "kafkaconnect",
+      "attrs": {
+        "name": "KAFKA CONNECT"
+      },
+      "context": {
+        "project": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-04-15",
+        "end": "2025-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V474:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "APACHE NIFI",
+      "clean": "APACHE NIFI",
+      "key": "apachenifi",
+      "attrs": {
+        "name": "APACHE NIFI"
+      },
+      "context": {
+        "project": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-04-15",
+        "end": "2025-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:37:skills:3",
+      "type": "SKILL",
+      "row_id": "V474:37",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "postman",
+      "clean": "postman",
+      "key": "postman",
+      "attrs": {
+        "name": "postman"
+      },
+      "context": {
+        "project": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-04-15",
+        "end": "2025-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:37:skills:4",
+      "type": "SKILL",
+      "row_id": "V474:37",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "TABLEAU",
+      "clean": "TABLEAU",
+      "key": "tableau",
+      "attrs": {
+        "name": "TABLEAU"
+      },
+      "context": {
+        "project": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-04-15",
+        "end": "2025-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V474:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "SK브로드밴드 서비스 품질 데이터 허브 구축 기반 기회 개선",
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-04-15",
+        "end": "2025-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V474:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+      "clean": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+      "key": "건강보험심사평가원2024년실적정산다이터전환구축",
+      "attrs": {
+        "name": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "year": 2024,
+        "name_without_year": "건강보험심사평가원 실적 정산 다이터 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "건강보험심사평가원실적정산다이터전환구축",
+        "key_without_suffix": "건강보험심사평가원2024년실적정산다이터전환구축",
+        "program_name_key": "건강보험심사평가원실적정산다이터"
+      },
+      "context": {
+        "project": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-12",
+        "end": "2025-08-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V474:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "건보심평원",
+      "clean": "건보심평원",
+      "key": "건보심평원",
+      "attrs": {
+        "name": "건보심평원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-12",
+        "end": "2025-08-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:38:role:0",
+      "type": "ROLE",
+      "row_id": "V474:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데이터 엔지니어",
+      "clean": "데이터 엔지니어",
+      "key": "데이터엔지니어",
+      "attrs": {
+        "role_core": "데이터 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-12",
+        "end": "2025-08-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V474:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-12",
+        "end": "2025-08-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V474:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "ORT (ONNX Runtime)",
+      "clean": "ORT (ONNX Runtime)",
+      "key": "ortonnxruntime",
+      "attrs": {
+        "name": "ORT (ONNX Runtime)"
+      },
+      "context": {
+        "project": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-12",
+        "end": "2025-08-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V474:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Pyhon",
+      "clean": "Pyhon",
+      "key": "pyhon",
+      "attrs": {
+        "name": "Pyhon"
+      },
+      "context": {
+        "project": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-12",
+        "end": "2025-08-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V474:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "건강보험심사평가원 2024년 실적 정산 다이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-12",
+        "end": "2025-08-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V474:43:team:0",
+      "type": "TEAM",
+      "row_id": "V474:43",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공사업2",
+      "clean": "공공사업2",
+      "key": "공공사업2",
+      "attrs": {},
+      "context": {
+        "start": "2025-06-11",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V474:44:team:0",
+      "type": "TEAM",
+      "row_id": "V474:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Gen.ai서비스2팀",
+      "clean": "Gen.ai서비스2팀",
+      "key": "gen.ai서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-03-12",
+        "end": "2025-06-10",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V474:13:job:0",
+      "type": "JOB",
+      "row_id": "V474:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Quality Management",
+      "clean": "Quality Management",
+      "key": "qualitymanagement",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V474:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V474:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V474:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V474:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Software Qality Assurance",
+      "clean": "Software Qality Assurance",
+      "key": "softwareqalityassurance",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V474:14:job:0",
+      "type": "JOB",
+      "row_id": "V474:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "AI",
+      "clean": "AI",
+      "key": "ai",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V474:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V474:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V474:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V474:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "AI/Data Development",
+      "clean": "AI/Data Development",
+      "key": "aidatadevelopment",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V474:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V474:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "개발방법론 선정, 테일러링 및 가이드",
+      "clean": "개발방법론 선정, 테일러링 및 가이드",
+      "key": "개발방법론선정테일러링및가이드",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V474:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V474:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Dbms 성능이슈 해결",
+      "clean": "Dbms 성능이슈 해결",
+      "key": "dbms성능이슈해결",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V474:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V474:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "python",
+      "clean": "python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V474:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V474:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "결함 관리",
+      "clean": "결함 관리",
+      "key": "결함관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V474:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V474:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+      "clean": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+      "key": "프로젝트관리프로세스테일러링계획수립및가이드",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V474:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V474:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Application / WAS 장애 원인 분석 및 이슈 해결",
+      "clean": "Application / WAS 장애 원인 분석 및 이슈 해결",
+      "key": "applicationwas장애원인분석및이슈해결",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V474:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V474:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "SELENIUM",
+      "clean": "SELENIUM",
+      "key": "selenium",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

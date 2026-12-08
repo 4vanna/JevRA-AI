@@ -1,0 +1,869 @@
+{
+  "file_id": "V171",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V171:8",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.9년",
+        "근속연수": "0.9년"
+      }
+    },
+    {
+      "id": "V171:13",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "아키텍트",
+        "직무등급": "Associate",
+        "스킬셋": "SW Architect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 11개월",
+        "스킬셋 부여일": "2026-10-03",
+        "설명": "• 효율적인 시스템 아키텍처 구현을 통해 클라우드 기반 서비스를 최적화할 수 있는 능력을 보유하고 있습니다.<br>• 복잡한 요구사항을 분석하고 최적의 솔루션을 제시할 수 있습니다."
+      }
+    },
+    {
+      "id": "V171:25",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "DOCKER",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V171:26",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V171:27",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "kafka",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V171:28",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "관리체계(Governance) 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V171:33",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "고객사": "크레버",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "운영SA",
+        "시작일": "20251227",
+        "종료일": "20251227",
+        "보유기술": "Docker 8 / Pytest / PIP , Transport layer security",
+        "고객커버범위": "-",
+        "주요성과": "데이터 분석 처리 시간 40% 단축<br>정확도 향상으로 인한 의사결정 지원"
+      }
+    },
+    {
+      "id": "V171:38",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 38,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Cloud engineering3팀",
+        "발령 기간": "1년 8개월",
+        "시작일": "2025-11-11",
+        "종료일": "2027-07-27",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 크레버스 2025년 학습 성과 데이터 분석 운영 — 시스템 관리자<br>- 데이터 품질 관리 — PL<br>- 시스템 최적화 — 주요 분석 기획"
+      }
+    },
+    {
+      "id": "V171:43",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 43,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2026-03-01"
+      }
+    },
+    {
+      "id": "V171:44",
+      "member_id": null,
+      "file_id": "V171",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CCSP",
+        "발급기관": "ISC2",
+        "구분": "국제인증",
+        "취득일": "2025-04-14"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V171:8",
+    "total_years": 0.9,
+    "tenure_years": 0.9
+  },
+  "profile_job": [
+    {
+      "row_id": "V171:13",
+      "job": {
+        "raw": "아키텍트",
+        "clean": "아키텍트",
+        "key": "아키텍트"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "SW Architect",
+        "clean": "SW Architect",
+        "key": "swarchitect"
+      },
+      "level": 1,
+      "career": "0년 11개월",
+      "career_months": 11,
+      "granted_date": {
+        "raw": "2026-10-03",
+        "value": "2026-10-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V171:38",
+      "team": {
+        "raw": "Cloud engineering3팀",
+        "clean": "Cloud engineering3팀",
+        "key": "cloudengineering3팀"
+      },
+      "assignment_item": [
+        "시스템 관리자",
+        "PL",
+        "주요 분석 기획"
+      ],
+      "start_date": {
+        "raw": "2025-11-11",
+        "value": "2025-11-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-07-27",
+        "value": "2027-07-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V171:33",
+      "file_id": "V171",
+      "line": 33,
+      "period_group": null,
+      "project": {
+        "raw": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "clean": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "key": "크레버스2025년학습성과데이터분석운용",
+        "name": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "year": 2025,
+        "name_without_year": "크레버스 학습 성과 데이터 분석 운용",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "크레버스학습성과데이터분석운용",
+        "key_without_suffix": "크레버스2025년학습성과데이터분석운용",
+        "program_name_key": "크레버스학습성과데이터분석운용"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "크레버",
+          "clean": "크레버",
+          "key": "크레버",
+          "name": "크레버",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "운영SA",
+          "clean": "운영SA",
+          "key": "운영sa",
+          "role_core": "SA",
+          "detail": "운영",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Docker 8",
+          "clean": "Docker 8",
+          "key": "docker",
+          "name": "Docker"
+        },
+        {
+          "raw": "Pytest",
+          "clean": "Pytest",
+          "key": "pytest",
+          "name": "Pytest"
+        },
+        {
+          "raw": "PIP",
+          "clean": "PIP",
+          "key": "pip",
+          "name": "PIP"
+        },
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        }
+      ],
+      "achievement": "데이터 분석 처리 시간 40% 단축<br>정확도 향상으로 인한 의사결정 지원",
+      "start_date": {
+        "raw": "20251227",
+        "value": "2025-12-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251227",
+        "value": "2025-12-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V171:18",
+      "sentence": "복잡한 시스템 아키텍처 설계 및 관리 역량"
+    },
+    {
+      "row_id": "V171:19",
+      "sentence": "효율적인 데이터 처리 및 분석 능력"
+    },
+    {
+      "row_id": "V171:20",
+      "sentence": "프로젝트 관리 및 팀 협업 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V171:25",
+      "category": null,
+      "skill": {
+        "raw": "DOCKER",
+        "clean": "DOCKER",
+        "key": "docker"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V171:26",
+      "category": null,
+      "skill": {
+        "raw": "java",
+        "clean": "java",
+        "key": "java"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V171:27",
+      "category": null,
+      "skill": {
+        "raw": "kafka",
+        "clean": "kafka",
+        "key": "kafka"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V171:28",
+      "category": null,
+      "skill": {
+        "raw": "관리체계(Governance) 수립",
+        "clean": "관리체계(Governance) 수립",
+        "key": "관리체계governance수립"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V171:43",
+      "name": {
+        "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "key": "azuresolutionsarchitectexpert"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-03-01",
+        "value": "2026-03-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V171:44",
+      "name": {
+        "raw": "CCSP",
+        "clean": "CCSP",
+        "key": "ccsp"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "ISC2",
+        "clean": "ISC2",
+        "key": "isc2",
+        "name": "ISC2",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-04-14",
+        "value": "2025-04-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V171:54",
+      "title": "우수 프로젝트 팀원 포상",
+      "award_date": {
+        "raw": "2026-05-11",
+        "value": "2026-05-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "팀장",
+      "reason": "프로젝트 성과에 기여한 점이 높이 평가됨",
+      "errors": []
+    },
+    {
+      "row_id": "V171:55",
+      "title": "최고 성과 포상",
+      "award_date": {
+        "raw": "2026-07-08",
+        "value": "2026-07-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "전사적 목표 달성에 기여함",
+      "errors": []
+    },
+    {
+      "row_id": "V171:56",
+      "title": "혁신 기여 포상",
+      "award_date": {
+        "raw": "2026-08-31",
+        "value": "2026-08-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "기술 개발 부서",
+      "reason": "기술 혁신을 통한 생산성 향상에 기여함",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V171:33:project:0",
+      "type": "PROJECT",
+      "row_id": "V171:33",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "크레버스 2025년 학습 성과 데이터 분석 운용",
+      "clean": "크레버스 2025년 학습 성과 데이터 분석 운용",
+      "key": "크레버스2025년학습성과데이터분석운용",
+      "attrs": {
+        "name": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "year": 2025,
+        "name_without_year": "크레버스 학습 성과 데이터 분석 운용",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "크레버스학습성과데이터분석운용",
+        "key_without_suffix": "크레버스2025년학습성과데이터분석운용",
+        "program_name_key": "크레버스학습성과데이터분석운용"
+      },
+      "context": {
+        "project": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-27",
+        "end": "2025-12-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V171:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V171:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "크레버",
+      "clean": "크레버",
+      "key": "크레버",
+      "attrs": {
+        "name": "크레버",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-27",
+        "end": "2025-12-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V171:33:role:0",
+      "type": "ROLE",
+      "row_id": "V171:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영SA",
+      "clean": "운영SA",
+      "key": "운영sa",
+      "attrs": {
+        "role_core": "SA",
+        "detail": "운영",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-27",
+        "end": "2025-12-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V171:33:skills:0",
+      "type": "SKILL",
+      "row_id": "V171:33",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Docker 8",
+      "clean": "Docker 8",
+      "key": "docker",
+      "attrs": {
+        "name": "Docker"
+      },
+      "context": {
+        "project": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-27",
+        "end": "2025-12-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V171:33:skills:1",
+      "type": "SKILL",
+      "row_id": "V171:33",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Pytest",
+      "clean": "Pytest",
+      "key": "pytest",
+      "attrs": {
+        "name": "Pytest"
+      },
+      "context": {
+        "project": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-27",
+        "end": "2025-12-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V171:33:skills:2",
+      "type": "SKILL",
+      "row_id": "V171:33",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "PIP",
+      "clean": "PIP",
+      "key": "pip",
+      "attrs": {
+        "name": "PIP"
+      },
+      "context": {
+        "project": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-27",
+        "end": "2025-12-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V171:33:skills:3",
+      "type": "SKILL",
+      "row_id": "V171:33",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-27",
+        "end": "2025-12-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V171:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V171:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "크레버스 2025년 학습 성과 데이터 분석 운용",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-27",
+        "end": "2025-12-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V171:38:team:0",
+      "type": "TEAM",
+      "row_id": "V171:38",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Cloud engineering3팀",
+      "clean": "Cloud engineering3팀",
+      "key": "cloudengineering3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-11-11",
+        "end": "2027-07-27",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V171:13:job:0",
+      "type": "JOB",
+      "row_id": "V171:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "아키텍트",
+      "clean": "아키텍트",
+      "key": "아키텍트",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V171:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V171:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V171:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V171:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "SW Architect",
+      "clean": "SW Architect",
+      "key": "swarchitect",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V171:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V171:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "DOCKER",
+      "clean": "DOCKER",
+      "key": "docker",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V171:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V171:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "java",
+      "clean": "java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V171:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V171:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "kafka",
+      "clean": "kafka",
+      "key": "kafka",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V171:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V171:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "관리체계(Governance) 수립",
+      "clean": "관리체계(Governance) 수립",
+      "key": "관리체계governance수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V171:43:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V171:43",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "key": "azuresolutionsarchitectexpert",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-03-01",
+        "name": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "issuer": "Microsoft"
+      }
+    },
+    {
+      "mention_id": "V171:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V171:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "CCSP",
+      "clean": "CCSP",
+      "key": "ccsp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2025-04-14",
+        "name": "CCSP",
+        "issuer": "ISC2"
+      }
+    }
+  ]
+}

@@ -185,8 +185,10 @@ def resolve(m: dict) -> dict:
         if not exact and len(hit) == 1:
             return _done(hit, "조직 단위 뺀 이름+사용 연도 일치")
 
-    elif kind == "MEMBER_SKILL":     # 같은 이름이 두 분류에 → 같은 행 분류로
+    elif kind == "MEMBER_SKILL":     # 같은 이름이 두 분류에 → 같은 행 분류로, 분류가 없으면(템플릿·폼) 대표 ID 하나
         cat = make_key(ctx.get("category") or "")
+        if len(exact) > 1 and not cat:
+            return _done({min(exact)}, "키 일치 (분류 없음 → 같은 이름 대표 ID)")
         hit = exact if len(exact) == 1 else {s for s in exact if make_key(record(kind, s)["category"]) == cat}
         if len(hit) == 1:
             return _done(hit, "키 일치" if len(exact) == 1 else "키+분류 일치")

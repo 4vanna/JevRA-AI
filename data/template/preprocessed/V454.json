@@ -1,0 +1,964 @@
+{
+  "file_id": "V454",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V454:8",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.9년",
+        "근속연수": "0.9년"
+      }
+    },
+    {
+      "id": "V454:13",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infrastructure Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "Security Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 11개월",
+        "스킬셋 부여일": "2026-01-03",
+        "설명": "• 클라우드 및 인프라 엔지니어링 분야에서 보안 엔지니어링 스킬을 통해 프로젝트를 성공적으로 수행함.<br>• 보안 관련 업무에서의 지속적인 경험과 기술 향상을 통해 레벨을 유지."
+      }
+    },
+    {
+      "id": "V454:25",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Vpn",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V454:26",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "취약점 진단",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V454:27",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JavaScript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V454:32",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 32,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "선광 2025년 컨테이너 터미널 업무 운영",
+        "고객사": "㈜선광 정보전략팀",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "Security Engineer",
+        "시작일": "20251125",
+        "종료일": "20251130",
+        "보유기술": "React<br>js (JavaScript)<br>prometheus/오라클db",
+        "고객커버범위": "-",
+        "주요성과": "운영 비용 15% 절감<br>보안 사고 0건"
+      }
+    },
+    {
+      "id": "V454:37",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 37,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "AXSolution서비스2팀",
+        "발령 기간": "2년 3개월",
+        "시작일": "2025-11-25",
+        "종료일": "2028-02-24",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 선광 2025년 컨테이너 터미널 업무 운영 — 보안 엔지니어<br>- 시스템 모니터링 — 분석 담당<br>- 위험 평가 — 사업 관리"
+      }
+    },
+    {
+      "id": "V454:42",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 42,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Sun Certifed System Administrator (SCSA)",
+        "발급기관": "Sun Microsystems",
+        "구분": "Vendor인증",
+        "취득일": "2025-03-01"
+      }
+    },
+    {
+      "id": "V454:43",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 43,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Databricks Certified Data Engineer Associate",
+        "발급기관": "Databricks",
+        "구분": "Vendor인증",
+        "취득일": "2023-01-27"
+      }
+    },
+    {
+      "id": "V454:44",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "산안기",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2026-06-22"
+      }
+    },
+    {
+      "id": "V454:45",
+      "member_id": null,
+      "file_id": "V454",
+      "line": 45,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "VCP-DC",
+        "발급기관": "VMware",
+        "구분": "Vendor인증",
+        "취득일": "2025-04-19"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V454:8",
+    "total_years": 0.9,
+    "tenure_years": 0.9
+  },
+  "profile_job": [
+    {
+      "row_id": "V454:13",
+      "job": {
+        "raw": "Cloud/Infrastructure Engineering",
+        "clean": "Cloud/Infrastructure Engineering",
+        "key": "cloudinfrastructureengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Security Engineering",
+        "clean": "Security Engineering",
+        "key": "securityengineering"
+      },
+      "level": 1,
+      "career": "0년 11개월",
+      "career_months": 11,
+      "granted_date": {
+        "raw": "2026-01-03",
+        "value": "2026-01-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V454:37",
+      "team": {
+        "raw": "AXSolution서비스2팀",
+        "clean": "AXSolution서비스2팀",
+        "key": "axsolution서비스2팀"
+      },
+      "assignment_item": [
+        "보안 엔지니어",
+        "분석 담당",
+        "사업 관리"
+      ],
+      "start_date": {
+        "raw": "2025-11-25",
+        "value": "2025-11-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2028-02-24",
+        "value": "2028-02-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V454:32",
+      "file_id": "V454",
+      "line": 32,
+      "period_group": null,
+      "project": {
+        "raw": "선광 2025년 컨테이너 터미널 업무 운영",
+        "clean": "선광 2025년 컨테이너 터미널 업무 운영",
+        "key": "선광2025년컨테이너터미널업무운영",
+        "name": "선광 2025년 컨테이너 터미널 업무 운영",
+        "year": 2025,
+        "name_without_year": "선광 컨테이너 터미널 업무 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "선광컨테이너터미널업무운영",
+        "key_without_suffix": "선광2025년컨테이너터미널업무운영",
+        "program_name_key": "선광컨테이너터미널업무"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "㈜선광 정보전략팀",
+          "clean": "(주)선광 정보전략팀",
+          "key": "선광정보전략팀",
+          "name": "선광 정보전략팀",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Security Engineer",
+          "clean": "Security Engineer",
+          "key": "securityengineer",
+          "role_core": "보안 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "React",
+          "clean": "React",
+          "key": "react",
+          "name": "React"
+        },
+        {
+          "raw": "js (JavaScript)",
+          "clean": "js (JavaScript)",
+          "key": "jsjavascript",
+          "name": "js (JavaScript)"
+        },
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        },
+        {
+          "raw": "오라클db",
+          "clean": "오라클db",
+          "key": "오라클db",
+          "name": "오라클db"
+        }
+      ],
+      "achievement": "운영 비용 15% 절감<br>보안 사고 0건",
+      "start_date": {
+        "raw": "20251125",
+        "value": "2025-11-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251130",
+        "value": "2025-11-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V454:18",
+      "sentence": "보안 시스템을 설계하고 구현하여 운영 환경의 안전성을 높였다."
+    },
+    {
+      "row_id": "V454:19",
+      "sentence": "위협 분석을 통해 잠재적 위험 요소를 사전에 식별하여 대응 방안을 마련했다."
+    },
+    {
+      "row_id": "V454:20",
+      "sentence": "효율적인 모니터링 체계를 통해 운영 중 발생할 수 있는 위협을 최소화했다."
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V454:25",
+      "category": null,
+      "skill": {
+        "raw": "Vpn",
+        "clean": "Vpn",
+        "key": "vpn"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V454:26",
+      "category": null,
+      "skill": {
+        "raw": "취약점 진단",
+        "clean": "취약점 진단",
+        "key": "취약점진단"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V454:27",
+      "category": null,
+      "skill": {
+        "raw": "JavaScript",
+        "clean": "JavaScript",
+        "key": "javascript"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V454:42",
+      "name": {
+        "raw": "Sun Certifed System Administrator (SCSA)",
+        "clean": "Sun Certifed System Administrator (SCSA)",
+        "key": "suncertifedsystemadministratorscsa"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Sun Microsystems",
+        "clean": "Sun Microsystems",
+        "key": "sunmicrosystems",
+        "name": "Sun Microsystems",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-03-01",
+        "value": "2025-03-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V454:43",
+      "name": {
+        "raw": "Databricks Certified Data Engineer Associate",
+        "clean": "Databricks Certified Data Engineer Associate",
+        "key": "databrickscertifieddataengineerassociate"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Databricks",
+        "clean": "Databricks",
+        "key": "databricks",
+        "name": "Databricks",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-01-27",
+        "value": "2023-01-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V454:44",
+      "name": {
+        "raw": "산안기",
+        "clean": "산안기",
+        "key": "산안기"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-06-22",
+        "value": "2026-06-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V454:45",
+      "name": {
+        "raw": "VCP-DC",
+        "clean": "VCP-DC",
+        "key": "vcpdc"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "VMware",
+        "clean": "VMware",
+        "key": "vmware",
+        "name": "VMware",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-04-19",
+        "value": "2025-04-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V454:55",
+      "title": "우수 보안 프로젝트 상",
+      "award_date": {
+        "raw": "2026-05-07",
+        "value": "2026-05-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "보안팀",
+      "reason": "최고의 보안 성과를 달성하여 조직의 안전성을 높임.",
+      "errors": []
+    },
+    {
+      "row_id": "V454:56",
+      "title": "창의적 문제 해결 상",
+      "award_date": {
+        "raw": "2026-02-01",
+        "value": "2026-02-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "복잡한 보안 문제를 효과적으로 해결한 공로로 수상함.",
+      "errors": []
+    },
+    {
+      "row_id": "V454:57",
+      "title": "팀워크 우수 상",
+      "award_date": {
+        "raw": "2026-04-24",
+        "value": "2026-04-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "AX Solution서비스2팀",
+      "reason": "프로젝트의 성공적인 수행을 위해 팀원들과의 협업을 통해 기여함.",
+      "errors": []
+    },
+    {
+      "row_id": "V454:58",
+      "title": "모범 직원 상",
+      "award_date": {
+        "raw": "2026-03-27",
+        "value": "2026-03-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사부",
+      "reason": "상황에 맞는 뛰어난 의사결정과 실행력으로 팀에 기여함.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V454:32:project:0",
+      "type": "PROJECT",
+      "row_id": "V454:32",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "선광 2025년 컨테이너 터미널 업무 운영",
+      "clean": "선광 2025년 컨테이너 터미널 업무 운영",
+      "key": "선광2025년컨테이너터미널업무운영",
+      "attrs": {
+        "name": "선광 2025년 컨테이너 터미널 업무 운영",
+        "year": 2025,
+        "name_without_year": "선광 컨테이너 터미널 업무 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "선광컨테이너터미널업무운영",
+        "key_without_suffix": "선광2025년컨테이너터미널업무운영",
+        "program_name_key": "선광컨테이너터미널업무"
+      },
+      "context": {
+        "project": "선광 2025년 컨테이너 터미널 업무 운영",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V454:32:client:0",
+      "type": "CLIENT",
+      "row_id": "V454:32",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜선광 정보전략팀",
+      "clean": "(주)선광 정보전략팀",
+      "key": "선광정보전략팀",
+      "attrs": {
+        "name": "선광 정보전략팀",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "선광 2025년 컨테이너 터미널 업무 운영",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V454:32:role:0",
+      "type": "ROLE",
+      "row_id": "V454:32",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Security Engineer",
+      "clean": "Security Engineer",
+      "key": "securityengineer",
+      "attrs": {
+        "role_core": "보안 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "선광 2025년 컨테이너 터미널 업무 운영",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V454:32:skills:0",
+      "type": "SKILL",
+      "row_id": "V454:32",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "React",
+      "clean": "React",
+      "key": "react",
+      "attrs": {
+        "name": "React"
+      },
+      "context": {
+        "project": "선광 2025년 컨테이너 터미널 업무 운영",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V454:32:skills:1",
+      "type": "SKILL",
+      "row_id": "V454:32",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "js (JavaScript)",
+      "clean": "js (JavaScript)",
+      "key": "jsjavascript",
+      "attrs": {
+        "name": "js (JavaScript)"
+      },
+      "context": {
+        "project": "선광 2025년 컨테이너 터미널 업무 운영",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V454:32:skills:2",
+      "type": "SKILL",
+      "row_id": "V454:32",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": "선광 2025년 컨테이너 터미널 업무 운영",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V454:32:skills:3",
+      "type": "SKILL",
+      "row_id": "V454:32",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "오라클db",
+      "clean": "오라클db",
+      "key": "오라클db",
+      "attrs": {
+        "name": "오라클db"
+      },
+      "context": {
+        "project": "선광 2025년 컨테이너 터미널 업무 운영",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V454:32:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V454:32",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "선광 2025년 컨테이너 터미널 업무 운영",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-11-25",
+        "end": "2025-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V454:37:team:0",
+      "type": "TEAM",
+      "row_id": "V454:37",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "AXSolution서비스2팀",
+      "clean": "AXSolution서비스2팀",
+      "key": "axsolution서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-11-25",
+        "end": "2028-02-24",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V454:13:job:0",
+      "type": "JOB",
+      "row_id": "V454:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infrastructure Engineering",
+      "clean": "Cloud/Infrastructure Engineering",
+      "key": "cloudinfrastructureengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Security Engineering"
+      }
+    },
+    {
+      "mention_id": "V454:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V454:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Security Engineering"
+      }
+    },
+    {
+      "mention_id": "V454:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V454:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Security Engineering",
+      "clean": "Security Engineering",
+      "key": "securityengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Security Engineering"
+      }
+    },
+    {
+      "mention_id": "V454:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V454:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Vpn",
+      "clean": "Vpn",
+      "key": "vpn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V454:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V454:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "취약점 진단",
+      "clean": "취약점 진단",
+      "key": "취약점진단",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V454:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V454:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JavaScript",
+      "clean": "JavaScript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V454:42:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V454:42",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Sun Certifed System Administrator (SCSA)",
+      "clean": "Sun Certifed System Administrator (SCSA)",
+      "key": "suncertifedsystemadministratorscsa",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-03-01",
+        "name": "Sun Certifed System Administrator (SCSA)",
+        "issuer": "Sun Microsystems"
+      }
+    },
+    {
+      "mention_id": "V454:43:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V454:43",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Databricks Certified Data Engineer Associate",
+      "clean": "Databricks Certified Data Engineer Associate",
+      "key": "databrickscertifieddataengineerassociate",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2023-01-27",
+        "name": "Databricks Certified Data Engineer Associate",
+        "issuer": "Databricks"
+      }
+    },
+    {
+      "mention_id": "V454:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V454:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "산안기",
+      "clean": "산안기",
+      "key": "산안기",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2026-06-22",
+        "name": "산안기",
+        "issuer": "한국산업인력공단"
+      }
+    },
+    {
+      "mention_id": "V454:45:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V454:45",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "VCP-DC",
+      "clean": "VCP-DC",
+      "key": "vcpdc",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-04-19",
+        "name": "VCP-DC",
+        "issuer": "VMware"
+      }
+    }
+  ]
+}

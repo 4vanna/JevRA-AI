@@ -1,0 +1,465 @@
+{
+  "file_id": "V147",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V147:8",
+      "member_id": null,
+      "file_id": "V147",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.2년",
+        "근속연수": "1.1년"
+      }
+    },
+    {
+      "id": "V147:13",
+      "member_id": null,
+      "file_id": "V147",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Quality Management",
+        "직무등급": "Associate",
+        "스킬셋": "Software Qality Assurance",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 2개월",
+        "스킬셋 부여일": "2026-01-11",
+        "설명": "• 품질 관리를 담당하며 고품질 소프트웨어 출시에 기여함<br>• 테스트 결과를 분석하고 보고하는 능력을 갖춤<br>• 사전 정의된 기준에 따라 품질 검증 가능"
+      }
+    },
+    {
+      "id": "V147:30",
+      "member_id": null,
+      "file_id": "V147",
+      "line": 30,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "고객사": "태은로직스",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20250917",
+        "종료일": "20251031",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "정확한 데이터 이관 및 테스트 통과<br>업무 프로세스 최적화로 처리시간 단축"
+      }
+    },
+    {
+      "id": "V147:35",
+      "member_id": null,
+      "file_id": "V147",
+      "line": 35,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "디지털플랫폼3 팀",
+        "발령 기간": "1년 2개월",
+        "시작일": "2025-09-11",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 태웅로직스 업무 데이터 마이그레이션 2차 — QA/테스트 엔지니어"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V147:8",
+    "total_years": 1.2,
+    "tenure_years": 1.1
+  },
+  "profile_job": [
+    {
+      "row_id": "V147:13",
+      "job": {
+        "raw": "Quality Management",
+        "clean": "Quality Management",
+        "key": "qualitymanagement"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Software Qality Assurance",
+        "clean": "Software Qality Assurance",
+        "key": "softwareqalityassurance"
+      },
+      "level": 1,
+      "career": "1년 2개월",
+      "career_months": 14,
+      "granted_date": {
+        "raw": "2026-01-11",
+        "value": "2026-01-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V147:35",
+      "team": {
+        "raw": "디지털플랫폼3 팀",
+        "clean": "디지털플랫폼3 팀",
+        "key": "디지털플랫폼3팀"
+      },
+      "assignment_item": [
+        "QA/테스트 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2025-09-11",
+        "value": "2025-09-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V147:30",
+      "file_id": "V147",
+      "line": 30,
+      "period_group": null,
+      "project": {
+        "raw": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "clean": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "key": "태웅로직스업무데이터마이그레이션2차sfdc",
+        "name": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "year": null,
+        "name_without_year": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": "SFDC",
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "태웅로직스업무데이터마이그레이션2차sfdc",
+        "key_without_suffix": "태웅로직스업무데이터마이그레이션2차",
+        "program_name_key": "태웅로직스업무데이터sfdc"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "태은로직스",
+          "clean": "태은로직스",
+          "key": "태은로직스",
+          "name": "태은로직스",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "QA/테스트 엔지니어",
+          "clean": "QA/테스트 엔지니어",
+          "key": "qa테스트엔지니어",
+          "role_core": "QA/테스트 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "정확한 데이터 이관 및 테스트 통과<br>업무 프로세스 최적화로 처리시간 단축",
+      "start_date": {
+        "raw": "20250917",
+        "value": "2025-09-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251031",
+        "value": "2025-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V147:18",
+      "sentence": "소프트웨어 품질 보증에 대한 전문 지식 보유"
+    },
+    {
+      "row_id": "V147:19",
+      "sentence": "효율적인 테스트 케이스 설계 능력"
+    },
+    {
+      "row_id": "V147:20",
+      "sentence": "문서화 및 보고서 작성 기술 우수"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V147:50",
+      "title": "우수 QA 팀원",
+      "award_date": {
+        "raw": "2025-09-12",
+        "value": "2025-09-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Digital 플랫폼 팀",
+      "reason": "지속적인 품질 향상에 기여한 점을 인정받음",
+      "errors": []
+    },
+    {
+      "row_id": "V147:51",
+      "title": "최고의 테스트 엔지니어",
+      "award_date": {
+        "raw": "2026-10-23",
+        "value": "2026-10-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "프로젝트 관리 위원회",
+      "reason": "프로젝트 성공적 수행을 위해 헌신한 공로를 인정받음",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V147:30:project:0",
+      "type": "PROJECT",
+      "row_id": "V147:30",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+      "clean": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+      "key": "태웅로직스업무데이터마이그레이션2차sfdc",
+      "attrs": {
+        "name": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "year": null,
+        "name_without_year": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": "SFDC",
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "태웅로직스업무데이터마이그레이션2차sfdc",
+        "key_without_suffix": "태웅로직스업무데이터마이그레이션2차",
+        "program_name_key": "태웅로직스업무데이터sfdc"
+      },
+      "context": {
+        "project": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "clients": [
+          "태은로직스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-09-17",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V147:30:client:0",
+      "type": "CLIENT",
+      "row_id": "V147:30",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "태은로직스",
+      "clean": "태은로직스",
+      "key": "태은로직스",
+      "attrs": {
+        "name": "태은로직스",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "clients": [
+          "태은로직스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-09-17",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V147:30:role:0",
+      "type": "ROLE",
+      "row_id": "V147:30",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "QA/테스트 엔지니어",
+      "clean": "QA/테스트 엔지니어",
+      "key": "qa테스트엔지니어",
+      "attrs": {
+        "role_core": "QA/테스트 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "clients": [
+          "태은로직스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-09-17",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V147:30:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V147:30",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "태웅로직스 업무 데이터 마이그레이션 2차_SFDC",
+        "clients": [
+          "태은로직스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-09-17",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V147:35:team:0",
+      "type": "TEAM",
+      "row_id": "V147:35",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "디지털플랫폼3 팀",
+      "clean": "디지털플랫폼3 팀",
+      "key": "디지털플랫폼3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-09-11",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V147:13:job:0",
+      "type": "JOB",
+      "row_id": "V147:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Quality Management",
+      "clean": "Quality Management",
+      "key": "qualitymanagement",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V147:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V147:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V147:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V147:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Software Qality Assurance",
+      "clean": "Software Qality Assurance",
+      "key": "softwareqalityassurance",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "Software Qality Assurance"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1982 @@
+{
+  "file_id": "V227",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V227:8",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "3.1년",
+        "근속연수": "2.3년"
+      }
+    },
+    {
+      "id": "V227:13",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "애플리케이션 PM",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "3년 1개월",
+        "스킬셋 부여일": "2025-10-03",
+        "설명": "• 프로젝트 관리 및 품질 관리가 요구되는 환경에서 3년의 경험을 통해 이루어진 업무 성과 기반 평가입니다.<br>• 진행 중인 프로젝트에서의 성공적인 리딩 경험이 주요 요인입니다."
+      }
+    },
+    {
+      "id": "V227:25",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JavaScript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V227:26",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "rag",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V227:27",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "TENSORFLOW",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V227:28",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Html",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V227:29",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "spring",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V227:30",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 소통관리",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V227:31",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Pytorch",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V227:36",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "고객사": "주성엔지니어링대전사업장",
+        "도메인": "제조 대외",
+        "수행역할": "프로젝트 PM",
+        "시작일": "20250328",
+        "종료일": "20251019",
+        "보유기술": "APACHE NIFI/컨설팅, pip<br>pip",
+        "고객커버범위": "-",
+        "주요성과": "데이터 이전 시간 40% 단축<br>오픈 후 고객 장애 제로"
+      }
+    },
+    {
+      "id": "V227:37",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "카페이",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "인프라 PL",
+        "시작일": "20240622",
+        "종료일": "20240625",
+        "보유기술": "Transport layer security/HyperText Markup Language / 오라클db, OAuth 2.0<br>js (JavaScript), Spring Framework 3.x",
+        "고객커버범위": "-",
+        "주요성과": "배치 처리 시간 30% 단축<br>오픈 후 장애 0건"
+      }
+    },
+    {
+      "id": "V227:38",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "경신 생산 이력 Data 마이그레이션 1차",
+        "고객사": "KyungShinCo",
+        "도메인": "제조대외",
+        "수행역할": "AI/ML 엔지니어",
+        "시작일": "20240622",
+        "종료일": "20240630",
+        "보유기술": "nifi<br>BASH",
+        "고객커버범위": "-",
+        "주요성과": "정확도 95% 이상의 데이터 분석 모델 구축<br>워크플로우 자동화로 효율성 20% 향상"
+      }
+    },
+    {
+      "id": "V227:43",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 43,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "ERP컨설팅팀",
+        "발령 기간": "2년 0개월",
+        "시작일": "2024-11-13",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 주성엔지니어링 생산 이력 데이터 마이그레이션 2차 — PL<br>- 데이터 마이그레이션 — 개발 담당<br>- 품질 검증 — 테스트 담당"
+      }
+    },
+    {
+      "id": "V227:44",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "ERP컨설팅팀",
+        "발령 기간": "0년 4개월",
+        "시작일": "2024-07-14",
+        "종료일": "2024-11-12",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- ERP 시스템 개선 — 운영 지원"
+      }
+    },
+    {
+      "id": "V227:45",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공서비스2 팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2024-06-22",
+        "종료일": "2024-07-13",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 카카오페이 가맹점 통합 관리 전환 1차 구축 — 장애 대응 담당<br>- 경신 생산 이력 데이터 마이그레이션 1차 — PL"
+      }
+    },
+    {
+      "id": "V227:50",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보통신 기사",
+        "발급기관": "한국방송통신전파진흥원",
+        "구분": "국가인증",
+        "취득일": "2022-12-20"
+      }
+    },
+    {
+      "id": "V227:51",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "SPLUNK CORE CERTIFIED USER",
+        "발급기관": "Splunk",
+        "구분": "Vendor인증",
+        "취득일": "2025-03-31"
+      }
+    },
+    {
+      "id": "V227:52",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "사내 PM 인증",
+        "발급기관": "사내",
+        "구분": "기타",
+        "취득일": "2025-10-26"
+      }
+    },
+    {
+      "id": "V227:53",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정처기",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2025-11-19"
+      }
+    },
+    {
+      "id": "V227:54",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "google cloud professional data engineer",
+        "발급기관": "Google Cloud",
+        "구분": "Vendor인증",
+        "취득일": "2023-12-31"
+      }
+    },
+    {
+      "id": "V227:55",
+      "member_id": null,
+      "file_id": "V227",
+      "line": 55,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CISSP",
+        "발급기관": "ISC2",
+        "구분": "국제인증",
+        "취득일": "2024-03-22"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V227:8",
+    "total_years": 3.1,
+    "tenure_years": 2.3
+  },
+  "profile_job": [
+    {
+      "row_id": "V227:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "애플리케이션 PM",
+        "clean": "애플리케이션 PM",
+        "key": "애플리케이션pm"
+      },
+      "level": 2,
+      "career": "3년 1개월",
+      "career_months": 37,
+      "granted_date": {
+        "raw": "2025-10-03",
+        "value": "2025-10-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V227:43",
+      "team": {
+        "raw": "ERP컨설팅팀",
+        "clean": "ERP컨설팅팀",
+        "key": "erp컨설팅팀"
+      },
+      "assignment_item": [
+        "PL",
+        "개발 담당",
+        "테스트 담당"
+      ],
+      "start_date": {
+        "raw": "2024-11-13",
+        "value": "2024-11-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V227:44",
+      "team": {
+        "raw": "ERP컨설팅팀",
+        "clean": "ERP컨설팅팀",
+        "key": "erp컨설팅팀"
+      },
+      "assignment_item": [
+        "운영 지원"
+      ],
+      "start_date": {
+        "raw": "2024-07-14",
+        "value": "2024-07-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-11-12",
+        "value": "2024-11-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V227:45",
+      "team": {
+        "raw": "공공서비스2 팀",
+        "clean": "공공서비스2 팀",
+        "key": "공공서비스2팀"
+      },
+      "assignment_item": [
+        "장애 대응 담당",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2024-06-22",
+        "value": "2024-06-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-07-13",
+        "value": "2024-07-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V227:36",
+      "file_id": "V227",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clean": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "key": "25년주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "name": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "year": 2025,
+        "name_without_year": "주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "key_without_suffix": "25년주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "program_name_key": "주성엔지니어링생산이력데이터"
+      },
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "주성엔지니어링대전사업장",
+          "clean": "주성엔지니어링대전사업장",
+          "key": "주성엔지니어링대전사업장",
+          "name": "주성엔지니어링대전사업장",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프로젝트 PM",
+          "clean": "프로젝트 PM",
+          "key": "프로젝트pm",
+          "role_core": "PM",
+          "detail": "프로젝트",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "APACHE NIFI",
+          "clean": "APACHE NIFI",
+          "key": "apachenifi",
+          "name": "APACHE NIFI"
+        },
+        {
+          "raw": "컨설팅",
+          "clean": "컨설팅",
+          "key": "컨설팅",
+          "name": "컨설팅"
+        },
+        {
+          "raw": "pip",
+          "clean": "pip",
+          "key": "pip",
+          "name": "pip"
+        }
+      ],
+      "achievement": "데이터 이전 시간 40% 단축<br>오픈 후 고객 장애 제로",
+      "start_date": {
+        "raw": "20250328",
+        "value": "2025-03-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251019",
+        "value": "2025-10-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V227:37",
+      "file_id": "V227",
+      "line": 37,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "카페이",
+          "clean": "카페이",
+          "key": "카페이",
+          "name": "카페이",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        },
+        {
+          "raw": "HyperText Markup Language",
+          "clean": "HyperText Markup Language",
+          "key": "hypertextmarkuplanguage",
+          "name": "HyperText Markup Language"
+        },
+        {
+          "raw": "오라클db",
+          "clean": "오라클db",
+          "key": "오라클db",
+          "name": "오라클db"
+        },
+        {
+          "raw": "OAuth 2.0",
+          "clean": "OAuth 2.0",
+          "key": "oauth2.0",
+          "name": "OAuth 2.0"
+        },
+        {
+          "raw": "js (JavaScript)",
+          "clean": "js (JavaScript)",
+          "key": "jsjavascript",
+          "name": "js (JavaScript)"
+        },
+        {
+          "raw": "Spring Framework 3.x",
+          "clean": "Spring Framework 3.x",
+          "key": "springframework3.x",
+          "name": "Spring Framework 3.x"
+        }
+      ],
+      "achievement": "배치 처리 시간 30% 단축<br>오픈 후 장애 0건",
+      "start_date": {
+        "raw": "20240622",
+        "value": "2024-06-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240625",
+        "value": "2024-06-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V227:38",
+      "file_id": "V227",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "경신 생산 이력 Data 마이그레이션 1차",
+        "clean": "경신 생산 이력 Data 마이그레이션 1차",
+        "key": "경신생산이력data마이그레이션1차",
+        "name": "경신 생산 이력 Data 마이그레이션 1차",
+        "year": null,
+        "name_without_year": "경신 생산 이력 Data 마이그레이션 1차",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "경신생산이력data마이그레이션1차",
+        "key_without_suffix": "경신생산이력data마이그레이션1차",
+        "program_name_key": "경신생산이력data"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [
+        {
+          "raw": "KyungShinCo",
+          "clean": "KyungShinCo",
+          "key": "kyungshinco",
+          "name": "KyungShinCo",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "AI/ML 엔지니어",
+          "clean": "AI/ML 엔지니어",
+          "key": "aiml엔지니어",
+          "role_core": "AI/ML 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "nifi",
+          "clean": "nifi",
+          "key": "nifi",
+          "name": "nifi"
+        },
+        {
+          "raw": "BASH",
+          "clean": "BASH",
+          "key": "bash",
+          "name": "BASH"
+        }
+      ],
+      "achievement": "정확도 95% 이상의 데이터 분석 모델 구축<br>워크플로우 자동화로 효율성 20% 향상",
+      "start_date": {
+        "raw": "20240622",
+        "value": "2024-06-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240630",
+        "value": "2024-06-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V227:18",
+      "sentence": "복잡한 프로젝트 관리 경험 보유"
+    },
+    {
+      "row_id": "V227:19",
+      "sentence": "팀워크와 의사소통 능력 강함"
+    },
+    {
+      "row_id": "V227:20",
+      "sentence": "기술적 문제 해결에 능숙"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V227:25",
+      "category": null,
+      "skill": {
+        "raw": "JavaScript",
+        "clean": "JavaScript",
+        "key": "javascript"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V227:26",
+      "category": null,
+      "skill": {
+        "raw": "rag",
+        "clean": "rag",
+        "key": "rag"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V227:27",
+      "category": null,
+      "skill": {
+        "raw": "TENSORFLOW",
+        "clean": "TENSORFLOW",
+        "key": "tensorflow"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V227:28",
+      "category": null,
+      "skill": {
+        "raw": "Html",
+        "clean": "Html",
+        "key": "html"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V227:29",
+      "category": null,
+      "skill": {
+        "raw": "spring",
+        "clean": "spring",
+        "key": "spring"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V227:30",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 소통관리",
+        "clean": "프로젝트 소통관리",
+        "key": "프로젝트소통관리"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V227:31",
+      "category": null,
+      "skill": {
+        "raw": "Pytorch",
+        "clean": "Pytorch",
+        "key": "pytorch"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V227:50",
+      "name": {
+        "raw": "정보통신 기사",
+        "clean": "정보통신 기사",
+        "key": "정보통신기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국방송통신전파진흥원",
+        "clean": "한국방송통신전파진흥원",
+        "key": "한국방송통신전파진흥원",
+        "name": "한국방송통신전파진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-12-20",
+        "value": "2022-12-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V227:51",
+      "name": {
+        "raw": "SPLUNK CORE CERTIFIED USER",
+        "clean": "SPLUNK CORE CERTIFIED USER",
+        "key": "splunkcorecertifieduser"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Splunk",
+        "clean": "Splunk",
+        "key": "splunk",
+        "name": "Splunk",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-03-31",
+        "value": "2025-03-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V227:52",
+      "name": {
+        "raw": "사내 PM 인증",
+        "clean": "사내 PM 인증",
+        "key": "사내pm인증"
+      },
+      "cert_type": "기타",
+      "issuer": {
+        "raw": "사내",
+        "clean": "사내",
+        "key": "사내",
+        "name": "사내",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-10-26",
+        "value": "2025-10-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V227:53",
+      "name": {
+        "raw": "정처기",
+        "clean": "정처기",
+        "key": "정처기"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-11-19",
+        "value": "2025-11-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V227:54",
+      "name": {
+        "raw": "google cloud professional data engineer",
+        "clean": "google cloud professional data engineer",
+        "key": "googlecloudprofessionaldataengineer"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Google Cloud",
+        "clean": "Google Cloud",
+        "key": "googlecloud",
+        "name": "Google Cloud",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-12-31",
+        "value": "2023-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V227:55",
+      "name": {
+        "raw": "CISSP",
+        "clean": "CISSP",
+        "key": "cissp"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "ISC2",
+        "clean": "ISC2",
+        "key": "isc2",
+        "name": "ISC2",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-03-22",
+        "value": "2024-03-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V227:60",
+      "title": "기술 자문 회의",
+      "scope": "사내",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2026-07-12",
+        "value": "2026-07-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-08-11",
+        "value": "2026-08-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "제조업체를 위한 최신 ERP 솔루션에 대한 기술 자문 제공",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V227:65",
+      "title": "우수 프로젝트 관리상",
+      "award_date": {
+        "raw": "2026-05-17",
+        "value": "2026-05-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "효율적인 프로젝트 진행과 팀원 관리에 대한 공로",
+      "errors": []
+    },
+    {
+      "row_id": "V227:66",
+      "title": "특별 공로상",
+      "award_date": {
+        "raw": "2026-07-26",
+        "value": "2026-07-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "구축팀",
+      "reason": "프로젝트 성공적 완료에 기여한 점을 인정받음",
+      "errors": []
+    },
+    {
+      "row_id": "V227:67",
+      "title": "모범 팀원상",
+      "award_date": {
+        "raw": "2026-02-14",
+        "value": "2026-02-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "HR 부서",
+      "reason": "팀워크와 리더십 발휘에 대한 공로",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V227:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V227:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+      "clean": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+      "key": "25년주성엔지니어링생산이력데이터마이그레이션2차개발",
+      "attrs": {
+        "name": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "year": 2025,
+        "name_without_year": "주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "key_without_suffix": "25년주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "program_name_key": "주성엔지니어링생산이력데이터"
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-28",
+        "end": "2025-10-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V227:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "주성엔지니어링대전사업장",
+      "clean": "주성엔지니어링대전사업장",
+      "key": "주성엔지니어링대전사업장",
+      "attrs": {
+        "name": "주성엔지니어링대전사업장",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-28",
+        "end": "2025-10-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:36:role:0",
+      "type": "ROLE",
+      "row_id": "V227:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프로젝트 PM",
+      "clean": "프로젝트 PM",
+      "key": "프로젝트pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "프로젝트",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-28",
+        "end": "2025-10-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V227:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "APACHE NIFI",
+      "clean": "APACHE NIFI",
+      "key": "apachenifi",
+      "attrs": {
+        "name": "APACHE NIFI"
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-28",
+        "end": "2025-10-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V227:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "컨설팅",
+      "clean": "컨설팅",
+      "key": "컨설팅",
+      "attrs": {
+        "name": "컨설팅"
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-28",
+        "end": "2025-10-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V227:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "pip",
+      "clean": "pip",
+      "key": "pip",
+      "attrs": {
+        "name": "pip"
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-28",
+        "end": "2025-10-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V227:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-28",
+        "end": "2025-10-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V227:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "카페이",
+      "clean": "카페이",
+      "key": "카페이",
+      "attrs": {
+        "name": "카페이",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:37:role:0",
+      "type": "ROLE",
+      "row_id": "V227:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V227:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V227:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "HyperText Markup Language",
+      "clean": "HyperText Markup Language",
+      "key": "hypertextmarkuplanguage",
+      "attrs": {
+        "name": "HyperText Markup Language"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V227:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "오라클db",
+      "clean": "오라클db",
+      "key": "오라클db",
+      "attrs": {
+        "name": "오라클db"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:37:skills:3",
+      "type": "SKILL",
+      "row_id": "V227:37",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "OAuth 2.0",
+      "clean": "OAuth 2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "OAuth 2.0"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:37:skills:4",
+      "type": "SKILL",
+      "row_id": "V227:37",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "js (JavaScript)",
+      "clean": "js (JavaScript)",
+      "key": "jsjavascript",
+      "attrs": {
+        "name": "js (JavaScript)"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:37:skills:5",
+      "type": "SKILL",
+      "row_id": "V227:37",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "Spring Framework 3.x",
+      "clean": "Spring Framework 3.x",
+      "key": "springframework3.x",
+      "attrs": {
+        "name": "Spring Framework 3.x"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V227:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V227:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "경신 생산 이력 Data 마이그레이션 1차",
+      "clean": "경신 생산 이력 Data 마이그레이션 1차",
+      "key": "경신생산이력data마이그레이션1차",
+      "attrs": {
+        "name": "경신 생산 이력 Data 마이그레이션 1차",
+        "year": null,
+        "name_without_year": "경신 생산 이력 Data 마이그레이션 1차",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "경신생산이력data마이그레이션1차",
+        "key_without_suffix": "경신생산이력data마이그레이션1차",
+        "program_name_key": "경신생산이력data"
+      },
+      "context": {
+        "project": "경신 생산 이력 Data 마이그레이션 1차",
+        "clients": [
+          "KyungShinCo"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V227:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "KyungShinCo",
+      "clean": "KyungShinCo",
+      "key": "kyungshinco",
+      "attrs": {
+        "name": "KyungShinCo",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "경신 생산 이력 Data 마이그레이션 1차",
+        "clients": [
+          "KyungShinCo"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:38:role:0",
+      "type": "ROLE",
+      "row_id": "V227:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "AI/ML 엔지니어",
+      "clean": "AI/ML 엔지니어",
+      "key": "aiml엔지니어",
+      "attrs": {
+        "role_core": "AI/ML 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "경신 생산 이력 Data 마이그레이션 1차",
+        "clients": [
+          "KyungShinCo"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V227:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "nifi",
+      "clean": "nifi",
+      "key": "nifi",
+      "attrs": {
+        "name": "nifi"
+      },
+      "context": {
+        "project": "경신 생산 이력 Data 마이그레이션 1차",
+        "clients": [
+          "KyungShinCo"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V227:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "BASH",
+      "clean": "BASH",
+      "key": "bash",
+      "attrs": {
+        "name": "BASH"
+      },
+      "context": {
+        "project": "경신 생산 이력 Data 마이그레이션 1차",
+        "clients": [
+          "KyungShinCo"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V227:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "경신 생산 이력 Data 마이그레이션 1차",
+        "clients": [
+          "KyungShinCo"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-22",
+        "end": "2024-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V227:43:team:0",
+      "type": "TEAM",
+      "row_id": "V227:43",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "ERP컨설팅팀",
+      "clean": "ERP컨설팅팀",
+      "key": "erp컨설팅팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-11-13",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V227:44:team:0",
+      "type": "TEAM",
+      "row_id": "V227:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "ERP컨설팅팀",
+      "clean": "ERP컨설팅팀",
+      "key": "erp컨설팅팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-07-14",
+        "end": "2024-11-12",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V227:45:team:0",
+      "type": "TEAM",
+      "row_id": "V227:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공서비스2 팀",
+      "clean": "공공서비스2 팀",
+      "key": "공공서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-06-22",
+        "end": "2024-07-13",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V227:13:job:0",
+      "type": "JOB",
+      "row_id": "V227:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V227:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V227:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V227:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V227:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "애플리케이션 PM",
+      "clean": "애플리케이션 PM",
+      "key": "애플리케이션pm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V227:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V227:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JavaScript",
+      "clean": "JavaScript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V227:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V227:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "rag",
+      "clean": "rag",
+      "key": "rag",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V227:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V227:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "TENSORFLOW",
+      "clean": "TENSORFLOW",
+      "key": "tensorflow",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V227:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V227:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Html",
+      "clean": "Html",
+      "key": "html",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V227:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V227:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "spring",
+      "clean": "spring",
+      "key": "spring",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V227:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V227:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 소통관리",
+      "clean": "프로젝트 소통관리",
+      "key": "프로젝트소통관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V227:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V227:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Pytorch",
+      "clean": "Pytorch",
+      "key": "pytorch",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V227:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V227:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보통신 기사",
+      "clean": "정보통신 기사",
+      "key": "정보통신기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2022-12-20",
+        "name": "정보통신 기사",
+        "issuer": "한국방송통신전파진흥원"
+      }
+    },
+    {
+      "mention_id": "V227:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V227:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "SPLUNK CORE CERTIFIED USER",
+      "clean": "SPLUNK CORE CERTIFIED USER",
+      "key": "splunkcorecertifieduser",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-03-31",
+        "name": "SPLUNK CORE CERTIFIED USER",
+        "issuer": "Splunk"
+      }
+    },
+    {
+      "mention_id": "V227:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V227:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "사내 PM 인증",
+      "clean": "사내 PM 인증",
+      "key": "사내pm인증",
+      "attrs": {},
+      "context": {
+        "cert_type": "기타",
+        "acquired": "2025-10-26",
+        "name": "사내 PM 인증",
+        "issuer": "사내"
+      }
+    },
+    {
+      "mention_id": "V227:53:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V227:53",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정처기",
+      "clean": "정처기",
+      "key": "정처기",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-11-19",
+        "name": "정처기",
+        "issuer": "한국산업인력공단"
+      }
+    },
+    {
+      "mention_id": "V227:54:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V227:54",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "google cloud professional data engineer",
+      "clean": "google cloud professional data engineer",
+      "key": "googlecloudprofessionaldataengineer",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2023-12-31",
+        "name": "google cloud professional data engineer",
+        "issuer": "Google Cloud"
+      }
+    },
+    {
+      "mention_id": "V227:55:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V227:55",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "CISSP",
+      "clean": "CISSP",
+      "key": "cissp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2024-03-22",
+        "name": "CISSP",
+        "issuer": "ISC2"
+      }
+    }
+  ]
+}

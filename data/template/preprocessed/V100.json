@@ -1,0 +1,3283 @@
+{
+  "file_id": "V100",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V100:8",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "6.9년",
+        "근속연수": "5.4년"
+      }
+    },
+    {
+      "id": "V100:13",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "애플리케이션PM",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "6년 11개월",
+        "스킬셋 부여일": "2023-03-28",
+        "설명": "• 프로젝트 관리 경험을 기반으로 팀과 협업하여 효과적인 일정 관리를 수행하였고, 프로젝트 목표 달성을 위해 적절한 자원 할당 및 리스크 관리를 진행하였습니다.<br>• 수행한 프로젝트의 규모와 복잡성에 따른 성과"
+      }
+    },
+    {
+      "id": "V100:14",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "PRO",
+        "스킬셋": "Cloud Engineering",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "4년 4개월",
+        "스킬셋 부여일": "2025-11-28",
+        "설명": "• 클라우드 인프라 구축 및 관리에 대한 기술적 이해가 높아, 다양한 클라우드 서비스 제공업체의 솔루션을 활용하여 안정적인 시스템 환경을 구축하였습니다.<br>• 클라우드 기반 시스템 개발에 기여한 경험"
+      }
+    },
+    {
+      "id": "V100:15",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 15,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Quality Management",
+        "직무등급": "PRO",
+        "스킬셋": "Software Quality Assurance",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "3년 5개월",
+        "스킬셋 부여일": "2023-07-17",
+        "설명": "• 제품 품질 및 테스트 과정에서의 기본적인 기준을 이해하고 적용할 수 있는 기초적인 능력이 갖추어져 있습니다.<br>• 관련 프로젝트에서의 적은 경험"
+      }
+    },
+    {
+      "id": "V100:27",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "개발방법론 선정, 테일러링 및 가이드",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V100:28",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V100:29",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "docker",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V100:30",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "HTML",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V100:31",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Well Architected Framework",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V100:32",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V100:33",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V100:34",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 34,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mybatis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V100:35",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 35,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V100:36",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 36,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "AWS",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V100:37",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 37,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V100:38",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 38,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V100:43",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 43,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "고객사": "철도공",
+        "도메인": "공공",
+        "수행역할": "데브옵스 엔지니어",
+        "시작일": "20251102",
+        "종료일": "20260207",
+        "보유기술": "Kafka & css & prometheus<br>SKT 내부 Framework",
+        "고객커버범위": "-",
+        "주요성과": "데이터 처리 시간 25% 개선<br>성공적인 시스템 이관 완료"
+      }
+    },
+    {
+      "id": "V100:44",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 44,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "고객사": "카카오뱅크",
+        "도메인": "1금융",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20240414",
+        "종료일": "20240531",
+        "보유기술": "패스트API, Pythn/docker/ANSI SQL/rabbitmq",
+        "고객커버범위": "-",
+        "주요성과": "결함 발생률 15% 감소<br>정확한 탐지율 확보"
+      }
+    },
+    {
+      "id": "V100:45",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 45,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "고객사": "철도공",
+        "도메인": "공공",
+        "수행역할": "인프라 PL",
+        "시작일": "20240310",
+        "종료일": "20241031",
+        "보유기술": "MyBatis, Lnux",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 20% 단축<br>안정적인 시스템 운영 유지"
+      }
+    },
+    {
+      "id": "V100:46",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 46,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "NaverCo",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "프론트엔드 개발자담당",
+        "시작일": "20230417",
+        "종료일": "20230430",
+        "보유기술": "zabbix / JUPYTERLAB, POSTGRES, 태블로 / DBeaver, Nexcore",
+        "고객커버범위": "-",
+        "주요성과": "검색 응답 속도 30% 향상<br>유저 경험 개선"
+      }
+    },
+    {
+      "id": "V100:47",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 47,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "'23년 디지털 업무 포털 5차 구축",
+        "고객사": "피에스케이정보전략팀",
+        "도메인": "제조 대외",
+        "수행역할": "PM담당",
+        "시작일": "20230310",
+        "종료일": "20231004",
+        "보유기술": "linux, React / html, Oracle PL/SQL 11",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 성공적으로 완료<br>고객 만족도 95% 이상"
+      }
+    },
+    {
+      "id": "V100:48",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 48,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "서울특별시/행정 데이터 연계 고도화",
+        "고객사": "서울특별시",
+        "도메인": "공공기관",
+        "수행역할": "고객사 담당자와 협의하며 업무 범위를 조율하는 DevOps 엔지니어 역할로 참여",
+        "시작일": "0년 10개월",
+        "종료일": "",
+        "보유기술": "Kafka, Pythn, prometheus, ANSI SQL",
+        "고객커버범위": "-",
+        "주요성과": "배포 자동화로 시간 절약<br>운영 관리 효율성 향상"
+      }
+    },
+    {
+      "id": "V100:53",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 53,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공사업2팀",
+        "발령 기간": "0년 6개월",
+        "시작일": "2026-05-01",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 프로젝트 관리 — PM<br>- 품질 보증 — QA 담당"
+      }
+    },
+    {
+      "id": "V100:54",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 54,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Digital플랫폼 2팀",
+        "발령 기간": "1년 2개월",
+        "시작일": "2025-03-12",
+        "종료일": "2026-04-30",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국철도공사 2024년 실적 정산 데이터 전환 2차 구축 — DevOps 엔지니어"
+      }
+    },
+    {
+      "id": "V100:55",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 55,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "증권사업팀",
+        "발령 기간": "1년 1개월",
+        "시작일": "2024-02-14",
+        "종료일": "2025-03-11",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 고객 요구 분석"
+      }
+    },
+    {
+      "id": "V100:56",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 56,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Hi-Tech사업 2팀",
+        "발령 기간": "1년 4개월",
+        "시작일": "2022-10-06",
+        "종료일": "2024-02-13",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 소프트웨어 개발<br>- 프로젝트 기획"
+      }
+    },
+    {
+      "id": "V100:57",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 57,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "플랫폼 GTM그룹",
+        "발령 기간": "1년 5개월",
+        "시작일": "2021-05-14",
+        "종료일": "2022-10-05",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 서울특별시 행정 데이터 연계 고도화 — 운영 지원"
+      }
+    },
+    {
+      "id": "V100:62",
+      "member_id": null,
+      "file_id": "V100",
+      "line": 62,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보통신 산기",
+        "발급기관": "한국방송통신전파진흥원",
+        "구분": "국가인증",
+        "취득일": "2023-06-04"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V100:8",
+    "total_years": 6.9,
+    "tenure_years": 5.4
+  },
+  "profile_job": [
+    {
+      "row_id": "V100:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "애플리케이션PM",
+        "clean": "애플리케이션PM",
+        "key": "애플리케이션pm"
+      },
+      "level": 2,
+      "career": "6년 11개월",
+      "career_months": 83,
+      "granted_date": {
+        "raw": "2023-03-28",
+        "value": "2023-03-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V100:14",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Cloud Engineering",
+        "clean": "Cloud Engineering",
+        "key": "cloudengineering"
+      },
+      "level": 2,
+      "career": "4년 4개월",
+      "career_months": 52,
+      "granted_date": {
+        "raw": "2025-11-28",
+        "value": "2025-11-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V100:15",
+      "job": {
+        "raw": "Quality Management",
+        "clean": "Quality Management",
+        "key": "qualitymanagement"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Software Quality Assurance",
+        "clean": "Software Quality Assurance",
+        "key": "softwarequalityassurance"
+      },
+      "level": 1,
+      "career": "3년 5개월",
+      "career_months": 41,
+      "granted_date": {
+        "raw": "2023-07-17",
+        "value": "2023-07-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V100:53",
+      "team": {
+        "raw": "공공사업2팀",
+        "clean": "공공사업2팀",
+        "key": "공공사업2팀"
+      },
+      "assignment_item": [
+        "PM",
+        "QA 담당"
+      ],
+      "start_date": {
+        "raw": "2026-05-01",
+        "value": "2026-05-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V100:54",
+      "team": {
+        "raw": "Digital플랫폼 2팀",
+        "clean": "Digital플랫폼 2팀",
+        "key": "digital플랫폼2팀"
+      },
+      "assignment_item": [
+        "DevOps 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2025-03-12",
+        "value": "2025-03-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-04-30",
+        "value": "2026-04-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V100:55",
+      "team": {
+        "raw": "증권사업팀",
+        "clean": "증권사업팀",
+        "key": "증권사업팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-02-14",
+        "value": "2024-02-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-03-11",
+        "value": "2025-03-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V100:56",
+      "team": {
+        "raw": "Hi-Tech사업 2팀",
+        "clean": "Hi-Tech사업 2팀",
+        "key": "hitech사업2팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2022-10-06",
+        "value": "2022-10-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-02-13",
+        "value": "2024-02-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V100:57",
+      "team": {
+        "raw": "플랫폼 GTM그룹",
+        "clean": "플랫폼 GTM그룹",
+        "key": "플랫폼gtm그룹"
+      },
+      "assignment_item": [
+        "운영 지원"
+      ],
+      "start_date": {
+        "raw": "2021-05-14",
+        "value": "2021-05-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2022-10-05",
+        "value": "2022-10-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V100:43",
+      "file_id": "V100",
+      "line": 43,
+      "period_group": null,
+      "project": {
+        "raw": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "clean": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "key": "한국철도공사2024년실적settlement데이터전환2차구축",
+        "name": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "year": 2024,
+        "name_without_year": "한국철도공사 실적 Settlement 데이터 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사실적settlement데이터전환2차구축",
+        "key_without_suffix": "한국철도공사2024년실적settlement데이터전환2차구축",
+        "program_name_key": "한국철도공사실적settlement데이터"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "철도공",
+          "clean": "철도공",
+          "key": "철도공",
+          "name": "철도공",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데브옵스 엔지니어",
+          "clean": "데브옵스 엔지니어",
+          "key": "데브옵스엔지니어",
+          "role_core": "DevOps 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Kafka",
+          "clean": "Kafka",
+          "key": "kafka",
+          "name": "Kafka"
+        },
+        {
+          "raw": "css",
+          "clean": "css",
+          "key": "css",
+          "name": "css"
+        },
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        },
+        {
+          "raw": "SKT 내부 Framework",
+          "clean": "SKT 내부 Framework",
+          "key": "skt내부framework",
+          "name": "SKT 내부 Framework"
+        }
+      ],
+      "achievement": "데이터 처리 시간 25% 개선<br>성공적인 시스템 이관 완료",
+      "start_date": {
+        "raw": "20251102",
+        "value": "2025-11-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20260207",
+        "value": "2026-02-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V100:44",
+      "file_id": "V100",
+      "line": 44,
+      "period_group": null,
+      "project": {
+        "raw": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clean": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "key": "24년카카오뱅크이상거래탐지전환1차구축",
+        "name": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "year": 2024,
+        "name_without_year": "카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크이상거래탐지전환1차구축",
+        "key_without_suffix": "24년카카오뱅크이상거래탐지전환1차구축",
+        "program_name_key": "카카오뱅크이상거래탐지"
+      },
+      "domains": [
+        "1금융"
+      ],
+      "clients": [
+        {
+          "raw": "카카오뱅크",
+          "clean": "카카오뱅크",
+          "key": "카카오뱅크",
+          "name": "카카오뱅크",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "QA/테스트 엔지니어",
+          "clean": "QA/테스트 엔지니어",
+          "key": "qa테스트엔지니어",
+          "role_core": "QA/테스트 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "패스트API",
+          "clean": "패스트API",
+          "key": "패스트api",
+          "name": "패스트API"
+        },
+        {
+          "raw": "Pythn",
+          "clean": "Pythn",
+          "key": "pythn",
+          "name": "Pythn"
+        },
+        {
+          "raw": "docker",
+          "clean": "docker",
+          "key": "docker",
+          "name": "docker"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        },
+        {
+          "raw": "rabbitmq",
+          "clean": "rabbitmq",
+          "key": "rabbitmq",
+          "name": "rabbitmq"
+        }
+      ],
+      "achievement": "결함 발생률 15% 감소<br>정확한 탐지율 확보",
+      "start_date": {
+        "raw": "20240414",
+        "value": "2024-04-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240531",
+        "value": "2024-05-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V100:45",
+      "file_id": "V100",
+      "line": 45,
+      "period_group": null,
+      "project": {
+        "raw": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clean": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "key": "한국철도공사2023년실적정산데이터전환구축1팀",
+        "name": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "year": 2023,
+        "name_without_year": "한국철도공사 실적 정산 데이터 전환 구축-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사실적정산데이터전환구축1팀",
+        "key_without_suffix": "한국철도공사2023년실적정산데이터전환구축",
+        "program_name_key": "한국철도공사실적정산데이터1팀"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "철도공",
+          "clean": "철도공",
+          "key": "철도공",
+          "name": "철도공",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "MyBatis",
+          "clean": "MyBatis",
+          "key": "mybatis",
+          "name": "MyBatis"
+        },
+        {
+          "raw": "Lnux",
+          "clean": "Lnux",
+          "key": "lnux",
+          "name": "Lnux"
+        }
+      ],
+      "achievement": "프로젝트 일정 20% 단축<br>안정적인 시스템 운영 유지",
+      "start_date": {
+        "raw": "20240310",
+        "value": "2024-03-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241031",
+        "value": "2024-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V100:46",
+      "file_id": "V100",
+      "line": 46,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "NaverCo",
+          "clean": "NaverCo",
+          "key": "naverco",
+          "name": "NaverCo",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프론트엔드 개발자담당",
+          "clean": "프론트엔드 개발자담당",
+          "key": "프론트엔드개발자담당",
+          "role_core": "프론트엔드 개발자",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "zabbix",
+          "clean": "zabbix",
+          "key": "zabbix",
+          "name": "zabbix"
+        },
+        {
+          "raw": "JUPYTERLAB",
+          "clean": "JUPYTERLAB",
+          "key": "jupyterlab",
+          "name": "JUPYTERLAB"
+        },
+        {
+          "raw": "POSTGRES",
+          "clean": "POSTGRES",
+          "key": "postgres",
+          "name": "POSTGRES"
+        },
+        {
+          "raw": "태블로",
+          "clean": "태블로",
+          "key": "태블로",
+          "name": "태블로"
+        },
+        {
+          "raw": "DBeaver",
+          "clean": "DBeaver",
+          "key": "dbeaver",
+          "name": "DBeaver"
+        },
+        {
+          "raw": "Nexcore",
+          "clean": "Nexcore",
+          "key": "nexcore",
+          "name": "Nexcore"
+        }
+      ],
+      "achievement": "검색 응답 속도 30% 향상<br>유저 경험 개선",
+      "start_date": {
+        "raw": "20230417",
+        "value": "2023-04-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230430",
+        "value": "2023-04-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V100:47",
+      "file_id": "V100",
+      "line": 47,
+      "period_group": null,
+      "project": {
+        "raw": "'23년 디지털 업무 포털 5차 구축",
+        "clean": "'23년 디지털 업무 포털 5차 구축",
+        "key": "23년디지털업무포털5차구축",
+        "name": "'23년 디지털 업무 포털 5차 구축",
+        "year": 2023,
+        "name_without_year": "디지털 업무 포털 5차 구축",
+        "stage": 5,
+        "stage_raw": "5차",
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "디지털업무포털5차구축",
+        "key_without_suffix": "23년디지털업무포털5차구축",
+        "program_name_key": "디지털업무포털"
+      },
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "피에스케이정보전략팀",
+          "clean": "피에스케이정보전략팀",
+          "key": "피에스케이정보전략팀",
+          "name": "피에스케이정보전략팀",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PM담당",
+          "clean": "PM담당",
+          "key": "pm담당",
+          "role_core": "PM",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "linux",
+          "clean": "linux",
+          "key": "linux",
+          "name": "linux"
+        },
+        {
+          "raw": "React",
+          "clean": "React",
+          "key": "react",
+          "name": "React"
+        },
+        {
+          "raw": "html",
+          "clean": "html",
+          "key": "html",
+          "name": "html"
+        },
+        {
+          "raw": "Oracle PL/SQL 11",
+          "clean": "Oracle PL/SQL 11",
+          "key": "oracleplsql",
+          "name": "Oracle PL/SQL"
+        }
+      ],
+      "achievement": "프로젝트 성공적으로 완료<br>고객 만족도 95% 이상",
+      "start_date": {
+        "raw": "20230310",
+        "value": "2023-03-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20231004",
+        "value": "2023-10-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V100:48",
+      "file_id": "V100",
+      "line": 48,
+      "period_group": null,
+      "project": {
+        "raw": "서울특별시/행정 데이터 연계 고도화",
+        "clean": "서울특별시/행정 데이터 연계 고도화",
+        "key": "서울특별시행정데이터연계고도화",
+        "name": "서울특별시/행정 데이터 연계 고도화",
+        "year": null,
+        "name_without_year": "서울특별시/행정 데이터 연계 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서울특별시행정데이터연계고도화",
+        "key_without_suffix": "서울특별시행정데이터연계고도화",
+        "program_name_key": "서울특별시행정데이터연계"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "서울특별시",
+          "clean": "서울특별시",
+          "key": "서울특별시",
+          "name": "서울특별시",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 DevOps 엔지니어 역할로 참여",
+          "clean": "고객사 담당자와 협의하며 업무 범위를 조율하는 DevOps 엔지니어 역할로 참여",
+          "key": "고객사담당자와협의하며업무범위를조율하는devops엔지니어역할로참여",
+          "role_core": "DevOps 엔지니어",
+          "detail": "고객사 담당자와 협의하며 업무 범위를 조율하는 역할로 참여",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Kafka",
+          "clean": "Kafka",
+          "key": "kafka",
+          "name": "Kafka"
+        },
+        {
+          "raw": "Pythn",
+          "clean": "Pythn",
+          "key": "pythn",
+          "name": "Pythn"
+        },
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        }
+      ],
+      "achievement": "배포 자동화로 시간 절약<br>운영 관리 효율성 향상",
+      "start_date": {
+        "raw": "0년 10개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V100:20",
+      "sentence": "효율적인 프로젝트 관리 능력 보유"
+    },
+    {
+      "row_id": "V100:21",
+      "sentence": "클라우드 기반 시스템 설계 경험丰富"
+    },
+    {
+      "row_id": "V100:22",
+      "sentence": "소프트웨어 품질 보증에 대한 깊은 이해"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V100:27",
+      "category": null,
+      "skill": {
+        "raw": "개발방법론 선정, 테일러링 및 가이드",
+        "clean": "개발방법론 선정, 테일러링 및 가이드",
+        "key": "개발방법론선정테일러링및가이드"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V100:28",
+      "category": null,
+      "skill": {
+        "raw": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "clean": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "key": "automationterraformansiblecsp별iaccli"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V100:29",
+      "category": null,
+      "skill": {
+        "raw": "docker",
+        "clean": "docker",
+        "key": "docker"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V100:30",
+      "category": null,
+      "skill": {
+        "raw": "HTML",
+        "clean": "HTML",
+        "key": "html"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V100:31",
+      "category": null,
+      "skill": {
+        "raw": "Well Architected Framework",
+        "clean": "Well Architected Framework",
+        "key": "wellarchitectedframework"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V100:32",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V100:33",
+      "category": null,
+      "skill": {
+        "raw": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+        "clean": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+        "key": "운영및유지cicd배포pipeline테스트자동화등"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V100:34",
+      "category": null,
+      "skill": {
+        "raw": "mybatis",
+        "clean": "mybatis",
+        "key": "mybatis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V100:35",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V100:36",
+      "category": null,
+      "skill": {
+        "raw": "AWS",
+        "clean": "AWS",
+        "key": "aws"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V100:37",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V100:38",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+        "clean": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+        "key": "프로젝트관리프로세스테일러링계획수립및가이드"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V100:62",
+      "name": {
+        "raw": "정보통신 산기",
+        "clean": "정보통신 산기",
+        "key": "정보통신산기"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국방송통신전파진흥원",
+        "clean": "한국방송통신전파진흥원",
+        "key": "한국방송통신전파진흥원",
+        "name": "한국방송통신전파진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-06-04",
+        "value": "2023-06-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V100:72",
+      "title": "우수 프로젝트 성과",
+      "award_date": {
+        "raw": "2023-04-24",
+        "value": "2023-04-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "사업부장",
+      "reason": "프로젝트 일정 단축 및 품질 향상에 기여한 공로",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V100:43:project:0",
+      "type": "PROJECT",
+      "row_id": "V100:43",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+      "clean": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+      "key": "한국철도공사2024년실적settlement데이터전환2차구축",
+      "attrs": {
+        "name": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "year": 2024,
+        "name_without_year": "한국철도공사 실적 Settlement 데이터 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사실적settlement데이터전환2차구축",
+        "key_without_suffix": "한국철도공사2024년실적settlement데이터전환2차구축",
+        "program_name_key": "한국철도공사실적settlement데이터"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-02",
+        "end": "2026-02-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:43:client:0",
+      "type": "CLIENT",
+      "row_id": "V100:43",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "철도공",
+      "clean": "철도공",
+      "key": "철도공",
+      "attrs": {
+        "name": "철도공",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-02",
+        "end": "2026-02-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:43:role:0",
+      "type": "ROLE",
+      "row_id": "V100:43",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데브옵스 엔지니어",
+      "clean": "데브옵스 엔지니어",
+      "key": "데브옵스엔지니어",
+      "attrs": {
+        "role_core": "DevOps 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-02",
+        "end": "2026-02-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:43:skills:0",
+      "type": "SKILL",
+      "row_id": "V100:43",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Kafka",
+      "clean": "Kafka",
+      "key": "kafka",
+      "attrs": {
+        "name": "Kafka"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-02",
+        "end": "2026-02-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:43:skills:1",
+      "type": "SKILL",
+      "row_id": "V100:43",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {
+        "name": "css"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-02",
+        "end": "2026-02-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:43:skills:2",
+      "type": "SKILL",
+      "row_id": "V100:43",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-02",
+        "end": "2026-02-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:43:skills:3",
+      "type": "SKILL",
+      "row_id": "V100:43",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "SKT 내부 Framework",
+      "clean": "SKT 내부 Framework",
+      "key": "skt내부framework",
+      "attrs": {
+        "name": "SKT 내부 Framework"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-02",
+        "end": "2026-02-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:43:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V100:43",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "한국철도공사 2024년 실적 Settlement 데이터 전환 2차 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-02",
+        "end": "2026-02-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:44:project:0",
+      "type": "PROJECT",
+      "row_id": "V100:44",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+      "clean": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+      "key": "24년카카오뱅크이상거래탐지전환1차구축",
+      "attrs": {
+        "name": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "year": 2024,
+        "name_without_year": "카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크이상거래탐지전환1차구축",
+        "key_without_suffix": "24년카카오뱅크이상거래탐지전환1차구축",
+        "program_name_key": "카카오뱅크이상거래탐지"
+      },
+      "context": {
+        "project": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-04-14",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:44:client:0",
+      "type": "CLIENT",
+      "row_id": "V100:44",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "카카오뱅크",
+      "clean": "카카오뱅크",
+      "key": "카카오뱅크",
+      "attrs": {
+        "name": "카카오뱅크",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-04-14",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:44:role:0",
+      "type": "ROLE",
+      "row_id": "V100:44",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "QA/테스트 엔지니어",
+      "clean": "QA/테스트 엔지니어",
+      "key": "qa테스트엔지니어",
+      "attrs": {
+        "role_core": "QA/테스트 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-04-14",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:44:skills:0",
+      "type": "SKILL",
+      "row_id": "V100:44",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "패스트API",
+      "clean": "패스트API",
+      "key": "패스트api",
+      "attrs": {
+        "name": "패스트API"
+      },
+      "context": {
+        "project": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-04-14",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:44:skills:1",
+      "type": "SKILL",
+      "row_id": "V100:44",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Pythn",
+      "clean": "Pythn",
+      "key": "pythn",
+      "attrs": {
+        "name": "Pythn"
+      },
+      "context": {
+        "project": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-04-14",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:44:skills:2",
+      "type": "SKILL",
+      "row_id": "V100:44",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "docker",
+      "clean": "docker",
+      "key": "docker",
+      "attrs": {
+        "name": "docker"
+      },
+      "context": {
+        "project": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-04-14",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:44:skills:3",
+      "type": "SKILL",
+      "row_id": "V100:44",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-04-14",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:44:skills:4",
+      "type": "SKILL",
+      "row_id": "V100:44",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "rabbitmq",
+      "clean": "rabbitmq",
+      "key": "rabbitmq",
+      "attrs": {
+        "name": "rabbitmq"
+      },
+      "context": {
+        "project": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-04-14",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:44:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V100:44",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "1금융",
+      "clean": "1금융",
+      "key": "1금융",
+      "attrs": {},
+      "context": {
+        "project": "24년 카카오뱅크 이상 거래 탐지 전환 1차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-04-14",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:45:project:0",
+      "type": "PROJECT",
+      "row_id": "V100:45",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+      "clean": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+      "key": "한국철도공사2023년실적정산데이터전환구축1팀",
+      "attrs": {
+        "name": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "year": 2023,
+        "name_without_year": "한국철도공사 실적 정산 데이터 전환 구축-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사실적정산데이터전환구축1팀",
+        "key_without_suffix": "한국철도공사2023년실적정산데이터전환구축",
+        "program_name_key": "한국철도공사실적정산데이터1팀"
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-03-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:45:client:0",
+      "type": "CLIENT",
+      "row_id": "V100:45",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "철도공",
+      "clean": "철도공",
+      "key": "철도공",
+      "attrs": {
+        "name": "철도공",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-03-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:45:role:0",
+      "type": "ROLE",
+      "row_id": "V100:45",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-03-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:45:skills:0",
+      "type": "SKILL",
+      "row_id": "V100:45",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "MyBatis",
+      "clean": "MyBatis",
+      "key": "mybatis",
+      "attrs": {
+        "name": "MyBatis"
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-03-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:45:skills:1",
+      "type": "SKILL",
+      "row_id": "V100:45",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Lnux",
+      "clean": "Lnux",
+      "key": "lnux",
+      "attrs": {
+        "name": "Lnux"
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-03-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:45:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V100:45",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-03-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:46:client:0",
+      "type": "CLIENT",
+      "row_id": "V100:46",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "NaverCo",
+      "clean": "NaverCo",
+      "key": "naverco",
+      "attrs": {
+        "name": "NaverCo",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-04-17",
+        "end": "2023-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:46:role:0",
+      "type": "ROLE",
+      "row_id": "V100:46",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프론트엔드 개발자담당",
+      "clean": "프론트엔드 개발자담당",
+      "key": "프론트엔드개발자담당",
+      "attrs": {
+        "role_core": "프론트엔드 개발자",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-04-17",
+        "end": "2023-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:46:skills:0",
+      "type": "SKILL",
+      "row_id": "V100:46",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "zabbix",
+      "clean": "zabbix",
+      "key": "zabbix",
+      "attrs": {
+        "name": "zabbix"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-04-17",
+        "end": "2023-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:46:skills:1",
+      "type": "SKILL",
+      "row_id": "V100:46",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JUPYTERLAB",
+      "clean": "JUPYTERLAB",
+      "key": "jupyterlab",
+      "attrs": {
+        "name": "JUPYTERLAB"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-04-17",
+        "end": "2023-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:46:skills:2",
+      "type": "SKILL",
+      "row_id": "V100:46",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "POSTGRES",
+      "clean": "POSTGRES",
+      "key": "postgres",
+      "attrs": {
+        "name": "POSTGRES"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-04-17",
+        "end": "2023-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:46:skills:3",
+      "type": "SKILL",
+      "row_id": "V100:46",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "태블로",
+      "clean": "태블로",
+      "key": "태블로",
+      "attrs": {
+        "name": "태블로"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-04-17",
+        "end": "2023-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:46:skills:4",
+      "type": "SKILL",
+      "row_id": "V100:46",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "DBeaver",
+      "clean": "DBeaver",
+      "key": "dbeaver",
+      "attrs": {
+        "name": "DBeaver"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-04-17",
+        "end": "2023-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:46:skills:5",
+      "type": "SKILL",
+      "row_id": "V100:46",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "Nexcore",
+      "clean": "Nexcore",
+      "key": "nexcore",
+      "attrs": {
+        "name": "Nexcore"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-04-17",
+        "end": "2023-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:46:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V100:46",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-04-17",
+        "end": "2023-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:47:project:0",
+      "type": "PROJECT",
+      "row_id": "V100:47",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "'23년 디지털 업무 포털 5차 구축",
+      "clean": "'23년 디지털 업무 포털 5차 구축",
+      "key": "23년디지털업무포털5차구축",
+      "attrs": {
+        "name": "'23년 디지털 업무 포털 5차 구축",
+        "year": 2023,
+        "name_without_year": "디지털 업무 포털 5차 구축",
+        "stage": 5,
+        "stage_raw": "5차",
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "디지털업무포털5차구축",
+        "key_without_suffix": "23년디지털업무포털5차구축",
+        "program_name_key": "디지털업무포털"
+      },
+      "context": {
+        "project": "'23년 디지털 업무 포털 5차 구축",
+        "clients": [
+          "피에스케이정보전략팀"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-03-10",
+        "end": "2023-10-04",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:47:client:0",
+      "type": "CLIENT",
+      "row_id": "V100:47",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "피에스케이정보전략팀",
+      "clean": "피에스케이정보전략팀",
+      "key": "피에스케이정보전략팀",
+      "attrs": {
+        "name": "피에스케이정보전략팀",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'23년 디지털 업무 포털 5차 구축",
+        "clients": [
+          "피에스케이정보전략팀"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-03-10",
+        "end": "2023-10-04",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:47:role:0",
+      "type": "ROLE",
+      "row_id": "V100:47",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PM담당",
+      "clean": "PM담당",
+      "key": "pm담당",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'23년 디지털 업무 포털 5차 구축",
+        "clients": [
+          "피에스케이정보전략팀"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-03-10",
+        "end": "2023-10-04",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:47:skills:0",
+      "type": "SKILL",
+      "row_id": "V100:47",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "linux",
+      "clean": "linux",
+      "key": "linux",
+      "attrs": {
+        "name": "linux"
+      },
+      "context": {
+        "project": "'23년 디지털 업무 포털 5차 구축",
+        "clients": [
+          "피에스케이정보전략팀"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-03-10",
+        "end": "2023-10-04",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:47:skills:1",
+      "type": "SKILL",
+      "row_id": "V100:47",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "React",
+      "clean": "React",
+      "key": "react",
+      "attrs": {
+        "name": "React"
+      },
+      "context": {
+        "project": "'23년 디지털 업무 포털 5차 구축",
+        "clients": [
+          "피에스케이정보전략팀"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-03-10",
+        "end": "2023-10-04",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:47:skills:2",
+      "type": "SKILL",
+      "row_id": "V100:47",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "html",
+      "clean": "html",
+      "key": "html",
+      "attrs": {
+        "name": "html"
+      },
+      "context": {
+        "project": "'23년 디지털 업무 포털 5차 구축",
+        "clients": [
+          "피에스케이정보전략팀"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-03-10",
+        "end": "2023-10-04",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:47:skills:3",
+      "type": "SKILL",
+      "row_id": "V100:47",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Oracle PL/SQL 11",
+      "clean": "Oracle PL/SQL 11",
+      "key": "oracleplsql",
+      "attrs": {
+        "name": "Oracle PL/SQL"
+      },
+      "context": {
+        "project": "'23년 디지털 업무 포털 5차 구축",
+        "clients": [
+          "피에스케이정보전략팀"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-03-10",
+        "end": "2023-10-04",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:47:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V100:47",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "'23년 디지털 업무 포털 5차 구축",
+        "clients": [
+          "피에스케이정보전략팀"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-03-10",
+        "end": "2023-10-04",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:48:project:0",
+      "type": "PROJECT",
+      "row_id": "V100:48",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "서울특별시/행정 데이터 연계 고도화",
+      "clean": "서울특별시/행정 데이터 연계 고도화",
+      "key": "서울특별시행정데이터연계고도화",
+      "attrs": {
+        "name": "서울특별시/행정 데이터 연계 고도화",
+        "year": null,
+        "name_without_year": "서울특별시/행정 데이터 연계 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서울특별시행정데이터연계고도화",
+        "key_without_suffix": "서울특별시행정데이터연계고도화",
+        "program_name_key": "서울특별시행정데이터연계"
+      },
+      "context": {
+        "project": "서울특별시/행정 데이터 연계 고도화",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:48:client:0",
+      "type": "CLIENT",
+      "row_id": "V100:48",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "서울특별시",
+      "clean": "서울특별시",
+      "key": "서울특별시",
+      "attrs": {
+        "name": "서울특별시",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "서울특별시/행정 데이터 연계 고도화",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:48:role:0",
+      "type": "ROLE",
+      "row_id": "V100:48",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 DevOps 엔지니어 역할로 참여",
+      "clean": "고객사 담당자와 협의하며 업무 범위를 조율하는 DevOps 엔지니어 역할로 참여",
+      "key": "고객사담당자와협의하며업무범위를조율하는devops엔지니어역할로참여",
+      "attrs": {
+        "role_core": "DevOps 엔지니어",
+        "detail": "고객사 담당자와 협의하며 업무 범위를 조율하는 역할로 참여",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "서울특별시/행정 데이터 연계 고도화",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:48:skills:0",
+      "type": "SKILL",
+      "row_id": "V100:48",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Kafka",
+      "clean": "Kafka",
+      "key": "kafka",
+      "attrs": {
+        "name": "Kafka"
+      },
+      "context": {
+        "project": "서울특별시/행정 데이터 연계 고도화",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:48:skills:1",
+      "type": "SKILL",
+      "row_id": "V100:48",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Pythn",
+      "clean": "Pythn",
+      "key": "pythn",
+      "attrs": {
+        "name": "Pythn"
+      },
+      "context": {
+        "project": "서울특별시/행정 데이터 연계 고도화",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:48:skills:2",
+      "type": "SKILL",
+      "row_id": "V100:48",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": "서울특별시/행정 데이터 연계 고도화",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:48:skills:3",
+      "type": "SKILL",
+      "row_id": "V100:48",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "서울특별시/행정 데이터 연계 고도화",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:48:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V100:48",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "서울특별시/행정 데이터 연계 고도화",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 10,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V100:53:team:0",
+      "type": "TEAM",
+      "row_id": "V100:53",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공사업2팀",
+      "clean": "공공사업2팀",
+      "key": "공공사업2팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-05-01",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V100:54:team:0",
+      "type": "TEAM",
+      "row_id": "V100:54",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Digital플랫폼 2팀",
+      "clean": "Digital플랫폼 2팀",
+      "key": "digital플랫폼2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-03-12",
+        "end": "2026-04-30",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V100:55:team:0",
+      "type": "TEAM",
+      "row_id": "V100:55",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "증권사업팀",
+      "clean": "증권사업팀",
+      "key": "증권사업팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-02-14",
+        "end": "2025-03-11",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V100:56:team:0",
+      "type": "TEAM",
+      "row_id": "V100:56",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Hi-Tech사업 2팀",
+      "clean": "Hi-Tech사업 2팀",
+      "key": "hitech사업2팀",
+      "attrs": {},
+      "context": {
+        "start": "2022-10-06",
+        "end": "2024-02-13",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V100:57:team:0",
+      "type": "TEAM",
+      "row_id": "V100:57",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "플랫폼 GTM그룹",
+      "clean": "플랫폼 GTM그룹",
+      "key": "플랫폼gtm그룹",
+      "attrs": {},
+      "context": {
+        "start": "2021-05-14",
+        "end": "2022-10-05",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V100:13:job:0",
+      "type": "JOB",
+      "row_id": "V100:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V100:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V100:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V100:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V100:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "애플리케이션PM",
+      "clean": "애플리케이션PM",
+      "key": "애플리케이션pm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V100:14:job:0",
+      "type": "JOB",
+      "row_id": "V100:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "PRO",
+        "skillset": "Cloud Engineering"
+      }
+    },
+    {
+      "mention_id": "V100:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V100:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "PRO",
+        "skillset": "Cloud Engineering"
+      }
+    },
+    {
+      "mention_id": "V100:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V100:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Cloud Engineering",
+      "clean": "Cloud Engineering",
+      "key": "cloudengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "PRO",
+        "skillset": "Cloud Engineering"
+      }
+    },
+    {
+      "mention_id": "V100:15:job:0",
+      "type": "JOB",
+      "row_id": "V100:15",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Quality Management",
+      "clean": "Quality Management",
+      "key": "qualitymanagement",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "PRO",
+        "skillset": "Software Quality Assurance"
+      }
+    },
+    {
+      "mention_id": "V100:15:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V100:15",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "PRO",
+        "skillset": "Software Quality Assurance"
+      }
+    },
+    {
+      "mention_id": "V100:15:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V100:15",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Software Quality Assurance",
+      "clean": "Software Quality Assurance",
+      "key": "softwarequalityassurance",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "PRO",
+        "skillset": "Software Quality Assurance"
+      }
+    },
+    {
+      "mention_id": "V100:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "개발방법론 선정, 테일러링 및 가이드",
+      "clean": "개발방법론 선정, 테일러링 및 가이드",
+      "key": "개발방법론선정테일러링및가이드",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+      "clean": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+      "key": "automationterraformansiblecsp별iaccli",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "docker",
+      "clean": "docker",
+      "key": "docker",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "HTML",
+      "clean": "HTML",
+      "key": "html",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Well Architected Framework",
+      "clean": "Well Architected Framework",
+      "key": "wellarchitectedframework",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+      "clean": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+      "key": "운영및유지cicd배포pipeline테스트자동화등",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:34:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:34",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:35:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:35",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:36:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:36",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "AWS",
+      "clean": "AWS",
+      "key": "aws",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:37:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:37",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:38:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V100:38",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+      "clean": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+      "key": "프로젝트관리프로세스테일러링계획수립및가이드",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V100:62:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V100:62",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보통신 산기",
+      "clean": "정보통신 산기",
+      "key": "정보통신산기",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2023-06-04",
+        "name": "정보통신 산기",
+        "issuer": "한국방송통신전파진흥원"
+      }
+    }
+  ]
+}

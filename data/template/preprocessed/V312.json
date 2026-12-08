@@ -1,0 +1,2461 @@
+{
+  "file_id": "V312",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V312:8",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "3.3년",
+        "근속연수": "3.2년"
+      }
+    },
+    {
+      "id": "V312:13",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "InfrastructurePM",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "3년 4개월",
+        "스킬셋 부여일": "2024-05-24",
+        "설명": "• Infra PM 분야에서 프로젝트 관리를 수행하며 팀원과 협력하여 목표를 달성합니다.<br>• 프로젝트 관리에 대한 경험과 이해도가 높아져 높은 수준의 업무를 수행할 수 있습니다."
+      }
+    },
+    {
+      "id": "V312:25",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Nginx",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V312:26",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V312:27",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V312:28",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "방화벽",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V312:29",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mybatis",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V312:30",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V312:35",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "25년 공공사업팀 활동관리_SFDC",
+        "고객사": "SK AX",
+        "도메인": "공공",
+        "수행역할": "PM담당",
+        "시작일": "20250708",
+        "종료일": "20251231",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 관리 효율화로 일정 20% 단축<br>운영 안정성 15% 향상"
+      }
+    },
+    {
+      "id": "V312:36",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "고객사": "SK브로드",
+        "도메인": "통신",
+        "수행역할": "인프라 PM",
+        "시작일": "20241125",
+        "종료일": "20250131",
+        "보유기술": "Ansible<br>kafka connect<br>젠킨스, 그라파나 / ZABBIX<br>Nginx",
+        "고객커버범위": "-",
+        "주요성과": "서비스 품질 30% 향상<br>데이터 처리 속도 25% 증가"
+      }
+    },
+    {
+      "id": "V312:37",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "고객사": "SK가스(주)",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "SK가스 내부 통제 관리 전환 구축 프로젝트에서 운영 엔지니어로서 시스템 안정성 확보 및 성능 최적화 작업을 수행하였습니다.",
+        "시작일": "20240815",
+        "종료일": "20241031",
+        "보유기술": "Spring Boot, ANSI SQL, maven, JAVA & Grafana<br>Spring Security 3.x",
+        "고객커버범위": "-",
+        "주요성과": "운영 환경 최적화로 장애 발생 0건<br>시스템 가용성 99.9% 유지"
+      }
+    },
+    {
+      "id": "V312:38",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "고객사": "",
+        "도메인": "공공기관",
+        "수행역할": "수석 DBA",
+        "시작일": "20240126",
+        "종료일": "20241231",
+        "보유기술": "sprinboot, GRAFANA",
+        "고객커버범위": "-",
+        "주요성과": "업무 프로세스 자동화로 운영 시간 40% 절감<br>처리 오류 50% 감소"
+      }
+    },
+    {
+      "id": "V312:39",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "고객사": "한미 반도체",
+        "도메인": "제조 대외",
+        "수행역할": "DBA",
+        "시작일": "20230821",
+        "종료일": "20231002",
+        "보유기술": "java<br>CSS/깃/java",
+        "고객커버범위": "-",
+        "주요성과": "데이터 전환 속도 35% 개선<br>정산 정확성 20% 향상"
+      }
+    },
+    {
+      "id": "V312:44",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "통신서비스1 팀",
+        "발령 기간": "0년 0개월",
+        "시작일": "2026-10-30",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 자료 관리 — 운영 담당"
+      }
+    },
+    {
+      "id": "V312:45",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업3팀",
+        "발령 기간": "1년 4개월",
+        "시작일": "2025-06-29",
+        "종료일": "2026-10-29",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 25년 공공사업팀 활동관리 — PM"
+      }
+    },
+    {
+      "id": "V312:46",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "보안사업2",
+        "발령 기간": "0년 8개월",
+        "시작일": "2024-10-16",
+        "종료일": "2025-06-28",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK브로드밴드 서비스 품질 데이터 허브 전환 2차 구축 — PM<br>- 한국장학재단 2024년 학자금 대출 업무 운영 — 운영 지원"
+      }
+    },
+    {
+      "id": "V312:47",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "국방_soc사업팀",
+        "발령 기간": "1년 2개월",
+        "시작일": "2023-08-21",
+        "종료일": "2024-10-15",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 국방 시스템 개발<br>- 고객 요구사항 분석"
+      }
+    },
+    {
+      "id": "V312:52",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CERTIFIED KUBERNETES SECURITY SPECIALIST (CKS)",
+        "발급기관": "The Linux Foundation",
+        "구분": "Vendor인증",
+        "취득일": "2021-09-25"
+      }
+    },
+    {
+      "id": "V312:53",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "PE(정보관리)",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2024-08-29"
+      }
+    },
+    {
+      "id": "V312:54",
+      "member_id": null,
+      "file_id": "V312",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Ccie",
+        "발급기관": "Cisco",
+        "구분": "Vendor인증",
+        "취득일": "2021-05-13"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V312:8",
+    "total_years": 3.3,
+    "tenure_years": 3.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V312:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "InfrastructurePM",
+        "clean": "InfrastructurePM",
+        "key": "infrastructurepm"
+      },
+      "level": 2,
+      "career": "3년 4개월",
+      "career_months": 40,
+      "granted_date": {
+        "raw": "2024-05-24",
+        "value": "2024-05-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V312:44",
+      "team": {
+        "raw": "통신서비스1 팀",
+        "clean": "통신서비스1 팀",
+        "key": "통신서비스1팀"
+      },
+      "assignment_item": [
+        "운영 담당"
+      ],
+      "start_date": {
+        "raw": "2026-10-30",
+        "value": "2026-10-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V312:45",
+      "team": {
+        "raw": "서비스사업3팀",
+        "clean": "서비스사업3팀",
+        "key": "서비스사업3팀"
+      },
+      "assignment_item": [
+        "PM"
+      ],
+      "start_date": {
+        "raw": "2025-06-29",
+        "value": "2025-06-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-10-29",
+        "value": "2026-10-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V312:46",
+      "team": {
+        "raw": "보안사업2",
+        "clean": "보안사업2",
+        "key": "보안사업2"
+      },
+      "assignment_item": [
+        "PM",
+        "운영 지원"
+      ],
+      "start_date": {
+        "raw": "2024-10-16",
+        "value": "2024-10-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-06-28",
+        "value": "2025-06-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V312:47",
+      "team": {
+        "raw": "국방_soc사업팀",
+        "clean": "국방_soc사업팀",
+        "key": "국방soc사업팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2023-08-21",
+        "value": "2023-08-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-10-15",
+        "value": "2024-10-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V312:35",
+      "file_id": "V312",
+      "line": 35,
+      "period_group": null,
+      "project": {
+        "raw": "25년 공공사업팀 활동관리_SFDC",
+        "clean": "25년 공공사업팀 활동관리_SFDC",
+        "key": "25년공공사업팀활동관리sfdc",
+        "name": "25년 공공사업팀 활동관리_SFDC",
+        "year": 2025,
+        "name_without_year": "공공사업팀 활동관리_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "공공사업팀활동관리sfdc",
+        "key_without_suffix": "25년공공사업팀활동관리",
+        "program_name_key": "공공사업팀활동관리sfdc"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "SK AX",
+          "clean": "SK AX",
+          "key": "skax",
+          "name": "SK AX",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PM담당",
+          "clean": "PM담당",
+          "key": "pm담당",
+          "role_core": "PM",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "프로젝트 관리 효율화로 일정 20% 단축<br>운영 안정성 15% 향상",
+      "start_date": {
+        "raw": "20250708",
+        "value": "2025-07-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251231",
+        "value": "2025-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": true,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V312:36",
+      "file_id": "V312",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "‘24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clean": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "key": "24년sk브로드밴드서비스품질데이터허브전환phaseii구축",
+        "name": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "year": 2024,
+        "name_without_year": "SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "stage": 2,
+        "stage_raw": "Phase II",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드서비스품질데이터허브전환phaseii구축",
+        "key_without_suffix": "24년sk브로드밴드서비스품질데이터허브전환phaseii구축",
+        "program_name_key": "sk브로드밴드서비스품질데이터허브"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK브로드",
+          "clean": "SK브로드",
+          "key": "sk브로드",
+          "name": "SK브로드",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PM",
+          "clean": "인프라 PM",
+          "key": "인프라pm",
+          "role_core": "PM",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Ansible",
+          "clean": "Ansible",
+          "key": "ansible",
+          "name": "Ansible"
+        },
+        {
+          "raw": "kafka connect",
+          "clean": "kafka connect",
+          "key": "kafkaconnect",
+          "name": "kafka connect"
+        },
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        },
+        {
+          "raw": "그라파나",
+          "clean": "그라파나",
+          "key": "그라파나",
+          "name": "그라파나"
+        },
+        {
+          "raw": "ZABBIX",
+          "clean": "ZABBIX",
+          "key": "zabbix",
+          "name": "ZABBIX"
+        },
+        {
+          "raw": "Nginx",
+          "clean": "Nginx",
+          "key": "nginx",
+          "name": "Nginx"
+        }
+      ],
+      "achievement": "서비스 품질 30% 향상<br>데이터 처리 속도 25% 증가",
+      "start_date": {
+        "raw": "20241125",
+        "value": "2024-11-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250131",
+        "value": "2025-01-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V312:37",
+      "file_id": "V312",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clean": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "key": "2024년sk가스내부통제관리전환구축wf1팀",
+        "name": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "year": 2024,
+        "name_without_year": "SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스내부통제관리전환구축wf1팀",
+        "key_without_suffix": "2024년sk가스내부통제관리전환구축",
+        "program_name_key": "sk가스내부통제관리wf1팀"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK가스(주)",
+          "clean": "SK가스(주)",
+          "key": "sk가스",
+          "name": "SK가스",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "SK가스 내부 통제 관리 전환 구축 프로젝트에서 운영 엔지니어로서 시스템 안정성 확보 및 성능 최적화 작업을 수행하였습니다.",
+          "clean": "SK가스 내부 통제 관리 전환 구축 프로젝트에서 운영 엔지니어로서 시스템 안정성 확보 및 성능 최적화 작업을 수행하였습니다.",
+          "key": "sk가스내부통제관리전환구축프로젝트에서운영엔지니어로서시스템안정성확보및성능최적화작업을수행하였습니다",
+          "role_core": "운영 엔지니어",
+          "detail": "SK가스 내부 통제 관리 전환 구축 프로젝트에서 로서 시스템 안정성 확보 및 성능 최적화 작업을 수행하였습니다.",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Spring Boot",
+          "clean": "Spring Boot",
+          "key": "springboot",
+          "name": "Spring Boot"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        },
+        {
+          "raw": "maven",
+          "clean": "maven",
+          "key": "maven",
+          "name": "maven"
+        },
+        {
+          "raw": "JAVA",
+          "clean": "JAVA",
+          "key": "java",
+          "name": "JAVA"
+        },
+        {
+          "raw": "Grafana",
+          "clean": "Grafana",
+          "key": "grafana",
+          "name": "Grafana"
+        },
+        {
+          "raw": "Spring Security 3.x",
+          "clean": "Spring Security 3.x",
+          "key": "springsecurity3.x",
+          "name": "Spring Security 3.x"
+        }
+      ],
+      "achievement": "운영 환경 최적화로 장애 발생 0건<br>시스템 가용성 99.9% 유지",
+      "start_date": {
+        "raw": "20240815",
+        "value": "2024-08-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241031",
+        "value": "2024-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V312:38",
+      "file_id": "V312",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "clean": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "key": "한국장학재단2024년학자금대출업무운영분석설계",
+        "name": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "year": 2024,
+        "name_without_year": "한국장학재단 학자금 대출 업무 운영_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장학재단학자금대출업무운영분석설계",
+        "key_without_suffix": "한국장학재단2024년학자금대출업무운영",
+        "program_name_key": "한국장학재단학자금대출업무분석설계"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [],
+      "roles": [
+        {
+          "raw": "수석 DBA",
+          "clean": "수석 DBA",
+          "key": "수석dba",
+          "role_core": "DBA",
+          "detail": null,
+          "titles": [
+            "수석"
+          ],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "sprinboot",
+          "clean": "sprinboot",
+          "key": "sprinboot",
+          "name": "sprinboot"
+        },
+        {
+          "raw": "GRAFANA",
+          "clean": "GRAFANA",
+          "key": "grafana",
+          "name": "GRAFANA"
+        }
+      ],
+      "achievement": "업무 프로세스 자동화로 운영 시간 40% 절감<br>처리 오류 50% 감소",
+      "start_date": {
+        "raw": "20240126",
+        "value": "2024-01-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": null,
+      "flags": {
+        "internal_unclear": true,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V312:39",
+      "file_id": "V312",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "clean": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "key": "한미반도체2022년실적정산데이터전환구축1팀",
+        "name": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "year": 2022,
+        "name_without_year": "한미반도체 실적 정산 데이터 전환 구축-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한미반도체실적정산데이터전환구축1팀",
+        "key_without_suffix": "한미반도체2022년실적정산데이터전환구축",
+        "program_name_key": "한미반도체실적정산데이터1팀"
+      },
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "한미 반도체",
+          "clean": "한미 반도체",
+          "key": "한미반도체",
+          "name": "한미 반도체",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "DBA",
+          "clean": "DBA",
+          "key": "dba",
+          "role_core": "DBA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "java",
+          "clean": "java",
+          "key": "java",
+          "name": "java"
+        },
+        {
+          "raw": "CSS",
+          "clean": "CSS",
+          "key": "css",
+          "name": "CSS"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "데이터 전환 속도 35% 개선<br>정산 정확성 20% 향상",
+      "start_date": {
+        "raw": "20230821",
+        "value": "2023-08-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20231002",
+        "value": "2023-10-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V312:18",
+      "sentence": "복잡한 프로젝트 환경에서 효율적인 리소스 관리를 통해 성과를 높이는 능력입니다."
+    },
+    {
+      "row_id": "V312:19",
+      "sentence": "팀원들과의 원활한 소통을 통해 프로젝트 목표를 일관되게 달성하는 역량을 보유하고 있습니다."
+    },
+    {
+      "row_id": "V312:20",
+      "sentence": "고객 요구사항을 정확히 파악하고 그에 맞는 솔루션을 제공하는 데 강점을 가지고 있습니다."
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V312:25",
+      "category": null,
+      "skill": {
+        "raw": "Nginx",
+        "clean": "Nginx",
+        "key": "nginx"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V312:26",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V312:27",
+      "category": null,
+      "skill": {
+        "raw": "Java",
+        "clean": "Java",
+        "key": "java"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V312:28",
+      "category": null,
+      "skill": {
+        "raw": "방화벽",
+        "clean": "방화벽",
+        "key": "방화벽"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V312:29",
+      "category": null,
+      "skill": {
+        "raw": "mybatis",
+        "clean": "mybatis",
+        "key": "mybatis"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V312:30",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "중"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V312:52",
+      "name": {
+        "raw": "CERTIFIED KUBERNETES SECURITY SPECIALIST (CKS)",
+        "clean": "CERTIFIED KUBERNETES SECURITY SPECIALIST (CKS)",
+        "key": "certifiedkubernetessecurityspecialistcks"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "The Linux Foundation",
+        "clean": "The Linux Foundation",
+        "key": "thelinuxfoundation",
+        "name": "The Linux Foundation",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-09-25",
+        "value": "2021-09-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V312:53",
+      "name": {
+        "raw": "PE(정보관리)",
+        "clean": "PE(정보관리)",
+        "key": "pe정보관리"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-08-29",
+        "value": "2024-08-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V312:54",
+      "name": {
+        "raw": "Ccie",
+        "clean": "Ccie",
+        "key": "ccie"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Cisco",
+        "clean": "Cisco",
+        "key": "cisco",
+        "name": "Cisco",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-05-13",
+        "value": "2021-05-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V312:64",
+      "title": "우수 프로젝트 관리상",
+      "award_date": {
+        "raw": "2024-05-27",
+        "value": "2024-05-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "사업부문장",
+      "reason": "프로젝트 성공적 완료 및 팀 관리에서 우수성을 인정받아 수여됨",
+      "errors": []
+    },
+    {
+      "row_id": "V312:65",
+      "title": "최고 성과상",
+      "award_date": {
+        "raw": "2025-10-30",
+        "value": "2025-10-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "프로젝트 성과 극대화 및 고객 만족도 향상에 기여하여 수여됨",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V312:35:project:0",
+      "type": "PROJECT",
+      "row_id": "V312:35",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "25년 공공사업팀 활동관리_SFDC",
+      "clean": "25년 공공사업팀 활동관리_SFDC",
+      "key": "25년공공사업팀활동관리sfdc",
+      "attrs": {
+        "name": "25년 공공사업팀 활동관리_SFDC",
+        "year": 2025,
+        "name_without_year": "공공사업팀 활동관리_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "공공사업팀활동관리sfdc",
+        "key_without_suffix": "25년공공사업팀활동관리",
+        "program_name_key": "공공사업팀활동관리sfdc"
+      },
+      "context": {
+        "project": "25년 공공사업팀 활동관리_SFDC",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:35:client:0",
+      "type": "CLIENT",
+      "row_id": "V312:35",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK AX",
+      "clean": "SK AX",
+      "key": "skax",
+      "attrs": {
+        "name": "SK AX",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "25년 공공사업팀 활동관리_SFDC",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:35:role:0",
+      "type": "ROLE",
+      "row_id": "V312:35",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PM담당",
+      "clean": "PM담당",
+      "key": "pm담당",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "25년 공공사업팀 활동관리_SFDC",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:35:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V312:35",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "25년 공공사업팀 활동관리_SFDC",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V312:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+      "clean": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+      "key": "24년sk브로드밴드서비스품질데이터허브전환phaseii구축",
+      "attrs": {
+        "name": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "year": 2024,
+        "name_without_year": "SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "stage": 2,
+        "stage_raw": "Phase II",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드서비스품질데이터허브전환phaseii구축",
+        "key_without_suffix": "24년sk브로드밴드서비스품질데이터허브전환phaseii구축",
+        "program_name_key": "sk브로드밴드서비스품질데이터허브"
+      },
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V312:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK브로드",
+      "clean": "SK브로드",
+      "key": "sk브로드",
+      "attrs": {
+        "name": "SK브로드",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:role:0",
+      "type": "ROLE",
+      "row_id": "V312:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PM",
+      "clean": "인프라 PM",
+      "key": "인프라pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V312:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Ansible",
+      "clean": "Ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "Ansible"
+      },
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V312:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "kafka connect",
+      "clean": "kafka connect",
+      "key": "kafkaconnect",
+      "attrs": {
+        "name": "kafka connect"
+      },
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V312:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:skills:3",
+      "type": "SKILL",
+      "row_id": "V312:36",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "그라파나",
+      "clean": "그라파나",
+      "key": "그라파나",
+      "attrs": {
+        "name": "그라파나"
+      },
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:skills:4",
+      "type": "SKILL",
+      "row_id": "V312:36",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "ZABBIX",
+      "clean": "ZABBIX",
+      "key": "zabbix",
+      "attrs": {
+        "name": "ZABBIX"
+      },
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:skills:5",
+      "type": "SKILL",
+      "row_id": "V312:36",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "Nginx",
+      "clean": "Nginx",
+      "key": "nginx",
+      "attrs": {
+        "name": "Nginx"
+      },
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V312:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "'24년 SK브로드밴드 서비스 품질 데이터 허브 전환 Phase II 구축",
+        "clients": [
+          "SK브로드"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-11-25",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V312:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+      "clean": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+      "key": "2024년sk가스내부통제관리전환구축wf1팀",
+      "attrs": {
+        "name": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "year": 2024,
+        "name_without_year": "SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스내부통제관리전환구축wf1팀",
+        "key_without_suffix": "2024년sk가스내부통제관리전환구축",
+        "program_name_key": "sk가스내부통제관리wf1팀"
+      },
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V312:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK가스(주)",
+      "clean": "SK가스(주)",
+      "key": "sk가스",
+      "attrs": {
+        "name": "SK가스",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:role:0",
+      "type": "ROLE",
+      "row_id": "V312:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "SK가스 내부 통제 관리 전환 구축 프로젝트에서 운영 엔지니어로서 시스템 안정성 확보 및 성능 최적화 작업을 수행하였습니다.",
+      "clean": "SK가스 내부 통제 관리 전환 구축 프로젝트에서 운영 엔지니어로서 시스템 안정성 확보 및 성능 최적화 작업을 수행하였습니다.",
+      "key": "sk가스내부통제관리전환구축프로젝트에서운영엔지니어로서시스템안정성확보및성능최적화작업을수행하였습니다",
+      "attrs": {
+        "role_core": "운영 엔지니어",
+        "detail": "SK가스 내부 통제 관리 전환 구축 프로젝트에서 로서 시스템 안정성 확보 및 성능 최적화 작업을 수행하였습니다.",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V312:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Spring Boot",
+      "clean": "Spring Boot",
+      "key": "springboot",
+      "attrs": {
+        "name": "Spring Boot"
+      },
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V312:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V312:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "maven",
+      "clean": "maven",
+      "key": "maven",
+      "attrs": {
+        "name": "maven"
+      },
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:skills:3",
+      "type": "SKILL",
+      "row_id": "V312:37",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "JAVA",
+      "clean": "JAVA",
+      "key": "java",
+      "attrs": {
+        "name": "JAVA"
+      },
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:skills:4",
+      "type": "SKILL",
+      "row_id": "V312:37",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "Grafana",
+      "clean": "Grafana",
+      "key": "grafana",
+      "attrs": {
+        "name": "Grafana"
+      },
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:skills:5",
+      "type": "SKILL",
+      "row_id": "V312:37",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "Spring Security 3.x",
+      "clean": "Spring Security 3.x",
+      "key": "springsecurity3.x",
+      "attrs": {
+        "name": "Spring Security 3.x"
+      },
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V312:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "2024년 SK가스 내부 통제 관리 전환 구축-WF1팀",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V312:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+      "clean": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+      "key": "한국장학재단2024년학자금대출업무운영분석설계",
+      "attrs": {
+        "name": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "year": 2024,
+        "name_without_year": "한국장학재단 학자금 대출 업무 운영_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장학재단학자금대출업무운영분석설계",
+        "key_without_suffix": "한국장학재단2024년학자금대출업무운영",
+        "program_name_key": "한국장학재단학자금대출업무분석설계"
+      },
+      "context": {
+        "project": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "clients": [],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:38:role:0",
+      "type": "ROLE",
+      "row_id": "V312:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "수석 DBA",
+      "clean": "수석 DBA",
+      "key": "수석dba",
+      "attrs": {
+        "role_core": "DBA",
+        "detail": null,
+        "titles": [
+          "수석"
+        ],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "clients": [],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V312:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "sprinboot",
+      "clean": "sprinboot",
+      "key": "sprinboot",
+      "attrs": {
+        "name": "sprinboot"
+      },
+      "context": {
+        "project": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "clients": [],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V312:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "GRAFANA",
+      "clean": "GRAFANA",
+      "key": "grafana",
+      "attrs": {
+        "name": "GRAFANA"
+      },
+      "context": {
+        "project": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "clients": [],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V312:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "한국장학재단 2024년 학자금 대출 업무 운영_분석설계",
+        "clients": [],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V312:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+      "clean": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+      "key": "한미반도체2022년실적정산데이터전환구축1팀",
+      "attrs": {
+        "name": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "year": 2022,
+        "name_without_year": "한미반도체 실적 정산 데이터 전환 구축-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한미반도체실적정산데이터전환구축1팀",
+        "key_without_suffix": "한미반도체2022년실적정산데이터전환구축",
+        "program_name_key": "한미반도체실적정산데이터1팀"
+      },
+      "context": {
+        "project": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "한미 반도체"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-08-21",
+        "end": "2023-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V312:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한미 반도체",
+      "clean": "한미 반도체",
+      "key": "한미반도체",
+      "attrs": {
+        "name": "한미 반도체",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "한미 반도체"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-08-21",
+        "end": "2023-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:39:role:0",
+      "type": "ROLE",
+      "row_id": "V312:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "DBA",
+      "clean": "DBA",
+      "key": "dba",
+      "attrs": {
+        "role_core": "DBA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "한미 반도체"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-08-21",
+        "end": "2023-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V312:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "java",
+      "clean": "java",
+      "key": "java",
+      "attrs": {
+        "name": "java"
+      },
+      "context": {
+        "project": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "한미 반도체"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-08-21",
+        "end": "2023-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V312:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "CSS",
+      "clean": "CSS",
+      "key": "css",
+      "attrs": {
+        "name": "CSS"
+      },
+      "context": {
+        "project": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "한미 반도체"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-08-21",
+        "end": "2023-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:39:skills:2",
+      "type": "SKILL",
+      "row_id": "V312:39",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "한미 반도체"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-08-21",
+        "end": "2023-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V312:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "한미반도체 2022년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "한미 반도체"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-08-21",
+        "end": "2023-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V312:44:team:0",
+      "type": "TEAM",
+      "row_id": "V312:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "통신서비스1 팀",
+      "clean": "통신서비스1 팀",
+      "key": "통신서비스1팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-10-30",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V312:45:team:0",
+      "type": "TEAM",
+      "row_id": "V312:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스사업3팀",
+      "clean": "서비스사업3팀",
+      "key": "서비스사업3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-06-29",
+        "end": "2026-10-29",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V312:46:team:0",
+      "type": "TEAM",
+      "row_id": "V312:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "보안사업2",
+      "clean": "보안사업2",
+      "key": "보안사업2",
+      "attrs": {},
+      "context": {
+        "start": "2024-10-16",
+        "end": "2025-06-28",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V312:47:team:0",
+      "type": "TEAM",
+      "row_id": "V312:47",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "국방_soc사업팀",
+      "clean": "국방_soc사업팀",
+      "key": "국방soc사업팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-08-21",
+        "end": "2024-10-15",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V312:13:job:0",
+      "type": "JOB",
+      "row_id": "V312:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "InfrastructurePM"
+      }
+    },
+    {
+      "mention_id": "V312:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V312:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "InfrastructurePM"
+      }
+    },
+    {
+      "mention_id": "V312:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V312:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "InfrastructurePM",
+      "clean": "InfrastructurePM",
+      "key": "infrastructurepm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "InfrastructurePM"
+      }
+    },
+    {
+      "mention_id": "V312:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V312:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Nginx",
+      "clean": "Nginx",
+      "key": "nginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V312:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V312:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V312:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V312:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V312:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V312:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "방화벽",
+      "clean": "방화벽",
+      "key": "방화벽",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V312:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V312:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V312:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V312:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V312:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V312:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "CERTIFIED KUBERNETES SECURITY SPECIALIST (CKS)",
+      "clean": "CERTIFIED KUBERNETES SECURITY SPECIALIST (CKS)",
+      "key": "certifiedkubernetessecurityspecialistcks",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2021-09-25",
+        "name": "CERTIFIED KUBERNETES SECURITY SPECIALIST (CKS)",
+        "issuer": "The Linux Foundation"
+      }
+    },
+    {
+      "mention_id": "V312:53:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V312:53",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "PE(정보관리)",
+      "clean": "PE(정보관리)",
+      "key": "pe정보관리",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2024-08-29",
+        "name": "PE(정보관리)",
+        "issuer": "한국산업인력공단"
+      }
+    },
+    {
+      "mention_id": "V312:54:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V312:54",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Ccie",
+      "clean": "Ccie",
+      "key": "ccie",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2021-05-13",
+        "name": "Ccie",
+        "issuer": "Cisco"
+      }
+    }
+  ]
+}

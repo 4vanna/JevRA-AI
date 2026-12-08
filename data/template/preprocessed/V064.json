@@ -1,0 +1,1852 @@
+{
+  "file_id": "V064",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V064:8",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.6년",
+        "근속연수": "2.6년"
+      }
+    },
+    {
+      "id": "V064:13",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Architect",
+        "직무등급": "Associate",
+        "스킬셋": "InfraArchitect",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "2년 7개월",
+        "스킬셋 부여일": "2025-11-26",
+        "설명": "• Infra Architect 분야에서 중급 기술 수준을 보유하고 있습니다.<br>• 프로젝트 경험과 실적이 풍부합니다."
+      }
+    },
+    {
+      "id": "V064:25",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Application Framework Software (Front-end, Back-end)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V064:26",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Infrastructure Design (On-Premise/Baremetal)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V064:27",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Interface Architecture 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V064:28",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Javascript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V064:29",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V064:30",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Rabbit",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V064:31",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "dr 설계, 모의훈련 계획",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V064:32",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "KAFKA",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V064:37",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "고객사": "서울특별시",
+        "도메인": "공공",
+        "수행역할": "Ta",
+        "시작일": "20250307",
+        "종료일": "20251018",
+        "보유기술": "Transport layer security, apachespark / Airflow",
+        "고객커버범위": "-",
+        "주요성과": "데이터 마이그레이션 전환율 98% 달성<br>프로젝트 일정 10일 단축"
+      }
+    },
+    {
+      "id": "V064:38",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "고객사": "NaverCo",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "운영SA",
+        "시작일": "20240609",
+        "종료일": "20240731",
+        "보유기술": "TERRAFORM/NEXUS REPOSITORY, prometheus",
+        "고객커버범위": "-",
+        "주요성과": "운영 안정성 99.9% 이상 유지<br>서비스 가용성 100% 달성"
+      }
+    },
+    {
+      "id": "V064:39",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "노랑풍선 24년 온라인 여행 예약 운영",
+        "고객사": "㈜노랑풍선",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "Ta로서 노랑풍선 온라인 여행 예약 운영에 참여하며 시스템의 안정성을 높이는 데 기여했습니다.",
+        "시작일": "20240328",
+        "종료일": "20241231",
+        "보유기술": "자바스크립트 , linux",
+        "고객커버범위": "-",
+        "주요성과": "서비스 가동율 99.9% 달성<br>고객 서비스 응답 시간 20% 개선"
+      }
+    },
+    {
+      "id": "V064:44",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Infra운영1팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2026-10-13",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": ""
+      }
+    },
+    {
+      "id": "V064:45",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공사업2",
+        "발령 기간": "2년 0개월",
+        "시작일": "2024-09-29",
+        "종료일": "2026-10-12",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 서울특별시 업무 데이터 마이그레이션 2차 — 개발 담당<br>- 노랑풍선 2024년 온라인 여행 예약 운영 — 사업관리자<br>- 운영 지원 — PL"
+      }
+    },
+    {
+      "id": "V064:46",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "보안사업2",
+        "발령 기간": "0년 6개월",
+        "시작일": "2024-03-28",
+        "종료일": "2024-09-28",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 네이버 2024년 서비스 운영 관제 유지관리 — 장애 대응 담당"
+      }
+    },
+    {
+      "id": "V064:51",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "무선설비 기사",
+        "발급기관": "한국방송통신전파진흥원",
+        "구분": "국가인증",
+        "취득일": "2022-08-09"
+      }
+    },
+    {
+      "id": "V064:52",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "HP AIS ProLiant Windows",
+        "발급기관": "HP",
+        "구분": "Vendor인증",
+        "취득일": "2026-04-13"
+      }
+    },
+    {
+      "id": "V064:53",
+      "member_id": null,
+      "file_id": "V064",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2021-12-01"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V064:8",
+    "total_years": 2.6,
+    "tenure_years": 2.6
+  },
+  "profile_job": [
+    {
+      "row_id": "V064:13",
+      "job": {
+        "raw": "Architect",
+        "clean": "Architect",
+        "key": "architect"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "InfraArchitect",
+        "clean": "InfraArchitect",
+        "key": "infraarchitect"
+      },
+      "level": 2,
+      "career": "2년 7개월",
+      "career_months": 31,
+      "granted_date": {
+        "raw": "2025-11-26",
+        "value": "2025-11-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V064:44",
+      "team": {
+        "raw": "Infra운영1팀",
+        "clean": "Infra운영1팀",
+        "key": "infra운영1팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2026-10-13",
+        "value": "2026-10-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V064:45",
+      "team": {
+        "raw": "공공사업2",
+        "clean": "공공사업2",
+        "key": "공공사업2"
+      },
+      "assignment_item": [
+        "개발 담당",
+        "사업관리자",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2024-09-29",
+        "value": "2024-09-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-10-12",
+        "value": "2026-10-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V064:46",
+      "team": {
+        "raw": "보안사업2",
+        "clean": "보안사업2",
+        "key": "보안사업2"
+      },
+      "assignment_item": [
+        "장애 대응 담당"
+      ],
+      "start_date": {
+        "raw": "2024-03-28",
+        "value": "2024-03-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-09-28",
+        "value": "2024-09-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V064:37",
+      "file_id": "V064",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "‘25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "clean": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "key": "25년서울특별시업무데이터마이그레이션2차",
+        "name": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "year": 2025,
+        "name_without_year": "서울특별시 업무 데이터 마이그레이션 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서울특별시업무데이터마이그레이션2차",
+        "key_without_suffix": "25년서울특별시업무데이터마이그레이션2차",
+        "program_name_key": "서울특별시업무데이터"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "서울특별시",
+          "clean": "서울특별시",
+          "key": "서울특별시",
+          "name": "서울특별시",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Ta",
+          "clean": "Ta",
+          "key": "ta",
+          "role_core": "TA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        },
+        {
+          "raw": "apachespark",
+          "clean": "apachespark",
+          "key": "apachespark",
+          "name": "apachespark"
+        },
+        {
+          "raw": "Airflow",
+          "clean": "Airflow",
+          "key": "airflow",
+          "name": "Airflow"
+        }
+      ],
+      "achievement": "데이터 마이그레이션 전환율 98% 달성<br>프로젝트 일정 10일 단축",
+      "start_date": {
+        "raw": "20250307",
+        "value": "2025-03-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251018",
+        "value": "2025-10-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V064:38",
+      "file_id": "V064",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "clean": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "key": "2024년서비스운영관제유지management네이버",
+        "name": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "year": 2024,
+        "name_without_year": "서비스 운영 관제 유지Management(네이버)",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서비스운영관제유지management네이버",
+        "key_without_suffix": "2024년서비스운영관제유지management네이버",
+        "program_name_key": "서비스관제유지management네이버"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "NaverCo",
+          "clean": "NaverCo",
+          "key": "naverco",
+          "name": "NaverCo",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "운영SA",
+          "clean": "운영SA",
+          "key": "운영sa",
+          "role_core": "SA",
+          "detail": "운영",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "TERRAFORM",
+          "clean": "TERRAFORM",
+          "key": "terraform",
+          "name": "TERRAFORM"
+        },
+        {
+          "raw": "NEXUS REPOSITORY",
+          "clean": "NEXUS REPOSITORY",
+          "key": "nexusrepository",
+          "name": "NEXUS REPOSITORY"
+        },
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        }
+      ],
+      "achievement": "운영 안정성 99.9% 이상 유지<br>서비스 가용성 100% 달성",
+      "start_date": {
+        "raw": "20240609",
+        "value": "2024-06-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240731",
+        "value": "2024-07-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V064:39",
+      "file_id": "V064",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "노랑풍선 24년 온라인 여행 예약 운영",
+        "clean": "노랑풍선 24년 온라인 여행 예약 운영",
+        "key": "노랑풍선24년온라인여행예약운영",
+        "name": "노랑풍선 24년 온라인 여행 예약 운영",
+        "year": 2024,
+        "name_without_year": "노랑풍선 온라인 여행 예약 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "노랑풍선온라인여행예약운영",
+        "key_without_suffix": "노랑풍선24년온라인여행예약운영",
+        "program_name_key": "노랑풍선온라인여행예약"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "㈜노랑풍선",
+          "clean": "(주)노랑풍선",
+          "key": "노랑풍선",
+          "name": "노랑풍선",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Ta로서 노랑풍선 온라인 여행 예약 운영에 참여하며 시스템의 안정성을 높이는 데 기여했습니다.",
+          "clean": "Ta로서 노랑풍선 온라인 여행 예약 운영에 참여하며 시스템의 안정성을 높이는 데 기여했습니다.",
+          "key": "ta로서노랑풍선온라인여행예약운영에참여하며시스템의안정성을높이는데기여했습니다",
+          "role_core": "TA",
+          "detail": "로서 노랑풍선 온라인 여행 예약 운영에 참여하며 시스템의 안정성을 높이는 데 기여했습니다.",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "자바스크립트",
+          "clean": "자바스크립트",
+          "key": "자바스크립트",
+          "name": "자바스크립트"
+        },
+        {
+          "raw": "linux",
+          "clean": "linux",
+          "key": "linux",
+          "name": "linux"
+        }
+      ],
+      "achievement": "서비스 가동율 99.9% 달성<br>고객 서비스 응답 시간 20% 개선",
+      "start_date": {
+        "raw": "20240328",
+        "value": "2024-03-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V064:18",
+      "sentence": "IT 인프라 아키텍처 설계 및 최적화 역량 보유"
+    },
+    {
+      "row_id": "V064:19",
+      "sentence": "복잡한 시스템 통합 솔루션 구현 능력"
+    },
+    {
+      "row_id": "V064:20",
+      "sentence": "고가용성 시스템 구축 경험"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V064:25",
+      "category": null,
+      "skill": {
+        "raw": "Application Framework Software (Front-end, Back-end)",
+        "clean": "Application Framework Software (Front-end, Back-end)",
+        "key": "applicationframeworksoftwarefrontendbackend"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V064:26",
+      "category": null,
+      "skill": {
+        "raw": "Infrastructure Design (On-Premise/Baremetal)",
+        "clean": "Infrastructure Design (On-Premise/Baremetal)",
+        "key": "infrastructuredesignonpremisebaremetal"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V064:27",
+      "category": null,
+      "skill": {
+        "raw": "Interface Architecture 수립",
+        "clean": "Interface Architecture 수립",
+        "key": "interfacearchitecture수립"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V064:28",
+      "category": null,
+      "skill": {
+        "raw": "Javascript",
+        "clean": "Javascript",
+        "key": "javascript"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V064:29",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V064:30",
+      "category": null,
+      "skill": {
+        "raw": "Rabbit",
+        "clean": "Rabbit",
+        "key": "rabbit"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V064:31",
+      "category": null,
+      "skill": {
+        "raw": "dr 설계, 모의훈련 계획",
+        "clean": "dr 설계, 모의훈련 계획",
+        "key": "dr설계모의훈련계획"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V064:32",
+      "category": null,
+      "skill": {
+        "raw": "KAFKA",
+        "clean": "KAFKA",
+        "key": "kafka"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V064:51",
+      "name": {
+        "raw": "무선설비 기사",
+        "clean": "무선설비 기사",
+        "key": "무선설비기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국방송통신전파진흥원",
+        "clean": "한국방송통신전파진흥원",
+        "key": "한국방송통신전파진흥원",
+        "name": "한국방송통신전파진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-08-09",
+        "value": "2022-08-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V064:52",
+      "name": {
+        "raw": "HP AIS ProLiant Windows",
+        "clean": "HP AIS ProLiant Windows",
+        "key": "hpaisproliantwindows"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "HP",
+        "clean": "HP",
+        "key": "hp",
+        "name": "HP",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-04-13",
+        "value": "2026-04-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V064:53",
+      "name": {
+        "raw": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+        "clean": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+        "key": "awscertifiedmachinelearningspecialty"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-12-01",
+        "value": "2021-12-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V064:58",
+      "title": "기술자문",
+      "scope": "대외",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2026-10-19",
+        "value": "2026-10-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-10-31",
+        "value": "2026-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "대외적으로 IT 인프라 설계에 대한 자문 활동을 진행하고 있습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V064:59",
+      "title": "기타",
+      "scope": "사내",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-02-10",
+        "value": "2026-02-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-04-11",
+        "value": "2026-04-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내에서 다양한 프로젝트의 기술적 지원을 담당하고 있습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V064:60",
+      "title": "기타",
+      "scope": "대외",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-08-27",
+        "value": "2026-08-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-08-27",
+        "value": "2026-08-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "대외적으로 기술 세미나에서 발표 활동을 진행하고 있습니다.",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V064:65",
+      "title": "우수 성과 포상",
+      "award_date": {
+        "raw": "2025-07-02",
+        "value": "2025-07-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "이사",
+      "reason": "프로젝트 성과 및 고객 만족도 제고에 기여하였기에 수여됨.",
+      "errors": []
+    },
+    {
+      "row_id": "V064:66",
+      "title": "모범 직원 포상",
+      "award_date": {
+        "raw": "2026-10-14",
+        "value": "2026-10-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "팀 프로젝트에서 뛰어난 리더십 발휘로 수여됨.",
+      "errors": []
+    },
+    {
+      "row_id": "V064:67",
+      "title": "프로젝트 성공 포상",
+      "award_date": {
+        "raw": "2026-07-01",
+        "value": "2026-07-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "부서장",
+      "reason": "중요 프로젝트에서의 우수한 기여로 수여됨.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V064:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V064:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘25년 서울특별시 업무 데이터 마이그레이션 2차",
+      "clean": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+      "key": "25년서울특별시업무데이터마이그레이션2차",
+      "attrs": {
+        "name": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "year": 2025,
+        "name_without_year": "서울특별시 업무 데이터 마이그레이션 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서울특별시업무데이터마이그레이션2차",
+        "key_without_suffix": "25년서울특별시업무데이터마이그레이션2차",
+        "program_name_key": "서울특별시업무데이터"
+      },
+      "context": {
+        "project": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-07",
+        "end": "2025-10-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V064:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "서울특별시",
+      "clean": "서울특별시",
+      "key": "서울특별시",
+      "attrs": {
+        "name": "서울특별시",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-07",
+        "end": "2025-10-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:37:role:0",
+      "type": "ROLE",
+      "row_id": "V064:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Ta",
+      "clean": "Ta",
+      "key": "ta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-07",
+        "end": "2025-10-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V064:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-07",
+        "end": "2025-10-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V064:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "apachespark",
+      "clean": "apachespark",
+      "key": "apachespark",
+      "attrs": {
+        "name": "apachespark"
+      },
+      "context": {
+        "project": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-07",
+        "end": "2025-10-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V064:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Airflow",
+      "clean": "Airflow",
+      "key": "airflow",
+      "attrs": {
+        "name": "Airflow"
+      },
+      "context": {
+        "project": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-07",
+        "end": "2025-10-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V064:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "'25년 서울특별시 업무 데이터 마이그레이션 2차",
+        "clients": [
+          "서울특별시"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-07",
+        "end": "2025-10-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V064:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2024년 서비스 운영 관제 유지Management(네이버)",
+      "clean": "2024년 서비스 운영 관제 유지Management(네이버)",
+      "key": "2024년서비스운영관제유지management네이버",
+      "attrs": {
+        "name": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "year": 2024,
+        "name_without_year": "서비스 운영 관제 유지Management(네이버)",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서비스운영관제유지management네이버",
+        "key_without_suffix": "2024년서비스운영관제유지management네이버",
+        "program_name_key": "서비스관제유지management네이버"
+      },
+      "context": {
+        "project": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-09",
+        "end": "2024-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V064:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "NaverCo",
+      "clean": "NaverCo",
+      "key": "naverco",
+      "attrs": {
+        "name": "NaverCo",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-09",
+        "end": "2024-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:38:role:0",
+      "type": "ROLE",
+      "row_id": "V064:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영SA",
+      "clean": "운영SA",
+      "key": "운영sa",
+      "attrs": {
+        "role_core": "SA",
+        "detail": "운영",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-09",
+        "end": "2024-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V064:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "TERRAFORM",
+      "clean": "TERRAFORM",
+      "key": "terraform",
+      "attrs": {
+        "name": "TERRAFORM"
+      },
+      "context": {
+        "project": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-09",
+        "end": "2024-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V064:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "NEXUS REPOSITORY",
+      "clean": "NEXUS REPOSITORY",
+      "key": "nexusrepository",
+      "attrs": {
+        "name": "NEXUS REPOSITORY"
+      },
+      "context": {
+        "project": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-09",
+        "end": "2024-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V064:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-09",
+        "end": "2024-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V064:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "2024년 서비스 운영 관제 유지Management(네이버)",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-09",
+        "end": "2024-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V064:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "노랑풍선 24년 온라인 여행 예약 운영",
+      "clean": "노랑풍선 24년 온라인 여행 예약 운영",
+      "key": "노랑풍선24년온라인여행예약운영",
+      "attrs": {
+        "name": "노랑풍선 24년 온라인 여행 예약 운영",
+        "year": 2024,
+        "name_without_year": "노랑풍선 온라인 여행 예약 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "노랑풍선온라인여행예약운영",
+        "key_without_suffix": "노랑풍선24년온라인여행예약운영",
+        "program_name_key": "노랑풍선온라인여행예약"
+      },
+      "context": {
+        "project": "노랑풍선 24년 온라인 여행 예약 운영",
+        "clients": [
+          "노랑풍선"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V064:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜노랑풍선",
+      "clean": "(주)노랑풍선",
+      "key": "노랑풍선",
+      "attrs": {
+        "name": "노랑풍선",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "노랑풍선 24년 온라인 여행 예약 운영",
+        "clients": [
+          "노랑풍선"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:39:role:0",
+      "type": "ROLE",
+      "row_id": "V064:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Ta로서 노랑풍선 온라인 여행 예약 운영에 참여하며 시스템의 안정성을 높이는 데 기여했습니다.",
+      "clean": "Ta로서 노랑풍선 온라인 여행 예약 운영에 참여하며 시스템의 안정성을 높이는 데 기여했습니다.",
+      "key": "ta로서노랑풍선온라인여행예약운영에참여하며시스템의안정성을높이는데기여했습니다",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "로서 노랑풍선 온라인 여행 예약 운영에 참여하며 시스템의 안정성을 높이는 데 기여했습니다.",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "노랑풍선 24년 온라인 여행 예약 운영",
+        "clients": [
+          "노랑풍선"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V064:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "자바스크립트",
+      "clean": "자바스크립트",
+      "key": "자바스크립트",
+      "attrs": {
+        "name": "자바스크립트"
+      },
+      "context": {
+        "project": "노랑풍선 24년 온라인 여행 예약 운영",
+        "clients": [
+          "노랑풍선"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V064:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "linux",
+      "clean": "linux",
+      "key": "linux",
+      "attrs": {
+        "name": "linux"
+      },
+      "context": {
+        "project": "노랑풍선 24년 온라인 여행 예약 운영",
+        "clients": [
+          "노랑풍선"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V064:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "노랑풍선 24년 온라인 여행 예약 운영",
+        "clients": [
+          "노랑풍선"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V064:44:team:0",
+      "type": "TEAM",
+      "row_id": "V064:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Infra운영1팀",
+      "clean": "Infra운영1팀",
+      "key": "infra운영1팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-10-13",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V064:45:team:0",
+      "type": "TEAM",
+      "row_id": "V064:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공사업2",
+      "clean": "공공사업2",
+      "key": "공공사업2",
+      "attrs": {},
+      "context": {
+        "start": "2024-09-29",
+        "end": "2026-10-12",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V064:46:team:0",
+      "type": "TEAM",
+      "row_id": "V064:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "보안사업2",
+      "clean": "보안사업2",
+      "key": "보안사업2",
+      "attrs": {},
+      "context": {
+        "start": "2024-03-28",
+        "end": "2024-09-28",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V064:13:job:0",
+      "type": "JOB",
+      "row_id": "V064:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Architect",
+      "clean": "Architect",
+      "key": "architect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V064:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V064:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V064:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V064:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "InfraArchitect",
+      "clean": "InfraArchitect",
+      "key": "infraarchitect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V064:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V064:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Application Framework Software (Front-end, Back-end)",
+      "clean": "Application Framework Software (Front-end, Back-end)",
+      "key": "applicationframeworksoftwarefrontendbackend",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V064:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V064:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Infrastructure Design (On-Premise/Baremetal)",
+      "clean": "Infrastructure Design (On-Premise/Baremetal)",
+      "key": "infrastructuredesignonpremisebaremetal",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V064:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V064:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Interface Architecture 수립",
+      "clean": "Interface Architecture 수립",
+      "key": "interfacearchitecture수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V064:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V064:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Javascript",
+      "clean": "Javascript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V064:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V064:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V064:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V064:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Rabbit",
+      "clean": "Rabbit",
+      "key": "rabbit",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V064:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V064:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "dr 설계, 모의훈련 계획",
+      "clean": "dr 설계, 모의훈련 계획",
+      "key": "dr설계모의훈련계획",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V064:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V064:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "KAFKA",
+      "clean": "KAFKA",
+      "key": "kafka",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V064:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V064:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "무선설비 기사",
+      "clean": "무선설비 기사",
+      "key": "무선설비기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2022-08-09",
+        "name": "무선설비 기사",
+        "issuer": "한국방송통신전파진흥원"
+      }
+    },
+    {
+      "mention_id": "V064:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V064:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "HP AIS ProLiant Windows",
+      "clean": "HP AIS ProLiant Windows",
+      "key": "hpaisproliantwindows",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-04-13",
+        "name": "HP AIS ProLiant Windows",
+        "issuer": "HP"
+      }
+    },
+    {
+      "mention_id": "V064:53:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V064:53",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+      "clean": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+      "key": "awscertifiedmachinelearningspecialty",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2021-12-01",
+        "name": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+        "issuer": "Amazon Web Services"
+      }
+    }
+  ]
+}

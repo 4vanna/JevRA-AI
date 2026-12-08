@@ -1,0 +1,1183 @@
+{
+  "file_id": "V089",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V089:8",
+      "member_id": null,
+      "file_id": "V089",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.2년",
+        "근속연수": "2.2년"
+      }
+    },
+    {
+      "id": "V089:13",
+      "member_id": null,
+      "file_id": "V089",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "아키텍트",
+        "직무등급": "Associate",
+        "스킬셋": "InfraArchitect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 3개월",
+        "스킬셋 부여일": "2025-04-15",
+        "설명": "• 다양한 인프라 아키텍처 솔루션 설계 경험<br>• 대규모 시스템 융합 개발에 대한 이해<br>• 철저한 문제 분석 능력 및 기술적 통찰력"
+      }
+    },
+    {
+      "id": "V089:25",
+      "member_id": null,
+      "file_id": "V089",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V089:26",
+      "member_id": null,
+      "file_id": "V089",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V089:27",
+      "member_id": null,
+      "file_id": "V089",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JavaScript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V089:32",
+      "member_id": null,
+      "file_id": "V089",
+      "line": 32,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "고객사": "주성엔지니어링대전사업장",
+        "도메인": "제조대외",
+        "수행역할": "Ta",
+        "시작일": "20250311",
+        "종료일": "20251028",
+        "보유기술": "Pythn<br>깃, Kafka / Transport layer security / Pythn",
+        "고객커버범위": "-",
+        "주요성과": "생산 이력 데이터 정확성 95% 이상 달성<br>마이그레이션 시간 40% 단축"
+      }
+    },
+    {
+      "id": "V089:33",
+      "member_id": null,
+      "file_id": "V089",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "고객사": "유진T",
+        "도메인": "제조대외",
+        "수행역할": "Backend Developer 역할",
+        "시작일": "20240728",
+        "종료일": "20241211",
+        "보유기술": "제이미터 / OAuth 2.0, JENKINS, ANSI SQL<br>Jest, js (JavaScript)",
+        "고객커버범위": "-",
+        "주요성과": "운영 효율성 25% 개선<br>데이터 정확도 99.9% 유지"
+      }
+    },
+    {
+      "id": "V089:38",
+      "member_id": null,
+      "file_id": "V089",
+      "line": 38,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공사업 2팀",
+        "발령 기간": "1년 5개월",
+        "시작일": "2026-05-03",
+        "종료일": "2027-10-11",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 프로젝트 관리 — 사업관리자<br>- 이슈 관리 — PL<br>- 문서화 — 기술 지원"
+      }
+    },
+    {
+      "id": "V089:39",
+      "member_id": null,
+      "file_id": "V089",
+      "line": 39,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공컨설팅팀",
+        "발령 기간": "1년 9개월",
+        "시작일": "2024-07-28",
+        "종료일": "2026-05-02",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 주성엔지니어링 생산 이력 데이터 마이그레이션 2차 — TA<br>- 유진테크 2024년 장비 부품 이력 추적 운영 — 개발 담당"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V089:8",
+    "total_years": 2.2,
+    "tenure_years": 2.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V089:13",
+      "job": {
+        "raw": "아키텍트",
+        "clean": "아키텍트",
+        "key": "아키텍트"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "InfraArchitect",
+        "clean": "InfraArchitect",
+        "key": "infraarchitect"
+      },
+      "level": 1,
+      "career": "2년 3개월",
+      "career_months": 27,
+      "granted_date": {
+        "raw": "2025-04-15",
+        "value": "2025-04-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V089:38",
+      "team": {
+        "raw": "공공사업 2팀",
+        "clean": "공공사업 2팀",
+        "key": "공공사업2팀"
+      },
+      "assignment_item": [
+        "사업관리자",
+        "PL",
+        "기술 지원"
+      ],
+      "start_date": {
+        "raw": "2026-05-03",
+        "value": "2026-05-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-10-11",
+        "value": "2027-10-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V089:39",
+      "team": {
+        "raw": "공공컨설팅팀",
+        "clean": "공공컨설팅팀",
+        "key": "공공컨설팅팀"
+      },
+      "assignment_item": [
+        "TA",
+        "개발 담당"
+      ],
+      "start_date": {
+        "raw": "2024-07-28",
+        "value": "2024-07-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-05-02",
+        "value": "2026-05-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V089:32",
+      "file_id": "V089",
+      "line": 32,
+      "period_group": null,
+      "project": {
+        "raw": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clean": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "key": "25년주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "name": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "year": 2025,
+        "name_without_year": "주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "key_without_suffix": "25년주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "program_name_key": "주성엔지니어링생산이력데이터"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [
+        {
+          "raw": "주성엔지니어링대전사업장",
+          "clean": "주성엔지니어링대전사업장",
+          "key": "주성엔지니어링대전사업장",
+          "name": "주성엔지니어링대전사업장",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Ta",
+          "clean": "Ta",
+          "key": "ta",
+          "role_core": "TA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Pythn",
+          "clean": "Pythn",
+          "key": "pythn",
+          "name": "Pythn"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "Kafka",
+          "clean": "Kafka",
+          "key": "kafka",
+          "name": "Kafka"
+        },
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        }
+      ],
+      "achievement": "생산 이력 데이터 정확성 95% 이상 달성<br>마이그레이션 시간 40% 단축",
+      "start_date": {
+        "raw": "20250311",
+        "value": "2025-03-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251028",
+        "value": "2025-10-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V089:33",
+      "file_id": "V089",
+      "line": 33,
+      "period_group": null,
+      "project": {
+        "raw": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clean": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "key": "유진테크2024년장비부품이력추적운영pjt",
+        "name": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "year": 2024,
+        "name_without_year": "[유진테크] 장비 부품 이력 추적 운영 PJT",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유진테크장비부품이력추적운영pjt",
+        "key_without_suffix": "유진테크2024년장비부품이력추적운영pjt",
+        "program_name_key": "유진테크장비부품이력추적pjt"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [
+        {
+          "raw": "유진T",
+          "clean": "유진T",
+          "key": "유진t",
+          "name": "유진T",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Backend Developer 역할",
+          "clean": "Backend Developer 역할",
+          "key": "backenddeveloper역할",
+          "role_core": "백엔드 개발자",
+          "detail": "역할",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "제이미터",
+          "clean": "제이미터",
+          "key": "제이미터",
+          "name": "제이미터"
+        },
+        {
+          "raw": "OAuth 2.0",
+          "clean": "OAuth 2.0",
+          "key": "oauth2.0",
+          "name": "OAuth 2.0"
+        },
+        {
+          "raw": "JENKINS",
+          "clean": "JENKINS",
+          "key": "jenkins",
+          "name": "JENKINS"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        },
+        {
+          "raw": "Jest",
+          "clean": "Jest",
+          "key": "jest",
+          "name": "Jest"
+        },
+        {
+          "raw": "js (JavaScript)",
+          "clean": "js (JavaScript)",
+          "key": "jsjavascript",
+          "name": "js (JavaScript)"
+        }
+      ],
+      "achievement": "운영 효율성 25% 개선<br>데이터 정확도 99.9% 유지",
+      "start_date": {
+        "raw": "20240728",
+        "value": "2024-07-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241211",
+        "value": "2024-12-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V089:18",
+      "sentence": "고급 인프라 아키텍처 설계 능력 보유"
+    },
+    {
+      "row_id": "V089:19",
+      "sentence": "클라우드 환경 최적화 경험"
+    },
+    {
+      "row_id": "V089:20",
+      "sentence": "지속적인 기술 트렌드 연구"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V089:25",
+      "category": null,
+      "skill": {
+        "raw": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+        "clean": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+        "key": "운영및유지cicd배포pipeline테스트자동화등"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V089:26",
+      "category": null,
+      "skill": {
+        "raw": "python",
+        "clean": "python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V089:27",
+      "category": null,
+      "skill": {
+        "raw": "JavaScript",
+        "clean": "JavaScript",
+        "key": "javascript"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V089:54",
+      "title": "우수 프로젝트 수행 공로",
+      "award_date": {
+        "raw": "2024-07-30",
+        "value": "2024-07-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "프로젝트 성공적인 완료로 인한 회사 기여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V089:32:project:0",
+      "type": "PROJECT",
+      "row_id": "V089:32",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+      "clean": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+      "key": "25년주성엔지니어링생산이력데이터마이그레이션2차개발",
+      "attrs": {
+        "name": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "year": 2025,
+        "name_without_year": "주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "key_without_suffix": "25년주성엔지니어링생산이력데이터마이그레이션2차개발",
+        "program_name_key": "주성엔지니어링생산이력데이터"
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-03-11",
+        "end": "2025-10-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:32:client:0",
+      "type": "CLIENT",
+      "row_id": "V089:32",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "주성엔지니어링대전사업장",
+      "clean": "주성엔지니어링대전사업장",
+      "key": "주성엔지니어링대전사업장",
+      "attrs": {
+        "name": "주성엔지니어링대전사업장",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-03-11",
+        "end": "2025-10-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:32:role:0",
+      "type": "ROLE",
+      "row_id": "V089:32",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Ta",
+      "clean": "Ta",
+      "key": "ta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-03-11",
+        "end": "2025-10-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:32:skills:0",
+      "type": "SKILL",
+      "row_id": "V089:32",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Pythn",
+      "clean": "Pythn",
+      "key": "pythn",
+      "attrs": {
+        "name": "Pythn"
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-03-11",
+        "end": "2025-10-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:32:skills:1",
+      "type": "SKILL",
+      "row_id": "V089:32",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-03-11",
+        "end": "2025-10-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:32:skills:2",
+      "type": "SKILL",
+      "row_id": "V089:32",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Kafka",
+      "clean": "Kafka",
+      "key": "kafka",
+      "attrs": {
+        "name": "Kafka"
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-03-11",
+        "end": "2025-10-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:32:skills:3",
+      "type": "SKILL",
+      "row_id": "V089:32",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-03-11",
+        "end": "2025-10-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:32:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V089:32",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발",
+        "clients": [
+          "주성엔지니어링대전사업장"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-03-11",
+        "end": "2025-10-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:project:0",
+      "type": "PROJECT",
+      "row_id": "V089:33",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+      "clean": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+      "key": "유진테크2024년장비부품이력추적운영pjt",
+      "attrs": {
+        "name": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "year": 2024,
+        "name_without_year": "[유진테크] 장비 부품 이력 추적 운영 PJT",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유진테크장비부품이력추적운영pjt",
+        "key_without_suffix": "유진테크2024년장비부품이력추적운영pjt",
+        "program_name_key": "유진테크장비부품이력추적pjt"
+      },
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V089:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "유진T",
+      "clean": "유진T",
+      "key": "유진t",
+      "attrs": {
+        "name": "유진T",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:role:0",
+      "type": "ROLE",
+      "row_id": "V089:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Backend Developer 역할",
+      "clean": "Backend Developer 역할",
+      "key": "backenddeveloper역할",
+      "attrs": {
+        "role_core": "백엔드 개발자",
+        "detail": "역할",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:skills:0",
+      "type": "SKILL",
+      "row_id": "V089:33",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "제이미터",
+      "clean": "제이미터",
+      "key": "제이미터",
+      "attrs": {
+        "name": "제이미터"
+      },
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:skills:1",
+      "type": "SKILL",
+      "row_id": "V089:33",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "OAuth 2.0",
+      "clean": "OAuth 2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "OAuth 2.0"
+      },
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:skills:2",
+      "type": "SKILL",
+      "row_id": "V089:33",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "JENKINS",
+      "clean": "JENKINS",
+      "key": "jenkins",
+      "attrs": {
+        "name": "JENKINS"
+      },
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:skills:3",
+      "type": "SKILL",
+      "row_id": "V089:33",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:skills:4",
+      "type": "SKILL",
+      "row_id": "V089:33",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "Jest",
+      "clean": "Jest",
+      "key": "jest",
+      "attrs": {
+        "name": "Jest"
+      },
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:skills:5",
+      "type": "SKILL",
+      "row_id": "V089:33",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "js (JavaScript)",
+      "clean": "js (JavaScript)",
+      "key": "jsjavascript",
+      "attrs": {
+        "name": "js (JavaScript)"
+      },
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V089:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "[유진테크] 2024년 장비 부품 이력 추적 운영 PJT",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-07-28",
+        "end": "2024-12-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V089:38:team:0",
+      "type": "TEAM",
+      "row_id": "V089:38",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공사업 2팀",
+      "clean": "공공사업 2팀",
+      "key": "공공사업2팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-05-03",
+        "end": "2027-10-11",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V089:39:team:0",
+      "type": "TEAM",
+      "row_id": "V089:39",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공컨설팅팀",
+      "clean": "공공컨설팅팀",
+      "key": "공공컨설팅팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-07-28",
+        "end": "2026-05-02",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V089:13:job:0",
+      "type": "JOB",
+      "row_id": "V089:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "아키텍트",
+      "clean": "아키텍트",
+      "key": "아키텍트",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V089:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V089:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V089:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V089:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "InfraArchitect",
+      "clean": "InfraArchitect",
+      "key": "infraarchitect",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V089:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V089:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+      "clean": "운영 및 유지 (ci/cd, 배포 pipeline, 테스트 자동화 등)",
+      "key": "운영및유지cicd배포pipeline테스트자동화등",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V089:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V089:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "python",
+      "clean": "python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V089:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V089:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JavaScript",
+      "clean": "JavaScript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

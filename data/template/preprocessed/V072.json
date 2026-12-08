@@ -1,0 +1,1709 @@
+{
+  "file_id": "V072",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V072:8",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.6년",
+        "근속연수": "2.6년"
+      }
+    },
+    {
+      "id": "V072:13",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "Frontend Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 7개월",
+        "스킬셋 부여일": "2026-01-06",
+        "설명": "• Front-end Development에 대한 기초 이해가 있으며,<br>• HTML, CSS, JavaScript 활용 가능<br>• 기본적인 웹 개발 지식을 쌓고 경험을 확장하는 단계"
+      }
+    },
+    {
+      "id": "V072:14",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "Associate",
+        "스킬셋": "애플리케이션PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 1개월",
+        "스킬셋 부여일": "2026-10-06",
+        "설명": "• Application PM으로서 프로젝트 진행을 계획하고,<br>• 팀원과의 원활한 소통을 통해 관리를 지원함<br>• 기획 및 관리 경험을 통해 프로젝트 관리 능력을 키우고 있는 단계"
+      }
+    },
+    {
+      "id": "V072:26",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "spring",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V072:27",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Node.js",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V072:28",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V072:29",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "figma",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V072:30",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mybatis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V072:31",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 및 통제",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V072:32",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 품질관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V072:33",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V072:38",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "고객사": "철도공",
+        "도메인": "공공",
+        "수행역할": "수석",
+        "시작일": "20251123",
+        "종료일": "20260212",
+        "보유기술": "Postgresql, Spring Framework 3.x, OAUTH 2.0",
+        "고객커버범위": "-",
+        "주요성과": "시스템 전환 시간 25% 단축<br>이전 시스템의 데이터 오류율 15% 감소"
+      }
+    },
+    {
+      "id": "V072:39",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국교육과정평가원 ‘24년 온라인 연구 지원 고도화",
+        "고객사": "교과평",
+        "도메인": "공공",
+        "수행역할": "인프라 PL; 사업관리",
+        "시작일": "20240718",
+        "종료일": "20250103",
+        "보유기술": "없음",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 관리 효율성 40% 향상<br>데이터 처리 속도 50% 개선"
+      }
+    },
+    {
+      "id": "V072:40",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "고객사": "국민건강보험공단 정보전략팀",
+        "도메인": "공공",
+        "수행역할": "프론트엔드 개발자",
+        "시작일": "0년 1개월",
+        "종료일": "",
+        "보유기술": "NPM, 마이바티스<br>APACHE JMETER",
+        "고객커버범위": "-",
+        "주요성과": "처리 성능 개선<br>주요 기능 적기 오픈"
+      }
+    },
+    {
+      "id": "V072:45",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조서비스3팀",
+        "발령 기간": "0년 5개월",
+        "시작일": "2026-08-27",
+        "종료일": "2027-02-09",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 서비스 기획 — 사업 관리<br>- 프로젝트 실행 — PL<br>- 성과 분석 — 보고서 작성"
+      }
+    },
+    {
+      "id": "V072:46",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조서비스부문",
+        "발령 기간": "0년 6개월",
+        "시작일": "2026-02-25",
+        "종료일": "2026-08-26",
+        "수행업무 및 조직 맥락": "[근거 없음 · 동료 후보 4건이 있으나 기간 커버리지·공통근거 기준을 충족하지 못함]"
+      }
+    },
+    {
+      "id": "V072:47",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Platform Engineering팀",
+        "발령 기간": "2년 0개월",
+        "시작일": "2024-03-02",
+        "종료일": "2026-02-24",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 업무 분배 관리<br>- 파트너 소통"
+      }
+    },
+    {
+      "id": "V072:52",
+      "member_id": null,
+      "file_id": "V072",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CEH",
+        "발급기관": "EC-Council",
+        "구분": "국제인증",
+        "취득일": "2023-07-17"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V072:8",
+    "total_years": 2.6,
+    "tenure_years": 2.6
+  },
+  "profile_job": [
+    {
+      "row_id": "V072:13",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Frontend Development",
+        "clean": "Frontend Development",
+        "key": "frontenddevelopment"
+      },
+      "level": 1,
+      "career": "2년 7개월",
+      "career_months": 31,
+      "granted_date": {
+        "raw": "2026-01-06",
+        "value": "2026-01-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V072:14",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "애플리케이션PM",
+        "clean": "애플리케이션PM",
+        "key": "애플리케이션pm"
+      },
+      "level": 1,
+      "career": "1년 1개월",
+      "career_months": 13,
+      "granted_date": {
+        "raw": "2026-10-06",
+        "value": "2026-10-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V072:45",
+      "team": {
+        "raw": "제조서비스3팀",
+        "clean": "제조서비스3팀",
+        "key": "제조서비스3팀"
+      },
+      "assignment_item": [
+        "사업 관리",
+        "PL",
+        "보고서 작성"
+      ],
+      "start_date": {
+        "raw": "2026-08-27",
+        "value": "2026-08-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-02-09",
+        "value": "2027-02-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V072:46",
+      "team": {
+        "raw": "제조서비스부문",
+        "clean": "제조서비스부문",
+        "key": "제조서비스부문"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2026-02-25",
+        "value": "2026-02-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-08-26",
+        "value": "2026-08-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V072:47",
+      "team": {
+        "raw": "Platform Engineering팀",
+        "clean": "Platform Engineering팀",
+        "key": "platformengineering팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-03-02",
+        "value": "2024-03-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-02-24",
+        "value": "2026-02-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V072:38",
+      "file_id": "V072",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "clean": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "key": "한국철도공사24년실적정산데이터전환2차",
+        "name": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "year": 2024,
+        "name_without_year": "한국철도공사 실적 정산 데이터 전환 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사실적정산데이터전환2차",
+        "key_without_suffix": "한국철도공사24년실적정산데이터전환2차",
+        "program_name_key": "한국철도공사실적정산데이터"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "철도공",
+          "clean": "철도공",
+          "key": "철도공",
+          "name": "철도공",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "수석",
+          "clean": "수석",
+          "key": "수석",
+          "role_core": null,
+          "detail": null,
+          "titles": [
+            "수석"
+          ],
+          "title_only": true,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Postgresql",
+          "clean": "Postgresql",
+          "key": "postgresql",
+          "name": "Postgresql"
+        },
+        {
+          "raw": "Spring Framework 3.x",
+          "clean": "Spring Framework 3.x",
+          "key": "springframework3.x",
+          "name": "Spring Framework 3.x"
+        },
+        {
+          "raw": "OAUTH 2.0",
+          "clean": "OAUTH 2.0",
+          "key": "oauth2.0",
+          "name": "OAUTH 2.0"
+        }
+      ],
+      "achievement": "시스템 전환 시간 25% 단축<br>이전 시스템의 데이터 오류율 15% 감소",
+      "start_date": {
+        "raw": "20251123",
+        "value": "2025-11-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20260212",
+        "value": "2026-02-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": true,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V072:39",
+      "file_id": "V072",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "한국교육과정평가원 ‘24년 온라인 연구 지원 고도화",
+        "clean": "한국교육과정평가원 '24년 온라인 연구 지원 고도화",
+        "key": "한국교육과정평가원24년온라인연구지원고도화",
+        "name": "한국교육과정평가원 '24년 온라인 연구 지원 고도화",
+        "year": 2024,
+        "name_without_year": "한국교육과정평가원 온라인 연구 지원 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국교육과정평가원온라인연구지원고도화",
+        "key_without_suffix": "한국교육과정평가원24년온라인연구지원고도화",
+        "program_name_key": "한국교육과정평가원온라인연구지원"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "교과평",
+          "clean": "교과평",
+          "key": "교과평",
+          "name": "교과평",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL; 사업관리",
+          "clean": "인프라 PL; 사업관리",
+          "key": "인프라pl사업관리",
+          "role_core": "PL",
+          "detail": "인프라; 사업관리",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "프로젝트 관리 효율성 40% 향상<br>데이터 처리 속도 50% 개선",
+      "start_date": {
+        "raw": "20240718",
+        "value": "2024-07-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250103",
+        "value": "2025-01-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V072:40",
+      "file_id": "V072",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "clean": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "key": "국민건강보험공단문서기록관하전환1차구축",
+        "name": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "year": null,
+        "name_without_year": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국민건강보험공단문서기록관하전환1차구축",
+        "key_without_suffix": "국민건강보험공단문서기록관하전환1차구축",
+        "program_name_key": "국민건강보험공단문서기록관하"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "국민건강보험공단 정보전략팀",
+          "clean": "국민건강보험공단 정보전략팀",
+          "key": "국민건강보험공단정보전략팀",
+          "name": "국민건강보험공단 정보전략팀",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프론트엔드 개발자",
+          "clean": "프론트엔드 개발자",
+          "key": "프론트엔드개발자",
+          "role_core": "프론트엔드 개발자",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        },
+        {
+          "raw": "마이바티스",
+          "clean": "마이바티스",
+          "key": "마이바티스",
+          "name": "마이바티스"
+        },
+        {
+          "raw": "APACHE JMETER",
+          "clean": "APACHE JMETER",
+          "key": "apachejmeter",
+          "name": "APACHE JMETER"
+        }
+      ],
+      "achievement": "처리 성능 개선<br>주요 기능 적기 오픈",
+      "start_date": {
+        "raw": "0년 1개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V072:19",
+      "sentence": "Front-end Development를 통해 사용자 친화적인 인터페이스 구축 능력 보유"
+    },
+    {
+      "row_id": "V072:20",
+      "sentence": "Application PM 경험으로 다양한 팀과 협력하며 프로젝트 진행"
+    },
+    {
+      "row_id": "V072:21",
+      "sentence": "문제 해결 능력을 바탕으로 빠른 이슈 대처 가능"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V072:26",
+      "category": null,
+      "skill": {
+        "raw": "spring",
+        "clean": "spring",
+        "key": "spring"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V072:27",
+      "category": null,
+      "skill": {
+        "raw": "Node.js",
+        "clean": "Node.js",
+        "key": "node.js"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V072:28",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V072:29",
+      "category": null,
+      "skill": {
+        "raw": "figma",
+        "clean": "figma",
+        "key": "figma"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V072:30",
+      "category": null,
+      "skill": {
+        "raw": "mybatis",
+        "clean": "mybatis",
+        "key": "mybatis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V072:31",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 및 통제",
+        "clean": "프로젝트 관리 및 통제",
+        "key": "프로젝트관리및통제"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V072:32",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 품질관리",
+        "clean": "프로젝트 품질관리",
+        "key": "프로젝트품질관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V072:33",
+      "category": null,
+      "skill": {
+        "raw": "Java",
+        "clean": "Java",
+        "key": "java"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V072:52",
+      "name": {
+        "raw": "CEH",
+        "clean": "CEH",
+        "key": "ceh"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "EC-Council",
+        "clean": "EC-Council",
+        "key": "eccouncil",
+        "name": "EC-Council",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-07-17",
+        "value": "2023-07-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V072:57",
+      "title": "사용자 경험 최적화 세미나",
+      "scope": "대외",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2024-04-29",
+        "value": "2024-04-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-05-01",
+        "value": "2024-05-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "프론트엔드 개발 최신 트렌드에 대해 강의함",
+      "errors": []
+    },
+    {
+      "row_id": "V072:58",
+      "title": "웹 접근성 교육",
+      "scope": "대외",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2024-11-22",
+        "value": "2024-11-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-01-21",
+        "value": "2025-01-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "웹 접근성의 중요성과 구현 방법에 대해 소개함",
+      "errors": []
+    },
+    {
+      "row_id": "V072:59",
+      "title": "사내 스터디 그룹 운영",
+      "scope": "사내",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-01-10",
+        "value": "2026-01-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-02-09",
+        "value": "2026-02-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "프론트엔드 기술 공유를 위해 월 1회 스터디 진행",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V072:64",
+      "title": "우수 직원 포상",
+      "award_date": {
+        "raw": "2026-08-15",
+        "value": "2026-08-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사부",
+      "reason": "탁월한 프로젝트 관리 및 팀 기여도를 인정받아 수여됨",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V072:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V072:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+      "clean": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+      "key": "한국철도공사24년실적정산데이터전환2차",
+      "attrs": {
+        "name": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "year": 2024,
+        "name_without_year": "한국철도공사 실적 정산 데이터 전환 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사실적정산데이터전환2차",
+        "key_without_suffix": "한국철도공사24년실적정산데이터전환2차",
+        "program_name_key": "한국철도공사실적정산데이터"
+      },
+      "context": {
+        "project": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-23",
+        "end": "2026-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V072:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "철도공",
+      "clean": "철도공",
+      "key": "철도공",
+      "attrs": {
+        "name": "철도공",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-23",
+        "end": "2026-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V072:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Postgresql",
+      "clean": "Postgresql",
+      "key": "postgresql",
+      "attrs": {
+        "name": "Postgresql"
+      },
+      "context": {
+        "project": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-23",
+        "end": "2026-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V072:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Spring Framework 3.x",
+      "clean": "Spring Framework 3.x",
+      "key": "springframework3.x",
+      "attrs": {
+        "name": "Spring Framework 3.x"
+      },
+      "context": {
+        "project": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-23",
+        "end": "2026-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V072:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "OAUTH 2.0",
+      "clean": "OAUTH 2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "OAUTH 2.0"
+      },
+      "context": {
+        "project": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-23",
+        "end": "2026-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V072:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "한국철도공사 24년 실적 정산 데이터 전환 2차",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-11-23",
+        "end": "2026-02-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V072:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국교육과정평가원 ‘24년 온라인 연구 지원 고도화",
+      "clean": "한국교육과정평가원 '24년 온라인 연구 지원 고도화",
+      "key": "한국교육과정평가원24년온라인연구지원고도화",
+      "attrs": {
+        "name": "한국교육과정평가원 '24년 온라인 연구 지원 고도화",
+        "year": 2024,
+        "name_without_year": "한국교육과정평가원 온라인 연구 지원 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국교육과정평가원온라인연구지원고도화",
+        "key_without_suffix": "한국교육과정평가원24년온라인연구지원고도화",
+        "program_name_key": "한국교육과정평가원온라인연구지원"
+      },
+      "context": {
+        "project": "한국교육과정평가원 '24년 온라인 연구 지원 고도화",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-18",
+        "end": "2025-01-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V072:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "교과평",
+      "clean": "교과평",
+      "key": "교과평",
+      "attrs": {
+        "name": "교과평",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국교육과정평가원 '24년 온라인 연구 지원 고도화",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-18",
+        "end": "2025-01-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:39:role:0",
+      "type": "ROLE",
+      "row_id": "V072:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL; 사업관리",
+      "clean": "인프라 PL; 사업관리",
+      "key": "인프라pl사업관리",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라; 사업관리",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국교육과정평가원 '24년 온라인 연구 지원 고도화",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-18",
+        "end": "2025-01-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V072:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "한국교육과정평가원 '24년 온라인 연구 지원 고도화",
+        "clients": [
+          "교과평"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-18",
+        "end": "2025-01-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V072:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+      "clean": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+      "key": "국민건강보험공단문서기록관하전환1차구축",
+      "attrs": {
+        "name": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "year": null,
+        "name_without_year": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국민건강보험공단문서기록관하전환1차구축",
+        "key_without_suffix": "국민건강보험공단문서기록관하전환1차구축",
+        "program_name_key": "국민건강보험공단문서기록관하"
+      },
+      "context": {
+        "project": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "clients": [
+          "국민건강보험공단 정보전략팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V072:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "국민건강보험공단 정보전략팀",
+      "clean": "국민건강보험공단 정보전략팀",
+      "key": "국민건강보험공단정보전략팀",
+      "attrs": {
+        "name": "국민건강보험공단 정보전략팀",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "clients": [
+          "국민건강보험공단 정보전략팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:40:role:0",
+      "type": "ROLE",
+      "row_id": "V072:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프론트엔드 개발자",
+      "clean": "프론트엔드 개발자",
+      "key": "프론트엔드개발자",
+      "attrs": {
+        "role_core": "프론트엔드 개발자",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "clients": [
+          "국민건강보험공단 정보전략팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V072:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "clients": [
+          "국민건강보험공단 정보전략팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V072:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "마이바티스",
+      "clean": "마이바티스",
+      "key": "마이바티스",
+      "attrs": {
+        "name": "마이바티스"
+      },
+      "context": {
+        "project": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "clients": [
+          "국민건강보험공단 정보전략팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:40:skills:2",
+      "type": "SKILL",
+      "row_id": "V072:40",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "APACHE JMETER",
+      "clean": "APACHE JMETER",
+      "key": "apachejmeter",
+      "attrs": {
+        "name": "APACHE JMETER"
+      },
+      "context": {
+        "project": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "clients": [
+          "국민건강보험공단 정보전략팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V072:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "국민건강보험공단 문서 기록 관하 전환 1차 구축",
+        "clients": [
+          "국민건강보험공단 정보전략팀"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V072:45:team:0",
+      "type": "TEAM",
+      "row_id": "V072:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "제조서비스3팀",
+      "clean": "제조서비스3팀",
+      "key": "제조서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-08-27",
+        "end": "2027-02-09",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V072:46:team:0",
+      "type": "TEAM",
+      "row_id": "V072:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "제조서비스부문",
+      "clean": "제조서비스부문",
+      "key": "제조서비스부문",
+      "attrs": {},
+      "context": {
+        "start": "2026-02-25",
+        "end": "2026-08-26",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V072:47:team:0",
+      "type": "TEAM",
+      "row_id": "V072:47",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Platform Engineering팀",
+      "clean": "Platform Engineering팀",
+      "key": "platformengineering팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-03-02",
+        "end": "2026-02-24",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V072:13:job:0",
+      "type": "JOB",
+      "row_id": "V072:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V072:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V072:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V072:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V072:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Frontend Development",
+      "clean": "Frontend Development",
+      "key": "frontenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V072:14:job:0",
+      "type": "JOB",
+      "row_id": "V072:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V072:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V072:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V072:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V072:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "애플리케이션PM",
+      "clean": "애플리케이션PM",
+      "key": "애플리케이션pm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V072:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V072:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "spring",
+      "clean": "spring",
+      "key": "spring",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V072:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V072:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Node.js",
+      "clean": "Node.js",
+      "key": "node.js",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V072:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V072:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V072:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V072:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "figma",
+      "clean": "figma",
+      "key": "figma",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V072:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V072:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V072:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V072:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 및 통제",
+      "clean": "프로젝트 관리 및 통제",
+      "key": "프로젝트관리및통제",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V072:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V072:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 품질관리",
+      "clean": "프로젝트 품질관리",
+      "key": "프로젝트품질관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V072:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V072:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V072:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V072:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "CEH",
+      "clean": "CEH",
+      "key": "ceh",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2023-07-17",
+        "name": "CEH",
+        "issuer": "EC-Council"
+      }
+    }
+  ]
+}

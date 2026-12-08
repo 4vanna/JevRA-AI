@@ -1,0 +1,1125 @@
+{
+  "file_id": "V052",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V052:8",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.2년",
+        "근속연수": "0.8년"
+      }
+    },
+    {
+      "id": "V052:13",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Quality Management",
+        "직무등급": "Associate",
+        "스킬셋": "Software Qality Assurance",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 2개월",
+        "스킬셋 부여일": "2026-05-14",
+        "설명": "• 소프트웨어 품질 보증을 통한 최종 제품의 안정성 확보<br>• 테스팅 프로세스의 표준화 및 개선<br>• 고객 요구사항을 충족시키기 위한 지속적인 품질 관리<br>• 실무 경험을 통한 기본적인 품질 관리 능력 보유<br>• 기초적인 테스트 자동화 도구 사용 능력"
+      }
+    },
+    {
+      "id": "V052:14",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Biz. Supporting",
+        "직무등급": "Associate",
+        "스킬셋": "StrategyPlanning",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 1개월",
+        "스킬셋 부여일": "2026-10-18",
+        "설명": "• 전략적 기획을 통한 사업 성과 창출<br>• 데이터 분석을 통한 인사이트 도출 및 의사결정 지원<br>• 다양한 비즈니스 모델 분석 및 평가<br>• 기초적인 데이터 분석 기법 이해<br>• 사업 제안 시 기본적인 시장 조사 수행 능력"
+      }
+    },
+    {
+      "id": "V052:26",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "요구사항 정의",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V052:27",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "산업별 업무 이해",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V052:28",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "DBMS 성능개선",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V052:29",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "거버넌스 관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V052:30",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sw delivery 방법 개선 및 신규 개발",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V052:31",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "application/was 장애 원인 분석 및 이슈 해결",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V052:36",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2026년_26년기획_제조서비스부문운영1",
+        "고객사": "SK AX",
+        "도메인": "제조_대내_Process",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20260108",
+        "종료일": "20261231",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "QA 프로세스 개선으로 제품 품질 20% 향상<br>테스트 자동화 도입 후 운영 효율성 15% 증가"
+      }
+    },
+    {
+      "id": "V052:37",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2025년_작품실적운영9 프로젝트",
+        "고객사": "뉴엔터",
+        "도메인": "미디어/콘텐츠",
+        "수행역할": "제안 담당 역할",
+        "시작일": "20251228",
+        "종료일": "20251228",
+        "보유기술": "ansible / ANSI SQL<br>TABLEAU, Pytest",
+        "고객커버범위": "-",
+        "주요성과": "고객 요구 분석을 통한 맞춤형 제안서 작성<br>분석 결과 기반 전략 수립으로 신규 고객 확보"
+      }
+    },
+    {
+      "id": "V052:42",
+      "member_id": null,
+      "file_id": "V052",
+      "line": 42,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "TalentAX추진팀",
+        "발령 기간": "0년 10개월",
+        "시작일": "2025-12-28",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 26년 기획_제조서비스부문 기획 — 사업관리자<br>- NEW 2025년 작품 실적 데이터 분석 운영 — 피드백 제공<br>- 데이터 품질 개선 — 분석 담당"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V052:8",
+    "total_years": 1.2,
+    "tenure_years": 0.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V052:13",
+      "job": {
+        "raw": "Quality Management",
+        "clean": "Quality Management",
+        "key": "qualitymanagement"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Software Qality Assurance",
+        "clean": "Software Qality Assurance",
+        "key": "softwareqalityassurance"
+      },
+      "level": 1,
+      "career": "1년 2개월",
+      "career_months": 14,
+      "granted_date": {
+        "raw": "2026-05-14",
+        "value": "2026-05-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V052:14",
+      "job": {
+        "raw": "Biz. Supporting",
+        "clean": "Biz. Supporting",
+        "key": "biz.supporting"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "StrategyPlanning",
+        "clean": "StrategyPlanning",
+        "key": "strategyplanning"
+      },
+      "level": 1,
+      "career": "0년 1개월",
+      "career_months": 1,
+      "granted_date": {
+        "raw": "2026-10-18",
+        "value": "2026-10-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V052:42",
+      "team": {
+        "raw": "TalentAX추진팀",
+        "clean": "TalentAX추진팀",
+        "key": "talentax추진팀"
+      },
+      "assignment_item": [
+        "사업관리자",
+        "피드백 제공",
+        "분석 담당"
+      ],
+      "start_date": {
+        "raw": "2025-12-28",
+        "value": "2025-12-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V052:36",
+      "file_id": "V052",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "2026년_26년기획_제조서비스부문운영1",
+        "clean": "2026년_26년기획_제조서비스부문운영1",
+        "key": "2026년26년기획제조서비스부문운영1",
+        "name": "2026년_26년기획_제조서비스부문운영1",
+        "year": 2026,
+        "name_without_year": "26년기획_제조서비스부문운영1",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "26년기획제조서비스부문운영1",
+        "key_without_suffix": "2026년26년기획제조서비스부문운영1",
+        "program_name_key": "기획제조서비스부문1"
+      },
+      "domains": [
+        "제조_대내_Process"
+      ],
+      "clients": [
+        {
+          "raw": "SK AX",
+          "clean": "SK AX",
+          "key": "skax",
+          "name": "SK AX",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "QA/테스트 엔지니어",
+          "clean": "QA/테스트 엔지니어",
+          "key": "qa테스트엔지니어",
+          "role_core": "QA/테스트 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "QA 프로세스 개선으로 제품 품질 20% 향상<br>테스트 자동화 도입 후 운영 효율성 15% 증가",
+      "start_date": {
+        "raw": "20260108",
+        "value": "2026-01-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20261231",
+        "value": "2026-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": true,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V052:37",
+      "file_id": "V052",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "2025년_작품실적운영9 프로젝트",
+        "clean": "2025년_작품실적운영9 프로젝트",
+        "key": "2025년작품실적운영9프로젝트",
+        "name": "2025년_작품실적운영9 프로젝트",
+        "year": 2025,
+        "name_without_year": "작품실적운영9 프로젝트",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "작품실적운영9프로젝트",
+        "key_without_suffix": "2025년작품실적운영9프로젝트",
+        "program_name_key": "작품실적9프로젝트"
+      },
+      "domains": [
+        "미디어/콘텐츠"
+      ],
+      "clients": [
+        {
+          "raw": "뉴엔터",
+          "clean": "뉴엔터",
+          "key": "뉴엔터",
+          "name": "뉴엔터",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "제안 담당 역할",
+          "clean": "제안 담당 역할",
+          "key": "제안담당역할",
+          "role_core": "제안 담당",
+          "detail": "역할",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "ansible",
+          "clean": "ansible",
+          "key": "ansible",
+          "name": "ansible"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        },
+        {
+          "raw": "TABLEAU",
+          "clean": "TABLEAU",
+          "key": "tableau",
+          "name": "TABLEAU"
+        },
+        {
+          "raw": "Pytest",
+          "clean": "Pytest",
+          "key": "pytest",
+          "name": "Pytest"
+        }
+      ],
+      "achievement": "고객 요구 분석을 통한 맞춤형 제안서 작성<br>분석 결과 기반 전략 수립으로 신규 고객 확보",
+      "start_date": {
+        "raw": "20251228",
+        "value": "2025-12-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251228",
+        "value": "2025-12-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V052:19",
+      "sentence": "제품 품질 보증을 통한 안정적인 서비스 제공능력"
+    },
+    {
+      "row_id": "V052:20",
+      "sentence": "고객 요구를 반영한 전략적 기획 역량"
+    },
+    {
+      "row_id": "V052:21",
+      "sentence": "효율적인 리소스 관리를 통한 성과 극대화"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V052:26",
+      "category": null,
+      "skill": {
+        "raw": "요구사항 정의",
+        "clean": "요구사항 정의",
+        "key": "요구사항정의"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V052:27",
+      "category": null,
+      "skill": {
+        "raw": "산업별 업무 이해",
+        "clean": "산업별 업무 이해",
+        "key": "산업별업무이해"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V052:28",
+      "category": null,
+      "skill": {
+        "raw": "DBMS 성능개선",
+        "clean": "DBMS 성능개선",
+        "key": "dbms성능개선"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V052:29",
+      "category": null,
+      "skill": {
+        "raw": "거버넌스 관리",
+        "clean": "거버넌스 관리",
+        "key": "거버넌스관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V052:30",
+      "category": null,
+      "skill": {
+        "raw": "sw delivery 방법 개선 및 신규 개발",
+        "clean": "sw delivery 방법 개선 및 신규 개발",
+        "key": "swdelivery방법개선및신규개발"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V052:31",
+      "category": null,
+      "skill": {
+        "raw": "application/was 장애 원인 분석 및 이슈 해결",
+        "clean": "application/was 장애 원인 분석 및 이슈 해결",
+        "key": "applicationwas장애원인분석및이슈해결"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V052:57",
+      "title": "우수 프로젝트 성과 보상",
+      "award_date": {
+        "raw": "2026-07-15",
+        "value": "2026-07-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "운영 지원팀",
+      "reason": "프로젝트의 성공적인 실행으로 팀 목표 달성에 기여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V052:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V052:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2026년_26년기획_제조서비스부문운영1",
+      "clean": "2026년_26년기획_제조서비스부문운영1",
+      "key": "2026년26년기획제조서비스부문운영1",
+      "attrs": {
+        "name": "2026년_26년기획_제조서비스부문운영1",
+        "year": 2026,
+        "name_without_year": "26년기획_제조서비스부문운영1",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "26년기획제조서비스부문운영1",
+        "key_without_suffix": "2026년26년기획제조서비스부문운영1",
+        "program_name_key": "기획제조서비스부문1"
+      },
+      "context": {
+        "project": "2026년_26년기획_제조서비스부문운영1",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-01-08",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V052:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK AX",
+      "clean": "SK AX",
+      "key": "skax",
+      "attrs": {
+        "name": "SK AX",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2026년_26년기획_제조서비스부문운영1",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-01-08",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:36:role:0",
+      "type": "ROLE",
+      "row_id": "V052:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "QA/테스트 엔지니어",
+      "clean": "QA/테스트 엔지니어",
+      "key": "qa테스트엔지니어",
+      "attrs": {
+        "role_core": "QA/테스트 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2026년_26년기획_제조서비스부문운영1",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-01-08",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V052:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조_대내_Process",
+      "clean": "제조_대내_Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "2026년_26년기획_제조서비스부문운영1",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-01-08",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V052:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2025년_작품실적운영9 프로젝트",
+      "clean": "2025년_작품실적운영9 프로젝트",
+      "key": "2025년작품실적운영9프로젝트",
+      "attrs": {
+        "name": "2025년_작품실적운영9 프로젝트",
+        "year": 2025,
+        "name_without_year": "작품실적운영9 프로젝트",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "작품실적운영9프로젝트",
+        "key_without_suffix": "2025년작품실적운영9프로젝트",
+        "program_name_key": "작품실적9프로젝트"
+      },
+      "context": {
+        "project": "2025년_작품실적운영9 프로젝트",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2025-12-28",
+        "end": "2025-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V052:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "뉴엔터",
+      "clean": "뉴엔터",
+      "key": "뉴엔터",
+      "attrs": {
+        "name": "뉴엔터",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2025년_작품실적운영9 프로젝트",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2025-12-28",
+        "end": "2025-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:37:role:0",
+      "type": "ROLE",
+      "row_id": "V052:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "제안 담당 역할",
+      "clean": "제안 담당 역할",
+      "key": "제안담당역할",
+      "attrs": {
+        "role_core": "제안 담당",
+        "detail": "역할",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2025년_작품실적운영9 프로젝트",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2025-12-28",
+        "end": "2025-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V052:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "ansible",
+      "clean": "ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "ansible"
+      },
+      "context": {
+        "project": "2025년_작품실적운영9 프로젝트",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2025-12-28",
+        "end": "2025-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V052:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "2025년_작품실적운영9 프로젝트",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2025-12-28",
+        "end": "2025-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V052:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "TABLEAU",
+      "clean": "TABLEAU",
+      "key": "tableau",
+      "attrs": {
+        "name": "TABLEAU"
+      },
+      "context": {
+        "project": "2025년_작품실적운영9 프로젝트",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2025-12-28",
+        "end": "2025-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:37:skills:3",
+      "type": "SKILL",
+      "row_id": "V052:37",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Pytest",
+      "clean": "Pytest",
+      "key": "pytest",
+      "attrs": {
+        "name": "Pytest"
+      },
+      "context": {
+        "project": "2025년_작품실적운영9 프로젝트",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2025-12-28",
+        "end": "2025-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V052:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "미디어/콘텐츠",
+      "clean": "미디어/콘텐츠",
+      "key": "미디어콘텐츠",
+      "attrs": {},
+      "context": {
+        "project": "2025년_작품실적운영9 프로젝트",
+        "clients": [
+          "뉴엔터"
+        ],
+        "domains": [
+          "미디어/콘텐츠"
+        ],
+        "start": "2025-12-28",
+        "end": "2025-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V052:42:team:0",
+      "type": "TEAM",
+      "row_id": "V052:42",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "TalentAX추진팀",
+      "clean": "TalentAX추진팀",
+      "key": "talentax추진팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-12-28",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V052:13:job:0",
+      "type": "JOB",
+      "row_id": "V052:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Quality Management",
+      "clean": "Quality Management",
+      "key": "qualitymanagement",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V052:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V052:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V052:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V052:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Software Qality Assurance",
+      "clean": "Software Qality Assurance",
+      "key": "softwareqalityassurance",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V052:14:job:0",
+      "type": "JOB",
+      "row_id": "V052:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Biz. Supporting",
+      "clean": "Biz. Supporting",
+      "key": "biz.supporting",
+      "attrs": {},
+      "context": {
+        "job": "Biz. Supporting",
+        "job_grade": "Associate",
+        "skillset": "StrategyPlanning"
+      }
+    },
+    {
+      "mention_id": "V052:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V052:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Biz. Supporting",
+        "job_grade": "Associate",
+        "skillset": "StrategyPlanning"
+      }
+    },
+    {
+      "mention_id": "V052:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V052:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "StrategyPlanning",
+      "clean": "StrategyPlanning",
+      "key": "strategyplanning",
+      "attrs": {},
+      "context": {
+        "job": "Biz. Supporting",
+        "job_grade": "Associate",
+        "skillset": "StrategyPlanning"
+      }
+    },
+    {
+      "mention_id": "V052:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V052:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "요구사항 정의",
+      "clean": "요구사항 정의",
+      "key": "요구사항정의",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V052:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V052:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "산업별 업무 이해",
+      "clean": "산업별 업무 이해",
+      "key": "산업별업무이해",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V052:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V052:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "DBMS 성능개선",
+      "clean": "DBMS 성능개선",
+      "key": "dbms성능개선",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V052:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V052:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "거버넌스 관리",
+      "clean": "거버넌스 관리",
+      "key": "거버넌스관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V052:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V052:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sw delivery 방법 개선 및 신규 개발",
+      "clean": "sw delivery 방법 개선 및 신규 개발",
+      "key": "swdelivery방법개선및신규개발",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V052:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V052:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "application/was 장애 원인 분석 및 이슈 해결",
+      "clean": "application/was 장애 원인 분석 및 이슈 해결",
+      "key": "applicationwas장애원인분석및이슈해결",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

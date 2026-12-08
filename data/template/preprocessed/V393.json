@@ -1,0 +1,1289 @@
+{
+  "file_id": "V393",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V393:8",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.8년",
+        "근속연수": "1.3년"
+      }
+    },
+    {
+      "id": "V393:13",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "도메인 전문가",
+        "직무등급": "Associate",
+        "스킬셋": "유통/서비스",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 10개월",
+        "스킬셋 부여일": "2026-08-27",
+        "설명": "• 유통/서비스 분야에서의 지식과 경험을 바탕으로 고객 요구를 분석하고 최적의 솔루션을 제안합니다.<br>• 업계 트렌드에 대한 이해도를 높이기 위해 지속적인 학습을 하고 있습니다."
+      }
+    },
+    {
+      "id": "V393:25",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "대외 협력",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V393:26",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "PyTorch",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V393:27",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "산업별 업무 이해",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V393:28",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "신사업 기획",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V393:29",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "수집",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V393:30",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sciklet-learn",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V393:31",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "사업 발굴",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V393:36",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "고객사": "KExpwy",
+        "도메인": "공공기관",
+        "수행역할": "한국도로공사 공공 데이터 연계 실적 정산 전환 구축 프로젝트에서 데이터 분석가로 활동하며 데이터 수집 및 분석 작업을 수행했습니다.",
+        "시작일": "20250620",
+        "종료일": "20251002",
+        "보유기술": "태블로 / kafka connect<br>POSTGRES, GRAFANA",
+        "고객커버범위": "-",
+        "주요성과": "정산 프로세스 자동화 구현<br>데이터 정확도 98% 이상 달성"
+      }
+    },
+    {
+      "id": "V393:37",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "모두투어 업무 데이터 매이그레이션 2차",
+        "고객사": "주식회사 모두투어",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "BA담당",
+        "시작일": "20250609",
+        "종료일": "20250731",
+        "보유기술": "zabbix, Dbeaver",
+        "고객커버범위": "-",
+        "주요성과": "마이그레이션 시간 40% 단축<br>이전 데이터 손실 0건"
+      }
+    },
+    {
+      "id": "V393:42",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 42,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "AX solution서비스1팀",
+        "발령 기간": "1년 5개월",
+        "시작일": "2025-06-05",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 고객 요구사항 분석<br>- 솔루션 설계<br>- 프로젝트 관리"
+      }
+    },
+    {
+      "id": "V393:43",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 43,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스컨설팅",
+        "발령 기간": "0년 0개월",
+        "시작일": "2025-06-01",
+        "종료일": "2025-06-04",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 프로젝트 수행 이력 작성 — 데이터 분석 담당<br>- 서비스 컨설팅 작업 — 시장조사 분석 담당"
+      }
+    },
+    {
+      "id": "V393:48",
+      "member_id": null,
+      "file_id": "V393",
+      "line": 48,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "무선설비기사",
+        "발급기관": "한국방송통신전파진흥원",
+        "구분": "국가인증",
+        "취득일": "2025-10-29"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V393:8",
+    "total_years": 1.8,
+    "tenure_years": 1.3
+  },
+  "profile_job": [
+    {
+      "row_id": "V393:13",
+      "job": {
+        "raw": "도메인 전문가",
+        "clean": "도메인 전문가",
+        "key": "도메인전문가"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "유통/서비스",
+        "clean": "유통/서비스",
+        "key": "유통서비스"
+      },
+      "level": 1,
+      "career": "1년 10개월",
+      "career_months": 22,
+      "granted_date": {
+        "raw": "2026-08-27",
+        "value": "2026-08-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V393:42",
+      "team": {
+        "raw": "AX solution서비스1팀",
+        "clean": "AX solution서비스1팀",
+        "key": "axsolution서비스1팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-06-05",
+        "value": "2025-06-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V393:43",
+      "team": {
+        "raw": "서비스컨설팅",
+        "clean": "서비스컨설팅",
+        "key": "서비스컨설팅"
+      },
+      "assignment_item": [
+        "데이터 분석 담당",
+        "시장조사 분석 담당"
+      ],
+      "start_date": {
+        "raw": "2025-06-01",
+        "value": "2025-06-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-06-04",
+        "value": "2025-06-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V393:36",
+      "file_id": "V393",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "clean": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "key": "ex2024년공공데이터연계실적정산전환구축",
+        "name": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "year": 2024,
+        "name_without_year": "EX 공공 데이터 연계 실적 정산 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "ex공공데이터연계실적정산전환구축",
+        "key_without_suffix": "ex2024년공공데이터연계실적정산전환구축",
+        "program_name_key": "ex공공데이터연계실적정산"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "KExpwy",
+          "clean": "KExpwy",
+          "key": "kexpwy",
+          "name": "KExpwy",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "한국도로공사 공공 데이터 연계 실적 정산 전환 구축 프로젝트에서 데이터 분석가로 활동하며 데이터 수집 및 분석 작업을 수행했습니다.",
+          "clean": "한국도로공사 공공 데이터 연계 실적 정산 전환 구축 프로젝트에서 데이터 분석가로 활동하며 데이터 수집 및 분석 작업을 수행했습니다.",
+          "key": "한국도로공사공공데이터연계실적정산전환구축프로젝트에서데이터분석가로활동하며데이터수집및분석작업을수행했습니다",
+          "role_core": "데이터 분석가",
+          "detail": "한국도로공사 공공 데이터 연계 실적 정산 전환 구축 프로젝트에서 로 활동하며 데이터 수집 및 분석 작업을 수행했습니다.",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "태블로",
+          "clean": "태블로",
+          "key": "태블로",
+          "name": "태블로"
+        },
+        {
+          "raw": "kafka connect",
+          "clean": "kafka connect",
+          "key": "kafkaconnect",
+          "name": "kafka connect"
+        },
+        {
+          "raw": "POSTGRES",
+          "clean": "POSTGRES",
+          "key": "postgres",
+          "name": "POSTGRES"
+        },
+        {
+          "raw": "GRAFANA",
+          "clean": "GRAFANA",
+          "key": "grafana",
+          "name": "GRAFANA"
+        }
+      ],
+      "achievement": "정산 프로세스 자동화 구현<br>데이터 정확도 98% 이상 달성",
+      "start_date": {
+        "raw": "20250620",
+        "value": "2025-06-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251002",
+        "value": "2025-10-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V393:37",
+      "file_id": "V393",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "모두투어 업무 데이터 매이그레이션 2차",
+        "clean": "모두투어 업무 데이터 매이그레이션 2차",
+        "key": "모두투어업무데이터매이그레이션2차",
+        "name": "모두투어 업무 데이터 매이그레이션 2차",
+        "year": null,
+        "name_without_year": "모두투어 업무 데이터 매이그레이션 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "모두투어업무데이터매이그레이션2차",
+        "key_without_suffix": "모두투어업무데이터매이그레이션2차",
+        "program_name_key": "모두투어업무데이터매이그레이션"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "주식회사 모두투어",
+          "clean": "주식회사 모두투어",
+          "key": "모두투어",
+          "name": "모두투어",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "BA담당",
+          "clean": "BA담당",
+          "key": "ba담당",
+          "role_core": "BA",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "zabbix",
+          "clean": "zabbix",
+          "key": "zabbix",
+          "name": "zabbix"
+        },
+        {
+          "raw": "Dbeaver",
+          "clean": "Dbeaver",
+          "key": "dbeaver",
+          "name": "Dbeaver"
+        }
+      ],
+      "achievement": "마이그레이션 시간 40% 단축<br>이전 데이터 손실 0건",
+      "start_date": {
+        "raw": "20250609",
+        "value": "2025-06-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250731",
+        "value": "2025-07-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V393:18",
+      "sentence": "유통 및 서비스 분야에서의 전문성 보유"
+    },
+    {
+      "row_id": "V393:19",
+      "sentence": "데이터 분석 및 해석 능력이 뛰어남"
+    },
+    {
+      "row_id": "V393:20",
+      "sentence": "고객 요구사항에 대한 깊이 있는 이해"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V393:25",
+      "category": null,
+      "skill": {
+        "raw": "대외 협력",
+        "clean": "대외 협력",
+        "key": "대외협력"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V393:26",
+      "category": null,
+      "skill": {
+        "raw": "PyTorch",
+        "clean": "PyTorch",
+        "key": "pytorch"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V393:27",
+      "category": null,
+      "skill": {
+        "raw": "산업별 업무 이해",
+        "clean": "산업별 업무 이해",
+        "key": "산업별업무이해"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V393:28",
+      "category": null,
+      "skill": {
+        "raw": "신사업 기획",
+        "clean": "신사업 기획",
+        "key": "신사업기획"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V393:29",
+      "category": null,
+      "skill": {
+        "raw": "수집",
+        "clean": "수집",
+        "key": "수집"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V393:30",
+      "category": null,
+      "skill": {
+        "raw": "sciklet-learn",
+        "clean": "sciklet-learn",
+        "key": "scikletlearn"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V393:31",
+      "category": null,
+      "skill": {
+        "raw": "사업 발굴",
+        "clean": "사업 발굴",
+        "key": "사업발굴"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V393:48",
+      "name": {
+        "raw": "무선설비기사",
+        "clean": "무선설비기사",
+        "key": "무선설비기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국방송통신전파진흥원",
+        "clean": "한국방송통신전파진흥원",
+        "key": "한국방송통신전파진흥원",
+        "name": "한국방송통신전파진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-10-29",
+        "value": "2025-10-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V393:58",
+      "title": "우수 프로젝트 수행상",
+      "award_date": {
+        "raw": "2025-12-25",
+        "value": "2025-12-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "서비스컨설팅팀",
+      "reason": "프로젝트 성공적인 수행에 기여한 공로 인정",
+      "errors": []
+    },
+    {
+      "row_id": "V393:59",
+      "title": "최고 성과상",
+      "award_date": {
+        "raw": "2026-06-05",
+        "value": "2026-06-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "AX Solution서비스1팀",
+      "reason": "우수한 데이터 분석 결과 기반으로 프로젝트 성과 향상",
+      "errors": []
+    },
+    {
+      "row_id": "V393:60",
+      "title": "협업 우수상",
+      "award_date": {
+        "raw": "2025-11-21",
+        "value": "2025-11-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "팀장",
+      "reason": "팀원들과의 원활한 협업으로 프로젝트 목표 달성에 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V393:61",
+      "title": "서비스 개선 공로상",
+      "award_date": {
+        "raw": "2026-02-19",
+        "value": "2026-02-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "고객 피드백을 바탕으로 서비스 개선에 기여한 점 인정",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V393:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V393:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+      "clean": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+      "key": "ex2024년공공데이터연계실적정산전환구축",
+      "attrs": {
+        "name": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "year": 2024,
+        "name_without_year": "EX 공공 데이터 연계 실적 정산 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "ex공공데이터연계실적정산전환구축",
+        "key_without_suffix": "ex2024년공공데이터연계실적정산전환구축",
+        "program_name_key": "ex공공데이터연계실적정산"
+      },
+      "context": {
+        "project": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "clients": [
+          "KExpwy"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-06-20",
+        "end": "2025-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V393:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "KExpwy",
+      "clean": "KExpwy",
+      "key": "kexpwy",
+      "attrs": {
+        "name": "KExpwy",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "clients": [
+          "KExpwy"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-06-20",
+        "end": "2025-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:36:role:0",
+      "type": "ROLE",
+      "row_id": "V393:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "한국도로공사 공공 데이터 연계 실적 정산 전환 구축 프로젝트에서 데이터 분석가로 활동하며 데이터 수집 및 분석 작업을 수행했습니다.",
+      "clean": "한국도로공사 공공 데이터 연계 실적 정산 전환 구축 프로젝트에서 데이터 분석가로 활동하며 데이터 수집 및 분석 작업을 수행했습니다.",
+      "key": "한국도로공사공공데이터연계실적정산전환구축프로젝트에서데이터분석가로활동하며데이터수집및분석작업을수행했습니다",
+      "attrs": {
+        "role_core": "데이터 분석가",
+        "detail": "한국도로공사 공공 데이터 연계 실적 정산 전환 구축 프로젝트에서 로 활동하며 데이터 수집 및 분석 작업을 수행했습니다.",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "clients": [
+          "KExpwy"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-06-20",
+        "end": "2025-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V393:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "태블로",
+      "clean": "태블로",
+      "key": "태블로",
+      "attrs": {
+        "name": "태블로"
+      },
+      "context": {
+        "project": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "clients": [
+          "KExpwy"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-06-20",
+        "end": "2025-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V393:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "kafka connect",
+      "clean": "kafka connect",
+      "key": "kafkaconnect",
+      "attrs": {
+        "name": "kafka connect"
+      },
+      "context": {
+        "project": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "clients": [
+          "KExpwy"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-06-20",
+        "end": "2025-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V393:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "POSTGRES",
+      "clean": "POSTGRES",
+      "key": "postgres",
+      "attrs": {
+        "name": "POSTGRES"
+      },
+      "context": {
+        "project": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "clients": [
+          "KExpwy"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-06-20",
+        "end": "2025-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:36:skills:3",
+      "type": "SKILL",
+      "row_id": "V393:36",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "GRAFANA",
+      "clean": "GRAFANA",
+      "key": "grafana",
+      "attrs": {
+        "name": "GRAFANA"
+      },
+      "context": {
+        "project": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "clients": [
+          "KExpwy"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-06-20",
+        "end": "2025-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V393:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "EX 2024년 공공 데이터 연계 실적 정산 전환 구축",
+        "clients": [
+          "KExpwy"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-06-20",
+        "end": "2025-10-02",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V393:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "모두투어 업무 데이터 매이그레이션 2차",
+      "clean": "모두투어 업무 데이터 매이그레이션 2차",
+      "key": "모두투어업무데이터매이그레이션2차",
+      "attrs": {
+        "name": "모두투어 업무 데이터 매이그레이션 2차",
+        "year": null,
+        "name_without_year": "모두투어 업무 데이터 매이그레이션 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "모두투어업무데이터매이그레이션2차",
+        "key_without_suffix": "모두투어업무데이터매이그레이션2차",
+        "program_name_key": "모두투어업무데이터매이그레이션"
+      },
+      "context": {
+        "project": "모두투어 업무 데이터 매이그레이션 2차",
+        "clients": [
+          "모두투어"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-06-09",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V393:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "주식회사 모두투어",
+      "clean": "주식회사 모두투어",
+      "key": "모두투어",
+      "attrs": {
+        "name": "모두투어",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "모두투어 업무 데이터 매이그레이션 2차",
+        "clients": [
+          "모두투어"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-06-09",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:37:role:0",
+      "type": "ROLE",
+      "row_id": "V393:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "BA담당",
+      "clean": "BA담당",
+      "key": "ba담당",
+      "attrs": {
+        "role_core": "BA",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "모두투어 업무 데이터 매이그레이션 2차",
+        "clients": [
+          "모두투어"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-06-09",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V393:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "zabbix",
+      "clean": "zabbix",
+      "key": "zabbix",
+      "attrs": {
+        "name": "zabbix"
+      },
+      "context": {
+        "project": "모두투어 업무 데이터 매이그레이션 2차",
+        "clients": [
+          "모두투어"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-06-09",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V393:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Dbeaver",
+      "clean": "Dbeaver",
+      "key": "dbeaver",
+      "attrs": {
+        "name": "Dbeaver"
+      },
+      "context": {
+        "project": "모두투어 업무 데이터 매이그레이션 2차",
+        "clients": [
+          "모두투어"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-06-09",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V393:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "모두투어 업무 데이터 매이그레이션 2차",
+        "clients": [
+          "모두투어"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-06-09",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V393:42:team:0",
+      "type": "TEAM",
+      "row_id": "V393:42",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "AX solution서비스1팀",
+      "clean": "AX solution서비스1팀",
+      "key": "axsolution서비스1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-06-05",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V393:43:team:0",
+      "type": "TEAM",
+      "row_id": "V393:43",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스컨설팅",
+      "clean": "서비스컨설팅",
+      "key": "서비스컨설팅",
+      "attrs": {},
+      "context": {
+        "start": "2025-06-01",
+        "end": "2025-06-04",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V393:13:job:0",
+      "type": "JOB",
+      "row_id": "V393:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "도메인 전문가",
+      "clean": "도메인 전문가",
+      "key": "도메인전문가",
+      "attrs": {},
+      "context": {
+        "job": "도메인 전문가",
+        "job_grade": "Associate",
+        "skillset": "유통/서비스"
+      }
+    },
+    {
+      "mention_id": "V393:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V393:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "도메인 전문가",
+        "job_grade": "Associate",
+        "skillset": "유통/서비스"
+      }
+    },
+    {
+      "mention_id": "V393:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V393:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "유통/서비스",
+      "clean": "유통/서비스",
+      "key": "유통서비스",
+      "attrs": {},
+      "context": {
+        "job": "도메인 전문가",
+        "job_grade": "Associate",
+        "skillset": "유통/서비스"
+      }
+    },
+    {
+      "mention_id": "V393:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V393:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "대외 협력",
+      "clean": "대외 협력",
+      "key": "대외협력",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V393:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V393:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "PyTorch",
+      "clean": "PyTorch",
+      "key": "pytorch",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V393:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V393:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "산업별 업무 이해",
+      "clean": "산업별 업무 이해",
+      "key": "산업별업무이해",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V393:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V393:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "신사업 기획",
+      "clean": "신사업 기획",
+      "key": "신사업기획",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V393:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V393:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "수집",
+      "clean": "수집",
+      "key": "수집",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V393:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V393:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sciklet-learn",
+      "clean": "sciklet-learn",
+      "key": "scikletlearn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V393:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V393:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "사업 발굴",
+      "clean": "사업 발굴",
+      "key": "사업발굴",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V393:48:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V393:48",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "무선설비기사",
+      "clean": "무선설비기사",
+      "key": "무선설비기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-10-29",
+        "name": "무선설비기사",
+        "issuer": "한국방송통신전파진흥원"
+      }
+    }
+  ]
+}

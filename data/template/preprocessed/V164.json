@@ -1,0 +1,1666 @@
+{
+  "file_id": "V164",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V164:8",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.8년",
+        "근속연수": "1.8년"
+      }
+    },
+    {
+      "id": "V164:13",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "System/NW Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 10개월",
+        "스킬셋 부여일": "2026-03-06",
+        "설명": "• 시스템 및 네트워크 운영을 통한 안정적인 인프라 유지 보수 경험<br>• 운영 및 관리 업무의 기본적인 지식과 경험 축적"
+      }
+    },
+    {
+      "id": "V164:25",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V164:26",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Framework 정의",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V164:27",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "C/C++",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V164:28",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Container, Kubernetes",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V164:29",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Well Architected Framework",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V164:30",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V164:31",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "무선통신 (Wifi, 5G)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V164:32",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V164:37",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2024년_온라인수강운영9",
+        "고객사": "메가스터디교육(주)",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "운영AA",
+        "시작일": "20241228",
+        "종료일": "20241231",
+        "보유기술": "젠킨스/Rediss/NPM",
+        "고객커버범위": "-",
+        "주요성과": "배치 처리 시간 20% 단축<br>오픈 후 장애 1건 이내"
+      }
+    },
+    {
+      "id": "V164:38",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "해당없음",
+        "고객사": "SK브로드밴드 본사",
+        "도메인": "통신",
+        "수행역할": "인프라 PL",
+        "시작일": "20241228",
+        "종료일": "20241231",
+        "보유기술": "Postgresql<br>Jest/Grafana",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 시행 2개월 전 완료<br>과금 처리 정확도 99.5% 유지"
+      }
+    },
+    {
+      "id": "V164:39",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "고객사": "KEAD",
+        "도메인": "공공",
+        "수행역할": "수석 인프라 엔지니어; DB",
+        "시작일": "20241228",
+        "종료일": "20241228",
+        "보유기술": "pyspark<br>Pythn",
+        "고객커버범위": "-",
+        "주요성과": "시스템 가용성 99% 유지<br>장애 발생률 0.5% 이하"
+      }
+    },
+    {
+      "id": "V164:44",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "UX개발팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2026-07-27",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- UI/UX 개발 — 개발 담당<br>- 사용자 테스트 진행 — 테스트 담당"
+      }
+    },
+    {
+      "id": "V164:45",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Hi-Tech사업 2팀",
+        "발령 기간": "0년 4개월",
+        "시작일": "2026-03-14",
+        "종료일": "2026-07-26",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- HI-Tech 프로젝트 기획 — 사업관리자<br>- 클라우드 인프라 구축 — 개발 담당<br>- 기술 지원 — 지원 담당"
+      }
+    },
+    {
+      "id": "V164:46",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공서비스3 팀",
+        "발령 기간": "1년 2개월",
+        "시작일": "2024-12-28",
+        "종료일": "2026-03-13",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영 — 장애 대응 담당<br>- SK브로드밴드 2024년 통합 과금 플랫폼 운영 — PL"
+      }
+    },
+    {
+      "id": "V164:51",
+      "member_id": null,
+      "file_id": "V164",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS Certified Solutions Architect-Associate",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2025-10-31"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V164:8",
+    "total_years": 1.8,
+    "tenure_years": 1.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V164:13",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "System/NW Engineering",
+        "clean": "System/NW Engineering",
+        "key": "systemnwengineering"
+      },
+      "level": 1,
+      "career": "1년 10개월",
+      "career_months": 22,
+      "granted_date": {
+        "raw": "2026-03-06",
+        "value": "2026-03-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V164:44",
+      "team": {
+        "raw": "UX개발팀",
+        "clean": "UX개발팀",
+        "key": "ux개발팀"
+      },
+      "assignment_item": [
+        "개발 담당",
+        "테스트 담당"
+      ],
+      "start_date": {
+        "raw": "2026-07-27",
+        "value": "2026-07-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V164:45",
+      "team": {
+        "raw": "Hi-Tech사업 2팀",
+        "clean": "Hi-Tech사업 2팀",
+        "key": "hitech사업2팀"
+      },
+      "assignment_item": [
+        "사업관리자",
+        "개발 담당",
+        "지원 담당"
+      ],
+      "start_date": {
+        "raw": "2026-03-14",
+        "value": "2026-03-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-07-26",
+        "value": "2026-07-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V164:46",
+      "team": {
+        "raw": "공공서비스3 팀",
+        "clean": "공공서비스3 팀",
+        "key": "공공서비스3팀"
+      },
+      "assignment_item": [
+        "장애 대응 담당",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2024-12-28",
+        "value": "2024-12-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-03-13",
+        "value": "2026-03-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V164:37",
+      "file_id": "V164",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "2024년_온라인수강운영9",
+        "clean": "2024년_온라인수강운영9",
+        "key": "2024년온라인수강운영9",
+        "name": "2024년_온라인수강운영9",
+        "year": 2024,
+        "name_without_year": "온라인수강운영9",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "온라인수강운영9",
+        "key_without_suffix": "2024년온라인수강운영9",
+        "program_name_key": "온라인수강9"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "메가스터디교육(주)",
+          "clean": "메가스터디교육(주)",
+          "key": "메가스터디교육",
+          "name": "메가스터디교육",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "운영AA",
+          "clean": "운영AA",
+          "key": "운영aa",
+          "role_core": "AA",
+          "detail": "운영",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        },
+        {
+          "raw": "Rediss",
+          "clean": "Rediss",
+          "key": "rediss",
+          "name": "Rediss"
+        },
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        }
+      ],
+      "achievement": "배치 처리 시간 20% 단축<br>오픈 후 장애 1건 이내",
+      "start_date": {
+        "raw": "20241228",
+        "value": "2024-12-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V164:38",
+      "file_id": "V164",
+      "line": 38,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK브로드밴드 본사",
+          "clean": "SK브로드밴드 본사",
+          "key": "sk브로드밴드본사",
+          "name": "SK브로드밴드 본사",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Postgresql",
+          "clean": "Postgresql",
+          "key": "postgresql",
+          "name": "Postgresql"
+        },
+        {
+          "raw": "Jest",
+          "clean": "Jest",
+          "key": "jest",
+          "name": "Jest"
+        },
+        {
+          "raw": "Grafana",
+          "clean": "Grafana",
+          "key": "grafana",
+          "name": "Grafana"
+        }
+      ],
+      "achievement": "프로젝트 시행 2개월 전 완료<br>과금 처리 정확도 99.5% 유지",
+      "start_date": {
+        "raw": "20241228",
+        "value": "2024-12-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V164:39",
+      "file_id": "V164",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "clean": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "key": "한국장애인고용공단2024년장애인고용데이터허브운영인터페이스",
+        "name": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "year": 2024,
+        "name_without_year": "한국장애인고용공단 장애인 고용 데이터 허브 운영_인터페이스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장애인고용공단장애인고용데이터허브운영인터페이스",
+        "key_without_suffix": "한국장애인고용공단2024년장애인고용데이터허브운영",
+        "program_name_key": "한국장애인고용공단장애인고용데이터허브인터페이스"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "KEAD",
+          "clean": "KEAD",
+          "key": "kead",
+          "name": "KEAD",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "수석 인프라 엔지니어; DB",
+          "clean": "수석 인프라 엔지니어; DB",
+          "key": "수석인프라엔지니어db",
+          "role_core": "인프라 엔지니어",
+          "detail": "DB",
+          "titles": [
+            "수석"
+          ],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "pyspark",
+          "clean": "pyspark",
+          "key": "pyspark",
+          "name": "pyspark"
+        },
+        {
+          "raw": "Pythn",
+          "clean": "Pythn",
+          "key": "pythn",
+          "name": "Pythn"
+        }
+      ],
+      "achievement": "시스템 가용성 99% 유지<br>장애 발생률 0.5% 이하",
+      "start_date": {
+        "raw": "20241228",
+        "value": "2024-12-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241228",
+        "value": "2024-12-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V164:18",
+      "sentence": "서버 및 네트워크 인프라 설계 및 운영 경험 보유"
+    },
+    {
+      "row_id": "V164:19",
+      "sentence": "클라우드 환경에서의 리소스 관리 능력"
+    },
+    {
+      "row_id": "V164:20",
+      "sentence": "IT 서비스 관리 및 개발 지속 가능성을 고려한 접근"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V164:25",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V164:26",
+      "category": null,
+      "skill": {
+        "raw": "Framework 정의",
+        "clean": "Framework 정의",
+        "key": "framework정의"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V164:27",
+      "category": null,
+      "skill": {
+        "raw": "C/C++",
+        "clean": "C/C++",
+        "key": "cc++"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V164:28",
+      "category": null,
+      "skill": {
+        "raw": "Container, Kubernetes",
+        "clean": "Container, Kubernetes",
+        "key": "containerkubernetes"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V164:29",
+      "category": null,
+      "skill": {
+        "raw": "Well Architected Framework",
+        "clean": "Well Architected Framework",
+        "key": "wellarchitectedframework"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V164:30",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V164:31",
+      "category": null,
+      "skill": {
+        "raw": "무선통신 (Wifi, 5G)",
+        "clean": "무선통신 (Wifi, 5G)",
+        "key": "무선통신wifi5g"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V164:32",
+      "category": null,
+      "skill": {
+        "raw": "Redis",
+        "clean": "Redis",
+        "key": "redis"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V164:51",
+      "name": {
+        "raw": "AWS Certified Solutions Architect-Associate",
+        "clean": "AWS Certified Solutions Architect-Associate",
+        "key": "awscertifiedsolutionsarchitectassociate"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-10-31",
+        "value": "2025-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V164:56",
+      "title": "기술 세미나 참여",
+      "scope": "대외",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2025-06-12",
+        "value": "2025-06-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-06-12",
+        "value": "2025-06-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "최신 IT 트렌드와 기술에 대한 지식 공유 활동",
+      "errors": []
+    },
+    {
+      "row_id": "V164:57",
+      "title": "UX 디자인 강의",
+      "scope": "대외",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-01-01",
+        "value": "2026-01-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-03-02",
+        "value": "2026-03-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "신입사원 대상 UX 디자인의 기초에 대한 강의 실시",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V164:62",
+      "title": "우수 근무자 포상",
+      "award_date": {
+        "raw": "2026-08-13",
+        "value": "2026-08-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사부",
+      "reason": "특별 프로젝트 성공적인 수행에 따른 기여 인정",
+      "errors": []
+    },
+    {
+      "row_id": "V164:63",
+      "title": "서비스 혁신 우수 포상",
+      "award_date": {
+        "raw": "2025-07-17",
+        "value": "2025-07-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "CEO",
+      "reason": "고객 요구에 맞춘 혁신적인 서비스 개선",
+      "errors": []
+    },
+    {
+      "row_id": "V164:64",
+      "title": "팀워크 우수 포상",
+      "award_date": {
+        "raw": "2026-10-05",
+        "value": "2026-10-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "부서장",
+      "reason": "팀워크 증진을 위한 적극적인 참여와 기여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V164:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V164:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2024년_온라인수강운영9",
+      "clean": "2024년_온라인수강운영9",
+      "key": "2024년온라인수강운영9",
+      "attrs": {
+        "name": "2024년_온라인수강운영9",
+        "year": 2024,
+        "name_without_year": "온라인수강운영9",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "온라인수강운영9",
+        "key_without_suffix": "2024년온라인수강운영9",
+        "program_name_key": "온라인수강9"
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V164:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "메가스터디교육(주)",
+      "clean": "메가스터디교육(주)",
+      "key": "메가스터디교육",
+      "attrs": {
+        "name": "메가스터디교육",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:37:role:0",
+      "type": "ROLE",
+      "row_id": "V164:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영AA",
+      "clean": "운영AA",
+      "key": "운영aa",
+      "attrs": {
+        "role_core": "AA",
+        "detail": "운영",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V164:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V164:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Rediss",
+      "clean": "Rediss",
+      "key": "rediss",
+      "attrs": {
+        "name": "Rediss"
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V164:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V164:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V164:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK브로드밴드 본사",
+      "clean": "SK브로드밴드 본사",
+      "key": "sk브로드밴드본사",
+      "attrs": {
+        "name": "SK브로드밴드 본사",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:38:role:0",
+      "type": "ROLE",
+      "row_id": "V164:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V164:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Postgresql",
+      "clean": "Postgresql",
+      "key": "postgresql",
+      "attrs": {
+        "name": "Postgresql"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V164:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Jest",
+      "clean": "Jest",
+      "key": "jest",
+      "attrs": {
+        "name": "Jest"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V164:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Grafana",
+      "clean": "Grafana",
+      "key": "grafana",
+      "attrs": {
+        "name": "Grafana"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V164:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브로드밴드 본사"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V164:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+      "clean": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+      "key": "한국장애인고용공단2024년장애인고용데이터허브운영인터페이스",
+      "attrs": {
+        "name": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "year": 2024,
+        "name_without_year": "한국장애인고용공단 장애인 고용 데이터 허브 운영_인터페이스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장애인고용공단장애인고용데이터허브운영인터페이스",
+        "key_without_suffix": "한국장애인고용공단2024년장애인고용데이터허브운영",
+        "program_name_key": "한국장애인고용공단장애인고용데이터허브인터페이스"
+      },
+      "context": {
+        "project": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "clients": [
+          "KEAD"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V164:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "KEAD",
+      "clean": "KEAD",
+      "key": "kead",
+      "attrs": {
+        "name": "KEAD",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "clients": [
+          "KEAD"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:39:role:0",
+      "type": "ROLE",
+      "row_id": "V164:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "수석 인프라 엔지니어; DB",
+      "clean": "수석 인프라 엔지니어; DB",
+      "key": "수석인프라엔지니어db",
+      "attrs": {
+        "role_core": "인프라 엔지니어",
+        "detail": "DB",
+        "titles": [
+          "수석"
+        ],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "clients": [
+          "KEAD"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V164:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "pyspark",
+      "clean": "pyspark",
+      "key": "pyspark",
+      "attrs": {
+        "name": "pyspark"
+      },
+      "context": {
+        "project": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "clients": [
+          "KEAD"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V164:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Pythn",
+      "clean": "Pythn",
+      "key": "pythn",
+      "attrs": {
+        "name": "Pythn"
+      },
+      "context": {
+        "project": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "clients": [
+          "KEAD"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V164:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "한국장애인고용공단 2024년 장애인 고용 데이터 허브 운영_인터페이스",
+        "clients": [
+          "KEAD"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-12-28",
+        "end": "2024-12-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V164:44:team:0",
+      "type": "TEAM",
+      "row_id": "V164:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "UX개발팀",
+      "clean": "UX개발팀",
+      "key": "ux개발팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-07-27",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V164:45:team:0",
+      "type": "TEAM",
+      "row_id": "V164:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Hi-Tech사업 2팀",
+      "clean": "Hi-Tech사업 2팀",
+      "key": "hitech사업2팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-03-14",
+        "end": "2026-07-26",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V164:46:team:0",
+      "type": "TEAM",
+      "row_id": "V164:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공서비스3 팀",
+      "clean": "공공서비스3 팀",
+      "key": "공공서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-12-28",
+        "end": "2026-03-13",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V164:13:job:0",
+      "type": "JOB",
+      "row_id": "V164:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "System/NW Engineering"
+      }
+    },
+    {
+      "mention_id": "V164:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V164:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "System/NW Engineering"
+      }
+    },
+    {
+      "mention_id": "V164:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V164:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "System/NW Engineering",
+      "clean": "System/NW Engineering",
+      "key": "systemnwengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "System/NW Engineering"
+      }
+    },
+    {
+      "mention_id": "V164:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V164:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V164:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V164:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Framework 정의",
+      "clean": "Framework 정의",
+      "key": "framework정의",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V164:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V164:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "C/C++",
+      "clean": "C/C++",
+      "key": "cc++",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V164:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V164:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Container, Kubernetes",
+      "clean": "Container, Kubernetes",
+      "key": "containerkubernetes",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V164:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V164:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Well Architected Framework",
+      "clean": "Well Architected Framework",
+      "key": "wellarchitectedframework",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V164:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V164:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V164:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V164:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "무선통신 (Wifi, 5G)",
+      "clean": "무선통신 (Wifi, 5G)",
+      "key": "무선통신wifi5g",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V164:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V164:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Redis",
+      "clean": "Redis",
+      "key": "redis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V164:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V164:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AWS Certified Solutions Architect-Associate",
+      "clean": "AWS Certified Solutions Architect-Associate",
+      "key": "awscertifiedsolutionsarchitectassociate",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-10-31",
+        "name": "AWS Certified Solutions Architect-Associate",
+        "issuer": "Amazon Web Services"
+      }
+    }
+  ]
+}

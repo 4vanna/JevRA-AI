@@ -1,0 +1,492 @@
+{
+  "file_id": "V486",
+  "person_id": null,
+  "projects": [
+    {
+      "file_id": "V486",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "국민연금공단 행정 업무 Integrated 관리 전환 2차 구축",
+        "고객사": "NatPen",
+        "도메인": "공공기관",
+        "수행역할": "인프라 PL",
+        "시작일": "20240714",
+        "종료일": "20241216",
+        "보유기술": "Mockito/html, Orcle PL/SQL (PL/SQL)<br>JENKINS",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 목표 달성<br>운영 안정성 향상<br>고객 만족도 증가"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "건강보험심사평가원 공공 데이터 연계 고도화_개발",
+        "고객사": "건보심평원",
+        "도메인": "공공",
+        "수행역할": "NMS 제안 담당",
+        "시작일": "20220923",
+        "종료일": "20230226",
+        "보유기술": "JUPYTERLAB<br>apache kafka<br>Postgresql",
+        "고객커버범위": "-",
+        "주요성과": "데이터 연계 처리 속도 20% 향상<br>사용자 요구 반영한 기능 3개 추가"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[한국토지주택공사] 문서 기록 관리 구축_분석설계",
+        "고객사": "",
+        "도메인": "공공기관",
+        "수행역할": "프로젝트 전체 일정과 인력을 관리하며 고객 보고를 맡은 인프라 PL 역할 수행",
+        "시작일": "20220425",
+        "종료일": "20220512",
+        "보유기술": "Grafana, React / springboot / mockito, APACHE TOMCAT",
+        "고객커버범위": "-",
+        "주요성과": "업무 프로세스 개선<br>기술적 문제 해결<br>시스템 사용성 향상"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "근로복지공단 보험 급여 심사 지원 고도화",
+        "고객사": "근로복지공단 본사",
+        "도메인": "공공",
+        "수행역할": "Security Engineer",
+        "시작일": "20220228",
+        "종료일": "20220228",
+        "보유기술": "JAVA<br>그라파나<br>Spring Framework 3.x",
+        "고객커버범위": "-",
+        "주요성과": "보안 수준 강화<br>프로세스 자동화<br>효율성 증가"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK hynix 2022년 자재 추적 관리 운영",
+        "고객사": "SK 하이닉스(주) / 에스케이 주식회사",
+        "도메인": "제조 대내 하이테크",
+        "수행역할": "",
+        "시작일": "20220228",
+        "종료일": "20221231",
+        "보유기술": "linux/PL/SQL 3, prometheus",
+        "고객커버범위": "-",
+        "주요성과": "자재 관리 시스템 안정화<br>운영 효율성 개선"
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "file_id": "V486",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Test Center팀",
+        "발령 기간": "0년 5개월",
+        "시작일": "2026-06-06",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 시스템 테스트 — QA 담당<br>- 결과 보고 — 테스트 팀장<br>- 기술 문서 작성 — 문서화 책임자"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Applciation개발2팀",
+        "발령 기간": "0년 2개월",
+        "시작일": "2026-03-29",
+        "종료일": "2026-06-05",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 업무 지원 시스템 개발 — 개발 담당<br>- 기술 설계 — 팀 리더"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 48,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Tech center2팀",
+        "발령 기간": "3년 4개월",
+        "시작일": "2022-11-14",
+        "종료일": "2026-03-28",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK하이닉스 2022년 자재 추적 관리 운영 — PL<br>- 건강보험심사평가원 공공 데이터 연계 고도화 — 운영 지원<br>- 국민연금공단 행정 업무 통합 관리 전환 2차 구축 — 장애 대응 담당"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 49,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스서비스 1팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2022-10-27",
+        "종료일": "2022-11-13",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK하이닉스 2022년 자재 추적 관리 운영 — 운영 지원<br>- 건강보험심사평가원 공공 데이터 연계 고도화 — 고도화 제안 담당"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 50,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업개발",
+        "발령 기간": "0년 8개월",
+        "시작일": "2022-02-28",
+        "종료일": "2022-10-26",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 근로복지공단 보험 급여 심사 지원 고도화 — 보안 엔지니어<br>- 한국토지주택공사 문서 기록 관리 구축 — PL"
+      }
+    }
+  ],
+  "formal_skills": [
+    {
+      "file_id": "V486",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "HTML",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "spring",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "대외 협력",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "하"
+      }
+    }
+  ],
+  "job_skillsets": [],
+  "career_summary": [
+    {
+      "file_id": "V486",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "4.7년",
+        "근속연수": "4.7년"
+      }
+    }
+  ],
+  "profile_jobs": [
+    {
+      "file_id": "V486",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "애플리케이션PM",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "4년 8개월",
+        "스킬셋 부여일": "2022-12-11",
+        "설명": "• Application PM로서 다양한 프로젝트를 관리하고, 팀의 성과를 극대화하기 위한 전략을 개발 및 실행하였습니다.<br>• 프로젝트 관리 경험이 풍부하고, 성과 지표를 지속적으로 개선하고 있습니다."
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "PRO",
+        "스킬셋": "Security Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 5개월",
+        "스킬셋 부여일": "2026-10-09",
+        "설명": "• Security Engineering 분야에서 클라우드 인프라를 안전하게 구성하고 최적화하는 기술을 갖추고 있습니다.<br>• 기초 지식을 바탕으로 현재 보안 시스템을 지속적으로 개선하고 있습니다."
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 15,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Domain Expert",
+        "직무등급": "PRO",
+        "스킬셋": "공공",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 4개월",
+        "스킬셋 부여일": "2026-10-05",
+        "설명": "• 공공 IT 프로젝트에서의 경험을 통해 요구 사항 분석 및 솔루션 제안 능력을 보유하고 있습니다.<br>• 전문 지식 습득을 위해 지속적으로 학습하고 프로젝트에 적용하고 있습니다."
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "file_id": "V486",
+      "line": 55,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "ASE (accredited systems engineer)ProLiant+Windows",
+        "발급기관": "HP",
+        "구분": "Vendor인증",
+        "취득일": "2022-02-20"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 56,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Certified Kubernetes Administrator (CKA)",
+        "발급기관": "The Linux Foundation",
+        "구분": "Vendor인증",
+        "취득일": "2025-12-08"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 57,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS Certified Security - Specialty",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2023-12-31"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 58,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "OCA",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2021-09-04"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 59,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "인터넷정보 기사",
+        "발급기관": "동아일보사",
+        "구분": "기타",
+        "취득일": "2021-01-21"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 60,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "MCSD",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2022-12-07"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 61,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Cisco Certified Network Associate",
+        "발급기관": "Cisco",
+        "구분": "Vendor인증",
+        "취득일": "2022-11-26"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 62,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Aws Certified Sysops Administrator - Associate",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2026-07-04"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 63,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보통신 산기",
+        "발급기관": "한국방송통신전파진흥원",
+        "구분": "국가인증",
+        "취득일": "2023-09-19"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 64,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Sun Certifed System Administrator (SCSA)",
+        "발급기관": "Sun Microsystems",
+        "구분": "Vendor인증",
+        "취득일": "2021-10-23"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 65,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "OCP-DBA 8i",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2025-03-26"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 66,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CSTS",
+        "발급기관": "한국정보통신기술협회",
+        "구분": "기타",
+        "취득일": "2026-05-16"
+      }
+    },
+    {
+      "file_id": "V486",
+      "line": 67,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Oracle Certified Professional, Java SE Programmer",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2019-07-07"
+      }
+    }
+  ],
+  "competencies": [
+    {
+      "line": 20,
+      "text": "Application PM 경험 보유"
+    },
+    {
+      "line": 21,
+      "text": "보안 엔지니어링 전문 지식"
+    },
+    {
+      "line": 22,
+      "text": "공공 분야에 대한 이해도가 높음"
+    }
+  ],
+  "activities": [],
+  "awards": [
+    {
+      "line": 77,
+      "head": "우수 프로젝트 팀 수상",
+      "date": "2025-10-04",
+      "by": "IT 프로젝트 관리팀",
+      "reasons": [
+        "우수한 성과와 높은 고객 만족도를 달성하였습니다."
+      ]
+    },
+    {
+      "line": 78,
+      "head": "베스트 개발자 포상",
+      "date": "2023-08-30",
+      "by": "개발부서",
+      "reasons": [
+        "혁신적인 솔루션 제공 및 프로젝트 성공에 기여하였습니다."
+      ]
+    },
+    {
+      "line": 79,
+      "head": "최우수 보안 엔지니어 포상",
+      "date": "2025-01-06",
+      "by": "보안 관리 팀",
+      "reasons": [
+        "보안 시스템 강화에 주도적인 역할을 하였습니다."
+      ]
+    },
+    {
+      "line": 80,
+      "head": "우수 프로젝트 리더 포상",
+      "date": "2022-05-06",
+      "by": "프로젝트 관리 부서",
+      "reasons": [
+        "프로젝트 성공적으로 이끌어 높은 평가를 받았습니다."
+      ]
+    }
+  ],
+  "warnings": []
+}

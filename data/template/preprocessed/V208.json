@@ -1,0 +1,914 @@
+{
+  "file_id": "V208",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V208:8",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.2년",
+        "근속연수": "0.2년"
+      }
+    },
+    {
+      "id": "V208:13",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "Security Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 3개월",
+        "스킬셋 부여일": "2026-09-10",
+        "설명": "• 클라우드 및 인프라 시스템의 보안 설계 및 관리<br>• 보안 취약성 평가 및 리스크 분석 수행<br>• 보안 관련 프로젝트 참여 경험이 적고, 기본적인 보안 지식 습득 단계임"
+      }
+    },
+    {
+      "id": "V208:25",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "방화벽",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V208:26",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "보안 관제",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V208:27",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "보안 솔루션 구축",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V208:28",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Vpn",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V208:33",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "해당없음",
+        "고객사": "SKAXCo",
+        "도메인": "공공기관",
+        "수행역할": "Security Engineer",
+        "시작일": "20260722",
+        "종료일": "20261231",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 준수<br>보안 점검 시스템 안정성 10% 향상"
+      }
+    },
+    {
+      "id": "V208:38",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 38,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Cloud Engineering2 팀",
+        "발령 기간": "0년 7개월",
+        "시작일": "2026-07-22",
+        "종료일": "2027-02-17",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 26년 공공사업팀 활동관리 — 보안 엔지니어"
+      }
+    },
+    {
+      "id": "V208:43",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 43,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "cissp",
+        "발급기관": "ISC2",
+        "구분": "국제인증",
+        "취득일": "2025-09-23"
+      }
+    },
+    {
+      "id": "V208:44",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "DAP",
+        "발급기관": "한국데이터산업진흥원",
+        "구분": "국가인증",
+        "취득일": "2024-09-14"
+      }
+    },
+    {
+      "id": "V208:45",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 45,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "PgMP",
+        "발급기관": "PMI",
+        "구분": "국제인증",
+        "취득일": "2025-10-06"
+      }
+    },
+    {
+      "id": "V208:46",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 46,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AZ-900",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2024-10-22"
+      }
+    },
+    {
+      "id": "V208:47",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 47,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Certified Associate in Project Management",
+        "발급기관": "PMI",
+        "구분": "국제인증",
+        "취득일": "2026-02-04"
+      }
+    },
+    {
+      "id": "V208:48",
+      "member_id": null,
+      "file_id": "V208",
+      "line": 48,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Server+",
+        "발급기관": "CompTIA",
+        "구분": "Vendor인증",
+        "취득일": "2026-01-06"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V208:8",
+    "total_years": 0.2,
+    "tenure_years": 0.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V208:13",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Security Engineering",
+        "clean": "Security Engineering",
+        "key": "securityengineering"
+      },
+      "level": 1,
+      "career": "0년 3개월",
+      "career_months": 3,
+      "granted_date": {
+        "raw": "2026-09-10",
+        "value": "2026-09-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V208:38",
+      "team": {
+        "raw": "Cloud Engineering2 팀",
+        "clean": "Cloud Engineering2 팀",
+        "key": "cloudengineering2팀"
+      },
+      "assignment_item": [
+        "보안 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2026-07-22",
+        "value": "2026-07-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-02-17",
+        "value": "2027-02-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V208:33",
+      "file_id": "V208",
+      "line": 33,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "SKAXCo",
+          "clean": "SKAXCo",
+          "key": "skaxco",
+          "name": "SKAXCo",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Security Engineer",
+          "clean": "Security Engineer",
+          "key": "securityengineer",
+          "role_core": "보안 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "프로젝트 일정 준수<br>보안 점검 시스템 안정성 10% 향상",
+      "start_date": {
+        "raw": "20260722",
+        "value": "2026-07-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20261231",
+        "value": "2026-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V208:18",
+      "sentence": "보안 위협 분석 및 대응 능력 보유"
+    },
+    {
+      "row_id": "V208:19",
+      "sentence": "정책 기반 보안 관리 시스템 설계 능력"
+    },
+    {
+      "row_id": "V208:20",
+      "sentence": "다양한 보안 솔루션 통합 경험"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V208:25",
+      "category": null,
+      "skill": {
+        "raw": "방화벽",
+        "clean": "방화벽",
+        "key": "방화벽"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V208:26",
+      "category": null,
+      "skill": {
+        "raw": "보안 관제",
+        "clean": "보안 관제",
+        "key": "보안관제"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V208:27",
+      "category": null,
+      "skill": {
+        "raw": "보안 솔루션 구축",
+        "clean": "보안 솔루션 구축",
+        "key": "보안솔루션구축"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V208:28",
+      "category": null,
+      "skill": {
+        "raw": "Vpn",
+        "clean": "Vpn",
+        "key": "vpn"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V208:43",
+      "name": {
+        "raw": "cissp",
+        "clean": "cissp",
+        "key": "cissp"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "ISC2",
+        "clean": "ISC2",
+        "key": "isc2",
+        "name": "ISC2",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-09-23",
+        "value": "2025-09-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V208:44",
+      "name": {
+        "raw": "DAP",
+        "clean": "DAP",
+        "key": "dap"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국데이터산업진흥원",
+        "clean": "한국데이터산업진흥원",
+        "key": "한국데이터산업진흥원",
+        "name": "한국데이터산업진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-09-14",
+        "value": "2024-09-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V208:45",
+      "name": {
+        "raw": "PgMP",
+        "clean": "PgMP",
+        "key": "pgmp"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "PMI",
+        "clean": "PMI",
+        "key": "pmi",
+        "name": "PMI",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-10-06",
+        "value": "2025-10-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V208:46",
+      "name": {
+        "raw": "AZ-900",
+        "clean": "AZ-900",
+        "key": "az900"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-10-22",
+        "value": "2024-10-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V208:47",
+      "name": {
+        "raw": "Certified Associate in Project Management",
+        "clean": "Certified Associate in Project Management",
+        "key": "certifiedassociateinprojectmanagement"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "PMI",
+        "clean": "PMI",
+        "key": "pmi",
+        "name": "PMI",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-02-04",
+        "value": "2026-02-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V208:48",
+      "name": {
+        "raw": "Server+",
+        "clean": "Server+",
+        "key": "server+"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "CompTIA",
+        "clean": "CompTIA",
+        "key": "comptia",
+        "name": "CompTIA",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-01-06",
+        "value": "2026-01-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V208:53",
+      "title": "보안 엔지니어링 기법 강의",
+      "scope": "사내",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-08-11",
+        "value": "2026-08-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-09-10",
+        "value": "2026-09-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 직무 교육을 통해 최신 보안 기술과 모범 사례를 전달",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V208:58",
+      "title": "우수 팀원상",
+      "award_date": {
+        "raw": "2026-09-21",
+        "value": "2026-09-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "공공사업팀",
+      "reason": "프로젝트 성공적인 마무리에 기여한 공로로 수여",
+      "errors": []
+    },
+    {
+      "row_id": "V208:59",
+      "title": "최우수 성과상",
+      "award_date": {
+        "raw": "2026-10-31",
+        "value": "2026-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "보안 시스템 개선으로 인해 효과적인 운영을 달성",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V208:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V208:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKAXCo",
+      "clean": "SKAXCo",
+      "key": "skaxco",
+      "attrs": {
+        "name": "SKAXCo",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2026-07-22",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V208:33:role:0",
+      "type": "ROLE",
+      "row_id": "V208:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Security Engineer",
+      "clean": "Security Engineer",
+      "key": "securityengineer",
+      "attrs": {
+        "role_core": "보안 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2026-07-22",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V208:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V208:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2026-07-22",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V208:38:team:0",
+      "type": "TEAM",
+      "row_id": "V208:38",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Cloud Engineering2 팀",
+      "clean": "Cloud Engineering2 팀",
+      "key": "cloudengineering2팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-07-22",
+        "end": "2027-02-17",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V208:13:job:0",
+      "type": "JOB",
+      "row_id": "V208:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Security Engineering"
+      }
+    },
+    {
+      "mention_id": "V208:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V208:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Security Engineering"
+      }
+    },
+    {
+      "mention_id": "V208:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V208:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Security Engineering",
+      "clean": "Security Engineering",
+      "key": "securityengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Security Engineering"
+      }
+    },
+    {
+      "mention_id": "V208:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V208:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "방화벽",
+      "clean": "방화벽",
+      "key": "방화벽",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V208:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V208:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "보안 관제",
+      "clean": "보안 관제",
+      "key": "보안관제",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V208:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V208:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "보안 솔루션 구축",
+      "clean": "보안 솔루션 구축",
+      "key": "보안솔루션구축",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V208:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V208:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Vpn",
+      "clean": "Vpn",
+      "key": "vpn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V208:43:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V208:43",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "cissp",
+      "clean": "cissp",
+      "key": "cissp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2025-09-23",
+        "name": "cissp",
+        "issuer": "ISC2"
+      }
+    },
+    {
+      "mention_id": "V208:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V208:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "DAP",
+      "clean": "DAP",
+      "key": "dap",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2024-09-14",
+        "name": "DAP",
+        "issuer": "한국데이터산업진흥원"
+      }
+    },
+    {
+      "mention_id": "V208:45:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V208:45",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "PgMP",
+      "clean": "PgMP",
+      "key": "pgmp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2025-10-06",
+        "name": "PgMP",
+        "issuer": "PMI"
+      }
+    },
+    {
+      "mention_id": "V208:46:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V208:46",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AZ-900",
+      "clean": "AZ-900",
+      "key": "az900",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-10-22",
+        "name": "AZ-900",
+        "issuer": "Microsoft"
+      }
+    },
+    {
+      "mention_id": "V208:47:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V208:47",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Certified Associate in Project Management",
+      "clean": "Certified Associate in Project Management",
+      "key": "certifiedassociateinprojectmanagement",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2026-02-04",
+        "name": "Certified Associate in Project Management",
+        "issuer": "PMI"
+      }
+    },
+    {
+      "mention_id": "V208:48:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V208:48",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Server+",
+      "clean": "Server+",
+      "key": "server+",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-01-06",
+        "name": "Server+",
+        "issuer": "CompTIA"
+      }
+    }
+  ]
+}

@@ -1,0 +1,966 @@
+{
+  "file_id": "V222",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V222:8",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.4년",
+        "근속연수": "1.4년"
+      }
+    },
+    {
+      "id": "V222:13",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "Middleware/Database Eng.",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 5개월",
+        "스킬셋 부여일": "2026-03-18",
+        "설명": "• 클라우드 인프라 설계 및 관리 경험<br>• 미들웨어 및 데이터베이스 엔지니어링 전문성<br>• 기본적인 클라우드 인프라 구성 이해<br>• 데이터베이스 최적화에 대한 기초 지식 보유"
+      }
+    },
+    {
+      "id": "V222:25",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V222:26",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "nginx",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V222:27",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "분산/고성능/고용량 스토리지",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V222:28",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "성능/용량 관리 (WORKAROUND 방안)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V222:29",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Load Balancer - L4, L7, S/W Lb (Haproxy, Nginx, ...)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V222:34",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "고객사": "철도공",
+        "도메인": "공공",
+        "수행역할": "수석 DBA",
+        "시작일": "20250528",
+        "종료일": "20251024",
+        "보유기술": "React<br>NPM",
+        "고객커버범위": "-",
+        "주요성과": "문서 기록 관리 시스템 구축<br>프로젝트 기간 단축 20%"
+      }
+    },
+    {
+      "id": "V222:35",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "유진테크 24년 실적 정산 데이터 전환 구축",
+        "고객사": "",
+        "도메인": "제조대외",
+        "수행역할": "운영 담당",
+        "시작일": "20250514",
+        "종료일": "20251031",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "실적 데이터 전환 자동화 시스템 성공적 구축<br>장애 발생률 0% 유지"
+      }
+    },
+    {
+      "id": "V222:40",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 40,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "보안사업3",
+        "발령 기간": "0년 10개월",
+        "시작일": "2025-12-27",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 기술 지원 — 보안 담당<br>- 보안 시스템 개선 — PL"
+      }
+    },
+    {
+      "id": "V222:41",
+      "member_id": null,
+      "file_id": "V222",
+      "line": 41,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "SCM서비스제2팀",
+        "발령 기간": "0년 7개월",
+        "시작일": "2025-05-14",
+        "종료일": "2025-12-26",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 유진테크 2024년 실적 정산 데이터 전환 구축 — 운영 엔지니어<br>- 한국철도공사 2024년 문서 기록 관리 실적 정산 전환 구축 — PL"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V222:8",
+    "total_years": 1.4,
+    "tenure_years": 1.4
+  },
+  "profile_job": [
+    {
+      "row_id": "V222:13",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Middleware/Database Eng.",
+        "clean": "Middleware/Database Eng.",
+        "key": "middlewaredatabaseeng"
+      },
+      "level": 1,
+      "career": "1년 5개월",
+      "career_months": 17,
+      "granted_date": {
+        "raw": "2026-03-18",
+        "value": "2026-03-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V222:40",
+      "team": {
+        "raw": "보안사업3",
+        "clean": "보안사업3",
+        "key": "보안사업3"
+      },
+      "assignment_item": [
+        "보안 담당",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2025-12-27",
+        "value": "2025-12-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V222:41",
+      "team": {
+        "raw": "SCM서비스제2팀",
+        "clean": "SCM서비스제2팀",
+        "key": "scm서비스제2팀"
+      },
+      "assignment_item": [
+        "운영 엔지니어",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2025-05-14",
+        "value": "2025-05-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-12-26",
+        "value": "2025-12-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V222:34",
+      "file_id": "V222",
+      "line": 34,
+      "period_group": null,
+      "project": {
+        "raw": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clean": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "key": "한국철도공사2024년문서기록관리실적정산전환구축",
+        "name": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "year": 2024,
+        "name_without_year": "한국철도공사 문서 기록/관리 실적 정산 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사문서기록관리실적정산전환구축",
+        "key_without_suffix": "한국철도공사2024년문서기록관리실적정산전환구축",
+        "program_name_key": "한국철도공사문서기록관리실적정산"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "철도공",
+          "clean": "철도공",
+          "key": "철도공",
+          "name": "철도공",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "수석 DBA",
+          "clean": "수석 DBA",
+          "key": "수석dba",
+          "role_core": "DBA",
+          "detail": null,
+          "titles": [
+            "수석"
+          ],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "React",
+          "clean": "React",
+          "key": "react",
+          "name": "React"
+        },
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        }
+      ],
+      "achievement": "문서 기록 관리 시스템 구축<br>프로젝트 기간 단축 20%",
+      "start_date": {
+        "raw": "20250528",
+        "value": "2025-05-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251024",
+        "value": "2025-10-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V222:35",
+      "file_id": "V222",
+      "line": 35,
+      "period_group": null,
+      "project": {
+        "raw": "유진테크 24년 실적 정산 데이터 전환 구축",
+        "clean": "유진테크 24년 실적 정산 데이터 전환 구축",
+        "key": "유진테크24년실적정산데이터전환구축",
+        "name": "유진테크 24년 실적 정산 데이터 전환 구축",
+        "year": 2024,
+        "name_without_year": "유진테크 실적 정산 데이터 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유진테크실적정산데이터전환구축",
+        "key_without_suffix": "유진테크24년실적정산데이터전환구축",
+        "program_name_key": "유진테크실적정산데이터"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [],
+      "roles": [
+        {
+          "raw": "운영 담당",
+          "clean": "운영 담당",
+          "key": "운영담당",
+          "role_core": "운영자",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "실적 데이터 전환 자동화 시스템 성공적 구축<br>장애 발생률 0% 유지",
+      "start_date": {
+        "raw": "20250514",
+        "value": "2025-05-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251031",
+        "value": "2025-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": null,
+      "flags": {
+        "internal_unclear": true,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V222:18",
+      "sentence": "다양한 데이터베이스 관리 경험"
+    },
+    {
+      "row_id": "V222:19",
+      "sentence": "중대형 시스템의 백엔드 구조 설계 능력"
+    },
+    {
+      "row_id": "V222:20",
+      "sentence": "안정적인 서비스 운영을 위한 모니터링 및 최적화 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V222:25",
+      "category": null,
+      "skill": {
+        "raw": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "clean": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "key": "automationterraformansiblecsp별iaccli"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V222:26",
+      "category": null,
+      "skill": {
+        "raw": "nginx",
+        "clean": "nginx",
+        "key": "nginx"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V222:27",
+      "category": null,
+      "skill": {
+        "raw": "분산/고성능/고용량 스토리지",
+        "clean": "분산/고성능/고용량 스토리지",
+        "key": "분산고성능고용량스토리지"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V222:28",
+      "category": null,
+      "skill": {
+        "raw": "성능/용량 관리 (WORKAROUND 방안)",
+        "clean": "성능/용량 관리 (WORKAROUND 방안)",
+        "key": "성능용량관리workaround방안"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V222:29",
+      "category": null,
+      "skill": {
+        "raw": "Load Balancer - L4, L7, S/W Lb (Haproxy, Nginx, ...)",
+        "clean": "Load Balancer - L4, L7, S/W Lb (Haproxy, Nginx, ...)",
+        "key": "loadbalancerl4l7swlbhaproxynginx"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V222:56",
+      "title": "우수 프로젝트 수행상",
+      "award_date": {
+        "raw": "2026-06-05",
+        "value": "2026-06-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "프로젝트 내 장기적인 안정성과 효율성 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V222:57",
+      "title": "최우수 팀원상",
+      "award_date": {
+        "raw": "2026-08-29",
+        "value": "2026-08-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "사내 포상위원회",
+      "reason": "프로젝트 성과 및 팀워크 기여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V222:34:project:0",
+      "type": "PROJECT",
+      "row_id": "V222:34",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+      "clean": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+      "key": "한국철도공사2024년문서기록관리실적정산전환구축",
+      "attrs": {
+        "name": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "year": 2024,
+        "name_without_year": "한국철도공사 문서 기록/관리 실적 정산 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사문서기록관리실적정산전환구축",
+        "key_without_suffix": "한국철도공사2024년문서기록관리실적정산전환구축",
+        "program_name_key": "한국철도공사문서기록관리실적정산"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-05-28",
+        "end": "2025-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V222:34:client:0",
+      "type": "CLIENT",
+      "row_id": "V222:34",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "철도공",
+      "clean": "철도공",
+      "key": "철도공",
+      "attrs": {
+        "name": "철도공",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-05-28",
+        "end": "2025-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V222:34:role:0",
+      "type": "ROLE",
+      "row_id": "V222:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "수석 DBA",
+      "clean": "수석 DBA",
+      "key": "수석dba",
+      "attrs": {
+        "role_core": "DBA",
+        "detail": null,
+        "titles": [
+          "수석"
+        ],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-05-28",
+        "end": "2025-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V222:34:skills:0",
+      "type": "SKILL",
+      "row_id": "V222:34",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "React",
+      "clean": "React",
+      "key": "react",
+      "attrs": {
+        "name": "React"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-05-28",
+        "end": "2025-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V222:34:skills:1",
+      "type": "SKILL",
+      "row_id": "V222:34",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-05-28",
+        "end": "2025-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V222:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V222:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-05-28",
+        "end": "2025-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V222:35:project:0",
+      "type": "PROJECT",
+      "row_id": "V222:35",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "유진테크 24년 실적 정산 데이터 전환 구축",
+      "clean": "유진테크 24년 실적 정산 데이터 전환 구축",
+      "key": "유진테크24년실적정산데이터전환구축",
+      "attrs": {
+        "name": "유진테크 24년 실적 정산 데이터 전환 구축",
+        "year": 2024,
+        "name_without_year": "유진테크 실적 정산 데이터 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유진테크실적정산데이터전환구축",
+        "key_without_suffix": "유진테크24년실적정산데이터전환구축",
+        "program_name_key": "유진테크실적정산데이터"
+      },
+      "context": {
+        "project": "유진테크 24년 실적 정산 데이터 전환 구축",
+        "clients": [],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-05-14",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V222:35:role:0",
+      "type": "ROLE",
+      "row_id": "V222:35",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영 담당",
+      "clean": "운영 담당",
+      "key": "운영담당",
+      "attrs": {
+        "role_core": "운영자",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "유진테크 24년 실적 정산 데이터 전환 구축",
+        "clients": [],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-05-14",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V222:35:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V222:35",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "유진테크 24년 실적 정산 데이터 전환 구축",
+        "clients": [],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-05-14",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V222:40:team:0",
+      "type": "TEAM",
+      "row_id": "V222:40",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "보안사업3",
+      "clean": "보안사업3",
+      "key": "보안사업3",
+      "attrs": {},
+      "context": {
+        "start": "2025-12-27",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V222:41:team:0",
+      "type": "TEAM",
+      "row_id": "V222:41",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "SCM서비스제2팀",
+      "clean": "SCM서비스제2팀",
+      "key": "scm서비스제2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-05-14",
+        "end": "2025-12-26",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V222:13:job:0",
+      "type": "JOB",
+      "row_id": "V222:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Middleware/Database Eng."
+      }
+    },
+    {
+      "mention_id": "V222:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V222:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Middleware/Database Eng."
+      }
+    },
+    {
+      "mention_id": "V222:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V222:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Middleware/Database Eng.",
+      "clean": "Middleware/Database Eng.",
+      "key": "middlewaredatabaseeng",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Middleware/Database Eng."
+      }
+    },
+    {
+      "mention_id": "V222:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V222:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+      "clean": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+      "key": "automationterraformansiblecsp별iaccli",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V222:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V222:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "nginx",
+      "clean": "nginx",
+      "key": "nginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V222:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V222:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "분산/고성능/고용량 스토리지",
+      "clean": "분산/고성능/고용량 스토리지",
+      "key": "분산고성능고용량스토리지",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V222:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V222:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "성능/용량 관리 (WORKAROUND 방안)",
+      "clean": "성능/용량 관리 (WORKAROUND 방안)",
+      "key": "성능용량관리workaround방안",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V222:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V222:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Load Balancer - L4, L7, S/W Lb (Haproxy, Nginx, ...)",
+      "clean": "Load Balancer - L4, L7, S/W Lb (Haproxy, Nginx, ...)",
+      "key": "loadbalancerl4l7swlbhaproxynginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,1057 @@
+{
+  "file_id": "V359",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V359:8",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.2년",
+        "근속연수": "1.2년"
+      }
+    },
+    {
+      "id": "V359:13",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Quality Management",
+        "직무등급": "Associate",
+        "스킬셋": "PMO",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 3개월",
+        "스킬셋 부여일": "2026-09-21",
+        "설명": "• PMO 업무를 통해 프로젝트의 품질 유지 및 개선에 기여<br>• 다양한 이해관계자와의 협업을 통해 원활한 프로젝트 진행 보장<br>• PMO 분야에서의 경험을 통해 기초적인 수준에서 전문성을 인정받음<br>• 지속적인 학습과 경험 축적을 통해 점진적인 성장 기대"
+      }
+    },
+    {
+      "id": "V359:25",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "사업수행 Rsik 진단 및 관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V359:26",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "영업 RISK 검토 및 관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V359:27",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V359:28",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V359:29",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V359:34",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2025년_대국민온라인운영5",
+        "고객사": "한국 토지주택공사",
+        "도메인": "공공",
+        "수행역할": "PMO",
+        "시작일": "20251208",
+        "종료일": "20251231",
+        "보유기술": "그라파나, JUNIT, Rediss/React, SonarQube<br>linux",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 20% 단축<br>고객 만족도 조사 결과 95% 이상"
+      }
+    },
+    {
+      "id": "V359:39",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 39,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Digital Factory서비스제1팀",
+        "발령 기간": "2년 3개월",
+        "시작일": "2025-08-04",
+        "종료일": "2027-10-23",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국토지주택공사 2025년 대국민 온라인 업무 포털 운영 — 장애 대응 담당<br>- 아키텍처 검토 — PL<br>- 품질 점검 — 품질 담당"
+      }
+    },
+    {
+      "id": "V359:44",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "네트워크관리사 1급",
+        "발급기관": "한국정보통신자격협회",
+        "구분": "국가인증",
+        "취득일": "2026-06-08"
+      }
+    },
+    {
+      "id": "V359:45",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 45,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS Certified Cloud Practitioner",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2025-08-15"
+      }
+    },
+    {
+      "id": "V359:46",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 46,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS SCS",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2026-06-17"
+      }
+    },
+    {
+      "id": "V359:47",
+      "member_id": null,
+      "file_id": "V359",
+      "line": 47,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "리눅스마스터 1급",
+        "발급기관": "한국정보통신진흥협회",
+        "구분": "국가인증",
+        "취득일": "2024-09-20"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V359:8",
+    "total_years": 1.2,
+    "tenure_years": 1.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V359:13",
+      "job": {
+        "raw": "Quality Management",
+        "clean": "Quality Management",
+        "key": "qualitymanagement"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "PMO",
+        "clean": "PMO",
+        "key": "pmo"
+      },
+      "level": 1,
+      "career": "1년 3개월",
+      "career_months": 15,
+      "granted_date": {
+        "raw": "2026-09-21",
+        "value": "2026-09-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V359:39",
+      "team": {
+        "raw": "Digital Factory서비스제1팀",
+        "clean": "Digital Factory서비스제1팀",
+        "key": "digitalfactory서비스제1팀"
+      },
+      "assignment_item": [
+        "장애 대응 담당",
+        "PL",
+        "품질 담당"
+      ],
+      "start_date": {
+        "raw": "2025-08-04",
+        "value": "2025-08-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-10-23",
+        "value": "2027-10-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V359:34",
+      "file_id": "V359",
+      "line": 34,
+      "period_group": null,
+      "project": {
+        "raw": "2025년_대국민온라인운영5",
+        "clean": "2025년_대국민온라인운영5",
+        "key": "2025년대국민온라인운영5",
+        "name": "2025년_대국민온라인운영5",
+        "year": 2025,
+        "name_without_year": "대국민온라인운영5",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "대국민온라인운영5",
+        "key_without_suffix": "2025년대국민온라인운영5",
+        "program_name_key": "대국민온라인5"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "한국 토지주택공사",
+          "clean": "한국 토지주택공사",
+          "key": "한국토지주택공사",
+          "name": "한국 토지주택공사",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PMO",
+          "clean": "PMO",
+          "key": "pmo",
+          "role_core": "PMO",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "그라파나",
+          "clean": "그라파나",
+          "key": "그라파나",
+          "name": "그라파나"
+        },
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "Rediss",
+          "clean": "Rediss",
+          "key": "rediss",
+          "name": "Rediss"
+        },
+        {
+          "raw": "React",
+          "clean": "React",
+          "key": "react",
+          "name": "React"
+        },
+        {
+          "raw": "SonarQube",
+          "clean": "SonarQube",
+          "key": "sonarqube",
+          "name": "SonarQube"
+        },
+        {
+          "raw": "linux",
+          "clean": "linux",
+          "key": "linux",
+          "name": "linux"
+        }
+      ],
+      "achievement": "프로젝트 일정 20% 단축<br>고객 만족도 조사 결과 95% 이상",
+      "start_date": {
+        "raw": "20251208",
+        "value": "2025-12-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251231",
+        "value": "2025-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V359:18",
+      "sentence": "프로젝트 관리에 대한 깊은 이해와 경험 보유"
+    },
+    {
+      "row_id": "V359:19",
+      "sentence": "효율적인 팀워크와 커뮤니케이션 스킬 발휘"
+    },
+    {
+      "row_id": "V359:20",
+      "sentence": "문제 해결을 위한 분석적 사고 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V359:25",
+      "category": null,
+      "skill": {
+        "raw": "사업수행 Rsik 진단 및 관리",
+        "clean": "사업수행 Rsik 진단 및 관리",
+        "key": "사업수행rsik진단및관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V359:26",
+      "category": null,
+      "skill": {
+        "raw": "영업 RISK 검토 및 관리",
+        "clean": "영업 RISK 검토 및 관리",
+        "key": "영업risk검토및관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V359:27",
+      "category": null,
+      "skill": {
+        "raw": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+        "clean": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+        "key": "테스트목표범위진행절차일정조직에대한전략수립및세부깨획수립"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V359:28",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V359:29",
+      "category": null,
+      "skill": {
+        "raw": "Redis",
+        "clean": "Redis",
+        "key": "redis"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V359:44",
+      "name": {
+        "raw": "네트워크관리사 1급",
+        "clean": "네트워크관리사 1급",
+        "key": "네트워크관리사1급"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국정보통신자격협회",
+        "clean": "한국정보통신자격협회",
+        "key": "한국정보통신자격협회",
+        "name": "한국정보통신자격협회",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-06-08",
+        "value": "2026-06-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V359:45",
+      "name": {
+        "raw": "AWS Certified Cloud Practitioner",
+        "clean": "AWS Certified Cloud Practitioner",
+        "key": "awscertifiedcloudpractitioner"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-08-15",
+        "value": "2025-08-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V359:46",
+      "name": {
+        "raw": "AWS SCS",
+        "clean": "AWS SCS",
+        "key": "awsscs"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-06-17",
+        "value": "2026-06-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V359:47",
+      "name": {
+        "raw": "리눅스마스터 1급",
+        "clean": "리눅스마스터 1급",
+        "key": "리눅스마스터1급"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국정보통신진흥협회",
+        "clean": "한국정보통신진흥협회",
+        "key": "한국정보통신진흥협회",
+        "name": "한국정보통신진흥협회",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-09-20",
+        "value": "2024-09-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V359:57",
+      "title": "우수 프로젝트 수행상",
+      "award_date": {
+        "raw": "2026-06-12",
+        "value": "2026-06-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "한국토지주택공사",
+      "reason": "2025년 대국민 온라인 업무 포털 프로젝트에서의 뛰어난 성과",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V359:34:project:0",
+      "type": "PROJECT",
+      "row_id": "V359:34",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2025년_대국민온라인운영5",
+      "clean": "2025년_대국민온라인운영5",
+      "key": "2025년대국민온라인운영5",
+      "attrs": {
+        "name": "2025년_대국민온라인운영5",
+        "year": 2025,
+        "name_without_year": "대국민온라인운영5",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "대국민온라인운영5",
+        "key_without_suffix": "2025년대국민온라인운영5",
+        "program_name_key": "대국민온라인5"
+      },
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:34:client:0",
+      "type": "CLIENT",
+      "row_id": "V359:34",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국 토지주택공사",
+      "clean": "한국 토지주택공사",
+      "key": "한국토지주택공사",
+      "attrs": {
+        "name": "한국 토지주택공사",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:34:role:0",
+      "type": "ROLE",
+      "row_id": "V359:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PMO",
+      "clean": "PMO",
+      "key": "pmo",
+      "attrs": {
+        "role_core": "PMO",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:34:skills:0",
+      "type": "SKILL",
+      "row_id": "V359:34",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "그라파나",
+      "clean": "그라파나",
+      "key": "그라파나",
+      "attrs": {
+        "name": "그라파나"
+      },
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:34:skills:1",
+      "type": "SKILL",
+      "row_id": "V359:34",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:34:skills:2",
+      "type": "SKILL",
+      "row_id": "V359:34",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Rediss",
+      "clean": "Rediss",
+      "key": "rediss",
+      "attrs": {
+        "name": "Rediss"
+      },
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:34:skills:3",
+      "type": "SKILL",
+      "row_id": "V359:34",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "React",
+      "clean": "React",
+      "key": "react",
+      "attrs": {
+        "name": "React"
+      },
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:34:skills:4",
+      "type": "SKILL",
+      "row_id": "V359:34",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "SonarQube",
+      "clean": "SonarQube",
+      "key": "sonarqube",
+      "attrs": {
+        "name": "SonarQube"
+      },
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:34:skills:5",
+      "type": "SKILL",
+      "row_id": "V359:34",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "linux",
+      "clean": "linux",
+      "key": "linux",
+      "attrs": {
+        "name": "linux"
+      },
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V359:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "2025년_대국민온라인운영5",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-08",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V359:39:team:0",
+      "type": "TEAM",
+      "row_id": "V359:39",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Digital Factory서비스제1팀",
+      "clean": "Digital Factory서비스제1팀",
+      "key": "digitalfactory서비스제1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-08-04",
+        "end": "2027-10-23",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V359:13:job:0",
+      "type": "JOB",
+      "row_id": "V359:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Quality Management",
+      "clean": "Quality Management",
+      "key": "qualitymanagement",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "PMO"
+      }
+    },
+    {
+      "mention_id": "V359:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V359:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "PMO"
+      }
+    },
+    {
+      "mention_id": "V359:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V359:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "PMO",
+      "clean": "PMO",
+      "key": "pmo",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "PMO"
+      }
+    },
+    {
+      "mention_id": "V359:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V359:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "사업수행 Rsik 진단 및 관리",
+      "clean": "사업수행 Rsik 진단 및 관리",
+      "key": "사업수행rsik진단및관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V359:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V359:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "영업 RISK 검토 및 관리",
+      "clean": "영업 RISK 검토 및 관리",
+      "key": "영업risk검토및관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V359:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V359:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+      "clean": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+      "key": "테스트목표범위진행절차일정조직에대한전략수립및세부깨획수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V359:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V359:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V359:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V359:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Redis",
+      "clean": "Redis",
+      "key": "redis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V359:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V359:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "네트워크관리사 1급",
+      "clean": "네트워크관리사 1급",
+      "key": "네트워크관리사1급",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2026-06-08",
+        "name": "네트워크관리사 1급",
+        "issuer": "한국정보통신자격협회"
+      }
+    },
+    {
+      "mention_id": "V359:45:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V359:45",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AWS Certified Cloud Practitioner",
+      "clean": "AWS Certified Cloud Practitioner",
+      "key": "awscertifiedcloudpractitioner",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-08-15",
+        "name": "AWS Certified Cloud Practitioner",
+        "issuer": "Amazon Web Services"
+      }
+    },
+    {
+      "mention_id": "V359:46:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V359:46",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AWS SCS",
+      "clean": "AWS SCS",
+      "key": "awsscs",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-06-17",
+        "name": "AWS SCS",
+        "issuer": "Amazon Web Services"
+      }
+    },
+    {
+      "mention_id": "V359:47:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V359:47",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "리눅스마스터 1급",
+      "clean": "리눅스마스터 1급",
+      "key": "리눅스마스터1급",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2024-09-20",
+        "name": "리눅스마스터 1급",
+        "issuer": "한국정보통신진흥협회"
+      }
+    }
+  ]
+}

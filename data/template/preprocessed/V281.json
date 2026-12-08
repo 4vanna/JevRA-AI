@@ -1,0 +1,1285 @@
+{
+  "file_id": "V281",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V281:8",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.9년",
+        "근속연수": "0.9년"
+      }
+    },
+    {
+      "id": "V281:13",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "아키텍트",
+        "직무등급": "Associate",
+        "스킬셋": "DataArchitect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 11개월",
+        "스킬셋 부여일": "2025-12-04",
+        "설명": "• 데이터 아키텍트로서의 직무는 데이터의 구조와 흐름을 분석하고 적절한 아키텍처를 설계하는 것으로, 여러 프로젝트에 기여할 수 있는 기회를 제공합니다.<br>• 다양한 데이터 아키텍처 프로젝트에 참여했으며, 복잡한 문제를 해결한 경험이 있습니다."
+      }
+    },
+    {
+      "id": "V281:25",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "수집",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V281:26",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영(성능 최적화)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V281:27",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "ORACLE",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V281:28",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영(보안)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V281:29",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V281:30",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JPA",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V281:31",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "ibatis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V281:36",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "고객사": "유진T",
+        "도메인": "제조대외",
+        "수행역할": "선임 DA",
+        "시작일": "20251123",
+        "종료일": "20251231",
+        "보유기술": "젠킨스 / powershell & 깃, Transport layer security/zabbix / ANSI SQL",
+        "고객커버범위": "-",
+        "주요성과": "서비스 품질 평가 지표 95% 이상 달성<br>고객 민원 10% 감소"
+      }
+    },
+    {
+      "id": "V281:41",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 41,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조서비스 2팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2025-11-02",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 유진테크 2025년 현장 서비스 품질 관리 운영 — 장애 대응 담당<br>- 품질 점검 — PL"
+      }
+    },
+    {
+      "id": "V281:46",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 46,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "ISO/IEC 27001 Lead Auditor",
+        "발급기관": "BSI",
+        "구분": "국제인증",
+        "취득일": "2025-07-28"
+      }
+    },
+    {
+      "id": "V281:47",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 47,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2025-07-16"
+      }
+    },
+    {
+      "id": "V281:48",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 48,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "OCP(8)",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2025-06-05"
+      }
+    },
+    {
+      "id": "V281:49",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 49,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Professional Scrum Master I (PSM I)",
+        "발급기관": "Scrum.org",
+        "구분": "국제인증",
+        "취득일": "2024-04-16"
+      }
+    },
+    {
+      "id": "V281:50",
+      "member_id": null,
+      "file_id": "V281",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "PMI-ACP",
+        "발급기관": "PMI",
+        "구분": "국제인증",
+        "취득일": "2024-11-26"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V281:8",
+    "total_years": 0.9,
+    "tenure_years": 0.9
+  },
+  "profile_job": [
+    {
+      "row_id": "V281:13",
+      "job": {
+        "raw": "아키텍트",
+        "clean": "아키텍트",
+        "key": "아키텍트"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "DataArchitect",
+        "clean": "DataArchitect",
+        "key": "dataarchitect"
+      },
+      "level": 1,
+      "career": "0년 11개월",
+      "career_months": 11,
+      "granted_date": {
+        "raw": "2025-12-04",
+        "value": "2025-12-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V281:41",
+      "team": {
+        "raw": "제조서비스 2팀",
+        "clean": "제조서비스 2팀",
+        "key": "제조서비스2팀"
+      },
+      "assignment_item": [
+        "장애 대응 담당",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2025-11-02",
+        "value": "2025-11-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V281:36",
+      "file_id": "V281",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clean": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "key": "유진테크2025년현장서비스quality관리운영분석설계",
+        "name": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "year": 2025,
+        "name_without_year": "유진테크 현장 서비스 Quality 관리 운영_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유진테크현장서비스quality관리운영분석설계",
+        "key_without_suffix": "유진테크2025년현장서비스quality관리운영",
+        "program_name_key": "유진테크현장서비스quality관리분석설계"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [
+        {
+          "raw": "유진T",
+          "clean": "유진T",
+          "key": "유진t",
+          "name": "유진T",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "선임 DA",
+          "clean": "선임 DA",
+          "key": "선임da",
+          "role_core": "DA",
+          "detail": null,
+          "titles": [
+            "선임"
+          ],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        },
+        {
+          "raw": "powershell",
+          "clean": "powershell",
+          "key": "powershell",
+          "name": "powershell"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        },
+        {
+          "raw": "zabbix",
+          "clean": "zabbix",
+          "key": "zabbix",
+          "name": "zabbix"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        }
+      ],
+      "achievement": "서비스 품질 평가 지표 95% 이상 달성<br>고객 민원 10% 감소",
+      "start_date": {
+        "raw": "20251123",
+        "value": "2025-11-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251231",
+        "value": "2025-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V281:18",
+      "sentence": "데이터 아키텍처 설계 및 최적화에 대한 깊은 이해"
+    },
+    {
+      "row_id": "V281:19",
+      "sentence": "복잡한 데이터 처리 문제 해결 능력"
+    },
+    {
+      "row_id": "V281:20",
+      "sentence": "팀원 간의 원활한 커뮤니케이션 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V281:25",
+      "category": null,
+      "skill": {
+        "raw": "수집",
+        "clean": "수집",
+        "key": "수집"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V281:26",
+      "category": null,
+      "skill": {
+        "raw": "운영(성능 최적화)",
+        "clean": "운영(성능 최적화)",
+        "key": "운영성능최적화"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V281:27",
+      "category": null,
+      "skill": {
+        "raw": "ORACLE",
+        "clean": "ORACLE",
+        "key": "oracle"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V281:28",
+      "category": null,
+      "skill": {
+        "raw": "운영(보안)",
+        "clean": "운영(보안)",
+        "key": "운영보안"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V281:29",
+      "category": null,
+      "skill": {
+        "raw": "Redis",
+        "clean": "Redis",
+        "key": "redis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V281:30",
+      "category": null,
+      "skill": {
+        "raw": "JPA",
+        "clean": "JPA",
+        "key": "jpa"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V281:31",
+      "category": null,
+      "skill": {
+        "raw": "ibatis",
+        "clean": "ibatis",
+        "key": "ibatis"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V281:46",
+      "name": {
+        "raw": "ISO/IEC 27001 Lead Auditor",
+        "clean": "ISO/IEC 27001 Lead Auditor",
+        "key": "isoiec27001leadauditor"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "BSI",
+        "clean": "BSI",
+        "key": "bsi",
+        "name": "BSI",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-07-28",
+        "value": "2025-07-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V281:47",
+      "name": {
+        "raw": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+        "clean": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+        "key": "awscertifiedmachinelearningspecialty"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-07-16",
+        "value": "2025-07-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V281:48",
+      "name": {
+        "raw": "OCP(8)",
+        "clean": "OCP(8)",
+        "key": "ocp8"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Oracle",
+        "clean": "Oracle",
+        "key": "oracle",
+        "name": "Oracle",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-06-05",
+        "value": "2025-06-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V281:49",
+      "name": {
+        "raw": "Professional Scrum Master I (PSM I)",
+        "clean": "Professional Scrum Master I (PSM I)",
+        "key": "professionalscrummasteripsmi"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "Scrum.org",
+        "clean": "Scrum.org",
+        "key": "scrum.org",
+        "name": "Scrum.org",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-04-16",
+        "value": "2024-04-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V281:50",
+      "name": {
+        "raw": "PMI-ACP",
+        "clean": "PMI-ACP",
+        "key": "pmiacp"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "PMI",
+        "clean": "PMI",
+        "key": "pmi",
+        "name": "PMI",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-11-26",
+        "value": "2024-11-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V281:55",
+      "title": "데이터 아키텍처 최신 동향 강의",
+      "scope": "대외",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-05-26",
+        "value": "2026-05-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-05-27",
+        "value": "2026-05-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "데이터 아키텍처 분야에서의 최신 기술과 트렌드를 공유하는 강의를 진행했습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V281:56",
+      "title": "사내 데이터 관리 교육",
+      "scope": "사내",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2025-12-18",
+        "value": "2025-12-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-12-20",
+        "value": "2025-12-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 팀원의 데이터 관리 능력을 향상시키기 위한 교육 세션을 진행했습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V281:57",
+      "title": "데이터 시스템 구축 기술 자문",
+      "scope": "사내",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2026-06-10",
+        "value": "2026-06-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-11",
+        "value": "2026-06-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 데이터 시스템 구축과 관련된 기술 상담을 제공하여 프로젝트의 성공적인 진행을 도왔습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V281:58",
+      "title": "데이터 처리 최적화 자문",
+      "scope": "사내",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2026-04-06",
+        "value": "2026-04-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-05-06",
+        "value": "2026-05-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "데이터 처리 성능을 개선하기 위한 기술 자문을 제공하여 운영 효율성을 향상시켰습니다.",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V281:63",
+      "title": "우수 프로젝트 개발자",
+      "award_date": {
+        "raw": "2026-02-26",
+        "value": "2026-02-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "기술 개발팀",
+      "reason": "프로젝트 성공에 기여한 공로를 인정받아 수여되었습니다.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V281:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V281:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+      "clean": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+      "key": "유진테크2025년현장서비스quality관리운영분석설계",
+      "attrs": {
+        "name": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "year": 2025,
+        "name_without_year": "유진테크 현장 서비스 Quality 관리 운영_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유진테크현장서비스quality관리운영분석설계",
+        "key_without_suffix": "유진테크2025년현장서비스quality관리운영",
+        "program_name_key": "유진테크현장서비스quality관리분석설계"
+      },
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V281:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "유진T",
+      "clean": "유진T",
+      "key": "유진t",
+      "attrs": {
+        "name": "유진T",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:36:role:0",
+      "type": "ROLE",
+      "row_id": "V281:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "선임 DA",
+      "clean": "선임 DA",
+      "key": "선임da",
+      "attrs": {
+        "role_core": "DA",
+        "detail": null,
+        "titles": [
+          "선임"
+        ],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V281:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V281:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "powershell",
+      "clean": "powershell",
+      "key": "powershell",
+      "attrs": {
+        "name": "powershell"
+      },
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V281:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:36:skills:3",
+      "type": "SKILL",
+      "row_id": "V281:36",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:36:skills:4",
+      "type": "SKILL",
+      "row_id": "V281:36",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "zabbix",
+      "clean": "zabbix",
+      "key": "zabbix",
+      "attrs": {
+        "name": "zabbix"
+      },
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:36:skills:5",
+      "type": "SKILL",
+      "row_id": "V281:36",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V281:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "유진테크 2025년 현장 서비스 Quality 관리 운영_분석설계",
+        "clients": [
+          "유진T"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2025-11-23",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V281:41:team:0",
+      "type": "TEAM",
+      "row_id": "V281:41",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "제조서비스 2팀",
+      "clean": "제조서비스 2팀",
+      "key": "제조서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-11-02",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V281:13:job:0",
+      "type": "JOB",
+      "row_id": "V281:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "아키텍트",
+      "clean": "아키텍트",
+      "key": "아키텍트",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "DataArchitect"
+      }
+    },
+    {
+      "mention_id": "V281:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V281:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "DataArchitect"
+      }
+    },
+    {
+      "mention_id": "V281:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V281:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "DataArchitect",
+      "clean": "DataArchitect",
+      "key": "dataarchitect",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "DataArchitect"
+      }
+    },
+    {
+      "mention_id": "V281:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V281:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "수집",
+      "clean": "수집",
+      "key": "수집",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V281:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V281:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영(성능 최적화)",
+      "clean": "운영(성능 최적화)",
+      "key": "운영성능최적화",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V281:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V281:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "ORACLE",
+      "clean": "ORACLE",
+      "key": "oracle",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V281:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V281:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영(보안)",
+      "clean": "운영(보안)",
+      "key": "운영보안",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V281:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V281:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Redis",
+      "clean": "Redis",
+      "key": "redis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V281:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V281:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JPA",
+      "clean": "JPA",
+      "key": "jpa",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V281:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V281:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "ibatis",
+      "clean": "ibatis",
+      "key": "ibatis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V281:46:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V281:46",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "ISO/IEC 27001 Lead Auditor",
+      "clean": "ISO/IEC 27001 Lead Auditor",
+      "key": "isoiec27001leadauditor",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2025-07-28",
+        "name": "ISO/IEC 27001 Lead Auditor",
+        "issuer": "BSI"
+      }
+    },
+    {
+      "mention_id": "V281:47:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V281:47",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+      "clean": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+      "key": "awscertifiedmachinelearningspecialty",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-07-16",
+        "name": "AWS CERTIFIED MACHINE LEARNING - SPECIALTY",
+        "issuer": "Amazon Web Services"
+      }
+    },
+    {
+      "mention_id": "V281:48:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V281:48",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "OCP(8)",
+      "clean": "OCP(8)",
+      "key": "ocp8",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-06-05",
+        "name": "OCP(8)",
+        "issuer": "Oracle"
+      }
+    },
+    {
+      "mention_id": "V281:49:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V281:49",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Professional Scrum Master I (PSM I)",
+      "clean": "Professional Scrum Master I (PSM I)",
+      "key": "professionalscrummasteripsmi",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2024-04-16",
+        "name": "Professional Scrum Master I (PSM I)",
+        "issuer": "Scrum.org"
+      }
+    },
+    {
+      "mention_id": "V281:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V281:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "PMI-ACP",
+      "clean": "PMI-ACP",
+      "key": "pmiacp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2024-11-26",
+        "name": "PMI-ACP",
+        "issuer": "PMI"
+      }
+    }
+  ]
+}
