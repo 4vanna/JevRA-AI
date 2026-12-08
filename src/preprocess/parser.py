@@ -31,6 +31,16 @@ ASSIGNMENT_COLUMNS = {
     "수행업무 및 조직 맥락": "context",
 }
 
+# 클라이언트 경력 템플릿(`<!-- JevRA career template v1 -->`): `## 제목 [key]` 섹션 → ParsedProfile 필드
+TEMPLATE_SECTIONS = {"profile": "career_summary", "jobs": "profile_jobs", "skills": "formal_skills",
+                     "projects": "projects", "assignments": "assignments", "certificates": "certifications"}
+# 템플릿 열 이름 → 기존 시드 MD 열 이름 (전처리는 기존 이름만 본다)
+TEMPLATE_HEADERS = {
+    "프로젝트명": "프로젝트", "수행 역할": "수행역할", "프로젝트 사용 기술": "보유기술",
+    "고객 커버 범위": "고객커버범위", "주요성과 및 수행 내용": "주요성과",
+    "수행 업무 및 조직 맥락": "수행업무 및 조직 맥락", "자격증명": "자격명", "보유 기술": "기술",
+}
+
 # 프로젝트 수행이력의 기간 구분 (### 제목)
 PROJECT_PERIODS = {"최근 5년": "RECENT_5Y", "5~10년 전": "5_10Y", "10년 이전": "OVER_10Y"}
 
@@ -100,11 +110,30 @@ def _parse_list_line(profile: ParsedProfile, subsection: str | None, line: str, 
             profile.awards[-1]["reasons"].append(re.sub(r"^\s+-\s*", "", line))
 
 
+def _br_lines(value: str) -> list[str]:
+    return re.split(r"<br\s*/?>", value, flags=re.I)
+
+
+def _add_template_row(profile: ParsedProfile, key: str, row: TableRow) -> None:
+    """클라이언트 템플릿 표 행. 표 섹션은 기존 필드로, 목록 섹션(핵심역량·전문가 활동·포상)은 목록 항목 모양으로."""
+    c, no = row.cells, row.line
+    if key in TEMPLATE_SECTIONS:
+        getattr(profile, TEMPLATE_SECTIONS[key]).append(row)
+    elif key == "competencies":
+        profile.competencies.append({"line": no, "text": c.get("핵심역량", "")})
+    elif key == "activities":
+        profile.activities.append({"line": no, "title": c.get("활동명", ""), "meta": c.get("구분 · 유형", ""),
+                                   "period": c.get("활동 기간", ""), "description": _br_lines(c.get("활동 설명", ""))})
+    elif key == "awards":
+        profile.awards.append({"line": no, "head": c.get("포상명", ""), "date": c.get("수상일", ""),
+                               "by": c.get("수여 주체", ""), "reasons": _br_lines(c.get("포상 사유", ""))})
+
+
 def parse_markdown(text: str, file_id: str) -> ParsedProfile:
     lines = text.split("\n")
 
     profile = ParsedProfile(file_id=file_id, person_id=None)
-    section = subsection = None
+    section = subsection = key = None   # key: 클라이언트 템플릿 섹션 키 (`## 프로필 [profile]` → profile)
     header: list[str] | None = None
 
     for no, raw in enumerate(lines, start=1):
@@ -116,6 +145,8 @@ def parse_markdown(text: str, file_id: str) -> ParsedProfile:
             continue
         if line.startswith("## "):
             section, subsection, header = line[3:].strip(), None, None
+            m = re.fullmatch(r"(.+?)\s*\[(\w+)\]", section)
+            section, key = (m.group(1), m.group(2)) if m else (section, None)
             continue
         if line.startswith("### "):
             subsection, header = line[4:].strip(), None
@@ -129,7 +160,7 @@ def parse_markdown(text: str, file_id: str) -> ParsedProfile:
         if _is_separator(cells):
             continue
         if header is None:
-            header = cells
+            header = [TEMPLATE_HEADERS.get(h, h) for h in cells] if key else cells
             continue
 
         if len(cells) != len(header):
@@ -139,6 +170,10 @@ def parse_markdown(text: str, file_id: str) -> ParsedProfile:
             cells = (cells + [""] * len(header))[: len(header)]
 
         row = TableRow(file_id, no, section or "", subsection, dict(zip(header, cells)))
+        if key:
+            if any(cells):   # 템플릿의 빈 입력 행은 건너뛴다
+                _add_template_row(profile, key, row)
+            continue
 
         if section == "프로젝트 수행이력" and "프로젝트" in header:
             profile.projects.append(row)
