@@ -58,7 +58,7 @@ python eval/candidates.py               # 호출 전 규칙 정확도·후보 �
 python eval/judge.py --target 100       # Jev 판정 소량 시험 (API 호출, .env의 TYPESAFE_API_KEY 필요)
 python eval/judge.py --all --model jev  # 개발용 전체 평가: 기준값별 자동화율·자동 정밀도·위험 오류 (약 $1.2)
 python eval/judge.py --report out/judge/all.jsonl   # 저장된 결과로 다시 집계 (호출 X)
-python eval/pipeline.py                 # 통과 테스트: 200건 전체 흐름 → 흐름 오류·자동 처리 정밀도·HR 사유 (별칭 끔)
+python eval/pipeline.py                 # 통과 테스트: 개발용 전체 흐름 → 흐름 오류·자동 처리 정밀도·HR 사유 (별칭 끔)
 python -m unittest discover tests       # 단위 테스트 (네트워크 없이)
 python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
 ```
@@ -205,7 +205,7 @@ JevRA-AI/
 │  └─ evaluate_tool.py        # 항목별 평가 실험 (Noul 노이즈·평가 인원)
 ├─ tests/                     # 단위 테스트 (네트워크 없이: Jev·LLM은 가짜)
 └─ data/
-   ├─ generated/              # 가상 프로필 V001.md ~ V200.md
+   ├─ generated/              # 가상 프로필 V001.md ~ V500.md
    ├─ gold/                   # 정답지 gold_normalize.jsonl
    ├─ questions/              # 챗봇 질문 세트 (개발용·개발용2·검증용·시험용)
    └─ test/                   # 정규화 시험용 프로필·정답지 (최종 평가 1회용)
