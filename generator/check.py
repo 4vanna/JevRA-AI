@@ -1,4 +1,4 @@
-"""생성 규칙 검사 (#232): 연차 분포 · 상관계수 · 정합성 · 보유/사용/숙련도 · 같은 연차 안 다양성
+"""생성 규칙 검사 (#170): 연차 분포 · 상관계수 · 정합성 · 등급 규칙(직무등급·스킬셋 수준·숙련도) · 같은 연차 안 다양성
 
     python generator/check.py data/generated data/gold/gold_normalize.jsonl
     python generator/check.py data/test/profiles data/test/gold_test.jsonl
@@ -17,20 +17,13 @@ import sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from generate import BASE_DATE, CAREER_BANDS, ROOT, _standard, build_index, part_months, proficiency  # noqa: E402
+from generate import (BASE_DATE, CAREER_BANDS, ROOT, _standard, build_index, job_grade, part_months,  # noqa: E402
+                      proficiency, related_rows, skillset_level)
 
 PROF = {"하": 1, "중": 2, "상": 3}
 MIN_CORR = {"경력–프로젝트 수": 0.7, "경력–숙련도(상 비율)": 0.5, "직무별 경력–스킬셋 수준": 0.6}
 MAX_OVERLAP = 0.6           # 같은 연차 구간 두 사람의 기술·역할 겹침(Jaccard) 평균 상한 (도메인은 10개뿐이라 보기만)
-
-
-def _section(text: str, head: str, nxt: str) -> str:
-    return text.split(head, 1)[1].split(nxt, 1)[0] if head in text else ""
-
-
-def _cells(block: str) -> list[list[str]]:
-    rows = [[c.strip() for c in ln.strip().strip("|").split(" | ")] for ln in block.splitlines() if ln.startswith("| ")]
-    return [r for r in rows[2:] if r]          # 머리줄·구분줄 빼기
+MAX_SAME_PAIRS = 0.001      # 기술이 똑같은 쌍 비율 상한 (같은 공동 프로젝트 1건뿐인 저연차 두 명은 우연히 같을 수 있다)
 
 
 def _ym(text: str) -> float | None:
@@ -60,16 +53,18 @@ def person(path: str, gold: dict) -> dict:
     lines = open(path, encoding="utf-8").read().splitlines()
     t = "\n".join(lines)
     total, tenure = map(float, re.search(r"\| ([\d.]+)년 \| ([\d.]+)년 \|", t).groups())
-    jobs = _cells("| 직무 | 직무등급 |" + _section(t, "| 직무 | 직무등급 |", "## 경력 및 이력"))
     by_line = collections.defaultdict(lambda: collections.defaultdict(set))
-    for g in gold:
-        if isinstance(g["gold"], str):
-            by_line[g["line"]][g["field"]].add(g["gold"])
-    projects, held = [], {}
-    in_proj = False
+    for g in gold:                                     # 조각이 합쳐진 mention은 정답이 목록 (예: 역할 조합 ["R17", "R15"])
+        by_line[g["line"]][g["field"]].update([g["gold"]] if isinstance(g["gold"], str) else g["gold"])
+    projects, held, jobs = [], {}, []
+    in_proj = in_jobs = False
     for no, ln in enumerate(lines, 1):
+        in_jobs = (in_jobs or ln.startswith("| 직무 | 직무등급 |") and not jobs) and not ln.startswith("## ")  # 맨 위 요약 표만
         in_proj = (in_proj or ln.startswith("## 프로젝트 수행이력")) and not ln.startswith("## 보유역량")
         cells = [c.strip() for c in ln.strip().strip("|").split(" | ")] if ln.startswith("| ") else []
+        if in_jobs and by_line[no]["skillset"]:
+            jobs.append({"skillset": min(by_line[no]["skillset"]), "grade": min(by_line[no]["job_grade"], default=None),
+                         "level": int(cells[3][3:]), "years": _ym(cells[4]), "granted": cells[5]})
         if in_proj and len(cells) == 9 and cells[0] != "프로젝트" and not cells[0].startswith("---"):
             ids = by_line[no]
             projects.append({"start": cells[7], "months": _row_months(cells[7], cells[8]),
@@ -80,35 +75,32 @@ def person(path: str, gold: dict) -> dict:
             for ms in by_line[no]["member_skill"]:
                 held[ms] = cells[2]
     return {"id": os.path.basename(path)[:-3], "total": total, "tenure": tenure,
-            "jobs": [{"level": int(r[3][3:]), "years": _ym(r[4]), "granted": r[5]} for r in jobs],
+            "jobs": jobs,
             "projects": projects, "held": held}
 
 
-def check_usage(people: list[dict], s2ms: dict) -> dict:
-    """보유 여부 · 프로젝트 사용 이력 · 숙련도 값을 따로 센다.
-    사용했는데 미보유 · 숙련도가 사용 이력과 어긋남 = 위반. 보유만 하고 사용 이력 없음 = 허용 (비율만 기록)."""
-    ms2s = collections.defaultdict(set)
-    for s, ms in s2ms.items():
-        for m in ms:
-            ms2s[m].add(s)
+def check_rules(people: list[dict], idx: dict) -> dict:
+    """등급 규칙 (#170): 보이는 프로젝트 행으로 관련 행을 다시 세어 생성 규칙과 같은지 본다.
+    - 직무등급 = job_grade(전체 경력, 전체 행) · 스킬셋 수준 = skillset_level(직무별 경력, 그 스킬셋 관련 행)
+    - 숙련도 = proficiency(전체 경력, 그 보유기술 관련 행) · 프로젝트에서 쓴 기술(같은 이름 보유기술)은 보유
+    - 주 스킬셋 근거: 역할 근거가 있는 사람 중 첫 스킬셋이 관련 행 최다 스킬셋인 비율 (기록만)"""
     out = collections.Counter()
     for p in people:
-        rows, months = collections.Counter(), collections.Counter()
-        for r in p["projects"]:
-            rows.update(r["skills"])
-            months.update({s: r["months"] for s in r["skills"]})
-        used = {s for s in rows if s2ms.get(s)}                     # 보유기술과 이어지는 기술만
-        out["사용 기술 (보유기술과 이어지는 것)"] += len(used)
-        out["위반: 사용했는데 미보유"] += sum(not any(m in p["held"] for m in s2ms[s]) for s in used)
+        ss_rows, ms_rows = related_rows(p["projects"], idx)
+        used = {m for r in p["projects"] for s in r["skills"] for m in idx["s2ms"].get(s, ())}
+        out["위반: 사용했는데 미보유"] += len(used - set(p["held"]))
         for m, prof in p["held"].items():
             out["보유기술"] += 1
-            hits = [s for s in ms2s.get(m, ()) if rows[s]]
-            if not hits:
-                out["보유만 (사용 이력 없음)"] += 1
-                continue
-            out["보유 + 사용 이력"] += 1
-            want = max((proficiency(rows[s], months[s]) for s in hits), key="하중상".index)
-            out["위반: 숙련도가 사용 이력과 다름"] += prof != want
+            out["보유 + 관련 행" if ms_rows[m] else "보유만 (관련 행 없음)"] += 1
+            out["위반: 숙련도 ≠ 규칙"] += prof != proficiency(p["total"], ms_rows[m])
+        for j in p["jobs"]:
+            out["위반: 직무등급 ≠ 규칙"] += j["grade"] != job_grade(p["total"], len(p["projects"]))
+            out["위반: 스킬셋 수준 ≠ 규칙"] += j["level"] != skillset_level(j["years"], ss_rows[j["skillset"]])
+            out["스킬셋 (관련 행 있음)"] += bool(ss_rows[j["skillset"]])
+            out["스킬셋"] += 1
+        if ss_rows and p["jobs"]:
+            out["주 스킬셋 근거 대상"] += 1
+            out["주 스킬셋 = 관련 행 최다"] += ss_rows[p["jobs"][0]["skillset"]] == max(ss_rows.values())
     return dict(out)
 
 
@@ -162,12 +154,13 @@ def main(folder: str, gold_path: str) -> int:
     result["consistency"] = dict(bad)
     fails += [k for k, v in bad.items() if v]
 
-    result["usage"] = check_usage(people, build_index(_standard())["s2ms"])
-    fails += [k for k, v in result["usage"].items() if k.startswith("위반") and v]
+    result["rules"] = check_rules(people, build_index(_standard()))
+    fails += [k for k, v in result["rules"].items() if k.startswith("위반") and v]
 
     result["diversity"] = check_diversity(groups)
     fails += [f"다양성 {b} {k}" for b, d in result["diversity"].items() for k in ("skills", "roles") if d[k] > MAX_OVERLAP]
-    fails += [f"다양성 {b} 기술 같은 쌍" for b, d in result["diversity"].items() if d["기술 같은 쌍"]]
+    fails += [f"다양성 {b} 기술 같은 쌍" for b, d in result["diversity"].items()
+              if d["기술 같은 쌍"] > MAX_SAME_PAIRS * len(groups[b]) * (len(groups[b]) - 1) / 2]
 
     result["by_band"] = {name: {"projects": round(st.mean(len(p["projects"]) for p in g), 1),
                                 "proficiency": round(st.mean([PROF[v] for p in g for v in p["held"].values()] or [0]), 2),
