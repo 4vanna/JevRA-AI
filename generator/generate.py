@@ -1,7 +1,7 @@
 """가상 프로필 생성: standard.yml + variant_rules.yml + variant_seeds.yml (+ LLM) → V001.md ~
 
 재생성 (저장소 루트에서, LLM 키는 .env의 GENERATOR_LLM_API_KEY):
-    python generator/generate.py --count 200 --llm-typo --out data/generated --gold data/gold/gold_normalize.jsonl
+    python generator/generate.py --count 500 --llm-typo --out data/generated --gold data/gold/gold_normalize.jsonl
 
 시험용 (다른 seed·ID 접두어 T·LLM 오타 추가, 개발용 정답지에 없던 표기는 unseen: true):
     python generator/generate.py --count 100 --seed 20261117 --prefix T --llm-typo \
@@ -862,7 +862,7 @@ def proficiency(rows: int, months: int) -> str:
 
 
 def make_people(rng: Random, prefix: str, count: int) -> list[Person]:
-    """연차 구간 비율대로 정확히 나눈 뒤 순서를 섞는다 (200명 = 20·40·60·50·30)."""
+    """연차 구간 비율대로 정확히 나눈 뒤 순서를 섞는다 (500명 = 50·100·150·125·75)."""
     cuts = [round(sum(b[1] for b in CAREER_BANDS[:i + 1]) * count) for i in range(len(CAREER_BANDS))]
     bands = [next(b for b, c in zip(CAREER_BANDS, cuts) if i < c) for i in range(count)]
     rng.shuffle(bands)
@@ -925,8 +925,10 @@ def assign_projects(rng: Random, std: dict, people: list[Person], top_clients: s
                     del pool[i]
                     used.add(project["id"])
                     return project
-        fit = [p for p in projects if ok(p)]      # 프로젝트가 모자라면 이미 쓴 것을 다시 쓴다
-        return rng.choice(fit) if fit else None
+            reuse = [p for p in projects if (final_client.get(p["id"]) in top_clients) == top and ok(p)]
+            if reuse:                             # 그쪽 프로젝트를 다 썼으면 다시 쓴다 (다른 쪽으로 넘어가면 60%가 깨짐)
+                return rng.choice(reuse)
+        return None
 
     def count(project: dict, n: int) -> None:
         rows[final_client.get(project["id"]) in top_clients] += n
@@ -1840,7 +1842,7 @@ def build_gold(out_dir: str, file_ids: list[str], trace: list[dict], path: str, 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="가상 프로필 생성")
-    ap.add_argument("--count", type=int, default=200, help="구성원 수")
+    ap.add_argument("--count", type=int, default=500, help="구성원 수")
     ap.add_argument("--out", default=os.path.join(ROOT, "data", "generated"))
     ap.add_argument("--gold", default=os.path.join(ROOT, "data", "gold", "gold_normalize.jsonl"))
     ap.add_argument("--seed", type=int, help="난수 seed (기본: variant_rules.yml의 meta.seed)")
