@@ -1,0 +1,984 @@
+{
+  "file_id": "V453",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V453:8",
+      "member_id": null,
+      "file_id": "V453",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.9년",
+        "근속연수": "0.9년"
+      }
+    },
+    {
+      "id": "V453:13",
+      "member_id": null,
+      "file_id": "V453",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Architect",
+        "직무등급": "Associate",
+        "스킬셋": "InfraArchitect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 11개월",
+        "스킬셋 부여일": "2026-06-23",
+        "설명": "• 인프라 아키텍처 설계 및 구축에 대한 강력한 역량 보유<br>• 다양한 프로젝트 경험을 통해 전문성을 갖춤<br>• 실제 운영에서의 성과를 통해 입증"
+      }
+    },
+    {
+      "id": "V453:30",
+      "member_id": null,
+      "file_id": "V453",
+      "line": 30,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "프로젝트 원가 관리 운영(SK)",
+        "고객사": "에스케이 주식회사",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "",
+        "시작일": "20251212",
+        "종료일": "20251231",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "운영 효율성 20% 향상<br>오픈 후 장애 1건 발생"
+      }
+    },
+    {
+      "id": "V453:31",
+      "member_id": null,
+      "file_id": "V453",
+      "line": 31,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2025년_온라인수강운영8-1팀",
+        "고객사": "㈜디지털대성대전사업장",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "TA 역할",
+        "시작일": "20251211",
+        "종료일": "20251231",
+        "보유기술": "JUNIT / NPM, maven, Tango-PF",
+        "고객커버범위": "-",
+        "주요성과": "운영 안정성 30% 개선<br>사용자 만족도 90% 달성"
+      }
+    },
+    {
+      "id": "V453:36",
+      "member_id": null,
+      "file_id": "V453",
+      "line": 36,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "OSS 서비스1팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2025-11-14",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK 2025년 프로젝트 원가 관리 운영 — 사업관리자<br>- 디지털대성 2025년 온라인 수강 관리 운영 — 단위업무 PL<br>- 프로젝트 관리 — 개발 담당"
+      }
+    },
+    {
+      "id": "V453:41",
+      "member_id": null,
+      "file_id": "V453",
+      "line": 41,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보처리 산업기사",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2023-05-15"
+      }
+    },
+    {
+      "id": "V453:42",
+      "member_id": null,
+      "file_id": "V453",
+      "line": 42,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보통신 기술사",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2022-11-30"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V453:8",
+    "total_years": 0.9,
+    "tenure_years": 0.9
+  },
+  "profile_job": [
+    {
+      "row_id": "V453:13",
+      "job": {
+        "raw": "Architect",
+        "clean": "Architect",
+        "key": "architect"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "InfraArchitect",
+        "clean": "InfraArchitect",
+        "key": "infraarchitect"
+      },
+      "level": 1,
+      "career": "0년 11개월",
+      "career_months": 11,
+      "granted_date": {
+        "raw": "2026-06-23",
+        "value": "2026-06-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V453:36",
+      "team": {
+        "raw": "OSS 서비스1팀",
+        "clean": "OSS 서비스1팀",
+        "key": "oss서비스1팀"
+      },
+      "assignment_item": [
+        "사업관리자",
+        "단위업무 PL",
+        "개발 담당"
+      ],
+      "start_date": {
+        "raw": "2025-11-14",
+        "value": "2025-11-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V453:30",
+      "file_id": "V453",
+      "line": 30,
+      "period_group": null,
+      "project": {
+        "raw": "프로젝트 원가 관리 운영(SK)",
+        "clean": "프로젝트 원가 관리 운영(SK)",
+        "key": "프로젝트원가관리운영sk",
+        "name": "프로젝트 원가 관리 운영(SK)",
+        "year": null,
+        "name_without_year": "프로젝트 원가 관리 운영(SK)",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "프로젝트원가관리운영sk",
+        "key_without_suffix": "프로젝트원가관리운영sk",
+        "program_name_key": "프로젝트원가관리sk"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "에스케이 주식회사",
+          "clean": "에스케이 주식회사",
+          "key": "에스케이",
+          "name": "에스케이",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [],
+      "skills": [],
+      "achievement": "운영 효율성 20% 향상<br>오픈 후 장애 1건 발생",
+      "start_date": {
+        "raw": "20251212",
+        "value": "2025-12-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251231",
+        "value": "2025-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V453:31",
+      "file_id": "V453",
+      "line": 31,
+      "period_group": null,
+      "project": {
+        "raw": "2025년_온라인수강운영8-1팀",
+        "clean": "2025년_온라인수강운영8-1팀",
+        "key": "2025년온라인수강운영81팀",
+        "name": "2025년_온라인수강운영8-1팀",
+        "year": 2025,
+        "name_without_year": "온라인수강운영8-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "온라인수강운영81팀",
+        "key_without_suffix": "2025년온라인수강운영8",
+        "program_name_key": "온라인수강81팀"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "㈜디지털대성대전사업장",
+          "clean": "(주)디지털대성대전사업장",
+          "key": "디지털대성대전사업장",
+          "name": "디지털대성대전사업장",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "TA 역할",
+          "clean": "TA 역할",
+          "key": "ta역할",
+          "role_core": "TA",
+          "detail": "역할",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        },
+        {
+          "raw": "maven",
+          "clean": "maven",
+          "key": "maven",
+          "name": "maven"
+        },
+        {
+          "raw": "Tango-PF",
+          "clean": "Tango-PF",
+          "key": "tangopf",
+          "name": "Tango-PF"
+        }
+      ],
+      "achievement": "운영 안정성 30% 개선<br>사용자 만족도 90% 달성",
+      "start_date": {
+        "raw": "20251211",
+        "value": "2025-12-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251231",
+        "value": "2025-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V453:18",
+      "sentence": "인프라 아키텍처 설계 및 최적화에 대한 전문성 보유"
+    },
+    {
+      "row_id": "V453:19",
+      "sentence": "복잡한 시스템 통합에 대한 경험"
+    },
+    {
+      "row_id": "V453:20",
+      "sentence": "효율적인 문제 해결 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [],
+  "certification": [
+    {
+      "row_id": "V453:41",
+      "name": {
+        "raw": "정보처리 산업기사",
+        "clean": "정보처리 산업기사",
+        "key": "정보처리산업기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-05-15",
+        "value": "2023-05-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V453:42",
+      "name": {
+        "raw": "정보통신 기술사",
+        "clean": "정보통신 기술사",
+        "key": "정보통신기술사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-11-30",
+        "value": "2022-11-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V453:47",
+      "title": "기술 자문 제공",
+      "scope": "사내",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2026-05-31",
+        "value": "2026-05-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-01",
+        "value": "2026-06-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 플랫폼 개선을 위한 기술 자문 역할 수행",
+      "errors": []
+    },
+    {
+      "row_id": "V453:48",
+      "title": "기술 자문 제공",
+      "scope": "사내",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2026-06-24",
+        "value": "2026-06-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-24",
+        "value": "2026-06-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "신규 시스템 구현을 위한 전문가 의견 제공",
+      "errors": []
+    },
+    {
+      "row_id": "V453:49",
+      "title": "기타 제안",
+      "scope": "사내",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-10-08",
+        "value": "2026-10-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-10-08",
+        "value": "2026-10-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 전체 기술 개선 관련 제안서 작성",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V453:54",
+      "title": "우수 성과 포상",
+      "award_date": {
+        "raw": "2026-03-20",
+        "value": "2026-03-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "운영 부서",
+      "reason": "프로젝트 목표 달성을 통한 팀의 기여 인정",
+      "errors": []
+    },
+    {
+      "row_id": "V453:55",
+      "title": "탁월한 기여 포상",
+      "award_date": {
+        "raw": "2026-08-25",
+        "value": "2026-08-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "장애 대응에서의 뛰어난 성과 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V453:56",
+      "title": "전문가 공로 포상",
+      "award_date": {
+        "raw": "2026-04-11",
+        "value": "2026-04-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "기술 부서",
+      "reason": "기술 자문에서의 뛰어난 기여 인정",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V453:30:project:0",
+      "type": "PROJECT",
+      "row_id": "V453:30",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "프로젝트 원가 관리 운영(SK)",
+      "clean": "프로젝트 원가 관리 운영(SK)",
+      "key": "프로젝트원가관리운영sk",
+      "attrs": {
+        "name": "프로젝트 원가 관리 운영(SK)",
+        "year": null,
+        "name_without_year": "프로젝트 원가 관리 운영(SK)",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "프로젝트원가관리운영sk",
+        "key_without_suffix": "프로젝트원가관리운영sk",
+        "program_name_key": "프로젝트원가관리sk"
+      },
+      "context": {
+        "project": "프로젝트 원가 관리 운영(SK)",
+        "clients": [
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-12",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:30:client:0",
+      "type": "CLIENT",
+      "row_id": "V453:30",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "에스케이 주식회사",
+      "clean": "에스케이 주식회사",
+      "key": "에스케이",
+      "attrs": {
+        "name": "에스케이",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "프로젝트 원가 관리 운영(SK)",
+        "clients": [
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-12",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:30:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V453:30",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "프로젝트 원가 관리 운영(SK)",
+        "clients": [
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-12",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:31:project:0",
+      "type": "PROJECT",
+      "row_id": "V453:31",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2025년_온라인수강운영8-1팀",
+      "clean": "2025년_온라인수강운영8-1팀",
+      "key": "2025년온라인수강운영81팀",
+      "attrs": {
+        "name": "2025년_온라인수강운영8-1팀",
+        "year": 2025,
+        "name_without_year": "온라인수강운영8-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "온라인수강운영81팀",
+        "key_without_suffix": "2025년온라인수강운영8",
+        "program_name_key": "온라인수강81팀"
+      },
+      "context": {
+        "project": "2025년_온라인수강운영8-1팀",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-11",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:31:client:0",
+      "type": "CLIENT",
+      "row_id": "V453:31",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜디지털대성대전사업장",
+      "clean": "(주)디지털대성대전사업장",
+      "key": "디지털대성대전사업장",
+      "attrs": {
+        "name": "디지털대성대전사업장",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2025년_온라인수강운영8-1팀",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-11",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:31:role:0",
+      "type": "ROLE",
+      "row_id": "V453:31",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "TA 역할",
+      "clean": "TA 역할",
+      "key": "ta역할",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "역할",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2025년_온라인수강운영8-1팀",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-11",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:31:skills:0",
+      "type": "SKILL",
+      "row_id": "V453:31",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "2025년_온라인수강운영8-1팀",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-11",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:31:skills:1",
+      "type": "SKILL",
+      "row_id": "V453:31",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "2025년_온라인수강운영8-1팀",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-11",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:31:skills:2",
+      "type": "SKILL",
+      "row_id": "V453:31",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "maven",
+      "clean": "maven",
+      "key": "maven",
+      "attrs": {
+        "name": "maven"
+      },
+      "context": {
+        "project": "2025년_온라인수강운영8-1팀",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-11",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:31:skills:3",
+      "type": "SKILL",
+      "row_id": "V453:31",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Tango-PF",
+      "clean": "Tango-PF",
+      "key": "tangopf",
+      "attrs": {
+        "name": "Tango-PF"
+      },
+      "context": {
+        "project": "2025년_온라인수강운영8-1팀",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-11",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:31:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V453:31",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "2025년_온라인수강운영8-1팀",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-11",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V453:36:team:0",
+      "type": "TEAM",
+      "row_id": "V453:36",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "OSS 서비스1팀",
+      "clean": "OSS 서비스1팀",
+      "key": "oss서비스1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-11-14",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V453:13:job:0",
+      "type": "JOB",
+      "row_id": "V453:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Architect",
+      "clean": "Architect",
+      "key": "architect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V453:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V453:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V453:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V453:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "InfraArchitect",
+      "clean": "InfraArchitect",
+      "key": "infraarchitect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V453:41:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V453:41",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보처리 산업기사",
+      "clean": "정보처리 산업기사",
+      "key": "정보처리산업기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2023-05-15",
+        "name": "정보처리 산업기사",
+        "issuer": "한국산업인력공단"
+      }
+    },
+    {
+      "mention_id": "V453:42:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V453:42",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보통신 기술사",
+      "clean": "정보통신 기술사",
+      "key": "정보통신기술사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2022-11-30",
+        "name": "정보통신 기술사",
+        "issuer": "한국산업인력공단"
+      }
+    }
+  ]
+}

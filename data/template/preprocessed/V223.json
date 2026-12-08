@@ -1,0 +1,3083 @@
+{
+  "file_id": "V223",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V223:8",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "4.0년",
+        "근속연수": "4.0년"
+      }
+    },
+    {
+      "id": "V223:13",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "애플리케이션 PM",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "4년 0개월",
+        "스킬셋 부여일": "2023-03-02",
+        "설명": "• 애플리케이션 프로젝트 관리에 능숙하며, 프로젝트 일정과 예산을 효율적으로 관리할 수 있습니다.<br>• 2년 이상의 관련 경험을 통해 팀을 이끌고 성과를 창출한 바 있습니다."
+      }
+    },
+    {
+      "id": "V223:14",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "Infrastructure PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 8개월",
+        "스킬셋 부여일": "2025-09-18",
+        "설명": "• 인프라 프로젝트 관리에 대한 기초적인 이해와 경험을 보유하고 있습니다.<br>• 프로젝트 참여 경험은 있으나, 리더십 역할은 수행하지 않았습니다."
+      }
+    },
+    {
+      "id": "V223:15",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 15,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "아키텍트",
+        "직무등급": "PRO",
+        "스킬셋": "SW Architect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 2개월",
+        "스킬셋 부여일": "2026-05-05",
+        "설명": "• 소프트웨어 아키텍처 설계에 대한 기초적인 이해를 가지고 있습니다.<br>• 관련 프로젝트에 참여하였으나, 독립적으로 아키텍처를 설계한 경험은 없습니다."
+      }
+    },
+    {
+      "id": "V223:27",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "hw 가상화 및 컨테이너화",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V223:28",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SPRING",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V223:29",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "NginX",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V223:30",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "dr 설계, 모의훈련 계획",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V223:31",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V223:32",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V223:33",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Azure",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V223:38",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "고객사": "철도공",
+        "도메인": "공공",
+        "수행역할": "AA",
+        "시작일": "20250322",
+        "종료일": "20251031",
+        "보유기술": "JUNIT / 그라파나<br>엔진엑스",
+        "고객커버범위": "-",
+        "주요성과": "정산 프로세스 자동화 구축 완료<br>운영 비용 20% 절감"
+      }
+    },
+    {
+      "id": "V223:39",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "참좋은여행2024년 여행 정산 관리 운영",
+        "고객사": "참좋은여행대전사업장",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "Cloud TA 역할로 여행 정산 관리 운영을 총괄하며 팀원들과의 효율적인 협업을 통해 문제 해결과 지원을 이끌어냈습니다.",
+        "시작일": "20240122",
+        "종료일": "20241231",
+        "보유기술": "JUNIT/JAVA",
+        "고객커버범위": "-",
+        "주요성과": "운영 안정성 95% 유지<br>상담 건수 30% 증가"
+      }
+    },
+    {
+      "id": "V223:40",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "고객사": "네이버클라우드",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20230912",
+        "종료일": "20240531",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "프로비저닝 시간 40% 단축<br>테스트 신뢰성 98% 이상 확보"
+      }
+    },
+    {
+      "id": "V223:41",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "고객사": "SK플랫",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "프로젝트 PM",
+        "시작일": "20221017",
+        "종료일": "20221130",
+        "보유기술": "springboot/JUNIT / Spring Framework 3.x<br>Ansible",
+        "고객커버범위": "-",
+        "주요성과": "회원 인증 처리 속도 50% 개선<br>이용자 만족도 90% 이상 달성"
+      }
+    },
+    {
+      "id": "V223:42",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 42,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "네이버클라우드 테넌트/통합 인증 운영",
+        "고객사": "NCloud",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "AA",
+        "시작일": "20221017",
+        "종료일": "20221231",
+        "보유기술": "자바 / springboot , APACHE TOMCAT / maven , Spring Framework 3.x",
+        "고객커버범위": "-",
+        "주요성과": "통합 인증 시스템 가동률 99% 유지<br>장애 발생 0건"
+      }
+    },
+    {
+      "id": "V223:43",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 43,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "고객사": "네이버클라우드",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "PM",
+        "시작일": "20221017",
+        "종료일": "20230630",
+        "보유기술": "postman / Kafka",
+        "고객커버범위": "-",
+        "주요성과": "이벤트 처리 속도 60% 개선<br>시스템 안정성 99.9% 확보"
+      }
+    },
+    {
+      "id": "V223:48",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 48,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "탤런트AX추진",
+        "발령 기간": "1년 0개월",
+        "시작일": "2025-11-10",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- AI 기반 인재 관리 — 프로젝트 리더<br>- 성과 관리 시스템 구축 — 분석 담당"
+      }
+    },
+    {
+      "id": "V223:49",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 49,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Data center제3팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2025-10-09",
+        "종료일": "2025-11-09",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국철도공사 2024년 문서 기록 관리 실적 정산 전환 구축 — PM"
+      }
+    },
+    {
+      "id": "V223:50",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 50,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Applciation개발2팀",
+        "발령 기간": "0년 6개월",
+        "시작일": "2025-04-03",
+        "종료일": "2025-10-08",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 프로젝트 회의 주관<br>- 진행 상황 보고"
+      }
+    },
+    {
+      "id": "V223:51",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 51,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Talent AX추진팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2024-03-25",
+        "종료일": "2025-04-02",
+        "수행업무 및 조직 맥락": "[본인 작성 · 성과노트 과제]<br>- AI 모델 성과 분석<br>- 신규 서비스 아이디어 도출<br>- 시장 조사"
+      }
+    },
+    {
+      "id": "V223:52",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 52,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Gen.ai서비스2팀",
+        "발령 기간": "1년 5개월",
+        "시작일": "2022-10-17",
+        "종료일": "2024-03-24",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 네이버클라우드 클라우드 자원 프로비저닝 고도화 — QA/테스트 엔지니어"
+      }
+    },
+    {
+      "id": "V223:57",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 57,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Microsoft Certified Database Administrator",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2026-07-20"
+      }
+    },
+    {
+      "id": "V223:58",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 58,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Server +",
+        "발급기관": "CompTIA",
+        "구분": "Vendor인증",
+        "취득일": "2023-10-23"
+      }
+    },
+    {
+      "id": "V223:59",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 59,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "jncia-junos",
+        "발급기관": "Juniper Networks",
+        "구분": "Vendor인증",
+        "취득일": "2021-07-24"
+      }
+    },
+    {
+      "id": "V223:60",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 60,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "ASE (accredited systems engineer)ProLiant+Windows",
+        "발급기관": "HP",
+        "구분": "Vendor인증",
+        "취득일": "2020-12-15"
+      }
+    },
+    {
+      "id": "V223:61",
+      "member_id": null,
+      "file_id": "V223",
+      "line": 61,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS CERTIFIED DEVOPS ENGINEER - PROFESSIONAL",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2025-02-06"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V223:8",
+    "total_years": 4.0,
+    "tenure_years": 4.0
+  },
+  "profile_job": [
+    {
+      "row_id": "V223:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "애플리케이션 PM",
+        "clean": "애플리케이션 PM",
+        "key": "애플리케이션pm"
+      },
+      "level": 2,
+      "career": "4년 0개월",
+      "career_months": 48,
+      "granted_date": {
+        "raw": "2023-03-02",
+        "value": "2023-03-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V223:14",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Infrastructure PM",
+        "clean": "Infrastructure PM",
+        "key": "infrastructurepm"
+      },
+      "level": 1,
+      "career": "1년 8개월",
+      "career_months": 20,
+      "granted_date": {
+        "raw": "2025-09-18",
+        "value": "2025-09-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V223:15",
+      "job": {
+        "raw": "아키텍트",
+        "clean": "아키텍트",
+        "key": "아키텍트"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "SW Architect",
+        "clean": "SW Architect",
+        "key": "swarchitect"
+      },
+      "level": 1,
+      "career": "1년 2개월",
+      "career_months": 14,
+      "granted_date": {
+        "raw": "2026-05-05",
+        "value": "2026-05-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V223:48",
+      "team": {
+        "raw": "탤런트AX추진",
+        "clean": "탤런트AX추진",
+        "key": "탤런트ax추진"
+      },
+      "assignment_item": [
+        "프로젝트 리더",
+        "분석 담당"
+      ],
+      "start_date": {
+        "raw": "2025-11-10",
+        "value": "2025-11-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V223:49",
+      "team": {
+        "raw": "Data center제3팀",
+        "clean": "Data center제3팀",
+        "key": "datacenter제3팀"
+      },
+      "assignment_item": [
+        "PM"
+      ],
+      "start_date": {
+        "raw": "2025-10-09",
+        "value": "2025-10-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-11-09",
+        "value": "2025-11-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V223:50",
+      "team": {
+        "raw": "Applciation개발2팀",
+        "clean": "Applciation개발2팀",
+        "key": "applciation개발2팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-04-03",
+        "value": "2025-04-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-10-08",
+        "value": "2025-10-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V223:51",
+      "team": {
+        "raw": "Talent AX추진팀",
+        "clean": "Talent AX추진팀",
+        "key": "talentax추진팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-03-25",
+        "value": "2024-03-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-04-02",
+        "value": "2025-04-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V223:52",
+      "team": {
+        "raw": "Gen.ai서비스2팀",
+        "clean": "Gen.ai서비스2팀",
+        "key": "gen.ai서비스2팀"
+      },
+      "assignment_item": [
+        "QA/테스트 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2022-10-17",
+        "value": "2022-10-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-03-24",
+        "value": "2024-03-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V223:38",
+      "file_id": "V223",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clean": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "key": "한국철도공사2024년문서기록관리실적정산전환구축",
+        "name": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "year": 2024,
+        "name_without_year": "한국철도공사 문서 기록/관리 실적 정산 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사문서기록관리실적정산전환구축",
+        "key_without_suffix": "한국철도공사2024년문서기록관리실적정산전환구축",
+        "program_name_key": "한국철도공사문서기록관리실적정산"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "철도공",
+          "clean": "철도공",
+          "key": "철도공",
+          "name": "철도공",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "AA",
+          "clean": "AA",
+          "key": "aa",
+          "role_core": "AA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "그라파나",
+          "clean": "그라파나",
+          "key": "그라파나",
+          "name": "그라파나"
+        },
+        {
+          "raw": "엔진엑스",
+          "clean": "엔진엑스",
+          "key": "엔진엑스",
+          "name": "엔진엑스"
+        }
+      ],
+      "achievement": "정산 프로세스 자동화 구축 완료<br>운영 비용 20% 절감",
+      "start_date": {
+        "raw": "20250322",
+        "value": "2025-03-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251031",
+        "value": "2025-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V223:39",
+      "file_id": "V223",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "참좋은여행2024년 여행 정산 관리 운영",
+        "clean": "참좋은여행2024년 여행 정산 관리 운영",
+        "key": "참좋은여행2024년여행정산관리운영",
+        "name": "참좋은여행2024년 여행 정산 관리 운영",
+        "year": 2024,
+        "name_without_year": "참좋은여행 여행 정산 관리 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "참좋은여행여행정산관리운영",
+        "key_without_suffix": "참좋은여행2024년여행정산관리운영",
+        "program_name_key": "참좋은여행여행정산관리"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "참좋은여행대전사업장",
+          "clean": "참좋은여행대전사업장",
+          "key": "참좋은여행대전사업장",
+          "name": "참좋은여행대전사업장",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Cloud TA 역할로 여행 정산 관리 운영을 총괄하며 팀원들과의 효율적인 협업을 통해 문제 해결과 지원을 이끌어냈습니다.",
+          "clean": "Cloud TA 역할로 여행 정산 관리 운영을 총괄하며 팀원들과의 효율적인 협업을 통해 문제 해결과 지원을 이끌어냈습니다.",
+          "key": "cloudta역할로여행정산관리운영을총괄하며팀원들과의효율적인협업을통해문제해결과지원을이끌어냈습니다",
+          "role_core": "TA",
+          "detail": "Cloud 역할로 여행 정산 관리 운영을 총괄하며 팀원들과의 효율적인 협업을 통해 문제 해결과 지원을 이끌어냈습니다.",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "JAVA",
+          "clean": "JAVA",
+          "key": "java",
+          "name": "JAVA"
+        }
+      ],
+      "achievement": "운영 안정성 95% 유지<br>상담 건수 30% 증가",
+      "start_date": {
+        "raw": "20240122",
+        "value": "2024-01-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V223:40",
+      "file_id": "V223",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clean": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "key": "네이버클라우드클라우드자원프로비저닝고도화",
+        "name": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "year": null,
+        "name_without_year": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "네이버클라우드클라우드자원프로비저닝고도화",
+        "key_without_suffix": "네이버클라우드클라우드자원프로비저닝고도화",
+        "program_name_key": "네이버클라우드클라우드자원프로비저닝"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "네이버클라우드",
+          "clean": "네이버클라우드",
+          "key": "네이버클라우드",
+          "name": "네이버클라우드",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "QA/테스트 엔지니어",
+          "clean": "QA/테스트 엔지니어",
+          "key": "qa테스트엔지니어",
+          "role_core": "QA/테스트 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "프로비저닝 시간 40% 단축<br>테스트 신뢰성 98% 이상 확보",
+      "start_date": {
+        "raw": "20230912",
+        "value": "2023-09-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240531",
+        "value": "2024-05-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V223:41",
+      "file_id": "V223",
+      "line": 41,
+      "period_group": null,
+      "project": {
+        "raw": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "clean": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "key": "sk플래닛2022년통합회원인증운영prj",
+        "name": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "year": 2022,
+        "name_without_year": "SK플래닛 통합 회원 인증 운영 PRJ",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk플래닛통합회원인증운영prj",
+        "key_without_suffix": "sk플래닛2022년통합회원인증운영prj",
+        "program_name_key": "sk플래닛통합회원인증prj"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK플랫",
+          "clean": "SK플랫",
+          "key": "sk플랫",
+          "name": "SK플랫",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프로젝트 PM",
+          "clean": "프로젝트 PM",
+          "key": "프로젝트pm",
+          "role_core": "PM",
+          "detail": "프로젝트",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "springboot",
+          "clean": "springboot",
+          "key": "springboot",
+          "name": "springboot"
+        },
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "Spring Framework 3.x",
+          "clean": "Spring Framework 3.x",
+          "key": "springframework3.x",
+          "name": "Spring Framework 3.x"
+        },
+        {
+          "raw": "Ansible",
+          "clean": "Ansible",
+          "key": "ansible",
+          "name": "Ansible"
+        }
+      ],
+      "achievement": "회원 인증 처리 속도 50% 개선<br>이용자 만족도 90% 이상 달성",
+      "start_date": {
+        "raw": "20221017",
+        "value": "2022-10-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20221130",
+        "value": "2022-11-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V223:42",
+      "file_id": "V223",
+      "line": 42,
+      "period_group": null,
+      "project": {
+        "raw": "네이버클라우드 테넌트/통합 인증 운영",
+        "clean": "네이버클라우드 테넌트/통합 인증 운영",
+        "key": "네이버클라우드테넌트통합인증운영",
+        "name": "네이버클라우드 테넌트/통합 인증 운영",
+        "year": null,
+        "name_without_year": "네이버클라우드 테넌트/통합 인증 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "네이버클라우드테넌트통합인증운영",
+        "key_without_suffix": "네이버클라우드테넌트통합인증운영",
+        "program_name_key": "네이버클라우드테넌트통합인증"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "NCloud",
+          "clean": "NCloud",
+          "key": "ncloud",
+          "name": "NCloud",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "AA",
+          "clean": "AA",
+          "key": "aa",
+          "role_core": "AA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "자바",
+          "clean": "자바",
+          "key": "자바",
+          "name": "자바"
+        },
+        {
+          "raw": "springboot",
+          "clean": "springboot",
+          "key": "springboot",
+          "name": "springboot"
+        },
+        {
+          "raw": "APACHE TOMCAT",
+          "clean": "APACHE TOMCAT",
+          "key": "apachetomcat",
+          "name": "APACHE TOMCAT"
+        },
+        {
+          "raw": "maven",
+          "clean": "maven",
+          "key": "maven",
+          "name": "maven"
+        },
+        {
+          "raw": "Spring Framework 3.x",
+          "clean": "Spring Framework 3.x",
+          "key": "springframework3.x",
+          "name": "Spring Framework 3.x"
+        }
+      ],
+      "achievement": "통합 인증 시스템 가동률 99% 유지<br>장애 발생 0건",
+      "start_date": {
+        "raw": "20221017",
+        "value": "2022-10-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20221231",
+        "value": "2022-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V223:43",
+      "file_id": "V223",
+      "line": 43,
+      "period_group": null,
+      "project": {
+        "raw": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "clean": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "key": "네이버실시간이벤트데이터허브구축프로젝트",
+        "name": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "year": null,
+        "name_without_year": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "네이버실시간이벤트데이터허브구축프로젝트",
+        "key_without_suffix": "네이버실시간이벤트데이터허브구축프로젝트",
+        "program_name_key": "네이버실시간이벤트데이터허브프로젝트"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "네이버클라우드",
+          "clean": "네이버클라우드",
+          "key": "네이버클라우드",
+          "name": "네이버클라우드",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PM",
+          "clean": "PM",
+          "key": "pm",
+          "role_core": "PM",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "postman",
+          "clean": "postman",
+          "key": "postman",
+          "name": "postman"
+        },
+        {
+          "raw": "Kafka",
+          "clean": "Kafka",
+          "key": "kafka",
+          "name": "Kafka"
+        }
+      ],
+      "achievement": "이벤트 처리 속도 60% 개선<br>시스템 안정성 99.9% 확보",
+      "start_date": {
+        "raw": "20221017",
+        "value": "2022-10-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230630",
+        "value": "2023-06-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V223:20",
+      "sentence": "다양한 프로젝트 관리 경험 보유"
+    },
+    {
+      "row_id": "V223:21",
+      "sentence": "팀 리더십 및 효율적 업무 조율 능력"
+    },
+    {
+      "row_id": "V223:22",
+      "sentence": "기술적 문제 해결 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V223:27",
+      "category": null,
+      "skill": {
+        "raw": "hw 가상화 및 컨테이너화",
+        "clean": "hw 가상화 및 컨테이너화",
+        "key": "hw가상화및컨테이너화"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V223:28",
+      "category": null,
+      "skill": {
+        "raw": "SPRING",
+        "clean": "SPRING",
+        "key": "spring"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V223:29",
+      "category": null,
+      "skill": {
+        "raw": "NginX",
+        "clean": "NginX",
+        "key": "nginx"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V223:30",
+      "category": null,
+      "skill": {
+        "raw": "dr 설계, 모의훈련 계획",
+        "clean": "dr 설계, 모의훈련 계획",
+        "key": "dr설계모의훈련계획"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V223:31",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V223:32",
+      "category": null,
+      "skill": {
+        "raw": "Java",
+        "clean": "Java",
+        "key": "java"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V223:33",
+      "category": null,
+      "skill": {
+        "raw": "Azure",
+        "clean": "Azure",
+        "key": "azure"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V223:57",
+      "name": {
+        "raw": "Microsoft Certified Database Administrator",
+        "clean": "Microsoft Certified Database Administrator",
+        "key": "microsoftcertifieddatabaseadministrator"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-07-20",
+        "value": "2026-07-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V223:58",
+      "name": {
+        "raw": "Server +",
+        "clean": "Server +",
+        "key": "server+"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "CompTIA",
+        "clean": "CompTIA",
+        "key": "comptia",
+        "name": "CompTIA",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-10-23",
+        "value": "2023-10-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V223:59",
+      "name": {
+        "raw": "jncia-junos",
+        "clean": "jncia-junos",
+        "key": "jnciajunos"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Juniper Networks",
+        "clean": "Juniper Networks",
+        "key": "junipernetworks",
+        "name": "Juniper Networks",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-07-24",
+        "value": "2021-07-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V223:60",
+      "name": {
+        "raw": "ASE (accredited systems engineer)ProLiant+Windows",
+        "clean": "ASE (accredited systems engineer)ProLiant+Windows",
+        "key": "aseaccreditedsystemsengineerproliant+windows"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "HP",
+        "clean": "HP",
+        "key": "hp",
+        "name": "HP",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2020-12-15",
+        "value": "2020-12-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V223:61",
+      "name": {
+        "raw": "AWS CERTIFIED DEVOPS ENGINEER - PROFESSIONAL",
+        "clean": "AWS CERTIFIED DEVOPS ENGINEER - PROFESSIONAL",
+        "key": "awscertifieddevopsengineerprofessional"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-02-06",
+        "value": "2025-02-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V223:71",
+      "title": "우수 프로젝트 수상",
+      "award_date": {
+        "raw": "2024-04-06",
+        "value": "2024-04-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "KT정보통신",
+      "reason": "기술적 혁신을 통한 운영 효율성 개선 성과 인정",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V223:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V223:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+      "clean": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+      "key": "한국철도공사2024년문서기록관리실적정산전환구축",
+      "attrs": {
+        "name": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "year": 2024,
+        "name_without_year": "한국철도공사 문서 기록/관리 실적 정산 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사문서기록관리실적정산전환구축",
+        "key_without_suffix": "한국철도공사2024년문서기록관리실적정산전환구축",
+        "program_name_key": "한국철도공사문서기록관리실적정산"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-22",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V223:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "철도공",
+      "clean": "철도공",
+      "key": "철도공",
+      "attrs": {
+        "name": "철도공",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-22",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:38:role:0",
+      "type": "ROLE",
+      "row_id": "V223:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "AA",
+      "clean": "AA",
+      "key": "aa",
+      "attrs": {
+        "role_core": "AA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-22",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V223:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-22",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V223:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "그라파나",
+      "clean": "그라파나",
+      "key": "그라파나",
+      "attrs": {
+        "name": "그라파나"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-22",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V223:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "엔진엑스",
+      "clean": "엔진엑스",
+      "key": "엔진엑스",
+      "attrs": {
+        "name": "엔진엑스"
+      },
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-22",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V223:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "한국철도공사 2024년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-03-22",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V223:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "참좋은여행2024년 여행 정산 관리 운영",
+      "clean": "참좋은여행2024년 여행 정산 관리 운영",
+      "key": "참좋은여행2024년여행정산관리운영",
+      "attrs": {
+        "name": "참좋은여행2024년 여행 정산 관리 운영",
+        "year": 2024,
+        "name_without_year": "참좋은여행 여행 정산 관리 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "참좋은여행여행정산관리운영",
+        "key_without_suffix": "참좋은여행2024년여행정산관리운영",
+        "program_name_key": "참좋은여행여행정산관리"
+      },
+      "context": {
+        "project": "참좋은여행2024년 여행 정산 관리 운영",
+        "clients": [
+          "참좋은여행대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-22",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V223:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "참좋은여행대전사업장",
+      "clean": "참좋은여행대전사업장",
+      "key": "참좋은여행대전사업장",
+      "attrs": {
+        "name": "참좋은여행대전사업장",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "참좋은여행2024년 여행 정산 관리 운영",
+        "clients": [
+          "참좋은여행대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-22",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:39:role:0",
+      "type": "ROLE",
+      "row_id": "V223:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Cloud TA 역할로 여행 정산 관리 운영을 총괄하며 팀원들과의 효율적인 협업을 통해 문제 해결과 지원을 이끌어냈습니다.",
+      "clean": "Cloud TA 역할로 여행 정산 관리 운영을 총괄하며 팀원들과의 효율적인 협업을 통해 문제 해결과 지원을 이끌어냈습니다.",
+      "key": "cloudta역할로여행정산관리운영을총괄하며팀원들과의효율적인협업을통해문제해결과지원을이끌어냈습니다",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "Cloud 역할로 여행 정산 관리 운영을 총괄하며 팀원들과의 효율적인 협업을 통해 문제 해결과 지원을 이끌어냈습니다.",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "참좋은여행2024년 여행 정산 관리 운영",
+        "clients": [
+          "참좋은여행대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-22",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V223:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "참좋은여행2024년 여행 정산 관리 운영",
+        "clients": [
+          "참좋은여행대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-22",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V223:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JAVA",
+      "clean": "JAVA",
+      "key": "java",
+      "attrs": {
+        "name": "JAVA"
+      },
+      "context": {
+        "project": "참좋은여행2024년 여행 정산 관리 운영",
+        "clients": [
+          "참좋은여행대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-22",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V223:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "참좋은여행2024년 여행 정산 관리 운영",
+        "clients": [
+          "참좋은여행대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-22",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V223:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+      "clean": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+      "key": "네이버클라우드클라우드자원프로비저닝고도화",
+      "attrs": {
+        "name": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "year": null,
+        "name_without_year": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "네이버클라우드클라우드자원프로비저닝고도화",
+        "key_without_suffix": "네이버클라우드클라우드자원프로비저닝고도화",
+        "program_name_key": "네이버클라우드클라우드자원프로비저닝"
+      },
+      "context": {
+        "project": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-09-12",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V223:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "네이버클라우드",
+      "clean": "네이버클라우드",
+      "key": "네이버클라우드",
+      "attrs": {
+        "name": "네이버클라우드",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-09-12",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:40:role:0",
+      "type": "ROLE",
+      "row_id": "V223:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "QA/테스트 엔지니어",
+      "clean": "QA/테스트 엔지니어",
+      "key": "qa테스트엔지니어",
+      "attrs": {
+        "role_core": "QA/테스트 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-09-12",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V223:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "네이버클라우드 클라우드 자원 프로비저닝 고도화",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-09-12",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:41:project:0",
+      "type": "PROJECT",
+      "row_id": "V223:41",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+      "clean": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+      "key": "sk플래닛2022년통합회원인증운영prj",
+      "attrs": {
+        "name": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "year": 2022,
+        "name_without_year": "SK플래닛 통합 회원 인증 운영 PRJ",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk플래닛통합회원인증운영prj",
+        "key_without_suffix": "sk플래닛2022년통합회원인증운영prj",
+        "program_name_key": "sk플래닛통합회원인증prj"
+      },
+      "context": {
+        "project": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V223:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK플랫",
+      "clean": "SK플랫",
+      "key": "sk플랫",
+      "attrs": {
+        "name": "SK플랫",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:41:role:0",
+      "type": "ROLE",
+      "row_id": "V223:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프로젝트 PM",
+      "clean": "프로젝트 PM",
+      "key": "프로젝트pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "프로젝트",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:41:skills:0",
+      "type": "SKILL",
+      "row_id": "V223:41",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "springboot",
+      "clean": "springboot",
+      "key": "springboot",
+      "attrs": {
+        "name": "springboot"
+      },
+      "context": {
+        "project": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:41:skills:1",
+      "type": "SKILL",
+      "row_id": "V223:41",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:41:skills:2",
+      "type": "SKILL",
+      "row_id": "V223:41",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Spring Framework 3.x",
+      "clean": "Spring Framework 3.x",
+      "key": "springframework3.x",
+      "attrs": {
+        "name": "Spring Framework 3.x"
+      },
+      "context": {
+        "project": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:41:skills:3",
+      "type": "SKILL",
+      "row_id": "V223:41",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Ansible",
+      "clean": "Ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "Ansible"
+      },
+      "context": {
+        "project": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V223:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "SK플래닛 2022년 통합 회원 인증 운영 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:42:project:0",
+      "type": "PROJECT",
+      "row_id": "V223:42",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "네이버클라우드 테넌트/통합 인증 운영",
+      "clean": "네이버클라우드 테넌트/통합 인증 운영",
+      "key": "네이버클라우드테넌트통합인증운영",
+      "attrs": {
+        "name": "네이버클라우드 테넌트/통합 인증 운영",
+        "year": null,
+        "name_without_year": "네이버클라우드 테넌트/통합 인증 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "네이버클라우드테넌트통합인증운영",
+        "key_without_suffix": "네이버클라우드테넌트통합인증운영",
+        "program_name_key": "네이버클라우드테넌트통합인증"
+      },
+      "context": {
+        "project": "네이버클라우드 테넌트/통합 인증 운영",
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:42:client:0",
+      "type": "CLIENT",
+      "row_id": "V223:42",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "NCloud",
+      "clean": "NCloud",
+      "key": "ncloud",
+      "attrs": {
+        "name": "NCloud",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "네이버클라우드 테넌트/통합 인증 운영",
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:42:role:0",
+      "type": "ROLE",
+      "row_id": "V223:42",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "AA",
+      "clean": "AA",
+      "key": "aa",
+      "attrs": {
+        "role_core": "AA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "네이버클라우드 테넌트/통합 인증 운영",
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:42:skills:0",
+      "type": "SKILL",
+      "row_id": "V223:42",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "자바",
+      "clean": "자바",
+      "key": "자바",
+      "attrs": {
+        "name": "자바"
+      },
+      "context": {
+        "project": "네이버클라우드 테넌트/통합 인증 운영",
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:42:skills:1",
+      "type": "SKILL",
+      "row_id": "V223:42",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "springboot",
+      "clean": "springboot",
+      "key": "springboot",
+      "attrs": {
+        "name": "springboot"
+      },
+      "context": {
+        "project": "네이버클라우드 테넌트/통합 인증 운영",
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:42:skills:2",
+      "type": "SKILL",
+      "row_id": "V223:42",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "APACHE TOMCAT",
+      "clean": "APACHE TOMCAT",
+      "key": "apachetomcat",
+      "attrs": {
+        "name": "APACHE TOMCAT"
+      },
+      "context": {
+        "project": "네이버클라우드 테넌트/통합 인증 운영",
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:42:skills:3",
+      "type": "SKILL",
+      "row_id": "V223:42",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "maven",
+      "clean": "maven",
+      "key": "maven",
+      "attrs": {
+        "name": "maven"
+      },
+      "context": {
+        "project": "네이버클라우드 테넌트/통합 인증 운영",
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:42:skills:4",
+      "type": "SKILL",
+      "row_id": "V223:42",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "Spring Framework 3.x",
+      "clean": "Spring Framework 3.x",
+      "key": "springframework3.x",
+      "attrs": {
+        "name": "Spring Framework 3.x"
+      },
+      "context": {
+        "project": "네이버클라우드 테넌트/통합 인증 운영",
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:42:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V223:42",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "네이버클라우드 테넌트/통합 인증 운영",
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:43:project:0",
+      "type": "PROJECT",
+      "row_id": "V223:43",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+      "clean": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+      "key": "네이버실시간이벤트데이터허브구축프로젝트",
+      "attrs": {
+        "name": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "year": null,
+        "name_without_year": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "네이버실시간이벤트데이터허브구축프로젝트",
+        "key_without_suffix": "네이버실시간이벤트데이터허브구축프로젝트",
+        "program_name_key": "네이버실시간이벤트데이터허브프로젝트"
+      },
+      "context": {
+        "project": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:43:client:0",
+      "type": "CLIENT",
+      "row_id": "V223:43",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "네이버클라우드",
+      "clean": "네이버클라우드",
+      "key": "네이버클라우드",
+      "attrs": {
+        "name": "네이버클라우드",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:43:role:0",
+      "type": "ROLE",
+      "row_id": "V223:43",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PM",
+      "clean": "PM",
+      "key": "pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:43:skills:0",
+      "type": "SKILL",
+      "row_id": "V223:43",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "postman",
+      "clean": "postman",
+      "key": "postman",
+      "attrs": {
+        "name": "postman"
+      },
+      "context": {
+        "project": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:43:skills:1",
+      "type": "SKILL",
+      "row_id": "V223:43",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Kafka",
+      "clean": "Kafka",
+      "key": "kafka",
+      "attrs": {
+        "name": "Kafka"
+      },
+      "context": {
+        "project": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:43:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V223:43",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "네이버 실시간 이벤트 데이터 허브 구축 프로젝트",
+        "clients": [
+          "네이버클라우드"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-10-17",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V223:48:team:0",
+      "type": "TEAM",
+      "row_id": "V223:48",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "탤런트AX추진",
+      "clean": "탤런트AX추진",
+      "key": "탤런트ax추진",
+      "attrs": {},
+      "context": {
+        "start": "2025-11-10",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V223:49:team:0",
+      "type": "TEAM",
+      "row_id": "V223:49",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Data center제3팀",
+      "clean": "Data center제3팀",
+      "key": "datacenter제3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-10-09",
+        "end": "2025-11-09",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V223:50:team:0",
+      "type": "TEAM",
+      "row_id": "V223:50",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Applciation개발2팀",
+      "clean": "Applciation개발2팀",
+      "key": "applciation개발2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-04-03",
+        "end": "2025-10-08",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V223:51:team:0",
+      "type": "TEAM",
+      "row_id": "V223:51",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Talent AX추진팀",
+      "clean": "Talent AX추진팀",
+      "key": "talentax추진팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-03-25",
+        "end": "2025-04-02",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V223:52:team:0",
+      "type": "TEAM",
+      "row_id": "V223:52",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Gen.ai서비스2팀",
+      "clean": "Gen.ai서비스2팀",
+      "key": "gen.ai서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2022-10-17",
+        "end": "2024-03-24",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V223:13:job:0",
+      "type": "JOB",
+      "row_id": "V223:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V223:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V223:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V223:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V223:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "애플리케이션 PM",
+      "clean": "애플리케이션 PM",
+      "key": "애플리케이션pm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V223:14:job:0",
+      "type": "JOB",
+      "row_id": "V223:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "Infrastructure PM"
+      }
+    },
+    {
+      "mention_id": "V223:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V223:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "Infrastructure PM"
+      }
+    },
+    {
+      "mention_id": "V223:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V223:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Infrastructure PM",
+      "clean": "Infrastructure PM",
+      "key": "infrastructurepm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "Infrastructure PM"
+      }
+    },
+    {
+      "mention_id": "V223:15:job:0",
+      "type": "JOB",
+      "row_id": "V223:15",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "아키텍트",
+      "clean": "아키텍트",
+      "key": "아키텍트",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "PRO",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V223:15:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V223:15",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "PRO",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V223:15:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V223:15",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "SW Architect",
+      "clean": "SW Architect",
+      "key": "swarchitect",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "PRO",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V223:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V223:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "hw 가상화 및 컨테이너화",
+      "clean": "hw 가상화 및 컨테이너화",
+      "key": "hw가상화및컨테이너화",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V223:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V223:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "SPRING",
+      "clean": "SPRING",
+      "key": "spring",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V223:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V223:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "NginX",
+      "clean": "NginX",
+      "key": "nginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V223:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V223:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "dr 설계, 모의훈련 계획",
+      "clean": "dr 설계, 모의훈련 계획",
+      "key": "dr설계모의훈련계획",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V223:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V223:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V223:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V223:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V223:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V223:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Azure",
+      "clean": "Azure",
+      "key": "azure",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V223:57:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V223:57",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Microsoft Certified Database Administrator",
+      "clean": "Microsoft Certified Database Administrator",
+      "key": "microsoftcertifieddatabaseadministrator",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-07-20",
+        "name": "Microsoft Certified Database Administrator",
+        "issuer": "Microsoft"
+      }
+    },
+    {
+      "mention_id": "V223:58:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V223:58",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Server +",
+      "clean": "Server +",
+      "key": "server+",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2023-10-23",
+        "name": "Server +",
+        "issuer": "CompTIA"
+      }
+    },
+    {
+      "mention_id": "V223:59:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V223:59",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "jncia-junos",
+      "clean": "jncia-junos",
+      "key": "jnciajunos",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2021-07-24",
+        "name": "jncia-junos",
+        "issuer": "Juniper Networks"
+      }
+    },
+    {
+      "mention_id": "V223:60:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V223:60",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "ASE (accredited systems engineer)ProLiant+Windows",
+      "clean": "ASE (accredited systems engineer)ProLiant+Windows",
+      "key": "aseaccreditedsystemsengineerproliant+windows",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2020-12-15",
+        "name": "ASE (accredited systems engineer)ProLiant+Windows",
+        "issuer": "HP"
+      }
+    },
+    {
+      "mention_id": "V223:61:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V223:61",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AWS CERTIFIED DEVOPS ENGINEER - PROFESSIONAL",
+      "clean": "AWS CERTIFIED DEVOPS ENGINEER - PROFESSIONAL",
+      "key": "awscertifieddevopsengineerprofessional",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-02-06",
+        "name": "AWS CERTIFIED DEVOPS ENGINEER - PROFESSIONAL",
+        "issuer": "Amazon Web Services"
+      }
+    }
+  ]
+}

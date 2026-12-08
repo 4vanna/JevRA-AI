@@ -1,0 +1,1684 @@
+{
+  "file_id": "V053",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V053:8",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.2년",
+        "근속연수": "2.1년"
+      }
+    },
+    {
+      "id": "V053:13",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "도메인 전문가",
+        "직무등급": "Associate",
+        "스킬셋": "유통/서비스",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 3개월",
+        "스킬셋 부여일": "2025-02-26",
+        "설명": "• 유통 및 서비스 관련 시스템의 사용성 향상<br>• 고객 요구 사항을 파악하고 반영하는 능력<br>• 유통/서비스 분야의 기본적인 경험이 있으며, 문제 해결 능력을 갖추고 있음"
+      }
+    },
+    {
+      "id": "V053:14",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "SW개발",
+        "직무등급": "Associate",
+        "스킬셋": "Frontend Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 3개월",
+        "스킬셋 부여일": "2025-10-12",
+        "설명": "• React 및 Vue.js를 활용한 웹 애플리케이션 개발<br>• 사용자 경험을 고려한 프론트엔드 설계 및 구현<br>• 프론트엔드 개발에 대한 기초적인 이해와 기본적인 구현 능력이 있음"
+      }
+    },
+    {
+      "id": "V053:26",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "신사업 기획",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V053:27",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "거버넌스 관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V053:28",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JavaScript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V053:29",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V053:30",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "NginX",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V053:31",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Adobe Xd",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V053:32",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V053:33",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V053:38",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "고객사": "한국환경 공단",
+        "도메인": "공공기관",
+        "수행역할": "화면 개발; 인프라",
+        "시작일": "20241203",
+        "종료일": "20241231",
+        "보유기술": "Lnux, Nginx / GRAFANA / css/Nexcore",
+        "고객커버범위": "-",
+        "주요성과": "프론트엔드 성능 최적화로 페이지 로딩 시간 25% 단축<br>사용자 피드백을 반영하여 UI/UX 개선"
+      }
+    },
+    {
+      "id": "V053:39",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "고객사": "카페이",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "개발 BA",
+        "시작일": "20241201",
+        "종료일": "20241209",
+        "보유기술": "그라파나 / JENKINS / Posman",
+        "고객커버범위": "-",
+        "주요성과": "처리 속도 40% 향상<br>데이터 정확도 98% 달성"
+      }
+    },
+    {
+      "id": "V053:40",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국연구재단 업무 데이터 마이그레이션_20247671",
+        "고객사": "한국연구재단",
+        "도메인": ".",
+        "수행역할": "그룹장",
+        "시작일": "20240907",
+        "종료일": "20241031",
+        "보유기술": "없음",
+        "고객커버범위": "-",
+        "주요성과": "업무 데이터 정확성 향상을 위한 마이그레이션 성공"
+      }
+    },
+    {
+      "id": "V053:45",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Offering기획팀",
+        "발령 기간": "1년 9개월",
+        "시작일": "2026-06-10",
+        "종료일": "2028-02-25",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- Offering 기획 — 사업 관리"
+      }
+    },
+    {
+      "id": "V053:46",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "OSS사업 1팀",
+        "발령 기간": "1년 9개월",
+        "시작일": "2024-09-07",
+        "종료일": "2026-06-09",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국환경공단 2024년 폐기물 관리 지원 운영 — 장애 대응 담당"
+      }
+    },
+    {
+      "id": "V053:51",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "SQLP",
+        "발급기관": "한국데이터산업진흥원",
+        "구분": "국가인증",
+        "취득일": "2023-08-26"
+      }
+    },
+    {
+      "id": "V053:52",
+      "member_id": null,
+      "file_id": "V053",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보보안산업기사",
+        "발급기관": "한국인터넷진흥원",
+        "구분": "국가인증",
+        "취득일": "2025-03-23"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V053:8",
+    "total_years": 2.2,
+    "tenure_years": 2.1
+  },
+  "profile_job": [
+    {
+      "row_id": "V053:13",
+      "job": {
+        "raw": "도메인 전문가",
+        "clean": "도메인 전문가",
+        "key": "도메인전문가"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "유통/서비스",
+        "clean": "유통/서비스",
+        "key": "유통서비스"
+      },
+      "level": 1,
+      "career": "2년 3개월",
+      "career_months": 27,
+      "granted_date": {
+        "raw": "2025-02-26",
+        "value": "2025-02-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V053:14",
+      "job": {
+        "raw": "SW개발",
+        "clean": "SW개발",
+        "key": "sw개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Frontend Development",
+        "clean": "Frontend Development",
+        "key": "frontenddevelopment"
+      },
+      "level": 1,
+      "career": "1년 3개월",
+      "career_months": 15,
+      "granted_date": {
+        "raw": "2025-10-12",
+        "value": "2025-10-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V053:45",
+      "team": {
+        "raw": "Offering기획팀",
+        "clean": "Offering기획팀",
+        "key": "offering기획팀"
+      },
+      "assignment_item": [
+        "사업 관리"
+      ],
+      "start_date": {
+        "raw": "2026-06-10",
+        "value": "2026-06-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2028-02-25",
+        "value": "2028-02-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V053:46",
+      "team": {
+        "raw": "OSS사업 1팀",
+        "clean": "OSS사업 1팀",
+        "key": "oss사업1팀"
+      },
+      "assignment_item": [
+        "장애 대응 담당"
+      ],
+      "start_date": {
+        "raw": "2024-09-07",
+        "value": "2024-09-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-09",
+        "value": "2026-06-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V053:38",
+      "file_id": "V053",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clean": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "key": "한국환경공단2024년폐기물관리지원운영",
+        "name": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "year": 2024,
+        "name_without_year": "한국환경공단 폐기물 관리 지원운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국환경공단폐기물관리지원운영",
+        "key_without_suffix": "한국환경공단2024년폐기물관리지원운영",
+        "program_name_key": "한국환경공단폐기물관리지원"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "한국환경 공단",
+          "clean": "한국환경 공단",
+          "key": "한국환경공단",
+          "name": "한국환경 공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "화면 개발; 인프라",
+          "clean": "화면 개발; 인프라",
+          "key": "화면개발인프라",
+          "role_core": "개발자",
+          "detail": "화면; 인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Lnux",
+          "clean": "Lnux",
+          "key": "lnux",
+          "name": "Lnux"
+        },
+        {
+          "raw": "Nginx",
+          "clean": "Nginx",
+          "key": "nginx",
+          "name": "Nginx"
+        },
+        {
+          "raw": "GRAFANA",
+          "clean": "GRAFANA",
+          "key": "grafana",
+          "name": "GRAFANA"
+        },
+        {
+          "raw": "css",
+          "clean": "css",
+          "key": "css",
+          "name": "css"
+        },
+        {
+          "raw": "Nexcore",
+          "clean": "Nexcore",
+          "key": "nexcore",
+          "name": "Nexcore"
+        }
+      ],
+      "achievement": "프론트엔드 성능 최적화로 페이지 로딩 시간 25% 단축<br>사용자 피드백을 반영하여 UI/UX 개선",
+      "start_date": {
+        "raw": "20241203",
+        "value": "2024-12-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V053:39",
+      "file_id": "V053",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "clean": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "key": "카카오페이결제데이터분석전환2차구축",
+        "name": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "year": null,
+        "name_without_year": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오페이결제데이터분석전환2차구축",
+        "key_without_suffix": "카카오페이결제데이터분석전환2차구축",
+        "program_name_key": "카카오페이결제데이터분석"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "카페이",
+          "clean": "카페이",
+          "key": "카페이",
+          "name": "카페이",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "개발 BA",
+          "clean": "개발 BA",
+          "key": "개발ba",
+          "role_core": "BA",
+          "detail": "개발",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "그라파나",
+          "clean": "그라파나",
+          "key": "그라파나",
+          "name": "그라파나"
+        },
+        {
+          "raw": "JENKINS",
+          "clean": "JENKINS",
+          "key": "jenkins",
+          "name": "JENKINS"
+        },
+        {
+          "raw": "Posman",
+          "clean": "Posman",
+          "key": "posman",
+          "name": "Posman"
+        }
+      ],
+      "achievement": "처리 속도 40% 향상<br>데이터 정확도 98% 달성",
+      "start_date": {
+        "raw": "20241201",
+        "value": "2024-12-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241209",
+        "value": "2024-12-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V053:40",
+      "file_id": "V053",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "한국연구재단 업무 데이터 마이그레이션_20247671",
+        "clean": "한국연구재단 업무 데이터 마이그레이션_20247671",
+        "key": "한국연구재단업무데이터마이그레이션",
+        "name": "한국연구재단 업무 데이터 마이그레이션",
+        "year": null,
+        "name_without_year": "한국연구재단 업무 데이터 마이그레이션",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": "20247671",
+        "key_without_year": "한국연구재단업무데이터마이그레이션",
+        "key_without_suffix": "한국연구재단업무데이터마이그레이션",
+        "program_name_key": "한국연구재단업무데이터"
+      },
+      "domains": [],
+      "clients": [
+        {
+          "raw": "한국연구재단",
+          "clean": "한국연구재단",
+          "key": "한국연구재단",
+          "name": "한국연구재단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "그룹장",
+          "clean": "그룹장",
+          "key": "그룹장",
+          "role_core": null,
+          "detail": null,
+          "titles": [
+            "그룹장"
+          ],
+          "title_only": true,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "업무 데이터 정확성 향상을 위한 마이그레이션 성공",
+      "start_date": {
+        "raw": "20240907",
+        "value": "2024-09-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241031",
+        "value": "2024-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": true,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V053:19",
+      "sentence": "유통 및 서비스 관련 프로세스에 대한 깊은 이해"
+    },
+    {
+      "row_id": "V053:20",
+      "sentence": "효율적인 프론트엔드 개발 경험"
+    },
+    {
+      "row_id": "V053:21",
+      "sentence": "팀 협업 및 커뮤니케이션 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V053:26",
+      "category": null,
+      "skill": {
+        "raw": "신사업 기획",
+        "clean": "신사업 기획",
+        "key": "신사업기획"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V053:27",
+      "category": null,
+      "skill": {
+        "raw": "거버넌스 관리",
+        "clean": "거버넌스 관리",
+        "key": "거버넌스관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V053:28",
+      "category": null,
+      "skill": {
+        "raw": "JavaScript",
+        "clean": "JavaScript",
+        "key": "javascript"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V053:29",
+      "category": null,
+      "skill": {
+        "raw": "Java",
+        "clean": "Java",
+        "key": "java"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V053:30",
+      "category": null,
+      "skill": {
+        "raw": "NginX",
+        "clean": "NginX",
+        "key": "nginx"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V053:31",
+      "category": null,
+      "skill": {
+        "raw": "Adobe Xd",
+        "clean": "Adobe Xd",
+        "key": "adobexd"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V053:32",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V053:33",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V053:51",
+      "name": {
+        "raw": "SQLP",
+        "clean": "SQLP",
+        "key": "sqlp"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국데이터산업진흥원",
+        "clean": "한국데이터산업진흥원",
+        "key": "한국데이터산업진흥원",
+        "name": "한국데이터산업진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-08-26",
+        "value": "2023-08-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V053:52",
+      "name": {
+        "raw": "정보보안산업기사",
+        "clean": "정보보안산업기사",
+        "key": "정보보안산업기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국인터넷진흥원",
+        "clean": "한국인터넷진흥원",
+        "key": "한국인터넷진흥원",
+        "name": "한국인터넷진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-03-23",
+        "value": "2025-03-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V053:62",
+      "title": "우수 프로젝트 수행 상",
+      "award_date": {
+        "raw": "2025-07-22",
+        "value": "2025-07-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "CEO",
+      "reason": "폐기물 관리 시스템 운영 프로젝트에서의 성과를 인정받음",
+      "errors": []
+    },
+    {
+      "row_id": "V053:63",
+      "title": "최고 기여자 상",
+      "award_date": {
+        "raw": "2026-08-31",
+        "value": "2026-08-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "CTO",
+      "reason": "카카오페이 결제 데이터 분석 전환 프로젝트에서의 기여도가 높아 수여됨",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V053:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V053:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국환경공단 2024년 폐기물 관리 지원운영",
+      "clean": "한국환경공단 2024년 폐기물 관리 지원운영",
+      "key": "한국환경공단2024년폐기물관리지원운영",
+      "attrs": {
+        "name": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "year": 2024,
+        "name_without_year": "한국환경공단 폐기물 관리 지원운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국환경공단폐기물관리지원운영",
+        "key_without_suffix": "한국환경공단2024년폐기물관리지원운영",
+        "program_name_key": "한국환경공단폐기물관리지원"
+      },
+      "context": {
+        "project": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-03",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V053:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국환경 공단",
+      "clean": "한국환경 공단",
+      "key": "한국환경공단",
+      "attrs": {
+        "name": "한국환경 공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-03",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:38:role:0",
+      "type": "ROLE",
+      "row_id": "V053:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "화면 개발; 인프라",
+      "clean": "화면 개발; 인프라",
+      "key": "화면개발인프라",
+      "attrs": {
+        "role_core": "개발자",
+        "detail": "화면; 인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-03",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V053:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Lnux",
+      "clean": "Lnux",
+      "key": "lnux",
+      "attrs": {
+        "name": "Lnux"
+      },
+      "context": {
+        "project": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-03",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V053:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Nginx",
+      "clean": "Nginx",
+      "key": "nginx",
+      "attrs": {
+        "name": "Nginx"
+      },
+      "context": {
+        "project": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-03",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V053:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "GRAFANA",
+      "clean": "GRAFANA",
+      "key": "grafana",
+      "attrs": {
+        "name": "GRAFANA"
+      },
+      "context": {
+        "project": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-03",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:38:skills:3",
+      "type": "SKILL",
+      "row_id": "V053:38",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {
+        "name": "css"
+      },
+      "context": {
+        "project": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-03",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:38:skills:4",
+      "type": "SKILL",
+      "row_id": "V053:38",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "Nexcore",
+      "clean": "Nexcore",
+      "key": "nexcore",
+      "attrs": {
+        "name": "Nexcore"
+      },
+      "context": {
+        "project": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-03",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V053:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "한국환경공단 2024년 폐기물 관리 지원운영",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-03",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V053:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "카카오페이 결제 데이터 분석 전환 2차 구축",
+      "clean": "카카오페이 결제 데이터 분석 전환 2차 구축",
+      "key": "카카오페이결제데이터분석전환2차구축",
+      "attrs": {
+        "name": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "year": null,
+        "name_without_year": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오페이결제데이터분석전환2차구축",
+        "key_without_suffix": "카카오페이결제데이터분석전환2차구축",
+        "program_name_key": "카카오페이결제데이터분석"
+      },
+      "context": {
+        "project": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-01",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V053:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "카페이",
+      "clean": "카페이",
+      "key": "카페이",
+      "attrs": {
+        "name": "카페이",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-01",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:39:role:0",
+      "type": "ROLE",
+      "row_id": "V053:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "개발 BA",
+      "clean": "개발 BA",
+      "key": "개발ba",
+      "attrs": {
+        "role_core": "BA",
+        "detail": "개발",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-01",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V053:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "그라파나",
+      "clean": "그라파나",
+      "key": "그라파나",
+      "attrs": {
+        "name": "그라파나"
+      },
+      "context": {
+        "project": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-01",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V053:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JENKINS",
+      "clean": "JENKINS",
+      "key": "jenkins",
+      "attrs": {
+        "name": "JENKINS"
+      },
+      "context": {
+        "project": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-01",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:39:skills:2",
+      "type": "SKILL",
+      "row_id": "V053:39",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Posman",
+      "clean": "Posman",
+      "key": "posman",
+      "attrs": {
+        "name": "Posman"
+      },
+      "context": {
+        "project": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-01",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V053:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "카카오페이 결제 데이터 분석 전환 2차 구축",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-12-01",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V053:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국연구재단 업무 데이터 마이그레이션_20247671",
+      "clean": "한국연구재단 업무 데이터 마이그레이션_20247671",
+      "key": "한국연구재단업무데이터마이그레이션",
+      "attrs": {
+        "name": "한국연구재단 업무 데이터 마이그레이션",
+        "year": null,
+        "name_without_year": "한국연구재단 업무 데이터 마이그레이션",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": "20247671",
+        "key_without_year": "한국연구재단업무데이터마이그레이션",
+        "key_without_suffix": "한국연구재단업무데이터마이그레이션",
+        "program_name_key": "한국연구재단업무데이터"
+      },
+      "context": {
+        "project": "한국연구재단 업무 데이터 마이그레이션_20247671",
+        "clients": [
+          "한국연구재단"
+        ],
+        "domains": [],
+        "start": "2024-09-07",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V053:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국연구재단",
+      "clean": "한국연구재단",
+      "key": "한국연구재단",
+      "attrs": {
+        "name": "한국연구재단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국연구재단 업무 데이터 마이그레이션_20247671",
+        "clients": [
+          "한국연구재단"
+        ],
+        "domains": [],
+        "start": "2024-09-07",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V053:45:team:0",
+      "type": "TEAM",
+      "row_id": "V053:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Offering기획팀",
+      "clean": "Offering기획팀",
+      "key": "offering기획팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-06-10",
+        "end": "2028-02-25",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V053:46:team:0",
+      "type": "TEAM",
+      "row_id": "V053:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "OSS사업 1팀",
+      "clean": "OSS사업 1팀",
+      "key": "oss사업1팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-09-07",
+        "end": "2026-06-09",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V053:13:job:0",
+      "type": "JOB",
+      "row_id": "V053:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "도메인 전문가",
+      "clean": "도메인 전문가",
+      "key": "도메인전문가",
+      "attrs": {},
+      "context": {
+        "job": "도메인 전문가",
+        "job_grade": "Associate",
+        "skillset": "유통/서비스"
+      }
+    },
+    {
+      "mention_id": "V053:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V053:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "도메인 전문가",
+        "job_grade": "Associate",
+        "skillset": "유통/서비스"
+      }
+    },
+    {
+      "mention_id": "V053:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V053:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "유통/서비스",
+      "clean": "유통/서비스",
+      "key": "유통서비스",
+      "attrs": {},
+      "context": {
+        "job": "도메인 전문가",
+        "job_grade": "Associate",
+        "skillset": "유통/서비스"
+      }
+    },
+    {
+      "mention_id": "V053:14:job:0",
+      "type": "JOB",
+      "row_id": "V053:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "SW개발",
+      "clean": "SW개발",
+      "key": "sw개발",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V053:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V053:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V053:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V053:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Frontend Development",
+      "clean": "Frontend Development",
+      "key": "frontenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V053:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V053:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "신사업 기획",
+      "clean": "신사업 기획",
+      "key": "신사업기획",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V053:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V053:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "거버넌스 관리",
+      "clean": "거버넌스 관리",
+      "key": "거버넌스관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V053:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V053:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JavaScript",
+      "clean": "JavaScript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V053:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V053:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V053:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V053:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "NginX",
+      "clean": "NginX",
+      "key": "nginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V053:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V053:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Adobe Xd",
+      "clean": "Adobe Xd",
+      "key": "adobexd",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V053:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V053:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V053:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V053:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V053:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V053:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "SQLP",
+      "clean": "SQLP",
+      "key": "sqlp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2023-08-26",
+        "name": "SQLP",
+        "issuer": "한국데이터산업진흥원"
+      }
+    },
+    {
+      "mention_id": "V053:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V053:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보보안산업기사",
+      "clean": "정보보안산업기사",
+      "key": "정보보안산업기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-03-23",
+        "name": "정보보안산업기사",
+        "issuer": "한국인터넷진흥원"
+      }
+    }
+  ]
+}

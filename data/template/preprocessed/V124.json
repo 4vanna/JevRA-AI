@@ -1,0 +1,1758 @@
+{
+  "file_id": "V124",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V124:8",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "3.1년",
+        "근속연수": "3.1년"
+      }
+    },
+    {
+      "id": "V124:13",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "Infra PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "3년 1개월",
+        "스킬셋 부여일": "2024-06-03",
+        "설명": "• Infra PM 관련 프로젝트를 효과적으로 관리하며, 일정과 자원을 최적화하는 업무를 수행합니다.<br>• Infra PM 분야에서 3년 이상의 경력을 보유하며 실제 프로젝트 관리 경험이 풍부합니다."
+      }
+    },
+    {
+      "id": "V124:25",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "C/C++",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V124:26",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V124:27",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mybatis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V124:28",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "D 구현",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V124:29",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "microsoft azure",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V124:30",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "node.j",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V124:31",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "OnLine Architecture 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V124:36",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2024년_온라인수강운영9",
+        "고객사": "메가스터디교육(주)",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "시스템 아키텍트로서 메가스터디교육 온라인 수강 관리 운영 프로젝트에서 아키텍처 설계와 시스템 통합을 담당했습니다.",
+        "시작일": "0년 9개월",
+        "종료일": "",
+        "보유기술": "깃, tls",
+        "고객커버범위": "-",
+        "주요성과": "운영 지원<br>장애 대응 담당<br>SA"
+      }
+    },
+    {
+      "id": "V124:37",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "동방 2024년 운송 배차 관리 운영-1팀",
+        "고객사": "동방로지",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "TA",
+        "시작일": "1년 0개월",
+        "종료일": "",
+        "보유기술": "JENKINS / MyBatis/maven",
+        "고객커버범위": "-",
+        "주요성과": "운영 지원<br>장애 대응 담당<br>TA"
+      }
+    },
+    {
+      "id": "V124:38",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+        "고객사": "㈜카카오페이",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "데브옵스 엔지니어",
+        "시작일": "20240115",
+        "종료일": "20240607",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "구축 지원<br>장애 대응 담당<br>DevOps 엔지니어"
+      }
+    },
+    {
+      "id": "V124:39",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "고객사": "(주)SK스퀘어 / SK",
+        "도메인": "",
+        "수행역할": "PM담당",
+        "시작일": "20240110",
+        "종료일": "20241215",
+        "보유기술": "Spring Security, prometheus",
+        "고객커버범위": "-",
+        "주요성과": "운영 지원<br>프로젝트 관리<br>PM"
+      }
+    },
+    {
+      "id": "V124:44",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Gen.AI서비스1",
+        "발령 기간": "2년 5개월",
+        "시작일": "2024-05-28",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 동방 2024년 운송 배차 관리 운영 — 장애 대응 담당<br>- 메가스터디교육 2024년 온라인 수강 관리 운영 — 운영 지원"
+      }
+    },
+    {
+      "id": "V124:45",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "보안사업1",
+        "발령 기간": "0년 2개월",
+        "시작일": "2024-03-31",
+        "종료일": "2024-05-27",
+        "수행업무 및 조직 맥락": "[근거 없음 · 발령기간 17일(30일 미만), 동료 후보 21건이 동일 프로젝트 2명·기간 커버리지 기준을 충족하지 못함]"
+      }
+    },
+    {
+      "id": "V124:46",
+      "member_id": null,
+      "file_id": "V124",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "통신사업 3팀",
+        "발령 기간": "0년 6개월",
+        "시작일": "2023-09-16",
+        "종료일": "2024-03-30",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 동방 2024년 운송 배차 관리 운영 — 장애 대응 담당"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V124:8",
+    "total_years": 3.1,
+    "tenure_years": 3.1
+  },
+  "profile_job": [
+    {
+      "row_id": "V124:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Infra PM",
+        "clean": "Infra PM",
+        "key": "infrapm"
+      },
+      "level": 1,
+      "career": "3년 1개월",
+      "career_months": 37,
+      "granted_date": {
+        "raw": "2024-06-03",
+        "value": "2024-06-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V124:44",
+      "team": {
+        "raw": "Gen.AI서비스1",
+        "clean": "Gen.AI서비스1",
+        "key": "gen.ai서비스1"
+      },
+      "assignment_item": [
+        "장애 대응 담당",
+        "운영 지원"
+      ],
+      "start_date": {
+        "raw": "2024-05-28",
+        "value": "2024-05-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V124:45",
+      "team": {
+        "raw": "보안사업1",
+        "clean": "보안사업1",
+        "key": "보안사업1"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-03-31",
+        "value": "2024-03-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-05-27",
+        "value": "2024-05-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V124:46",
+      "team": {
+        "raw": "통신사업 3팀",
+        "clean": "통신사업 3팀",
+        "key": "통신사업3팀"
+      },
+      "assignment_item": [
+        "장애 대응 담당"
+      ],
+      "start_date": {
+        "raw": "2023-09-16",
+        "value": "2023-09-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-03-30",
+        "value": "2024-03-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V124:36",
+      "file_id": "V124",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "2024년_온라인수강운영9",
+        "clean": "2024년_온라인수강운영9",
+        "key": "2024년온라인수강운영9",
+        "name": "2024년_온라인수강운영9",
+        "year": 2024,
+        "name_without_year": "온라인수강운영9",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "온라인수강운영9",
+        "key_without_suffix": "2024년온라인수강운영9",
+        "program_name_key": "온라인수강9"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "메가스터디교육(주)",
+          "clean": "메가스터디교육(주)",
+          "key": "메가스터디교육",
+          "name": "메가스터디교육",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "시스템 아키텍트로서 메가스터디교육 온라인 수강 관리 운영 프로젝트에서 아키텍처 설계와 시스템 통합을 담당했습니다.",
+          "clean": "시스템 아키텍트로서 메가스터디교육 온라인 수강 관리 운영 프로젝트에서 아키텍처 설계와 시스템 통합을 담당했습니다.",
+          "key": "시스템아키텍트로서메가스터디교육온라인수강관리운영프로젝트에서아키텍처설계와시스템통합을담당했습니다",
+          "role_core": "Architect",
+          "detail": "시스템 로서 메가스터디교육 온라인 수강 관리 운영 프로젝트에서 아키텍처 설계와 시스템 통합을 담당했습니다.",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "tls",
+          "clean": "tls",
+          "key": "tls",
+          "name": "tls"
+        }
+      ],
+      "achievement": "운영 지원<br>장애 대응 담당<br>SA",
+      "start_date": {
+        "raw": "0년 9개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 9,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V124:37",
+      "file_id": "V124",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "동방 2024년 운송 배차 관리 운영-1팀",
+        "clean": "동방 2024년 운송 배차 관리 운영-1팀",
+        "key": "동방2024년운송배차관리운영1팀",
+        "name": "동방 2024년 운송 배차 관리 운영-1팀",
+        "year": 2024,
+        "name_without_year": "동방 운송 배차 관리 운영-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "동방운송배차관리운영1팀",
+        "key_without_suffix": "동방2024년운송배차관리운영",
+        "program_name_key": "동방운송배차관리1팀"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "동방로지",
+          "clean": "동방로지",
+          "key": "동방로지",
+          "name": "동방로지",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "TA",
+          "clean": "TA",
+          "key": "ta",
+          "role_core": "TA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "JENKINS",
+          "clean": "JENKINS",
+          "key": "jenkins",
+          "name": "JENKINS"
+        },
+        {
+          "raw": "MyBatis",
+          "clean": "MyBatis",
+          "key": "mybatis",
+          "name": "MyBatis"
+        },
+        {
+          "raw": "maven",
+          "clean": "maven",
+          "key": "maven",
+          "name": "maven"
+        }
+      ],
+      "achievement": "운영 지원<br>장애 대응 담당<br>TA",
+      "start_date": {
+        "raw": "1년 0개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V124:38",
+      "file_id": "V124",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+        "clean": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+        "key": "2024년카카오페이거래이상탐지전환1차구축",
+        "name": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+        "year": 2024,
+        "name_without_year": "카카오페이 거래 이상 탐지 전환 1차 구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오페이거래이상탐지전환1차구축",
+        "key_without_suffix": "2024년카카오페이거래이상탐지전환1차구축",
+        "program_name_key": "카카오페이거래이상탐지"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "㈜카카오페이",
+          "clean": "(주)카카오페이",
+          "key": "카카오페이",
+          "name": "카카오페이",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데브옵스 엔지니어",
+          "clean": "데브옵스 엔지니어",
+          "key": "데브옵스엔지니어",
+          "role_core": "DevOps 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "구축 지원<br>장애 대응 담당<br>DevOps 엔지니어",
+      "start_date": {
+        "raw": "20240115",
+        "value": "2024-01-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240607",
+        "value": "2024-06-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V124:39",
+      "file_id": "V124",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "clean": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "key": "sk스퀘어2024년그룹경영정보포털운영sfdc",
+        "name": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "year": 2024,
+        "name_without_year": "SK스퀘어 그룹 경영 정보 포털 운영_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk스퀘어그룹경영정보포털운영sfdc",
+        "key_without_suffix": "sk스퀘어2024년그룹경영정보포털운영",
+        "program_name_key": "sk스퀘어그룹경영정보포털sfdc"
+      },
+      "domains": [],
+      "clients": [
+        {
+          "raw": "(주)SK스퀘어",
+          "clean": "(주)SK스퀘어",
+          "key": "sk스퀘어",
+          "name": "SK스퀘어",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        },
+        {
+          "raw": "SK",
+          "clean": "SK",
+          "key": "sk",
+          "name": "SK",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PM담당",
+          "clean": "PM담당",
+          "key": "pm담당",
+          "role_core": "PM",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Spring Security",
+          "clean": "Spring Security",
+          "key": "springsecurity",
+          "name": "Spring Security"
+        },
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        }
+      ],
+      "achievement": "운영 지원<br>프로젝트 관리<br>PM",
+      "start_date": {
+        "raw": "20240110",
+        "value": "2024-01-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241215",
+        "value": "2024-12-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": true,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V124:18",
+      "sentence": "프로젝트 리더십을 통해 팀원들과 협업하여 목표를 달성하는 능력"
+    },
+    {
+      "row_id": "V124:19",
+      "sentence": "복잡한 시스템 설계를 효과적으로 수행할 수 있는 능력"
+    },
+    {
+      "row_id": "V124:20",
+      "sentence": "문제 해결을 위한 분석 능력이 뛰어난 역량"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V124:25",
+      "category": null,
+      "skill": {
+        "raw": "C/C++",
+        "clean": "C/C++",
+        "key": "cc++"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V124:26",
+      "category": null,
+      "skill": {
+        "raw": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "clean": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "key": "iaaspaas적용provisioning&configuration"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V124:27",
+      "category": null,
+      "skill": {
+        "raw": "mybatis",
+        "clean": "mybatis",
+        "key": "mybatis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V124:28",
+      "category": null,
+      "skill": {
+        "raw": "D 구현",
+        "clean": "D 구현",
+        "key": "d구현"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V124:29",
+      "category": null,
+      "skill": {
+        "raw": "microsoft azure",
+        "clean": "microsoft azure",
+        "key": "microsoftazure"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V124:30",
+      "category": null,
+      "skill": {
+        "raw": "node.j",
+        "clean": "node.j",
+        "key": "node.j"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V124:31",
+      "category": null,
+      "skill": {
+        "raw": "OnLine Architecture 수립",
+        "clean": "OnLine Architecture 수립",
+        "key": "onlinearchitecture수립"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V124:61",
+      "title": "우수 팀 성과",
+      "award_date": {
+        "raw": "2025-05-08",
+        "value": "2025-05-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "통신사업부",
+      "reason": "동방 프로젝트에서의 뛰어난 장애 대응 능력을 인정받아 수여되었습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V124:62",
+      "title": "탁월한 프로젝트 관리",
+      "award_date": {
+        "raw": "2026-08-01",
+        "value": "2026-08-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "프로젝트 팀",
+      "reason": "메가스터디교육 온라인 수강 관리 운영 프로젝트에서의 탁월한 성과로 수여되었습니다.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V124:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V124:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2024년_온라인수강운영9",
+      "clean": "2024년_온라인수강운영9",
+      "key": "2024년온라인수강운영9",
+      "attrs": {
+        "name": "2024년_온라인수강운영9",
+        "year": 2024,
+        "name_without_year": "온라인수강운영9",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "온라인수강운영9",
+        "key_without_suffix": "2024년온라인수강운영9",
+        "program_name_key": "온라인수강9"
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 9,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V124:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "메가스터디교육(주)",
+      "clean": "메가스터디교육(주)",
+      "key": "메가스터디교육",
+      "attrs": {
+        "name": "메가스터디교육",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 9,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:36:role:0",
+      "type": "ROLE",
+      "row_id": "V124:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "시스템 아키텍트로서 메가스터디교육 온라인 수강 관리 운영 프로젝트에서 아키텍처 설계와 시스템 통합을 담당했습니다.",
+      "clean": "시스템 아키텍트로서 메가스터디교육 온라인 수강 관리 운영 프로젝트에서 아키텍처 설계와 시스템 통합을 담당했습니다.",
+      "key": "시스템아키텍트로서메가스터디교육온라인수강관리운영프로젝트에서아키텍처설계와시스템통합을담당했습니다",
+      "attrs": {
+        "role_core": "Architect",
+        "detail": "시스템 로서 메가스터디교육 온라인 수강 관리 운영 프로젝트에서 아키텍처 설계와 시스템 통합을 담당했습니다.",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 9,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V124:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 9,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V124:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "tls",
+      "clean": "tls",
+      "key": "tls",
+      "attrs": {
+        "name": "tls"
+      },
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 9,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V124:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "2024년_온라인수강운영9",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 9,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V124:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "동방 2024년 운송 배차 관리 운영-1팀",
+      "clean": "동방 2024년 운송 배차 관리 운영-1팀",
+      "key": "동방2024년운송배차관리운영1팀",
+      "attrs": {
+        "name": "동방 2024년 운송 배차 관리 운영-1팀",
+        "year": 2024,
+        "name_without_year": "동방 운송 배차 관리 운영-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "동방운송배차관리운영1팀",
+        "key_without_suffix": "동방2024년운송배차관리운영",
+        "program_name_key": "동방운송배차관리1팀"
+      },
+      "context": {
+        "project": "동방 2024년 운송 배차 관리 운영-1팀",
+        "clients": [
+          "동방로지"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V124:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "동방로지",
+      "clean": "동방로지",
+      "key": "동방로지",
+      "attrs": {
+        "name": "동방로지",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "동방 2024년 운송 배차 관리 운영-1팀",
+        "clients": [
+          "동방로지"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:37:role:0",
+      "type": "ROLE",
+      "row_id": "V124:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "TA",
+      "clean": "TA",
+      "key": "ta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "동방 2024년 운송 배차 관리 운영-1팀",
+        "clients": [
+          "동방로지"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V124:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "JENKINS",
+      "clean": "JENKINS",
+      "key": "jenkins",
+      "attrs": {
+        "name": "JENKINS"
+      },
+      "context": {
+        "project": "동방 2024년 운송 배차 관리 운영-1팀",
+        "clients": [
+          "동방로지"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V124:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "MyBatis",
+      "clean": "MyBatis",
+      "key": "mybatis",
+      "attrs": {
+        "name": "MyBatis"
+      },
+      "context": {
+        "project": "동방 2024년 운송 배차 관리 운영-1팀",
+        "clients": [
+          "동방로지"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V124:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "maven",
+      "clean": "maven",
+      "key": "maven",
+      "attrs": {
+        "name": "maven"
+      },
+      "context": {
+        "project": "동방 2024년 운송 배차 관리 운영-1팀",
+        "clients": [
+          "동방로지"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V124:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "동방 2024년 운송 배차 관리 운영-1팀",
+        "clients": [
+          "동방로지"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V124:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+      "clean": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+      "key": "2024년카카오페이거래이상탐지전환1차구축",
+      "attrs": {
+        "name": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+        "year": 2024,
+        "name_without_year": "카카오페이 거래 이상 탐지 전환 1차 구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오페이거래이상탐지전환1차구축",
+        "key_without_suffix": "2024년카카오페이거래이상탐지전환1차구축",
+        "program_name_key": "카카오페이거래이상탐지"
+      },
+      "context": {
+        "project": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+        "clients": [
+          "카카오페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-15",
+        "end": "2024-06-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V124:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜카카오페이",
+      "clean": "(주)카카오페이",
+      "key": "카카오페이",
+      "attrs": {
+        "name": "카카오페이",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+        "clients": [
+          "카카오페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-15",
+        "end": "2024-06-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:38:role:0",
+      "type": "ROLE",
+      "row_id": "V124:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데브옵스 엔지니어",
+      "clean": "데브옵스 엔지니어",
+      "key": "데브옵스엔지니어",
+      "attrs": {
+        "role_core": "DevOps 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+        "clients": [
+          "카카오페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-15",
+        "end": "2024-06-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V124:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "2024년 카카오페이 거래 이상 탐지 전환 1차 구축",
+        "clients": [
+          "카카오페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-01-15",
+        "end": "2024-06-07",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V124:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+      "clean": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+      "key": "sk스퀘어2024년그룹경영정보포털운영sfdc",
+      "attrs": {
+        "name": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "year": 2024,
+        "name_without_year": "SK스퀘어 그룹 경영 정보 포털 운영_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk스퀘어그룹경영정보포털운영sfdc",
+        "key_without_suffix": "sk스퀘어2024년그룹경영정보포털운영",
+        "program_name_key": "sk스퀘어그룹경영정보포털sfdc"
+      },
+      "context": {
+        "project": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "clients": [
+          "SK스퀘어",
+          "SK"
+        ],
+        "domains": [],
+        "start": "2024-01-10",
+        "end": "2024-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V124:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "(주)SK스퀘어",
+      "clean": "(주)SK스퀘어",
+      "key": "sk스퀘어",
+      "attrs": {
+        "name": "SK스퀘어",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "clients": [
+          "SK스퀘어",
+          "SK"
+        ],
+        "domains": [],
+        "start": "2024-01-10",
+        "end": "2024-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:39:client:1",
+      "type": "CLIENT",
+      "row_id": "V124:39",
+      "source_field": "client",
+      "fragment_index": 1,
+      "raw": "SK",
+      "clean": "SK",
+      "key": "sk",
+      "attrs": {
+        "name": "SK",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "clients": [
+          "SK스퀘어",
+          "SK"
+        ],
+        "domains": [],
+        "start": "2024-01-10",
+        "end": "2024-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:39:role:0",
+      "type": "ROLE",
+      "row_id": "V124:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PM담당",
+      "clean": "PM담당",
+      "key": "pm담당",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "clients": [
+          "SK스퀘어",
+          "SK"
+        ],
+        "domains": [],
+        "start": "2024-01-10",
+        "end": "2024-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V124:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Spring Security",
+      "clean": "Spring Security",
+      "key": "springsecurity",
+      "attrs": {
+        "name": "Spring Security"
+      },
+      "context": {
+        "project": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "clients": [
+          "SK스퀘어",
+          "SK"
+        ],
+        "domains": [],
+        "start": "2024-01-10",
+        "end": "2024-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V124:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": "SK스퀘어 2024년 그룹 경영 정보 포털 운영_SFDC",
+        "clients": [
+          "SK스퀘어",
+          "SK"
+        ],
+        "domains": [],
+        "start": "2024-01-10",
+        "end": "2024-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V124:44:team:0",
+      "type": "TEAM",
+      "row_id": "V124:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Gen.AI서비스1",
+      "clean": "Gen.AI서비스1",
+      "key": "gen.ai서비스1",
+      "attrs": {},
+      "context": {
+        "start": "2024-05-28",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V124:45:team:0",
+      "type": "TEAM",
+      "row_id": "V124:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "보안사업1",
+      "clean": "보안사업1",
+      "key": "보안사업1",
+      "attrs": {},
+      "context": {
+        "start": "2024-03-31",
+        "end": "2024-05-27",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V124:46:team:0",
+      "type": "TEAM",
+      "row_id": "V124:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "통신사업 3팀",
+      "clean": "통신사업 3팀",
+      "key": "통신사업3팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-09-16",
+        "end": "2024-03-30",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V124:13:job:0",
+      "type": "JOB",
+      "row_id": "V124:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "Infra PM"
+      }
+    },
+    {
+      "mention_id": "V124:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V124:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "Infra PM"
+      }
+    },
+    {
+      "mention_id": "V124:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V124:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Infra PM",
+      "clean": "Infra PM",
+      "key": "infrapm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "Infra PM"
+      }
+    },
+    {
+      "mention_id": "V124:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V124:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "C/C++",
+      "clean": "C/C++",
+      "key": "cc++",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V124:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V124:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "IaaS/PaaS 적용(Provisioning & Configuration)",
+      "clean": "IaaS/PaaS 적용(Provisioning & Configuration)",
+      "key": "iaaspaas적용provisioning&configuration",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V124:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V124:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V124:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V124:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "D 구현",
+      "clean": "D 구현",
+      "key": "d구현",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V124:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V124:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "microsoft azure",
+      "clean": "microsoft azure",
+      "key": "microsoftazure",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V124:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V124:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "node.j",
+      "clean": "node.j",
+      "key": "node.j",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V124:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V124:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "OnLine Architecture 수립",
+      "clean": "OnLine Architecture 수립",
+      "key": "onlinearchitecture수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

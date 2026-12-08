@@ -1,0 +1,1153 @@
+{
+  "file_id": "V046",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V046:8",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.3년",
+        "근속연수": "0.8년"
+      }
+    },
+    {
+      "id": "V046:13",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "Back end Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 4개월",
+        "스킬셋 부여일": "2026-04-02",
+        "설명": "• 고성능 API 개발 및 최적화를 통해 사용자 경험 향상.<br>• 데이터 저장소 설계 및 구현으로 시스템 확장성 확보.<br>• 신기술을 적용하여 성능을 극대화했기 때문입니다."
+      }
+    },
+    {
+      "id": "V046:14",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "아키텍트",
+        "직무등급": "Associate",
+        "스킬셋": "SW Architect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 2개월",
+        "스킬셋 부여일": "2026-10-26",
+        "설명": "• 지속적 통합 및 배포를 위한 시스템 아키텍처 설계.<br>• 다양한 시스템 요구 사항을 반영한 아키텍처 최적화.<br>• 실무 프로젝트에 적용하여 아키텍처 설계를 주도했기 때문입니다."
+      }
+    },
+    {
+      "id": "V046:26",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "node.j",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V046:27",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Service Mesh",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V046:28",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V046:29",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "C/C++",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V046:30",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Helm",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V046:31",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SAP / CAP (Cloud Application Programming Model)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V046:36",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "SKAXCo",
+        "도메인": "통신",
+        "수행역할": "Backend Developer 역할",
+        "시작일": "20260611",
+        "종료일": "20261231",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 20% 단축<br>시스템 안정성 99.9% 확보"
+      }
+    },
+    {
+      "id": "V046:37",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "SK플랫",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "Backend Developer",
+        "시작일": "20251210",
+        "종료일": "20251210",
+        "보유기술": "prometheus / POSTGRES, 패스트API, ONNX Runtime, ANSI SQL",
+        "고객커버범위": "-",
+        "주요성과": "월간 사용자 수 30% 증가<br>장애 발생률 0% 유지"
+      }
+    },
+    {
+      "id": "V046:42",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 42,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Data Engineering3팀",
+        "발령 기간": "0년 11개월",
+        "시작일": "2025-12-01",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 26년 사전제안_통신사업 사업개발 — 백엔드 개발자"
+      }
+    },
+    {
+      "id": "V046:47",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 47,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "OCP(8)",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2024-03-27"
+      }
+    },
+    {
+      "id": "V046:48",
+      "member_id": null,
+      "file_id": "V046",
+      "line": 48,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "OCP-DBA 8",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2026-01-05"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V046:8",
+    "total_years": 1.3,
+    "tenure_years": 0.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V046:13",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Back end Development",
+        "clean": "Back end Development",
+        "key": "backenddevelopment"
+      },
+      "level": 1,
+      "career": "1년 4개월",
+      "career_months": 16,
+      "granted_date": {
+        "raw": "2026-04-02",
+        "value": "2026-04-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V046:14",
+      "job": {
+        "raw": "아키텍트",
+        "clean": "아키텍트",
+        "key": "아키텍트"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "SW Architect",
+        "clean": "SW Architect",
+        "key": "swarchitect"
+      },
+      "level": 1,
+      "career": "0년 2개월",
+      "career_months": 2,
+      "granted_date": {
+        "raw": "2026-10-26",
+        "value": "2026-10-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V046:42",
+      "team": {
+        "raw": "Data Engineering3팀",
+        "clean": "Data Engineering3팀",
+        "key": "dataengineering3팀"
+      },
+      "assignment_item": [
+        "백엔드 개발자"
+      ],
+      "start_date": {
+        "raw": "2025-12-01",
+        "value": "2025-12-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V046:36",
+      "file_id": "V046",
+      "line": 36,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SKAXCo",
+          "clean": "SKAXCo",
+          "key": "skaxco",
+          "name": "SKAXCo",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Backend Developer 역할",
+          "clean": "Backend Developer 역할",
+          "key": "backenddeveloper역할",
+          "role_core": "백엔드 개발자",
+          "detail": "역할",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "프로젝트 일정 20% 단축<br>시스템 안정성 99.9% 확보",
+      "start_date": {
+        "raw": "20260611",
+        "value": "2026-06-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20261231",
+        "value": "2026-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V046:37",
+      "file_id": "V046",
+      "line": 37,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK플랫",
+          "clean": "SK플랫",
+          "key": "sk플랫",
+          "name": "SK플랫",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Backend Developer",
+          "clean": "Backend Developer",
+          "key": "backenddeveloper",
+          "role_core": "백엔드 개발자",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        },
+        {
+          "raw": "POSTGRES",
+          "clean": "POSTGRES",
+          "key": "postgres",
+          "name": "POSTGRES"
+        },
+        {
+          "raw": "패스트API",
+          "clean": "패스트API",
+          "key": "패스트api",
+          "name": "패스트API"
+        },
+        {
+          "raw": "ONNX Runtime",
+          "clean": "ONNX Runtime",
+          "key": "onnxruntime",
+          "name": "ONNX Runtime"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        }
+      ],
+      "achievement": "월간 사용자 수 30% 증가<br>장애 발생률 0% 유지",
+      "start_date": {
+        "raw": "20251210",
+        "value": "2025-12-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251210",
+        "value": "2025-12-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V046:19",
+      "sentence": "효율적인 코드 작성으로 시스템 성능 최적화에 기여."
+    },
+    {
+      "row_id": "V046:20",
+      "sentence": "모던 프레임워크 활용한 개발 프로세스 개선."
+    },
+    {
+      "row_id": "V046:21",
+      "sentence": "적시의 문제 해결로 팀 전체의 생산성을 향상."
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V046:26",
+      "category": null,
+      "skill": {
+        "raw": "node.j",
+        "clean": "node.j",
+        "key": "node.j"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V046:27",
+      "category": null,
+      "skill": {
+        "raw": "Service Mesh",
+        "clean": "Service Mesh",
+        "key": "servicemesh"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V046:28",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V046:29",
+      "category": null,
+      "skill": {
+        "raw": "C/C++",
+        "clean": "C/C++",
+        "key": "cc++"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V046:30",
+      "category": null,
+      "skill": {
+        "raw": "Helm",
+        "clean": "Helm",
+        "key": "helm"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V046:31",
+      "category": null,
+      "skill": {
+        "raw": "SAP / CAP (Cloud Application Programming Model)",
+        "clean": "SAP / CAP (Cloud Application Programming Model)",
+        "key": "sapcapcloudapplicationprogrammingmodel"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V046:47",
+      "name": {
+        "raw": "OCP(8)",
+        "clean": "OCP(8)",
+        "key": "ocp8"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Oracle",
+        "clean": "Oracle",
+        "key": "oracle",
+        "name": "Oracle",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-03-27",
+        "value": "2024-03-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V046:48",
+      "name": {
+        "raw": "OCP-DBA 8",
+        "clean": "OCP-DBA 8",
+        "key": "ocpdba8"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Oracle",
+        "clean": "Oracle",
+        "key": "oracle",
+        "name": "Oracle",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-01-05",
+        "value": "2026-01-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V046:58",
+      "title": "우수 프로젝트 팀 포상",
+      "award_date": {
+        "raw": "2026-10-22",
+        "value": "2026-10-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX 경영진",
+      "reason": "특정 프로젝트에서의 뛰어난 성과로 팀의 목표 달성에 기여한 바가 큽니다.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V046:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V046:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKAXCo",
+      "clean": "SKAXCo",
+      "key": "skaxco",
+      "attrs": {
+        "name": "SKAXCo",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-06-11",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:36:role:0",
+      "type": "ROLE",
+      "row_id": "V046:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Backend Developer 역할",
+      "clean": "Backend Developer 역할",
+      "key": "backenddeveloper역할",
+      "attrs": {
+        "role_core": "백엔드 개발자",
+        "detail": "역할",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-06-11",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V046:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-06-11",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V046:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK플랫",
+      "clean": "SK플랫",
+      "key": "sk플랫",
+      "attrs": {
+        "name": "SK플랫",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-10",
+        "end": "2025-12-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:37:role:0",
+      "type": "ROLE",
+      "row_id": "V046:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Backend Developer",
+      "clean": "Backend Developer",
+      "key": "backenddeveloper",
+      "attrs": {
+        "role_core": "백엔드 개발자",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-10",
+        "end": "2025-12-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V046:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-10",
+        "end": "2025-12-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V046:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "POSTGRES",
+      "clean": "POSTGRES",
+      "key": "postgres",
+      "attrs": {
+        "name": "POSTGRES"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-10",
+        "end": "2025-12-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V046:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "패스트API",
+      "clean": "패스트API",
+      "key": "패스트api",
+      "attrs": {
+        "name": "패스트API"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-10",
+        "end": "2025-12-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:37:skills:3",
+      "type": "SKILL",
+      "row_id": "V046:37",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "ONNX Runtime",
+      "clean": "ONNX Runtime",
+      "key": "onnxruntime",
+      "attrs": {
+        "name": "ONNX Runtime"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-10",
+        "end": "2025-12-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:37:skills:4",
+      "type": "SKILL",
+      "row_id": "V046:37",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-10",
+        "end": "2025-12-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V046:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-12-10",
+        "end": "2025-12-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V046:42:team:0",
+      "type": "TEAM",
+      "row_id": "V046:42",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Data Engineering3팀",
+      "clean": "Data Engineering3팀",
+      "key": "dataengineering3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-12-01",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V046:13:job:0",
+      "type": "JOB",
+      "row_id": "V046:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V046:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V046:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V046:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V046:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Back end Development",
+      "clean": "Back end Development",
+      "key": "backenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V046:14:job:0",
+      "type": "JOB",
+      "row_id": "V046:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "아키텍트",
+      "clean": "아키텍트",
+      "key": "아키텍트",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V046:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V046:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V046:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V046:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "SW Architect",
+      "clean": "SW Architect",
+      "key": "swarchitect",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V046:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V046:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "node.j",
+      "clean": "node.j",
+      "key": "node.j",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V046:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V046:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Service Mesh",
+      "clean": "Service Mesh",
+      "key": "servicemesh",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V046:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V046:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V046:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V046:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "C/C++",
+      "clean": "C/C++",
+      "key": "cc++",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V046:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V046:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Helm",
+      "clean": "Helm",
+      "key": "helm",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V046:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V046:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "SAP / CAP (Cloud Application Programming Model)",
+      "clean": "SAP / CAP (Cloud Application Programming Model)",
+      "key": "sapcapcloudapplicationprogrammingmodel",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V046:47:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V046:47",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "OCP(8)",
+      "clean": "OCP(8)",
+      "key": "ocp8",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-03-27",
+        "name": "OCP(8)",
+        "issuer": "Oracle"
+      }
+    },
+    {
+      "mention_id": "V046:48:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V046:48",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "OCP-DBA 8",
+      "clean": "OCP-DBA 8",
+      "key": "ocpdba8",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-01-05",
+        "name": "OCP-DBA 8",
+        "issuer": "Oracle"
+      }
+    }
+  ]
+}

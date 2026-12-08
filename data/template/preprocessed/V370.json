@@ -1,0 +1,890 @@
+{
+  "file_id": "V370",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V370:8",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.3년",
+        "근속연수": "0.3년"
+      }
+    },
+    {
+      "id": "V370:13",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "Frontend Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 4개월",
+        "스킬셋 부여일": "2026-07-15",
+        "설명": "• Front-end Development를 통한 사용자 인터페이스 구축 및 개선<br>• Javascript와 React.js를 활용한 효율적인 코드 작성<br>• 웹 애플리케이션의 주요 프론트엔드 부분을 맡아 지속적인 성과를 내고 있음<br>• 문제 해결을 위한 분석 능력과 기술적 스킬을 키워가고 있음"
+      }
+    },
+    {
+      "id": "V370:25",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Javascript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V370:26",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Vue.js",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V370:27",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Html",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V370:28",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Jsp",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V370:29",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V370:30",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V370:31",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Adobe XD",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V370:36",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "고객사": "크레버",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "Frontend Developer",
+        "시작일": "20260615",
+        "종료일": "현재",
+        "보유기술": "NPM<br>Pyhon / PIP",
+        "고객커버범위": "-",
+        "주요성과": "검색 속도 20% 향상<br>유저 인터페이스 개선으로 사용자 만족도 증가"
+      }
+    },
+    {
+      "id": "V370:41",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 41,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "DigitalChannel3 팀",
+        "발령 기간": "0년 7개월",
+        "시작일": "2026-06-15",
+        "종료일": "2027-01-29",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 크레버스 2026년 학습 콘텐츠 검색 운영 — 프론트엔드 개발자"
+      }
+    },
+    {
+      "id": "V370:46",
+      "member_id": null,
+      "file_id": "V370",
+      "line": 46,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2024-02-15"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V370:8",
+    "total_years": 0.3,
+    "tenure_years": 0.3
+  },
+  "profile_job": [
+    {
+      "row_id": "V370:13",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Frontend Development",
+        "clean": "Frontend Development",
+        "key": "frontenddevelopment"
+      },
+      "level": 1,
+      "career": "0년 4개월",
+      "career_months": 4,
+      "granted_date": {
+        "raw": "2026-07-15",
+        "value": "2026-07-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V370:41",
+      "team": {
+        "raw": "DigitalChannel3 팀",
+        "clean": "DigitalChannel3 팀",
+        "key": "digitalchannel3팀"
+      },
+      "assignment_item": [
+        "프론트엔드 개발자"
+      ],
+      "start_date": {
+        "raw": "2026-06-15",
+        "value": "2026-06-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-01-29",
+        "value": "2027-01-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V370:36",
+      "file_id": "V370",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "clean": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "key": "크레버스2026년학습콘텐츠검색운영",
+        "name": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "year": 2026,
+        "name_without_year": "[크레버스] 학습 콘텐츠 검색 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "크레버스학습콘텐츠검색운영",
+        "key_without_suffix": "크레버스2026년학습콘텐츠검색운영",
+        "program_name_key": "크레버스학습콘텐츠검색"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "크레버",
+          "clean": "크레버",
+          "key": "크레버",
+          "name": "크레버",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Frontend Developer",
+          "clean": "Frontend Developer",
+          "key": "frontenddeveloper",
+          "role_core": "프론트엔드 개발자",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        },
+        {
+          "raw": "Pyhon",
+          "clean": "Pyhon",
+          "key": "pyhon",
+          "name": "Pyhon"
+        },
+        {
+          "raw": "PIP",
+          "clean": "PIP",
+          "key": "pip",
+          "name": "PIP"
+        }
+      ],
+      "achievement": "검색 속도 20% 향상<br>유저 인터페이스 개선으로 사용자 만족도 증가",
+      "start_date": {
+        "raw": "20260615",
+        "value": "2026-06-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V370:18",
+      "sentence": "사용자 친화적인 인터페이스 설계 능력"
+    },
+    {
+      "row_id": "V370:19",
+      "sentence": "Javascript 및 React.js 활용한 웹 개발 역량"
+    },
+    {
+      "row_id": "V370:20",
+      "sentence": "디버깅 및 성능 최적화 전문성"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V370:25",
+      "category": null,
+      "skill": {
+        "raw": "Javascript",
+        "clean": "Javascript",
+        "key": "javascript"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V370:26",
+      "category": null,
+      "skill": {
+        "raw": "Vue.js",
+        "clean": "Vue.js",
+        "key": "vue.js"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V370:27",
+      "category": null,
+      "skill": {
+        "raw": "Html",
+        "clean": "Html",
+        "key": "html"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V370:28",
+      "category": null,
+      "skill": {
+        "raw": "Jsp",
+        "clean": "Jsp",
+        "key": "jsp"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V370:29",
+      "category": null,
+      "skill": {
+        "raw": "Java",
+        "clean": "Java",
+        "key": "java"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V370:30",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V370:31",
+      "category": null,
+      "skill": {
+        "raw": "Adobe XD",
+        "clean": "Adobe XD",
+        "key": "adobexd"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V370:46",
+      "name": {
+        "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "key": "azuresolutionsarchitectexpert"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-02-15",
+        "value": "2024-02-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V370:56",
+      "title": "우수 프로젝트 기여자",
+      "award_date": {
+        "raw": "2026-09-06",
+        "value": "2026-09-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "디지털 채널 팀장",
+      "reason": "크레버스 2026년 학습 콘텐츠 검색 운영 프로젝트에서 탁월한 성과를 달성",
+      "errors": []
+    },
+    {
+      "row_id": "V370:57",
+      "title": "특별 공로상",
+      "award_date": {
+        "raw": "2026-07-19",
+        "value": "2026-07-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "운영부",
+      "reason": "특정 버그 해결 기여로 프로젝트 안정성 향상에 크게 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V370:58",
+      "title": "팀워크 우수상",
+      "award_date": {
+        "raw": "2026-10-13",
+        "value": "2026-10-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "팀 전체 회의",
+      "reason": "팀 내 협업을 통해 프로젝트 성공에 기여한 점을 인정받음",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V370:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V370:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+      "clean": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+      "key": "크레버스2026년학습콘텐츠검색운영",
+      "attrs": {
+        "name": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "year": 2026,
+        "name_without_year": "[크레버스] 학습 콘텐츠 검색 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "크레버스학습콘텐츠검색운영",
+        "key_without_suffix": "크레버스2026년학습콘텐츠검색운영",
+        "program_name_key": "크레버스학습콘텐츠검색"
+      },
+      "context": {
+        "project": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-06-15",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V370:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V370:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "크레버",
+      "clean": "크레버",
+      "key": "크레버",
+      "attrs": {
+        "name": "크레버",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-06-15",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V370:36:role:0",
+      "type": "ROLE",
+      "row_id": "V370:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Frontend Developer",
+      "clean": "Frontend Developer",
+      "key": "frontenddeveloper",
+      "attrs": {
+        "role_core": "프론트엔드 개발자",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-06-15",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V370:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V370:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-06-15",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V370:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V370:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Pyhon",
+      "clean": "Pyhon",
+      "key": "pyhon",
+      "attrs": {
+        "name": "Pyhon"
+      },
+      "context": {
+        "project": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-06-15",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V370:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V370:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "PIP",
+      "clean": "PIP",
+      "key": "pip",
+      "attrs": {
+        "name": "PIP"
+      },
+      "context": {
+        "project": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-06-15",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V370:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V370:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "[크레버스] 2026년 학습 콘텐츠 검색 운영",
+        "clients": [
+          "크레버"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-06-15",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V370:41:team:0",
+      "type": "TEAM",
+      "row_id": "V370:41",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "DigitalChannel3 팀",
+      "clean": "DigitalChannel3 팀",
+      "key": "digitalchannel3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-06-15",
+        "end": "2027-01-29",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V370:13:job:0",
+      "type": "JOB",
+      "row_id": "V370:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V370:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V370:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V370:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V370:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Frontend Development",
+      "clean": "Frontend Development",
+      "key": "frontenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V370:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V370:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Javascript",
+      "clean": "Javascript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V370:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V370:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Vue.js",
+      "clean": "Vue.js",
+      "key": "vue.js",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V370:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V370:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Html",
+      "clean": "Html",
+      "key": "html",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V370:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V370:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Jsp",
+      "clean": "Jsp",
+      "key": "jsp",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V370:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V370:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V370:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V370:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V370:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V370:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Adobe XD",
+      "clean": "Adobe XD",
+      "key": "adobexd",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V370:46:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V370:46",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "key": "azuresolutionsarchitectexpert",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-02-15",
+        "name": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "issuer": "Microsoft"
+      }
+    }
+  ]
+}

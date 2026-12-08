@@ -1,0 +1,843 @@
+{
+  "file_id": "V427",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V427:8",
+      "member_id": null,
+      "file_id": "V427",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.8년",
+        "근속연수": "0.8년"
+      }
+    },
+    {
+      "id": "V427:13",
+      "member_id": null,
+      "file_id": "V427",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "아키텍트",
+        "직무등급": "Associate",
+        "스킬셋": "SW Architect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 10개월",
+        "스킬셋 부여일": "2026-09-11",
+        "설명": "• 환경 관련 솔루션의 아키텍처 설계 및 분석 역량으로 프로젝트를 성공적으로 이끌었으며<br>• 복잡하고 다양한 요건에 대해 효과적으로 대응할 수 있는 능력을 인정받아"
+      }
+    },
+    {
+      "id": "V427:25",
+      "member_id": null,
+      "file_id": "V427",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V427:26",
+      "member_id": null,
+      "file_id": "V427",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V427:27",
+      "member_id": null,
+      "file_id": "V427",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V427:28",
+      "member_id": null,
+      "file_id": "V427",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mybatis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V427:29",
+      "member_id": null,
+      "file_id": "V427",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "On-Line Architecture 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V427:34",
+      "member_id": null,
+      "file_id": "V427",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2025년 환경 기술 과제 관리 운영",
+        "고객사": "KEITI",
+        "도메인": "공공",
+        "수행역할": "AA",
+        "시작일": "20251215",
+        "종료일": "20251215",
+        "보유기술": "자바, JENKINS / Lnux/mockito, mybatis",
+        "고객커버범위": "-",
+        "주요성과": "정산 프로세스 40% 개선<br>프로젝트 기간 내 모든 목표 달성"
+      }
+    },
+    {
+      "id": "V427:39",
+      "member_id": null,
+      "file_id": "V427",
+      "line": 39,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Delivery혁신팀",
+        "발령 기간": "0년 11개월",
+        "시작일": "2025-12-01",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국환경산업기술원 2025년 환경 기술 과제 관리 운영 — 운영 지원<br>- 시스템 운영 지원 — 문서 관리 담당"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V427:8",
+    "total_years": 0.8,
+    "tenure_years": 0.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V427:13",
+      "job": {
+        "raw": "아키텍트",
+        "clean": "아키텍트",
+        "key": "아키텍트"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "SW Architect",
+        "clean": "SW Architect",
+        "key": "swarchitect"
+      },
+      "level": 1,
+      "career": "0년 10개월",
+      "career_months": 10,
+      "granted_date": {
+        "raw": "2026-09-11",
+        "value": "2026-09-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V427:39",
+      "team": {
+        "raw": "Delivery혁신팀",
+        "clean": "Delivery혁신팀",
+        "key": "delivery혁신팀"
+      },
+      "assignment_item": [
+        "운영 지원",
+        "문서 관리 담당"
+      ],
+      "start_date": {
+        "raw": "2025-12-01",
+        "value": "2025-12-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V427:34",
+      "file_id": "V427",
+      "line": 34,
+      "period_group": null,
+      "project": {
+        "raw": "2025년 환경 기술 과제 관리 운영",
+        "clean": "2025년 환경 기술 과제 관리 운영",
+        "key": "2025년환경기술과제관리운영",
+        "name": "2025년 환경 기술 과제 관리 운영",
+        "year": 2025,
+        "name_without_year": "환경 기술 과제 관리 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "환경기술과제관리운영",
+        "key_without_suffix": "2025년환경기술과제관리운영",
+        "program_name_key": "환경기술과제관리"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "KEITI",
+          "clean": "KEITI",
+          "key": "keiti",
+          "name": "KEITI",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "AA",
+          "clean": "AA",
+          "key": "aa",
+          "role_core": "AA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "자바",
+          "clean": "자바",
+          "key": "자바",
+          "name": "자바"
+        },
+        {
+          "raw": "JENKINS",
+          "clean": "JENKINS",
+          "key": "jenkins",
+          "name": "JENKINS"
+        },
+        {
+          "raw": "Lnux",
+          "clean": "Lnux",
+          "key": "lnux",
+          "name": "Lnux"
+        },
+        {
+          "raw": "mockito",
+          "clean": "mockito",
+          "key": "mockito",
+          "name": "mockito"
+        },
+        {
+          "raw": "mybatis",
+          "clean": "mybatis",
+          "key": "mybatis",
+          "name": "mybatis"
+        }
+      ],
+      "achievement": "정산 프로세스 40% 개선<br>프로젝트 기간 내 모든 목표 달성",
+      "start_date": {
+        "raw": "20251215",
+        "value": "2025-12-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251215",
+        "value": "2025-12-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V427:18",
+      "sentence": "IT 솔루션 아키텍처 설계 및 최적화에 대한 전문 지식 보유"
+    },
+    {
+      "row_id": "V427:19",
+      "sentence": "복잡한 시스템 요구 사항 분석 및 해결 능력"
+    },
+    {
+      "row_id": "V427:20",
+      "sentence": "효율적인 팀 협업 및 커뮤니케이션 스킬"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V427:25",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V427:26",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V427:27",
+      "category": null,
+      "skill": {
+        "raw": "Java",
+        "clean": "Java",
+        "key": "java"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V427:28",
+      "category": null,
+      "skill": {
+        "raw": "mybatis",
+        "clean": "mybatis",
+        "key": "mybatis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V427:29",
+      "category": null,
+      "skill": {
+        "raw": "On-Line Architecture 수립",
+        "clean": "On-Line Architecture 수립",
+        "key": "onlinearchitecture수립"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V427:54",
+      "title": "최우수 팀원",
+      "award_date": {
+        "raw": "2026-08-09",
+        "value": "2026-08-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "환경 기술 과제 운영팀",
+      "reason": "프로젝트 기한 내에 모든 목표를 달성하여 팀 성과에 크게 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V427:55",
+      "title": "우수 프로젝트 리더",
+      "award_date": {
+        "raw": "2026-05-07",
+        "value": "2026-05-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Delivery혁신팀",
+      "reason": "프로젝트 일정 관리 및 품질 보증에 대한 뛰어난 능력 발휘",
+      "errors": []
+    },
+    {
+      "row_id": "V427:56",
+      "title": "혁신적 솔루션 공로",
+      "award_date": {
+        "raw": "2026-07-30",
+        "value": "2026-07-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "환경산업기술원",
+      "reason": "효율성을 높이는 혁신적인 제안으로 프로젝트 성공에 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V427:57",
+      "title": "프로젝트 기여 상",
+      "award_date": {
+        "raw": "2025-12-16",
+        "value": "2025-12-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX",
+      "reason": "팀의 성공적인 목표 달성에 기여한 공로로 받음",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V427:34:project:0",
+      "type": "PROJECT",
+      "row_id": "V427:34",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2025년 환경 기술 과제 관리 운영",
+      "clean": "2025년 환경 기술 과제 관리 운영",
+      "key": "2025년환경기술과제관리운영",
+      "attrs": {
+        "name": "2025년 환경 기술 과제 관리 운영",
+        "year": 2025,
+        "name_without_year": "환경 기술 과제 관리 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "환경기술과제관리운영",
+        "key_without_suffix": "2025년환경기술과제관리운영",
+        "program_name_key": "환경기술과제관리"
+      },
+      "context": {
+        "project": "2025년 환경 기술 과제 관리 운영",
+        "clients": [
+          "KEITI"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-15",
+        "end": "2025-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V427:34:client:0",
+      "type": "CLIENT",
+      "row_id": "V427:34",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "KEITI",
+      "clean": "KEITI",
+      "key": "keiti",
+      "attrs": {
+        "name": "KEITI",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2025년 환경 기술 과제 관리 운영",
+        "clients": [
+          "KEITI"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-15",
+        "end": "2025-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V427:34:role:0",
+      "type": "ROLE",
+      "row_id": "V427:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "AA",
+      "clean": "AA",
+      "key": "aa",
+      "attrs": {
+        "role_core": "AA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2025년 환경 기술 과제 관리 운영",
+        "clients": [
+          "KEITI"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-15",
+        "end": "2025-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V427:34:skills:0",
+      "type": "SKILL",
+      "row_id": "V427:34",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "자바",
+      "clean": "자바",
+      "key": "자바",
+      "attrs": {
+        "name": "자바"
+      },
+      "context": {
+        "project": "2025년 환경 기술 과제 관리 운영",
+        "clients": [
+          "KEITI"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-15",
+        "end": "2025-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V427:34:skills:1",
+      "type": "SKILL",
+      "row_id": "V427:34",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JENKINS",
+      "clean": "JENKINS",
+      "key": "jenkins",
+      "attrs": {
+        "name": "JENKINS"
+      },
+      "context": {
+        "project": "2025년 환경 기술 과제 관리 운영",
+        "clients": [
+          "KEITI"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-15",
+        "end": "2025-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V427:34:skills:2",
+      "type": "SKILL",
+      "row_id": "V427:34",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Lnux",
+      "clean": "Lnux",
+      "key": "lnux",
+      "attrs": {
+        "name": "Lnux"
+      },
+      "context": {
+        "project": "2025년 환경 기술 과제 관리 운영",
+        "clients": [
+          "KEITI"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-15",
+        "end": "2025-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V427:34:skills:3",
+      "type": "SKILL",
+      "row_id": "V427:34",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "mockito",
+      "clean": "mockito",
+      "key": "mockito",
+      "attrs": {
+        "name": "mockito"
+      },
+      "context": {
+        "project": "2025년 환경 기술 과제 관리 운영",
+        "clients": [
+          "KEITI"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-15",
+        "end": "2025-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V427:34:skills:4",
+      "type": "SKILL",
+      "row_id": "V427:34",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {
+        "name": "mybatis"
+      },
+      "context": {
+        "project": "2025년 환경 기술 과제 관리 운영",
+        "clients": [
+          "KEITI"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-15",
+        "end": "2025-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V427:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V427:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "2025년 환경 기술 과제 관리 운영",
+        "clients": [
+          "KEITI"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-12-15",
+        "end": "2025-12-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V427:39:team:0",
+      "type": "TEAM",
+      "row_id": "V427:39",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Delivery혁신팀",
+      "clean": "Delivery혁신팀",
+      "key": "delivery혁신팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-12-01",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V427:13:job:0",
+      "type": "JOB",
+      "row_id": "V427:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "아키텍트",
+      "clean": "아키텍트",
+      "key": "아키텍트",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V427:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V427:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V427:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V427:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "SW Architect",
+      "clean": "SW Architect",
+      "key": "swarchitect",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V427:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V427:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V427:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V427:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V427:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V427:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V427:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V427:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V427:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V427:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "On-Line Architecture 수립",
+      "clean": "On-Line Architecture 수립",
+      "key": "onlinearchitecture수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

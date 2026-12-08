@@ -1,0 +1,2113 @@
+{
+  "file_id": "V230",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V230:8",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "3.7년",
+        "근속연수": "3.7년"
+      }
+    },
+    {
+      "id": "V230:13",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Quality Management",
+        "직무등급": "PRO",
+        "스킬셋": "Software Qality Assurance",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "3년 8개월",
+        "스킬셋 부여일": "2026-10-01",
+        "설명": "• 소프트웨어 품질 보증 프로세스 관리<br>• 테스트 계획 작성 및 실행<br>• 결함 추적 및 보고<br>• 품질 관리 경험 3년을 보유<br>• 다양한 테스트 환경에서 성과 검증"
+      }
+    },
+    {
+      "id": "V230:14",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "AI",
+        "직무등급": "PRO",
+        "스킬셋": "GenerativeAI Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 1개월",
+        "스킬셋 부여일": "2025-07-29",
+        "설명": "• 생성형 AI 모델 개발 및 평가<br>• 머신러닝 기반 알고리즘 최적화<br>• AI 프로젝트 참여 경험 1년<br>• 기본적인 AI 모델 이해 능력"
+      }
+    },
+    {
+      "id": "V230:26",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "dr 설계, 모의훈련 계획",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V230:27",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V230:28",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sciklet-learn",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V230:29",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "langchain",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V230:30",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "MLOps",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V230:31",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "개발방법론 선정, 테일러링 및 가이드",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V230:32",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "제안서/Value Propositon 작성 및 제출",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V230:37",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "고객사": "YuraCorp",
+        "도메인": "제조 대외",
+        "수행역할": "인프라 PL",
+        "시작일": "20230423",
+        "종료일": "20230710",
+        "보유기술": "JUNIT/APACHE JMETER",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 예산 20% 절감<br>데이터 전환 속도 40% 향상"
+      }
+    },
+    {
+      "id": "V230:38",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "LH/대국민 온라인 업무 포털 구축",
+        "고객사": "한국 토지주택공사",
+        "도메인": "공공",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20230322",
+        "종료일": "20230630",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "배치 처리 시간 30% 단축<br>오픈 후 장애 0건"
+      }
+    },
+    {
+      "id": "V230:39",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "고객사": "한국장애인고용공단",
+        "도메인": "공공",
+        "수행역할": "AI 엔지니어",
+        "시작일": "20230218",
+        "종료일": "20230218",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "AI 기반 서비스 개선으로 사용자 만족도 15% 향상"
+      }
+    },
+    {
+      "id": "V230:40",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "고객사": "참좋은트래블",
+        "도메인": "해당사항 없음",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20230218",
+        "종료일": "20231231",
+        "보유기술": "css, PIP, Ansible",
+        "고객커버범위": "-",
+        "주요성과": "운영 장애 0건 유지<br>검색 정확도 95% 달성"
+      }
+    },
+    {
+      "id": "V230:41",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "GGProv",
+        "도메인": "공공기관",
+        "수행역할": "TA 역할",
+        "시작일": "20230218",
+        "종료일": "20231231",
+        "보유기술": "JUPYTERLAB/ANSI SQL",
+        "고객커버범위": "-",
+        "주요성과": "데이터 연계 안정성 25% 향상"
+      }
+    },
+    {
+      "id": "V230:46",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "통신서비스1팀",
+        "발령 기간": "3년 7개월",
+        "시작일": "2024-10-24",
+        "종료일": "2028-05-13",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 통신서비스 품질 관리 — 관리는 저해상도 검색 데이터 검증<br>- 지속적 품질 개선 — 프로젝트 매니저"
+      }
+    },
+    {
+      "id": "V230:47",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Cloud Engineering3팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2023-11-06",
+        "종료일": "2024-10-23",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 경기도 2023년 행정 데이터 연계 운영 — TA"
+      }
+    },
+    {
+      "id": "V230:48",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 48,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "DataAnalytics팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2023-10-14",
+        "종료일": "2023-11-05",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 데이터 분석<br>- 정량적 리포트 작성<br>- 모델 평가"
+      }
+    },
+    {
+      "id": "V230:49",
+      "member_id": null,
+      "file_id": "V230",
+      "line": 49,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공서비스3 팀",
+        "발령 기간": "0년 8개월",
+        "시작일": "2023-02-18",
+        "종료일": "2023-10-13",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 참좋은여행 2023년 여행 상담 지식 검색 운영 — QA 담당"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V230:8",
+    "total_years": 3.7,
+    "tenure_years": 3.7
+  },
+  "profile_job": [
+    {
+      "row_id": "V230:13",
+      "job": {
+        "raw": "Quality Management",
+        "clean": "Quality Management",
+        "key": "qualitymanagement"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Software Qality Assurance",
+        "clean": "Software Qality Assurance",
+        "key": "softwareqalityassurance"
+      },
+      "level": 2,
+      "career": "3년 8개월",
+      "career_months": 44,
+      "granted_date": {
+        "raw": "2026-10-01",
+        "value": "2026-10-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V230:14",
+      "job": {
+        "raw": "AI",
+        "clean": "AI",
+        "key": "ai"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "GenerativeAI Development",
+        "clean": "GenerativeAI Development",
+        "key": "generativeaidevelopment"
+      },
+      "level": 1,
+      "career": "2년 1개월",
+      "career_months": 25,
+      "granted_date": {
+        "raw": "2025-07-29",
+        "value": "2025-07-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V230:46",
+      "team": {
+        "raw": "통신서비스1팀",
+        "clean": "통신서비스1팀",
+        "key": "통신서비스1팀"
+      },
+      "assignment_item": [
+        "관리는 저해상도 검색 데이터 검증",
+        "프로젝트 매니저"
+      ],
+      "start_date": {
+        "raw": "2024-10-24",
+        "value": "2024-10-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2028-05-13",
+        "value": "2028-05-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V230:47",
+      "team": {
+        "raw": "Cloud Engineering3팀",
+        "clean": "Cloud Engineering3팀",
+        "key": "cloudengineering3팀"
+      },
+      "assignment_item": [
+        "TA"
+      ],
+      "start_date": {
+        "raw": "2023-11-06",
+        "value": "2023-11-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-10-23",
+        "value": "2024-10-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V230:48",
+      "team": {
+        "raw": "DataAnalytics팀",
+        "clean": "DataAnalytics팀",
+        "key": "dataanalytics팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2023-10-14",
+        "value": "2023-10-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-11-05",
+        "value": "2023-11-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V230:49",
+      "team": {
+        "raw": "공공서비스3 팀",
+        "clean": "공공서비스3 팀",
+        "key": "공공서비스3팀"
+      },
+      "assignment_item": [
+        "QA 담당"
+      ],
+      "start_date": {
+        "raw": "2023-02-18",
+        "value": "2023-02-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-10-13",
+        "value": "2023-10-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V230:37",
+      "file_id": "V230",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "clean": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "key": "유라코퍼레이션2022년실적정산데이터전환구축wf1팀",
+        "name": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "year": 2022,
+        "name_without_year": "유라코퍼레이션 실적 정산 데이터 전환 구축-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유라코퍼레이션실적정산데이터전환구축wf1팀",
+        "key_without_suffix": "유라코퍼레이션2022년실적정산데이터전환구축",
+        "program_name_key": "유라코퍼레이션실적정산데이터wf1팀"
+      },
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "YuraCorp",
+          "clean": "YuraCorp",
+          "key": "yuracorp",
+          "name": "YuraCorp",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "APACHE JMETER",
+          "clean": "APACHE JMETER",
+          "key": "apachejmeter",
+          "name": "APACHE JMETER"
+        }
+      ],
+      "achievement": "프로젝트 예산 20% 절감<br>데이터 전환 속도 40% 향상",
+      "start_date": {
+        "raw": "20230423",
+        "value": "2023-04-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230710",
+        "value": "2023-07-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V230:38",
+      "file_id": "V230",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "LH/대국민 온라인 업무 포털 구축",
+        "clean": "LH/대국민 온라인 업무 포털 구축",
+        "key": "lh대국민온라인업무포털구축",
+        "name": "LH/대국민 온라인 업무 포털 구축",
+        "year": null,
+        "name_without_year": "LH/대국민 온라인 업무 포털 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "lh대국민온라인업무포털구축",
+        "key_without_suffix": "lh대국민온라인업무포털구축",
+        "program_name_key": "lh대국민온라인업무포털"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "한국 토지주택공사",
+          "clean": "한국 토지주택공사",
+          "key": "한국토지주택공사",
+          "name": "한국 토지주택공사",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "QA/테스트 엔지니어",
+          "clean": "QA/테스트 엔지니어",
+          "key": "qa테스트엔지니어",
+          "role_core": "QA/테스트 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "배치 처리 시간 30% 단축<br>오픈 후 장애 0건",
+      "start_date": {
+        "raw": "20230322",
+        "value": "2023-03-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230630",
+        "value": "2023-06-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V230:39",
+      "file_id": "V230",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clean": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "key": "22년한국장애인고용공단사업주지원서비스고도화",
+        "name": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "year": 2022,
+        "name_without_year": "한국장애인고용공단 사업주 지원 서비스 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장애인고용공단사업주지원서비스고도화",
+        "key_without_suffix": "22년한국장애인고용공단사업주지원서비스고도화",
+        "program_name_key": "한국장애인고용공단사업주지원서비스"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "한국장애인고용공단",
+          "clean": "한국장애인고용공단",
+          "key": "한국장애인고용공단",
+          "name": "한국장애인고용공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "AI 엔지니어",
+          "clean": "AI 엔지니어",
+          "key": "ai엔지니어",
+          "role_core": "엔지니어",
+          "detail": "AI",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "AI 기반 서비스 개선으로 사용자 만족도 15% 향상",
+      "start_date": {
+        "raw": "20230218",
+        "value": "2023-02-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230218",
+        "value": "2023-02-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V230:40",
+      "file_id": "V230",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "clean": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "key": "참좋은여행2023년여행상담지식검색운영sfdc",
+        "name": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "year": 2023,
+        "name_without_year": "참좋은여행 여행 상담 지식 검색 운영_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "참좋은여행여행상담지식검색운영sfdc",
+        "key_without_suffix": "참좋은여행2023년여행상담지식검색운영",
+        "program_name_key": "참좋은여행여행상담지식검색sfdc"
+      },
+      "domains": [],
+      "clients": [
+        {
+          "raw": "참좋은트래블",
+          "clean": "참좋은트래블",
+          "key": "참좋은트래블",
+          "name": "참좋은트래블",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "QA/테스트 엔지니어",
+          "clean": "QA/테스트 엔지니어",
+          "key": "qa테스트엔지니어",
+          "role_core": "QA/테스트 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "css",
+          "clean": "css",
+          "key": "css",
+          "name": "css"
+        },
+        {
+          "raw": "PIP",
+          "clean": "PIP",
+          "key": "pip",
+          "name": "PIP"
+        },
+        {
+          "raw": "Ansible",
+          "clean": "Ansible",
+          "key": "ansible",
+          "name": "Ansible"
+        }
+      ],
+      "achievement": "운영 장애 0건 유지<br>검색 정확도 95% 달성",
+      "start_date": {
+        "raw": "20230218",
+        "value": "2023-02-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20231231",
+        "value": "2023-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V230:41",
+      "file_id": "V230",
+      "line": 41,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "GGProv",
+          "clean": "GGProv",
+          "key": "ggprov",
+          "name": "GGProv",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "TA 역할",
+          "clean": "TA 역할",
+          "key": "ta역할",
+          "role_core": "TA",
+          "detail": "역할",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "JUPYTERLAB",
+          "clean": "JUPYTERLAB",
+          "key": "jupyterlab",
+          "name": "JUPYTERLAB"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        }
+      ],
+      "achievement": "데이터 연계 안정성 25% 향상",
+      "start_date": {
+        "raw": "20230218",
+        "value": "2023-02-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20231231",
+        "value": "2023-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V230:19",
+      "sentence": "결과 중심의 문제 해결 능력"
+    },
+    {
+      "row_id": "V230:20",
+      "sentence": "효과적인 커뮤니케이션 스킬"
+    },
+    {
+      "row_id": "V230:21",
+      "sentence": "분석적 사고 및 데이터 기반 의사결정"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V230:26",
+      "category": null,
+      "skill": {
+        "raw": "dr 설계, 모의훈련 계획",
+        "clean": "dr 설계, 모의훈련 계획",
+        "key": "dr설계모의훈련계획"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V230:27",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V230:28",
+      "category": null,
+      "skill": {
+        "raw": "sciklet-learn",
+        "clean": "sciklet-learn",
+        "key": "scikletlearn"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V230:29",
+      "category": null,
+      "skill": {
+        "raw": "langchain",
+        "clean": "langchain",
+        "key": "langchain"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V230:30",
+      "category": null,
+      "skill": {
+        "raw": "MLOps",
+        "clean": "MLOps",
+        "key": "mlops"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V230:31",
+      "category": null,
+      "skill": {
+        "raw": "개발방법론 선정, 테일러링 및 가이드",
+        "clean": "개발방법론 선정, 테일러링 및 가이드",
+        "key": "개발방법론선정테일러링및가이드"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V230:32",
+      "category": null,
+      "skill": {
+        "raw": "제안서/Value Propositon 작성 및 제출",
+        "clean": "제안서/Value Propositon 작성 및 제출",
+        "key": "제안서valuepropositon작성및제출"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [
+    {
+      "row_id": "V230:59",
+      "title": "AI 기술 자문",
+      "scope": "대외",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2023-03-29",
+        "value": "2023-03-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-05-28",
+        "value": "2023-05-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "고객사에 맞춤형 AI 기술에 대한 조언과 솔루션 제공",
+      "errors": []
+    },
+    {
+      "row_id": "V230:60",
+      "title": "소프트웨어 품질 강의",
+      "scope": "대외",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2023-06-25",
+        "value": "2023-06-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-06-25",
+        "value": "2023-06-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "다양한 IT 기업에서 소프트웨어 품질 관련 강의 진행",
+      "errors": []
+    },
+    {
+      "row_id": "V230:61",
+      "title": "데이터 분석 기술 자문",
+      "scope": "대외",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2026-02-12",
+        "value": "2026-02-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-03-14",
+        "value": "2026-03-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "산업별 데이터 분석 기법에 대한 자문 제공",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V230:66",
+      "title": "우수 프로젝트 팀 포상",
+      "award_date": {
+        "raw": "2025-12-26",
+        "value": "2025-12-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사부서",
+      "reason": "프로젝트 성공적 수행에 기여한 공로로",
+      "errors": []
+    },
+    {
+      "row_id": "V230:67",
+      "title": "업적 표창",
+      "award_date": {
+        "raw": "2026-08-10",
+        "value": "2026-08-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "조직의 혁신과 성장에 기여한 공로로",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V230:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V230:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+      "clean": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+      "key": "유라코퍼레이션2022년실적정산데이터전환구축wf1팀",
+      "attrs": {
+        "name": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "year": 2022,
+        "name_without_year": "유라코퍼레이션 실적 정산 데이터 전환 구축-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유라코퍼레이션실적정산데이터전환구축wf1팀",
+        "key_without_suffix": "유라코퍼레이션2022년실적정산데이터전환구축",
+        "program_name_key": "유라코퍼레이션실적정산데이터wf1팀"
+      },
+      "context": {
+        "project": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-04-23",
+        "end": "2023-07-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V230:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "YuraCorp",
+      "clean": "YuraCorp",
+      "key": "yuracorp",
+      "attrs": {
+        "name": "YuraCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-04-23",
+        "end": "2023-07-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:37:role:0",
+      "type": "ROLE",
+      "row_id": "V230:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-04-23",
+        "end": "2023-07-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V230:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-04-23",
+        "end": "2023-07-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V230:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "APACHE JMETER",
+      "clean": "APACHE JMETER",
+      "key": "apachejmeter",
+      "attrs": {
+        "name": "APACHE JMETER"
+      },
+      "context": {
+        "project": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-04-23",
+        "end": "2023-07-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V230:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "유라코퍼레이션 2022년 실적 정산 데이터 전환 구축-WF1팀",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2023-04-23",
+        "end": "2023-07-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V230:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "LH/대국민 온라인 업무 포털 구축",
+      "clean": "LH/대국민 온라인 업무 포털 구축",
+      "key": "lh대국민온라인업무포털구축",
+      "attrs": {
+        "name": "LH/대국민 온라인 업무 포털 구축",
+        "year": null,
+        "name_without_year": "LH/대국민 온라인 업무 포털 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "lh대국민온라인업무포털구축",
+        "key_without_suffix": "lh대국민온라인업무포털구축",
+        "program_name_key": "lh대국민온라인업무포털"
+      },
+      "context": {
+        "project": "LH/대국민 온라인 업무 포털 구축",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2023-03-22",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V230:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국 토지주택공사",
+      "clean": "한국 토지주택공사",
+      "key": "한국토지주택공사",
+      "attrs": {
+        "name": "한국 토지주택공사",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "LH/대국민 온라인 업무 포털 구축",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2023-03-22",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:38:role:0",
+      "type": "ROLE",
+      "row_id": "V230:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "QA/테스트 엔지니어",
+      "clean": "QA/테스트 엔지니어",
+      "key": "qa테스트엔지니어",
+      "attrs": {
+        "role_core": "QA/테스트 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "LH/대국민 온라인 업무 포털 구축",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2023-03-22",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V230:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "LH/대국민 온라인 업무 포털 구축",
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2023-03-22",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V230:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+      "clean": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+      "key": "22년한국장애인고용공단사업주지원서비스고도화",
+      "attrs": {
+        "name": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "year": 2022,
+        "name_without_year": "한국장애인고용공단 사업주 지원 서비스 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장애인고용공단사업주지원서비스고도화",
+        "key_without_suffix": "22년한국장애인고용공단사업주지원서비스고도화",
+        "program_name_key": "한국장애인고용공단사업주지원서비스"
+      },
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2023-02-18",
+        "end": "2023-02-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V230:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국장애인고용공단",
+      "clean": "한국장애인고용공단",
+      "key": "한국장애인고용공단",
+      "attrs": {
+        "name": "한국장애인고용공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2023-02-18",
+        "end": "2023-02-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:39:role:0",
+      "type": "ROLE",
+      "row_id": "V230:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "AI 엔지니어",
+      "clean": "AI 엔지니어",
+      "key": "ai엔지니어",
+      "attrs": {
+        "role_core": "엔지니어",
+        "detail": "AI",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2023-02-18",
+        "end": "2023-02-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V230:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2023-02-18",
+        "end": "2023-02-18",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V230:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+      "clean": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+      "key": "참좋은여행2023년여행상담지식검색운영sfdc",
+      "attrs": {
+        "name": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "year": 2023,
+        "name_without_year": "참좋은여행 여행 상담 지식 검색 운영_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "참좋은여행여행상담지식검색운영sfdc",
+        "key_without_suffix": "참좋은여행2023년여행상담지식검색운영",
+        "program_name_key": "참좋은여행여행상담지식검색sfdc"
+      },
+      "context": {
+        "project": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "clients": [
+          "참좋은트래블"
+        ],
+        "domains": [],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V230:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "참좋은트래블",
+      "clean": "참좋은트래블",
+      "key": "참좋은트래블",
+      "attrs": {
+        "name": "참좋은트래블",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "clients": [
+          "참좋은트래블"
+        ],
+        "domains": [],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:40:role:0",
+      "type": "ROLE",
+      "row_id": "V230:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "QA/테스트 엔지니어",
+      "clean": "QA/테스트 엔지니어",
+      "key": "qa테스트엔지니어",
+      "attrs": {
+        "role_core": "QA/테스트 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "clients": [
+          "참좋은트래블"
+        ],
+        "domains": [],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V230:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {
+        "name": "css"
+      },
+      "context": {
+        "project": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "clients": [
+          "참좋은트래블"
+        ],
+        "domains": [],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V230:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "PIP",
+      "clean": "PIP",
+      "key": "pip",
+      "attrs": {
+        "name": "PIP"
+      },
+      "context": {
+        "project": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "clients": [
+          "참좋은트래블"
+        ],
+        "domains": [],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:40:skills:2",
+      "type": "SKILL",
+      "row_id": "V230:40",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Ansible",
+      "clean": "Ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "Ansible"
+      },
+      "context": {
+        "project": "참좋은여행 2023년 여행 상담 지식 검색 운영_SFDC",
+        "clients": [
+          "참좋은트래블"
+        ],
+        "domains": [],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V230:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "GGProv",
+      "clean": "GGProv",
+      "key": "ggprov",
+      "attrs": {
+        "name": "GGProv",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:41:role:0",
+      "type": "ROLE",
+      "row_id": "V230:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "TA 역할",
+      "clean": "TA 역할",
+      "key": "ta역할",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "역할",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:41:skills:0",
+      "type": "SKILL",
+      "row_id": "V230:41",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "JUPYTERLAB",
+      "clean": "JUPYTERLAB",
+      "key": "jupyterlab",
+      "attrs": {
+        "name": "JUPYTERLAB"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:41:skills:1",
+      "type": "SKILL",
+      "row_id": "V230:41",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V230:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-02-18",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V230:46:team:0",
+      "type": "TEAM",
+      "row_id": "V230:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "통신서비스1팀",
+      "clean": "통신서비스1팀",
+      "key": "통신서비스1팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-10-24",
+        "end": "2028-05-13",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V230:47:team:0",
+      "type": "TEAM",
+      "row_id": "V230:47",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Cloud Engineering3팀",
+      "clean": "Cloud Engineering3팀",
+      "key": "cloudengineering3팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-11-06",
+        "end": "2024-10-23",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V230:48:team:0",
+      "type": "TEAM",
+      "row_id": "V230:48",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "DataAnalytics팀",
+      "clean": "DataAnalytics팀",
+      "key": "dataanalytics팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-10-14",
+        "end": "2023-11-05",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V230:49:team:0",
+      "type": "TEAM",
+      "row_id": "V230:49",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공서비스3 팀",
+      "clean": "공공서비스3 팀",
+      "key": "공공서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-02-18",
+        "end": "2023-10-13",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V230:13:job:0",
+      "type": "JOB",
+      "row_id": "V230:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Quality Management",
+      "clean": "Quality Management",
+      "key": "qualitymanagement",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "PRO",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V230:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V230:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "PRO",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V230:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V230:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Software Qality Assurance",
+      "clean": "Software Qality Assurance",
+      "key": "softwareqalityassurance",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "PRO",
+        "skillset": "Software Qality Assurance"
+      }
+    },
+    {
+      "mention_id": "V230:14:job:0",
+      "type": "JOB",
+      "row_id": "V230:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "AI",
+      "clean": "AI",
+      "key": "ai",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "GenerativeAI Development"
+      }
+    },
+    {
+      "mention_id": "V230:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V230:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "GenerativeAI Development"
+      }
+    },
+    {
+      "mention_id": "V230:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V230:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "GenerativeAI Development",
+      "clean": "GenerativeAI Development",
+      "key": "generativeaidevelopment",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "GenerativeAI Development"
+      }
+    },
+    {
+      "mention_id": "V230:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V230:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "dr 설계, 모의훈련 계획",
+      "clean": "dr 설계, 모의훈련 계획",
+      "key": "dr설계모의훈련계획",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V230:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V230:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V230:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V230:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sciklet-learn",
+      "clean": "sciklet-learn",
+      "key": "scikletlearn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V230:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V230:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "langchain",
+      "clean": "langchain",
+      "key": "langchain",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V230:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V230:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "MLOps",
+      "clean": "MLOps",
+      "key": "mlops",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V230:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V230:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "개발방법론 선정, 테일러링 및 가이드",
+      "clean": "개발방법론 선정, 테일러링 및 가이드",
+      "key": "개발방법론선정테일러링및가이드",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V230:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V230:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "제안서/Value Propositon 작성 및 제출",
+      "clean": "제안서/Value Propositon 작성 및 제출",
+      "key": "제안서valuepropositon작성및제출",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

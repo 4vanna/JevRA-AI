@@ -1,0 +1,2263 @@
+{
+  "file_id": "V172",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V172:8",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.4년",
+        "근속연수": "2.3년"
+      }
+    },
+    {
+      "id": "V172:13",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infrastructure Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "System / Network Engineering",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "2년 5개월",
+        "스킬셋 부여일": "2025-11-21",
+        "설명": "• Cloud 보안 정책 수립<br>• 네트워크 트래픽 모니터링 및 최적화<br>• 효율적인 Cloud/Infra 시스템 구축 경험 보유<br>• 문제 해결 능력이 뛰어난 반면 운영 경험은 상대적으로 부족"
+      }
+    },
+    {
+      "id": "V172:14",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infrastructure Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "Data Center Eng.",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 5개월",
+        "스킬셋 부여일": "2026-07-20",
+        "설명": "• 데이터 센터 운영 및 관리<br>• 서버 및 스토리지 가용성 확보<br>• 기초적인 운영 경험이 있으며 체계적인 관리 적용이 가능함"
+      }
+    },
+    {
+      "id": "V172:26",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "HPUX",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V172:27",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V172:28",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "WINDOWS",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V172:29",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sdn (software-defined networking)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V172:30",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "dns",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V172:35",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘25년 SK 에너지 사용량 분석 전환 구축",
+        "고객사": "SK IT팀",
+        "도메인": "제조_대내_Process",
+        "수행역할": "데이터 라벨러",
+        "시작일": "20250708",
+        "종료일": "20250731",
+        "보유기술": "Transport layer security, Pyhon<br>PIP",
+        "고객커버범위": "-",
+        "주요성과": "SK 에너지 사용량 분석 시스템 구축 완료<br>데이터 정확도 개선 25% 상승"
+      }
+    },
+    {
+      "id": "V172:36",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "고객사": "코스맥스",
+        "도메인": "제조 대외",
+        "수행역할": "운영 담당",
+        "시작일": "20250316",
+        "종료일": "20251031",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "데이터 이전 속도 40% 향상<br>시스템 안정성 99.9% 달성"
+      }
+    },
+    {
+      "id": "V172:37",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "고객사": "YuraCorp",
+        "도메인": "제조대외",
+        "수행역할": "인프라 엔지니어",
+        "시작일": "20240624",
+        "종료일": "20241026",
+        "보유기술": "ANSI SQL / DBeaver/Transport layer security<br>ZABBIX, py.test",
+        "고객커버범위": "-",
+        "주요성과": "마이그레이션 성공률 100% 기록<br>장애 발생률 0건 유지"
+      }
+    },
+    {
+      "id": "V172:42",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 42,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조서비스3팀",
+        "발령 기간": "1년 5개월",
+        "시작일": "2026-06-17",
+        "종료일": "2027-11-05",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 제조 서비스 프로젝트 관리 — 프로젝트 관리자"
+      }
+    },
+    {
+      "id": "V172:43",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 43,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Hi-Tech서비스3팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2025-06-14",
+        "종료일": "2026-06-16",
+        "수행업무 및 조직 맥락": ""
+      }
+    },
+    {
+      "id": "V172:44",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공서비스 2팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2024-06-24",
+        "종료일": "2025-06-13",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 유라코퍼레이션 생산 이력 데이터 마이그레이션 1차 — 인프라 엔지니어"
+      }
+    },
+    {
+      "id": "V172:49",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 49,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Ccie",
+        "발급기관": "Cisco",
+        "구분": "Vendor인증",
+        "취득일": "2025-05-10"
+      }
+    },
+    {
+      "id": "V172:50",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "MCDAB",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2025-07-04"
+      }
+    },
+    {
+      "id": "V172:51",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "RHCSA",
+        "발급기관": "Red Hat",
+        "구분": "Vendor인증",
+        "취득일": "2022-05-14"
+      }
+    },
+    {
+      "id": "V172:52",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Databricks Certified Data Engineer Associate",
+        "발급기관": "Databricks",
+        "구분": "Vendor인증",
+        "취득일": "2021-10-27"
+      }
+    },
+    {
+      "id": "V172:53",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "감리사",
+        "발급기관": "한국지능정보사회진흥원",
+        "구분": "국가인증",
+        "취득일": "2026-03-25"
+      }
+    },
+    {
+      "id": "V172:54",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "certified kubernetes administrator (cka)",
+        "발급기관": "The Linux Foundation",
+        "구분": "Vendor인증",
+        "취득일": "2026-02-08"
+      }
+    },
+    {
+      "id": "V172:55",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 55,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2026-03-05"
+      }
+    },
+    {
+      "id": "V172:56",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 56,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CRISC",
+        "발급기관": "ISACA",
+        "구분": "국제인증",
+        "취득일": "2024-08-29"
+      }
+    },
+    {
+      "id": "V172:57",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 57,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "사내 PM 자격",
+        "발급기관": "사내",
+        "구분": "기타",
+        "취득일": "2023-09-16"
+      }
+    },
+    {
+      "id": "V172:58",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 58,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "SQLP",
+        "발급기관": "한국데이터산업진흥원",
+        "구분": "국가인증",
+        "취득일": "2021-12-13"
+      }
+    },
+    {
+      "id": "V172:59",
+      "member_id": null,
+      "file_id": "V172",
+      "line": 59,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "jncia-junos",
+        "발급기관": "Juniper Networks",
+        "구분": "Vendor인증",
+        "취득일": "2023-08-15"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V172:8",
+    "total_years": 2.4,
+    "tenure_years": 2.3
+  },
+  "profile_job": [
+    {
+      "row_id": "V172:13",
+      "job": {
+        "raw": "Cloud/Infrastructure Engineering",
+        "clean": "Cloud/Infrastructure Engineering",
+        "key": "cloudinfrastructureengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "System / Network Engineering",
+        "clean": "System / Network Engineering",
+        "key": "systemnetworkengineering"
+      },
+      "level": 2,
+      "career": "2년 5개월",
+      "career_months": 29,
+      "granted_date": {
+        "raw": "2025-11-21",
+        "value": "2025-11-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V172:14",
+      "job": {
+        "raw": "Cloud/Infrastructure Engineering",
+        "clean": "Cloud/Infrastructure Engineering",
+        "key": "cloudinfrastructureengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Data Center Eng.",
+        "clean": "Data Center Eng.",
+        "key": "datacentereng"
+      },
+      "level": 1,
+      "career": "0년 5개월",
+      "career_months": 5,
+      "granted_date": {
+        "raw": "2026-07-20",
+        "value": "2026-07-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V172:42",
+      "team": {
+        "raw": "제조서비스3팀",
+        "clean": "제조서비스3팀",
+        "key": "제조서비스3팀"
+      },
+      "assignment_item": [
+        "프로젝트 관리자"
+      ],
+      "start_date": {
+        "raw": "2026-06-17",
+        "value": "2026-06-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-11-05",
+        "value": "2027-11-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V172:43",
+      "team": {
+        "raw": "Hi-Tech서비스3팀",
+        "clean": "Hi-Tech서비스3팀",
+        "key": "hitech서비스3팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-06-14",
+        "value": "2025-06-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-16",
+        "value": "2026-06-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V172:44",
+      "team": {
+        "raw": "공공서비스 2팀",
+        "clean": "공공서비스 2팀",
+        "key": "공공서비스2팀"
+      },
+      "assignment_item": [
+        "인프라 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2024-06-24",
+        "value": "2024-06-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-06-13",
+        "value": "2025-06-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V172:35",
+      "file_id": "V172",
+      "line": 35,
+      "period_group": null,
+      "project": {
+        "raw": "‘25년 SK 에너지 사용량 분석 전환 구축",
+        "clean": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "key": "25년sk에너지사용량분석전환구축",
+        "name": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "year": 2025,
+        "name_without_year": "SK 에너지 사용량 분석 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk에너지사용량분석전환구축",
+        "key_without_suffix": "25년sk에너지사용량분석전환구축",
+        "program_name_key": "sk에너지사용량분석"
+      },
+      "domains": [
+        "제조_대내_Process"
+      ],
+      "clients": [
+        {
+          "raw": "SK IT팀",
+          "clean": "SK IT팀",
+          "key": "skit팀",
+          "name": "SK IT팀",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데이터 라벨러",
+          "clean": "데이터 라벨러",
+          "key": "데이터라벨러",
+          "role_core": null,
+          "detail": "데이터 라벨러",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        },
+        {
+          "raw": "Pyhon",
+          "clean": "Pyhon",
+          "key": "pyhon",
+          "name": "Pyhon"
+        },
+        {
+          "raw": "PIP",
+          "clean": "PIP",
+          "key": "pip",
+          "name": "PIP"
+        }
+      ],
+      "achievement": "SK 에너지 사용량 분석 시스템 구축 완료<br>데이터 정확도 개선 25% 상승",
+      "start_date": {
+        "raw": "20250708",
+        "value": "2025-07-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250731",
+        "value": "2025-07-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": true,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V172:36",
+      "file_id": "V172",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "‘25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "clean": "'25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "key": "25년코스맥스생산이력데이터마이그레이션2차",
+        "name": "'25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "year": 2025,
+        "name_without_year": "[코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "코스맥스생산이력데이터마이그레이션2차",
+        "key_without_suffix": "25년코스맥스생산이력데이터마이그레이션2차",
+        "program_name_key": "코스맥스생산이력데이터"
+      },
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "코스맥스",
+          "clean": "코스맥스",
+          "key": "코스맥스",
+          "name": "코스맥스",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "운영 담당",
+          "clean": "운영 담당",
+          "key": "운영담당",
+          "role_core": "운영자",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "데이터 이전 속도 40% 향상<br>시스템 안정성 99.9% 달성",
+      "start_date": {
+        "raw": "20250316",
+        "value": "2025-03-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251031",
+        "value": "2025-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V172:37",
+      "file_id": "V172",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clean": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "key": "생산이력데이터마이그레이션1차유라코퍼레이션",
+        "name": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "year": null,
+        "name_without_year": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "생산이력데이터마이그레이션1차유라코퍼레이션",
+        "key_without_suffix": "생산이력데이터마이그레이션1차유라코퍼레이션",
+        "program_name_key": "생산이력데이터유라코퍼레이션"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [
+        {
+          "raw": "YuraCorp",
+          "clean": "YuraCorp",
+          "key": "yuracorp",
+          "name": "YuraCorp",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 엔지니어",
+          "clean": "인프라 엔지니어",
+          "key": "인프라엔지니어",
+          "role_core": "인프라 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        },
+        {
+          "raw": "DBeaver",
+          "clean": "DBeaver",
+          "key": "dbeaver",
+          "name": "DBeaver"
+        },
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        },
+        {
+          "raw": "ZABBIX",
+          "clean": "ZABBIX",
+          "key": "zabbix",
+          "name": "ZABBIX"
+        },
+        {
+          "raw": "py.test",
+          "clean": "py.test",
+          "key": "py.test",
+          "name": "py.test"
+        }
+      ],
+      "achievement": "마이그레이션 성공률 100% 기록<br>장애 발생률 0건 유지",
+      "start_date": {
+        "raw": "20240624",
+        "value": "2024-06-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241026",
+        "value": "2024-10-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V172:19",
+      "sentence": "시스템 및 네트워크 운영 역량 보유"
+    },
+    {
+      "row_id": "V172:20",
+      "sentence": "데이터 센터 아키텍처 설계 경험"
+    },
+    {
+      "row_id": "V172:21",
+      "sentence": "효율적 인프라 구축 및 관리 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V172:26",
+      "category": null,
+      "skill": {
+        "raw": "HPUX",
+        "clean": "HPUX",
+        "key": "hpux"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V172:27",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V172:28",
+      "category": null,
+      "skill": {
+        "raw": "WINDOWS",
+        "clean": "WINDOWS",
+        "key": "windows"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V172:29",
+      "category": null,
+      "skill": {
+        "raw": "sdn (software-defined networking)",
+        "clean": "sdn (software-defined networking)",
+        "key": "sdnsoftwaredefinednetworking"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V172:30",
+      "category": null,
+      "skill": {
+        "raw": "dns",
+        "clean": "dns",
+        "key": "dns"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V172:49",
+      "name": {
+        "raw": "Ccie",
+        "clean": "Ccie",
+        "key": "ccie"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Cisco",
+        "clean": "Cisco",
+        "key": "cisco",
+        "name": "Cisco",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-05-10",
+        "value": "2025-05-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:50",
+      "name": {
+        "raw": "MCDAB",
+        "clean": "MCDAB",
+        "key": "mcdab"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-07-04",
+        "value": "2025-07-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:51",
+      "name": {
+        "raw": "RHCSA",
+        "clean": "RHCSA",
+        "key": "rhcsa"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Red Hat",
+        "clean": "Red Hat",
+        "key": "redhat",
+        "name": "Red Hat",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-05-14",
+        "value": "2022-05-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:52",
+      "name": {
+        "raw": "Databricks Certified Data Engineer Associate",
+        "clean": "Databricks Certified Data Engineer Associate",
+        "key": "databrickscertifieddataengineerassociate"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Databricks",
+        "clean": "Databricks",
+        "key": "databricks",
+        "name": "Databricks",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-10-27",
+        "value": "2021-10-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:53",
+      "name": {
+        "raw": "감리사",
+        "clean": "감리사",
+        "key": "감리사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국지능정보사회진흥원",
+        "clean": "한국지능정보사회진흥원",
+        "key": "한국지능정보사회진흥원",
+        "name": "한국지능정보사회진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-03-25",
+        "value": "2026-03-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:54",
+      "name": {
+        "raw": "certified kubernetes administrator (cka)",
+        "clean": "certified kubernetes administrator (cka)",
+        "key": "certifiedkubernetesadministratorcka"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "The Linux Foundation",
+        "clean": "The Linux Foundation",
+        "key": "thelinuxfoundation",
+        "name": "The Linux Foundation",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-02-08",
+        "value": "2026-02-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:55",
+      "name": {
+        "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "key": "azuresolutionsarchitectexpert"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-03-05",
+        "value": "2026-03-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:56",
+      "name": {
+        "raw": "CRISC",
+        "clean": "CRISC",
+        "key": "crisc"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "ISACA",
+        "clean": "ISACA",
+        "key": "isaca",
+        "name": "ISACA",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-08-29",
+        "value": "2024-08-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:57",
+      "name": {
+        "raw": "사내 PM 자격",
+        "clean": "사내 PM 자격",
+        "key": "사내pm자격"
+      },
+      "cert_type": "기타",
+      "issuer": {
+        "raw": "사내",
+        "clean": "사내",
+        "key": "사내",
+        "name": "사내",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-09-16",
+        "value": "2023-09-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:58",
+      "name": {
+        "raw": "SQLP",
+        "clean": "SQLP",
+        "key": "sqlp"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국데이터산업진흥원",
+        "clean": "한국데이터산업진흥원",
+        "key": "한국데이터산업진흥원",
+        "name": "한국데이터산업진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-12-13",
+        "value": "2021-12-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V172:59",
+      "name": {
+        "raw": "jncia-junos",
+        "clean": "jncia-junos",
+        "key": "jnciajunos"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Juniper Networks",
+        "clean": "Juniper Networks",
+        "key": "junipernetworks",
+        "name": "Juniper Networks",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-08-15",
+        "value": "2023-08-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V172:64",
+      "title": "사내 기술 자문 활용",
+      "scope": "사내",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2024-11-12",
+        "value": "2024-11-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-11-12",
+        "value": "2024-11-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "동료들과의 기술 논의를 통해 최적의 솔루션을 제공",
+      "errors": []
+    },
+    {
+      "row_id": "V172:65",
+      "title": "사내 과정 강의",
+      "scope": "사내",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-08-24",
+        "value": "2026-08-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-08-25",
+        "value": "2026-08-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "후배 엔지니어들을 대상으로 시스템 구축 관련 강의 진행",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V172:70",
+      "title": "우수 프로젝트 팀",
+      "award_date": {
+        "raw": "2026-07-20",
+        "value": "2026-07-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "공공서비스 부서",
+      "reason": "프로젝트 기한 내 완수 및 우수한 결과물로 인정",
+      "errors": []
+    },
+    {
+      "row_id": "V172:71",
+      "title": "최고 성과자",
+      "award_date": {
+        "raw": "2026-01-08",
+        "value": "2026-01-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "제조서비스 팀",
+      "reason": "프로젝트 대비 높은 성과로 팀 기여 인정",
+      "errors": []
+    },
+    {
+      "row_id": "V172:72",
+      "title": "특별 공로상",
+      "award_date": {
+        "raw": "2025-02-15",
+        "value": "2025-02-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "대표이사",
+      "reason": "혁신적 솔루션 제공으로 회사 발전에 기여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V172:35:project:0",
+      "type": "PROJECT",
+      "row_id": "V172:35",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘25년 SK 에너지 사용량 분석 전환 구축",
+      "clean": "'25년 SK 에너지 사용량 분석 전환 구축",
+      "key": "25년sk에너지사용량분석전환구축",
+      "attrs": {
+        "name": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "year": 2025,
+        "name_without_year": "SK 에너지 사용량 분석 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk에너지사용량분석전환구축",
+        "key_without_suffix": "25년sk에너지사용량분석전환구축",
+        "program_name_key": "sk에너지사용량분석"
+      },
+      "context": {
+        "project": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "clients": [
+          "SK IT팀"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:35:client:0",
+      "type": "CLIENT",
+      "row_id": "V172:35",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK IT팀",
+      "clean": "SK IT팀",
+      "key": "skit팀",
+      "attrs": {
+        "name": "SK IT팀",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "clients": [
+          "SK IT팀"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:35:role:0",
+      "type": "ROLE",
+      "row_id": "V172:35",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데이터 라벨러",
+      "clean": "데이터 라벨러",
+      "key": "데이터라벨러",
+      "attrs": {
+        "role_core": null,
+        "detail": "데이터 라벨러",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "clients": [
+          "SK IT팀"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:35:skills:0",
+      "type": "SKILL",
+      "row_id": "V172:35",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "clients": [
+          "SK IT팀"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:35:skills:1",
+      "type": "SKILL",
+      "row_id": "V172:35",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Pyhon",
+      "clean": "Pyhon",
+      "key": "pyhon",
+      "attrs": {
+        "name": "Pyhon"
+      },
+      "context": {
+        "project": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "clients": [
+          "SK IT팀"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:35:skills:2",
+      "type": "SKILL",
+      "row_id": "V172:35",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "PIP",
+      "clean": "PIP",
+      "key": "pip",
+      "attrs": {
+        "name": "PIP"
+      },
+      "context": {
+        "project": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "clients": [
+          "SK IT팀"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:35:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V172:35",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조_대내_Process",
+      "clean": "제조_대내_Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "'25년 SK 에너지 사용량 분석 전환 구축",
+        "clients": [
+          "SK IT팀"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2025-07-08",
+        "end": "2025-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V172:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+      "clean": "'25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+      "key": "25년코스맥스생산이력데이터마이그레이션2차",
+      "attrs": {
+        "name": "'25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "year": 2025,
+        "name_without_year": "[코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "코스맥스생산이력데이터마이그레이션2차",
+        "key_without_suffix": "25년코스맥스생산이력데이터마이그레이션2차",
+        "program_name_key": "코스맥스생산이력데이터"
+      },
+      "context": {
+        "project": "'25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-16",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V172:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "코스맥스",
+      "clean": "코스맥스",
+      "key": "코스맥스",
+      "attrs": {
+        "name": "코스맥스",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-16",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:36:role:0",
+      "type": "ROLE",
+      "row_id": "V172:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영 담당",
+      "clean": "운영 담당",
+      "key": "운영담당",
+      "attrs": {
+        "role_core": "운영자",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-16",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V172:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "'25년 [코스맥스] 생산 이력 데이터 마이그레이션 2차",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-16",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V172:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+      "clean": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+      "key": "생산이력데이터마이그레이션1차유라코퍼레이션",
+      "attrs": {
+        "name": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "year": null,
+        "name_without_year": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "생산이력데이터마이그레이션1차유라코퍼레이션",
+        "key_without_suffix": "생산이력데이터마이그레이션1차유라코퍼레이션",
+        "program_name_key": "생산이력데이터유라코퍼레이션"
+      },
+      "context": {
+        "project": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-26",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V172:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "YuraCorp",
+      "clean": "YuraCorp",
+      "key": "yuracorp",
+      "attrs": {
+        "name": "YuraCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-26",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:37:role:0",
+      "type": "ROLE",
+      "row_id": "V172:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 엔지니어",
+      "clean": "인프라 엔지니어",
+      "key": "인프라엔지니어",
+      "attrs": {
+        "role_core": "인프라 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-26",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V172:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-26",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V172:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "DBeaver",
+      "clean": "DBeaver",
+      "key": "dbeaver",
+      "attrs": {
+        "name": "DBeaver"
+      },
+      "context": {
+        "project": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-26",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V172:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-26",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:37:skills:3",
+      "type": "SKILL",
+      "row_id": "V172:37",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "ZABBIX",
+      "clean": "ZABBIX",
+      "key": "zabbix",
+      "attrs": {
+        "name": "ZABBIX"
+      },
+      "context": {
+        "project": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-26",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:37:skills:4",
+      "type": "SKILL",
+      "row_id": "V172:37",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "py.test",
+      "clean": "py.test",
+      "key": "py.test",
+      "attrs": {
+        "name": "py.test"
+      },
+      "context": {
+        "project": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-26",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V172:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "생산 이력 데이터 마이그레이션 1차(유라코퍼레이션)",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-26",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V172:42:team:0",
+      "type": "TEAM",
+      "row_id": "V172:42",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "제조서비스3팀",
+      "clean": "제조서비스3팀",
+      "key": "제조서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-06-17",
+        "end": "2027-11-05",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V172:43:team:0",
+      "type": "TEAM",
+      "row_id": "V172:43",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Hi-Tech서비스3팀",
+      "clean": "Hi-Tech서비스3팀",
+      "key": "hitech서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-06-14",
+        "end": "2026-06-16",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V172:44:team:0",
+      "type": "TEAM",
+      "row_id": "V172:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공서비스 2팀",
+      "clean": "공공서비스 2팀",
+      "key": "공공서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-06-24",
+        "end": "2025-06-13",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V172:13:job:0",
+      "type": "JOB",
+      "row_id": "V172:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infrastructure Engineering",
+      "clean": "Cloud/Infrastructure Engineering",
+      "key": "cloudinfrastructureengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V172:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V172:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V172:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V172:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "System / Network Engineering",
+      "clean": "System / Network Engineering",
+      "key": "systemnetworkengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V172:14:job:0",
+      "type": "JOB",
+      "row_id": "V172:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infrastructure Engineering",
+      "clean": "Cloud/Infrastructure Engineering",
+      "key": "cloudinfrastructureengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Data Center Eng."
+      }
+    },
+    {
+      "mention_id": "V172:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V172:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Data Center Eng."
+      }
+    },
+    {
+      "mention_id": "V172:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V172:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Data Center Eng.",
+      "clean": "Data Center Eng.",
+      "key": "datacentereng",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Data Center Eng."
+      }
+    },
+    {
+      "mention_id": "V172:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V172:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "HPUX",
+      "clean": "HPUX",
+      "key": "hpux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V172:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V172:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V172:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V172:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "WINDOWS",
+      "clean": "WINDOWS",
+      "key": "windows",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V172:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V172:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sdn (software-defined networking)",
+      "clean": "sdn (software-defined networking)",
+      "key": "sdnsoftwaredefinednetworking",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V172:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V172:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "dns",
+      "clean": "dns",
+      "key": "dns",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V172:49:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:49",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Ccie",
+      "clean": "Ccie",
+      "key": "ccie",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-05-10",
+        "name": "Ccie",
+        "issuer": "Cisco"
+      }
+    },
+    {
+      "mention_id": "V172:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "MCDAB",
+      "clean": "MCDAB",
+      "key": "mcdab",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-07-04",
+        "name": "MCDAB",
+        "issuer": "Microsoft"
+      }
+    },
+    {
+      "mention_id": "V172:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "RHCSA",
+      "clean": "RHCSA",
+      "key": "rhcsa",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-05-14",
+        "name": "RHCSA",
+        "issuer": "Red Hat"
+      }
+    },
+    {
+      "mention_id": "V172:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Databricks Certified Data Engineer Associate",
+      "clean": "Databricks Certified Data Engineer Associate",
+      "key": "databrickscertifieddataengineerassociate",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2021-10-27",
+        "name": "Databricks Certified Data Engineer Associate",
+        "issuer": "Databricks"
+      }
+    },
+    {
+      "mention_id": "V172:53:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:53",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "감리사",
+      "clean": "감리사",
+      "key": "감리사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2026-03-25",
+        "name": "감리사",
+        "issuer": "한국지능정보사회진흥원"
+      }
+    },
+    {
+      "mention_id": "V172:54:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:54",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "certified kubernetes administrator (cka)",
+      "clean": "certified kubernetes administrator (cka)",
+      "key": "certifiedkubernetesadministratorcka",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-02-08",
+        "name": "certified kubernetes administrator (cka)",
+        "issuer": "The Linux Foundation"
+      }
+    },
+    {
+      "mention_id": "V172:55:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:55",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "clean": "AZURE SOLUTIONS ARCHITECT EXPERT",
+      "key": "azuresolutionsarchitectexpert",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-03-05",
+        "name": "AZURE SOLUTIONS ARCHITECT EXPERT",
+        "issuer": "Microsoft"
+      }
+    },
+    {
+      "mention_id": "V172:56:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:56",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "CRISC",
+      "clean": "CRISC",
+      "key": "crisc",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2024-08-29",
+        "name": "CRISC",
+        "issuer": "ISACA"
+      }
+    },
+    {
+      "mention_id": "V172:57:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:57",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "사내 PM 자격",
+      "clean": "사내 PM 자격",
+      "key": "사내pm자격",
+      "attrs": {},
+      "context": {
+        "cert_type": "기타",
+        "acquired": "2023-09-16",
+        "name": "사내 PM 자격",
+        "issuer": "사내"
+      }
+    },
+    {
+      "mention_id": "V172:58:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:58",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "SQLP",
+      "clean": "SQLP",
+      "key": "sqlp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2021-12-13",
+        "name": "SQLP",
+        "issuer": "한국데이터산업진흥원"
+      }
+    },
+    {
+      "mention_id": "V172:59:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V172:59",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "jncia-junos",
+      "clean": "jncia-junos",
+      "key": "jnciajunos",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2023-08-15",
+        "name": "jncia-junos",
+        "issuer": "Juniper Networks"
+      }
+    }
+  ]
+}

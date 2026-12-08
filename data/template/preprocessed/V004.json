@@ -1,0 +1,2066 @@
+{
+  "file_id": "V004",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V004:8",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.8년",
+        "근속연수": "2.6년"
+      }
+    },
+    {
+      "id": "V004:13",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "아키텍트",
+        "직무등급": "Associate",
+        "스킬셋": "InfraArchitect",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "2년 10개월",
+        "스킬셋 부여일": "2026-09-19",
+        "설명": "• Infra Architect는 다양한 인프라 스킬을 갖추고 있어, 복잡한 시스템을 효율적으로 설계할 수 있습니다.<br>• 시스템 안정성과 효율성을 고려한 아키텍처 설계에 기여하였기 때문입니다."
+      }
+    },
+    {
+      "id": "V004:25",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V004:26",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Helm",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V004:27",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Vue.js",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V004:28",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SPRING",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V004:29",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V004:30",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "개발방법론 선정, 테일러링 및 가이드",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V004:35",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "SK텔레콤",
+        "도메인": "통신",
+        "수행역할": "Cloud TA",
+        "시작일": "20260105",
+        "종료일": "현재",
+        "보유기술": "Vault (hashicorp vault)/Transport layer security/헬름 & prometheus<br>Nexus repository",
+        "고객커버범위": "-",
+        "주요성과": "장애 발생률 0% 유지<br>모니터링 시스템 안정성 확보"
+      }
+    },
+    {
+      "id": "V004:36",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "에스케이하이닉스(주)",
+        "도메인": "제조 대내 하이테크",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20240723",
+        "종료일": "20241212",
+        "보유기술": "MOCHA , Vue/springboot",
+        "고객커버범위": "-",
+        "주요성과": "자재 추적 정확도 95% 달성<br>운영 안정성 99% 유지"
+      }
+    },
+    {
+      "id": "V004:37",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "고객사": "근로복지공단 본사",
+        "도메인": "공공",
+        "수행역할": "Cloud TA",
+        "시작일": "20240428",
+        "종료일": "20241209",
+        "보유기술": "Spring Framework 3.x / css/APACHE JMETER",
+        "고객커버범위": "-",
+        "주요성과": "보험 급여 심사 지원 시스템의 품질 향상<br>지속적인 유지보수로 시스템 안정성 증가"
+      }
+    },
+    {
+      "id": "V004:38",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘23년 카카오페이 결제 데이터 분석 고도화",
+        "고객사": "",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "AA; 개발",
+        "시작일": "20240315",
+        "종료일": "20240525",
+        "보유기술": "apachespark / postman",
+        "고객커버범위": "-",
+        "주요성과": "결제 데이터 분석 정확도 20% 향상<br>리포트 생성 시간 50% 단축"
+      }
+    },
+    {
+      "id": "V004:43",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 43,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Tech center2팀",
+        "발령 기간": "0년 11개월",
+        "시작일": "2025-11-27",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK텔레콤 2026년 네트워크 장애 관제 유지관리 — TA"
+      }
+    },
+    {
+      "id": "V004:44",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공서비스제1팀",
+        "발령 기간": "0년 7개월",
+        "시작일": "2025-05-11",
+        "종료일": "2025-11-26",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 공공 서비스 운영 — QA/테스트 엔지니어"
+      }
+    },
+    {
+      "id": "V004:45",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Applciation개발2팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2025-04-10",
+        "종료일": "2025-05-10",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- Application개발 운영 지원 — 사업관리자<br>- 개발 환경 구축 — 단위업무 PL"
+      }
+    },
+    {
+      "id": "V004:46",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업2 팀",
+        "발령 기간": "1년 1개월",
+        "시작일": "2024-03-15",
+        "종료일": "2025-04-09",
+        "수행업무 및 조직 맥락": "[근거 없음 · 발령기간 19일(30일 미만), 동료 후보 2건이 동일 프로젝트 2명·기간 커버리지 기준을 충족하지 못함]"
+      }
+    },
+    {
+      "id": "V004:51",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "DAsP",
+        "발급기관": "한국데이터산업진흥원",
+        "구분": "국가인증",
+        "취득일": "2022-11-05"
+      }
+    },
+    {
+      "id": "V004:52",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CSA (certified systems administrator) HP-UX",
+        "발급기관": "HP",
+        "구분": "Vendor인증",
+        "취득일": "2025-07-05"
+      }
+    },
+    {
+      "id": "V004:53",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS 솔루션스 아키텍트 어소시에이트",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2022-03-08"
+      }
+    },
+    {
+      "id": "V004:54",
+      "member_id": null,
+      "file_id": "V004",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Sun Certified Java Programmer (SCJP)",
+        "발급기관": "Sun Microsystems",
+        "구분": "Vendor인증",
+        "취득일": "2025-12-12"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V004:8",
+    "total_years": 2.8,
+    "tenure_years": 2.6
+  },
+  "profile_job": [
+    {
+      "row_id": "V004:13",
+      "job": {
+        "raw": "아키텍트",
+        "clean": "아키텍트",
+        "key": "아키텍트"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "InfraArchitect",
+        "clean": "InfraArchitect",
+        "key": "infraarchitect"
+      },
+      "level": 2,
+      "career": "2년 10개월",
+      "career_months": 34,
+      "granted_date": {
+        "raw": "2026-09-19",
+        "value": "2026-09-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V004:43",
+      "team": {
+        "raw": "Tech center2팀",
+        "clean": "Tech center2팀",
+        "key": "techcenter2팀"
+      },
+      "assignment_item": [
+        "TA"
+      ],
+      "start_date": {
+        "raw": "2025-11-27",
+        "value": "2025-11-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V004:44",
+      "team": {
+        "raw": "공공서비스제1팀",
+        "clean": "공공서비스제1팀",
+        "key": "공공서비스제1팀"
+      },
+      "assignment_item": [
+        "QA/테스트 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2025-05-11",
+        "value": "2025-05-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-11-26",
+        "value": "2025-11-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V004:45",
+      "team": {
+        "raw": "Applciation개발2팀",
+        "clean": "Applciation개발2팀",
+        "key": "applciation개발2팀"
+      },
+      "assignment_item": [
+        "사업관리자",
+        "단위업무 PL"
+      ],
+      "start_date": {
+        "raw": "2025-04-10",
+        "value": "2025-04-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-05-10",
+        "value": "2025-05-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V004:46",
+      "team": {
+        "raw": "서비스사업2 팀",
+        "clean": "서비스사업2 팀",
+        "key": "서비스사업2팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-03-15",
+        "value": "2024-03-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-04-09",
+        "value": "2025-04-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V004:35",
+      "file_id": "V004",
+      "line": 35,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK텔레콤",
+          "clean": "SK텔레콤",
+          "key": "sk텔레콤",
+          "name": "SK텔레콤",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Cloud TA",
+          "clean": "Cloud TA",
+          "key": "cloudta",
+          "role_core": "TA",
+          "detail": "Cloud",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Vault (hashicorp vault)",
+          "clean": "Vault (hashicorp vault)",
+          "key": "vaulthashicorpvault",
+          "name": "Vault (hashicorp vault)"
+        },
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        },
+        {
+          "raw": "헬름",
+          "clean": "헬름",
+          "key": "헬름",
+          "name": "헬름"
+        },
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        },
+        {
+          "raw": "Nexus repository",
+          "clean": "Nexus repository",
+          "key": "nexusrepository",
+          "name": "Nexus repository"
+        }
+      ],
+      "achievement": "장애 발생률 0% 유지<br>모니터링 시스템 안정성 확보",
+      "start_date": {
+        "raw": "20260105",
+        "value": "2026-01-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V004:36",
+      "file_id": "V004",
+      "line": 36,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "제조 대내 하이테크"
+      ],
+      "clients": [
+        {
+          "raw": "에스케이하이닉스(주)",
+          "clean": "에스케이하이닉스(주)",
+          "key": "에스케이하이닉스",
+          "name": "에스케이하이닉스",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "QA/테스트 엔지니어",
+          "clean": "QA/테스트 엔지니어",
+          "key": "qa테스트엔지니어",
+          "role_core": "QA/테스트 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "MOCHA",
+          "clean": "MOCHA",
+          "key": "mocha",
+          "name": "MOCHA"
+        },
+        {
+          "raw": "Vue",
+          "clean": "Vue",
+          "key": "vue",
+          "name": "Vue"
+        },
+        {
+          "raw": "springboot",
+          "clean": "springboot",
+          "key": "springboot",
+          "name": "springboot"
+        }
+      ],
+      "achievement": "자재 추적 정확도 95% 달성<br>운영 안정성 99% 유지",
+      "start_date": {
+        "raw": "20240723",
+        "value": "2024-07-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241212",
+        "value": "2024-12-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V004:37",
+      "file_id": "V004",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "clean": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "key": "근로복지공단2024년보험급여심사지원운영pjt인터페이스",
+        "name": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "year": 2024,
+        "name_without_year": "근로복지공단 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "근로복지공단보험급여심사지원운영pjt인터페이스",
+        "key_without_suffix": "근로복지공단2024년보험급여심사지원운영pjt",
+        "program_name_key": "근로복지공단보험급여심사지원pjt인터페이스"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "근로복지공단 본사",
+          "clean": "근로복지공단 본사",
+          "key": "근로복지공단본사",
+          "name": "근로복지공단 본사",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Cloud TA",
+          "clean": "Cloud TA",
+          "key": "cloudta",
+          "role_core": "TA",
+          "detail": "Cloud",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Spring Framework 3.x",
+          "clean": "Spring Framework 3.x",
+          "key": "springframework3.x",
+          "name": "Spring Framework 3.x"
+        },
+        {
+          "raw": "css",
+          "clean": "css",
+          "key": "css",
+          "name": "css"
+        },
+        {
+          "raw": "APACHE JMETER",
+          "clean": "APACHE JMETER",
+          "key": "apachejmeter",
+          "name": "APACHE JMETER"
+        }
+      ],
+      "achievement": "보험 급여 심사 지원 시스템의 품질 향상<br>지속적인 유지보수로 시스템 안정성 증가",
+      "start_date": {
+        "raw": "20240428",
+        "value": "2024-04-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241209",
+        "value": "2024-12-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V004:38",
+      "file_id": "V004",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "‘23년 카카오페이 결제 데이터 분석 고도화",
+        "clean": "'23년 카카오페이 결제 데이터 분석 고도화",
+        "key": "23년카카오페이결제데이터분석고도화",
+        "name": "'23년 카카오페이 결제 데이터 분석 고도화",
+        "year": 2023,
+        "name_without_year": "카카오페이 결제 데이터 분석 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오페이결제데이터분석고도화",
+        "key_without_suffix": "23년카카오페이결제데이터분석고도화",
+        "program_name_key": "카카오페이결제데이터분석"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [],
+      "roles": [
+        {
+          "raw": "AA; 개발",
+          "clean": "AA; 개발",
+          "key": "aa개발",
+          "role_core": "AA",
+          "detail": "개발",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "apachespark",
+          "clean": "apachespark",
+          "key": "apachespark",
+          "name": "apachespark"
+        },
+        {
+          "raw": "postman",
+          "clean": "postman",
+          "key": "postman",
+          "name": "postman"
+        }
+      ],
+      "achievement": "결제 데이터 분석 정확도 20% 향상<br>리포트 생성 시간 50% 단축",
+      "start_date": {
+        "raw": "20240315",
+        "value": "2024-03-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240525",
+        "value": "2024-05-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": null,
+      "flags": {
+        "internal_unclear": true,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V004:18",
+      "sentence": "인프라 아키텍처 설계 및 구현 능력"
+    },
+    {
+      "row_id": "V004:19",
+      "sentence": "프로젝트 관리 및 운영 경험"
+    },
+    {
+      "row_id": "V004:20",
+      "sentence": "협업 및 커뮤니케이션 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V004:25",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V004:26",
+      "category": null,
+      "skill": {
+        "raw": "Helm",
+        "clean": "Helm",
+        "key": "helm"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V004:27",
+      "category": null,
+      "skill": {
+        "raw": "Vue.js",
+        "clean": "Vue.js",
+        "key": "vue.js"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V004:28",
+      "category": null,
+      "skill": {
+        "raw": "SPRING",
+        "clean": "SPRING",
+        "key": "spring"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V004:29",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V004:30",
+      "category": null,
+      "skill": {
+        "raw": "개발방법론 선정, 테일러링 및 가이드",
+        "clean": "개발방법론 선정, 테일러링 및 가이드",
+        "key": "개발방법론선정테일러링및가이드"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V004:51",
+      "name": {
+        "raw": "DAsP",
+        "clean": "DAsP",
+        "key": "dasp"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국데이터산업진흥원",
+        "clean": "한국데이터산업진흥원",
+        "key": "한국데이터산업진흥원",
+        "name": "한국데이터산업진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-11-05",
+        "value": "2022-11-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V004:52",
+      "name": {
+        "raw": "CSA (certified systems administrator) HP-UX",
+        "clean": "CSA (certified systems administrator) HP-UX",
+        "key": "csacertifiedsystemsadministratorhpux"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "HP",
+        "clean": "HP",
+        "key": "hp",
+        "name": "HP",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-07-05",
+        "value": "2025-07-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V004:53",
+      "name": {
+        "raw": "AWS 솔루션스 아키텍트 어소시에이트",
+        "clean": "AWS 솔루션스 아키텍트 어소시에이트",
+        "key": "aws솔루션스아키텍트어소시에이트"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-03-08",
+        "value": "2022-03-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V004:54",
+      "name": {
+        "raw": "Sun Certified Java Programmer (SCJP)",
+        "clean": "Sun Certified Java Programmer (SCJP)",
+        "key": "suncertifiedjavaprogrammerscjp"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Sun Microsystems",
+        "clean": "Sun Microsystems",
+        "key": "sunmicrosystems",
+        "name": "Sun Microsystems",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-12-12",
+        "value": "2025-12-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V004:64",
+      "title": "우수 프로젝트 성과",
+      "award_date": {
+        "raw": "2025-08-22",
+        "value": "2025-08-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX 경영진",
+      "reason": "탁월한 네트워크 관리 능력으로 고품질의 서비스 유지에 기여하였음.",
+      "errors": []
+    },
+    {
+      "row_id": "V004:65",
+      "title": "팀 기여상",
+      "award_date": {
+        "raw": "2024-10-04",
+        "value": "2024-10-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Application개발팀",
+      "reason": "팀 목표 달성을 위해 헌신적으로 노력한 공로로 수여됨.",
+      "errors": []
+    },
+    {
+      "row_id": "V004:66",
+      "title": "서비스 품질 인증",
+      "award_date": {
+        "raw": "2026-07-13",
+        "value": "2026-07-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "고객위원회",
+      "reason": "서비스 품질을 크게 향상시킨 점을 인정받아 수여됨.",
+      "errors": []
+    },
+    {
+      "row_id": "V004:67",
+      "title": "탁월한 커뮤니케이션 상",
+      "award_date": {
+        "raw": "2024-07-23",
+        "value": "2024-07-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "공공서비스1팀",
+      "reason": "팀 내외부의 효과적인 소통으로 프로젝트 성공에 기여하였음.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V004:35:client:0",
+      "type": "CLIENT",
+      "row_id": "V004:35",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK텔레콤",
+      "clean": "SK텔레콤",
+      "key": "sk텔레콤",
+      "attrs": {
+        "name": "SK텔레콤",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-01-05",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:35:role:0",
+      "type": "ROLE",
+      "row_id": "V004:35",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Cloud TA",
+      "clean": "Cloud TA",
+      "key": "cloudta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "Cloud",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-01-05",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:35:skills:0",
+      "type": "SKILL",
+      "row_id": "V004:35",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Vault (hashicorp vault)",
+      "clean": "Vault (hashicorp vault)",
+      "key": "vaulthashicorpvault",
+      "attrs": {
+        "name": "Vault (hashicorp vault)"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-01-05",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:35:skills:1",
+      "type": "SKILL",
+      "row_id": "V004:35",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-01-05",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:35:skills:2",
+      "type": "SKILL",
+      "row_id": "V004:35",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "헬름",
+      "clean": "헬름",
+      "key": "헬름",
+      "attrs": {
+        "name": "헬름"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-01-05",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:35:skills:3",
+      "type": "SKILL",
+      "row_id": "V004:35",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-01-05",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:35:skills:4",
+      "type": "SKILL",
+      "row_id": "V004:35",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "Nexus repository",
+      "clean": "Nexus repository",
+      "key": "nexusrepository",
+      "attrs": {
+        "name": "Nexus repository"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-01-05",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:35:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V004:35",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-01-05",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V004:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "에스케이하이닉스(주)",
+      "clean": "에스케이하이닉스(주)",
+      "key": "에스케이하이닉스",
+      "attrs": {
+        "name": "에스케이하이닉스",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "에스케이하이닉스"
+        ],
+        "domains": [
+          "제조 대내 하이테크"
+        ],
+        "start": "2024-07-23",
+        "end": "2024-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:36:role:0",
+      "type": "ROLE",
+      "row_id": "V004:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "QA/테스트 엔지니어",
+      "clean": "QA/테스트 엔지니어",
+      "key": "qa테스트엔지니어",
+      "attrs": {
+        "role_core": "QA/테스트 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "에스케이하이닉스"
+        ],
+        "domains": [
+          "제조 대내 하이테크"
+        ],
+        "start": "2024-07-23",
+        "end": "2024-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V004:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "MOCHA",
+      "clean": "MOCHA",
+      "key": "mocha",
+      "attrs": {
+        "name": "MOCHA"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "에스케이하이닉스"
+        ],
+        "domains": [
+          "제조 대내 하이테크"
+        ],
+        "start": "2024-07-23",
+        "end": "2024-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V004:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Vue",
+      "clean": "Vue",
+      "key": "vue",
+      "attrs": {
+        "name": "Vue"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "에스케이하이닉스"
+        ],
+        "domains": [
+          "제조 대내 하이테크"
+        ],
+        "start": "2024-07-23",
+        "end": "2024-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V004:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "springboot",
+      "clean": "springboot",
+      "key": "springboot",
+      "attrs": {
+        "name": "springboot"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "에스케이하이닉스"
+        ],
+        "domains": [
+          "제조 대내 하이테크"
+        ],
+        "start": "2024-07-23",
+        "end": "2024-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V004:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대내 하이테크",
+      "clean": "제조 대내 하이테크",
+      "key": "제조대내하이테크",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "에스케이하이닉스"
+        ],
+        "domains": [
+          "제조 대내 하이테크"
+        ],
+        "start": "2024-07-23",
+        "end": "2024-12-12",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V004:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+      "clean": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+      "key": "근로복지공단2024년보험급여심사지원운영pjt인터페이스",
+      "attrs": {
+        "name": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "year": 2024,
+        "name_without_year": "근로복지공단 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "근로복지공단보험급여심사지원운영pjt인터페이스",
+        "key_without_suffix": "근로복지공단2024년보험급여심사지원운영pjt",
+        "program_name_key": "근로복지공단보험급여심사지원pjt인터페이스"
+      },
+      "context": {
+        "project": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "clients": [
+          "근로복지공단 본사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-04-28",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V004:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "근로복지공단 본사",
+      "clean": "근로복지공단 본사",
+      "key": "근로복지공단본사",
+      "attrs": {
+        "name": "근로복지공단 본사",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "clients": [
+          "근로복지공단 본사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-04-28",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:37:role:0",
+      "type": "ROLE",
+      "row_id": "V004:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Cloud TA",
+      "clean": "Cloud TA",
+      "key": "cloudta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "Cloud",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "clients": [
+          "근로복지공단 본사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-04-28",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V004:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Spring Framework 3.x",
+      "clean": "Spring Framework 3.x",
+      "key": "springframework3.x",
+      "attrs": {
+        "name": "Spring Framework 3.x"
+      },
+      "context": {
+        "project": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "clients": [
+          "근로복지공단 본사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-04-28",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V004:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {
+        "name": "css"
+      },
+      "context": {
+        "project": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "clients": [
+          "근로복지공단 본사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-04-28",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V004:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "APACHE JMETER",
+      "clean": "APACHE JMETER",
+      "key": "apachejmeter",
+      "attrs": {
+        "name": "APACHE JMETER"
+      },
+      "context": {
+        "project": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "clients": [
+          "근로복지공단 본사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-04-28",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V004:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "근로복지공단 2024년 보험 급여 심사 지원 운영 PJT_인터페이스",
+        "clients": [
+          "근로복지공단 본사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-04-28",
+        "end": "2024-12-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V004:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘23년 카카오페이 결제 데이터 분석 고도화",
+      "clean": "'23년 카카오페이 결제 데이터 분석 고도화",
+      "key": "23년카카오페이결제데이터분석고도화",
+      "attrs": {
+        "name": "'23년 카카오페이 결제 데이터 분석 고도화",
+        "year": 2023,
+        "name_without_year": "카카오페이 결제 데이터 분석 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오페이결제데이터분석고도화",
+        "key_without_suffix": "23년카카오페이결제데이터분석고도화",
+        "program_name_key": "카카오페이결제데이터분석"
+      },
+      "context": {
+        "project": "'23년 카카오페이 결제 데이터 분석 고도화",
+        "clients": [],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-15",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:38:role:0",
+      "type": "ROLE",
+      "row_id": "V004:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "AA; 개발",
+      "clean": "AA; 개발",
+      "key": "aa개발",
+      "attrs": {
+        "role_core": "AA",
+        "detail": "개발",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'23년 카카오페이 결제 데이터 분석 고도화",
+        "clients": [],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-15",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V004:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "apachespark",
+      "clean": "apachespark",
+      "key": "apachespark",
+      "attrs": {
+        "name": "apachespark"
+      },
+      "context": {
+        "project": "'23년 카카오페이 결제 데이터 분석 고도화",
+        "clients": [],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-15",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V004:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "postman",
+      "clean": "postman",
+      "key": "postman",
+      "attrs": {
+        "name": "postman"
+      },
+      "context": {
+        "project": "'23년 카카오페이 결제 데이터 분석 고도화",
+        "clients": [],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-15",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V004:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "'23년 카카오페이 결제 데이터 분석 고도화",
+        "clients": [],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-03-15",
+        "end": "2024-05-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V004:43:team:0",
+      "type": "TEAM",
+      "row_id": "V004:43",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Tech center2팀",
+      "clean": "Tech center2팀",
+      "key": "techcenter2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-11-27",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V004:44:team:0",
+      "type": "TEAM",
+      "row_id": "V004:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공서비스제1팀",
+      "clean": "공공서비스제1팀",
+      "key": "공공서비스제1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-05-11",
+        "end": "2025-11-26",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V004:45:team:0",
+      "type": "TEAM",
+      "row_id": "V004:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Applciation개발2팀",
+      "clean": "Applciation개발2팀",
+      "key": "applciation개발2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-04-10",
+        "end": "2025-05-10",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V004:46:team:0",
+      "type": "TEAM",
+      "row_id": "V004:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스사업2 팀",
+      "clean": "서비스사업2 팀",
+      "key": "서비스사업2팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-03-15",
+        "end": "2025-04-09",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V004:13:job:0",
+      "type": "JOB",
+      "row_id": "V004:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "아키텍트",
+      "clean": "아키텍트",
+      "key": "아키텍트",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V004:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V004:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V004:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V004:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "InfraArchitect",
+      "clean": "InfraArchitect",
+      "key": "infraarchitect",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V004:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V004:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V004:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V004:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Helm",
+      "clean": "Helm",
+      "key": "helm",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V004:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V004:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Vue.js",
+      "clean": "Vue.js",
+      "key": "vue.js",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V004:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V004:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "SPRING",
+      "clean": "SPRING",
+      "key": "spring",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V004:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V004:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V004:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V004:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "개발방법론 선정, 테일러링 및 가이드",
+      "clean": "개발방법론 선정, 테일러링 및 가이드",
+      "key": "개발방법론선정테일러링및가이드",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V004:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V004:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "DAsP",
+      "clean": "DAsP",
+      "key": "dasp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2022-11-05",
+        "name": "DAsP",
+        "issuer": "한국데이터산업진흥원"
+      }
+    },
+    {
+      "mention_id": "V004:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V004:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "CSA (certified systems administrator) HP-UX",
+      "clean": "CSA (certified systems administrator) HP-UX",
+      "key": "csacertifiedsystemsadministratorhpux",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-07-05",
+        "name": "CSA (certified systems administrator) HP-UX",
+        "issuer": "HP"
+      }
+    },
+    {
+      "mention_id": "V004:53:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V004:53",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AWS 솔루션스 아키텍트 어소시에이트",
+      "clean": "AWS 솔루션스 아키텍트 어소시에이트",
+      "key": "aws솔루션스아키텍트어소시에이트",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-03-08",
+        "name": "AWS 솔루션스 아키텍트 어소시에이트",
+        "issuer": "Amazon Web Services"
+      }
+    },
+    {
+      "mention_id": "V004:54:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V004:54",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Sun Certified Java Programmer (SCJP)",
+      "clean": "Sun Certified Java Programmer (SCJP)",
+      "key": "suncertifiedjavaprogrammerscjp",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-12-12",
+        "name": "Sun Certified Java Programmer (SCJP)",
+        "issuer": "Sun Microsystems"
+      }
+    }
+  ]
+}

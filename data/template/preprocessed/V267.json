@@ -1,0 +1,1470 @@
+{
+  "file_id": "V267",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V267:8",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.1년",
+        "근속연수": "2.1년"
+      }
+    },
+    {
+      "id": "V267:13",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infrastructure Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "Middleware/Database Eng.",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 1개월",
+        "스킬셋 부여일": "2026-02-21",
+        "설명": "• 미들웨어 및 데이터베이스 엔지니어링 관련 기술 적용<br>• 안정적인 클라우드 인프라 구축에 기여<br>• 기본적인 구성 요소 이해 및 실습 경험 보유"
+      }
+    },
+    {
+      "id": "V267:14",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "Frontend Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 0개월",
+        "스킬셋 부여일": "2026-09-01",
+        "설명": "• 최신 프론트엔드 기술 스택 활용<br>• 사용자 친화적인 UI/UX 디자인 구현<br>• 기본적인 프로젝트에서의 경험을 통해 스킬 향상"
+      }
+    },
+    {
+      "id": "V267:26",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "ORACLE",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V267:27",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mybatis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V267:28",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "jdbc",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V267:29",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Node.js",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V267:30",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SQL 성능개선",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V267:31",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V267:32",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Javascript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V267:33",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "ui/ux 기획 및 화면설계",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V267:38",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "고객사": "SK브밴 / SK IT팀",
+        "도메인": "통신",
+        "수행역할": "프론트엔드 개발자담당",
+        "시작일": "20241007",
+        "종료일": "20241024",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "장애 발생率 20% 감소<br>모니터링 시스템 응답 속도 15% 향상"
+      }
+    },
+    {
+      "id": "V267:39",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "고객사": "고영테크놀러지 주식회사",
+        "도메인": "제조 대외",
+        "수행역할": "수석 DBA",
+        "시작일": "20240910",
+        "종료일": "20241121",
+        "보유기술": "MyBatis , mockito / NPM, OAUTH 2.0",
+        "고객커버범위": "-",
+        "주요성과": "운영 안정성 10% 향상<br>DB 성능 튜닝으로 처리 속도 20% 증가"
+      }
+    },
+    {
+      "id": "V267:44",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "ERP 컨설팅팀",
+        "발령 기간": "1년 10개월",
+        "시작일": "2024-12-31",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 성과노트 과제]<br>- 서버 관리<br>- DB 백업"
+      }
+    },
+    {
+      "id": "V267:45",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Gen.AI서비스1",
+        "발령 기간": "0년 4개월",
+        "시작일": "2024-09-10",
+        "종료일": "2024-12-30",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK브로드밴드 네트워크 장애 관제 전환 구축 — 프론트엔드 개발자"
+      }
+    },
+    {
+      "id": "V267:50",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "IBM Certfied System Administrator - AIX",
+        "발급기관": "IBM",
+        "구분": "Vendor인증",
+        "취득일": "2024-08-12"
+      }
+    },
+    {
+      "id": "V267:51",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Red Hat Certified Engineer",
+        "발급기관": "Red Hat",
+        "구분": "Vendor인증",
+        "취득일": "2024-07-17"
+      }
+    },
+    {
+      "id": "V267:52",
+      "member_id": null,
+      "file_id": "V267",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Oracle Certified Professional, Java SE Programmer",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2022-03-18"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V267:8",
+    "total_years": 2.1,
+    "tenure_years": 2.1
+  },
+  "profile_job": [
+    {
+      "row_id": "V267:13",
+      "job": {
+        "raw": "Cloud/Infrastructure Engineering",
+        "clean": "Cloud/Infrastructure Engineering",
+        "key": "cloudinfrastructureengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Middleware/Database Eng.",
+        "clean": "Middleware/Database Eng.",
+        "key": "middlewaredatabaseeng"
+      },
+      "level": 1,
+      "career": "2년 1개월",
+      "career_months": 25,
+      "granted_date": {
+        "raw": "2026-02-21",
+        "value": "2026-02-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V267:14",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Frontend Development",
+        "clean": "Frontend Development",
+        "key": "frontenddevelopment"
+      },
+      "level": 1,
+      "career": "1년 0개월",
+      "career_months": 12,
+      "granted_date": {
+        "raw": "2026-09-01",
+        "value": "2026-09-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V267:44",
+      "team": {
+        "raw": "ERP 컨설팅팀",
+        "clean": "ERP 컨설팅팀",
+        "key": "erp컨설팅팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-12-31",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V267:45",
+      "team": {
+        "raw": "Gen.AI서비스1",
+        "clean": "Gen.AI서비스1",
+        "key": "gen.ai서비스1"
+      },
+      "assignment_item": [
+        "프론트엔드 개발자"
+      ],
+      "start_date": {
+        "raw": "2024-09-10",
+        "value": "2024-09-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-12-30",
+        "value": "2024-12-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V267:38",
+      "file_id": "V267",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "clean": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "key": "sk브로드밴드네트워크장애관제전환구축",
+        "name": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "year": null,
+        "name_without_year": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드네트워크장애관제전환구축",
+        "key_without_suffix": "sk브로드밴드네트워크장애관제전환구축",
+        "program_name_key": "sk브로드밴드네트워크장애관제"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK브밴",
+          "clean": "SK브밴",
+          "key": "sk브밴",
+          "name": "SK브밴",
+          "legal_form": null,
+          "admin_tags": []
+        },
+        {
+          "raw": "SK IT팀",
+          "clean": "SK IT팀",
+          "key": "skit팀",
+          "name": "SK IT팀",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프론트엔드 개발자담당",
+          "clean": "프론트엔드 개발자담당",
+          "key": "프론트엔드개발자담당",
+          "role_core": "프론트엔드 개발자",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "장애 발생率 20% 감소<br>모니터링 시스템 응답 속도 15% 향상",
+      "start_date": {
+        "raw": "20241007",
+        "value": "2024-10-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241024",
+        "value": "2024-10-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": true,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V267:39",
+      "file_id": "V267",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "clean": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "key": "고영테크놀러지24년광학부품추적관리운영용역",
+        "name": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "year": 2024,
+        "name_without_year": "고영테크놀러지 광학 부품 추적 관리 운영 용역",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "고영테크놀러지광학부품추적관리운영용역",
+        "key_without_suffix": "고영테크놀러지24년광학부품추적관리운영용역",
+        "program_name_key": "고영테크놀러지광학부품추적관리용역"
+      },
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "고영테크놀러지 주식회사",
+          "clean": "고영테크놀러지 주식회사",
+          "key": "고영테크놀러지",
+          "name": "고영테크놀러지",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "수석 DBA",
+          "clean": "수석 DBA",
+          "key": "수석dba",
+          "role_core": "DBA",
+          "detail": null,
+          "titles": [
+            "수석"
+          ],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "MyBatis",
+          "clean": "MyBatis",
+          "key": "mybatis",
+          "name": "MyBatis"
+        },
+        {
+          "raw": "mockito",
+          "clean": "mockito",
+          "key": "mockito",
+          "name": "mockito"
+        },
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        },
+        {
+          "raw": "OAUTH 2.0",
+          "clean": "OAUTH 2.0",
+          "key": "oauth2.0",
+          "name": "OAUTH 2.0"
+        }
+      ],
+      "achievement": "운영 안정성 10% 향상<br>DB 성능 튜닝으로 처리 속도 20% 증가",
+      "start_date": {
+        "raw": "20240910",
+        "value": "2024-09-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241121",
+        "value": "2024-11-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V267:19",
+      "sentence": "클라우드 인프라 설계 및 구축 능력 보유"
+    },
+    {
+      "row_id": "V267:20",
+      "sentence": "프론트엔드 개발을 통한 사용자 경험 개선 역량 있음"
+    },
+    {
+      "row_id": "V267:21",
+      "sentence": "데이터베이스 성능 최적화에 대한 깊은 이해"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V267:26",
+      "category": null,
+      "skill": {
+        "raw": "ORACLE",
+        "clean": "ORACLE",
+        "key": "oracle"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V267:27",
+      "category": null,
+      "skill": {
+        "raw": "mybatis",
+        "clean": "mybatis",
+        "key": "mybatis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V267:28",
+      "category": null,
+      "skill": {
+        "raw": "jdbc",
+        "clean": "jdbc",
+        "key": "jdbc"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V267:29",
+      "category": null,
+      "skill": {
+        "raw": "Node.js",
+        "clean": "Node.js",
+        "key": "node.js"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V267:30",
+      "category": null,
+      "skill": {
+        "raw": "SQL 성능개선",
+        "clean": "SQL 성능개선",
+        "key": "sql성능개선"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V267:31",
+      "category": null,
+      "skill": {
+        "raw": "Java",
+        "clean": "Java",
+        "key": "java"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V267:32",
+      "category": null,
+      "skill": {
+        "raw": "Javascript",
+        "clean": "Javascript",
+        "key": "javascript"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V267:33",
+      "category": null,
+      "skill": {
+        "raw": "ui/ux 기획 및 화면설계",
+        "clean": "ui/ux 기획 및 화면설계",
+        "key": "uiux기획및화면설계"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V267:50",
+      "name": {
+        "raw": "IBM Certfied System Administrator - AIX",
+        "clean": "IBM Certfied System Administrator - AIX",
+        "key": "ibmcertfiedsystemadministratoraix"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "IBM",
+        "clean": "IBM",
+        "key": "ibm",
+        "name": "IBM",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-08-12",
+        "value": "2024-08-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V267:51",
+      "name": {
+        "raw": "Red Hat Certified Engineer",
+        "clean": "Red Hat Certified Engineer",
+        "key": "redhatcertifiedengineer"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Red Hat",
+        "clean": "Red Hat",
+        "key": "redhat",
+        "name": "Red Hat",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-07-17",
+        "value": "2024-07-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V267:52",
+      "name": {
+        "raw": "Oracle Certified Professional, Java SE Programmer",
+        "clean": "Oracle Certified Professional, Java SE Programmer",
+        "key": "oraclecertifiedprofessionaljavaseprogrammer"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Oracle",
+        "clean": "Oracle",
+        "key": "oracle",
+        "name": "Oracle",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-03-18",
+        "value": "2022-03-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V267:62",
+      "title": "우수 프로젝트 기여 상",
+      "award_date": {
+        "raw": "2026-08-22",
+        "value": "2026-08-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX 경영진",
+      "reason": "다양한 프로젝트에서의 뛰어난 성과와 기여를 인정받음",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V267:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V267:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+      "clean": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+      "key": "sk브로드밴드네트워크장애관제전환구축",
+      "attrs": {
+        "name": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "year": null,
+        "name_without_year": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드네트워크장애관제전환구축",
+        "key_without_suffix": "sk브로드밴드네트워크장애관제전환구축",
+        "program_name_key": "sk브로드밴드네트워크장애관제"
+      },
+      "context": {
+        "project": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "clients": [
+          "SK브밴",
+          "SK IT팀"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-10-07",
+        "end": "2024-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V267:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK브밴",
+      "clean": "SK브밴",
+      "key": "sk브밴",
+      "attrs": {
+        "name": "SK브밴",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "clients": [
+          "SK브밴",
+          "SK IT팀"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-10-07",
+        "end": "2024-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:38:client:1",
+      "type": "CLIENT",
+      "row_id": "V267:38",
+      "source_field": "client",
+      "fragment_index": 1,
+      "raw": "SK IT팀",
+      "clean": "SK IT팀",
+      "key": "skit팀",
+      "attrs": {
+        "name": "SK IT팀",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "clients": [
+          "SK브밴",
+          "SK IT팀"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-10-07",
+        "end": "2024-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:38:role:0",
+      "type": "ROLE",
+      "row_id": "V267:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프론트엔드 개발자담당",
+      "clean": "프론트엔드 개발자담당",
+      "key": "프론트엔드개발자담당",
+      "attrs": {
+        "role_core": "프론트엔드 개발자",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "clients": [
+          "SK브밴",
+          "SK IT팀"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-10-07",
+        "end": "2024-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V267:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "SK브로드밴드 네트워크 장애 관제 전환 구축",
+        "clients": [
+          "SK브밴",
+          "SK IT팀"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-10-07",
+        "end": "2024-10-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V267:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+      "clean": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+      "key": "고영테크놀러지24년광학부품추적관리운영용역",
+      "attrs": {
+        "name": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "year": 2024,
+        "name_without_year": "고영테크놀러지 광학 부품 추적 관리 운영 용역",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "고영테크놀러지광학부품추적관리운영용역",
+        "key_without_suffix": "고영테크놀러지24년광학부품추적관리운영용역",
+        "program_name_key": "고영테크놀러지광학부품추적관리용역"
+      },
+      "context": {
+        "project": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "clients": [
+          "고영테크놀러지"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-11-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V267:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "고영테크놀러지 주식회사",
+      "clean": "고영테크놀러지 주식회사",
+      "key": "고영테크놀러지",
+      "attrs": {
+        "name": "고영테크놀러지",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "clients": [
+          "고영테크놀러지"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-11-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:39:role:0",
+      "type": "ROLE",
+      "row_id": "V267:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "수석 DBA",
+      "clean": "수석 DBA",
+      "key": "수석dba",
+      "attrs": {
+        "role_core": "DBA",
+        "detail": null,
+        "titles": [
+          "수석"
+        ],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "clients": [
+          "고영테크놀러지"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-11-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V267:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "MyBatis",
+      "clean": "MyBatis",
+      "key": "mybatis",
+      "attrs": {
+        "name": "MyBatis"
+      },
+      "context": {
+        "project": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "clients": [
+          "고영테크놀러지"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-11-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V267:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "mockito",
+      "clean": "mockito",
+      "key": "mockito",
+      "attrs": {
+        "name": "mockito"
+      },
+      "context": {
+        "project": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "clients": [
+          "고영테크놀러지"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-11-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:39:skills:2",
+      "type": "SKILL",
+      "row_id": "V267:39",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "clients": [
+          "고영테크놀러지"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-11-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:39:skills:3",
+      "type": "SKILL",
+      "row_id": "V267:39",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "OAUTH 2.0",
+      "clean": "OAUTH 2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "OAUTH 2.0"
+      },
+      "context": {
+        "project": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "clients": [
+          "고영테크놀러지"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-11-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V267:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "고영테크놀러지 24년 광학 부품 추적 관리 운영 용역",
+        "clients": [
+          "고영테크놀러지"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-11-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V267:44:team:0",
+      "type": "TEAM",
+      "row_id": "V267:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "ERP 컨설팅팀",
+      "clean": "ERP 컨설팅팀",
+      "key": "erp컨설팅팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-12-31",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V267:45:team:0",
+      "type": "TEAM",
+      "row_id": "V267:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Gen.AI서비스1",
+      "clean": "Gen.AI서비스1",
+      "key": "gen.ai서비스1",
+      "attrs": {},
+      "context": {
+        "start": "2024-09-10",
+        "end": "2024-12-30",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V267:13:job:0",
+      "type": "JOB",
+      "row_id": "V267:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infrastructure Engineering",
+      "clean": "Cloud/Infrastructure Engineering",
+      "key": "cloudinfrastructureengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Middleware/Database Eng."
+      }
+    },
+    {
+      "mention_id": "V267:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V267:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Middleware/Database Eng."
+      }
+    },
+    {
+      "mention_id": "V267:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V267:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Middleware/Database Eng.",
+      "clean": "Middleware/Database Eng.",
+      "key": "middlewaredatabaseeng",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Middleware/Database Eng."
+      }
+    },
+    {
+      "mention_id": "V267:14:job:0",
+      "type": "JOB",
+      "row_id": "V267:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V267:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V267:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V267:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V267:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Frontend Development",
+      "clean": "Frontend Development",
+      "key": "frontenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V267:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V267:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "ORACLE",
+      "clean": "ORACLE",
+      "key": "oracle",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V267:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V267:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V267:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V267:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "jdbc",
+      "clean": "jdbc",
+      "key": "jdbc",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V267:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V267:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Node.js",
+      "clean": "Node.js",
+      "key": "node.js",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V267:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V267:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "SQL 성능개선",
+      "clean": "SQL 성능개선",
+      "key": "sql성능개선",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V267:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V267:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V267:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V267:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Javascript",
+      "clean": "Javascript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V267:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V267:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "ui/ux 기획 및 화면설계",
+      "clean": "ui/ux 기획 및 화면설계",
+      "key": "uiux기획및화면설계",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V267:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V267:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "IBM Certfied System Administrator - AIX",
+      "clean": "IBM Certfied System Administrator - AIX",
+      "key": "ibmcertfiedsystemadministratoraix",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-08-12",
+        "name": "IBM Certfied System Administrator - AIX",
+        "issuer": "IBM"
+      }
+    },
+    {
+      "mention_id": "V267:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V267:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Red Hat Certified Engineer",
+      "clean": "Red Hat Certified Engineer",
+      "key": "redhatcertifiedengineer",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-07-17",
+        "name": "Red Hat Certified Engineer",
+        "issuer": "Red Hat"
+      }
+    },
+    {
+      "mention_id": "V267:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V267:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Oracle Certified Professional, Java SE Programmer",
+      "clean": "Oracle Certified Professional, Java SE Programmer",
+      "key": "oraclecertifiedprofessionaljavaseprogrammer",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-03-18",
+        "name": "Oracle Certified Professional, Java SE Programmer",
+        "issuer": "Oracle"
+      }
+    }
+  ]
+}

@@ -1,0 +1,843 @@
+{
+  "file_id": "V478",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V478:8",
+      "member_id": null,
+      "file_id": "V478",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.7년",
+        "근속연수": "0.7년"
+      }
+    },
+    {
+      "id": "V478:13",
+      "member_id": null,
+      "file_id": "V478",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Architect",
+        "직무등급": "Associate",
+        "스킬셋": "InfraArchitect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 8개월",
+        "스킬셋 부여일": "2026-04-17",
+        "설명": "• Infra Architect로서 인프라 설계 및 구축 경험을 갖추고 있으며, 운영 효율성을 높이는 솔루션 제공에 기여함<br>• 다양한 프로젝트에서 인프라 설계 경험 보유<br>• 팀 내에서 기술 리더 역할 수행"
+      }
+    },
+    {
+      "id": "V478:25",
+      "member_id": null,
+      "file_id": "V478",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V478:26",
+      "member_id": null,
+      "file_id": "V478",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "리소스 및 네트워크 구성도",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V478:27",
+      "member_id": null,
+      "file_id": "V478",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "DR 설계, 모의훈련 계획",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V478:28",
+      "member_id": null,
+      "file_id": "V478",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "docker",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V478:33",
+      "member_id": null,
+      "file_id": "V478",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "고객사": "SK 하이닉스(주) / SK",
+        "도메인": "제조_대내_HiTech",
+        "수행역할": "Ta",
+        "시작일": "20260226",
+        "종료일": "현재",
+        "보유기술": "apache kafka / docker/KAFKA CONNECT",
+        "고객커버범위": "-",
+        "주요성과": "분석 속도 40% 향상<br>오픈 후 사용자 만족도 95% 달성"
+      }
+    },
+    {
+      "id": "V478:38",
+      "member_id": null,
+      "file_id": "V478",
+      "line": 38,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "OSS서비스1팀",
+        "발령 기간": "0년 9개월",
+        "시작일": "2026-02-07",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK하이닉스 2026년 수율 분석 데이터 플랫폼 운영 — 운영 지원<br>- 품질 점검 — PL"
+      }
+    },
+    {
+      "id": "V478:43",
+      "member_id": null,
+      "file_id": "V478",
+      "line": 43,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "DAsP",
+        "발급기관": "한국데이터산업진흥원",
+        "구분": "국가인증",
+        "취득일": "2025-03-19"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V478:8",
+    "total_years": 0.7,
+    "tenure_years": 0.7
+  },
+  "profile_job": [
+    {
+      "row_id": "V478:13",
+      "job": {
+        "raw": "Architect",
+        "clean": "Architect",
+        "key": "architect"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "InfraArchitect",
+        "clean": "InfraArchitect",
+        "key": "infraarchitect"
+      },
+      "level": 1,
+      "career": "0년 8개월",
+      "career_months": 8,
+      "granted_date": {
+        "raw": "2026-04-17",
+        "value": "2026-04-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V478:38",
+      "team": {
+        "raw": "OSS서비스1팀",
+        "clean": "OSS서비스1팀",
+        "key": "oss서비스1팀"
+      },
+      "assignment_item": [
+        "운영 지원",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2026-02-07",
+        "value": "2026-02-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V478:33",
+      "file_id": "V478",
+      "line": 33,
+      "period_group": null,
+      "project": {
+        "raw": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "clean": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "key": "skhynix2026년수율분석데이터플랫폼운영",
+        "name": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "year": 2026,
+        "name_without_year": "SK hynix 수율 분석 데이터 플랫폼 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "skhynix수율분석데이터플랫폼운영",
+        "key_without_suffix": "skhynix2026년수율분석데이터플랫폼운영",
+        "program_name_key": "skhynix수율분석데이터플랫폼"
+      },
+      "domains": [
+        "제조_대내_HiTech"
+      ],
+      "clients": [
+        {
+          "raw": "SK 하이닉스(주)",
+          "clean": "SK 하이닉스(주)",
+          "key": "sk하이닉스",
+          "name": "SK 하이닉스",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        },
+        {
+          "raw": "SK",
+          "clean": "SK",
+          "key": "sk",
+          "name": "SK",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Ta",
+          "clean": "Ta",
+          "key": "ta",
+          "role_core": "TA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "apache kafka",
+          "clean": "apache kafka",
+          "key": "apachekafka",
+          "name": "apache kafka"
+        },
+        {
+          "raw": "docker",
+          "clean": "docker",
+          "key": "docker",
+          "name": "docker"
+        },
+        {
+          "raw": "KAFKA CONNECT",
+          "clean": "KAFKA CONNECT",
+          "key": "kafkaconnect",
+          "name": "KAFKA CONNECT"
+        }
+      ],
+      "achievement": "분석 속도 40% 향상<br>오픈 후 사용자 만족도 95% 달성",
+      "start_date": {
+        "raw": "20260226",
+        "value": "2026-02-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": true,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V478:18",
+      "sentence": "문제 해결을 위해 다양한 기술 스택을 접목시키는 능력이 뛰어남"
+    },
+    {
+      "row_id": "V478:19",
+      "sentence": "팀원들과 협업하여 최적의 인프라 솔루션을 도출하는 능력 보유"
+    },
+    {
+      "row_id": "V478:20",
+      "sentence": "복잡한 시스템 아키텍처를 이해하고 설계할 수 있는 역량"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V478:25",
+      "category": null,
+      "skill": {
+        "raw": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "clean": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "key": "iaaspaas적용provisioning&configuration"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V478:26",
+      "category": null,
+      "skill": {
+        "raw": "리소스 및 네트워크 구성도",
+        "clean": "리소스 및 네트워크 구성도",
+        "key": "리소스및네트워크구성도"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V478:27",
+      "category": null,
+      "skill": {
+        "raw": "DR 설계, 모의훈련 계획",
+        "clean": "DR 설계, 모의훈련 계획",
+        "key": "dr설계모의훈련계획"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V478:28",
+      "category": null,
+      "skill": {
+        "raw": "docker",
+        "clean": "docker",
+        "key": "docker"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V478:43",
+      "name": {
+        "raw": "DAsP",
+        "clean": "DAsP",
+        "key": "dasp"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국데이터산업진흥원",
+        "clean": "한국데이터산업진흥원",
+        "key": "한국데이터산업진흥원",
+        "name": "한국데이터산업진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-03-19",
+        "value": "2025-03-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V478:53",
+      "title": "우수 운영팀 포상",
+      "award_date": {
+        "raw": "2026-04-22",
+        "value": "2026-04-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX 혁신팀",
+      "reason": "수익성 강화 및 운영 효율성 개선에 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V478:54",
+      "title": "우수 프로젝트 팀 포상",
+      "award_date": {
+        "raw": "2026-07-28",
+        "value": "2026-07-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX 경영진",
+      "reason": "프로젝트 성공적인 완료에 대한 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V478:55",
+      "title": "특별 공로상",
+      "award_date": {
+        "raw": "2026-05-04",
+        "value": "2026-05-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX 인사팀",
+      "reason": "신규 기술 도입과 조직 내 지식 공유에 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V478:56",
+      "title": "성공적 프로젝트 리더 포상",
+      "award_date": {
+        "raw": "2026-04-06",
+        "value": "2026-04-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX 이사회",
+      "reason": "프로젝트 목표 달성에 이바지한 공로",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V478:33:project:0",
+      "type": "PROJECT",
+      "row_id": "V478:33",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+      "clean": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+      "key": "skhynix2026년수율분석데이터플랫폼운영",
+      "attrs": {
+        "name": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "year": 2026,
+        "name_without_year": "SK hynix 수율 분석 데이터 플랫폼 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "skhynix수율분석데이터플랫폼운영",
+        "key_without_suffix": "skhynix2026년수율분석데이터플랫폼운영",
+        "program_name_key": "skhynix수율분석데이터플랫폼"
+      },
+      "context": {
+        "project": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "clients": [
+          "SK 하이닉스",
+          "SK"
+        ],
+        "domains": [
+          "제조_대내_HiTech"
+        ],
+        "start": "2026-02-26",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V478:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V478:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK 하이닉스(주)",
+      "clean": "SK 하이닉스(주)",
+      "key": "sk하이닉스",
+      "attrs": {
+        "name": "SK 하이닉스",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "clients": [
+          "SK 하이닉스",
+          "SK"
+        ],
+        "domains": [
+          "제조_대내_HiTech"
+        ],
+        "start": "2026-02-26",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V478:33:client:1",
+      "type": "CLIENT",
+      "row_id": "V478:33",
+      "source_field": "client",
+      "fragment_index": 1,
+      "raw": "SK",
+      "clean": "SK",
+      "key": "sk",
+      "attrs": {
+        "name": "SK",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "clients": [
+          "SK 하이닉스",
+          "SK"
+        ],
+        "domains": [
+          "제조_대내_HiTech"
+        ],
+        "start": "2026-02-26",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V478:33:role:0",
+      "type": "ROLE",
+      "row_id": "V478:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Ta",
+      "clean": "Ta",
+      "key": "ta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "clients": [
+          "SK 하이닉스",
+          "SK"
+        ],
+        "domains": [
+          "제조_대내_HiTech"
+        ],
+        "start": "2026-02-26",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V478:33:skills:0",
+      "type": "SKILL",
+      "row_id": "V478:33",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "apache kafka",
+      "clean": "apache kafka",
+      "key": "apachekafka",
+      "attrs": {
+        "name": "apache kafka"
+      },
+      "context": {
+        "project": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "clients": [
+          "SK 하이닉스",
+          "SK"
+        ],
+        "domains": [
+          "제조_대내_HiTech"
+        ],
+        "start": "2026-02-26",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V478:33:skills:1",
+      "type": "SKILL",
+      "row_id": "V478:33",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "docker",
+      "clean": "docker",
+      "key": "docker",
+      "attrs": {
+        "name": "docker"
+      },
+      "context": {
+        "project": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "clients": [
+          "SK 하이닉스",
+          "SK"
+        ],
+        "domains": [
+          "제조_대내_HiTech"
+        ],
+        "start": "2026-02-26",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V478:33:skills:2",
+      "type": "SKILL",
+      "row_id": "V478:33",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "KAFKA CONNECT",
+      "clean": "KAFKA CONNECT",
+      "key": "kafkaconnect",
+      "attrs": {
+        "name": "KAFKA CONNECT"
+      },
+      "context": {
+        "project": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "clients": [
+          "SK 하이닉스",
+          "SK"
+        ],
+        "domains": [
+          "제조_대내_HiTech"
+        ],
+        "start": "2026-02-26",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V478:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V478:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조_대내_HiTech",
+      "clean": "제조_대내_HiTech",
+      "key": "제조대내hitech",
+      "attrs": {},
+      "context": {
+        "project": "SK hynix 2026년 수율 분석 데이터 플랫폼 운영",
+        "clients": [
+          "SK 하이닉스",
+          "SK"
+        ],
+        "domains": [
+          "제조_대내_HiTech"
+        ],
+        "start": "2026-02-26",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V478:38:team:0",
+      "type": "TEAM",
+      "row_id": "V478:38",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "OSS서비스1팀",
+      "clean": "OSS서비스1팀",
+      "key": "oss서비스1팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-02-07",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V478:13:job:0",
+      "type": "JOB",
+      "row_id": "V478:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Architect",
+      "clean": "Architect",
+      "key": "architect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V478:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V478:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V478:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V478:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "InfraArchitect",
+      "clean": "InfraArchitect",
+      "key": "infraarchitect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V478:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V478:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "IaaS/PaaS 적용(Provisioning & Configuration)",
+      "clean": "IaaS/PaaS 적용(Provisioning & Configuration)",
+      "key": "iaaspaas적용provisioning&configuration",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V478:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V478:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "리소스 및 네트워크 구성도",
+      "clean": "리소스 및 네트워크 구성도",
+      "key": "리소스및네트워크구성도",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V478:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V478:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "DR 설계, 모의훈련 계획",
+      "clean": "DR 설계, 모의훈련 계획",
+      "key": "dr설계모의훈련계획",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V478:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V478:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "docker",
+      "clean": "docker",
+      "key": "docker",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V478:43:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V478:43",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "DAsP",
+      "clean": "DAsP",
+      "key": "dasp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-03-19",
+        "name": "DAsP",
+        "issuer": "한국데이터산업진흥원"
+      }
+    }
+  ]
+}

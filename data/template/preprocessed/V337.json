@@ -1,0 +1,3673 @@
+{
+  "file_id": "V337",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V337:8",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "6.2년",
+        "근속연수": "6.2년"
+      }
+    },
+    {
+      "id": "V337:13",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "아키텍트",
+        "직무등급": "PRO",
+        "스킬셋": "InfraArchitect",
+        "스킬셋 수준": "Lv.3",
+        "직무별 경력": "6년 3개월",
+        "스킬셋 부여일": "2022-10-06",
+        "설명": "• Infra Architect로서 데이터 센터 및 클라우드 인프라 디자인 및 최적화 책임.<br>• 대규모 시스템 구현 경험 기반"
+      }
+    },
+    {
+      "id": "V337:14",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "SW개발",
+        "직무등급": "PRO",
+        "스킬셋": "Back end Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "3년 7개월",
+        "스킬셋 부여일": "2025-08-28",
+        "설명": "• Back-end Development에 대한 이해를 바탕으로 기본적인 기능 구현 및 유지보수.<br>• 영향력 있는 프로젝트 참여 경험"
+      }
+    },
+    {
+      "id": "V337:26",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V337:27",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SAP / BTP (BUSINESS TECHNOLOGY PLATFORM)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V337:28",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "kafka",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V337:29",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sciklet-learn",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V337:30",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 소통관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V337:31",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Nginx",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V337:32",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "microsoft azure",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V337:33",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "docker",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V337:34",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 34,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V337:35",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 35,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "NEXCORE J2EE",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V337:40",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "코스맥스 ‘24년 품질 시험 이력 관리 운영",
+        "고객사": "코스맥스",
+        "도메인": "제조대외",
+        "수행역할": "UI Designer",
+        "시작일": "20240126",
+        "종료일": "20240930",
+        "보유기술": "젠킨스/그라파나 / Pyhon/IIS (microsoft iis) / ZABBIX, 깃",
+        "고객커버범위": "-",
+        "주요성과": "UI/UX 개선으로 사용자 만족도 20% 증가<br>테스트 통과율 95% 도달"
+      }
+    },
+    {
+      "id": "V337:41",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "고객사": "카카오뱅크(주)",
+        "도메인": "1금융",
+        "수행역할": "Backend Developer 역할; DB",
+        "시작일": "20230910",
+        "종료일": "20240430",
+        "보유기술": "Pandas / PGVECTOR<br>Pythn<br>tls / sklearn / Docker",
+        "고객커버범위": "-",
+        "주요성과": "고객 만족도 10% 향상<br>응답 시간 30% 단축"
+      }
+    },
+    {
+      "id": "V337:42",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 42,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2022년 통합 민원 업무 운영(부산광역시)",
+        "고객사": "BusanMetroGov",
+        "도메인": "공공",
+        "수행역할": "PM",
+        "시작일": "20220413",
+        "종료일": "20221231",
+        "보유기술": "해당사항 없음",
+        "고객커버범위": "-",
+        "주요성과": "민원 처리 속도 25% 향상<br>상담률 15% 증가"
+      }
+    },
+    {
+      "id": "V337:43",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 43,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "고객사": "HRDK",
+        "도메인": "공공기관",
+        "수행역할": "프로젝트TA",
+        "시작일": "20220328",
+        "종료일": "20221231",
+        "보유기술": "nifi, 엔진엑스 & Pandas / Dbeaver/postman",
+        "고객커버범위": "-",
+        "주요성과": "데이터 정확도 98% 유지<br>플랫폼 가동률 100% 달성"
+      }
+    },
+    {
+      "id": "V337:44",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 44,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "고객사": "㈜카카오뱅크",
+        "도메인": "1금융",
+        "수행역할": "Cloud TA",
+        "시작일": "20220209",
+        "종료일": "20230630",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "AI 상담 시스템 운영으로 상담 건수 50% 증가<br>운영 비용 20% 감소"
+      }
+    },
+    {
+      "id": "V337:45",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 45,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+        "고객사": "㈜노랑풍선",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "",
+        "시작일": "20220103",
+        "종료일": "20220930",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "사용자 피드백을 통한 서비스 개선<br>이용자 수 30% 증가"
+      }
+    },
+    {
+      "id": "V337:46",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 46,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "국민연금공단",
+        "도메인": "공공",
+        "수행역할": "프로젝트TA",
+        "시작일": "20210118",
+        "종료일": "20211031",
+        "보유기술": "포스트맨, py.test/ORT (ONNX Runtime), Pandas/포스트맨",
+        "고객커버범위": "-",
+        "주요성과": "상담 효율 40% 증가<br>AI 응답 정확도 95% 달성"
+      }
+    },
+    {
+      "id": "V337:47",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 47,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "고객사": "비대상",
+        "도메인": "공공",
+        "수행역할": "Ta",
+        "시작일": "20200709",
+        "종료일": "20210105",
+        "보유기술": "Tableau / 패스트API",
+        "고객커버범위": "-",
+        "주요성과": "시스템 가용성 95% 유지<br>데이터 처리 시간 20% 단축"
+      }
+    },
+    {
+      "id": "V337:52",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 52,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Data Cener1팀",
+        "발령 기간": "0년 11개월",
+        "시작일": "2025-11-19",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 데이터 센터 운영"
+      }
+    },
+    {
+      "id": "V337:53",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 53,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "금융서비스5 팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2025-09-02",
+        "종료일": "2025-11-18",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 금융 기술 컨설팅<br>- 데이터 분석"
+      }
+    },
+    {
+      "id": "V337:54",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 54,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Infra운영1팀",
+        "발령 기간": "2년 3개월",
+        "시작일": "2023-06-04",
+        "종료일": "2025-09-01",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- Infra 관리<br>- 운영 지원"
+      }
+    },
+    {
+      "id": "V337:55",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 55,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Platform운영 2",
+        "발령 기간": "2년 3개월",
+        "시작일": "2021-03-11",
+        "종료일": "2023-06-03",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 부산광역시 2022년 통합 민원 업무 운영 — PM"
+      }
+    },
+    {
+      "id": "V337:56",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 56,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Gen.ai서비스2팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2021-02-21",
+        "종료일": "2021-03-10",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 국민연금공단 2021년 민원 상담 AI 플랫폼 운영 — 운영 지원<br>- 고객 요구사항 분석 — PL"
+      }
+    },
+    {
+      "id": "V337:57",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 57,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "국방_soc사업팀",
+        "발령 기간": "0년 5개월",
+        "시작일": "2020-09-14",
+        "종료일": "2021-02-20",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- SOC 사업 운영<br>- 협업 및 조율"
+      }
+    },
+    {
+      "id": "V337:58",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 58,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Test Center팀",
+        "발령 기간": "0년 2개월",
+        "시작일": "2020-07-09",
+        "종료일": "2020-09-13",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국교육학술정보원 교육 데이터 연계 고도화 — 개발 담당"
+      }
+    },
+    {
+      "id": "V337:63",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 63,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "리눅스마스터 2급",
+        "발급기관": "한국정보통신진흥협회",
+        "구분": "국가인증",
+        "취득일": "2025-12-17"
+      }
+    },
+    {
+      "id": "V337:64",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 64,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Ccie",
+        "발급기관": "Cisco",
+        "구분": "Vendor인증",
+        "취득일": "2024-06-04"
+      }
+    },
+    {
+      "id": "V337:65",
+      "member_id": null,
+      "file_id": "V337",
+      "line": 65,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Ccie",
+        "발급기관": "Cisco",
+        "구분": "Vendor인증",
+        "취득일": "2024-01-30"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V337:8",
+    "total_years": 6.2,
+    "tenure_years": 6.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V337:13",
+      "job": {
+        "raw": "아키텍트",
+        "clean": "아키텍트",
+        "key": "아키텍트"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "InfraArchitect",
+        "clean": "InfraArchitect",
+        "key": "infraarchitect"
+      },
+      "level": 3,
+      "career": "6년 3개월",
+      "career_months": 75,
+      "granted_date": {
+        "raw": "2022-10-06",
+        "value": "2022-10-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V337:14",
+      "job": {
+        "raw": "SW개발",
+        "clean": "SW개발",
+        "key": "sw개발"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Back end Development",
+        "clean": "Back end Development",
+        "key": "backenddevelopment"
+      },
+      "level": 1,
+      "career": "3년 7개월",
+      "career_months": 43,
+      "granted_date": {
+        "raw": "2025-08-28",
+        "value": "2025-08-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V337:52",
+      "team": {
+        "raw": "Data Cener1팀",
+        "clean": "Data Cener1팀",
+        "key": "datacener1팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-11-19",
+        "value": "2025-11-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V337:53",
+      "team": {
+        "raw": "금융서비스5 팀",
+        "clean": "금융서비스5 팀",
+        "key": "금융서비스5팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-09-02",
+        "value": "2025-09-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-11-18",
+        "value": "2025-11-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V337:54",
+      "team": {
+        "raw": "Infra운영1팀",
+        "clean": "Infra운영1팀",
+        "key": "infra운영1팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2023-06-04",
+        "value": "2023-06-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-09-01",
+        "value": "2025-09-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V337:55",
+      "team": {
+        "raw": "Platform운영 2",
+        "clean": "Platform운영 2",
+        "key": "platform운영2"
+      },
+      "assignment_item": [
+        "PM"
+      ],
+      "start_date": {
+        "raw": "2021-03-11",
+        "value": "2021-03-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-06-03",
+        "value": "2023-06-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V337:56",
+      "team": {
+        "raw": "Gen.ai서비스2팀",
+        "clean": "Gen.ai서비스2팀",
+        "key": "gen.ai서비스2팀"
+      },
+      "assignment_item": [
+        "운영 지원",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2021-02-21",
+        "value": "2021-02-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2021-03-10",
+        "value": "2021-03-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V337:57",
+      "team": {
+        "raw": "국방_soc사업팀",
+        "clean": "국방_soc사업팀",
+        "key": "국방soc사업팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2020-09-14",
+        "value": "2020-09-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2021-02-20",
+        "value": "2021-02-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V337:58",
+      "team": {
+        "raw": "Test Center팀",
+        "clean": "Test Center팀",
+        "key": "testcenter팀"
+      },
+      "assignment_item": [
+        "개발 담당"
+      ],
+      "start_date": {
+        "raw": "2020-07-09",
+        "value": "2020-07-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2020-09-13",
+        "value": "2020-09-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V337:40",
+      "file_id": "V337",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "코스맥스 ‘24년 품질 시험 이력 관리 운영",
+        "clean": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "key": "코스맥스24년품질시험이력관리운영",
+        "name": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "year": 2024,
+        "name_without_year": "코스맥스 품질 시험 이력 관리 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "코스맥스품질시험이력관리운영",
+        "key_without_suffix": "코스맥스24년품질시험이력관리운영",
+        "program_name_key": "코스맥스품질시험이력관리"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [
+        {
+          "raw": "코스맥스",
+          "clean": "코스맥스",
+          "key": "코스맥스",
+          "name": "코스맥스",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "UI Designer",
+          "clean": "UI Designer",
+          "key": "uidesigner",
+          "role_core": null,
+          "detail": "UI Designer",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        },
+        {
+          "raw": "그라파나",
+          "clean": "그라파나",
+          "key": "그라파나",
+          "name": "그라파나"
+        },
+        {
+          "raw": "Pyhon",
+          "clean": "Pyhon",
+          "key": "pyhon",
+          "name": "Pyhon"
+        },
+        {
+          "raw": "IIS (microsoft iis)",
+          "clean": "IIS (microsoft iis)",
+          "key": "iismicrosoftiis",
+          "name": "IIS (microsoft iis)"
+        },
+        {
+          "raw": "ZABBIX",
+          "clean": "ZABBIX",
+          "key": "zabbix",
+          "name": "ZABBIX"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "UI/UX 개선으로 사용자 만족도 20% 증가<br>테스트 통과율 95% 도달",
+      "start_date": {
+        "raw": "20240126",
+        "value": "2024-01-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240930",
+        "value": "2024-09-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": true,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V337:41",
+      "file_id": "V337",
+      "line": 41,
+      "period_group": null,
+      "project": {
+        "raw": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clean": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "key": "23년카카오뱅크고객상담ai플랫폼",
+        "name": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "year": 2023,
+        "name_without_year": "카카오뱅크 고객 상담 AI 플랫폼",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크고객상담ai플랫폼",
+        "key_without_suffix": "23년카카오뱅크고객상담ai플랫폼",
+        "program_name_key": "카카오뱅크고객상담ai플랫폼"
+      },
+      "domains": [
+        "1금융"
+      ],
+      "clients": [
+        {
+          "raw": "카카오뱅크(주)",
+          "clean": "카카오뱅크(주)",
+          "key": "카카오뱅크",
+          "name": "카카오뱅크",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Backend Developer 역할; DB",
+          "clean": "Backend Developer 역할; DB",
+          "key": "backenddeveloper역할db",
+          "role_core": "백엔드 개발자",
+          "detail": "역할; DB",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Pandas",
+          "clean": "Pandas",
+          "key": "pandas",
+          "name": "Pandas"
+        },
+        {
+          "raw": "PGVECTOR",
+          "clean": "PGVECTOR",
+          "key": "pgvector",
+          "name": "PGVECTOR"
+        },
+        {
+          "raw": "Pythn",
+          "clean": "Pythn",
+          "key": "pythn",
+          "name": "Pythn"
+        },
+        {
+          "raw": "tls",
+          "clean": "tls",
+          "key": "tls",
+          "name": "tls"
+        },
+        {
+          "raw": "sklearn",
+          "clean": "sklearn",
+          "key": "sklearn",
+          "name": "sklearn"
+        },
+        {
+          "raw": "Docker",
+          "clean": "Docker",
+          "key": "docker",
+          "name": "Docker"
+        }
+      ],
+      "achievement": "고객 만족도 10% 향상<br>응답 시간 30% 단축",
+      "start_date": {
+        "raw": "20230910",
+        "value": "2023-09-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240430",
+        "value": "2024-04-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V337:42",
+      "file_id": "V337",
+      "line": 42,
+      "period_group": null,
+      "project": {
+        "raw": "2022년 통합 민원 업무 운영(부산광역시)",
+        "clean": "2022년 통합 민원 업무 운영(부산광역시)",
+        "key": "2022년통합민원업무운영부산광역시",
+        "name": "2022년 통합 민원 업무 운영(부산광역시)",
+        "year": 2022,
+        "name_without_year": "통합 민원 업무 운영(부산광역시)",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "통합민원업무운영부산광역시",
+        "key_without_suffix": "2022년통합민원업무운영부산광역시",
+        "program_name_key": "통합민원업무부산광역시"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "BusanMetroGov",
+          "clean": "BusanMetroGov",
+          "key": "busanmetrogov",
+          "name": "BusanMetroGov",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PM",
+          "clean": "PM",
+          "key": "pm",
+          "role_core": "PM",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "민원 처리 속도 25% 향상<br>상담률 15% 증가",
+      "start_date": {
+        "raw": "20220413",
+        "value": "2022-04-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20221231",
+        "value": "2022-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V337:43",
+      "file_id": "V337",
+      "line": 43,
+      "period_group": null,
+      "project": {
+        "raw": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clean": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "key": "한국산업인력공단2022년직업능력데이터허브운영",
+        "name": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "year": 2022,
+        "name_without_year": "[한국산업인력공단] 직업 능력 데이터 허브 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국산업인력공단직업능력데이터허브운영",
+        "key_without_suffix": "한국산업인력공단2022년직업능력데이터허브운영",
+        "program_name_key": "한국산업인력공단직업능력데이터허브"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "HRDK",
+          "clean": "HRDK",
+          "key": "hrdk",
+          "name": "HRDK",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프로젝트TA",
+          "clean": "프로젝트TA",
+          "key": "프로젝트ta",
+          "role_core": "TA",
+          "detail": "프로젝트",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "nifi",
+          "clean": "nifi",
+          "key": "nifi",
+          "name": "nifi"
+        },
+        {
+          "raw": "엔진엑스",
+          "clean": "엔진엑스",
+          "key": "엔진엑스",
+          "name": "엔진엑스"
+        },
+        {
+          "raw": "Pandas",
+          "clean": "Pandas",
+          "key": "pandas",
+          "name": "Pandas"
+        },
+        {
+          "raw": "Dbeaver",
+          "clean": "Dbeaver",
+          "key": "dbeaver",
+          "name": "Dbeaver"
+        },
+        {
+          "raw": "postman",
+          "clean": "postman",
+          "key": "postman",
+          "name": "postman"
+        }
+      ],
+      "achievement": "데이터 정확도 98% 유지<br>플랫폼 가동률 100% 달성",
+      "start_date": {
+        "raw": "20220328",
+        "value": "2022-03-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20221231",
+        "value": "2022-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V337:44",
+      "file_id": "V337",
+      "line": 44,
+      "period_group": null,
+      "project": {
+        "raw": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "clean": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "key": "카카오뱅크고객상담ai플랫폼구축prj",
+        "name": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "year": null,
+        "name_without_year": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크고객상담ai플랫폼구축prj",
+        "key_without_suffix": "카카오뱅크고객상담ai플랫폼구축prj",
+        "program_name_key": "카카오뱅크고객상담ai플랫폼prj"
+      },
+      "domains": [
+        "1금융"
+      ],
+      "clients": [
+        {
+          "raw": "㈜카카오뱅크",
+          "clean": "(주)카카오뱅크",
+          "key": "카카오뱅크",
+          "name": "카카오뱅크",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Cloud TA",
+          "clean": "Cloud TA",
+          "key": "cloudta",
+          "role_core": "TA",
+          "detail": "Cloud",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "AI 상담 시스템 운영으로 상담 건수 50% 증가<br>운영 비용 20% 감소",
+      "start_date": {
+        "raw": "20220209",
+        "value": "2022-02-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230630",
+        "value": "2023-06-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V337:45",
+      "file_id": "V337",
+      "line": 45,
+      "period_group": null,
+      "project": {
+        "raw": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+        "clean": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+        "key": "노랑풍선2022년여행상담지식검색운영분석설계",
+        "name": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+        "year": 2022,
+        "name_without_year": "노랑풍선 여행 상담 지식 검색 운영_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "노랑풍선여행상담지식검색운영분석설계",
+        "key_without_suffix": "노랑풍선2022년여행상담지식검색운영",
+        "program_name_key": "노랑풍선여행상담지식검색분석설계"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "㈜노랑풍선",
+          "clean": "(주)노랑풍선",
+          "key": "노랑풍선",
+          "name": "노랑풍선",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [],
+      "skills": [],
+      "achievement": "사용자 피드백을 통한 서비스 개선<br>이용자 수 30% 증가",
+      "start_date": {
+        "raw": "20220103",
+        "value": "2022-01-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220930",
+        "value": "2022-09-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V337:46",
+      "file_id": "V337",
+      "line": 46,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "국민연금공단",
+          "clean": "국민연금공단",
+          "key": "국민연금공단",
+          "name": "국민연금공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프로젝트TA",
+          "clean": "프로젝트TA",
+          "key": "프로젝트ta",
+          "role_core": "TA",
+          "detail": "프로젝트",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "포스트맨",
+          "clean": "포스트맨",
+          "key": "포스트맨",
+          "name": "포스트맨"
+        },
+        {
+          "raw": "py.test",
+          "clean": "py.test",
+          "key": "py.test",
+          "name": "py.test"
+        },
+        {
+          "raw": "ORT (ONNX Runtime)",
+          "clean": "ORT (ONNX Runtime)",
+          "key": "ortonnxruntime",
+          "name": "ORT (ONNX Runtime)"
+        },
+        {
+          "raw": "Pandas",
+          "clean": "Pandas",
+          "key": "pandas",
+          "name": "Pandas"
+        }
+      ],
+      "achievement": "상담 효율 40% 증가<br>AI 응답 정확도 95% 달성",
+      "start_date": {
+        "raw": "20210118",
+        "value": "2021-01-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20211031",
+        "value": "2021-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V337:47",
+      "file_id": "V337",
+      "line": 47,
+      "period_group": null,
+      "project": {
+        "raw": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "clean": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "key": "2020년한국교육학술정보원교육데이터연계고도화1팀",
+        "name": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "year": 2020,
+        "name_without_year": "한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국교육학술정보원교육데이터연계고도화1팀",
+        "key_without_suffix": "2020년한국교육학술정보원교육데이터연계고도화",
+        "program_name_key": "한국교육학술정보원교육데이터연계1팀"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [],
+      "roles": [
+        {
+          "raw": "Ta",
+          "clean": "Ta",
+          "key": "ta",
+          "role_core": "TA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Tableau",
+          "clean": "Tableau",
+          "key": "tableau",
+          "name": "Tableau"
+        },
+        {
+          "raw": "패스트API",
+          "clean": "패스트API",
+          "key": "패스트api",
+          "name": "패스트API"
+        }
+      ],
+      "achievement": "시스템 가용성 95% 유지<br>데이터 처리 시간 20% 단축",
+      "start_date": {
+        "raw": "20200709",
+        "value": "2020-07-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20210105",
+        "value": "2021-01-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": null,
+      "flags": {
+        "internal_unclear": true,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V337:19",
+      "sentence": "전문적인 Infra 설계 및 운영 경험 보유"
+    },
+    {
+      "row_id": "V337:20",
+      "sentence": "백엔드 시스템 개발 및 최적화 능력"
+    },
+    {
+      "row_id": "V337:21",
+      "sentence": "복잡한 문제 해결을 위한 분석적 접근"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V337:26",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V337:27",
+      "category": null,
+      "skill": {
+        "raw": "SAP / BTP (BUSINESS TECHNOLOGY PLATFORM)",
+        "clean": "SAP / BTP (BUSINESS TECHNOLOGY PLATFORM)",
+        "key": "sapbtpbusinesstechnologyplatform"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V337:28",
+      "category": null,
+      "skill": {
+        "raw": "kafka",
+        "clean": "kafka",
+        "key": "kafka"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V337:29",
+      "category": null,
+      "skill": {
+        "raw": "sciklet-learn",
+        "clean": "sciklet-learn",
+        "key": "scikletlearn"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V337:30",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 소통관리",
+        "clean": "프로젝트 소통관리",
+        "key": "프로젝트소통관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V337:31",
+      "category": null,
+      "skill": {
+        "raw": "Nginx",
+        "clean": "Nginx",
+        "key": "nginx"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V337:32",
+      "category": null,
+      "skill": {
+        "raw": "microsoft azure",
+        "clean": "microsoft azure",
+        "key": "microsoftazure"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V337:33",
+      "category": null,
+      "skill": {
+        "raw": "docker",
+        "clean": "docker",
+        "key": "docker"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V337:34",
+      "category": null,
+      "skill": {
+        "raw": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "clean": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "key": "iaaspaas적용provisioning&configuration"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V337:35",
+      "category": null,
+      "skill": {
+        "raw": "NEXCORE J2EE",
+        "clean": "NEXCORE J2EE",
+        "key": "nexcorej2ee"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V337:63",
+      "name": {
+        "raw": "리눅스마스터 2급",
+        "clean": "리눅스마스터 2급",
+        "key": "리눅스마스터2급"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국정보통신진흥협회",
+        "clean": "한국정보통신진흥협회",
+        "key": "한국정보통신진흥협회",
+        "name": "한국정보통신진흥협회",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-12-17",
+        "value": "2025-12-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V337:64",
+      "name": {
+        "raw": "Ccie",
+        "clean": "Ccie",
+        "key": "ccie"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Cisco",
+        "clean": "Cisco",
+        "key": "cisco",
+        "name": "Cisco",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-06-04",
+        "value": "2024-06-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V337:65",
+      "name": {
+        "raw": "Ccie",
+        "clean": "Ccie",
+        "key": "ccie"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Cisco",
+        "clean": "Cisco",
+        "key": "cisco",
+        "name": "Cisco",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-01-30",
+        "value": "2024-01-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V337:75",
+      "title": "우수 직원상",
+      "award_date": {
+        "raw": "2021-05-13",
+        "value": "2021-05-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사부",
+      "reason": "탁월한 성과를 통한 팀 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V337:76",
+      "title": "최우수 프로젝트상",
+      "award_date": {
+        "raw": "2023-06-23",
+        "value": "2023-06-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "프로젝트 발주처",
+      "reason": "프로젝트 성공적인 완료에 대한 공로",
+      "errors": []
+    },
+    {
+      "row_id": "V337:77",
+      "title": "모범 사례 공유상",
+      "award_date": {
+        "raw": "2021-01-10",
+        "value": "2021-01-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "사내 포럼",
+      "reason": "혁신적인 접근 방식으로 많은 팀에 귀감",
+      "errors": []
+    },
+    {
+      "row_id": "V337:78",
+      "title": "팀 리더십 상",
+      "award_date": {
+        "raw": "2024-06-24",
+        "value": "2024-06-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "운영팀",
+      "reason": "팀의 목표 달성을 위한 탁월한 리더십",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V337:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V337:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "코스맥스 ‘24년 품질 시험 이력 관리 운영",
+      "clean": "코스맥스 '24년 품질 시험 이력 관리 운영",
+      "key": "코스맥스24년품질시험이력관리운영",
+      "attrs": {
+        "name": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "year": 2024,
+        "name_without_year": "코스맥스 품질 시험 이력 관리 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "코스맥스품질시험이력관리운영",
+        "key_without_suffix": "코스맥스24년품질시험이력관리운영",
+        "program_name_key": "코스맥스품질시험이력관리"
+      },
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V337:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "코스맥스",
+      "clean": "코스맥스",
+      "key": "코스맥스",
+      "attrs": {
+        "name": "코스맥스",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:40:role:0",
+      "type": "ROLE",
+      "row_id": "V337:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "UI Designer",
+      "clean": "UI Designer",
+      "key": "uidesigner",
+      "attrs": {
+        "role_core": null,
+        "detail": "UI Designer",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V337:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V337:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "그라파나",
+      "clean": "그라파나",
+      "key": "그라파나",
+      "attrs": {
+        "name": "그라파나"
+      },
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:40:skills:2",
+      "type": "SKILL",
+      "row_id": "V337:40",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Pyhon",
+      "clean": "Pyhon",
+      "key": "pyhon",
+      "attrs": {
+        "name": "Pyhon"
+      },
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:40:skills:3",
+      "type": "SKILL",
+      "row_id": "V337:40",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "IIS (microsoft iis)",
+      "clean": "IIS (microsoft iis)",
+      "key": "iismicrosoftiis",
+      "attrs": {
+        "name": "IIS (microsoft iis)"
+      },
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:40:skills:4",
+      "type": "SKILL",
+      "row_id": "V337:40",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "ZABBIX",
+      "clean": "ZABBIX",
+      "key": "zabbix",
+      "attrs": {
+        "name": "ZABBIX"
+      },
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:40:skills:5",
+      "type": "SKILL",
+      "row_id": "V337:40",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V337:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "코스맥스 '24년 품질 시험 이력 관리 운영",
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2024-01-26",
+        "end": "2024-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:project:0",
+      "type": "PROJECT",
+      "row_id": "V337:41",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+      "clean": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+      "key": "23년카카오뱅크고객상담ai플랫폼",
+      "attrs": {
+        "name": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "year": 2023,
+        "name_without_year": "카카오뱅크 고객 상담 AI 플랫폼",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크고객상담ai플랫폼",
+        "key_without_suffix": "23년카카오뱅크고객상담ai플랫폼",
+        "program_name_key": "카카오뱅크고객상담ai플랫폼"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V337:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "카카오뱅크(주)",
+      "clean": "카카오뱅크(주)",
+      "key": "카카오뱅크",
+      "attrs": {
+        "name": "카카오뱅크",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:role:0",
+      "type": "ROLE",
+      "row_id": "V337:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Backend Developer 역할; DB",
+      "clean": "Backend Developer 역할; DB",
+      "key": "backenddeveloper역할db",
+      "attrs": {
+        "role_core": "백엔드 개발자",
+        "detail": "역할; DB",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:skills:0",
+      "type": "SKILL",
+      "row_id": "V337:41",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Pandas",
+      "clean": "Pandas",
+      "key": "pandas",
+      "attrs": {
+        "name": "Pandas"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:skills:1",
+      "type": "SKILL",
+      "row_id": "V337:41",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "PGVECTOR",
+      "clean": "PGVECTOR",
+      "key": "pgvector",
+      "attrs": {
+        "name": "PGVECTOR"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:skills:2",
+      "type": "SKILL",
+      "row_id": "V337:41",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Pythn",
+      "clean": "Pythn",
+      "key": "pythn",
+      "attrs": {
+        "name": "Pythn"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:skills:3",
+      "type": "SKILL",
+      "row_id": "V337:41",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "tls",
+      "clean": "tls",
+      "key": "tls",
+      "attrs": {
+        "name": "tls"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:skills:4",
+      "type": "SKILL",
+      "row_id": "V337:41",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "sklearn",
+      "clean": "sklearn",
+      "key": "sklearn",
+      "attrs": {
+        "name": "sklearn"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:skills:5",
+      "type": "SKILL",
+      "row_id": "V337:41",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "Docker",
+      "clean": "Docker",
+      "key": "docker",
+      "attrs": {
+        "name": "Docker"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V337:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "1금융",
+      "clean": "1금융",
+      "key": "1금융",
+      "attrs": {},
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2023-09-10",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:42:project:0",
+      "type": "PROJECT",
+      "row_id": "V337:42",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2022년 통합 민원 업무 운영(부산광역시)",
+      "clean": "2022년 통합 민원 업무 운영(부산광역시)",
+      "key": "2022년통합민원업무운영부산광역시",
+      "attrs": {
+        "name": "2022년 통합 민원 업무 운영(부산광역시)",
+        "year": 2022,
+        "name_without_year": "통합 민원 업무 운영(부산광역시)",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "통합민원업무운영부산광역시",
+        "key_without_suffix": "2022년통합민원업무운영부산광역시",
+        "program_name_key": "통합민원업무부산광역시"
+      },
+      "context": {
+        "project": "2022년 통합 민원 업무 운영(부산광역시)",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-04-13",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:42:client:0",
+      "type": "CLIENT",
+      "row_id": "V337:42",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "BusanMetroGov",
+      "clean": "BusanMetroGov",
+      "key": "busanmetrogov",
+      "attrs": {
+        "name": "BusanMetroGov",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2022년 통합 민원 업무 운영(부산광역시)",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-04-13",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:42:role:0",
+      "type": "ROLE",
+      "row_id": "V337:42",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PM",
+      "clean": "PM",
+      "key": "pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2022년 통합 민원 업무 운영(부산광역시)",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-04-13",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:42:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V337:42",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "2022년 통합 민원 업무 운영(부산광역시)",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-04-13",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:43:project:0",
+      "type": "PROJECT",
+      "row_id": "V337:43",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+      "clean": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+      "key": "한국산업인력공단2022년직업능력데이터허브운영",
+      "attrs": {
+        "name": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "year": 2022,
+        "name_without_year": "[한국산업인력공단] 직업 능력 데이터 허브 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국산업인력공단직업능력데이터허브운영",
+        "key_without_suffix": "한국산업인력공단2022년직업능력데이터허브운영",
+        "program_name_key": "한국산업인력공단직업능력데이터허브"
+      },
+      "context": {
+        "project": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-03-28",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:43:client:0",
+      "type": "CLIENT",
+      "row_id": "V337:43",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "HRDK",
+      "clean": "HRDK",
+      "key": "hrdk",
+      "attrs": {
+        "name": "HRDK",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-03-28",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:43:role:0",
+      "type": "ROLE",
+      "row_id": "V337:43",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프로젝트TA",
+      "clean": "프로젝트TA",
+      "key": "프로젝트ta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "프로젝트",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-03-28",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:43:skills:0",
+      "type": "SKILL",
+      "row_id": "V337:43",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "nifi",
+      "clean": "nifi",
+      "key": "nifi",
+      "attrs": {
+        "name": "nifi"
+      },
+      "context": {
+        "project": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-03-28",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:43:skills:1",
+      "type": "SKILL",
+      "row_id": "V337:43",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "엔진엑스",
+      "clean": "엔진엑스",
+      "key": "엔진엑스",
+      "attrs": {
+        "name": "엔진엑스"
+      },
+      "context": {
+        "project": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-03-28",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:43:skills:2",
+      "type": "SKILL",
+      "row_id": "V337:43",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Pandas",
+      "clean": "Pandas",
+      "key": "pandas",
+      "attrs": {
+        "name": "Pandas"
+      },
+      "context": {
+        "project": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-03-28",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:43:skills:3",
+      "type": "SKILL",
+      "row_id": "V337:43",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Dbeaver",
+      "clean": "Dbeaver",
+      "key": "dbeaver",
+      "attrs": {
+        "name": "Dbeaver"
+      },
+      "context": {
+        "project": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-03-28",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:43:skills:4",
+      "type": "SKILL",
+      "row_id": "V337:43",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "postman",
+      "clean": "postman",
+      "key": "postman",
+      "attrs": {
+        "name": "postman"
+      },
+      "context": {
+        "project": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-03-28",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:43:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V337:43",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "[한국산업인력공단] 2022년 직업 능력 데이터 허브 운영",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-03-28",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:44:project:0",
+      "type": "PROJECT",
+      "row_id": "V337:44",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+      "clean": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+      "key": "카카오뱅크고객상담ai플랫폼구축prj",
+      "attrs": {
+        "name": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "year": null,
+        "name_without_year": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크고객상담ai플랫폼구축prj",
+        "key_without_suffix": "카카오뱅크고객상담ai플랫폼구축prj",
+        "program_name_key": "카카오뱅크고객상담ai플랫폼prj"
+      },
+      "context": {
+        "project": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2022-02-09",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:44:client:0",
+      "type": "CLIENT",
+      "row_id": "V337:44",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜카카오뱅크",
+      "clean": "(주)카카오뱅크",
+      "key": "카카오뱅크",
+      "attrs": {
+        "name": "카카오뱅크",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2022-02-09",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:44:role:0",
+      "type": "ROLE",
+      "row_id": "V337:44",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Cloud TA",
+      "clean": "Cloud TA",
+      "key": "cloudta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "Cloud",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2022-02-09",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:44:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V337:44",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "1금융",
+      "clean": "1금융",
+      "key": "1금융",
+      "attrs": {},
+      "context": {
+        "project": "카카오뱅크 고객 상담 AI 플랫폼 구축 PRJ",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2022-02-09",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:45:project:0",
+      "type": "PROJECT",
+      "row_id": "V337:45",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+      "clean": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+      "key": "노랑풍선2022년여행상담지식검색운영분석설계",
+      "attrs": {
+        "name": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+        "year": 2022,
+        "name_without_year": "노랑풍선 여행 상담 지식 검색 운영_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "노랑풍선여행상담지식검색운영분석설계",
+        "key_without_suffix": "노랑풍선2022년여행상담지식검색운영",
+        "program_name_key": "노랑풍선여행상담지식검색분석설계"
+      },
+      "context": {
+        "project": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+        "clients": [
+          "노랑풍선"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-03",
+        "end": "2022-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:45:client:0",
+      "type": "CLIENT",
+      "row_id": "V337:45",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜노랑풍선",
+      "clean": "(주)노랑풍선",
+      "key": "노랑풍선",
+      "attrs": {
+        "name": "노랑풍선",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+        "clients": [
+          "노랑풍선"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-03",
+        "end": "2022-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:45:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V337:45",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "노랑풍선 2022년 여행 상담 지식 검색 운영_분석설계",
+        "clients": [
+          "노랑풍선"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-03",
+        "end": "2022-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:46:client:0",
+      "type": "CLIENT",
+      "row_id": "V337:46",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "국민연금공단",
+      "clean": "국민연금공단",
+      "key": "국민연금공단",
+      "attrs": {
+        "name": "국민연금공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-01-18",
+        "end": "2021-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:46:role:0",
+      "type": "ROLE",
+      "row_id": "V337:46",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프로젝트TA",
+      "clean": "프로젝트TA",
+      "key": "프로젝트ta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "프로젝트",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-01-18",
+        "end": "2021-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:46:skills:0",
+      "type": "SKILL",
+      "row_id": "V337:46",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "포스트맨",
+      "clean": "포스트맨",
+      "key": "포스트맨",
+      "attrs": {
+        "name": "포스트맨"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-01-18",
+        "end": "2021-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:46:skills:1",
+      "type": "SKILL",
+      "row_id": "V337:46",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "py.test",
+      "clean": "py.test",
+      "key": "py.test",
+      "attrs": {
+        "name": "py.test"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-01-18",
+        "end": "2021-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:46:skills:2",
+      "type": "SKILL",
+      "row_id": "V337:46",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "ORT (ONNX Runtime)",
+      "clean": "ORT (ONNX Runtime)",
+      "key": "ortonnxruntime",
+      "attrs": {
+        "name": "ORT (ONNX Runtime)"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-01-18",
+        "end": "2021-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:46:skills:3",
+      "type": "SKILL",
+      "row_id": "V337:46",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Pandas",
+      "clean": "Pandas",
+      "key": "pandas",
+      "attrs": {
+        "name": "Pandas"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-01-18",
+        "end": "2021-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:46:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V337:46",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2021-01-18",
+        "end": "2021-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:47:project:0",
+      "type": "PROJECT",
+      "row_id": "V337:47",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+      "clean": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+      "key": "2020년한국교육학술정보원교육데이터연계고도화1팀",
+      "attrs": {
+        "name": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "year": 2020,
+        "name_without_year": "한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국교육학술정보원교육데이터연계고도화1팀",
+        "key_without_suffix": "2020년한국교육학술정보원교육데이터연계고도화",
+        "program_name_key": "한국교육학술정보원교육데이터연계1팀"
+      },
+      "context": {
+        "project": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2020-07-09",
+        "end": "2021-01-05",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:47:role:0",
+      "type": "ROLE",
+      "row_id": "V337:47",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Ta",
+      "clean": "Ta",
+      "key": "ta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2020-07-09",
+        "end": "2021-01-05",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:47:skills:0",
+      "type": "SKILL",
+      "row_id": "V337:47",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Tableau",
+      "clean": "Tableau",
+      "key": "tableau",
+      "attrs": {
+        "name": "Tableau"
+      },
+      "context": {
+        "project": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2020-07-09",
+        "end": "2021-01-05",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:47:skills:1",
+      "type": "SKILL",
+      "row_id": "V337:47",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "패스트API",
+      "clean": "패스트API",
+      "key": "패스트api",
+      "attrs": {
+        "name": "패스트API"
+      },
+      "context": {
+        "project": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2020-07-09",
+        "end": "2021-01-05",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:47:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V337:47",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "2020년 한국교육학술정보원 교육 데이터 연계 고도화-1팀",
+        "clients": [],
+        "domains": [
+          "공공"
+        ],
+        "start": "2020-07-09",
+        "end": "2021-01-05",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V337:52:team:0",
+      "type": "TEAM",
+      "row_id": "V337:52",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Data Cener1팀",
+      "clean": "Data Cener1팀",
+      "key": "datacener1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-11-19",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V337:53:team:0",
+      "type": "TEAM",
+      "row_id": "V337:53",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "금융서비스5 팀",
+      "clean": "금융서비스5 팀",
+      "key": "금융서비스5팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-09-02",
+        "end": "2025-11-18",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V337:54:team:0",
+      "type": "TEAM",
+      "row_id": "V337:54",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Infra운영1팀",
+      "clean": "Infra운영1팀",
+      "key": "infra운영1팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-06-04",
+        "end": "2025-09-01",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V337:55:team:0",
+      "type": "TEAM",
+      "row_id": "V337:55",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Platform운영 2",
+      "clean": "Platform운영 2",
+      "key": "platform운영2",
+      "attrs": {},
+      "context": {
+        "start": "2021-03-11",
+        "end": "2023-06-03",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V337:56:team:0",
+      "type": "TEAM",
+      "row_id": "V337:56",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Gen.ai서비스2팀",
+      "clean": "Gen.ai서비스2팀",
+      "key": "gen.ai서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2021-02-21",
+        "end": "2021-03-10",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V337:57:team:0",
+      "type": "TEAM",
+      "row_id": "V337:57",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "국방_soc사업팀",
+      "clean": "국방_soc사업팀",
+      "key": "국방soc사업팀",
+      "attrs": {},
+      "context": {
+        "start": "2020-09-14",
+        "end": "2021-02-20",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V337:58:team:0",
+      "type": "TEAM",
+      "row_id": "V337:58",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Test Center팀",
+      "clean": "Test Center팀",
+      "key": "testcenter팀",
+      "attrs": {},
+      "context": {
+        "start": "2020-07-09",
+        "end": "2020-09-13",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V337:13:job:0",
+      "type": "JOB",
+      "row_id": "V337:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "아키텍트",
+      "clean": "아키텍트",
+      "key": "아키텍트",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "PRO",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V337:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V337:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "PRO",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V337:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V337:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "InfraArchitect",
+      "clean": "InfraArchitect",
+      "key": "infraarchitect",
+      "attrs": {},
+      "context": {
+        "job": "아키텍트",
+        "job_grade": "PRO",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V337:14:job:0",
+      "type": "JOB",
+      "row_id": "V337:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "SW개발",
+      "clean": "SW개발",
+      "key": "sw개발",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V337:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V337:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V337:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V337:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Back end Development",
+      "clean": "Back end Development",
+      "key": "backenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V337:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "SAP / BTP (BUSINESS TECHNOLOGY PLATFORM)",
+      "clean": "SAP / BTP (BUSINESS TECHNOLOGY PLATFORM)",
+      "key": "sapbtpbusinesstechnologyplatform",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "kafka",
+      "clean": "kafka",
+      "key": "kafka",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sciklet-learn",
+      "clean": "sciklet-learn",
+      "key": "scikletlearn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 소통관리",
+      "clean": "프로젝트 소통관리",
+      "key": "프로젝트소통관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Nginx",
+      "clean": "Nginx",
+      "key": "nginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "microsoft azure",
+      "clean": "microsoft azure",
+      "key": "microsoftazure",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "docker",
+      "clean": "docker",
+      "key": "docker",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:34:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:34",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "IaaS/PaaS 적용(Provisioning & Configuration)",
+      "clean": "IaaS/PaaS 적용(Provisioning & Configuration)",
+      "key": "iaaspaas적용provisioning&configuration",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:35:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V337:35",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "NEXCORE J2EE",
+      "clean": "NEXCORE J2EE",
+      "key": "nexcorej2ee",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V337:63:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V337:63",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "리눅스마스터 2급",
+      "clean": "리눅스마스터 2급",
+      "key": "리눅스마스터2급",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-12-17",
+        "name": "리눅스마스터 2급",
+        "issuer": "한국정보통신진흥협회"
+      }
+    },
+    {
+      "mention_id": "V337:64:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V337:64",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Ccie",
+      "clean": "Ccie",
+      "key": "ccie",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-06-04",
+        "name": "Ccie",
+        "issuer": "Cisco"
+      }
+    },
+    {
+      "mention_id": "V337:65:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V337:65",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Ccie",
+      "clean": "Ccie",
+      "key": "ccie",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-01-30",
+        "name": "Ccie",
+        "issuer": "Cisco"
+      }
+    }
+  ]
+}

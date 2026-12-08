@@ -1,0 +1,1012 @@
+{
+  "file_id": "V369",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V369:8",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.2년",
+        "근속연수": "0.8년"
+      }
+    },
+    {
+      "id": "V369:13",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "Frontend Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 2개월",
+        "스킬셋 부여일": "2026-08-05",
+        "설명": "• 최신 프론트엔드 프레임워크 활용 가능<br>• 효과적인 코드 리뷰 및 피드백 제공<br>• 신규 프로젝트에서 기초적인 프론트엔드 개발 경험을 쌓음<br>• UI/UX 디자인 요소를 고려한 개발 능력 향상"
+      }
+    },
+    {
+      "id": "V369:25",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V369:26",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Node.js",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V369:27",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Vue.js",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V369:28",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JQUERY",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V369:29",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Jsp",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V369:34",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "고객사": "SKGasCorp",
+        "도메인": "제조(대내) Process",
+        "수행역할": "수석 UI/UX 디자이너",
+        "시작일": "0년 1개월",
+        "종료일": "",
+        "보유기술": "prometheus / Oracle DB (ORACLE DATABASE)",
+        "고객커버범위": "-",
+        "주요성과": "운영 안정성 20% 향상<br>사용자 피드백 반영한 UI 개선"
+      }
+    },
+    {
+      "id": "V369:35",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "유진 테크 본사",
+        "도메인": "제조 대외",
+        "수행역할": "UX 디자이너",
+        "시작일": "20260122",
+        "종료일": "20260131",
+        "보유기술": "NUGET<br>asp.net core",
+        "고객커버범위": "-",
+        "주요성과": "서비스 품질 15% 향상<br>고객 만족도 조사 결과 90% 이상 달성"
+      }
+    },
+    {
+      "id": "V369:40",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 40,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업 1",
+        "발령 기간": "1년 0개월",
+        "시작일": "2026-01-19",
+        "종료일": "2027-01-23",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK가스 공정 생산 실적 관리 고도화 시스템 유지보수 — UI/UX 디자이너"
+      }
+    },
+    {
+      "id": "V369:45",
+      "member_id": null,
+      "file_id": "V369",
+      "line": 45,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Databricks Certified Data Engineer Associate",
+        "발급기관": "Databricks",
+        "구분": "Vendor인증",
+        "취득일": "2026-04-07"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V369:8",
+    "total_years": 1.2,
+    "tenure_years": 0.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V369:13",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Frontend Development",
+        "clean": "Frontend Development",
+        "key": "frontenddevelopment"
+      },
+      "level": 1,
+      "career": "1년 2개월",
+      "career_months": 14,
+      "granted_date": {
+        "raw": "2026-08-05",
+        "value": "2026-08-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V369:40",
+      "team": {
+        "raw": "서비스사업 1",
+        "clean": "서비스사업 1",
+        "key": "서비스사업1"
+      },
+      "assignment_item": [
+        "UI/UX 디자이너"
+      ],
+      "start_date": {
+        "raw": "2026-01-19",
+        "value": "2026-01-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-01-23",
+        "value": "2027-01-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V369:34",
+      "file_id": "V369",
+      "line": 34,
+      "period_group": null,
+      "project": {
+        "raw": "‘25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "clean": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "key": "25년sk가스공정생산실적관리고도화시스템유지보수",
+        "name": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "year": 2025,
+        "name_without_year": "SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화",
+          "유지보수"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk가스공정생산실적관리고도화시스템유지보수",
+        "key_without_suffix": "25년sk가스공정생산실적관리고도화시스템유지보수",
+        "program_name_key": "sk가스공정생산실적관리시스템"
+      },
+      "domains": [
+        "제조(대내) Process"
+      ],
+      "clients": [
+        {
+          "raw": "SKGasCorp",
+          "clean": "SKGasCorp",
+          "key": "skgascorp",
+          "name": "SKGasCorp",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "수석 UI/UX 디자이너",
+          "clean": "수석 UI/UX 디자이너",
+          "key": "수석uiux디자이너",
+          "role_core": "UI/UX 디자이너",
+          "detail": null,
+          "titles": [
+            "수석"
+          ],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        },
+        {
+          "raw": "Oracle DB (ORACLE DATABASE)",
+          "clean": "Oracle DB (ORACLE DATABASE)",
+          "key": "oracledboracledatabase",
+          "name": "Oracle DB (ORACLE DATABASE)"
+        }
+      ],
+      "achievement": "운영 안정성 20% 향상<br>사용자 피드백 반영한 UI 개선",
+      "start_date": {
+        "raw": "0년 1개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V369:35",
+      "file_id": "V369",
+      "line": 35,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "유진 테크 본사",
+          "clean": "유진 테크 본사",
+          "key": "유진테크본사",
+          "name": "유진 테크 본사",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "UX 디자이너",
+          "clean": "UX 디자이너",
+          "key": "ux디자이너",
+          "role_core": null,
+          "detail": "UX 디자이너",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "NUGET",
+          "clean": "NUGET",
+          "key": "nuget",
+          "name": "NUGET"
+        },
+        {
+          "raw": "asp.net core",
+          "clean": "asp.net core",
+          "key": "asp.netcore",
+          "name": "asp.net core"
+        }
+      ],
+      "achievement": "서비스 품질 15% 향상<br>고객 만족도 조사 결과 90% 이상 달성",
+      "start_date": {
+        "raw": "20260122",
+        "value": "2026-01-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20260131",
+        "value": "2026-01-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": true,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V369:18",
+      "sentence": "사용자 경험을 최적화하기 위한 UI/UX 디자인 역량 보유"
+    },
+    {
+      "row_id": "V369:19",
+      "sentence": "효율적인 프론트엔드 개발 능력 갖춤"
+    },
+    {
+      "row_id": "V369:20",
+      "sentence": "문제 해결을 위한 창의적인 사고 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V369:25",
+      "category": null,
+      "skill": {
+        "raw": "Java",
+        "clean": "Java",
+        "key": "java"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V369:26",
+      "category": null,
+      "skill": {
+        "raw": "Node.js",
+        "clean": "Node.js",
+        "key": "node.js"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V369:27",
+      "category": null,
+      "skill": {
+        "raw": "Vue.js",
+        "clean": "Vue.js",
+        "key": "vue.js"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V369:28",
+      "category": null,
+      "skill": {
+        "raw": "JQUERY",
+        "clean": "JQUERY",
+        "key": "jquery"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V369:29",
+      "category": null,
+      "skill": {
+        "raw": "Jsp",
+        "clean": "Jsp",
+        "key": "jsp"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V369:45",
+      "name": {
+        "raw": "Databricks Certified Data Engineer Associate",
+        "clean": "Databricks Certified Data Engineer Associate",
+        "key": "databrickscertifieddataengineerassociate"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Databricks",
+        "clean": "Databricks",
+        "key": "databricks",
+        "name": "Databricks",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-04-07",
+        "value": "2026-04-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V369:55",
+      "title": "우수 프로젝트 개발자",
+      "award_date": {
+        "raw": "2026-02-13",
+        "value": "2026-02-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "서비스사업1팀",
+      "reason": "팀의 목표 달성을 위한 핵심 기여로 인정받음",
+      "errors": []
+    },
+    {
+      "row_id": "V369:56",
+      "title": "최우수 디자인상",
+      "award_date": {
+        "raw": "2026-07-23",
+        "value": "2026-07-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "고객 서비스 부서",
+      "reason": "사용자 경험 개선에 대한 기여가 높이 평가됨",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V369:34:project:0",
+      "type": "PROJECT",
+      "row_id": "V369:34",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+      "clean": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+      "key": "25년sk가스공정생산실적관리고도화시스템유지보수",
+      "attrs": {
+        "name": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "year": 2025,
+        "name_without_year": "SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화",
+          "유지보수"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "sk가스공정생산실적관리고도화시스템유지보수",
+        "key_without_suffix": "25년sk가스공정생산실적관리고도화시스템유지보수",
+        "program_name_key": "sk가스공정생산실적관리시스템"
+      },
+      "context": {
+        "project": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:34:client:0",
+      "type": "CLIENT",
+      "row_id": "V369:34",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKGasCorp",
+      "clean": "SKGasCorp",
+      "key": "skgascorp",
+      "attrs": {
+        "name": "SKGasCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:34:role:0",
+      "type": "ROLE",
+      "row_id": "V369:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "수석 UI/UX 디자이너",
+      "clean": "수석 UI/UX 디자이너",
+      "key": "수석uiux디자이너",
+      "attrs": {
+        "role_core": "UI/UX 디자이너",
+        "detail": null,
+        "titles": [
+          "수석"
+        ],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:34:skills:0",
+      "type": "SKILL",
+      "row_id": "V369:34",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:34:skills:1",
+      "type": "SKILL",
+      "row_id": "V369:34",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Oracle DB (ORACLE DATABASE)",
+      "clean": "Oracle DB (ORACLE DATABASE)",
+      "key": "oracledboracledatabase",
+      "attrs": {
+        "name": "Oracle DB (ORACLE DATABASE)"
+      },
+      "context": {
+        "project": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V369:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조(대내) Process",
+      "clean": "제조(대내) Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "'25년 SK가스 공정 생산 실적 관리 고도화 시스템 유지보수",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 1,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:35:client:0",
+      "type": "CLIENT",
+      "row_id": "V369:35",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "유진 테크 본사",
+      "clean": "유진 테크 본사",
+      "key": "유진테크본사",
+      "attrs": {
+        "name": "유진 테크 본사",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "유진 테크 본사"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-01-22",
+        "end": "2026-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:35:role:0",
+      "type": "ROLE",
+      "row_id": "V369:35",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "UX 디자이너",
+      "clean": "UX 디자이너",
+      "key": "ux디자이너",
+      "attrs": {
+        "role_core": null,
+        "detail": "UX 디자이너",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "유진 테크 본사"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-01-22",
+        "end": "2026-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:35:skills:0",
+      "type": "SKILL",
+      "row_id": "V369:35",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "NUGET",
+      "clean": "NUGET",
+      "key": "nuget",
+      "attrs": {
+        "name": "NUGET"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "유진 테크 본사"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-01-22",
+        "end": "2026-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:35:skills:1",
+      "type": "SKILL",
+      "row_id": "V369:35",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "asp.net core",
+      "clean": "asp.net core",
+      "key": "asp.netcore",
+      "attrs": {
+        "name": "asp.net core"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "유진 테크 본사"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-01-22",
+        "end": "2026-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:35:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V369:35",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "유진 테크 본사"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2026-01-22",
+        "end": "2026-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V369:40:team:0",
+      "type": "TEAM",
+      "row_id": "V369:40",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스사업 1",
+      "clean": "서비스사업 1",
+      "key": "서비스사업1",
+      "attrs": {},
+      "context": {
+        "start": "2026-01-19",
+        "end": "2027-01-23",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V369:13:job:0",
+      "type": "JOB",
+      "row_id": "V369:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V369:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V369:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V369:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V369:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Frontend Development",
+      "clean": "Frontend Development",
+      "key": "frontenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V369:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V369:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V369:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V369:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Node.js",
+      "clean": "Node.js",
+      "key": "node.js",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V369:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V369:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Vue.js",
+      "clean": "Vue.js",
+      "key": "vue.js",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V369:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V369:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JQUERY",
+      "clean": "JQUERY",
+      "key": "jquery",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V369:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V369:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Jsp",
+      "clean": "Jsp",
+      "key": "jsp",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V369:45:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V369:45",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Databricks Certified Data Engineer Associate",
+      "clean": "Databricks Certified Data Engineer Associate",
+      "key": "databrickscertifieddataengineerassociate",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-04-07",
+        "name": "Databricks Certified Data Engineer Associate",
+        "issuer": "Databricks"
+      }
+    }
+  ]
+}

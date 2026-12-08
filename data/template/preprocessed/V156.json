@@ -1,0 +1,659 @@
+{
+  "file_id": "V156",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V156:8",
+      "member_id": null,
+      "file_id": "V156",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.8년",
+        "근속연수": "0.8년"
+      }
+    },
+    {
+      "id": "V156:13",
+      "member_id": null,
+      "file_id": "V156",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "Frontend Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 9개월",
+        "스킬셋 부여일": "2026-10-09",
+        "설명": "• Front-end 개발을 통한 웹 애플리케이션 구현<br>• UI/UX 디자인 원칙에 따른 사용자 인터페이스 설계<br>• 다양한 프로젝트 경험을 통해 기본적인 Front-end 기술 향상<br>• 사용자 피드백을 반영하여 디자인 개선을 시도"
+      }
+    },
+    {
+      "id": "V156:30",
+      "member_id": null,
+      "file_id": "V156",
+      "line": 30,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "한국 토지주택공사",
+        "도메인": "공공",
+        "수행역할": "현장 이슈를 정리하고 해결 방안을 마련하는 UX 디자이너 업무를 담당함",
+        "시작일": "20260125",
+        "종료일": "20260125",
+        "보유기술": "깃, oracledb, prometheus",
+        "고객커버범위": "-",
+        "주요성과": "UI/UX 디자인 접근법을 통한 사용자 만족도 증가<br>프로젝트 완료 후 사용자 피드백에서 긍정적인 반응 다수 확인"
+      }
+    },
+    {
+      "id": "V156:35",
+      "member_id": null,
+      "file_id": "V156",
+      "line": 35,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공서비스 2팀",
+        "발령 기간": "0년 9개월",
+        "시작일": "2026-01-25",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 성과노트 과제]<br>- UI/UX 디자인<br>- 프로토타입 제작<br>- 사용자 조사"
+      }
+    },
+    {
+      "id": "V156:40",
+      "member_id": null,
+      "file_id": "V156",
+      "line": 40,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Cisco Certified Network Associate",
+        "발급기관": "Cisco",
+        "구분": "Vendor인증",
+        "취득일": "2023-12-17"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V156:8",
+    "total_years": 0.8,
+    "tenure_years": 0.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V156:13",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Frontend Development",
+        "clean": "Frontend Development",
+        "key": "frontenddevelopment"
+      },
+      "level": 1,
+      "career": "0년 9개월",
+      "career_months": 9,
+      "granted_date": {
+        "raw": "2026-10-09",
+        "value": "2026-10-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V156:35",
+      "team": {
+        "raw": "공공서비스 2팀",
+        "clean": "공공서비스 2팀",
+        "key": "공공서비스2팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2026-01-25",
+        "value": "2026-01-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V156:30",
+      "file_id": "V156",
+      "line": 30,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "한국 토지주택공사",
+          "clean": "한국 토지주택공사",
+          "key": "한국토지주택공사",
+          "name": "한국 토지주택공사",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 UX 디자이너 업무를 담당함",
+          "clean": "현장 이슈를 정리하고 해결 방안을 마련하는 UX 디자이너 업무를 담당함",
+          "key": "현장이슈를정리하고해결방안을마련하는ux디자이너업무를담당함",
+          "role_core": null,
+          "detail": "현장 이슈를 정리하고 해결 방안을 마련하는 UX 디자이너 업무를 담당함",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "oracledb",
+          "clean": "oracledb",
+          "key": "oracledb",
+          "name": "oracledb"
+        },
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        }
+      ],
+      "achievement": "UI/UX 디자인 접근법을 통한 사용자 만족도 증가<br>프로젝트 완료 후 사용자 피드백에서 긍정적인 반응 다수 확인",
+      "start_date": {
+        "raw": "20260125",
+        "value": "2026-01-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20260125",
+        "value": "2026-01-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": true,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V156:18",
+      "sentence": "사용자 문제를 신속하게 이해하고 해결하는 능력"
+    },
+    {
+      "row_id": "V156:19",
+      "sentence": "협업을 통해 팀원들과 원활하게 의사소통 할 수 있는 역량"
+    },
+    {
+      "row_id": "V156:20",
+      "sentence": "시각적으로 매력적이고 직관적인 디자인을 구현하는 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [],
+  "certification": [
+    {
+      "row_id": "V156:40",
+      "name": {
+        "raw": "Cisco Certified Network Associate",
+        "clean": "Cisco Certified Network Associate",
+        "key": "ciscocertifiednetworkassociate"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Cisco",
+        "clean": "Cisco",
+        "key": "cisco",
+        "name": "Cisco",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-12-17",
+        "value": "2023-12-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V156:45",
+      "title": "사내 UI/UX 디자인 강의",
+      "scope": "사내",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-05-27",
+        "value": "2026-05-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-05-29",
+        "value": "2026-05-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 구성원들에게 UI/UX 디자인의 기초 및 모범 사례를 공유하는 강의를 진행하였다.",
+      "errors": []
+    },
+    {
+      "row_id": "V156:46",
+      "title": "사내 프론트엔드 개발 워크숍",
+      "scope": "사내",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-05-15",
+        "value": "2026-05-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-05-15",
+        "value": "2026-05-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "프론트엔드 개발의 기본 개념과 기술을 소개하는 워크숍을 진행하였다.",
+      "errors": []
+    },
+    {
+      "row_id": "V156:47",
+      "title": "UI/UX 전문 세미나 발표",
+      "scope": "대외",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-06-04",
+        "value": "2026-06-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-06",
+        "value": "2026-06-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "대외적으로 열린 UI/UX 관련 세미나에서 최신 트렌드와 사례를 발표하였다.",
+      "errors": []
+    },
+    {
+      "row_id": "V156:48",
+      "title": "디자인 품질 검토 회의",
+      "scope": "사내",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-10-08",
+        "value": "2026-10-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-10-08",
+        "value": "2026-10-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 디자인 품질 검토 회의에 참여하여 피드백을 제공하였다.",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V156:53",
+      "title": "우수 팀원 포상",
+      "award_date": {
+        "raw": "2026-05-17",
+        "value": "2026-05-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "팀장",
+      "reason": "프로젝트에서 탁월한 디자인 솔루션과 팀워크를 보여주었다.",
+      "errors": []
+    },
+    {
+      "row_id": "V156:54",
+      "title": "최고 성과 포상",
+      "award_date": {
+        "raw": "2026-10-31",
+        "value": "2026-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "임원진",
+      "reason": "우수한 UI/UX 디자인으로 기업의 이미지 개선에 기여하였다.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V156:30:client:0",
+      "type": "CLIENT",
+      "row_id": "V156:30",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국 토지주택공사",
+      "clean": "한국 토지주택공사",
+      "key": "한국토지주택공사",
+      "attrs": {
+        "name": "한국 토지주택공사",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2026-01-25",
+        "end": "2026-01-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V156:30:role:0",
+      "type": "ROLE",
+      "row_id": "V156:30",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "현장 이슈를 정리하고 해결 방안을 마련하는 UX 디자이너 업무를 담당함",
+      "clean": "현장 이슈를 정리하고 해결 방안을 마련하는 UX 디자이너 업무를 담당함",
+      "key": "현장이슈를정리하고해결방안을마련하는ux디자이너업무를담당함",
+      "attrs": {
+        "role_core": null,
+        "detail": "현장 이슈를 정리하고 해결 방안을 마련하는 UX 디자이너 업무를 담당함",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2026-01-25",
+        "end": "2026-01-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V156:30:skills:0",
+      "type": "SKILL",
+      "row_id": "V156:30",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2026-01-25",
+        "end": "2026-01-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V156:30:skills:1",
+      "type": "SKILL",
+      "row_id": "V156:30",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "oracledb",
+      "clean": "oracledb",
+      "key": "oracledb",
+      "attrs": {
+        "name": "oracledb"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2026-01-25",
+        "end": "2026-01-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V156:30:skills:2",
+      "type": "SKILL",
+      "row_id": "V156:30",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2026-01-25",
+        "end": "2026-01-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V156:30:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V156:30",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "한국 토지주택공사"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2026-01-25",
+        "end": "2026-01-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V156:35:team:0",
+      "type": "TEAM",
+      "row_id": "V156:35",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공서비스 2팀",
+      "clean": "공공서비스 2팀",
+      "key": "공공서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-01-25",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V156:13:job:0",
+      "type": "JOB",
+      "row_id": "V156:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V156:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V156:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V156:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V156:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Frontend Development",
+      "clean": "Frontend Development",
+      "key": "frontenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V156:40:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V156:40",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Cisco Certified Network Associate",
+      "clean": "Cisco Certified Network Associate",
+      "key": "ciscocertifiednetworkassociate",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2023-12-17",
+        "name": "Cisco Certified Network Associate",
+        "issuer": "Cisco"
+      }
+    }
+  ]
+}

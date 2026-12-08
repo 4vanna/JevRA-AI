@@ -1,0 +1,1728 @@
+{
+  "file_id": "V138",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V138:8",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.8년",
+        "근속연수": "2.2년"
+      }
+    },
+    {
+      "id": "V138:13",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "System / Network Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 10개월",
+        "스킬셋 부여일": "2026-02-10",
+        "설명": "• 프로젝트 관리를 통해 고객의 요구사항을 분석하고 해결책을 제안하는 활동을 진행합니다.<br>• Lv.1 수준의 System/Network Engineering 수행 경험"
+      }
+    },
+    {
+      "id": "V138:14",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "Back end Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 1개월",
+        "스킬셋 부여일": "2026-04-19",
+        "설명": "• Back-end Development 관련 업무 수행<br>• Software Development 직무 역량 보유<br>• Lv.1 수준의 Back-end Development 수행 경험"
+      }
+    },
+    {
+      "id": "V138:26",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V138:27",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V138:28",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "LOAD BALANCER - L4, L7, S/W LB (HAPROXY, NGINX, ...)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V138:29",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V138:30",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V138:31",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sdn (software-defined networking)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V138:36",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "고객사": "KOSHA",
+        "도메인": "공공기관",
+        "수행역할": "Infra Engineer",
+        "시작일": "20241210",
+        "종료일": "20241221",
+        "보유기술": "CSS/OAUTH 2.0, sprinboot / Tango-PF",
+        "고객커버범위": "-",
+        "주요성과": "안전 교육 수강률 95% 달성<br>운영 과정에서 장애율 0% 유지"
+      }
+    },
+    {
+      "id": "V138:37",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "고객사": "메가스터디교육(주)",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "PM담당; DB",
+        "시작일": "20240820",
+        "종료일": "20241013",
+        "보유기술": "Transport layer security / ANSI SQL/깃",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 20% 단축<br>데이터 오류율 0% 유지"
+      }
+    },
+    {
+      "id": "V138:38",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "KKO",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "Backend Developer 역할",
+        "시작일": "20240724",
+        "종료일": "20241231",
+        "보유기술": "sprinboot, Transport layer security<br>깃",
+        "고객커버범위": "-",
+        "주요성과": "로그인 처리 시간 40% 개선<br>시스템 안정성 99.9% 달성"
+      }
+    },
+    {
+      "id": "V138:43",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 43,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "보안사업2",
+        "발령 기간": "0년 6개월",
+        "시작일": "2026-05-13",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 프로젝트 관리 — 단위업무 PL"
+      }
+    },
+    {
+      "id": "V138:44",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Platform운영 1팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2026-02-17",
+        "종료일": "2026-05-12",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 시스템 구축 — 백엔드 개발자"
+      }
+    },
+    {
+      "id": "V138:45",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Platform운영1팀",
+        "발령 기간": "1년 7개월",
+        "시작일": "2024-07-24",
+        "종료일": "2026-02-16",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 한국산업안전보건공단 2024년 안전 교육 통합 운영 — PM<br>- 카카오 통합 회원 인증 전환 2차 구축 — PMO"
+      }
+    },
+    {
+      "id": "V138:50",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "JNCIA-Junos",
+        "발급기관": "Juniper Networks",
+        "구분": "Vendor인증",
+        "취득일": "2025-04-18"
+      }
+    },
+    {
+      "id": "V138:51",
+      "member_id": null,
+      "file_id": "V138",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Server +",
+        "발급기관": "CompTIA",
+        "구분": "Vendor인증",
+        "취득일": "2021-12-19"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V138:8",
+    "total_years": 2.8,
+    "tenure_years": 2.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V138:13",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "System / Network Engineering",
+        "clean": "System / Network Engineering",
+        "key": "systemnetworkengineering"
+      },
+      "level": 1,
+      "career": "2년 10개월",
+      "career_months": 34,
+      "granted_date": {
+        "raw": "2026-02-10",
+        "value": "2026-02-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V138:14",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Back end Development",
+        "clean": "Back end Development",
+        "key": "backenddevelopment"
+      },
+      "level": 1,
+      "career": "1년 1개월",
+      "career_months": 13,
+      "granted_date": {
+        "raw": "2026-04-19",
+        "value": "2026-04-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V138:43",
+      "team": {
+        "raw": "보안사업2",
+        "clean": "보안사업2",
+        "key": "보안사업2"
+      },
+      "assignment_item": [
+        "단위업무 PL"
+      ],
+      "start_date": {
+        "raw": "2026-05-13",
+        "value": "2026-05-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V138:44",
+      "team": {
+        "raw": "Platform운영 1팀",
+        "clean": "Platform운영 1팀",
+        "key": "platform운영1팀"
+      },
+      "assignment_item": [
+        "백엔드 개발자"
+      ],
+      "start_date": {
+        "raw": "2026-02-17",
+        "value": "2026-02-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-05-12",
+        "value": "2026-05-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V138:45",
+      "team": {
+        "raw": "Platform운영1팀",
+        "clean": "Platform운영1팀",
+        "key": "platform운영1팀"
+      },
+      "assignment_item": [
+        "PM",
+        "PMO"
+      ],
+      "start_date": {
+        "raw": "2024-07-24",
+        "value": "2024-07-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-02-16",
+        "value": "2026-02-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V138:36",
+      "file_id": "V138",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "clean": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "key": "한국산업안전보건공단2024년안전교육통합운영개발",
+        "name": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "year": 2024,
+        "name_without_year": "한국산업안전보건공단 안전 교육 통합 운영_개발",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "한국산업안전보건공단안전교육통합운영개발",
+        "key_without_suffix": "한국산업안전보건공단2024년안전교육통합운영개발",
+        "program_name_key": "한국산업안전보건공단안전교육통합"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "KOSHA",
+          "clean": "KOSHA",
+          "key": "kosha",
+          "name": "KOSHA",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Infra Engineer",
+          "clean": "Infra Engineer",
+          "key": "infraengineer",
+          "role_core": "인프라 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "CSS",
+          "clean": "CSS",
+          "key": "css",
+          "name": "CSS"
+        },
+        {
+          "raw": "OAUTH 2.0",
+          "clean": "OAUTH 2.0",
+          "key": "oauth2.0",
+          "name": "OAUTH 2.0"
+        },
+        {
+          "raw": "sprinboot",
+          "clean": "sprinboot",
+          "key": "sprinboot",
+          "name": "sprinboot"
+        },
+        {
+          "raw": "Tango-PF",
+          "clean": "Tango-PF",
+          "key": "tangopf",
+          "name": "Tango-PF"
+        }
+      ],
+      "achievement": "안전 교육 수강률 95% 달성<br>운영 과정에서 장애율 0% 유지",
+      "start_date": {
+        "raw": "20241210",
+        "value": "2024-12-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241221",
+        "value": "2024-12-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V138:37",
+      "file_id": "V138",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "clean": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "key": "메가스터디교육업무데이터마이그레이션1차",
+        "name": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "year": null,
+        "name_without_year": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "메가스터디교육업무데이터마이그레이션1차",
+        "key_without_suffix": "메가스터디교육업무데이터마이그레이션1차",
+        "program_name_key": "메가스터디교육업무데이터"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "메가스터디교육(주)",
+          "clean": "메가스터디교육(주)",
+          "key": "메가스터디교육",
+          "name": "메가스터디교육",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PM담당; DB",
+          "clean": "PM담당; DB",
+          "key": "pm담당db",
+          "role_core": "PM",
+          "detail": "담당; DB",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "프로젝트 일정 20% 단축<br>데이터 오류율 0% 유지",
+      "start_date": {
+        "raw": "20240820",
+        "value": "2024-08-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241013",
+        "value": "2024-10-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V138:38",
+      "file_id": "V138",
+      "line": 38,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "KKO",
+          "clean": "KKO",
+          "key": "kko",
+          "name": "KKO",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Backend Developer 역할",
+          "clean": "Backend Developer 역할",
+          "key": "backenddeveloper역할",
+          "role_core": "백엔드 개발자",
+          "detail": "역할",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "sprinboot",
+          "clean": "sprinboot",
+          "key": "sprinboot",
+          "name": "sprinboot"
+        },
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "로그인 처리 시간 40% 개선<br>시스템 안정성 99.9% 달성",
+      "start_date": {
+        "raw": "20240724",
+        "value": "2024-07-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V138:19",
+      "sentence": "대규모 프로젝트를 일정과 품질 기준에 맞춰 수행한 경험"
+    },
+    {
+      "row_id": "V138:20",
+      "sentence": "여러 조직과 협업해 과제를 조율하는 커뮤니케이션 역량"
+    },
+    {
+      "row_id": "V138:21",
+      "sentence": "운영 중 장애를 분석하고 재발을 막는 개선 경험"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V138:26",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V138:27",
+      "category": null,
+      "skill": {
+        "raw": "python",
+        "clean": "python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V138:28",
+      "category": null,
+      "skill": {
+        "raw": "LOAD BALANCER - L4, L7, S/W LB (HAPROXY, NGINX, ...)",
+        "clean": "LOAD BALANCER - L4, L7, S/W LB (HAPROXY, NGINX, ...)",
+        "key": "loadbalancerl4l7swlbhaproxynginx"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V138:29",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V138:30",
+      "category": null,
+      "skill": {
+        "raw": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "clean": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "key": "automationterraformansiblecsp별iaccli"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V138:31",
+      "category": null,
+      "skill": {
+        "raw": "sdn (software-defined networking)",
+        "clean": "sdn (software-defined networking)",
+        "key": "sdnsoftwaredefinednetworking"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V138:50",
+      "name": {
+        "raw": "JNCIA-Junos",
+        "clean": "JNCIA-Junos",
+        "key": "jnciajunos"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Juniper Networks",
+        "clean": "Juniper Networks",
+        "key": "junipernetworks",
+        "name": "Juniper Networks",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-04-18",
+        "value": "2025-04-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V138:51",
+      "name": {
+        "raw": "Server +",
+        "clean": "Server +",
+        "key": "server+"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "CompTIA",
+        "clean": "CompTIA",
+        "key": "comptia",
+        "name": "CompTIA",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-12-19",
+        "value": "2021-12-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V138:61",
+      "title": "고객 만족상",
+      "award_date": {
+        "raw": "2025-12-23",
+        "value": "2025-12-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "사업부문장",
+      "reason": "고객 만족도 향상에 기여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V138:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V138:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+      "clean": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+      "key": "한국산업안전보건공단2024년안전교육통합운영개발",
+      "attrs": {
+        "name": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "year": 2024,
+        "name_without_year": "한국산업안전보건공단 안전 교육 통합 운영_개발",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "한국산업안전보건공단안전교육통합운영개발",
+        "key_without_suffix": "한국산업안전보건공단2024년안전교육통합운영개발",
+        "program_name_key": "한국산업안전보건공단안전교육통합"
+      },
+      "context": {
+        "project": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "clients": [
+          "KOSHA"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-10",
+        "end": "2024-12-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V138:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "KOSHA",
+      "clean": "KOSHA",
+      "key": "kosha",
+      "attrs": {
+        "name": "KOSHA",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "clients": [
+          "KOSHA"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-10",
+        "end": "2024-12-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:36:role:0",
+      "type": "ROLE",
+      "row_id": "V138:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Infra Engineer",
+      "clean": "Infra Engineer",
+      "key": "infraengineer",
+      "attrs": {
+        "role_core": "인프라 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "clients": [
+          "KOSHA"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-10",
+        "end": "2024-12-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V138:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "CSS",
+      "clean": "CSS",
+      "key": "css",
+      "attrs": {
+        "name": "CSS"
+      },
+      "context": {
+        "project": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "clients": [
+          "KOSHA"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-10",
+        "end": "2024-12-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V138:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "OAUTH 2.0",
+      "clean": "OAUTH 2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "OAUTH 2.0"
+      },
+      "context": {
+        "project": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "clients": [
+          "KOSHA"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-10",
+        "end": "2024-12-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V138:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "sprinboot",
+      "clean": "sprinboot",
+      "key": "sprinboot",
+      "attrs": {
+        "name": "sprinboot"
+      },
+      "context": {
+        "project": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "clients": [
+          "KOSHA"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-10",
+        "end": "2024-12-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:36:skills:3",
+      "type": "SKILL",
+      "row_id": "V138:36",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Tango-PF",
+      "clean": "Tango-PF",
+      "key": "tangopf",
+      "attrs": {
+        "name": "Tango-PF"
+      },
+      "context": {
+        "project": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "clients": [
+          "KOSHA"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-10",
+        "end": "2024-12-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V138:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "한국산업안전보건공단 2024년 안전 교육 통합 운영_개발",
+        "clients": [
+          "KOSHA"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-12-10",
+        "end": "2024-12-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V138:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+      "clean": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+      "key": "메가스터디교육업무데이터마이그레이션1차",
+      "attrs": {
+        "name": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "year": null,
+        "name_without_year": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "메가스터디교육업무데이터마이그레이션1차",
+        "key_without_suffix": "메가스터디교육업무데이터마이그레이션1차",
+        "program_name_key": "메가스터디교육업무데이터"
+      },
+      "context": {
+        "project": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-20",
+        "end": "2024-10-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V138:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "메가스터디교육(주)",
+      "clean": "메가스터디교육(주)",
+      "key": "메가스터디교육",
+      "attrs": {
+        "name": "메가스터디교육",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-20",
+        "end": "2024-10-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:37:role:0",
+      "type": "ROLE",
+      "row_id": "V138:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PM담당; DB",
+      "clean": "PM담당; DB",
+      "key": "pm담당db",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "담당; DB",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-20",
+        "end": "2024-10-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V138:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-20",
+        "end": "2024-10-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V138:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-20",
+        "end": "2024-10-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V138:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-20",
+        "end": "2024-10-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V138:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "[메가스터디교육] 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "메가스터디교육"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-08-20",
+        "end": "2024-10-13",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V138:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "KKO",
+      "clean": "KKO",
+      "key": "kko",
+      "attrs": {
+        "name": "KKO",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:38:role:0",
+      "type": "ROLE",
+      "row_id": "V138:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Backend Developer 역할",
+      "clean": "Backend Developer 역할",
+      "key": "backenddeveloper역할",
+      "attrs": {
+        "role_core": "백엔드 개발자",
+        "detail": "역할",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V138:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "sprinboot",
+      "clean": "sprinboot",
+      "key": "sprinboot",
+      "attrs": {
+        "name": "sprinboot"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V138:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V138:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V138:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V138:43:team:0",
+      "type": "TEAM",
+      "row_id": "V138:43",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "보안사업2",
+      "clean": "보안사업2",
+      "key": "보안사업2",
+      "attrs": {},
+      "context": {
+        "start": "2026-05-13",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V138:44:team:0",
+      "type": "TEAM",
+      "row_id": "V138:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Platform운영 1팀",
+      "clean": "Platform운영 1팀",
+      "key": "platform운영1팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-02-17",
+        "end": "2026-05-12",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V138:45:team:0",
+      "type": "TEAM",
+      "row_id": "V138:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Platform운영1팀",
+      "clean": "Platform운영1팀",
+      "key": "platform운영1팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-07-24",
+        "end": "2026-02-16",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V138:13:job:0",
+      "type": "JOB",
+      "row_id": "V138:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V138:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V138:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V138:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V138:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "System / Network Engineering",
+      "clean": "System / Network Engineering",
+      "key": "systemnetworkengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "System / Network Engineering"
+      }
+    },
+    {
+      "mention_id": "V138:14:job:0",
+      "type": "JOB",
+      "row_id": "V138:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V138:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V138:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V138:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V138:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Back end Development",
+      "clean": "Back end Development",
+      "key": "backenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V138:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V138:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V138:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V138:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "python",
+      "clean": "python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V138:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V138:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "LOAD BALANCER - L4, L7, S/W LB (HAPROXY, NGINX, ...)",
+      "clean": "LOAD BALANCER - L4, L7, S/W LB (HAPROXY, NGINX, ...)",
+      "key": "loadbalancerl4l7swlbhaproxynginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V138:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V138:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V138:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V138:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+      "clean": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+      "key": "automationterraformansiblecsp별iaccli",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V138:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V138:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sdn (software-defined networking)",
+      "clean": "sdn (software-defined networking)",
+      "key": "sdnsoftwaredefinednetworking",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V138:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V138:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "JNCIA-Junos",
+      "clean": "JNCIA-Junos",
+      "key": "jnciajunos",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-04-18",
+        "name": "JNCIA-Junos",
+        "issuer": "Juniper Networks"
+      }
+    },
+    {
+      "mention_id": "V138:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V138:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Server +",
+      "clean": "Server +",
+      "key": "server+",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2021-12-19",
+        "name": "Server +",
+        "issuer": "CompTIA"
+      }
+    }
+  ]
+}

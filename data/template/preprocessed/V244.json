@@ -1,0 +1,1442 @@
+{
+  "file_id": "V244",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V244:8",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.3년",
+        "근속연수": "1.8년"
+      }
+    },
+    {
+      "id": "V244:13",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infrastructure Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "Data Center Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 4개월",
+        "스킬셋 부여일": "2026-09-19",
+        "설명": "• 데이터 센터 운영 및 관리 최적화<br>• 클라우드 기반 인프라 설계 및 구현<br>• 기본적인 클라우드 구조 이해<br>• 기초적인 인프라 운영 경험"
+      }
+    },
+    {
+      "id": "V244:14",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "SW개발",
+        "직무등급": "Associate",
+        "스킬셋": "MobileDevelopment",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 2개월",
+        "스킬셋 부여일": "2026-04-08",
+        "설명": "• 모바일 플랫폼을 위한 애플리케이션 개발<br>• 사용자 경험을 고려한 UI/UX 설계<br>• 모바일 개발 기초 지식 보유<br>• 프로젝트 경험이 풍부하지 않음"
+      }
+    },
+    {
+      "id": "V244:26",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "HPC, Cluster Computing",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V244:27",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "serverless computing",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V244:28",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "무선통신 (Wifi, 5G)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V244:29",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V244:30",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "iOS",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V244:31",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V244:32",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "가상화/sdn",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V244:33",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "위험 평가 및 관리, 비즈니스 연속성, 재해복구(DR)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V244:38",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "고객사": "국민연금공단",
+        "도메인": "공공",
+        "수행역할": "Infra Engineer",
+        "시작일": "20250113",
+        "종료일": "20250131",
+        "보유기술": "SonarQube, 깃/Lnux, APACHE TOMCAT<br>sprinboot",
+        "고객커버범위": "-",
+        "주요성과": "시스템 가동률 99.9% 달성<br>요청 처리 시간 40% 단축"
+      }
+    },
+    {
+      "id": "V244:39",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "해당사항 없음",
+        "고객사": "NCloud",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "Mobile Developer",
+        "시작일": "20250113",
+        "종료일": "20250428",
+        "보유기술": "Spring Boot<br>깃",
+        "고객커버범위": "-",
+        "주요성과": "기능 개선으로 사용자 불만 30% 감소<br>지속적인 모니터링 시스템 구축"
+      }
+    },
+    {
+      "id": "V244:44",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Cloud Engineering2 팀",
+        "발령 기간": "1년 6개월",
+        "시작일": "2025-04-24",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 네이버클라우드 서비스 운영 관제 구축 기반 기능 개선 — 운영 지원<br>- 관제 시스템 개선 — PL"
+      }
+    },
+    {
+      "id": "V244:45",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "AI Lab제2팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2025-01-13",
+        "종료일": "2025-04-23",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 네이버클라우드 서비스 운영 관제 구축 기반 기능 개선 — 개발 담당<br>- 국민연금공단 2024년 대국민 온라인 업무 포털 고도화 — 테스트 리더"
+      }
+    },
+    {
+      "id": "V244:50",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS SOA",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2022-05-19"
+      }
+    },
+    {
+      "id": "V244:51",
+      "member_id": null,
+      "file_id": "V244",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Aws Certified Sysops Administrator - Associate",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2025-12-02"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V244:8",
+    "total_years": 2.3,
+    "tenure_years": 1.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V244:13",
+      "job": {
+        "raw": "Cloud/Infrastructure Engineering",
+        "clean": "Cloud/Infrastructure Engineering",
+        "key": "cloudinfrastructureengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Data Center Engineering",
+        "clean": "Data Center Engineering",
+        "key": "datacenterengineering"
+      },
+      "level": 1,
+      "career": "2년 4개월",
+      "career_months": 28,
+      "granted_date": {
+        "raw": "2026-09-19",
+        "value": "2026-09-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V244:14",
+      "job": {
+        "raw": "SW개발",
+        "clean": "SW개발",
+        "key": "sw개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "MobileDevelopment",
+        "clean": "MobileDevelopment",
+        "key": "mobiledevelopment"
+      },
+      "level": 1,
+      "career": "1년 2개월",
+      "career_months": 14,
+      "granted_date": {
+        "raw": "2026-04-08",
+        "value": "2026-04-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V244:44",
+      "team": {
+        "raw": "Cloud Engineering2 팀",
+        "clean": "Cloud Engineering2 팀",
+        "key": "cloudengineering2팀"
+      },
+      "assignment_item": [
+        "운영 지원",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2025-04-24",
+        "value": "2025-04-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V244:45",
+      "team": {
+        "raw": "AI Lab제2팀",
+        "clean": "AI Lab제2팀",
+        "key": "ailab제2팀"
+      },
+      "assignment_item": [
+        "개발 담당",
+        "테스트 리더"
+      ],
+      "start_date": {
+        "raw": "2025-01-13",
+        "value": "2025-01-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-04-23",
+        "value": "2025-04-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V244:38",
+      "file_id": "V244",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clean": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "key": "국민연금공단2024년대국민온라인업무portal고도화",
+        "name": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "year": 2024,
+        "name_without_year": "국민연금공단 대국민 온라인 업무 Portal 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국민연금공단대국민온라인업무portal고도화",
+        "key_without_suffix": "국민연금공단2024년대국민온라인업무portal고도화",
+        "program_name_key": "국민연금공단대국민온라인업무portal"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "국민연금공단",
+          "clean": "국민연금공단",
+          "key": "국민연금공단",
+          "name": "국민연금공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Infra Engineer",
+          "clean": "Infra Engineer",
+          "key": "infraengineer",
+          "role_core": "인프라 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "SonarQube",
+          "clean": "SonarQube",
+          "key": "sonarqube",
+          "name": "SonarQube"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "Lnux",
+          "clean": "Lnux",
+          "key": "lnux",
+          "name": "Lnux"
+        },
+        {
+          "raw": "APACHE TOMCAT",
+          "clean": "APACHE TOMCAT",
+          "key": "apachetomcat",
+          "name": "APACHE TOMCAT"
+        },
+        {
+          "raw": "sprinboot",
+          "clean": "sprinboot",
+          "key": "sprinboot",
+          "name": "sprinboot"
+        }
+      ],
+      "achievement": "시스템 가동률 99.9% 달성<br>요청 처리 시간 40% 단축",
+      "start_date": {
+        "raw": "20250113",
+        "value": "2025-01-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250131",
+        "value": "2025-01-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V244:39",
+      "file_id": "V244",
+      "line": 39,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "NCloud",
+          "clean": "NCloud",
+          "key": "ncloud",
+          "name": "NCloud",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Mobile Developer",
+          "clean": "Mobile Developer",
+          "key": "mobiledeveloper",
+          "role_core": "모바일 개발자",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Spring Boot",
+          "clean": "Spring Boot",
+          "key": "springboot",
+          "name": "Spring Boot"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "기능 개선으로 사용자 불만 30% 감소<br>지속적인 모니터링 시스템 구축",
+      "start_date": {
+        "raw": "20250113",
+        "value": "2025-01-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250428",
+        "value": "2025-04-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V244:19",
+      "sentence": "시스템 인프라 최적화에 탁월한 역량 보유"
+    },
+    {
+      "row_id": "V244:20",
+      "sentence": "모바일 애플리케이션 개발에 대한 깊은 이해"
+    },
+    {
+      "row_id": "V244:21",
+      "sentence": "효율적인 문제 해결 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V244:26",
+      "category": null,
+      "skill": {
+        "raw": "HPC, Cluster Computing",
+        "clean": "HPC, Cluster Computing",
+        "key": "hpcclustercomputing"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V244:27",
+      "category": null,
+      "skill": {
+        "raw": "serverless computing",
+        "clean": "serverless computing",
+        "key": "serverlesscomputing"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V244:28",
+      "category": null,
+      "skill": {
+        "raw": "무선통신 (Wifi, 5G)",
+        "clean": "무선통신 (Wifi, 5G)",
+        "key": "무선통신wifi5g"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V244:29",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V244:30",
+      "category": null,
+      "skill": {
+        "raw": "iOS",
+        "clean": "iOS",
+        "key": "ios"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V244:31",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V244:32",
+      "category": null,
+      "skill": {
+        "raw": "가상화/sdn",
+        "clean": "가상화/sdn",
+        "key": "가상화sdn"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V244:33",
+      "category": null,
+      "skill": {
+        "raw": "위험 평가 및 관리, 비즈니스 연속성, 재해복구(DR)",
+        "clean": "위험 평가 및 관리, 비즈니스 연속성, 재해복구(DR)",
+        "key": "위험평가및관리비즈니스연속성재해복구dr"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V244:50",
+      "name": {
+        "raw": "AWS SOA",
+        "clean": "AWS SOA",
+        "key": "awssoa"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-05-19",
+        "value": "2022-05-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V244:51",
+      "name": {
+        "raw": "Aws Certified Sysops Administrator - Associate",
+        "clean": "Aws Certified Sysops Administrator - Associate",
+        "key": "awscertifiedsysopsadministratorassociate"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Amazon Web Services",
+        "clean": "Amazon Web Services",
+        "key": "amazonwebservices",
+        "name": "Amazon Web Services",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-12-02",
+        "value": "2025-12-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V244:61",
+      "title": "최우수 프로젝트 팀 포상",
+      "award_date": {
+        "raw": "2025-09-26",
+        "value": "2025-09-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "AI Lab2팀",
+      "reason": "프로젝트 기여도가 뛰어난 구성원으로 선정",
+      "errors": []
+    },
+    {
+      "row_id": "V244:62",
+      "title": "혁신적 아이디어 공모전 수상",
+      "award_date": {
+        "raw": "2026-09-19",
+        "value": "2026-09-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX 경영진",
+      "reason": "모바일 서비스 혁신 아이디어 제안으로 수상",
+      "errors": []
+    },
+    {
+      "row_id": "V244:63",
+      "title": "우수 직원 포상",
+      "award_date": {
+        "raw": "2026-01-26",
+        "value": "2026-01-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사팀",
+      "reason": "프로젝트 성공적 완수를 위한 공로 인정",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V244:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V244:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+      "clean": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+      "key": "국민연금공단2024년대국민온라인업무portal고도화",
+      "attrs": {
+        "name": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "year": 2024,
+        "name_without_year": "국민연금공단 대국민 온라인 업무 Portal 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국민연금공단대국민온라인업무portal고도화",
+        "key_without_suffix": "국민연금공단2024년대국민온라인업무portal고도화",
+        "program_name_key": "국민연금공단대국민온라인업무portal"
+      },
+      "context": {
+        "project": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V244:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "국민연금공단",
+      "clean": "국민연금공단",
+      "key": "국민연금공단",
+      "attrs": {
+        "name": "국민연금공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:38:role:0",
+      "type": "ROLE",
+      "row_id": "V244:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Infra Engineer",
+      "clean": "Infra Engineer",
+      "key": "infraengineer",
+      "attrs": {
+        "role_core": "인프라 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V244:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "SonarQube",
+      "clean": "SonarQube",
+      "key": "sonarqube",
+      "attrs": {
+        "name": "SonarQube"
+      },
+      "context": {
+        "project": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V244:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V244:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Lnux",
+      "clean": "Lnux",
+      "key": "lnux",
+      "attrs": {
+        "name": "Lnux"
+      },
+      "context": {
+        "project": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:38:skills:3",
+      "type": "SKILL",
+      "row_id": "V244:38",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "APACHE TOMCAT",
+      "clean": "APACHE TOMCAT",
+      "key": "apachetomcat",
+      "attrs": {
+        "name": "APACHE TOMCAT"
+      },
+      "context": {
+        "project": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:38:skills:4",
+      "type": "SKILL",
+      "row_id": "V244:38",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "sprinboot",
+      "clean": "sprinboot",
+      "key": "sprinboot",
+      "attrs": {
+        "name": "sprinboot"
+      },
+      "context": {
+        "project": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V244:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "국민연금공단 2024년 대국민 온라인 업무 Portal 고도화",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V244:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "NCloud",
+      "clean": "NCloud",
+      "key": "ncloud",
+      "attrs": {
+        "name": "NCloud",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-04-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:39:role:0",
+      "type": "ROLE",
+      "row_id": "V244:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Mobile Developer",
+      "clean": "Mobile Developer",
+      "key": "mobiledeveloper",
+      "attrs": {
+        "role_core": "모바일 개발자",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-04-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V244:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Spring Boot",
+      "clean": "Spring Boot",
+      "key": "springboot",
+      "attrs": {
+        "name": "Spring Boot"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-04-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V244:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-04-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V244:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "NCloud"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-13",
+        "end": "2025-04-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V244:44:team:0",
+      "type": "TEAM",
+      "row_id": "V244:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Cloud Engineering2 팀",
+      "clean": "Cloud Engineering2 팀",
+      "key": "cloudengineering2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-04-24",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V244:45:team:0",
+      "type": "TEAM",
+      "row_id": "V244:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "AI Lab제2팀",
+      "clean": "AI Lab제2팀",
+      "key": "ailab제2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-01-13",
+        "end": "2025-04-23",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V244:13:job:0",
+      "type": "JOB",
+      "row_id": "V244:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infrastructure Engineering",
+      "clean": "Cloud/Infrastructure Engineering",
+      "key": "cloudinfrastructureengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Data Center Engineering"
+      }
+    },
+    {
+      "mention_id": "V244:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V244:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Data Center Engineering"
+      }
+    },
+    {
+      "mention_id": "V244:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V244:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Data Center Engineering",
+      "clean": "Data Center Engineering",
+      "key": "datacenterengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "Associate",
+        "skillset": "Data Center Engineering"
+      }
+    },
+    {
+      "mention_id": "V244:14:job:0",
+      "type": "JOB",
+      "row_id": "V244:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "SW개발",
+      "clean": "SW개발",
+      "key": "sw개발",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "Associate",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V244:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V244:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "Associate",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V244:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V244:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "MobileDevelopment",
+      "clean": "MobileDevelopment",
+      "key": "mobiledevelopment",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "Associate",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V244:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V244:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "HPC, Cluster Computing",
+      "clean": "HPC, Cluster Computing",
+      "key": "hpcclustercomputing",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V244:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V244:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "serverless computing",
+      "clean": "serverless computing",
+      "key": "serverlesscomputing",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V244:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V244:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "무선통신 (Wifi, 5G)",
+      "clean": "무선통신 (Wifi, 5G)",
+      "key": "무선통신wifi5g",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V244:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V244:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V244:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V244:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "iOS",
+      "clean": "iOS",
+      "key": "ios",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V244:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V244:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V244:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V244:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "가상화/sdn",
+      "clean": "가상화/sdn",
+      "key": "가상화sdn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V244:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V244:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "위험 평가 및 관리, 비즈니스 연속성, 재해복구(DR)",
+      "clean": "위험 평가 및 관리, 비즈니스 연속성, 재해복구(DR)",
+      "key": "위험평가및관리비즈니스연속성재해복구dr",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V244:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V244:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "AWS SOA",
+      "clean": "AWS SOA",
+      "key": "awssoa",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-05-19",
+        "name": "AWS SOA",
+        "issuer": "Amazon Web Services"
+      }
+    },
+    {
+      "mention_id": "V244:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V244:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Aws Certified Sysops Administrator - Associate",
+      "clean": "Aws Certified Sysops Administrator - Associate",
+      "key": "awscertifiedsysopsadministratorassociate",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-12-02",
+        "name": "Aws Certified Sysops Administrator - Associate",
+        "issuer": "Amazon Web Services"
+      }
+    }
+  ]
+}

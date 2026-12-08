@@ -1,0 +1,787 @@
+{
+  "file_id": "V161",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V161:8",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.5년",
+        "근속연수": "1.0년"
+      }
+    },
+    {
+      "id": "V161:13",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Quality Management",
+        "직무등급": "Associate",
+        "스킬셋": "PMO",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 6개월",
+        "스킬셋 부여일": "2026-05-03",
+        "설명": "• PMO 역할로 프로젝트 품질 관리 및 일정 관리를 수행<br>• 프로젝트에서 주요 역할을 맡아 진행한 경험이 있음<br>• 다양한 프로젝트 관리 기법을 활용하여 품질을 보장함"
+      }
+    },
+    {
+      "id": "V161:25",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "사업 전략 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V161:26",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "영업 RISK 검토 및 관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V161:27",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V161:28",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "장애 분석, 운영 개선방안 수립 및 가이드",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V161:29",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "사업수행 Risk 진단 및 관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V161:34",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국장애인고용공단 2025년 사업주 지원 서비스",
+        "고객사": "한국장애인고용공단",
+        "도메인": "공공기관",
+        "수행역할": "PMO",
+        "시작일": "20251219",
+        "종료일": "20251219",
+        "보유기술": "해당사항 없음",
+        "고객커버범위": "-",
+        "주요성과": "2025년 사업주 지원 서비스 운영 프로젝트에서 고객 만족도 95% 달성<br>프로젝트 일정 10% 단축"
+      }
+    },
+    {
+      "id": "V161:39",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 39,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "ICTCloud3팀",
+        "발령 기간": "2년 0개월",
+        "시작일": "2025-10-07",
+        "종료일": "2027-10-12",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국장애인고용공단 2025년 사업주 지원 서비스 운영 — PMO<br>- 품질 관리 — 품질 관리자<br>- 프로젝트 일정 관리 — 일정 관리 담당"
+      }
+    },
+    {
+      "id": "V161:44",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "PE(정보관리)",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2023-09-28"
+      }
+    },
+    {
+      "id": "V161:45",
+      "member_id": null,
+      "file_id": "V161",
+      "line": 45,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "PE(정보관리)",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2026-06-11"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V161:8",
+    "total_years": 1.5,
+    "tenure_years": 1.0
+  },
+  "profile_job": [
+    {
+      "row_id": "V161:13",
+      "job": {
+        "raw": "Quality Management",
+        "clean": "Quality Management",
+        "key": "qualitymanagement"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "PMO",
+        "clean": "PMO",
+        "key": "pmo"
+      },
+      "level": 1,
+      "career": "1년 6개월",
+      "career_months": 18,
+      "granted_date": {
+        "raw": "2026-05-03",
+        "value": "2026-05-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V161:39",
+      "team": {
+        "raw": "ICTCloud3팀",
+        "clean": "ICTCloud3팀",
+        "key": "ictcloud3팀"
+      },
+      "assignment_item": [
+        "PMO",
+        "품질 관리자",
+        "일정 관리 담당"
+      ],
+      "start_date": {
+        "raw": "2025-10-07",
+        "value": "2025-10-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-10-12",
+        "value": "2027-10-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V161:34",
+      "file_id": "V161",
+      "line": 34,
+      "period_group": null,
+      "project": {
+        "raw": "한국장애인고용공단 2025년 사업주 지원 서비스",
+        "clean": "한국장애인고용공단 2025년 사업주 지원 서비스",
+        "key": "한국장애인고용공단2025년사업주지원서비스",
+        "name": "한국장애인고용공단 2025년 사업주 지원 서비스",
+        "year": 2025,
+        "name_without_year": "한국장애인고용공단 사업주 지원 서비스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장애인고용공단사업주지원서비스",
+        "key_without_suffix": "한국장애인고용공단2025년사업주지원서비스",
+        "program_name_key": "한국장애인고용공단사업주지원서비스"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "한국장애인고용공단",
+          "clean": "한국장애인고용공단",
+          "key": "한국장애인고용공단",
+          "name": "한국장애인고용공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PMO",
+          "clean": "PMO",
+          "key": "pmo",
+          "role_core": "PMO",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "2025년 사업주 지원 서비스 운영 프로젝트에서 고객 만족도 95% 달성<br>프로젝트 일정 10% 단축",
+      "start_date": {
+        "raw": "20251219",
+        "value": "2025-12-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251219",
+        "value": "2025-12-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V161:18",
+      "sentence": "프로젝트의 전반적인 상태를 관리하고 조율하는 능력"
+    },
+    {
+      "row_id": "V161:19",
+      "sentence": "프로젝트 관련 이해관계자들과의 효과적인 소통 능력"
+    },
+    {
+      "row_id": "V161:20",
+      "sentence": "위험 요소를 사전에 식별하고 해결하는 문제 해결 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V161:25",
+      "category": null,
+      "skill": {
+        "raw": "사업 전략 수립",
+        "clean": "사업 전략 수립",
+        "key": "사업전략수립"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V161:26",
+      "category": null,
+      "skill": {
+        "raw": "영업 RISK 검토 및 관리",
+        "clean": "영업 RISK 검토 및 관리",
+        "key": "영업risk검토및관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V161:27",
+      "category": null,
+      "skill": {
+        "raw": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+        "clean": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+        "key": "테스트목표범위진행절차일정조직에대한전략수립및세부깨획수립"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V161:28",
+      "category": null,
+      "skill": {
+        "raw": "장애 분석, 운영 개선방안 수립 및 가이드",
+        "clean": "장애 분석, 운영 개선방안 수립 및 가이드",
+        "key": "장애분석운영개선방안수립및가이드"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V161:29",
+      "category": null,
+      "skill": {
+        "raw": "사업수행 Risk 진단 및 관리",
+        "clean": "사업수행 Risk 진단 및 관리",
+        "key": "사업수행risk진단및관리"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V161:44",
+      "name": {
+        "raw": "PE(정보관리)",
+        "clean": "PE(정보관리)",
+        "key": "pe정보관리"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-09-28",
+        "value": "2023-09-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V161:45",
+      "name": {
+        "raw": "PE(정보관리)",
+        "clean": "PE(정보관리)",
+        "key": "pe정보관리"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-06-11",
+        "value": "2026-06-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V161:55",
+      "title": "최우수 PMO상",
+      "award_date": {
+        "raw": "2026-09-19",
+        "value": "2026-09-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "IKC 조직",
+      "reason": "프로젝트 성과 향상 및 팀의 의사소통에 기여한 공로",
+      "errors": []
+    },
+    {
+      "row_id": "V161:56",
+      "title": "우수 프로젝트 관리 상",
+      "award_date": {
+        "raw": "2026-02-20",
+        "value": "2026-02-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "제안 제도 운영팀",
+      "reason": "진행한 프로젝트의 비용 절감에 기여한 공로",
+      "errors": []
+    },
+    {
+      "row_id": "V161:57",
+      "title": "팀워크 개선 상",
+      "award_date": {
+        "raw": "2026-06-23",
+        "value": "2026-06-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "ICT Cloud3팀",
+      "reason": "팀 내 협업 문화 조성에 기여한 공로",
+      "errors": []
+    },
+    {
+      "row_id": "V161:58",
+      "title": "혁신 리더십 상",
+      "award_date": {
+        "raw": "2025-12-20",
+        "value": "2025-12-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "신규 서비스 개발 및 도입에 따른 성과 창출 공로",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V161:34:project:0",
+      "type": "PROJECT",
+      "row_id": "V161:34",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국장애인고용공단 2025년 사업주 지원 서비스",
+      "clean": "한국장애인고용공단 2025년 사업주 지원 서비스",
+      "key": "한국장애인고용공단2025년사업주지원서비스",
+      "attrs": {
+        "name": "한국장애인고용공단 2025년 사업주 지원 서비스",
+        "year": 2025,
+        "name_without_year": "한국장애인고용공단 사업주 지원 서비스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장애인고용공단사업주지원서비스",
+        "key_without_suffix": "한국장애인고용공단2025년사업주지원서비스",
+        "program_name_key": "한국장애인고용공단사업주지원서비스"
+      },
+      "context": {
+        "project": "한국장애인고용공단 2025년 사업주 지원 서비스",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-12-19",
+        "end": "2025-12-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V161:34:client:0",
+      "type": "CLIENT",
+      "row_id": "V161:34",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국장애인고용공단",
+      "clean": "한국장애인고용공단",
+      "key": "한국장애인고용공단",
+      "attrs": {
+        "name": "한국장애인고용공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국장애인고용공단 2025년 사업주 지원 서비스",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-12-19",
+        "end": "2025-12-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V161:34:role:0",
+      "type": "ROLE",
+      "row_id": "V161:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PMO",
+      "clean": "PMO",
+      "key": "pmo",
+      "attrs": {
+        "role_core": "PMO",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국장애인고용공단 2025년 사업주 지원 서비스",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-12-19",
+        "end": "2025-12-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V161:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V161:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "한국장애인고용공단 2025년 사업주 지원 서비스",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-12-19",
+        "end": "2025-12-19",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V161:39:team:0",
+      "type": "TEAM",
+      "row_id": "V161:39",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "ICTCloud3팀",
+      "clean": "ICTCloud3팀",
+      "key": "ictcloud3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-10-07",
+        "end": "2027-10-12",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V161:13:job:0",
+      "type": "JOB",
+      "row_id": "V161:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Quality Management",
+      "clean": "Quality Management",
+      "key": "qualitymanagement",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "PMO"
+      }
+    },
+    {
+      "mention_id": "V161:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V161:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "PMO"
+      }
+    },
+    {
+      "mention_id": "V161:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V161:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "PMO",
+      "clean": "PMO",
+      "key": "pmo",
+      "attrs": {},
+      "context": {
+        "job": "Quality Management",
+        "job_grade": "Associate",
+        "skillset": "PMO"
+      }
+    },
+    {
+      "mention_id": "V161:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V161:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "사업 전략 수립",
+      "clean": "사업 전략 수립",
+      "key": "사업전략수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V161:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V161:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "영업 RISK 검토 및 관리",
+      "clean": "영업 RISK 검토 및 관리",
+      "key": "영업risk검토및관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V161:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V161:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+      "clean": "테스트 목표, 범위, 진행절차, 일정, 조직에 대한 전략 수립 및 세부 깨획 수립",
+      "key": "테스트목표범위진행절차일정조직에대한전략수립및세부깨획수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V161:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V161:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "장애 분석, 운영 개선방안 수립 및 가이드",
+      "clean": "장애 분석, 운영 개선방안 수립 및 가이드",
+      "key": "장애분석운영개선방안수립및가이드",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V161:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V161:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "사업수행 Risk 진단 및 관리",
+      "clean": "사업수행 Risk 진단 및 관리",
+      "key": "사업수행risk진단및관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V161:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V161:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "PE(정보관리)",
+      "clean": "PE(정보관리)",
+      "key": "pe정보관리",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2023-09-28",
+        "name": "PE(정보관리)",
+        "issuer": "한국산업인력공단"
+      }
+    },
+    {
+      "mention_id": "V161:45:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V161:45",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "PE(정보관리)",
+      "clean": "PE(정보관리)",
+      "key": "pe정보관리",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2026-06-11",
+        "name": "PE(정보관리)",
+        "issuer": "한국산업인력공단"
+      }
+    }
+  ]
+}

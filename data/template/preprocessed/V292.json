@@ -1,0 +1,1615 @@
+{
+  "file_id": "V292",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V292:8",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "3.6년",
+        "근속연수": "2.2년"
+      }
+    },
+    {
+      "id": "V292:13",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Architect",
+        "직무등급": "Associate",
+        "스킬셋": "Data Architect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "3년 7개월",
+        "스킬셋 부여일": "2025-06-21",
+        "설명": "• 데이터베이스 설계와 최적화가 가능함<br>• 데이터 흐름을 이해하고 효율적으로 관리할 수 있음<br>• 기본적인 데이터 구조 이해 가능<br>• 단순한 데이터 모델링 경험 보유"
+      }
+    },
+    {
+      "id": "V292:14",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "Associate",
+        "스킬셋": "InfrastructurePM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 5개월",
+        "스킬셋 부여일": "2026-07-01",
+        "설명": "• 프로젝트 전반에 걸친 관리 능력이 있음<br>• 리스크 관리 및 일정 조율 경험<br>• 기본적인 프로젝트 관리 틀을 이해하고 있음<br>• 단순한 프로젝트 경험 보유"
+      }
+    },
+    {
+      "id": "V292:26",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V292:27",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JavaScript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V292:28",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 품질관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V292:29",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "수집",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V292:30",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mysql",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V292:31",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 및 통제",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V292:32",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 소통관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V292:37",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "부산광역시 업무데이터 마이그레이션 1차",
+        "고객사": "BusanMetroGov",
+        "도메인": "공공기관",
+        "수행역할": "수행 DA",
+        "시작일": "20240910",
+        "종료일": "20241031",
+        "보유기술": "깃, PIP<br>tls, ANSI SQL",
+        "고객커버범위": "-",
+        "주요성과": "부산광역시 데이터 마이그레이션 성공적 완료<br>이전 시스템 가동 중단 없이 마이그레이션"
+      }
+    },
+    {
+      "id": "V292:38",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK가스 2024년 원료 수급 관리 유지관리",
+        "고객사": "SKGasCorp",
+        "도메인": "제조(대내) Process",
+        "수행역할": "프로젝트 PM",
+        "시작일": "20240724",
+        "종료일": "20241231",
+        "보유기술": "NPM/js (JavaScript)<br>ANSI SQL, RabbitMQ",
+        "고객커버범위": "-",
+        "주요성과": "원료 수급 관리 시스템 운영의 안정화<br>서비스 가용성 99.9% 달성"
+      }
+    },
+    {
+      "id": "V292:43",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 43,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "TechCenter3팀",
+        "발령 기간": "0년 8개월",
+        "시작일": "2026-03-02",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 팀 프로젝트 관리 — PM"
+      }
+    },
+    {
+      "id": "V292:44",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Digital플랫폼 2팀",
+        "발령 기간": "1년 8개월",
+        "시작일": "2024-07-15",
+        "종료일": "2026-03-01",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 업무 분석<br>- 데이터 설계<br>- 보고서 작성"
+      }
+    },
+    {
+      "id": "V292:49",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 49,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보통신 산업기사",
+        "발급기관": "한국방송통신전파진흥원",
+        "구분": "국가인증",
+        "취득일": "2023-01-18"
+      }
+    },
+    {
+      "id": "V292:50",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "네트워크관리사 2급",
+        "발급기관": "한국정보통신자격협회",
+        "구분": "국가인증",
+        "취득일": "2022-12-07"
+      }
+    },
+    {
+      "id": "V292:51",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "감리사",
+        "발급기관": "한국지능정보사회진흥원",
+        "구분": "국가인증",
+        "취득일": "2022-07-13"
+      }
+    },
+    {
+      "id": "V292:52",
+      "member_id": null,
+      "file_id": "V292",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "ASE (accredited systems engineer)ProLiant + Linux",
+        "발급기관": "HP",
+        "구분": "Vendor인증",
+        "취득일": "2022-11-16"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V292:8",
+    "total_years": 3.6,
+    "tenure_years": 2.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V292:13",
+      "job": {
+        "raw": "Architect",
+        "clean": "Architect",
+        "key": "architect"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Data Architect",
+        "clean": "Data Architect",
+        "key": "dataarchitect"
+      },
+      "level": 1,
+      "career": "3년 7개월",
+      "career_months": 43,
+      "granted_date": {
+        "raw": "2025-06-21",
+        "value": "2025-06-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V292:14",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "InfrastructurePM",
+        "clean": "InfrastructurePM",
+        "key": "infrastructurepm"
+      },
+      "level": 1,
+      "career": "0년 5개월",
+      "career_months": 5,
+      "granted_date": {
+        "raw": "2026-07-01",
+        "value": "2026-07-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V292:43",
+      "team": {
+        "raw": "TechCenter3팀",
+        "clean": "TechCenter3팀",
+        "key": "techcenter3팀"
+      },
+      "assignment_item": [
+        "PM"
+      ],
+      "start_date": {
+        "raw": "2026-03-02",
+        "value": "2026-03-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V292:44",
+      "team": {
+        "raw": "Digital플랫폼 2팀",
+        "clean": "Digital플랫폼 2팀",
+        "key": "digital플랫폼2팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-07-15",
+        "value": "2024-07-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-03-01",
+        "value": "2026-03-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V292:37",
+      "file_id": "V292",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "부산광역시 업무데이터 마이그레이션 1차",
+        "clean": "부산광역시 업무데이터 마이그레이션 1차",
+        "key": "부산광역시업무데이터마이그레이션1차",
+        "name": "부산광역시 업무데이터 마이그레이션 1차",
+        "year": null,
+        "name_without_year": "부산광역시 업무데이터 마이그레이션 1차",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "부산광역시업무데이터마이그레이션1차",
+        "key_without_suffix": "부산광역시업무데이터마이그레이션1차",
+        "program_name_key": "부산광역시업무데이터"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "BusanMetroGov",
+          "clean": "BusanMetroGov",
+          "key": "busanmetrogov",
+          "name": "BusanMetroGov",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "수행 DA",
+          "clean": "수행 DA",
+          "key": "수행da",
+          "role_core": "DA",
+          "detail": "수행",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "PIP",
+          "clean": "PIP",
+          "key": "pip",
+          "name": "PIP"
+        },
+        {
+          "raw": "tls",
+          "clean": "tls",
+          "key": "tls",
+          "name": "tls"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        }
+      ],
+      "achievement": "부산광역시 데이터 마이그레이션 성공적 완료<br>이전 시스템 가동 중단 없이 마이그레이션",
+      "start_date": {
+        "raw": "20240910",
+        "value": "2024-09-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241031",
+        "value": "2024-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V292:38",
+      "file_id": "V292",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "SK가스 2024년 원료 수급 관리 유지관리",
+        "clean": "SK가스 2024년 원료 수급 관리 유지관리",
+        "key": "sk가스2024년원료수급관리유지관리",
+        "name": "SK가스 2024년 원료 수급 관리 유지관리",
+        "year": 2024,
+        "name_without_year": "SK가스 원료 수급 관리 유지관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "유지관리"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스원료수급관리유지관리",
+        "key_without_suffix": "sk가스2024년원료수급관리유지관리",
+        "program_name_key": "sk가스원료수급관리"
+      },
+      "domains": [
+        "제조(대내) Process"
+      ],
+      "clients": [
+        {
+          "raw": "SKGasCorp",
+          "clean": "SKGasCorp",
+          "key": "skgascorp",
+          "name": "SKGasCorp",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프로젝트 PM",
+          "clean": "프로젝트 PM",
+          "key": "프로젝트pm",
+          "role_core": "PM",
+          "detail": "프로젝트",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        },
+        {
+          "raw": "js (JavaScript)",
+          "clean": "js (JavaScript)",
+          "key": "jsjavascript",
+          "name": "js (JavaScript)"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        },
+        {
+          "raw": "RabbitMQ",
+          "clean": "RabbitMQ",
+          "key": "rabbitmq",
+          "name": "RabbitMQ"
+        }
+      ],
+      "achievement": "원료 수급 관리 시스템 운영의 안정화<br>서비스 가용성 99.9% 달성",
+      "start_date": {
+        "raw": "20240724",
+        "value": "2024-07-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V292:19",
+      "sentence": "데이터 아키텍처에 대한 깊은 이해와 설계 능력 보유"
+    },
+    {
+      "row_id": "V292:20",
+      "sentence": "Infra PM으로서 다양한 프로젝트 관리 경험"
+    },
+    {
+      "row_id": "V292:21",
+      "sentence": "주어진 과제를 효과적으로 분석하고 해결하는 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V292:26",
+      "category": null,
+      "skill": {
+        "raw": "Redis",
+        "clean": "Redis",
+        "key": "redis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V292:27",
+      "category": null,
+      "skill": {
+        "raw": "JavaScript",
+        "clean": "JavaScript",
+        "key": "javascript"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V292:28",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 품질관리",
+        "clean": "프로젝트 품질관리",
+        "key": "프로젝트품질관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V292:29",
+      "category": null,
+      "skill": {
+        "raw": "수집",
+        "clean": "수집",
+        "key": "수집"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V292:30",
+      "category": null,
+      "skill": {
+        "raw": "mysql",
+        "clean": "mysql",
+        "key": "mysql"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V292:31",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 및 통제",
+        "clean": "프로젝트 관리 및 통제",
+        "key": "프로젝트관리및통제"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V292:32",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 소통관리",
+        "clean": "프로젝트 소통관리",
+        "key": "프로젝트소통관리"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V292:49",
+      "name": {
+        "raw": "정보통신 산업기사",
+        "clean": "정보통신 산업기사",
+        "key": "정보통신산업기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국방송통신전파진흥원",
+        "clean": "한국방송통신전파진흥원",
+        "key": "한국방송통신전파진흥원",
+        "name": "한국방송통신전파진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2023-01-18",
+        "value": "2023-01-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V292:50",
+      "name": {
+        "raw": "네트워크관리사 2급",
+        "clean": "네트워크관리사 2급",
+        "key": "네트워크관리사2급"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국정보통신자격협회",
+        "clean": "한국정보통신자격협회",
+        "key": "한국정보통신자격협회",
+        "name": "한국정보통신자격협회",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-12-07",
+        "value": "2022-12-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V292:51",
+      "name": {
+        "raw": "감리사",
+        "clean": "감리사",
+        "key": "감리사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국지능정보사회진흥원",
+        "clean": "한국지능정보사회진흥원",
+        "key": "한국지능정보사회진흥원",
+        "name": "한국지능정보사회진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-07-13",
+        "value": "2022-07-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V292:52",
+      "name": {
+        "raw": "ASE (accredited systems engineer)ProLiant + Linux",
+        "clean": "ASE (accredited systems engineer)ProLiant + Linux",
+        "key": "aseaccreditedsystemsengineerproliant+linux"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "HP",
+        "clean": "HP",
+        "key": "hp",
+        "name": "HP",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-11-16",
+        "value": "2022-11-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V292:57",
+      "title": "사내 세미나 발표",
+      "scope": "사내",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2025-10-30",
+        "value": "2025-10-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-11-29",
+        "value": "2025-11-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "모바일 데이터 분석 기법에 대한 세미나 발표",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V292:62",
+      "title": "우수 프로젝트 팀",
+      "award_date": {
+        "raw": "2026-03-30",
+        "value": "2026-03-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Tech Center3팀",
+      "reason": "프로젝트 목표를 성공적으로 달성한 기여를 인정받음",
+      "errors": []
+    },
+    {
+      "row_id": "V292:63",
+      "title": "베스트 직원상",
+      "award_date": {
+        "raw": "2025-11-06",
+        "value": "2025-11-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사팀",
+      "reason": "탁월한 업무 성과와 팀워크를 보였음",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V292:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V292:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "부산광역시 업무데이터 마이그레이션 1차",
+      "clean": "부산광역시 업무데이터 마이그레이션 1차",
+      "key": "부산광역시업무데이터마이그레이션1차",
+      "attrs": {
+        "name": "부산광역시 업무데이터 마이그레이션 1차",
+        "year": null,
+        "name_without_year": "부산광역시 업무데이터 마이그레이션 1차",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "부산광역시업무데이터마이그레이션1차",
+        "key_without_suffix": "부산광역시업무데이터마이그레이션1차",
+        "program_name_key": "부산광역시업무데이터"
+      },
+      "context": {
+        "project": "부산광역시 업무데이터 마이그레이션 1차",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V292:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "BusanMetroGov",
+      "clean": "BusanMetroGov",
+      "key": "busanmetrogov",
+      "attrs": {
+        "name": "BusanMetroGov",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "부산광역시 업무데이터 마이그레이션 1차",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:37:role:0",
+      "type": "ROLE",
+      "row_id": "V292:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "수행 DA",
+      "clean": "수행 DA",
+      "key": "수행da",
+      "attrs": {
+        "role_core": "DA",
+        "detail": "수행",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "부산광역시 업무데이터 마이그레이션 1차",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V292:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "부산광역시 업무데이터 마이그레이션 1차",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V292:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "PIP",
+      "clean": "PIP",
+      "key": "pip",
+      "attrs": {
+        "name": "PIP"
+      },
+      "context": {
+        "project": "부산광역시 업무데이터 마이그레이션 1차",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V292:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "tls",
+      "clean": "tls",
+      "key": "tls",
+      "attrs": {
+        "name": "tls"
+      },
+      "context": {
+        "project": "부산광역시 업무데이터 마이그레이션 1차",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:37:skills:3",
+      "type": "SKILL",
+      "row_id": "V292:37",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "부산광역시 업무데이터 마이그레이션 1차",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V292:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "부산광역시 업무데이터 마이그레이션 1차",
+        "clients": [
+          "BusanMetroGov"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-10",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V292:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK가스 2024년 원료 수급 관리 유지관리",
+      "clean": "SK가스 2024년 원료 수급 관리 유지관리",
+      "key": "sk가스2024년원료수급관리유지관리",
+      "attrs": {
+        "name": "SK가스 2024년 원료 수급 관리 유지관리",
+        "year": 2024,
+        "name_without_year": "SK가스 원료 수급 관리 유지관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "유지관리"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스원료수급관리유지관리",
+        "key_without_suffix": "sk가스2024년원료수급관리유지관리",
+        "program_name_key": "sk가스원료수급관리"
+      },
+      "context": {
+        "project": "SK가스 2024년 원료 수급 관리 유지관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V292:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKGasCorp",
+      "clean": "SKGasCorp",
+      "key": "skgascorp",
+      "attrs": {
+        "name": "SKGasCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK가스 2024년 원료 수급 관리 유지관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:38:role:0",
+      "type": "ROLE",
+      "row_id": "V292:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프로젝트 PM",
+      "clean": "프로젝트 PM",
+      "key": "프로젝트pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "프로젝트",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK가스 2024년 원료 수급 관리 유지관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V292:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "SK가스 2024년 원료 수급 관리 유지관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V292:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "js (JavaScript)",
+      "clean": "js (JavaScript)",
+      "key": "jsjavascript",
+      "attrs": {
+        "name": "js (JavaScript)"
+      },
+      "context": {
+        "project": "SK가스 2024년 원료 수급 관리 유지관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V292:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "SK가스 2024년 원료 수급 관리 유지관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:38:skills:3",
+      "type": "SKILL",
+      "row_id": "V292:38",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "RabbitMQ",
+      "clean": "RabbitMQ",
+      "key": "rabbitmq",
+      "attrs": {
+        "name": "RabbitMQ"
+      },
+      "context": {
+        "project": "SK가스 2024년 원료 수급 관리 유지관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V292:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조(대내) Process",
+      "clean": "제조(대내) Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "SK가스 2024년 원료 수급 관리 유지관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2024-07-24",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V292:43:team:0",
+      "type": "TEAM",
+      "row_id": "V292:43",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "TechCenter3팀",
+      "clean": "TechCenter3팀",
+      "key": "techcenter3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-03-02",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V292:44:team:0",
+      "type": "TEAM",
+      "row_id": "V292:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Digital플랫폼 2팀",
+      "clean": "Digital플랫폼 2팀",
+      "key": "digital플랫폼2팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-07-15",
+        "end": "2026-03-01",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V292:13:job:0",
+      "type": "JOB",
+      "row_id": "V292:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Architect",
+      "clean": "Architect",
+      "key": "architect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "Data Architect"
+      }
+    },
+    {
+      "mention_id": "V292:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V292:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "Data Architect"
+      }
+    },
+    {
+      "mention_id": "V292:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V292:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Data Architect",
+      "clean": "Data Architect",
+      "key": "dataarchitect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "Data Architect"
+      }
+    },
+    {
+      "mention_id": "V292:14:job:0",
+      "type": "JOB",
+      "row_id": "V292:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "InfrastructurePM"
+      }
+    },
+    {
+      "mention_id": "V292:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V292:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "InfrastructurePM"
+      }
+    },
+    {
+      "mention_id": "V292:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V292:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "InfrastructurePM",
+      "clean": "InfrastructurePM",
+      "key": "infrastructurepm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "InfrastructurePM"
+      }
+    },
+    {
+      "mention_id": "V292:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V292:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Redis",
+      "clean": "Redis",
+      "key": "redis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V292:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V292:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JavaScript",
+      "clean": "JavaScript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V292:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V292:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 품질관리",
+      "clean": "프로젝트 품질관리",
+      "key": "프로젝트품질관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V292:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V292:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "수집",
+      "clean": "수집",
+      "key": "수집",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V292:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V292:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mysql",
+      "clean": "mysql",
+      "key": "mysql",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V292:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V292:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 및 통제",
+      "clean": "프로젝트 관리 및 통제",
+      "key": "프로젝트관리및통제",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V292:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V292:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 소통관리",
+      "clean": "프로젝트 소통관리",
+      "key": "프로젝트소통관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V292:49:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V292:49",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보통신 산업기사",
+      "clean": "정보통신 산업기사",
+      "key": "정보통신산업기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2023-01-18",
+        "name": "정보통신 산업기사",
+        "issuer": "한국방송통신전파진흥원"
+      }
+    },
+    {
+      "mention_id": "V292:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V292:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "네트워크관리사 2급",
+      "clean": "네트워크관리사 2급",
+      "key": "네트워크관리사2급",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2022-12-07",
+        "name": "네트워크관리사 2급",
+        "issuer": "한국정보통신자격협회"
+      }
+    },
+    {
+      "mention_id": "V292:51:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V292:51",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "감리사",
+      "clean": "감리사",
+      "key": "감리사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2022-07-13",
+        "name": "감리사",
+        "issuer": "한국지능정보사회진흥원"
+      }
+    },
+    {
+      "mention_id": "V292:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V292:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "ASE (accredited systems engineer)ProLiant + Linux",
+      "clean": "ASE (accredited systems engineer)ProLiant + Linux",
+      "key": "aseaccreditedsystemsengineerproliant+linux",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-11-16",
+        "name": "ASE (accredited systems engineer)ProLiant + Linux",
+        "issuer": "HP"
+      }
+    }
+  ]
+}

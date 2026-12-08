@@ -1,0 +1,1336 @@
+{
+  "file_id": "V231",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V231:8",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.8년",
+        "근속연수": "1.8년"
+      }
+    },
+    {
+      "id": "V231:13",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Biz.Supporting",
+        "직무등급": "Associate",
+        "스킬셋": "StrategyPlanning",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 9개월",
+        "스킬셋 부여일": "2026-04-29",
+        "설명": "• 비즈니스 요구사항 분석<br>• 전략적 접근 방식 제시<br>• 기초적인 지원 업무 수행<br>• 요구사항 정리 능력이 숙련됨"
+      }
+    },
+    {
+      "id": "V231:14",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Domain Expert",
+        "직무등급": "Associate",
+        "스킬셋": "유통/서비스",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 10개월",
+        "스킬셋 부여일": "2026-07-13",
+        "설명": "• 유통 프로세스 이해<br>• 고객 요구사항 수집 및 분석<br>• 기본적인 도메인 지식 보유<br>• 업무를 수행하기 위한 기초 지식 습득"
+      }
+    },
+    {
+      "id": "V231:26",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Oracle",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V231:27",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "산업별 업무 이해",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V231:28",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "요구사항 정의",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V231:29",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "수집",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V231:30",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mysql",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V231:31",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "신사업 기획",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V231:36",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "유진텍",
+        "도메인": "제조 대외",
+        "수행역할": "해당사항 없음",
+        "시작일": "20250321",
+        "종료일": "20251031",
+        "보유기술": "POSTGRES / ANSI SQL",
+        "고객커버범위": "-",
+        "주요성과": "데이터 마이그레이션 시간 20% 단축<br>오픈 후 고객 불만율 0%"
+      }
+    },
+    {
+      "id": "V231:37",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "NEW 업무 Data 마이그레이션2차",
+        "고객사": "NEWStudioCo",
+        "도메인": "미디어, 콘텐츠",
+        "수행역할": "DA / BA",
+        "시작일": "20250304",
+        "종료일": "20251015",
+        "보유기술": "py.test, Dbeaver, 젠킨스",
+        "고객커버범위": "-",
+        "주요성과": "데이터 마이그레이션 시간 25% 단축<br>이전 시스템 안정성 향상"
+      }
+    },
+    {
+      "id": "V231:42",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 42,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Tech Center1팀",
+        "발령 기간": "1년 9개월",
+        "시작일": "2025-01-22",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 업무 분석<br>- 품질 점검"
+      }
+    },
+    {
+      "id": "V231:47",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 47,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "jncia-junos",
+        "발급기관": "Juniper Networks",
+        "구분": "Vendor인증",
+        "취득일": "2022-03-16"
+      }
+    },
+    {
+      "id": "V231:48",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 48,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CEH",
+        "발급기관": "EC-Council",
+        "구분": "국제인증",
+        "취득일": "2022-06-16"
+      }
+    },
+    {
+      "id": "V231:49",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 49,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Cissp",
+        "발급기관": "ISC2",
+        "구분": "국제인증",
+        "취득일": "2026-09-28"
+      }
+    },
+    {
+      "id": "V231:50",
+      "member_id": null,
+      "file_id": "V231",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "소프트웨어기술능력검정시험(TOSTEC)",
+        "발급기관": "사내",
+        "구분": "기타",
+        "취득일": "2022-08-24"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V231:8",
+    "total_years": 1.8,
+    "tenure_years": 1.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V231:13",
+      "job": {
+        "raw": "Biz.Supporting",
+        "clean": "Biz.Supporting",
+        "key": "biz.supporting"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "StrategyPlanning",
+        "clean": "StrategyPlanning",
+        "key": "strategyplanning"
+      },
+      "level": 1,
+      "career": "1년 9개월",
+      "career_months": 21,
+      "granted_date": {
+        "raw": "2026-04-29",
+        "value": "2026-04-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V231:14",
+      "job": {
+        "raw": "Domain Expert",
+        "clean": "Domain Expert",
+        "key": "domainexpert"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "유통/서비스",
+        "clean": "유통/서비스",
+        "key": "유통서비스"
+      },
+      "level": 1,
+      "career": "0년 10개월",
+      "career_months": 10,
+      "granted_date": {
+        "raw": "2026-07-13",
+        "value": "2026-07-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V231:42",
+      "team": {
+        "raw": "Tech Center1팀",
+        "clean": "Tech Center1팀",
+        "key": "techcenter1팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-01-22",
+        "value": "2025-01-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V231:36",
+      "file_id": "V231",
+      "line": 36,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "유진텍",
+          "clean": "유진텍",
+          "key": "유진텍",
+          "name": "유진텍",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [],
+      "skills": [
+        {
+          "raw": "POSTGRES",
+          "clean": "POSTGRES",
+          "key": "postgres",
+          "name": "POSTGRES"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        }
+      ],
+      "achievement": "데이터 마이그레이션 시간 20% 단축<br>오픈 후 고객 불만율 0%",
+      "start_date": {
+        "raw": "20250321",
+        "value": "2025-03-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251031",
+        "value": "2025-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V231:37",
+      "file_id": "V231",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "NEW 업무 Data 마이그레이션2차",
+        "clean": "NEW 업무 Data 마이그레이션2차",
+        "key": "new업무data마이그레이션2차",
+        "name": "NEW 업무 Data 마이그레이션2차",
+        "year": null,
+        "name_without_year": "NEW 업무 Data 마이그레이션2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "new업무data마이그레이션2차",
+        "key_without_suffix": "new업무data마이그레이션2차",
+        "program_name_key": "new업무data"
+      },
+      "domains": [
+        "미디어, 콘텐츠"
+      ],
+      "clients": [
+        {
+          "raw": "NEWStudioCo",
+          "clean": "NEWStudioCo",
+          "key": "newstudioco",
+          "name": "NEWStudioCo",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "DA",
+          "clean": "DA",
+          "key": "da",
+          "role_core": "DA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        },
+        {
+          "raw": "BA",
+          "clean": "BA",
+          "key": "ba",
+          "role_core": "BA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "py.test",
+          "clean": "py.test",
+          "key": "py.test",
+          "name": "py.test"
+        },
+        {
+          "raw": "Dbeaver",
+          "clean": "Dbeaver",
+          "key": "dbeaver",
+          "name": "Dbeaver"
+        },
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        }
+      ],
+      "achievement": "데이터 마이그레이션 시간 25% 단축<br>이전 시스템 안정성 향상",
+      "start_date": {
+        "raw": "20250304",
+        "value": "2025-03-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251015",
+        "value": "2025-10-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V231:19",
+      "sentence": "전략 기획 능력 보유"
+    },
+    {
+      "row_id": "V231:20",
+      "sentence": "유통 및 서비스 분야 전문성"
+    },
+    {
+      "row_id": "V231:21",
+      "sentence": "팀 협업 능력 발휘"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V231:26",
+      "category": null,
+      "skill": {
+        "raw": "Oracle",
+        "clean": "Oracle",
+        "key": "oracle"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V231:27",
+      "category": null,
+      "skill": {
+        "raw": "산업별 업무 이해",
+        "clean": "산업별 업무 이해",
+        "key": "산업별업무이해"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V231:28",
+      "category": null,
+      "skill": {
+        "raw": "요구사항 정의",
+        "clean": "요구사항 정의",
+        "key": "요구사항정의"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V231:29",
+      "category": null,
+      "skill": {
+        "raw": "수집",
+        "clean": "수집",
+        "key": "수집"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V231:30",
+      "category": null,
+      "skill": {
+        "raw": "mysql",
+        "clean": "mysql",
+        "key": "mysql"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V231:31",
+      "category": null,
+      "skill": {
+        "raw": "신사업 기획",
+        "clean": "신사업 기획",
+        "key": "신사업기획"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V231:47",
+      "name": {
+        "raw": "jncia-junos",
+        "clean": "jncia-junos",
+        "key": "jnciajunos"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Juniper Networks",
+        "clean": "Juniper Networks",
+        "key": "junipernetworks",
+        "name": "Juniper Networks",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-03-16",
+        "value": "2022-03-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V231:48",
+      "name": {
+        "raw": "CEH",
+        "clean": "CEH",
+        "key": "ceh"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "EC-Council",
+        "clean": "EC-Council",
+        "key": "eccouncil",
+        "name": "EC-Council",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-06-16",
+        "value": "2022-06-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V231:49",
+      "name": {
+        "raw": "Cissp",
+        "clean": "Cissp",
+        "key": "cissp"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "ISC2",
+        "clean": "ISC2",
+        "key": "isc2",
+        "name": "ISC2",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-09-28",
+        "value": "2026-09-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V231:50",
+      "name": {
+        "raw": "소프트웨어기술능력검정시험(TOSTEC)",
+        "clean": "소프트웨어기술능력검정시험(TOSTEC)",
+        "key": "소프트웨어기술능력검정시험tostec"
+      },
+      "cert_type": "기타",
+      "issuer": {
+        "raw": "사내",
+        "clean": "사내",
+        "key": "사내",
+        "name": "사내",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-08-24",
+        "value": "2022-08-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V231:60",
+      "title": "우수팀 포상",
+      "award_date": {
+        "raw": "2025-03-31",
+        "value": "2025-03-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "회사 전사 팀",
+      "reason": "프로젝트 성과 향상 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V231:61",
+      "title": "우수 직원상",
+      "award_date": {
+        "raw": "2026-08-07",
+        "value": "2026-08-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "CEO",
+      "reason": "탁월한 업무 수행 및 팀 기여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V231:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V231:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "유진텍",
+      "clean": "유진텍",
+      "key": "유진텍",
+      "attrs": {
+        "name": "유진텍",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "유진텍"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-21",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V231:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "POSTGRES",
+      "clean": "POSTGRES",
+      "key": "postgres",
+      "attrs": {
+        "name": "POSTGRES"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "유진텍"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-21",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V231:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "유진텍"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-21",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V231:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "유진텍"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2025-03-21",
+        "end": "2025-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V231:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "NEW 업무 Data 마이그레이션2차",
+      "clean": "NEW 업무 Data 마이그레이션2차",
+      "key": "new업무data마이그레이션2차",
+      "attrs": {
+        "name": "NEW 업무 Data 마이그레이션2차",
+        "year": null,
+        "name_without_year": "NEW 업무 Data 마이그레이션2차",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "new업무data마이그레이션2차",
+        "key_without_suffix": "new업무data마이그레이션2차",
+        "program_name_key": "new업무data"
+      },
+      "context": {
+        "project": "NEW 업무 Data 마이그레이션2차",
+        "clients": [
+          "NEWStudioCo"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2025-03-04",
+        "end": "2025-10-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V231:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "NEWStudioCo",
+      "clean": "NEWStudioCo",
+      "key": "newstudioco",
+      "attrs": {
+        "name": "NEWStudioCo",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "NEW 업무 Data 마이그레이션2차",
+        "clients": [
+          "NEWStudioCo"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2025-03-04",
+        "end": "2025-10-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:37:role:0",
+      "type": "ROLE",
+      "row_id": "V231:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "DA",
+      "clean": "DA",
+      "key": "da",
+      "attrs": {
+        "role_core": "DA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "NEW 업무 Data 마이그레이션2차",
+        "clients": [
+          "NEWStudioCo"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2025-03-04",
+        "end": "2025-10-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:37:role:1",
+      "type": "ROLE",
+      "row_id": "V231:37",
+      "source_field": "role",
+      "fragment_index": 1,
+      "raw": "BA",
+      "clean": "BA",
+      "key": "ba",
+      "attrs": {
+        "role_core": "BA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "NEW 업무 Data 마이그레이션2차",
+        "clients": [
+          "NEWStudioCo"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2025-03-04",
+        "end": "2025-10-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V231:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "py.test",
+      "clean": "py.test",
+      "key": "py.test",
+      "attrs": {
+        "name": "py.test"
+      },
+      "context": {
+        "project": "NEW 업무 Data 마이그레이션2차",
+        "clients": [
+          "NEWStudioCo"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2025-03-04",
+        "end": "2025-10-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V231:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Dbeaver",
+      "clean": "Dbeaver",
+      "key": "dbeaver",
+      "attrs": {
+        "name": "Dbeaver"
+      },
+      "context": {
+        "project": "NEW 업무 Data 마이그레이션2차",
+        "clients": [
+          "NEWStudioCo"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2025-03-04",
+        "end": "2025-10-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V231:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": "NEW 업무 Data 마이그레이션2차",
+        "clients": [
+          "NEWStudioCo"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2025-03-04",
+        "end": "2025-10-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V231:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "미디어, 콘텐츠",
+      "clean": "미디어, 콘텐츠",
+      "key": "미디어콘텐츠",
+      "attrs": {},
+      "context": {
+        "project": "NEW 업무 Data 마이그레이션2차",
+        "clients": [
+          "NEWStudioCo"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2025-03-04",
+        "end": "2025-10-15",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V231:42:team:0",
+      "type": "TEAM",
+      "row_id": "V231:42",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Tech Center1팀",
+      "clean": "Tech Center1팀",
+      "key": "techcenter1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-01-22",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V231:13:job:0",
+      "type": "JOB",
+      "row_id": "V231:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Biz.Supporting",
+      "clean": "Biz.Supporting",
+      "key": "biz.supporting",
+      "attrs": {},
+      "context": {
+        "job": "Biz.Supporting",
+        "job_grade": "Associate",
+        "skillset": "StrategyPlanning"
+      }
+    },
+    {
+      "mention_id": "V231:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V231:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Biz.Supporting",
+        "job_grade": "Associate",
+        "skillset": "StrategyPlanning"
+      }
+    },
+    {
+      "mention_id": "V231:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V231:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "StrategyPlanning",
+      "clean": "StrategyPlanning",
+      "key": "strategyplanning",
+      "attrs": {},
+      "context": {
+        "job": "Biz.Supporting",
+        "job_grade": "Associate",
+        "skillset": "StrategyPlanning"
+      }
+    },
+    {
+      "mention_id": "V231:14:job:0",
+      "type": "JOB",
+      "row_id": "V231:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Domain Expert",
+      "clean": "Domain Expert",
+      "key": "domainexpert",
+      "attrs": {},
+      "context": {
+        "job": "Domain Expert",
+        "job_grade": "Associate",
+        "skillset": "유통/서비스"
+      }
+    },
+    {
+      "mention_id": "V231:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V231:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Domain Expert",
+        "job_grade": "Associate",
+        "skillset": "유통/서비스"
+      }
+    },
+    {
+      "mention_id": "V231:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V231:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "유통/서비스",
+      "clean": "유통/서비스",
+      "key": "유통서비스",
+      "attrs": {},
+      "context": {
+        "job": "Domain Expert",
+        "job_grade": "Associate",
+        "skillset": "유통/서비스"
+      }
+    },
+    {
+      "mention_id": "V231:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V231:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Oracle",
+      "clean": "Oracle",
+      "key": "oracle",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V231:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V231:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "산업별 업무 이해",
+      "clean": "산업별 업무 이해",
+      "key": "산업별업무이해",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V231:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V231:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "요구사항 정의",
+      "clean": "요구사항 정의",
+      "key": "요구사항정의",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V231:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V231:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "수집",
+      "clean": "수집",
+      "key": "수집",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V231:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V231:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mysql",
+      "clean": "mysql",
+      "key": "mysql",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V231:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V231:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "신사업 기획",
+      "clean": "신사업 기획",
+      "key": "신사업기획",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V231:47:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V231:47",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "jncia-junos",
+      "clean": "jncia-junos",
+      "key": "jnciajunos",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-03-16",
+        "name": "jncia-junos",
+        "issuer": "Juniper Networks"
+      }
+    },
+    {
+      "mention_id": "V231:48:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V231:48",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "CEH",
+      "clean": "CEH",
+      "key": "ceh",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2022-06-16",
+        "name": "CEH",
+        "issuer": "EC-Council"
+      }
+    },
+    {
+      "mention_id": "V231:49:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V231:49",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Cissp",
+      "clean": "Cissp",
+      "key": "cissp",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2026-09-28",
+        "name": "Cissp",
+        "issuer": "ISC2"
+      }
+    },
+    {
+      "mention_id": "V231:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V231:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "소프트웨어기술능력검정시험(TOSTEC)",
+      "clean": "소프트웨어기술능력검정시험(TOSTEC)",
+      "key": "소프트웨어기술능력검정시험tostec",
+      "attrs": {},
+      "context": {
+        "cert_type": "기타",
+        "acquired": "2022-08-24",
+        "name": "소프트웨어기술능력검정시험(TOSTEC)",
+        "issuer": "사내"
+      }
+    }
+  ]
+}

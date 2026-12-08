@@ -1,0 +1,662 @@
+{
+  "file_id": "V237",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V237:8",
+      "member_id": null,
+      "file_id": "V237",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.2년",
+        "근속연수": "0.2년"
+      }
+    },
+    {
+      "id": "V237:13",
+      "member_id": null,
+      "file_id": "V237",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "AI",
+        "직무등급": "Associate",
+        "스킬셋": "AI/Data Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 2개월",
+        "스킬셋 부여일": "2026-09-13",
+        "설명": "• 데이터 처리 최적화 기법에 대한 이해가 깊음<br>• AI 모델 구현에 필수적인 데이터를 효과적으로 관리함<br>• AI/Data Development 분야에서의 기본 지식과 실무 경험을 갖추고 있음을 나타냄"
+      }
+    },
+    {
+      "id": "V237:25",
+      "member_id": null,
+      "file_id": "V237",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영(보안)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V237:26",
+      "member_id": null,
+      "file_id": "V237",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sciklet-learn",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V237:27",
+      "member_id": null,
+      "file_id": "V237",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "MLOps",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V237:32",
+      "member_id": null,
+      "file_id": "V237",
+      "line": 32,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2026년 26년 제조서비스 활동관리_개발",
+        "고객사": "SKAXCo",
+        "도메인": "제조_대내_Process",
+        "수행역할": "Data Engineer",
+        "시작일": "20260823",
+        "종료일": "20261231",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "시스템 안정성 99.9% 달성<br>데이터 처리 속도 40% 향상"
+      }
+    },
+    {
+      "id": "V237:37",
+      "member_id": null,
+      "file_id": "V237",
+      "line": 37,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "디지털플랫폼3 팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2026-08-07",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 26년 제조서비스 활동관리 — 데이터 엔지니어"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V237:8",
+    "total_years": 0.2,
+    "tenure_years": 0.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V237:13",
+      "job": {
+        "raw": "AI",
+        "clean": "AI",
+        "key": "ai"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "AI/Data Development",
+        "clean": "AI/Data Development",
+        "key": "aidatadevelopment"
+      },
+      "level": 1,
+      "career": "0년 2개월",
+      "career_months": 2,
+      "granted_date": {
+        "raw": "2026-09-13",
+        "value": "2026-09-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V237:37",
+      "team": {
+        "raw": "디지털플랫폼3 팀",
+        "clean": "디지털플랫폼3 팀",
+        "key": "디지털플랫폼3팀"
+      },
+      "assignment_item": [
+        "데이터 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2026-08-07",
+        "value": "2026-08-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V237:32",
+      "file_id": "V237",
+      "line": 32,
+      "period_group": null,
+      "project": {
+        "raw": "2026년 26년 제조서비스 활동관리_개발",
+        "clean": "2026년 26년 제조서비스 활동관리_개발",
+        "key": "2026년26년제조서비스활동관리개발",
+        "name": "2026년 26년 제조서비스 활동관리_개발",
+        "year": 2026,
+        "name_without_year": "26년 제조서비스 활동관리_개발",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "26년제조서비스활동관리개발",
+        "key_without_suffix": "2026년26년제조서비스활동관리개발",
+        "program_name_key": "제조서비스활동관리"
+      },
+      "domains": [
+        "제조_대내_Process"
+      ],
+      "clients": [
+        {
+          "raw": "SKAXCo",
+          "clean": "SKAXCo",
+          "key": "skaxco",
+          "name": "SKAXCo",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Data Engineer",
+          "clean": "Data Engineer",
+          "key": "dataengineer",
+          "role_core": "데이터 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "시스템 안정성 99.9% 달성<br>데이터 처리 속도 40% 향상",
+      "start_date": {
+        "raw": "20260823",
+        "value": "2026-08-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20261231",
+        "value": "2026-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V237:18",
+      "sentence": "AI와 데이터 분석 업무에 전문성을 가진"
+    },
+    {
+      "row_id": "V237:19",
+      "sentence": "효과적인 데이터 처리 및 관리 기술을 보유한"
+    },
+    {
+      "row_id": "V237:20",
+      "sentence": "신뢰성 높은 데이터 시스템 구축에 기여한"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V237:25",
+      "category": null,
+      "skill": {
+        "raw": "운영(보안)",
+        "clean": "운영(보안)",
+        "key": "운영보안"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V237:26",
+      "category": null,
+      "skill": {
+        "raw": "sciklet-learn",
+        "clean": "sciklet-learn",
+        "key": "scikletlearn"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V237:27",
+      "category": null,
+      "skill": {
+        "raw": "MLOps",
+        "clean": "MLOps",
+        "key": "mlops"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [
+    {
+      "row_id": "V237:47",
+      "title": "AI 기술 활용 강의",
+      "scope": "대외",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-08-09",
+        "value": "2026-08-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-08-09",
+        "value": "2026-08-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "AI 기술에 관한 최신 트렌드를 산업 관계자들에게 전달하는 강의를 진행",
+      "errors": []
+    },
+    {
+      "row_id": "V237:48",
+      "title": "산업 포럼 참여",
+      "scope": "대외",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-09-10",
+        "value": "2026-09-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-09-10",
+        "value": "2026-09-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "AI/Data Development 관련 산업 포럼에 참여하여 네트워크를 확장",
+      "errors": []
+    },
+    {
+      "row_id": "V237:49",
+      "title": "사내 워크숍 개최",
+      "scope": "사내",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-10-20",
+        "value": "2026-10-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-10-31",
+        "value": "2026-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 데이터 관리 모범 사례를 공유하기 위한 워크숍을 주관",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V237:54",
+      "title": "최우수 팀원 상",
+      "award_date": {
+        "raw": "2026-09-22",
+        "value": "2026-09-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "디지털 플랫폼 사업팀",
+      "reason": "프로젝트 성공적 수행과 팀 기여도가 높음을 인정받아 수여",
+      "errors": []
+    },
+    {
+      "row_id": "V237:55",
+      "title": "우수 프로젝트 상",
+      "award_date": {
+        "raw": "2026-08-09",
+        "value": "2026-08-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "사내 혁신 센터",
+      "reason": "26년 제조서비스 활동관리 프로젝트의 성공적 실행에 기여하여 수여",
+      "errors": []
+    },
+    {
+      "row_id": "V237:56",
+      "title": "특별 공로상",
+      "award_date": {
+        "raw": "2026-09-22",
+        "value": "2026-09-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "전반적인 데이터 처리 효율성 향상을 통해 기업 가치를 높인 공로를 인정받아 수여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V237:32:project:0",
+      "type": "PROJECT",
+      "row_id": "V237:32",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2026년 26년 제조서비스 활동관리_개발",
+      "clean": "2026년 26년 제조서비스 활동관리_개발",
+      "key": "2026년26년제조서비스활동관리개발",
+      "attrs": {
+        "name": "2026년 26년 제조서비스 활동관리_개발",
+        "year": 2026,
+        "name_without_year": "26년 제조서비스 활동관리_개발",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "26년제조서비스활동관리개발",
+        "key_without_suffix": "2026년26년제조서비스활동관리개발",
+        "program_name_key": "제조서비스활동관리"
+      },
+      "context": {
+        "project": "2026년 26년 제조서비스 활동관리_개발",
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-08-23",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V237:32:client:0",
+      "type": "CLIENT",
+      "row_id": "V237:32",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKAXCo",
+      "clean": "SKAXCo",
+      "key": "skaxco",
+      "attrs": {
+        "name": "SKAXCo",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2026년 26년 제조서비스 활동관리_개발",
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-08-23",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V237:32:role:0",
+      "type": "ROLE",
+      "row_id": "V237:32",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Data Engineer",
+      "clean": "Data Engineer",
+      "key": "dataengineer",
+      "attrs": {
+        "role_core": "데이터 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2026년 26년 제조서비스 활동관리_개발",
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-08-23",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V237:32:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V237:32",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조_대내_Process",
+      "clean": "제조_대내_Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "2026년 26년 제조서비스 활동관리_개발",
+        "clients": [
+          "SKAXCo"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-08-23",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V237:37:team:0",
+      "type": "TEAM",
+      "row_id": "V237:37",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "디지털플랫폼3 팀",
+      "clean": "디지털플랫폼3 팀",
+      "key": "디지털플랫폼3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-08-07",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V237:13:job:0",
+      "type": "JOB",
+      "row_id": "V237:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "AI",
+      "clean": "AI",
+      "key": "ai",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V237:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V237:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V237:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V237:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "AI/Data Development",
+      "clean": "AI/Data Development",
+      "key": "aidatadevelopment",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V237:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V237:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영(보안)",
+      "clean": "운영(보안)",
+      "key": "운영보안",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V237:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V237:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sciklet-learn",
+      "clean": "sciklet-learn",
+      "key": "scikletlearn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V237:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V237:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "MLOps",
+      "clean": "MLOps",
+      "key": "mlops",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

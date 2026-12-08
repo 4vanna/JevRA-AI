@@ -1,0 +1,218 @@
+{
+  "file_id": "V387",
+  "person_id": null,
+  "projects": [
+    {
+      "file_id": "V387",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK이노베이션 2025년 공정 생산 실적 관리 운영",
+        "고객사": "SKInno / SK IT팀",
+        "도메인": "제조_대내_Process",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20250620",
+        "종료일": "20251213",
+        "보유기술": "Rediss<br>POSTGRES / mockito / tls & Docker 7/ansible , SKT 내부 Framework",
+        "고객커버범위": "-",
+        "주요성과": "배치 처리 오류율 0% 달성<br>처리 속도 20% 개선"
+      }
+    },
+    {
+      "file_id": "V387",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "카카오 2025년 Service 운영 관제 운영",
+        "고객사": "KKO",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "모바일 앱 개발; 품질",
+        "시작일": "20250215",
+        "종료일": "20250630",
+        "보유기술": "NGINX 8/trivy, HAProxy , Vault (hashicorp vault)",
+        "고객커버범위": "-",
+        "주요성과": "오픈 후 장애 1건 발생<br>모바일 서비스 안정성 15% 개선"
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "file_id": "V387",
+      "line": 40,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Infra운영제2팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2026-10-10",
+        "종료일": "2027-10-12",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- Infra 운영 — 운영 지원 담당<br>- 운영 관제 — 장애 대응 담당"
+      }
+    },
+    {
+      "file_id": "V387",
+      "line": 41,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조사업3팀",
+        "발령 기간": "1년 8개월",
+        "시작일": "2025-02-03",
+        "종료일": "2026-10-09",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK이노베이션 2025년 공정 생산 실적 관리 운영 — QA 엔지니어<br>- 카카오 2025년 서비스 운영 관제 운영 — 테스트 업무 PL"
+      }
+    }
+  ],
+  "formal_skills": [
+    {
+      "file_id": "V387",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "nginx",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V387",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V387",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Docker",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V387",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "단위 / 통합 테스트",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V387",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "테스트 활동, 산출물에 대한 품질점검 및 결함관리 L/H/C",
+        "숙련도": "하"
+      }
+    }
+  ],
+  "job_skillsets": [],
+  "career_summary": [
+    {
+      "file_id": "V387",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.7년",
+        "근속연수": "1.7년"
+      }
+    }
+  ],
+  "profile_jobs": [
+    {
+      "file_id": "V387",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Quality Management",
+        "직무등급": "Associate",
+        "스킬셋": "Software Quality Assurance",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 8개월",
+        "스킬셋 부여일": "2025-06-29",
+        "설명": "• 소프트웨어 품질 보증 체계 구축 및 운영<br>• 테스트 계획 수립 및 실행관리<br>• 품질 개선 활동 주도<br>• 사전 수립된 품질 기준에 따라 다양한 테스트 환경을 운영하며 품질 개선에 기여<br>• 정기적인 품질 검토 회의를 통해 성과를 지속적으로 모니터링"
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "file_id": "V387",
+      "line": 46,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "AWS Certified Cloud Practitioner",
+        "발급기관": "Amazon Web Services",
+        "구분": "Vendor인증",
+        "취득일": "2025-06-07"
+      }
+    }
+  ],
+  "competencies": [
+    {
+      "line": 18,
+      "text": "우수한 품질 보증 능력으로 서비스 신뢰성 향상에 기여"
+    },
+    {
+      "line": 19,
+      "text": "고객 요구사항을 충족할 수 있는 기술적 역량 보유"
+    },
+    {
+      "line": 20,
+      "text": "협업을 통한 문제 해결 능력 및 의사소통 능력 강화"
+    }
+  ],
+  "activities": [],
+  "awards": [
+    {
+      "line": 56,
+      "head": "최우수 품질 보증팀",
+      "date": "2025-12-24",
+      "by": "SK AX 품질 관리팀",
+      "reasons": [
+        "우수한 품질 관리 성과로 팀 전체의 품질 수준을 높임"
+      ]
+    },
+    {
+      "line": 57,
+      "head": "프로젝트 성공 기여",
+      "date": "2026-04-03",
+      "by": "카카오 운영팀",
+      "reasons": [
+        "2025년 서비스 운영 관제 프로젝트에서 비정상 상황 대응 우수 평가"
+      ]
+    },
+    {
+      "line": 58,
+      "head": "정상 운영 인증",
+      "date": "2025-10-23",
+      "by": "SK이노베이션",
+      "reasons": [
+        "2025년 공정 생산 실적 관리 운영에서 품질 인증 취득"
+      ]
+    },
+    {
+      "line": 59,
+      "head": "가장 영향력 있는 팀원",
+      "date": "2025-10-27",
+      "by": "Infra운영팀",
+      "reasons": [
+        "지속적인 장애 대응과 향상된 서비스 안정성으로 팀에 기여"
+      ]
+    }
+  ],
+  "warnings": []
+}
