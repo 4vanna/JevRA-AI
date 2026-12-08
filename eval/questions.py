@@ -7,7 +7,8 @@
     python eval/questions.py --set val    # 검증용 (합계만 본다)
 
 Jev 답은 캐시를 쓴다 (out/cache/judge). 별칭은 끈다.
-intent는 단기 지원(short_term_support)과 투입 가능(available_staff)을 같은 것으로 본다 (지금 흐름에서 같은 검색).
+intent는 그대로 비교한다. 단기 지원(short_term_support)은 내 팀원만(myTeam) 검색해 투입 가능(available_staff)과 범위가 달라
+같은 것으로 보지 않는다 (#165, 2026-12-08부터. 그 전 점수는 둘을 같게 채점한 값).
 출력: 응답 type 정답률(정답 → 예측 표), clarify about·pending, notice reason,
       query intent·완전 일치·칸별 정밀도/재현율, 시나리오·묶음별 완전 일치, 틀린 ID로 확정한 연결, 틀린 예시
 결과 한 줄씩: out/eval/questions_<set>.jsonl
@@ -37,11 +38,9 @@ def same(a, b):
     return a == b
 
 
-SAME_INTENT = {"short_term_support": "available_staff"}   # 지금 흐름은 단기 지원·투입 가능을 구분하지 않음 (같은 검색)
-
-
 def same_intent(a, b) -> bool:
-    return SAME_INTENT.get(a, a) == SAME_INTENT.get(b, b)
+    """목적이 같은지. 단기 지원·투입 가능도 검색 범위가 달라(myTeam) 다르게 본다 (#165)"""
+    return a == b
 
 
 def fields_of(gold: dict, pred: dict) -> dict:
@@ -79,7 +78,7 @@ TEMPLATE = False   # --template: LLM 말투 변형 전 틀 문장으로 (같은 
 
 def run(row: dict) -> dict:
     req = {"question": row["template"] if TEMPLATE and row.get("template") else row["question"], "askedAt": row["asked_at"], "history": row.get("history") or [],
-           "pending": row.get("pending")}
+           "pending": row.get("pending"), "role": row.get("role")}   # 질문한 사람의 역할 (실제 서비스는 BE가 넘김. 단기 지원·투입 구분에 씀)
     try:
         pred = query.respond(req)
     except Exception as e:  # noqa: BLE001 — 채점은 끝까지
