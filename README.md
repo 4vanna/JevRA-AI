@@ -98,7 +98,7 @@ interpret ─(되묻기·안내)→ 끝
 | 도구 | 파일 | 입력 (`*` 필수) | 필수 결과 | 재실행 | 설명 |
 |---|---|---|---|---|---|
 | 사람 찾기 `search_people` | `src/chatbot/search.py` | `filters`, `target`, `askedAt` | `candidates` | O | 질문 조건으로 사람별 상세를 거름, 0명도 정상. 데이터는 `backend.search()` |
-| 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | `query`*, `askedAt` | `ranked` | O | 조건별 Jev Noul 적합 확률 → 축 2개 → 추천 최대 10명 |
+| 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | `query`*, `askedAt` | `ranked` | O | 조건별 축 값(등급 + 관련 프로젝트 수, 룰베이스) → 축 2개 → 추천 최대 10명 |
 | 경력 근거 `get_career_evidence` | `src/chatbot/evidence.py` | `expand` | `evidence` | O | 추천 인원의 원문 경력 MD 전체 + 그래프에 있는 펼칠 것 노드 (그래프에 없는 경력은 원문 MD로, `backend.profile_md()`) |
 | 분포 집계 `aggregate_capabilities` | `src/chatbot/aggregate.py` | `dimensions`*, `askedAt` | `bars` | X | 검색된 사람의 기술·역할·도메인·고객사·프로젝트·직무별 인원 (화면은 트리맵) |
 | 비교 `compare_people` | `src/chatbot/compare.py` | `focus` | `table` | O | 한 명 vs 비교 집단 평균 (비교표·평균 대비 산점도) |
@@ -114,12 +114,11 @@ interpret ─(되묻기·안내)→ 끝
 ```bash
 python eval/compare.py                  # 질의 해석: 개발용·개발용2·검증용 요약 (검증용은 합계만)
 python eval/questions.py --set dev2     # 질의 해석 한 세트 자세히
-python eval/evaluate_tool.py noise      # 항목별 평가: Noul 노이즈 (같은 사람·조건 3회, 캐시 끔, 약 $0.01)
-python eval/evaluate_tool.py limit      # 항목별 평가: 평가 인원 (앞 N명만 평가 vs 전원, 상위 10명 겹침)
+python eval/recommend.py                # 룰베이스 추천 검증: 적재 데이터(data/template)로 정해 둔 질문 → 순위·축 검사 (LLM·Jev 없음, out/eval/recommend.json)
 ```
 
 - 질문 세트(`data/questions/`)와 기준은 [docs/question_set.md](docs/question_set.md). 고칠 때는 개발용·개발용2만 보고, 검증용은 합계만 봅니다. 시험용은 쓰지 않습니다.
-- 평가 실험의 후보는 가상 프로필 200명이고, 사람 찾기 도구가 없어 "조건 하나라도 맞는 사람"으로 근사합니다. 결과(2026-12-04): Noul 노이즈 평균 0.007·상위 10% 0.014 → 기준값 0.02 유지 / 앞 N명만 평가하면 추천 10명이 크게 바뀌어 전원 평가 (180명 5초, 1센트 미만)
+- 추천(#171)은 Jev 확신도 대신 룰베이스입니다: 조건마다 축 값 = (등급 하·중·상 + 같은 등급 안 관련 프로젝트 수 위치) / 3, 후보 간 차이가 큰 조건 2개가 산점도 축, 추천도 = 1 − (1,1)까지 거리/√2. 조건이 1개면 x 축 = 경력. 등급 규칙은 데이터 생성과 같은 `src/grade.py`입니다.
 
 ## API 서버 실행
 
@@ -181,6 +180,7 @@ JevRA-AI/
 ├─ src/                       # 시스템 코드
 │  ├─ pipeline.py             # 전체 흐름 (LangGraph): 파싱 → 전처리 → 판정 → 재질의 → 출력
 │  ├─ standards.py            # 표준 목록·별칭을 BE에서 가져와 바꿈
+│  ├─ grade.py                # 등급 규칙: 경력 + 관련 프로젝트 수 → 직무등급·스킬셋 수준·숙련도 (생성기·추천 공용)
 │  ├─ preprocess/
 │  │  ├─ parser.py            # P1 파싱: 프로필 Markdown → 표 행
 │  │  ├─ preprocess.py        # P2·P3 전처리: 정리값·비교용 키·mention
@@ -194,7 +194,7 @@ JevRA-AI/
 │     ├─ agent.py             # 챗봇 에이전트 (LangGraph): 해석 → 계획 → 도구 실행 → 검증·보정 → 답변
 │     ├─ backend.py           # 백엔드 호출 모듈: 표준 목록·검색·경력서·역량·보유자 (가짜 데이터·오류 분류)
 │     ├─ query.py             # 질문 해석: query / clarify / notice (LLM①·규칙·LLM②)
-│     ├─ evaluate.py          # 항목별 평가 도구: 조건별 Jev Noul 적합 확률 → 축 선택 → 추천 순위
+│     ├─ evaluate.py          # 항목별 평가 도구: 조건별 축 값(등급 + 관련 프로젝트 수, 룰베이스) → 축 선택 → 추천 순위
 │     ├─ score.py             # 평가 조건 뽑기·후보 근거 문장 (evaluate.py가 씀), 옛 choice 평가
 │     └─ llm.py               # 챗봇 LLM 호출
 ├─ eval/                      # 정답지 대조 평가 (시스템은 안 읽음)
@@ -203,7 +203,7 @@ JevRA-AI/
 │  ├─ pipeline.py             # 통과 테스트 (전체 흐름 + 정답지 대조)
 │  ├─ questions.py            # 챗봇 질의 해석 평가 (세트 하나)
 │  ├─ compare.py              # 챗봇 질의 해석 세트별 요약
-│  └─ evaluate_tool.py        # 항목별 평가 실험 (Noul 노이즈·평가 인원)
+│  └─ recommend.py            # 룰베이스 추천 검증 (정해 둔 질문 → 순위·축)
 ├─ tests/                     # 단위 테스트 (네트워크 없이: Jev·LLM은 가짜)
 └─ data/
    ├─ generated/              # 가상 프로필 V001.md ~ V500.md
@@ -215,7 +215,7 @@ JevRA-AI/
 ## 주의 사항
 
 - API 키는 `.env`에서 관리하고 저장소에 올리지 않습니다. 변수 이름은 `.env.example`에 작성합니다.
-- `/health`만 확인할 때는 환경 변수가 없어도 됩니다. 정규화·챗봇은 `TYPESAFE_API_KEY`, 표준 갱신은 `BE_STANDARDS_URL`(필요하면 `BE_STANDARDS_TOKEN`), 챗봇 LLM은 `CHATBOT_LLM_*`(키·주소, 되묻는 문장 모델. 없으면 정해 둔 문구), `CHATBOT_PARSE_MODEL`(질문 해석, 기본 gpt-4.1), `CHATBOT_PICK_MODEL`(표준 ID 고르기, 기본 gpt-4o)을 씁니다. 같은 키·주소를 쓰고, 해석이 실패하면 잠시 후 다시 안내합니다. 항목별 평가 인원 상한은 `EVALUATE_JEV_LIMIT`(없으면 전원)입니다.
+- `/health`만 확인할 때는 환경 변수가 없어도 됩니다. 정규화·챗봇은 `TYPESAFE_API_KEY`, 표준 갱신은 `BE_STANDARDS_URL`(필요하면 `BE_STANDARDS_TOKEN`), 챗봇 LLM은 `CHATBOT_LLM_*`(키·주소, 되묻는 문장 모델. 없으면 정해 둔 문구), `CHATBOT_PARSE_MODEL`(질문 해석, 기본 gpt-4.1), `CHATBOT_PICK_MODEL`(표준 ID 고르기, 기본 gpt-4o)을 씁니다. 같은 키·주소를 쓰고, 해석이 실패하면 잠시 후 다시 안내합니다.
 - `.venv/`와 `__pycache__/`는 저장소에 올리지 않습니다.
 - 샘플 프로필(P01~P10)은 저장소에 올리지 않습니다.
 - 정답지(`data/gold/`)와 질문 세트(`data/questions/`)는 평가에만 사용합니다. 프롬프트에 평가 문장을 넣지 않습니다.

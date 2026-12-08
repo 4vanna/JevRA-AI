@@ -39,7 +39,8 @@ from random import Random
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
+sys.path[:0] = [os.path.join(ROOT, "src", "preprocess"), os.path.join(ROOT, "src")]
+from grade import job_grade, proficiency, skillset_level  # noqa: E402,F401  (등급 규칙: 추천과 같은 src/grade.py, check.py 도 여기서 가져감)
 from parser import parse_profile  # noqa: E402
 from preprocess import (_standard, base_item, make_key, preprocess_client, preprocess_domains,  # noqa: E402
                         preprocess_profile, preprocess_project, preprocess_skill, preprocess_skills)
@@ -816,10 +817,6 @@ class Participation:
 CAREER_BANDS = [("신입", 0.10, 0.1, 1), ("저연차", 0.20, 1, 4), ("중간", 0.30, 4, 10),
                 ("시니어", 0.25, 10, 20), ("고연차", 0.15, 20, 30)]
 SKILLSET_COUNT = {"신입": (1, 1), "저연차": (1, 2), "중간": (1, 3), "시니어": (2, 5), "고연차": (3, 9)}
-# 등급 규칙 (#170): (경력 단계 + 관련 프로젝트 행 단계) / 2 내림 — 둘 다 높아야 높다. 값은 각 단계의 상한(미만).
-GRADE_CUTS = ([3, 9, 15, 22, math.inf], [3, 8, 16, 26, math.inf])     # 직무등급 G1~G5: 전체 경력(년), 전체 프로젝트 행
-LEVEL_CUTS = ([2, 5, 9, 15, math.inf], [2, 4, 8, 14, math.inf])      # 스킬셋 Lv1~5: 직무별 경력(년), 그 스킬셋 관련 행
-PROFICIENCY_CUTS = ([3, 10, math.inf], [2, 4, math.inf])             # 숙련도 하·중·상: 전체 경력(년), 그 보유기술 관련 행
 MAIN_ROLE_SHARE = 0.5        # 프로젝트 행 역할의 절반은 그 사람 주 역할(1~3개)에서, 절반은 샘플 비중에서 (같은 사람은 비슷한 일을 한다)
 
 
@@ -855,27 +852,6 @@ def part_months(start: date, end: date | None) -> int:
     """수행 개월 (시작 달·끝 달 포함, 진행 중은 기준일까지). 프로젝트 표의 `N년 M개월` 칸과 같은 셈"""
     end = end or BASE_DATE
     return (end.year - start.year) * 12 + end.month - start.month + 1
-
-
-def _rank(years: float, rows: int, cuts: tuple[list, list]) -> int:
-    """경력 단계와 관련 행 단계(각각 1부터)의 평균 내림 → 1부터의 등급"""
-    step = lambda v, cs: next(i for i, c in enumerate(cs, 1) if v < c)
-    return (step(years, cuts[0]) + step(rows, cuts[1])) // 2
-
-
-def job_grade(years: float, rows: int) -> str:
-    """직무등급 G1~G5: 전체 경력 + 전체 프로젝트 행 수"""
-    return f"G{_rank(years, rows, GRADE_CUTS)}"
-
-
-def skillset_level(years: float, rows: int) -> int:
-    """스킬셋 수준 1~5: 직무별 경력 + 그 스킬셋 관련 프로젝트 행 수"""
-    return _rank(years, rows, LEVEL_CUTS)
-
-
-def proficiency(years: float, rows: int) -> str:
-    """보유기술 숙련도: 전체 경력 + 그 보유기술 관련 프로젝트 행 수. 관련 행이 없으면 최대 중"""
-    return "하중상"[_rank(years, rows, PROFICIENCY_CUTS) - 1]
 
 
 def row_skillsets(r: dict, ev: dict) -> set[str]:

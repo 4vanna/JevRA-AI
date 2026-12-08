@@ -141,8 +141,10 @@ def _years(months) -> float | None:
 
 def _person(d: dict) -> dict:
     """BE 상세(EmployeeDetailResponse) → 도구가 쓰는 사람별 상세 {employeeId, name, careerYears, skills, projects}.
-    보유기술은 보유기술 ID(MS)와 표준 기술 ID(S)를 둘 다 skills 에 (검색·평가가 둘 다 본다). 진행 중이면 end 없음"""
+    보유기술은 보유기술 ID(MS)와 표준 기술 ID(S)를 둘 다 skills 에 (검색·평가가 둘 다 본다). 진행 중이면 end 없음.
+    MS 항목에는 숙련도(proficiency 1 하 · 2 중 · 3 상)를 붙인다 (추천 등급, evaluate.py)"""
     held = [s for s in d.get("currentSkills") or [] if isinstance(s, dict)]
+    prof = {s["memberSkillId"]: s["proficiency"] for s in held if s.get("memberSkillId") and s.get("proficiency") in (1, 2, 3)}
     projects = [{"projectId": p["projectId"], "name": p.get("projectName"),
                  "roleIds": _ids(p.get("roles"), "roleId"), "skillIds": _ids(p.get("skills"), "skillId"),
                  "clientIds": _ids(p.get("clients"), "clientId"), "domainIds": _ids(p.get("domains"), "domainId"),
@@ -152,7 +154,8 @@ def _person(d: dict) -> dict:
     return {"employeeId": d["employeeId"], "name": d.get("name"), "careerYears": (d.get("career") or {}).get("totalYears"),
             "jobIds": _ids(d.get("jobSkillsets"), "jobId"),                # 집계 직무 분포 (aggregate job)
             "skillsetIds": _ids(d.get("jobSkillsets"), "skillsetId"),
-            "skills": [{"skillId": i} for i in _ids(held, "memberSkillId") + _ids(held, "standardSkillId")], "projects": projects}
+            "skills": [{"skillId": i, **({"proficiency": prof[i]} if i in prof else {})}
+                       for i in _ids(held, "memberSkillId") + _ids(held, "standardSkillId")], "projects": projects}
 
 
 def standards(url: str | None = None) -> dict:
