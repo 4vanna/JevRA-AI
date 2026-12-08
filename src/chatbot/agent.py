@@ -83,7 +83,7 @@ from typing import Any, Callable, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from query import MAX_CLARIFY, OTHER, member_skill_ids, respond   # 먼저: src 하위 폴더(preprocess·normalize)를 sys.path 에 넣는다
-from preprocess import _standard
+from preprocess import _standard, standard_snapshot
 import aggregate
 import backend
 import compare
@@ -801,6 +801,7 @@ def build():
 GRAPH = build()
 
 
+@standard_snapshot()
 def run(req: dict) -> dict:
     """챗봇 요청 → 응답 (query 해석은 끝까지 실행, 되묻기·안내는 그대로)"""
     return GRAPH.invoke({"req": req})["response"]

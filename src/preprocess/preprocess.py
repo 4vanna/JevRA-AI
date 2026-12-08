@@ -14,12 +14,15 @@ P3 칸별 정리: 고객사 법인·관리 꼬리표 분리, 프로젝트 연도
 """
 from __future__ import annotations
 
+import contextlib
 import functools
 import html
 import os
 import re
+import threading
 import unicodedata
 from datetime import date
+from typing import Iterator
 
 import yaml
 
@@ -33,6 +36,56 @@ STANDARD_PATH = os.environ.get(
 
 
 NAME_FIELDS = {"member_skill": "skill", "tech_category": "category"}   # 표 이름과 다른 이름 칸
+
+# 요청끼리는 함께 읽고, 갱신은 진행 중인 요청이 끝난 뒤 단독으로 적용한다.
+_standard_condition = threading.Condition()
+_standard_readers = 0
+_standard_writer: int | None = None
+_standard_waiting = 0
+_standard_local = threading.local()
+
+
+@contextlib.contextmanager
+def standard_snapshot() -> Iterator[None]:
+    """한 요청/파이프라인이 같은 표준·별칭·캐시 버전을 끝까지 사용한다."""
+    global _standard_readers
+    with _standard_condition:
+        nested = getattr(_standard_local, "depth", 0) > 0
+        while _standard_writer is not None or (_standard_waiting and not nested):
+            _standard_condition.wait()
+        _standard_readers += 1
+        _standard_local.depth = getattr(_standard_local, "depth", 0) + 1
+    try:
+        yield
+    finally:
+        with _standard_condition:
+            _standard_readers -= 1
+            _standard_local.depth -= 1
+            _standard_condition.notify_all()
+
+
+@contextlib.contextmanager
+def standard_update() -> Iterator[None]:
+    """표준·BE 별칭 갱신 잠금. 같은 스레드의 중첩 갱신은 허용한다."""
+    global _standard_writer, _standard_waiting
+    owner = threading.get_ident()
+    with _standard_condition:
+        nested = _standard_writer == owner
+        if not nested:
+            _standard_waiting += 1
+            try:
+                while _standard_writer is not None or _standard_readers:
+                    _standard_condition.wait()
+                _standard_writer = owner
+            finally:
+                _standard_waiting -= 1
+    try:
+        yield
+    finally:
+        if not nested:
+            with _standard_condition:
+                _standard_writer = None
+                _standard_condition.notify_all()
 
 
 @functools.lru_cache(maxsize=None)

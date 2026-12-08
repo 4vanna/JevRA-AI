@@ -31,7 +31,7 @@ sys.path[:0] = [os.path.join(HERE, "preprocess"), os.path.join(HERE, "normalize"
 import decide  # noqa: E402
 from judge import judge_row, neighbors  # noqa: E402
 from parser import load_parsed, parse_profile  # noqa: E402
-from preprocess import preprocess_profile  # noqa: E402
+from preprocess import preprocess_profile, standard_snapshot  # noqa: E402
 
 WORKERS = 8         # 행 단위 Jev 요청 동시 수
 
@@ -138,6 +138,7 @@ def build():
 GRAPH = build()
 
 
+@standard_snapshot()
 def run(path: str | None = None, form: dict | None = None, use_alias: bool = True,
         file_id: str | None = None, member_id: str | None = None) -> State:
     """프로필 하나 → 최종 State (parsed·pre·output 포함)"""

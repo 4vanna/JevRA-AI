@@ -212,13 +212,34 @@ def load_parsed(data: dict) -> ParsedProfile:
     """파싱 후 JSON 모양의 입력(폼 입력 포함) → ParsedProfile. 파싱을 건너뛰고 바로 전처리할 때 쓴다.
     줄 번호(line)가 없으면 입력 순서대로 매긴다 (row_id·mention_id가 겹치지 않게)."""
     file_id = data["file_id"]
+    reserved = set()
+    for name in (*TABLE_SECTIONS, *LIST_SECTIONS):
+        for row in data.get(name, []):
+            line = row.get("line")
+            if line is None:
+                continue
+            if isinstance(line, bool) or not isinstance(line, int) or line < 1:
+                raise ValueError("line은 1 이상의 정수여야 합니다")
+            if line in reserved:
+                raise ValueError(f"중복된 line: {line}")
+            reserved.add(line)
     numbers = itertools.count(1)
+
+    def line_of(row: dict) -> int:
+        if row.get("line") is not None:
+            return row["line"]
+        line = next(numbers)
+        while line in reserved:
+            line = next(numbers)
+        reserved.add(line)
+        return line
+
     profile = ParsedProfile(file_id=file_id, person_id=data.get("person_id"),
                             warnings=list(data.get("warnings", [])))
     for name in TABLE_SECTIONS:
-        setattr(profile, name, [TableRow(file_id, r.get("line") or next(numbers), r.get("section", ""),
+        setattr(profile, name, [TableRow(file_id, line_of(r), r.get("section", ""),
                                          r.get("subsection"), r["cells"]) for r in data.get(name, [])])
     for name, defaults in LIST_SECTIONS.items():
-        setattr(profile, name, [{**defaults, **x, "line": x.get("line") or next(numbers)}
+        setattr(profile, name, [{**defaults, **x, "line": line_of(x)}
                                 for x in data.get(name, [])])
     return profile

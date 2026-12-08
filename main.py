@@ -32,6 +32,7 @@ import judge  # noqa: E402
 import pipeline  # noqa: E402
 import standards  # noqa: E402
 from candidates import entity_types  # noqa: E402
+from preprocess import standard_snapshot  # noqa: E402
 
 log = logging.getLogger("jevra")
 
@@ -91,6 +92,7 @@ def health():
 
 
 @app.get("/api/v1/health")
+@standard_snapshot()
 def health_v1():
     return {"status": "ok", "judgeModel": judge.model_config()["model"], "standardVersion": standards.VERSION}
 
@@ -105,7 +107,7 @@ def standards_refresh():
         status = 503 if code == "NOT_CONFIGURED" else 502
         return error(status, "STANDARDS_" + code, str(e))
     except standards.StandardsError as e:
-        status = {"NOT_CONFIGURED": 503, "FETCH_FAILED": 502}.get(e.code, 422)
+        status = {"NOT_CONFIGURED": 503, "FETCH_FAILED": 502, "STORE_FAILED": 500}.get(e.code, 422)
         return error(status, "STANDARDS_" + e.code, str(e))
 
 
@@ -114,6 +116,7 @@ def standards_refresh():
 # ---------------------------------------------------------------------------
 
 @app.post("/api/v1/normalize")
+@standard_snapshot()
 def normalize(body: dict):
     file_id, md, form = body.get("fileId"), body.get("markdown"), body.get("form")
     if not isinstance(file_id, str) or not file_id.strip():
@@ -141,6 +144,7 @@ def normalize(body: dict):
 
 
 @app.post("/api/v1/normalize/hr-decisions")
+@standard_snapshot()
 def hr_decisions(body: dict):
     decisions = body.get("decisions")
     if not isinstance(decisions, list):
