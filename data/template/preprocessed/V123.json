@@ -1,0 +1,2573 @@
+{
+  "file_id": "V123",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V123:8",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "4.6년",
+        "근속연수": "4.6년"
+      }
+    },
+    {
+      "id": "V123:13",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infrastructure Engineering",
+        "직무등급": "PRO",
+        "스킬셋": "Middleware / Database Engineering",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "4년 7개월",
+        "스킬셋 부여일": "2026-09-16",
+        "설명": "• 미들웨어 및 데이터베이스 엔지니어링에 대한 중급 수준의 기술 보유로, 운영 효율성을 극대화할 수 있음<br>• 다양한 프로젝트에서 운영 경험이 풍부하여 안정적인 시스템 구축이 가능함<br>• 문제 해결 능력이 뛰어나 효과적인 장애 대응을 수행할 수 있음"
+      }
+    },
+    {
+      "id": "V123:25",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mybatis",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V123:26",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V123:27",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "ORACLE",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V123:28",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V123:29",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sdn (software-defined networking)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V123:30",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V123:31",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "jdbc",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V123:32",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V123:37",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "고객사": "카카오뱅크",
+        "도메인": "1금융",
+        "수행역할": "",
+        "시작일": "20240715",
+        "종료일": "20241031",
+        "보유기술": "없음",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 기간 내에 비대면 금융 서비스 전환 완료<br>회원 가입 및 인증 처리 시간 40% 개선"
+      }
+    },
+    {
+      "id": "V123:38",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "SK텔레콤",
+        "도메인": "통신",
+        "수행역할": "Database Administrator; 인프라",
+        "시작일": "20230125",
+        "종료일": "20231231",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "운영 안정성 99.9% 유지<br>장애 발생률 15% 감소"
+      }
+    },
+    {
+      "id": "V123:39",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "고객사": "SLCorp",
+        "도메인": "해당사항 없음",
+        "수행역할": "UX 디자이너",
+        "시작일": "20230104",
+        "종료일": "20231222",
+        "보유기술": "ansible, JENKINS / ANSI SQL",
+        "고객커버범위": "-",
+        "주요성과": "사용자 편의성 20% 개선<br>디자인 리뉴얼로 브랜드 이미지 강화"
+      }
+    },
+    {
+      "id": "V123:40",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "고객사": "한국환경 공단",
+        "도메인": "공공",
+        "수행역할": "Database Administrator",
+        "시작일": "20220611",
+        "종료일": "20221130",
+        "보유기술": "springboot, JUNIT/Oracle DB (ORACLE DATABASE), JENKINS",
+        "고객커버범위": "-",
+        "주요성과": "데이터 처리 효율성 30% 향상<br>시스템 안정성 95% 달성"
+      }
+    },
+    {
+      "id": "V123:41",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "고객사": "SKBroad",
+        "도메인": "통신",
+        "수행역할": "Database Administrator",
+        "시작일": "20220325",
+        "종료일": "20220325",
+        "보유기술": "JUNIT/ANSI SQL, sprinboot",
+        "고객커버범위": "-",
+        "주요성과": "이전 시스템 대비 처리 속도 40% 향상<br>유지보수 비용 25% 절감"
+      }
+    },
+    {
+      "id": "V123:42",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 42,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "고객사": "SK이노베",
+        "도메인": "제조_대내_Process",
+        "수행역할": "데브옵스 엔지니어",
+        "시작일": "20220325",
+        "종료일": "20230630",
+        "보유기술": "NPM / Jest, mybatis & Spring Boot / linux, mybatis",
+        "고객커버범위": "-",
+        "주요성과": "생산 계획 정확도 15% 상승<br>비용 절감액 10% 달성"
+      }
+    },
+    {
+      "id": "V123:47",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업3 팀",
+        "발령 기간": "1년 3개월",
+        "시작일": "2025-08-11",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 성과노트 과제]<br>- 성과 관리<br>- 서비스 지원<br>- 프로젝트 관리"
+      }
+    },
+    {
+      "id": "V123:48",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 48,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스컨설팅",
+        "발령 기간": "0년 3개월",
+        "시작일": "2025-05-19",
+        "종료일": "2025-08-10",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 서비스 컨설팅"
+      }
+    },
+    {
+      "id": "V123:49",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 49,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "SCM서비스제2팀",
+        "발령 기간": "0년 10개월",
+        "시작일": "2024-07-14",
+        "종료일": "2025-05-18",
+        "수행업무 및 조직 맥락": "[근거 없음 · 발령기간 8일(30일 미만), 동료 후보 11건이 동일 프로젝트 2명·기간 커버리지 기준을 충족하지 못함]"
+      }
+    },
+    {
+      "id": "V123:50",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 50,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "DataAnalytics팀",
+        "발령 기간": "0년 0개월",
+        "시작일": "2024-07-01",
+        "종료일": "2024-07-13",
+        "수행업무 및 조직 맥락": ""
+      }
+    },
+    {
+      "id": "V123:51",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 51,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Infra운영3 팀",
+        "발령 기간": "0년 9개월",
+        "시작일": "2023-09-23",
+        "종료일": "2024-06-30",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK텔레콤 2023년 통합 과금 플랫폼 운영 — DBA"
+      }
+    },
+    {
+      "id": "V123:52",
+      "member_id": null,
+      "file_id": "V123",
+      "line": 52,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공사업2팀",
+        "발령 기간": "1년 6개월",
+        "시작일": "2022-03-25",
+        "종료일": "2023-09-22",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK텔레콤 2023년 통합 과금 플랫폼 운영 — DBA<br>- SK이노베이션 공정 생산 실적 관리 구축 — 운영 지원<br>- SK브로드밴드 통합 과금 플랫폼 고도화 — PL"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V123:8",
+    "total_years": 4.6,
+    "tenure_years": 4.6
+  },
+  "profile_job": [
+    {
+      "row_id": "V123:13",
+      "job": {
+        "raw": "Cloud/Infrastructure Engineering",
+        "clean": "Cloud/Infrastructure Engineering",
+        "key": "cloudinfrastructureengineering"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Middleware / Database Engineering",
+        "clean": "Middleware / Database Engineering",
+        "key": "middlewaredatabaseengineering"
+      },
+      "level": 2,
+      "career": "4년 7개월",
+      "career_months": 55,
+      "granted_date": {
+        "raw": "2026-09-16",
+        "value": "2026-09-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V123:47",
+      "team": {
+        "raw": "서비스사업3 팀",
+        "clean": "서비스사업3 팀",
+        "key": "서비스사업3팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-08-11",
+        "value": "2025-08-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V123:48",
+      "team": {
+        "raw": "서비스컨설팅",
+        "clean": "서비스컨설팅",
+        "key": "서비스컨설팅"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-05-19",
+        "value": "2025-05-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-08-10",
+        "value": "2025-08-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V123:49",
+      "team": {
+        "raw": "SCM서비스제2팀",
+        "clean": "SCM서비스제2팀",
+        "key": "scm서비스제2팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-07-14",
+        "value": "2024-07-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-05-18",
+        "value": "2025-05-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V123:50",
+      "team": {
+        "raw": "DataAnalytics팀",
+        "clean": "DataAnalytics팀",
+        "key": "dataanalytics팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-07-01",
+        "value": "2024-07-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-07-13",
+        "value": "2024-07-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V123:51",
+      "team": {
+        "raw": "Infra운영3 팀",
+        "clean": "Infra운영3 팀",
+        "key": "infra운영3팀"
+      },
+      "assignment_item": [
+        "DBA"
+      ],
+      "start_date": {
+        "raw": "2023-09-23",
+        "value": "2023-09-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-06-30",
+        "value": "2024-06-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V123:52",
+      "team": {
+        "raw": "공공사업2팀",
+        "clean": "공공사업2팀",
+        "key": "공공사업2팀"
+      },
+      "assignment_item": [
+        "DBA",
+        "운영 지원",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2022-03-25",
+        "value": "2022-03-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-09-22",
+        "value": "2023-09-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V123:37",
+      "file_id": "V123",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "clean": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "key": "카카오뱅크비대면균융채널전환2차구축",
+        "name": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "year": null,
+        "name_without_year": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크비대면균융채널전환2차구축",
+        "key_without_suffix": "카카오뱅크비대면균융채널전환2차구축",
+        "program_name_key": "카카오뱅크비대면균융채널"
+      },
+      "domains": [
+        "1금융"
+      ],
+      "clients": [
+        {
+          "raw": "카카오뱅크",
+          "clean": "카카오뱅크",
+          "key": "카카오뱅크",
+          "name": "카카오뱅크",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [],
+      "skills": [],
+      "achievement": "프로젝트 기간 내에 비대면 금융 서비스 전환 완료<br>회원 가입 및 인증 처리 시간 40% 개선",
+      "start_date": {
+        "raw": "20240715",
+        "value": "2024-07-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241031",
+        "value": "2024-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V123:38",
+      "file_id": "V123",
+      "line": 38,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK텔레콤",
+          "clean": "SK텔레콤",
+          "key": "sk텔레콤",
+          "name": "SK텔레콤",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Database Administrator; 인프라",
+          "clean": "Database Administrator; 인프라",
+          "key": "databaseadministrator인프라",
+          "role_core": "DBA",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "운영 안정성 99.9% 유지<br>장애 발생률 15% 감소",
+      "start_date": {
+        "raw": "20230125",
+        "value": "2023-01-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20231231",
+        "value": "2023-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V123:39",
+      "file_id": "V123",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "clean": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "key": "에스엘공정설비데이터수집운영인터페이스",
+        "name": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "year": null,
+        "name_without_year": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "에스엘공정설비데이터수집운영인터페이스",
+        "key_without_suffix": "에스엘공정설비데이터수집운영",
+        "program_name_key": "에스엘공정설비데이터수집인터페이스"
+      },
+      "domains": [],
+      "clients": [
+        {
+          "raw": "SLCorp",
+          "clean": "SLCorp",
+          "key": "slcorp",
+          "name": "SLCorp",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "UX 디자이너",
+          "clean": "UX 디자이너",
+          "key": "ux디자이너",
+          "role_core": null,
+          "detail": "UX 디자이너",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "ansible",
+          "clean": "ansible",
+          "key": "ansible",
+          "name": "ansible"
+        },
+        {
+          "raw": "JENKINS",
+          "clean": "JENKINS",
+          "key": "jenkins",
+          "name": "JENKINS"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        }
+      ],
+      "achievement": "사용자 편의성 20% 개선<br>디자인 리뉴얼로 브랜드 이미지 강화",
+      "start_date": {
+        "raw": "20230104",
+        "value": "2023-01-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20231222",
+        "value": "2023-12-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": true,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V123:40",
+      "file_id": "V123",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "clean": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "key": "한국환경공단폐기물관리지원고도화",
+        "name": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "year": null,
+        "name_without_year": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국환경공단폐기물관리지원고도화",
+        "key_without_suffix": "한국환경공단폐기물관리지원고도화",
+        "program_name_key": "한국환경공단폐기물관리지원"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "한국환경 공단",
+          "clean": "한국환경 공단",
+          "key": "한국환경공단",
+          "name": "한국환경 공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Database Administrator",
+          "clean": "Database Administrator",
+          "key": "databaseadministrator",
+          "role_core": "DBA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "springboot",
+          "clean": "springboot",
+          "key": "springboot",
+          "name": "springboot"
+        },
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "Oracle DB (ORACLE DATABASE)",
+          "clean": "Oracle DB (ORACLE DATABASE)",
+          "key": "oracledboracledatabase",
+          "name": "Oracle DB (ORACLE DATABASE)"
+        },
+        {
+          "raw": "JENKINS",
+          "clean": "JENKINS",
+          "key": "jenkins",
+          "name": "JENKINS"
+        }
+      ],
+      "achievement": "데이터 처리 효율성 30% 향상<br>시스템 안정성 95% 달성",
+      "start_date": {
+        "raw": "20220611",
+        "value": "2022-06-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20221130",
+        "value": "2022-11-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V123:41",
+      "file_id": "V123",
+      "line": 41,
+      "period_group": null,
+      "project": {
+        "raw": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "clean": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "key": "sk브로드밴드통합과금플랫폼고도화분석설계",
+        "name": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "year": null,
+        "name_without_year": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드통합과금플랫폼고도화분석설계",
+        "key_without_suffix": "sk브로드밴드통합과금플랫폼고도화",
+        "program_name_key": "sk브로드밴드통합과금플랫폼분석설계"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SKBroad",
+          "clean": "SKBroad",
+          "key": "skbroad",
+          "name": "SKBroad",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Database Administrator",
+          "clean": "Database Administrator",
+          "key": "databaseadministrator",
+          "role_core": "DBA",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        },
+        {
+          "raw": "sprinboot",
+          "clean": "sprinboot",
+          "key": "sprinboot",
+          "name": "sprinboot"
+        }
+      ],
+      "achievement": "이전 시스템 대비 처리 속도 40% 향상<br>유지보수 비용 25% 절감",
+      "start_date": {
+        "raw": "20220325",
+        "value": "2022-03-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220325",
+        "value": "2022-03-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V123:42",
+      "file_id": "V123",
+      "line": 42,
+      "period_group": null,
+      "project": {
+        "raw": "‘22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clean": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "key": "22년sk이노베이션공정생산실적관리구축sfdc",
+        "name": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "year": 2022,
+        "name_without_year": "SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk이노베이션공정생산실적관리구축sfdc",
+        "key_without_suffix": "22년sk이노베이션공정생산실적관리구축",
+        "program_name_key": "sk이노베이션공정생산실적관리sfdc"
+      },
+      "domains": [
+        "제조_대내_Process"
+      ],
+      "clients": [
+        {
+          "raw": "SK이노베",
+          "clean": "SK이노베",
+          "key": "sk이노베",
+          "name": "SK이노베",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데브옵스 엔지니어",
+          "clean": "데브옵스 엔지니어",
+          "key": "데브옵스엔지니어",
+          "role_core": "DevOps 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        },
+        {
+          "raw": "Jest",
+          "clean": "Jest",
+          "key": "jest",
+          "name": "Jest"
+        },
+        {
+          "raw": "mybatis",
+          "clean": "mybatis",
+          "key": "mybatis",
+          "name": "mybatis"
+        },
+        {
+          "raw": "Spring Boot",
+          "clean": "Spring Boot",
+          "key": "springboot",
+          "name": "Spring Boot"
+        },
+        {
+          "raw": "linux",
+          "clean": "linux",
+          "key": "linux",
+          "name": "linux"
+        }
+      ],
+      "achievement": "생산 계획 정확도 15% 상승<br>비용 절감액 10% 달성",
+      "start_date": {
+        "raw": "20220325",
+        "value": "2022-03-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230630",
+        "value": "2023-06-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V123:18",
+      "sentence": "미들웨어 아키텍처 설계 및 관리 능력 보유"
+    },
+    {
+      "row_id": "V123:19",
+      "sentence": "고성능 데이터베이스 운영 경험"
+    },
+    {
+      "row_id": "V123:20",
+      "sentence": "클라우드 기반 인프라 설계 및 운영 가능"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V123:25",
+      "category": null,
+      "skill": {
+        "raw": "mybatis",
+        "clean": "mybatis",
+        "key": "mybatis"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V123:26",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V123:27",
+      "category": null,
+      "skill": {
+        "raw": "ORACLE",
+        "clean": "ORACLE",
+        "key": "oracle"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V123:28",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V123:29",
+      "category": null,
+      "skill": {
+        "raw": "sdn (software-defined networking)",
+        "clean": "sdn (software-defined networking)",
+        "key": "sdnsoftwaredefinednetworking"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V123:30",
+      "category": null,
+      "skill": {
+        "raw": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "clean": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+        "key": "automationterraformansiblecsp별iaccli"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V123:31",
+      "category": null,
+      "skill": {
+        "raw": "jdbc",
+        "clean": "jdbc",
+        "key": "jdbc"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V123:32",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V123:67",
+      "title": "우수 프로젝트 기여 포상",
+      "award_date": {
+        "raw": "2025-01-31",
+        "value": "2025-01-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "팀 리더",
+      "reason": "프로젝트 성공적 수행에 기여한 점을 인정받음",
+      "errors": []
+    },
+    {
+      "row_id": "V123:68",
+      "title": "서비스 품질 개선 포상",
+      "award_date": {
+        "raw": "2026-08-05",
+        "value": "2026-08-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "부서장",
+      "reason": "서비스 안정성 및 품질 향상에 기여하여 수여됨",
+      "errors": []
+    },
+    {
+      "row_id": "V123:69",
+      "title": "최우수 성과 포상",
+      "award_date": {
+        "raw": "2022-10-10",
+        "value": "2022-10-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "우수한 성과를 통해 회사 목표 달성에 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V123:70",
+      "title": "프로젝트 최우수 기여자",
+      "award_date": {
+        "raw": "2023-08-12",
+        "value": "2023-08-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "프로젝트 수행 과정에서 핵심적 역할을 수행하여 수여됨",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V123:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V123:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+      "clean": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+      "key": "카카오뱅크비대면균융채널전환2차구축",
+      "attrs": {
+        "name": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "year": null,
+        "name_without_year": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크비대면균융채널전환2차구축",
+        "key_without_suffix": "카카오뱅크비대면균융채널전환2차구축",
+        "program_name_key": "카카오뱅크비대면균융채널"
+      },
+      "context": {
+        "project": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-07-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V123:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "카카오뱅크",
+      "clean": "카카오뱅크",
+      "key": "카카오뱅크",
+      "attrs": {
+        "name": "카카오뱅크",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-07-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V123:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "1금융",
+      "clean": "1금융",
+      "key": "1금융",
+      "attrs": {},
+      "context": {
+        "project": "카카오뱅크 비대면 균융 채널 전환 2차 구축",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-07-15",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V123:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK텔레콤",
+      "clean": "SK텔레콤",
+      "key": "sk텔레콤",
+      "attrs": {
+        "name": "SK텔레콤",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-01-25",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:38:role:0",
+      "type": "ROLE",
+      "row_id": "V123:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Database Administrator; 인프라",
+      "clean": "Database Administrator; 인프라",
+      "key": "databaseadministrator인프라",
+      "attrs": {
+        "role_core": "DBA",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-01-25",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V123:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-01-25",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V123:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+      "clean": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+      "key": "에스엘공정설비데이터수집운영인터페이스",
+      "attrs": {
+        "name": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "year": null,
+        "name_without_year": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "에스엘공정설비데이터수집운영인터페이스",
+        "key_without_suffix": "에스엘공정설비데이터수집운영",
+        "program_name_key": "에스엘공정설비데이터수집인터페이스"
+      },
+      "context": {
+        "project": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "clients": [
+          "SLCorp"
+        ],
+        "domains": [],
+        "start": "2023-01-04",
+        "end": "2023-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V123:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SLCorp",
+      "clean": "SLCorp",
+      "key": "slcorp",
+      "attrs": {
+        "name": "SLCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "clients": [
+          "SLCorp"
+        ],
+        "domains": [],
+        "start": "2023-01-04",
+        "end": "2023-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:39:role:0",
+      "type": "ROLE",
+      "row_id": "V123:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "UX 디자이너",
+      "clean": "UX 디자이너",
+      "key": "ux디자이너",
+      "attrs": {
+        "role_core": null,
+        "detail": "UX 디자이너",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "clients": [
+          "SLCorp"
+        ],
+        "domains": [],
+        "start": "2023-01-04",
+        "end": "2023-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V123:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "ansible",
+      "clean": "ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "ansible"
+      },
+      "context": {
+        "project": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "clients": [
+          "SLCorp"
+        ],
+        "domains": [],
+        "start": "2023-01-04",
+        "end": "2023-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V123:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JENKINS",
+      "clean": "JENKINS",
+      "key": "jenkins",
+      "attrs": {
+        "name": "JENKINS"
+      },
+      "context": {
+        "project": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "clients": [
+          "SLCorp"
+        ],
+        "domains": [],
+        "start": "2023-01-04",
+        "end": "2023-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:39:skills:2",
+      "type": "SKILL",
+      "row_id": "V123:39",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "에스엘 공정 설비 데이터 수집 운영_인터페이스",
+        "clients": [
+          "SLCorp"
+        ],
+        "domains": [],
+        "start": "2023-01-04",
+        "end": "2023-12-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V123:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[한국환경공단] 폐기물 관리 지원 고도화",
+      "clean": "[한국환경공단] 폐기물 관리 지원 고도화",
+      "key": "한국환경공단폐기물관리지원고도화",
+      "attrs": {
+        "name": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "year": null,
+        "name_without_year": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국환경공단폐기물관리지원고도화",
+        "key_without_suffix": "한국환경공단폐기물관리지원고도화",
+        "program_name_key": "한국환경공단폐기물관리지원"
+      },
+      "context": {
+        "project": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-06-11",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V123:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국환경 공단",
+      "clean": "한국환경 공단",
+      "key": "한국환경공단",
+      "attrs": {
+        "name": "한국환경 공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-06-11",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:40:role:0",
+      "type": "ROLE",
+      "row_id": "V123:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Database Administrator",
+      "clean": "Database Administrator",
+      "key": "databaseadministrator",
+      "attrs": {
+        "role_core": "DBA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-06-11",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V123:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "springboot",
+      "clean": "springboot",
+      "key": "springboot",
+      "attrs": {
+        "name": "springboot"
+      },
+      "context": {
+        "project": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-06-11",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V123:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-06-11",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:40:skills:2",
+      "type": "SKILL",
+      "row_id": "V123:40",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Oracle DB (ORACLE DATABASE)",
+      "clean": "Oracle DB (ORACLE DATABASE)",
+      "key": "oracledboracledatabase",
+      "attrs": {
+        "name": "Oracle DB (ORACLE DATABASE)"
+      },
+      "context": {
+        "project": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-06-11",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:40:skills:3",
+      "type": "SKILL",
+      "row_id": "V123:40",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "JENKINS",
+      "clean": "JENKINS",
+      "key": "jenkins",
+      "attrs": {
+        "name": "JENKINS"
+      },
+      "context": {
+        "project": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-06-11",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V123:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "[한국환경공단] 폐기물 관리 지원 고도화",
+        "clients": [
+          "한국환경 공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-06-11",
+        "end": "2022-11-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:41:project:0",
+      "type": "PROJECT",
+      "row_id": "V123:41",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+      "clean": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+      "key": "sk브로드밴드통합과금플랫폼고도화분석설계",
+      "attrs": {
+        "name": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "year": null,
+        "name_without_year": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "분석설계",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk브로드밴드통합과금플랫폼고도화분석설계",
+        "key_without_suffix": "sk브로드밴드통합과금플랫폼고도화",
+        "program_name_key": "sk브로드밴드통합과금플랫폼분석설계"
+      },
+      "context": {
+        "project": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "clients": [
+          "SKBroad"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2022-03-25",
+        "end": "2022-03-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V123:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKBroad",
+      "clean": "SKBroad",
+      "key": "skbroad",
+      "attrs": {
+        "name": "SKBroad",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "clients": [
+          "SKBroad"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2022-03-25",
+        "end": "2022-03-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:41:role:0",
+      "type": "ROLE",
+      "row_id": "V123:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Database Administrator",
+      "clean": "Database Administrator",
+      "key": "databaseadministrator",
+      "attrs": {
+        "role_core": "DBA",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "clients": [
+          "SKBroad"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2022-03-25",
+        "end": "2022-03-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:41:skills:0",
+      "type": "SKILL",
+      "row_id": "V123:41",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "clients": [
+          "SKBroad"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2022-03-25",
+        "end": "2022-03-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:41:skills:1",
+      "type": "SKILL",
+      "row_id": "V123:41",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "clients": [
+          "SKBroad"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2022-03-25",
+        "end": "2022-03-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:41:skills:2",
+      "type": "SKILL",
+      "row_id": "V123:41",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "sprinboot",
+      "clean": "sprinboot",
+      "key": "sprinboot",
+      "attrs": {
+        "name": "sprinboot"
+      },
+      "context": {
+        "project": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "clients": [
+          "SKBroad"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2022-03-25",
+        "end": "2022-03-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V123:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "SK브로드밴드 통합 과금 플랫폼 고도화_분석설계",
+        "clients": [
+          "SKBroad"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2022-03-25",
+        "end": "2022-03-25",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:42:project:0",
+      "type": "PROJECT",
+      "row_id": "V123:42",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+      "clean": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+      "key": "22년sk이노베이션공정생산실적관리구축sfdc",
+      "attrs": {
+        "name": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "year": 2022,
+        "name_without_year": "SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk이노베이션공정생산실적관리구축sfdc",
+        "key_without_suffix": "22년sk이노베이션공정생산실적관리구축",
+        "program_name_key": "sk이노베이션공정생산실적관리sfdc"
+      },
+      "context": {
+        "project": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2022-03-25",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:42:client:0",
+      "type": "CLIENT",
+      "row_id": "V123:42",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK이노베",
+      "clean": "SK이노베",
+      "key": "sk이노베",
+      "attrs": {
+        "name": "SK이노베",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2022-03-25",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:42:role:0",
+      "type": "ROLE",
+      "row_id": "V123:42",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데브옵스 엔지니어",
+      "clean": "데브옵스 엔지니어",
+      "key": "데브옵스엔지니어",
+      "attrs": {
+        "role_core": "DevOps 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2022-03-25",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:42:skills:0",
+      "type": "SKILL",
+      "row_id": "V123:42",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2022-03-25",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:42:skills:1",
+      "type": "SKILL",
+      "row_id": "V123:42",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Jest",
+      "clean": "Jest",
+      "key": "jest",
+      "attrs": {
+        "name": "Jest"
+      },
+      "context": {
+        "project": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2022-03-25",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:42:skills:2",
+      "type": "SKILL",
+      "row_id": "V123:42",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {
+        "name": "mybatis"
+      },
+      "context": {
+        "project": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2022-03-25",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:42:skills:3",
+      "type": "SKILL",
+      "row_id": "V123:42",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Spring Boot",
+      "clean": "Spring Boot",
+      "key": "springboot",
+      "attrs": {
+        "name": "Spring Boot"
+      },
+      "context": {
+        "project": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2022-03-25",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:42:skills:4",
+      "type": "SKILL",
+      "row_id": "V123:42",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "linux",
+      "clean": "linux",
+      "key": "linux",
+      "attrs": {
+        "name": "linux"
+      },
+      "context": {
+        "project": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2022-03-25",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:42:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V123:42",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조_대내_Process",
+      "clean": "제조_대내_Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "'22년 SK이노베이션 공정 생산 실적 관리 구축_SFDC",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2022-03-25",
+        "end": "2023-06-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V123:47:team:0",
+      "type": "TEAM",
+      "row_id": "V123:47",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스사업3 팀",
+      "clean": "서비스사업3 팀",
+      "key": "서비스사업3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-08-11",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V123:48:team:0",
+      "type": "TEAM",
+      "row_id": "V123:48",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스컨설팅",
+      "clean": "서비스컨설팅",
+      "key": "서비스컨설팅",
+      "attrs": {},
+      "context": {
+        "start": "2025-05-19",
+        "end": "2025-08-10",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V123:49:team:0",
+      "type": "TEAM",
+      "row_id": "V123:49",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "SCM서비스제2팀",
+      "clean": "SCM서비스제2팀",
+      "key": "scm서비스제2팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-07-14",
+        "end": "2025-05-18",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V123:50:team:0",
+      "type": "TEAM",
+      "row_id": "V123:50",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "DataAnalytics팀",
+      "clean": "DataAnalytics팀",
+      "key": "dataanalytics팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-07-01",
+        "end": "2024-07-13",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V123:51:team:0",
+      "type": "TEAM",
+      "row_id": "V123:51",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Infra운영3 팀",
+      "clean": "Infra운영3 팀",
+      "key": "infra운영3팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-09-23",
+        "end": "2024-06-30",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V123:52:team:0",
+      "type": "TEAM",
+      "row_id": "V123:52",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공사업2팀",
+      "clean": "공공사업2팀",
+      "key": "공공사업2팀",
+      "attrs": {},
+      "context": {
+        "start": "2022-03-25",
+        "end": "2023-09-22",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V123:13:job:0",
+      "type": "JOB",
+      "row_id": "V123:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infrastructure Engineering",
+      "clean": "Cloud/Infrastructure Engineering",
+      "key": "cloudinfrastructureengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "PRO",
+        "skillset": "Middleware / Database Engineering"
+      }
+    },
+    {
+      "mention_id": "V123:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V123:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "PRO",
+        "skillset": "Middleware / Database Engineering"
+      }
+    },
+    {
+      "mention_id": "V123:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V123:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Middleware / Database Engineering",
+      "clean": "Middleware / Database Engineering",
+      "key": "middlewaredatabaseengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "PRO",
+        "skillset": "Middleware / Database Engineering"
+      }
+    },
+    {
+      "mention_id": "V123:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V123:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V123:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V123:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V123:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V123:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "ORACLE",
+      "clean": "ORACLE",
+      "key": "oracle",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V123:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V123:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V123:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V123:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sdn (software-defined networking)",
+      "clean": "sdn (software-defined networking)",
+      "key": "sdnsoftwaredefinednetworking",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V123:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V123:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+      "clean": "Automation - Terraform, Ansible, Csp별 Iac, Cli",
+      "key": "automationterraformansiblecsp별iaccli",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V123:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V123:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "jdbc",
+      "clean": "jdbc",
+      "key": "jdbc",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V123:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V123:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import collections
 import functools
 import hashlib
 import json
+import math
 import os
 import threading
 import time
@@ -27,6 +28,7 @@ import yaml
 
 import alias
 from candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve, year_conflict
+from json_store import write_json_files
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 MAX_OPTIONS = 255
@@ -196,6 +198,43 @@ RETRY_HTTP = (429, 500, 502, 503, 504)     # 제한 초과·서버 오류만 재
 CALLS = collections.Counter()      # 호출 종류별 횟수 (캐시 포함, 평가 집계용)
 
 
+def _probability(value) -> bool:
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and 0 <= value <= 1 and math.isfinite(value))
+
+
+def _validate_response(resp: object, questions: dict) -> None:
+    """외부 응답·기존 캐시를 같은 계약으로 검사한다. 오류는 fallback 가능한 JevError."""
+    if not isinstance(resp, dict) or not isinstance(resp.get("answers"), dict):
+        raise JevError("응답에 answers 객체가 없음")
+    answers = resp["answers"]
+    if set(answers) != set(questions):
+        raise JevError("요청한 질문과 응답 질문 ID가 다름")
+    for qid, question in questions.items():
+        answer = answers[qid]
+        kind = question["type"]
+        if not isinstance(answer, dict) or answer.get("type", kind) != kind:
+            raise JevError(f"{qid}: 답변 유형 오류")
+        if kind == "noul":
+            if not _probability(answer.get("noul")):
+                raise JevError(f"{qid}: noul은 0~1의 유한한 숫자여야 함")
+        elif kind == "choice":
+            choice, probs = answer.get("choice"), answer.get("probabilities")
+            if (not isinstance(choice, str) or not isinstance(probs, dict) or not probs
+                    or choice not in probs or not all(map(_probability, probs.values()))
+                    or not _probability(answer.get("confidence"))):
+                raise JevError(f"{qid}: choice·probabilities·confidence 형식 오류")
+            if "criteria" in question and not set(probs) <= set(question["criteria"]):
+                raise JevError(f"{qid}: 후보에 없는 답변")
+        else:
+            raise JevError(f"{qid}: 지원하지 않는 질문 유형")
+    usage = resp.get("usage", {})
+    if not isinstance(usage, dict) or any(
+        isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in usage.values()
+    ):
+        raise JevError("usage는 음수가 아닌 토큰 수 객체여야 함")
+
+
 def call(state: str, questions: dict, retries: int = 2, kind: str = "1차") -> dict:
     """default → 실패하면 fallback. 응답에 실제로 쓴 모델 키("model")를 붙인다. 둘 다 실패하면 JevError."""
     CALLS[kind] += 1
@@ -214,13 +253,18 @@ def _cached(name: str, state: str, questions: dict, retries: int) -> dict:
     payload = {"model": cfg["model"], cfg["context_field"]: state, "questions": questions}
     path = os.path.join(CACHE_DIR, hashlib.sha256(
         json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest() + ".json")
-    if USE_CACHE and os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            return {**json.load(f), "usage": {}}
+    if USE_CACHE:
+        try:
+            with open(path, encoding="utf-8") as f:
+                cached = json.load(f)
+            _validate_response(cached, questions)
+        except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError, JevError):
+            pass                                      # 손상·구형 캐시는 다시 호출해 교체
+        else:
+            return {**cached, "usage": {}}
     resp = _post(name, payload, retries)
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(resp, f, ensure_ascii=False)
+    _validate_response(resp, questions)
+    write_json_files({path: resp})
     return resp
 
 
@@ -236,13 +280,14 @@ def _post(name: str, payload: dict, retries: int) -> dict:
         try:
             with urllib.request.urlopen(req, timeout=cfg["timeout_s"]) as r:
                 resp = json.loads(r.read())
+            _validate_response(resp, payload["questions"])
             break
         except urllib.error.HTTPError as e:
             if e.code in RETRY_HTTP and attempt < retries:
                 time.sleep(2 ** attempt)
                 continue
             raise JevError(f"{name} HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from e
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:   # 연결 실패·타임아웃·빈 응답
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError, JevError) as e:
             if attempt < retries:
                 time.sleep(2 ** attempt)
                 continue

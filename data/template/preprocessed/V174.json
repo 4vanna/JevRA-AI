@@ -1,0 +1,1871 @@
+{
+  "file_id": "V174",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V174:8",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.8년",
+        "근속연수": "1.8년"
+      }
+    },
+    {
+      "id": "V174:13",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "AI",
+        "직무등급": "Associate",
+        "스킬셋": "GenerativeAI Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 9개월",
+        "스킬셋 부여일": "2025-09-02",
+        "설명": "• Generative AI Development 분야에서 다양한 프로젝트 경험을 보유하고 있으며, 최신 기술 트렌드에 기반한 솔루션을 제공할 수 있습니다.<br>• 기술 습득이 활발하며, 적용 사례가 증가하고 있습니다."
+      }
+    },
+    {
+      "id": "V174:14",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "AI",
+        "직무등급": "Associate",
+        "스킬셋": "AI/Data Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 0개월",
+        "스킬셋 부여일": "2026-03-08",
+        "설명": "• AI/Data Development 분야에서도 실무 경험을 통해 데이터 처리 및 분석 능력을 쌓고 있습니다.<br>• 디지털 전환 관련 프로젝트에 참여하여 실질적인 데이터 활용 경험이 있습니다."
+      }
+    },
+    {
+      "id": "V174:26",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영(보안)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V174:27",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "사업수행 Risk 진단 및 관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V174:28",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "langchain",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V174:29",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 소통관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V174:30",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "장애 분석, 운영 개선방안 수립 및 가이드",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V174:31",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영(성능 최적화)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V174:32",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "RM 제도 / 프로세스 기획",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V174:33",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "테스트 활동, 산출물에 대한 품질점검 및 결함관리 L/H/C",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V174:34",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 34,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Docker",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V174:39",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "선광/‘24년 컨테이너 터미널 업무 고도화",
+        "고객사": "㈜선광 정보전략팀",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "Project Management Office",
+        "시작일": "20250320",
+        "종료일": "20250331",
+        "보유기술": "APACHE JMETER/Spring Security, Grafana",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 단축<br>업무 효율성 20% 향상"
+      }
+    },
+    {
+      "id": "V174:40",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "고객사": "SK 하이닉스(주)",
+        "도메인": "통신",
+        "수행역할": "AI 엔지니어",
+        "시작일": "20250302",
+        "종료일": "20251003",
+        "보유기술": "젠킨스<br>SonarQube, Jest",
+        "고객커버범위": "-",
+        "주요성과": "프로세스 자동화<br>데이터 처리 속도 40% 개선"
+      }
+    },
+    {
+      "id": "V174:41",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "고객사": "SK플랫",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "AI/ML 엔지니어, PM",
+        "시작일": "20250128",
+        "종료일": "20251231",
+        "보유기술": "docker, Vault (hashicorp vault) / 그라파나 & Haproxy<br>Terraform",
+        "고객커버범위": "-",
+        "주요성과": "연간 운영 비용 절감<br>서비스 가용성 99.9% 유지"
+      }
+    },
+    {
+      "id": "V174:46",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Platform운영 2",
+        "발령 기간": "2년 4개월",
+        "시작일": "2026-03-25",
+        "종료일": "2028-07-24",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- AI/Data 환경 구축 — 개발 담당<br>- 운영 관제 시스템 — 운영 담당<br>- 프로젝트 관리 — 사업관리자"
+      }
+    },
+    {
+      "id": "V174:47",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Hi-Tech사업1 팀",
+        "발령 기간": "1년 2개월",
+        "시작일": "2025-01-27",
+        "종료일": "2026-03-24",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 선광 2024년 컨테이너 터미널 업무 고도화 — PMO<br>- SK하이닉스 유무선 가입자 관리 전환 구축 — PM"
+      }
+    },
+    {
+      "id": "V174:52",
+      "member_id": null,
+      "file_id": "V174",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보보안기사",
+        "발급기관": "한국인터넷진흥원",
+        "구분": "국가인증",
+        "취득일": "2022-12-26"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V174:8",
+    "total_years": 1.8,
+    "tenure_years": 1.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V174:13",
+      "job": {
+        "raw": "AI",
+        "clean": "AI",
+        "key": "ai"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "GenerativeAI Development",
+        "clean": "GenerativeAI Development",
+        "key": "generativeaidevelopment"
+      },
+      "level": 1,
+      "career": "1년 9개월",
+      "career_months": 21,
+      "granted_date": {
+        "raw": "2025-09-02",
+        "value": "2025-09-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V174:14",
+      "job": {
+        "raw": "AI",
+        "clean": "AI",
+        "key": "ai"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "AI/Data Development",
+        "clean": "AI/Data Development",
+        "key": "aidatadevelopment"
+      },
+      "level": 1,
+      "career": "1년 0개월",
+      "career_months": 12,
+      "granted_date": {
+        "raw": "2026-03-08",
+        "value": "2026-03-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V174:46",
+      "team": {
+        "raw": "Platform운영 2",
+        "clean": "Platform운영 2",
+        "key": "platform운영2"
+      },
+      "assignment_item": [
+        "개발 담당",
+        "운영 담당",
+        "사업관리자"
+      ],
+      "start_date": {
+        "raw": "2026-03-25",
+        "value": "2026-03-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2028-07-24",
+        "value": "2028-07-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V174:47",
+      "team": {
+        "raw": "Hi-Tech사업1 팀",
+        "clean": "Hi-Tech사업1 팀",
+        "key": "hitech사업1팀"
+      },
+      "assignment_item": [
+        "PMO",
+        "PM"
+      ],
+      "start_date": {
+        "raw": "2025-01-27",
+        "value": "2025-01-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-03-24",
+        "value": "2026-03-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V174:39",
+      "file_id": "V174",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "선광/‘24년 컨테이너 터미널 업무 고도화",
+        "clean": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "key": "선광24년컨테이너터미널업무고도화",
+        "name": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "year": 2024,
+        "name_without_year": "선광/ 컨테이너 터미널 업무 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "선광컨테이너터미널업무고도화",
+        "key_without_suffix": "선광24년컨테이너터미널업무고도화",
+        "program_name_key": "선광컨테이너터미널업무"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "㈜선광 정보전략팀",
+          "clean": "(주)선광 정보전략팀",
+          "key": "선광정보전략팀",
+          "name": "선광 정보전략팀",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Project Management Office",
+          "clean": "Project Management Office",
+          "key": "projectmanagementoffice",
+          "role_core": null,
+          "detail": "Project Management Office",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "APACHE JMETER",
+          "clean": "APACHE JMETER",
+          "key": "apachejmeter",
+          "name": "APACHE JMETER"
+        },
+        {
+          "raw": "Spring Security",
+          "clean": "Spring Security",
+          "key": "springsecurity",
+          "name": "Spring Security"
+        },
+        {
+          "raw": "Grafana",
+          "clean": "Grafana",
+          "key": "grafana",
+          "name": "Grafana"
+        }
+      ],
+      "achievement": "프로젝트 일정 단축<br>업무 효율성 20% 향상",
+      "start_date": {
+        "raw": "20250320",
+        "value": "2025-03-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250331",
+        "value": "2025-03-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": true,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V174:40",
+      "file_id": "V174",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "clean": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "key": "skhynix유무선가입자관리전환구축pjt",
+        "name": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "year": null,
+        "name_without_year": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "skhynix유무선가입자관리전환구축pjt",
+        "key_without_suffix": "skhynix유무선가입자관리전환구축pjt",
+        "program_name_key": "skhynix유무선가입자관리pjt"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK 하이닉스(주)",
+          "clean": "SK 하이닉스(주)",
+          "key": "sk하이닉스",
+          "name": "SK 하이닉스",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "AI 엔지니어",
+          "clean": "AI 엔지니어",
+          "key": "ai엔지니어",
+          "role_core": "엔지니어",
+          "detail": "AI",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        },
+        {
+          "raw": "SonarQube",
+          "clean": "SonarQube",
+          "key": "sonarqube",
+          "name": "SonarQube"
+        },
+        {
+          "raw": "Jest",
+          "clean": "Jest",
+          "key": "jest",
+          "name": "Jest"
+        }
+      ],
+      "achievement": "프로세스 자동화<br>데이터 처리 속도 40% 개선",
+      "start_date": {
+        "raw": "20250302",
+        "value": "2025-03-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251003",
+        "value": "2025-10-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V174:41",
+      "file_id": "V174",
+      "line": 41,
+      "period_group": null,
+      "project": {
+        "raw": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clean": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "key": "sk플래닛2025년서비스운영관제운영인터페이스prj",
+        "name": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "year": 2025,
+        "name_without_year": "SK플래닛 서비스 운영 관제 운영_인터페이스 PRJ",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스 PRJ",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk플래닛서비스운영관제운영인터페이스prj",
+        "key_without_suffix": "sk플래닛2025년서비스운영관제운영",
+        "program_name_key": "sk플래닛서비스관제인터페이스prj"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK플랫",
+          "clean": "SK플랫",
+          "key": "sk플랫",
+          "name": "SK플랫",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "AI/ML 엔지니어",
+          "clean": "AI/ML 엔지니어",
+          "key": "aiml엔지니어",
+          "role_core": "AI/ML 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        },
+        {
+          "raw": "PM",
+          "clean": "PM",
+          "key": "pm",
+          "role_core": "PM",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "docker",
+          "clean": "docker",
+          "key": "docker",
+          "name": "docker"
+        },
+        {
+          "raw": "Vault (hashicorp vault)",
+          "clean": "Vault (hashicorp vault)",
+          "key": "vaulthashicorpvault",
+          "name": "Vault (hashicorp vault)"
+        },
+        {
+          "raw": "그라파나",
+          "clean": "그라파나",
+          "key": "그라파나",
+          "name": "그라파나"
+        },
+        {
+          "raw": "Haproxy",
+          "clean": "Haproxy",
+          "key": "haproxy",
+          "name": "Haproxy"
+        },
+        {
+          "raw": "Terraform",
+          "clean": "Terraform",
+          "key": "terraform",
+          "name": "Terraform"
+        }
+      ],
+      "achievement": "연간 운영 비용 절감<br>서비스 가용성 99.9% 유지",
+      "start_date": {
+        "raw": "20250128",
+        "value": "2025-01-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251231",
+        "value": "2025-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V174:19",
+      "sentence": "AI 기술 및 데이터 관리에 특별한 역량을 보유"
+    },
+    {
+      "row_id": "V174:20",
+      "sentence": "Generative AI 기술을 활용한 솔루션 개발 경험"
+    },
+    {
+      "row_id": "V174:21",
+      "sentence": "고도화된 AI 시스템 설계를 통한 효율적인 문제 해결 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V174:26",
+      "category": null,
+      "skill": {
+        "raw": "운영(보안)",
+        "clean": "운영(보안)",
+        "key": "운영보안"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V174:27",
+      "category": null,
+      "skill": {
+        "raw": "사업수행 Risk 진단 및 관리",
+        "clean": "사업수행 Risk 진단 및 관리",
+        "key": "사업수행risk진단및관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V174:28",
+      "category": null,
+      "skill": {
+        "raw": "langchain",
+        "clean": "langchain",
+        "key": "langchain"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V174:29",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 소통관리",
+        "clean": "프로젝트 소통관리",
+        "key": "프로젝트소통관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V174:30",
+      "category": null,
+      "skill": {
+        "raw": "장애 분석, 운영 개선방안 수립 및 가이드",
+        "clean": "장애 분석, 운영 개선방안 수립 및 가이드",
+        "key": "장애분석운영개선방안수립및가이드"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V174:31",
+      "category": null,
+      "skill": {
+        "raw": "운영(성능 최적화)",
+        "clean": "운영(성능 최적화)",
+        "key": "운영성능최적화"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V174:32",
+      "category": null,
+      "skill": {
+        "raw": "RM 제도 / 프로세스 기획",
+        "clean": "RM 제도 / 프로세스 기획",
+        "key": "rm제도프로세스기획"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V174:33",
+      "category": null,
+      "skill": {
+        "raw": "테스트 활동, 산출물에 대한 품질점검 및 결함관리 L/H/C",
+        "clean": "테스트 활동, 산출물에 대한 품질점검 및 결함관리 L/H/C",
+        "key": "테스트활동산출물에대한품질점검및결함관리lhc"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V174:34",
+      "category": null,
+      "skill": {
+        "raw": "Docker",
+        "clean": "Docker",
+        "key": "docker"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V174:52",
+      "name": {
+        "raw": "정보보안기사",
+        "clean": "정보보안기사",
+        "key": "정보보안기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국인터넷진흥원",
+        "clean": "한국인터넷진흥원",
+        "key": "한국인터넷진흥원",
+        "name": "한국인터넷진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-12-26",
+        "value": "2022-12-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V174:62",
+      "title": "우수 프로젝트 성과상",
+      "award_date": {
+        "raw": "2026-01-23",
+        "value": "2026-01-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Hi-Tech사업부",
+      "reason": "프로젝트 성공적 수행으로 인한 기여도 인정",
+      "errors": []
+    },
+    {
+      "row_id": "V174:63",
+      "title": "팀 리더십 상",
+      "award_date": {
+        "raw": "2025-04-26",
+        "value": "2025-04-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Platform운영팀",
+      "reason": "팀의 구성원들과 협력하여 최상의 결과를 이끌어낸 점을 높이 평가",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V174:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V174:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "선광/‘24년 컨테이너 터미널 업무 고도화",
+      "clean": "선광/'24년 컨테이너 터미널 업무 고도화",
+      "key": "선광24년컨테이너터미널업무고도화",
+      "attrs": {
+        "name": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "year": 2024,
+        "name_without_year": "선광/ 컨테이너 터미널 업무 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "선광컨테이너터미널업무고도화",
+        "key_without_suffix": "선광24년컨테이너터미널업무고도화",
+        "program_name_key": "선광컨테이너터미널업무"
+      },
+      "context": {
+        "project": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-03-20",
+        "end": "2025-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V174:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜선광 정보전략팀",
+      "clean": "(주)선광 정보전략팀",
+      "key": "선광정보전략팀",
+      "attrs": {
+        "name": "선광 정보전략팀",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-03-20",
+        "end": "2025-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:39:role:0",
+      "type": "ROLE",
+      "row_id": "V174:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Project Management Office",
+      "clean": "Project Management Office",
+      "key": "projectmanagementoffice",
+      "attrs": {
+        "role_core": null,
+        "detail": "Project Management Office",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-03-20",
+        "end": "2025-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V174:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "APACHE JMETER",
+      "clean": "APACHE JMETER",
+      "key": "apachejmeter",
+      "attrs": {
+        "name": "APACHE JMETER"
+      },
+      "context": {
+        "project": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-03-20",
+        "end": "2025-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V174:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Spring Security",
+      "clean": "Spring Security",
+      "key": "springsecurity",
+      "attrs": {
+        "name": "Spring Security"
+      },
+      "context": {
+        "project": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-03-20",
+        "end": "2025-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:39:skills:2",
+      "type": "SKILL",
+      "row_id": "V174:39",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Grafana",
+      "clean": "Grafana",
+      "key": "grafana",
+      "attrs": {
+        "name": "Grafana"
+      },
+      "context": {
+        "project": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-03-20",
+        "end": "2025-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V174:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "선광/'24년 컨테이너 터미널 업무 고도화",
+        "clients": [
+          "선광 정보전략팀"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-03-20",
+        "end": "2025-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V174:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+      "clean": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+      "key": "skhynix유무선가입자관리전환구축pjt",
+      "attrs": {
+        "name": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "year": null,
+        "name_without_year": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "skhynix유무선가입자관리전환구축pjt",
+        "key_without_suffix": "skhynix유무선가입자관리전환구축pjt",
+        "program_name_key": "skhynix유무선가입자관리pjt"
+      },
+      "context": {
+        "project": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-03-02",
+        "end": "2025-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V174:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK 하이닉스(주)",
+      "clean": "SK 하이닉스(주)",
+      "key": "sk하이닉스",
+      "attrs": {
+        "name": "SK 하이닉스",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-03-02",
+        "end": "2025-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:40:role:0",
+      "type": "ROLE",
+      "row_id": "V174:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "AI 엔지니어",
+      "clean": "AI 엔지니어",
+      "key": "ai엔지니어",
+      "attrs": {
+        "role_core": "엔지니어",
+        "detail": "AI",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-03-02",
+        "end": "2025-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V174:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-03-02",
+        "end": "2025-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V174:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "SonarQube",
+      "clean": "SonarQube",
+      "key": "sonarqube",
+      "attrs": {
+        "name": "SonarQube"
+      },
+      "context": {
+        "project": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-03-02",
+        "end": "2025-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:40:skills:2",
+      "type": "SKILL",
+      "row_id": "V174:40",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Jest",
+      "clean": "Jest",
+      "key": "jest",
+      "attrs": {
+        "name": "Jest"
+      },
+      "context": {
+        "project": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-03-02",
+        "end": "2025-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V174:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "SK hynix 유무선 가입자 관리 전환 구축 PJT",
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2025-03-02",
+        "end": "2025-10-03",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:project:0",
+      "type": "PROJECT",
+      "row_id": "V174:41",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+      "clean": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+      "key": "sk플래닛2025년서비스운영관제운영인터페이스prj",
+      "attrs": {
+        "name": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "year": 2025,
+        "name_without_year": "SK플래닛 서비스 운영 관제 운영_인터페이스 PRJ",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "인터페이스 PRJ",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk플래닛서비스운영관제운영인터페이스prj",
+        "key_without_suffix": "sk플래닛2025년서비스운영관제운영",
+        "program_name_key": "sk플래닛서비스관제인터페이스prj"
+      },
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V174:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK플랫",
+      "clean": "SK플랫",
+      "key": "sk플랫",
+      "attrs": {
+        "name": "SK플랫",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:role:0",
+      "type": "ROLE",
+      "row_id": "V174:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "AI/ML 엔지니어",
+      "clean": "AI/ML 엔지니어",
+      "key": "aiml엔지니어",
+      "attrs": {
+        "role_core": "AI/ML 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:role:1",
+      "type": "ROLE",
+      "row_id": "V174:41",
+      "source_field": "role",
+      "fragment_index": 1,
+      "raw": "PM",
+      "clean": "PM",
+      "key": "pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:skills:0",
+      "type": "SKILL",
+      "row_id": "V174:41",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "docker",
+      "clean": "docker",
+      "key": "docker",
+      "attrs": {
+        "name": "docker"
+      },
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:skills:1",
+      "type": "SKILL",
+      "row_id": "V174:41",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Vault (hashicorp vault)",
+      "clean": "Vault (hashicorp vault)",
+      "key": "vaulthashicorpvault",
+      "attrs": {
+        "name": "Vault (hashicorp vault)"
+      },
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:skills:2",
+      "type": "SKILL",
+      "row_id": "V174:41",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "그라파나",
+      "clean": "그라파나",
+      "key": "그라파나",
+      "attrs": {
+        "name": "그라파나"
+      },
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:skills:3",
+      "type": "SKILL",
+      "row_id": "V174:41",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Haproxy",
+      "clean": "Haproxy",
+      "key": "haproxy",
+      "attrs": {
+        "name": "Haproxy"
+      },
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:skills:4",
+      "type": "SKILL",
+      "row_id": "V174:41",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "Terraform",
+      "clean": "Terraform",
+      "key": "terraform",
+      "attrs": {
+        "name": "Terraform"
+      },
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V174:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "SK플래닛 2025년 서비스 운영 관제 운영_인터페이스 PRJ",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-01-28",
+        "end": "2025-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V174:46:team:0",
+      "type": "TEAM",
+      "row_id": "V174:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Platform운영 2",
+      "clean": "Platform운영 2",
+      "key": "platform운영2",
+      "attrs": {},
+      "context": {
+        "start": "2026-03-25",
+        "end": "2028-07-24",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V174:47:team:0",
+      "type": "TEAM",
+      "row_id": "V174:47",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Hi-Tech사업1 팀",
+      "clean": "Hi-Tech사업1 팀",
+      "key": "hitech사업1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-01-27",
+        "end": "2026-03-24",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V174:13:job:0",
+      "type": "JOB",
+      "row_id": "V174:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "AI",
+      "clean": "AI",
+      "key": "ai",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "GenerativeAI Development"
+      }
+    },
+    {
+      "mention_id": "V174:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V174:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "GenerativeAI Development"
+      }
+    },
+    {
+      "mention_id": "V174:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V174:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "GenerativeAI Development",
+      "clean": "GenerativeAI Development",
+      "key": "generativeaidevelopment",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "GenerativeAI Development"
+      }
+    },
+    {
+      "mention_id": "V174:14:job:0",
+      "type": "JOB",
+      "row_id": "V174:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "AI",
+      "clean": "AI",
+      "key": "ai",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V174:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V174:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V174:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V174:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "AI/Data Development",
+      "clean": "AI/Data Development",
+      "key": "aidatadevelopment",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "Associate",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V174:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V174:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영(보안)",
+      "clean": "운영(보안)",
+      "key": "운영보안",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V174:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V174:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "사업수행 Risk 진단 및 관리",
+      "clean": "사업수행 Risk 진단 및 관리",
+      "key": "사업수행risk진단및관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V174:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V174:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "langchain",
+      "clean": "langchain",
+      "key": "langchain",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V174:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V174:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 소통관리",
+      "clean": "프로젝트 소통관리",
+      "key": "프로젝트소통관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V174:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V174:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "장애 분석, 운영 개선방안 수립 및 가이드",
+      "clean": "장애 분석, 운영 개선방안 수립 및 가이드",
+      "key": "장애분석운영개선방안수립및가이드",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V174:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V174:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영(성능 최적화)",
+      "clean": "운영(성능 최적화)",
+      "key": "운영성능최적화",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V174:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V174:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "RM 제도 / 프로세스 기획",
+      "clean": "RM 제도 / 프로세스 기획",
+      "key": "rm제도프로세스기획",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V174:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V174:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "테스트 활동, 산출물에 대한 품질점검 및 결함관리 L/H/C",
+      "clean": "테스트 활동, 산출물에 대한 품질점검 및 결함관리 L/H/C",
+      "key": "테스트활동산출물에대한품질점검및결함관리lhc",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V174:34:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V174:34",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Docker",
+      "clean": "Docker",
+      "key": "docker",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V174:52:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V174:52",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보보안기사",
+      "clean": "정보보안기사",
+      "key": "정보보안기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2022-12-26",
+        "name": "정보보안기사",
+        "issuer": "한국인터넷진흥원"
+      }
+    }
+  ]
+}

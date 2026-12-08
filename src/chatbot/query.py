@@ -27,7 +27,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize")]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize"), os.path.join(HERE, "..")]   # ..: src/grade.py
 from candidates import FULL_LIST_MAX, index, key_of, record, resolve  # noqa: E402
 from llm import LLMError, env, llm_json  # noqa: E402
 from preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
@@ -254,12 +254,14 @@ def resolve_period(text: str | None, asked_at: str) -> dict | None:
 
 @functools.lru_cache(maxsize=None)
 def member_skill_ids() -> dict[str, list[str]]:
-    """프로젝트 기술(S…) → 같은 이름의 보유기술(MS…). 이름 끝 Framework는 떼고 비교 (Spring Framework ↔ Spring)."""
+    """프로젝트 기술(S…) → 같은 이름의 보유기술(MS…). 이름 끝 Framework는 떼고 비교 (Spring Framework ↔ Spring).
+    같은 이름이 두 분류에 있으면(Java·Oracle 등) 대표 ID 하나: 정규화가 분류 없는 입력을 대표 ID로 저장한다
+    (normalize/candidates.py MEMBER_SKILL). 둘 다 넣으면 BE 검색이 AND라 대표 ID만 가진 사람이 빠진다."""
     key = lambda n: re.sub(r"frameworks?$", "", make_key(n))
     by_key: dict[str, list[str]] = {}
     for m in _standard()["member_skill"]:
         by_key.setdefault(key(m["name"]), []).append(m["id"])
-    return {s["id"]: by_key[key(s["name"])] for s in _standard()["skill"] if key(s["name"]) in by_key}
+    return {s["id"]: [min(by_key[key(s["name"])])] for s in _standard()["skill"] if key(s["name"]) in by_key}
 
 
 def _affix(a: str, b: str) -> int:

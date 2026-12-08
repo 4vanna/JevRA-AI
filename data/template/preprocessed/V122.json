@@ -1,0 +1,1577 @@
+{
+  "file_id": "V122",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V122:8",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "3.5년",
+        "근속연수": "2.3년"
+      }
+    },
+    {
+      "id": "V122:13",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infrastructure Engineering",
+        "직무등급": "PRO",
+        "스킬셋": "System/NW Engineering",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "3년 6개월",
+        "스킬셋 부여일": "2025-04-28",
+        "설명": "• Cloud 환경의 시스템 및 네트워크 설계 및 구현<br>• 지속적인 시스템 모니터링 및 최적화<br>• 기본적인 시스템 요구 사항 이해와 실제 환경에서의 문제 해결 경험 보유"
+      }
+    },
+    {
+      "id": "V122:14",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "Infrastructure PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 8개월",
+        "스킬셋 부여일": "2026-09-15",
+        "설명": "• 프로젝트의 전체적인 계획 및 실행 관리<br>• 위험 요소 식별 및 대응 전략 마련<br>• 프로젝트 관리의 기초적인 원칙을 적용할 수 있는 능력 보유"
+      }
+    },
+    {
+      "id": "V122:26",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "서버 모니터링(성능, 용량)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V122:27",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sql 성능개선",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V122:28",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sw delivery 방법 개선 및 신규 개발",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V122:29",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "MPLS, MSPP",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V122:30",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "DBMS 성능개선",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V122:31",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 소통관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V122:32",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "VM , Hypervisor  KVM, vSphere, Hyper-V",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V122:37",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "고객사": "SK가스(주)",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "운영 담당",
+        "시작일": "20241111",
+        "종료일": "20250131",
+        "보유기술": "Postgresql / RABBITMQ/ansible",
+        "고객커버범위": "-",
+        "주요성과": "운영 효율성 25% 향상<br>원활한 시스템 전환으로 장애 발생률 0% 달성"
+      }
+    },
+    {
+      "id": "V122:38",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "고객사": "SK텔레콤",
+        "도메인": "통신",
+        "수행역할": "QA/테스트 엔지니어",
+        "시작일": "20240628",
+        "종료일": "20241231",
+        "보유기술": "oracledb",
+        "고객커버범위": "-",
+        "주요성과": "배치 처리 시간 30% 단축<br>오픈 후 장애 0건"
+      }
+    },
+    {
+      "id": "V122:39",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "고객사": "㈜디지털대성대전사업장",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "PM",
+        "시작일": "20240624",
+        "종료일": "20241031",
+        "보유기술": "Ansible, ANSI SQL",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 15% 단축<br>마이그레이션 오류 0건 기록"
+      }
+    },
+    {
+      "id": "V122:44",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조서비스2 팀",
+        "발령 기간": "2년 0개월",
+        "시작일": "2024-11-23",
+        "종료일": "2026-12-06",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK텔레콤 2024년 통합 과금 플랫폼 유지관리 — QA 담당<br>- SK가스 그룹 경영 정보 포털 전환 2차 구축 — 프로젝트 관리<br>- 기술 지원 — 단위업무 PL"
+      }
+    },
+    {
+      "id": "V122:45",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "db서비스팀",
+        "발령 기간": "0년 5개월",
+        "시작일": "2024-06-24",
+        "종료일": "2024-11-22",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK가스 그룹 경영 정보 포털 전환 2차 구축 — QA 담당<br>- SK텔레콤 2024년 통합 과금 플랫폼 유지관리 — 단위업무 PL<br>- 디지털대성 업무 데이터 마이그레이션 1차 — 품질 담당"
+      }
+    },
+    {
+      "id": "V122:50",
+      "member_id": null,
+      "file_id": "V122",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "정보처리 산업기사",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2025-04-28"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V122:8",
+    "total_years": 3.5,
+    "tenure_years": 2.3
+  },
+  "profile_job": [
+    {
+      "row_id": "V122:13",
+      "job": {
+        "raw": "Cloud/Infrastructure Engineering",
+        "clean": "Cloud/Infrastructure Engineering",
+        "key": "cloudinfrastructureengineering"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "System/NW Engineering",
+        "clean": "System/NW Engineering",
+        "key": "systemnwengineering"
+      },
+      "level": 1,
+      "career": "3년 6개월",
+      "career_months": 42,
+      "granted_date": {
+        "raw": "2025-04-28",
+        "value": "2025-04-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V122:14",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Infrastructure PM",
+        "clean": "Infrastructure PM",
+        "key": "infrastructurepm"
+      },
+      "level": 1,
+      "career": "0년 8개월",
+      "career_months": 8,
+      "granted_date": {
+        "raw": "2026-09-15",
+        "value": "2026-09-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V122:44",
+      "team": {
+        "raw": "제조서비스2 팀",
+        "clean": "제조서비스2 팀",
+        "key": "제조서비스2팀"
+      },
+      "assignment_item": [
+        "QA 담당",
+        "프로젝트 관리",
+        "단위업무 PL"
+      ],
+      "start_date": {
+        "raw": "2024-11-23",
+        "value": "2024-11-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-12-06",
+        "value": "2026-12-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V122:45",
+      "team": {
+        "raw": "db서비스팀",
+        "clean": "db서비스팀",
+        "key": "db서비스팀"
+      },
+      "assignment_item": [
+        "QA 담당",
+        "단위업무 PL",
+        "품질 담당"
+      ],
+      "start_date": {
+        "raw": "2024-06-24",
+        "value": "2024-06-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-11-22",
+        "value": "2024-11-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V122:37",
+      "file_id": "V122",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "clean": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "key": "24년sk가스그룹경영정보포털전환2차구축",
+        "name": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "year": 2024,
+        "name_without_year": "SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스그룹경영정보포털전환2차구축",
+        "key_without_suffix": "24년sk가스그룹경영정보포털전환2차구축",
+        "program_name_key": "sk가스그룹경영정보포털"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK가스(주)",
+          "clean": "SK가스(주)",
+          "key": "sk가스",
+          "name": "SK가스",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "운영 담당",
+          "clean": "운영 담당",
+          "key": "운영담당",
+          "role_core": "운영자",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Postgresql",
+          "clean": "Postgresql",
+          "key": "postgresql",
+          "name": "Postgresql"
+        },
+        {
+          "raw": "RABBITMQ",
+          "clean": "RABBITMQ",
+          "key": "rabbitmq",
+          "name": "RABBITMQ"
+        },
+        {
+          "raw": "ansible",
+          "clean": "ansible",
+          "key": "ansible",
+          "name": "ansible"
+        }
+      ],
+      "achievement": "운영 효율성 25% 향상<br>원활한 시스템 전환으로 장애 발생률 0% 달성",
+      "start_date": {
+        "raw": "20241111",
+        "value": "2024-11-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250131",
+        "value": "2025-01-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V122:38",
+      "file_id": "V122",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "clean": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "key": "skt2024년통합과금플랫폼유지관리",
+        "name": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "year": 2024,
+        "name_without_year": "SKT 통합 과금 플랫폼 유지관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "유지관리"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "skt통합과금플랫폼유지관리",
+        "key_without_suffix": "skt2024년통합과금플랫폼유지관리",
+        "program_name_key": "skt통합과금플랫폼"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK텔레콤",
+          "clean": "SK텔레콤",
+          "key": "sk텔레콤",
+          "name": "SK텔레콤",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "QA/테스트 엔지니어",
+          "clean": "QA/테스트 엔지니어",
+          "key": "qa테스트엔지니어",
+          "role_core": "QA/테스트 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "oracledb",
+          "clean": "oracledb",
+          "key": "oracledb",
+          "name": "oracledb"
+        }
+      ],
+      "achievement": "배치 처리 시간 30% 단축<br>오픈 후 장애 0건",
+      "start_date": {
+        "raw": "20240628",
+        "value": "2024-06-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V122:39",
+      "file_id": "V122",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "clean": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "key": "24년24년디지털대성업무데이터마이그레이션1차",
+        "name": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "year": 2024,
+        "name_without_year": "24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "24년디지털대성업무데이터마이그레이션1차",
+        "key_without_suffix": "24년24년디지털대성업무데이터마이그레이션1차",
+        "program_name_key": "디지털대성업무데이터"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "㈜디지털대성대전사업장",
+          "clean": "(주)디지털대성대전사업장",
+          "key": "디지털대성대전사업장",
+          "name": "디지털대성대전사업장",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "PM",
+          "clean": "PM",
+          "key": "pm",
+          "role_core": "PM",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Ansible",
+          "clean": "Ansible",
+          "key": "ansible",
+          "name": "Ansible"
+        },
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        }
+      ],
+      "achievement": "프로젝트 일정 15% 단축<br>마이그레이션 오류 0건 기록",
+      "start_date": {
+        "raw": "20240624",
+        "value": "2024-06-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241031",
+        "value": "2024-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V122:19",
+      "sentence": "기술적 문제 해결 능력"
+    },
+    {
+      "row_id": "V122:20",
+      "sentence": "효율적인 운영 관리"
+    },
+    {
+      "row_id": "V122:21",
+      "sentence": "팀 협업과 커뮤니케이션"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V122:26",
+      "category": null,
+      "skill": {
+        "raw": "서버 모니터링(성능, 용량)",
+        "clean": "서버 모니터링(성능, 용량)",
+        "key": "서버모니터링성능용량"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V122:27",
+      "category": null,
+      "skill": {
+        "raw": "sql 성능개선",
+        "clean": "sql 성능개선",
+        "key": "sql성능개선"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V122:28",
+      "category": null,
+      "skill": {
+        "raw": "sw delivery 방법 개선 및 신규 개발",
+        "clean": "sw delivery 방법 개선 및 신규 개발",
+        "key": "swdelivery방법개선및신규개발"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V122:29",
+      "category": null,
+      "skill": {
+        "raw": "MPLS, MSPP",
+        "clean": "MPLS, MSPP",
+        "key": "mplsmspp"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V122:30",
+      "category": null,
+      "skill": {
+        "raw": "DBMS 성능개선",
+        "clean": "DBMS 성능개선",
+        "key": "dbms성능개선"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V122:31",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 소통관리",
+        "clean": "프로젝트 소통관리",
+        "key": "프로젝트소통관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V122:32",
+      "category": null,
+      "skill": {
+        "raw": "VM , Hypervisor  KVM, vSphere, Hyper-V",
+        "clean": "VM , Hypervisor KVM, vSphere, Hyper-V",
+        "key": "vmhypervisorkvmvspherehyperv"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V122:50",
+      "name": {
+        "raw": "정보처리 산업기사",
+        "clean": "정보처리 산업기사",
+        "key": "정보처리산업기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-04-28",
+        "value": "2025-04-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V122:60",
+      "title": "우수 기여상",
+      "award_date": {
+        "raw": "2026-01-10",
+        "value": "2026-01-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK텔레콤 경영진",
+      "reason": "전환 프로젝트에서 탁월한 성과를 낸 공로로 수여",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V122:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V122:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+      "clean": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+      "key": "24년sk가스그룹경영정보포털전환2차구축",
+      "attrs": {
+        "name": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "year": 2024,
+        "name_without_year": "SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스그룹경영정보포털전환2차구축",
+        "key_without_suffix": "24년sk가스그룹경영정보포털전환2차구축",
+        "program_name_key": "sk가스그룹경영정보포털"
+      },
+      "context": {
+        "project": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-11-11",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V122:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK가스(주)",
+      "clean": "SK가스(주)",
+      "key": "sk가스",
+      "attrs": {
+        "name": "SK가스",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-11-11",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:37:role:0",
+      "type": "ROLE",
+      "row_id": "V122:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영 담당",
+      "clean": "운영 담당",
+      "key": "운영담당",
+      "attrs": {
+        "role_core": "운영자",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-11-11",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V122:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Postgresql",
+      "clean": "Postgresql",
+      "key": "postgresql",
+      "attrs": {
+        "name": "Postgresql"
+      },
+      "context": {
+        "project": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-11-11",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V122:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "RABBITMQ",
+      "clean": "RABBITMQ",
+      "key": "rabbitmq",
+      "attrs": {
+        "name": "RABBITMQ"
+      },
+      "context": {
+        "project": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-11-11",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V122:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "ansible",
+      "clean": "ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "ansible"
+      },
+      "context": {
+        "project": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-11-11",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V122:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "'24년 SK가스 그룹 경영 정보 포털전환 2차 구축",
+        "clients": [
+          "SK가스"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-11-11",
+        "end": "2025-01-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V122:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SKT 2024년 통합 과금 플랫폼 유지관리",
+      "clean": "SKT 2024년 통합 과금 플랫폼 유지관리",
+      "key": "skt2024년통합과금플랫폼유지관리",
+      "attrs": {
+        "name": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "year": 2024,
+        "name_without_year": "SKT 통합 과금 플랫폼 유지관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "유지관리"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "skt통합과금플랫폼유지관리",
+        "key_without_suffix": "skt2024년통합과금플랫폼유지관리",
+        "program_name_key": "skt통합과금플랫폼"
+      },
+      "context": {
+        "project": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-06-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V122:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK텔레콤",
+      "clean": "SK텔레콤",
+      "key": "sk텔레콤",
+      "attrs": {
+        "name": "SK텔레콤",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-06-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:38:role:0",
+      "type": "ROLE",
+      "row_id": "V122:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "QA/테스트 엔지니어",
+      "clean": "QA/테스트 엔지니어",
+      "key": "qa테스트엔지니어",
+      "attrs": {
+        "role_core": "QA/테스트 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-06-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V122:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "oracledb",
+      "clean": "oracledb",
+      "key": "oracledb",
+      "attrs": {
+        "name": "oracledb"
+      },
+      "context": {
+        "project": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-06-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V122:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "SKT 2024년 통합 과금 플랫폼 유지관리",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-06-28",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V122:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+      "clean": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+      "key": "24년24년디지털대성업무데이터마이그레이션1차",
+      "attrs": {
+        "name": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "year": 2024,
+        "name_without_year": "24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "24년디지털대성업무데이터마이그레이션1차",
+        "key_without_suffix": "24년24년디지털대성업무데이터마이그레이션1차",
+        "program_name_key": "디지털대성업무데이터"
+      },
+      "context": {
+        "project": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V122:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜디지털대성대전사업장",
+      "clean": "(주)디지털대성대전사업장",
+      "key": "디지털대성대전사업장",
+      "attrs": {
+        "name": "디지털대성대전사업장",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:39:role:0",
+      "type": "ROLE",
+      "row_id": "V122:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "PM",
+      "clean": "PM",
+      "key": "pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V122:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Ansible",
+      "clean": "Ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "Ansible"
+      },
+      "context": {
+        "project": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V122:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V122:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "24년 24년 디지털대성 업무 데이터 마이그레이션 1차",
+        "clients": [
+          "디지털대성대전사업장"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-06-24",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V122:44:team:0",
+      "type": "TEAM",
+      "row_id": "V122:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "제조서비스2 팀",
+      "clean": "제조서비스2 팀",
+      "key": "제조서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-11-23",
+        "end": "2026-12-06",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V122:45:team:0",
+      "type": "TEAM",
+      "row_id": "V122:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "db서비스팀",
+      "clean": "db서비스팀",
+      "key": "db서비스팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-06-24",
+        "end": "2024-11-22",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V122:13:job:0",
+      "type": "JOB",
+      "row_id": "V122:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infrastructure Engineering",
+      "clean": "Cloud/Infrastructure Engineering",
+      "key": "cloudinfrastructureengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "PRO",
+        "skillset": "System/NW Engineering"
+      }
+    },
+    {
+      "mention_id": "V122:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V122:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "PRO",
+        "skillset": "System/NW Engineering"
+      }
+    },
+    {
+      "mention_id": "V122:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V122:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "System/NW Engineering",
+      "clean": "System/NW Engineering",
+      "key": "systemnwengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infrastructure Engineering",
+        "job_grade": "PRO",
+        "skillset": "System/NW Engineering"
+      }
+    },
+    {
+      "mention_id": "V122:14:job:0",
+      "type": "JOB",
+      "row_id": "V122:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "Infrastructure PM"
+      }
+    },
+    {
+      "mention_id": "V122:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V122:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "Infrastructure PM"
+      }
+    },
+    {
+      "mention_id": "V122:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V122:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Infrastructure PM",
+      "clean": "Infrastructure PM",
+      "key": "infrastructurepm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "Infrastructure PM"
+      }
+    },
+    {
+      "mention_id": "V122:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V122:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "서버 모니터링(성능, 용량)",
+      "clean": "서버 모니터링(성능, 용량)",
+      "key": "서버모니터링성능용량",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V122:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V122:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sql 성능개선",
+      "clean": "sql 성능개선",
+      "key": "sql성능개선",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V122:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V122:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sw delivery 방법 개선 및 신규 개발",
+      "clean": "sw delivery 방법 개선 및 신규 개발",
+      "key": "swdelivery방법개선및신규개발",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V122:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V122:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "MPLS, MSPP",
+      "clean": "MPLS, MSPP",
+      "key": "mplsmspp",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V122:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V122:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "DBMS 성능개선",
+      "clean": "DBMS 성능개선",
+      "key": "dbms성능개선",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V122:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V122:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 소통관리",
+      "clean": "프로젝트 소통관리",
+      "key": "프로젝트소통관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V122:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V122:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "VM , Hypervisor  KVM, vSphere, Hyper-V",
+      "clean": "VM , Hypervisor KVM, vSphere, Hyper-V",
+      "key": "vmhypervisorkvmvspherehyperv",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V122:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V122:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "정보처리 산업기사",
+      "clean": "정보처리 산업기사",
+      "key": "정보처리산업기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-04-28",
+        "name": "정보처리 산업기사",
+        "issuer": "한국산업인력공단"
+      }
+    }
+  ]
+}

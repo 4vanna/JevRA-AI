@@ -61,7 +61,8 @@
                                        "rows": [{"employeeId", "rank", "recommended", "scores": {조건 key: 0~1 | None}}],
                                        "axes": [조건 key 0~2개]}
                                        rows 는 순위 순 (rank 1부터, 순위 없으면 None). recommended 최대 TOP명.
-                                       scores = Jev 적합 확률, 판정 실패는 None (0 아님). 산점도는 axes 가 2개일 때만
+                                       scores = 축 값 0~1 (등급 + 관련 프로젝트 수, evaluate.py), 값을 모르면 None (0 아님).
+                                       산점도는 axes 가 2개일 때만 (조건 1개면 경력 축 "career" 를 conditions 에 덧붙여 2개)
     get_career_evidence   evidence    [{"employeeId", "markdown", "nodes": [{"type", "id", "name", "source"}]}]
                                        type = skill·role·domain·client·project (펼칠 것), source = graph (그래프에 없는 경력은 markdown 원문)
     aggregate_capabilities bars       [{"dimension", "total", "rows": [{"id", "name", "count"}]}]   같은 사람은 한 번만 셈
@@ -83,7 +84,7 @@ from typing import Any, Callable, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from query import MAX_CLARIFY, OTHER, member_skill_ids, respond   # 먼저: src 하위 폴더(preprocess·normalize)를 sys.path 에 넣는다
-from preprocess import _standard
+from preprocess import _standard, standard_snapshot
 import aggregate
 import backend
 import compare
@@ -336,7 +337,7 @@ _SPECS: dict[str, ToolSpec] = {
         ToolSpec(
             name="evaluate_candidates",
             label="항목별 평가",
-            description="조건별 Jev Noul 적합 확률 → 축 2개 → 추천 최대 10명",
+            description="조건별 축 값(등급 + 관련 프로젝트 수, 룰베이스) → 축 2개 → 추천 최대 10명",
             module="src/chatbot/evaluate.py",
             input_schema={
                 "type": "object",
@@ -680,7 +681,7 @@ def to_compare(c: dict, people: list[dict]) -> dict | None:
     {status OK | NOT_ENOUGH, message?, basis SKILLSET | MEMBER_SKILL, skillset {id, jobId}, target, holders}
     target·범위 안 holder = {id, name, years(소수 1자리), level, grade} / 범위 밖(사번 없음) = {years(정수), level} 익명
     grade = 스킬셋 기준이면 직무등급(jobGradeId), 보유기술 기준이면 None. holders 는 본인 제외, 순서를 섞는다 (익명 보호)
-    대상 경력이 없거나 비교군이 MIN_PEERS 명 미만이면 NOT_ENOUGH (target None, holders [])"""
+    대상 경력이 없거나 비교군이 MIN_PEERS 명 미만이면 NOT_ENOUGH (target None, holders [], average 없음)"""
     if not isinstance(c.get("basis"), dict):
         return None
     who = {p.get("employeeId"): p.get("name") for p in people}
@@ -699,7 +700,7 @@ def to_compare(c: dict, people: list[dict]) -> dict | None:
             "basis": "MEMBER_SKILL" if b["type"] == "memberSkill" else "SKILLSET",
             "skillset": {"id": b["id"], "jobId": b.get("jobId"), "name": b["name"]},          # BE: {id, jobId}. name 은 화면 표시용
             "target": named(me) if enough else None, "holders": holders if enough else [],
-            "average": (c.get("table") or {}).get("average")}
+            **({"average": (c.get("table") or {}).get("average")} if enough else {})}   # 평균도 비교군이 충분할 때만 (#162)
 
 
 def to_distribution(bars: list[dict]) -> dict | None:
@@ -726,8 +727,13 @@ def to_result(d: dict, n: dict[str, str], asked_at: str) -> dict:
 
 
 def slim(done: dict) -> dict:
-    """agent.results 에 둘 도구 원본: 응답 다른 칸과 겹치는 큰 값(사람 상세·원문 MD)은 뺀다"""
+    """agent.results 에 둘 도구 원본: 응답 다른 칸과 겹치는 큰 값(사람 상세·원문 MD)은 뺀다.
+    비교 원본은 사람 정보(사번·숙련도·반올림 전 연차·순서·인원 수)를 모두 뺀다: 최소 비교군·익명화 규칙은 compare 에만 적용되므로 (#162)"""
     out = dict(done)
+    if "compare_people" in out:
+        b = out["compare_people"].get("basis") or {}
+        out["compare_people"] = {"status": out["compare_people"].get("status"),
+                                 "basis": {k: b.get(k) for k in ("type", "id", "name")}}
     if "search_people" in out:
         out["search_people"] = {**out["search_people"], "candidates": [c.get("employeeId") for c in out["search_people"].get("candidates") or []]}
     if "get_career_evidence" in out:
@@ -801,6 +807,7 @@ def build():
 GRAPH = build()
 
 
+@standard_snapshot()
 def run(req: dict) -> dict:
     """챗봇 요청 → 응답 (query 해석은 끝까지 실행, 되묻기·안내는 그대로)"""
     return GRAPH.invoke({"req": req})["response"]

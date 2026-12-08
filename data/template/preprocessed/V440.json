@@ -1,0 +1,1653 @@
+{
+  "file_id": "V440",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V440:8",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "3.2년",
+        "근속연수": "2.1년"
+      }
+    },
+    {
+      "id": "V440:13",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "SW개발",
+        "직무등급": "PRO",
+        "스킬셋": "Front-end Development",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "3년 2개월",
+        "스킬셋 부여일": "2025-10-06",
+        "설명": "• JavaScript, React를 활용한 웹 어플리케이션 개발<br>• 사용자 경험을 고려한 UI/UX 설계<br>• 프론트엔드 개발자로서의 실무 경험 3년 추가되고, 다수의 프로젝트 참여"
+      }
+    },
+    {
+      "id": "V440:14",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "SW개발",
+        "직무등급": "PRO",
+        "스킬셋": "Back end Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 4개월",
+        "스킬셋 부여일": "2026-10-16",
+        "설명": "• Node.js, Express를 이용한 서버 구축<br>• RESTful API 개발 및 관리<br>• 기본적인 백엔드 개발 경험을 바탕으로, 실전 적용 사례 부족"
+      }
+    },
+    {
+      "id": "V440:26",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Node.js",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V440:27",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "HTML",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V440:28",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "ui/ux 기획 및 화면설계",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V440:29",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Jsp",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V440:30",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JavaScript",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V440:31",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JQUERY",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V440:36",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2024년 유무선 가입자 관리 운영_개발",
+        "고객사": "SK텔레콤",
+        "도메인": "통신",
+        "수행역할": "",
+        "시작일": "20240923",
+        "종료일": "20241231",
+        "보유기술": "OAUTH 2.0<br>깃/HyperText Markup Language",
+        "고객커버범위": "-",
+        "주요성과": "운영 효율성 25% 개선<br>서비스 가용성 99.9% 달성"
+      }
+    },
+    {
+      "id": "V440:37",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "고객사": "SK플랫 / 에스케이 주식회사",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "화면 개발",
+        "시작일": "0년 4개월",
+        "종료일": "",
+        "보유기술": "판다스 , Apache NiFi, 태블로",
+        "고객커버범위": "-",
+        "주요성과": "실시간 데이터 처리 속도 40% 향상<br>시스템 안정성 99.8% 유지"
+      }
+    },
+    {
+      "id": "V440:38",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "고객사": "건보심평원",
+        "도메인": "공공기관",
+        "수행역할": "프론트엔드 개발자담당",
+        "시작일": "20240921",
+        "종료일": "20241031",
+        "보유기술": "APACHE JMETER / Ansible",
+        "고객커버범위": "-",
+        "주요성과": "데이터 전환 정확도 98% 달성<br>프로젝트 완료 기한 1개월 단축"
+      }
+    },
+    {
+      "id": "V440:43",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 43,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "국방_SOC사업팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2026-04-26",
+        "종료일": "2027-04-21",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 프로젝트 관리<br>- 팀 협업"
+      }
+    },
+    {
+      "id": "V440:44",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "신사업개발팀",
+        "발령 기간": "0년 10개월",
+        "시작일": "2025-07-06",
+        "종료일": "2026-04-25",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 신규 서비스 개발 — 사업 관리자"
+      }
+    },
+    {
+      "id": "V440:45",
+      "member_id": null,
+      "file_id": "V440",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업 1",
+        "발령 기간": "0년 9개월",
+        "시작일": "2024-09-21",
+        "종료일": "2025-07-05",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK텔레콤 2024년 유무선 가입자 관리 운영 — 운영 지원<br>- SK플래닛 2024년 실시간 이벤트 데이터 허브 유지관리 — PL"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V440:8",
+    "total_years": 3.2,
+    "tenure_years": 2.1
+  },
+  "profile_job": [
+    {
+      "row_id": "V440:13",
+      "job": {
+        "raw": "SW개발",
+        "clean": "SW개발",
+        "key": "sw개발"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Front-end Development",
+        "clean": "Front-end Development",
+        "key": "frontenddevelopment"
+      },
+      "level": 2,
+      "career": "3년 2개월",
+      "career_months": 38,
+      "granted_date": {
+        "raw": "2025-10-06",
+        "value": "2025-10-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V440:14",
+      "job": {
+        "raw": "SW개발",
+        "clean": "SW개발",
+        "key": "sw개발"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "Back end Development",
+        "clean": "Back end Development",
+        "key": "backenddevelopment"
+      },
+      "level": 1,
+      "career": "1년 4개월",
+      "career_months": 16,
+      "granted_date": {
+        "raw": "2026-10-16",
+        "value": "2026-10-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V440:43",
+      "team": {
+        "raw": "국방_SOC사업팀",
+        "clean": "국방_SOC사업팀",
+        "key": "국방soc사업팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2026-04-26",
+        "value": "2026-04-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-04-21",
+        "value": "2027-04-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V440:44",
+      "team": {
+        "raw": "신사업개발팀",
+        "clean": "신사업개발팀",
+        "key": "신사업개발팀"
+      },
+      "assignment_item": [
+        "사업 관리자"
+      ],
+      "start_date": {
+        "raw": "2025-07-06",
+        "value": "2025-07-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-04-25",
+        "value": "2026-04-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V440:45",
+      "team": {
+        "raw": "서비스사업 1",
+        "clean": "서비스사업 1",
+        "key": "서비스사업1"
+      },
+      "assignment_item": [
+        "운영 지원",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2024-09-21",
+        "value": "2024-09-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-07-05",
+        "value": "2025-07-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V440:36",
+      "file_id": "V440",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "2024년 유무선 가입자 관리 운영_개발",
+        "clean": "2024년 유무선 가입자 관리 운영_개발",
+        "key": "2024년유무선가입자관리운영개발",
+        "name": "2024년 유무선 가입자 관리 운영_개발",
+        "year": 2024,
+        "name_without_year": "유무선 가입자 관리 운영_개발",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "유무선가입자관리운영개발",
+        "key_without_suffix": "2024년유무선가입자관리운영개발",
+        "program_name_key": "유무선가입자관리"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK텔레콤",
+          "clean": "SK텔레콤",
+          "key": "sk텔레콤",
+          "name": "SK텔레콤",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [],
+      "skills": [
+        {
+          "raw": "OAUTH 2.0",
+          "clean": "OAUTH 2.0",
+          "key": "oauth2.0",
+          "name": "OAUTH 2.0"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "HyperText Markup Language",
+          "clean": "HyperText Markup Language",
+          "key": "hypertextmarkuplanguage",
+          "name": "HyperText Markup Language"
+        }
+      ],
+      "achievement": "운영 효율성 25% 개선<br>서비스 가용성 99.9% 달성",
+      "start_date": {
+        "raw": "20240923",
+        "value": "2024-09-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241231",
+        "value": "2024-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V440:37",
+      "file_id": "V440",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "clean": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "key": "sk플래닛24년실시간이벤트데이터허브유지관리",
+        "name": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "year": 2024,
+        "name_without_year": "[SK플래닛] 실시간 이벤트 데이터 허브 유지관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "유지관리"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk플래닛실시간이벤트데이터허브유지관리",
+        "key_without_suffix": "sk플래닛24년실시간이벤트데이터허브유지관리",
+        "program_name_key": "sk플래닛실시간이벤트데이터허브"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK플랫",
+          "clean": "SK플랫",
+          "key": "sk플랫",
+          "name": "SK플랫",
+          "legal_form": null,
+          "admin_tags": []
+        },
+        {
+          "raw": "에스케이 주식회사",
+          "clean": "에스케이 주식회사",
+          "key": "에스케이",
+          "name": "에스케이",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "화면 개발",
+          "clean": "화면 개발",
+          "key": "화면개발",
+          "role_core": "개발자",
+          "detail": "화면",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "판다스",
+          "clean": "판다스",
+          "key": "판다스",
+          "name": "판다스"
+        },
+        {
+          "raw": "Apache NiFi",
+          "clean": "Apache NiFi",
+          "key": "apachenifi",
+          "name": "Apache NiFi"
+        },
+        {
+          "raw": "태블로",
+          "clean": "태블로",
+          "key": "태블로",
+          "name": "태블로"
+        }
+      ],
+      "achievement": "실시간 데이터 처리 속도 40% 향상<br>시스템 안정성 99.8% 유지",
+      "start_date": {
+        "raw": "0년 4개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": true,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V440:38",
+      "file_id": "V440",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "clean": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "key": "건강보험심사평가원23년실적정산데이터전환구축",
+        "name": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "year": 2023,
+        "name_without_year": "건강보험심사평가원 실적 정산 데이터 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "건강보험심사평가원실적정산데이터전환구축",
+        "key_without_suffix": "건강보험심사평가원23년실적정산데이터전환구축",
+        "program_name_key": "건강보험심사평가원실적정산데이터"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "건보심평원",
+          "clean": "건보심평원",
+          "key": "건보심평원",
+          "name": "건보심평원",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프론트엔드 개발자담당",
+          "clean": "프론트엔드 개발자담당",
+          "key": "프론트엔드개발자담당",
+          "role_core": "프론트엔드 개발자",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "APACHE JMETER",
+          "clean": "APACHE JMETER",
+          "key": "apachejmeter",
+          "name": "APACHE JMETER"
+        },
+        {
+          "raw": "Ansible",
+          "clean": "Ansible",
+          "key": "ansible",
+          "name": "Ansible"
+        }
+      ],
+      "achievement": "데이터 전환 정확도 98% 달성<br>프로젝트 완료 기한 1개월 단축",
+      "start_date": {
+        "raw": "20240921",
+        "value": "2024-09-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241031",
+        "value": "2024-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V440:19",
+      "sentence": "프론트엔드와 백엔드 전체를 아우르는 통합 개발 역량 보유"
+    },
+    {
+      "row_id": "V440:20",
+      "sentence": "적극적인 문제 해결 능력으로 팀에 기여"
+    },
+    {
+      "row_id": "V440:21",
+      "sentence": "최신 기술 트렌드에 대한 높은 이해도"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V440:26",
+      "category": null,
+      "skill": {
+        "raw": "Node.js",
+        "clean": "Node.js",
+        "key": "node.js"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V440:27",
+      "category": null,
+      "skill": {
+        "raw": "HTML",
+        "clean": "HTML",
+        "key": "html"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V440:28",
+      "category": null,
+      "skill": {
+        "raw": "ui/ux 기획 및 화면설계",
+        "clean": "ui/ux 기획 및 화면설계",
+        "key": "uiux기획및화면설계"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V440:29",
+      "category": null,
+      "skill": {
+        "raw": "Jsp",
+        "clean": "Jsp",
+        "key": "jsp"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V440:30",
+      "category": null,
+      "skill": {
+        "raw": "JavaScript",
+        "clean": "JavaScript",
+        "key": "javascript"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V440:31",
+      "category": null,
+      "skill": {
+        "raw": "JQUERY",
+        "clean": "JQUERY",
+        "key": "jquery"
+      },
+      "proficiency": "중"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V440:60",
+      "title": "우수 프로젝트 팀원",
+      "award_date": {
+        "raw": "2026-10-16",
+        "value": "2026-10-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "서비스사업1팀",
+      "reason": "2024년 유무선 가입자 관리 운영 프로젝트에서의 뛰어난 성과",
+      "errors": []
+    },
+    {
+      "row_id": "V440:61",
+      "title": "성공적인 프로젝트 선정",
+      "award_date": {
+        "raw": "2025-10-02",
+        "value": "2025-10-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "신사업개발팀",
+      "reason": "신규 서비스 개발 기여로 인한 선정",
+      "errors": []
+    },
+    {
+      "row_id": "V440:62",
+      "title": "최우수 혁신 아이디어",
+      "award_date": {
+        "raw": "2025-06-13",
+        "value": "2025-06-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영지원팀",
+      "reason": "작업 효율성을 높이는 혁신적인 아이디어 제안",
+      "errors": []
+    },
+    {
+      "row_id": "V440:63",
+      "title": "팀 성과 인정",
+      "award_date": {
+        "raw": "2026-05-20",
+        "value": "2026-05-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "국방_SOC사업팀",
+      "reason": "협력 프로젝트에서의 팀 기여와 성과로 인한 인정",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V440:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V440:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2024년 유무선 가입자 관리 운영_개발",
+      "clean": "2024년 유무선 가입자 관리 운영_개발",
+      "key": "2024년유무선가입자관리운영개발",
+      "attrs": {
+        "name": "2024년 유무선 가입자 관리 운영_개발",
+        "year": 2024,
+        "name_without_year": "유무선 가입자 관리 운영_개발",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영",
+          "개발"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "유무선가입자관리운영개발",
+        "key_without_suffix": "2024년유무선가입자관리운영개발",
+        "program_name_key": "유무선가입자관리"
+      },
+      "context": {
+        "project": "2024년 유무선 가입자 관리 운영_개발",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-09-23",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V440:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK텔레콤",
+      "clean": "SK텔레콤",
+      "key": "sk텔레콤",
+      "attrs": {
+        "name": "SK텔레콤",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2024년 유무선 가입자 관리 운영_개발",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-09-23",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V440:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "OAUTH 2.0",
+      "clean": "OAUTH 2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "OAUTH 2.0"
+      },
+      "context": {
+        "project": "2024년 유무선 가입자 관리 운영_개발",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-09-23",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V440:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "2024년 유무선 가입자 관리 운영_개발",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-09-23",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V440:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "HyperText Markup Language",
+      "clean": "HyperText Markup Language",
+      "key": "hypertextmarkuplanguage",
+      "attrs": {
+        "name": "HyperText Markup Language"
+      },
+      "context": {
+        "project": "2024년 유무선 가입자 관리 운영_개발",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-09-23",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V440:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "2024년 유무선 가입자 관리 운영_개발",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-09-23",
+        "end": "2024-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V440:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+      "clean": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+      "key": "sk플래닛24년실시간이벤트데이터허브유지관리",
+      "attrs": {
+        "name": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "year": 2024,
+        "name_without_year": "[SK플래닛] 실시간 이벤트 데이터 허브 유지관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "유지관리"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk플래닛실시간이벤트데이터허브유지관리",
+        "key_without_suffix": "sk플래닛24년실시간이벤트데이터허브유지관리",
+        "program_name_key": "sk플래닛실시간이벤트데이터허브"
+      },
+      "context": {
+        "project": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "clients": [
+          "SK플랫",
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V440:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK플랫",
+      "clean": "SK플랫",
+      "key": "sk플랫",
+      "attrs": {
+        "name": "SK플랫",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "clients": [
+          "SK플랫",
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:37:client:1",
+      "type": "CLIENT",
+      "row_id": "V440:37",
+      "source_field": "client",
+      "fragment_index": 1,
+      "raw": "에스케이 주식회사",
+      "clean": "에스케이 주식회사",
+      "key": "에스케이",
+      "attrs": {
+        "name": "에스케이",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "clients": [
+          "SK플랫",
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:37:role:0",
+      "type": "ROLE",
+      "row_id": "V440:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "화면 개발",
+      "clean": "화면 개발",
+      "key": "화면개발",
+      "attrs": {
+        "role_core": "개발자",
+        "detail": "화면",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "clients": [
+          "SK플랫",
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V440:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "판다스",
+      "clean": "판다스",
+      "key": "판다스",
+      "attrs": {
+        "name": "판다스"
+      },
+      "context": {
+        "project": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "clients": [
+          "SK플랫",
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V440:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Apache NiFi",
+      "clean": "Apache NiFi",
+      "key": "apachenifi",
+      "attrs": {
+        "name": "Apache NiFi"
+      },
+      "context": {
+        "project": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "clients": [
+          "SK플랫",
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V440:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "태블로",
+      "clean": "태블로",
+      "key": "태블로",
+      "attrs": {
+        "name": "태블로"
+      },
+      "context": {
+        "project": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "clients": [
+          "SK플랫",
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V440:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "[SK플래닛] 24년 실시간 이벤트 데이터 허브 유지관리",
+        "clients": [
+          "SK플랫",
+          "에스케이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V440:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+      "clean": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+      "key": "건강보험심사평가원23년실적정산데이터전환구축",
+      "attrs": {
+        "name": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "year": 2023,
+        "name_without_year": "건강보험심사평가원 실적 정산 데이터 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "건강보험심사평가원실적정산데이터전환구축",
+        "key_without_suffix": "건강보험심사평가원23년실적정산데이터전환구축",
+        "program_name_key": "건강보험심사평가원실적정산데이터"
+      },
+      "context": {
+        "project": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V440:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "건보심평원",
+      "clean": "건보심평원",
+      "key": "건보심평원",
+      "attrs": {
+        "name": "건보심평원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:38:role:0",
+      "type": "ROLE",
+      "row_id": "V440:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프론트엔드 개발자담당",
+      "clean": "프론트엔드 개발자담당",
+      "key": "프론트엔드개발자담당",
+      "attrs": {
+        "role_core": "프론트엔드 개발자",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V440:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "APACHE JMETER",
+      "clean": "APACHE JMETER",
+      "key": "apachejmeter",
+      "attrs": {
+        "name": "APACHE JMETER"
+      },
+      "context": {
+        "project": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V440:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Ansible",
+      "clean": "Ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "Ansible"
+      },
+      "context": {
+        "project": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V440:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "건강보험심사평가원 '23년 실적 정산 데이터 전환 구축",
+        "clients": [
+          "건보심평원"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-09-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V440:43:team:0",
+      "type": "TEAM",
+      "row_id": "V440:43",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "국방_SOC사업팀",
+      "clean": "국방_SOC사업팀",
+      "key": "국방soc사업팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-04-26",
+        "end": "2027-04-21",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V440:44:team:0",
+      "type": "TEAM",
+      "row_id": "V440:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "신사업개발팀",
+      "clean": "신사업개발팀",
+      "key": "신사업개발팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-07-06",
+        "end": "2026-04-25",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V440:45:team:0",
+      "type": "TEAM",
+      "row_id": "V440:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스사업 1",
+      "clean": "서비스사업 1",
+      "key": "서비스사업1",
+      "attrs": {},
+      "context": {
+        "start": "2024-09-21",
+        "end": "2025-07-05",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V440:13:job:0",
+      "type": "JOB",
+      "row_id": "V440:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "SW개발",
+      "clean": "SW개발",
+      "key": "sw개발",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "Front-end Development"
+      }
+    },
+    {
+      "mention_id": "V440:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V440:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "Front-end Development"
+      }
+    },
+    {
+      "mention_id": "V440:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V440:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Front-end Development",
+      "clean": "Front-end Development",
+      "key": "frontenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "Front-end Development"
+      }
+    },
+    {
+      "mention_id": "V440:14:job:0",
+      "type": "JOB",
+      "row_id": "V440:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "SW개발",
+      "clean": "SW개발",
+      "key": "sw개발",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V440:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V440:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V440:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V440:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Back end Development",
+      "clean": "Back end Development",
+      "key": "backenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "Back end Development"
+      }
+    },
+    {
+      "mention_id": "V440:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V440:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Node.js",
+      "clean": "Node.js",
+      "key": "node.js",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V440:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V440:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "HTML",
+      "clean": "HTML",
+      "key": "html",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V440:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V440:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "ui/ux 기획 및 화면설계",
+      "clean": "ui/ux 기획 및 화면설계",
+      "key": "uiux기획및화면설계",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V440:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V440:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Jsp",
+      "clean": "Jsp",
+      "key": "jsp",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V440:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V440:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JavaScript",
+      "clean": "JavaScript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V440:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V440:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JQUERY",
+      "clean": "JQUERY",
+      "key": "jquery",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

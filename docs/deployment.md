@@ -10,6 +10,10 @@
 
 표준 목록 갱신 (BE DB가 원본): `BE_STANDARDS_URL`(BE의 표준 목록 내보내기 주소), `BE_STANDARDS_TOKEN`(있으면 Bearer). AI는 시작할 때 한 번, BE가 `POST /api/v1/standards/refresh`를 부를 때마다 이 주소에서 전체 목록을 가져와 바꾼다 (`src/standards.py`). BE 주소의 응답은 `{"version": "...", "standard": {...}}`이고 `standard`는 `config/standard.yml`과 같은 표·칸 이름 (camelCase여도 됨). 주소가 없거나 가져오기에 실패하면 지금 목록(처음에는 `config/standard.yml`)을 그대로 쓴다. 표가 빠지거나 비었으면 바꾸지 않는다. 지금 쓰는 버전은 `/api/v1/health`와 정규화 응답의 `standardVersion`. 복제본을 늘리면 refresh는 한 파드에만 닿으므로, 그때는 파드마다 부르거나 주기적으로 가져오게 바꾼다. `.env`는 `.dockerignore`로 이미지에서 빠진다.
 
+표준 갱신은 진행 중인 정규화·챗봇·HR 확정 요청이 끝난 뒤 단독으로 적용한다. 일반 요청끼리는 동시에 처리되며, 갱신을 기다리는 동안 새 요청은 잠시 대기한다. 표준·BE 별칭 파일은 모두 준비한 뒤 교체하고, 교체 중 저장 오류가 나면 이전 파일을 복원하며 `500 STANDARDS_STORE_FAILED`를 반환한다. 성공한 갱신은 평가용 고객사·도메인 관계 캐시도 초기화한다.
+
+이 잠금은 현재 Dockerfile의 단일 Uvicorn 프로세스 기준이다. 여러 worker가 같은 출력 파일을 공유하는 구성에는 프로세스 간 동기화가 추가로 필요하다. 파일 복원은 실행 중 저장 오류를 처리하며, 프로세스 강제 종료에 대한 다중 파일 트랜잭션은 보장하지 않는다.
+
 주의: HR 확정 별칭(`out/alias/aliases.jsonl`)과 호출 캐시(`out/cache`)는 컨테이너 안 파일이라 파드가 다시 뜨면 사라진다. 별칭 DB 저장(명세 '추가될 기능') 전까지는 볼륨을 붙이거나, 사라져도 되는 상태로 본다. 복제본을 늘리면 별칭이 파드마다 따로 쌓인다.
 
 ## GitHub Actions Secrets

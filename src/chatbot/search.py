@@ -89,7 +89,7 @@ def _validate(args) -> tuple[dict, dict]:
         if key in f and (isinstance(f[key], bool) or not isinstance(f[key], (int, float))
                          or not math.isfinite(f[key]) or f[key] < 0):
             raise ValueError("경력은 0 이상의 유한한 숫자여야 합니다.")
-    if f.get("minCareerYears", 0) > f.get("maxCareerYears", math.inf):
+    if f.get("minCareerYears", 0) >= f.get("maxCareerYears", math.inf):                  # 상한은 미만이라 같으면 빈 범위
         raise ValueError("경력 범위가 잘못되었습니다.")
     if f.get("careerScope", "total") != "total":
         raise ValueError("지금은 전체 경력(total)만 지원합니다.")
@@ -190,7 +190,7 @@ def search(args, candidates, *, projects=(), asked_at=None) -> dict:
             if "minCareerYears" in f or "maxCareerYears" in f:
                 if isinstance(years, bool) or not isinstance(years, (int, float)) or not math.isfinite(years):
                     continue
-                if not f.get("minCareerYears", 0) <= years <= f.get("maxCareerYears", math.inf):
+                if not f.get("minCareerYears", 0) <= years < f.get("maxCareerYears", math.inf):   # 하한 이상·상한 미만 (질문 해석·"N년 미만" 표시와 같게, #165)
                     continue
             records = person["projects"]
             if "availability" in f:

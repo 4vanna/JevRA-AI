@@ -1,0 +1,2831 @@
+{
+  "file_id": "V002",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V002:8",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "5.3년",
+        "근속연수": "5.3년"
+      }
+    },
+    {
+      "id": "V002:13",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "SW개발",
+        "직무등급": "PRO",
+        "스킬셋": "MobileDevelopment",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "5년 4개월",
+        "스킬셋 부여일": "2025-07-18",
+        "설명": "• 모바일 개발 프로젝트에서 다양한 기술 스택을 활용하여 효율적으로 앱을 개발하였다.<br>• 요구 사항 분석 및 설계를 통해 최적의 솔루션을 제공하였다.<br>• 프로젝트 기여도 및 기술적 성취를 고려하여 중급으로 평가된다."
+      }
+    },
+    {
+      "id": "V002:25",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SAP / CAP (Cloud Application Programming Model)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V002:26",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "관리체계(Governance) 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V002:27",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Java",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V002:28",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V002:29",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spring Cloud",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V002:30",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "mybatis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V002:31",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V002:36",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2023년_실시간이벤트운영7",
+        "고객사": "SK플랫",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "프론트엔드 개발자",
+        "시작일": "20230119",
+        "종료일": "20231231",
+        "보유기술": "포스트맨/깃",
+        "고객커버범위": "-",
+        "주요성과": "실시간 이벤트 데이터 처리 속도 20% 개선<br>사용자 경험 향상으로 고객 만족도 증가"
+      }
+    },
+    {
+      "id": "V002:37",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "고객사": "한국장애인고용공단",
+        "도메인": "공공기관",
+        "수행역할": "모바일 앱 개발",
+        "시작일": "20220521",
+        "종료일": "20230228",
+        "보유기술": "mockito/깃",
+        "고객커버범위": "-",
+        "주요성과": "UX 개선을 통해 사용자 만족도 20% 향상<br>고도화 후 유지보수 비용 15% 절감"
+      }
+    },
+    {
+      "id": "V002:38",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "고객사": "콜마코",
+        "도메인": "제조 대외",
+        "수행역할": "인프라 PL",
+        "시작일": "20220125",
+        "종료일": "20221231",
+        "보유기술": "microsoft iis<br>Pythn",
+        "고객커버범위": "-",
+        "주요성과": "품질 시험 이력 관리로 고객 클레임 15% 감소"
+      }
+    },
+    {
+      "id": "V002:39",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "고객사": "국공공단",
+        "도메인": "공공",
+        "수행역할": "개발 BA",
+        "시작일": "20220119",
+        "종료일": "20220930",
+        "보유기술": "Java / css",
+        "고객커버범위": "-",
+        "주요성과": "탐방 예약 시스템 사용자 수 30% 증가"
+      }
+    },
+    {
+      "id": "V002:40",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "고객사": "카페이",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "운영SA",
+        "시작일": "20220109",
+        "종료일": "20221231",
+        "보유기술": "MOCHA, 마이바티스 & maven<br>Ansible, Mockito",
+        "고객커버범위": "-",
+        "주요성과": "결제 정산 프로세스 25% 자동화"
+      }
+    },
+    {
+      "id": "V002:41",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "고객사": "YuraCorp",
+        "도메인": "제조대외",
+        "수행역할": "Mobile Developer",
+        "시작일": "20210615",
+        "종료일": "20220209",
+        "보유기술": "깃",
+        "고객커버범위": "-",
+        "주요성과": "품질 데이터 분석 처리 시간 25% 단축<br>정확한 품질 추적으로 고객 반품율 10% 감소"
+      }
+    },
+    {
+      "id": "V002:46",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Digital플랫폼 3팀",
+        "발령 기간": "0년 5개월",
+        "시작일": "2026-06-15",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- Digital 플랫폼 운영 — BA"
+      }
+    },
+    {
+      "id": "V002:47",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "DataAnalytics팀",
+        "발령 기간": "0년 10개월",
+        "시작일": "2025-08-05",
+        "종료일": "2026-06-14",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 데이터 분석<br>- 팀원"
+      }
+    },
+    {
+      "id": "V002:48",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 48,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "pmo2팀",
+        "발령 기간": "0년 7개월",
+        "시작일": "2024-12-22",
+        "종료일": "2025-08-04",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 프로젝트 관리 — PM<br>- 예산 관리 — 리소스 배분<br>- 위험 관리 — 성과 평가"
+      }
+    },
+    {
+      "id": "V002:49",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 49,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스서비스 2팀",
+        "발령 기간": "0년 9개월",
+        "시작일": "2024-04-06",
+        "종료일": "2024-12-21",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 서비스 기획 및 운영 — 서비스 운영자<br>- 고객 서비스 개선 — 장애 이력 관리<br>- 서비스 성과 분석 — 팀 협업 지원"
+      }
+    },
+    {
+      "id": "V002:50",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 50,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "전략기획팀",
+        "발령 기간": "0년 2개월",
+        "시작일": "2024-01-20",
+        "종료일": "2024-04-05",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 전략 기획 — 담당자"
+      }
+    },
+    {
+      "id": "V002:51",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 51,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "ERP컨설팅팀",
+        "발령 기간": "0년 7개월",
+        "시작일": "2023-06-23",
+        "종료일": "2024-01-19",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK플래닛 2023년 실시간 이벤트 데이터 허브 운영 — 운영 지원<br>- 데이터 모니터링 및 분석 — 장애 대응 담당<br>- 주간 운영 보고서 작성 — 인사이트 도출"
+      }
+    },
+    {
+      "id": "V002:52",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 52,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "탤런트AX추진",
+        "발령 기간": "1년 8개월",
+        "시작일": "2021-10-09",
+        "종료일": "2023-06-22",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- Talent AX 추진<br>- 전사 교육 프로그램 기획"
+      }
+    },
+    {
+      "id": "V002:53",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 53,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조사업 1팀",
+        "발령 기간": "0년 4개월",
+        "시작일": "2021-06-15",
+        "종료일": "2021-10-08",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 유라코퍼레이션 협력사 품질 추적 고도화 — 개발 담당<br>- 고도화 설계 및 실행 — PL"
+      }
+    },
+    {
+      "id": "V002:58",
+      "member_id": null,
+      "file_id": "V002",
+      "line": 58,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "리눅스마스터 1급",
+        "발급기관": "한국정보통신진흥협회",
+        "구분": "국가인증",
+        "취득일": "2021-02-02"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V002:8",
+    "total_years": 5.3,
+    "tenure_years": 5.3
+  },
+  "profile_job": [
+    {
+      "row_id": "V002:13",
+      "job": {
+        "raw": "SW개발",
+        "clean": "SW개발",
+        "key": "sw개발"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "MobileDevelopment",
+        "clean": "MobileDevelopment",
+        "key": "mobiledevelopment"
+      },
+      "level": 2,
+      "career": "5년 4개월",
+      "career_months": 64,
+      "granted_date": {
+        "raw": "2025-07-18",
+        "value": "2025-07-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V002:46",
+      "team": {
+        "raw": "Digital플랫폼 3팀",
+        "clean": "Digital플랫폼 3팀",
+        "key": "digital플랫폼3팀"
+      },
+      "assignment_item": [
+        "BA"
+      ],
+      "start_date": {
+        "raw": "2026-06-15",
+        "value": "2026-06-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V002:47",
+      "team": {
+        "raw": "DataAnalytics팀",
+        "clean": "DataAnalytics팀",
+        "key": "dataanalytics팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-08-05",
+        "value": "2025-08-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-14",
+        "value": "2026-06-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V002:48",
+      "team": {
+        "raw": "pmo2팀",
+        "clean": "pmo2팀",
+        "key": "pmo2팀"
+      },
+      "assignment_item": [
+        "PM",
+        "리소스 배분",
+        "성과 평가"
+      ],
+      "start_date": {
+        "raw": "2024-12-22",
+        "value": "2024-12-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-08-04",
+        "value": "2025-08-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V002:49",
+      "team": {
+        "raw": "서비스서비스 2팀",
+        "clean": "서비스서비스 2팀",
+        "key": "서비스서비스2팀"
+      },
+      "assignment_item": [
+        "서비스 운영자",
+        "장애 이력 관리",
+        "팀 협업 지원"
+      ],
+      "start_date": {
+        "raw": "2024-04-06",
+        "value": "2024-04-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-12-21",
+        "value": "2024-12-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V002:50",
+      "team": {
+        "raw": "전략기획팀",
+        "clean": "전략기획팀",
+        "key": "전략기획팀"
+      },
+      "assignment_item": [
+        "담당자"
+      ],
+      "start_date": {
+        "raw": "2024-01-20",
+        "value": "2024-01-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-04-05",
+        "value": "2024-04-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V002:51",
+      "team": {
+        "raw": "ERP컨설팅팀",
+        "clean": "ERP컨설팅팀",
+        "key": "erp컨설팅팀"
+      },
+      "assignment_item": [
+        "운영 지원",
+        "장애 대응 담당",
+        "인사이트 도출"
+      ],
+      "start_date": {
+        "raw": "2023-06-23",
+        "value": "2023-06-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-01-19",
+        "value": "2024-01-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V002:52",
+      "team": {
+        "raw": "탤런트AX추진",
+        "clean": "탤런트AX추진",
+        "key": "탤런트ax추진"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2021-10-09",
+        "value": "2021-10-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-06-22",
+        "value": "2023-06-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V002:53",
+      "team": {
+        "raw": "제조사업 1팀",
+        "clean": "제조사업 1팀",
+        "key": "제조사업1팀"
+      },
+      "assignment_item": [
+        "개발 담당",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2021-06-15",
+        "value": "2021-06-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2021-10-08",
+        "value": "2021-10-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V002:36",
+      "file_id": "V002",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "2023년_실시간이벤트운영7",
+        "clean": "2023년_실시간이벤트운영7",
+        "key": "2023년실시간이벤트운영7",
+        "name": "2023년_실시간이벤트운영7",
+        "year": 2023,
+        "name_without_year": "실시간이벤트운영7",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "실시간이벤트운영7",
+        "key_without_suffix": "2023년실시간이벤트운영7",
+        "program_name_key": "실시간이벤트7"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK플랫",
+          "clean": "SK플랫",
+          "key": "sk플랫",
+          "name": "SK플랫",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프론트엔드 개발자",
+          "clean": "프론트엔드 개발자",
+          "key": "프론트엔드개발자",
+          "role_core": "프론트엔드 개발자",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "포스트맨",
+          "clean": "포스트맨",
+          "key": "포스트맨",
+          "name": "포스트맨"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "실시간 이벤트 데이터 처리 속도 20% 개선<br>사용자 경험 향상으로 고객 만족도 증가",
+      "start_date": {
+        "raw": "20230119",
+        "value": "2023-01-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20231231",
+        "value": "2023-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V002:37",
+      "file_id": "V002",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clean": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "key": "22년한국장애인고용공단사업주지원서비스고도화",
+        "name": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "year": 2022,
+        "name_without_year": "한국장애인고용공단 사업주 지원 서비스 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장애인고용공단사업주지원서비스고도화",
+        "key_without_suffix": "22년한국장애인고용공단사업주지원서비스고도화",
+        "program_name_key": "한국장애인고용공단사업주지원서비스"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "한국장애인고용공단",
+          "clean": "한국장애인고용공단",
+          "key": "한국장애인고용공단",
+          "name": "한국장애인고용공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "모바일 앱 개발",
+          "clean": "모바일 앱 개발",
+          "key": "모바일앱개발",
+          "role_core": "개발자",
+          "detail": "모바일 앱",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "mockito",
+          "clean": "mockito",
+          "key": "mockito",
+          "name": "mockito"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "UX 개선을 통해 사용자 만족도 20% 향상<br>고도화 후 유지보수 비용 15% 절감",
+      "start_date": {
+        "raw": "20220521",
+        "value": "2022-05-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230228",
+        "value": "2023-02-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V002:38",
+      "file_id": "V002",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "clean": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "key": "한국콜마2022년품질시험이력관리운영",
+        "name": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "year": 2022,
+        "name_without_year": "한국콜마 품질 시험 이력 관리 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국콜마품질시험이력관리운영",
+        "key_without_suffix": "한국콜마2022년품질시험이력관리운영",
+        "program_name_key": "한국콜마품질시험이력관리"
+      },
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "콜마코",
+          "clean": "콜마코",
+          "key": "콜마코",
+          "name": "콜마코",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "microsoft iis",
+          "clean": "microsoft iis",
+          "key": "microsoftiis",
+          "name": "microsoft iis"
+        },
+        {
+          "raw": "Pythn",
+          "clean": "Pythn",
+          "key": "pythn",
+          "name": "Pythn"
+        }
+      ],
+      "achievement": "품질 시험 이력 관리로 고객 클레임 15% 감소",
+      "start_date": {
+        "raw": "20220125",
+        "value": "2022-01-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20221231",
+        "value": "2022-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V002:39",
+      "file_id": "V002",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "clean": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "key": "국립공원공단2022년탐방예약management운영wf1팀",
+        "name": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "year": 2022,
+        "name_without_year": "국립공원공단 탐방 예약 Management 운영-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국립공원공단탐방예약management운영wf1팀",
+        "key_without_suffix": "국립공원공단2022년탐방예약management운영",
+        "program_name_key": "국립공원공단탐방예약managementwf1팀"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "국공공단",
+          "clean": "국공공단",
+          "key": "국공공단",
+          "name": "국공공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "개발 BA",
+          "clean": "개발 BA",
+          "key": "개발ba",
+          "role_core": "BA",
+          "detail": "개발",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Java",
+          "clean": "Java",
+          "key": "java",
+          "name": "Java"
+        },
+        {
+          "raw": "css",
+          "clean": "css",
+          "key": "css",
+          "name": "css"
+        }
+      ],
+      "achievement": "탐방 예약 시스템 사용자 수 30% 증가",
+      "start_date": {
+        "raw": "20220119",
+        "value": "2022-01-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220930",
+        "value": "2022-09-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V002:40",
+      "file_id": "V002",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clean": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "key": "카카오페이2022년간편냐결제정산운영",
+        "name": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "year": 2022,
+        "name_without_year": "카카오페이 간편냐 결제 정산 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오페이간편냐결제정산운영",
+        "key_without_suffix": "카카오페이2022년간편냐결제정산운영",
+        "program_name_key": "카카오페이간편냐결제정산"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "카페이",
+          "clean": "카페이",
+          "key": "카페이",
+          "name": "카페이",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "운영SA",
+          "clean": "운영SA",
+          "key": "운영sa",
+          "role_core": "SA",
+          "detail": "운영",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "MOCHA",
+          "clean": "MOCHA",
+          "key": "mocha",
+          "name": "MOCHA"
+        },
+        {
+          "raw": "마이바티스",
+          "clean": "마이바티스",
+          "key": "마이바티스",
+          "name": "마이바티스"
+        },
+        {
+          "raw": "maven",
+          "clean": "maven",
+          "key": "maven",
+          "name": "maven"
+        },
+        {
+          "raw": "Ansible",
+          "clean": "Ansible",
+          "key": "ansible",
+          "name": "Ansible"
+        },
+        {
+          "raw": "Mockito",
+          "clean": "Mockito",
+          "key": "mockito",
+          "name": "Mockito"
+        }
+      ],
+      "achievement": "결제 정산 프로세스 25% 자동화",
+      "start_date": {
+        "raw": "20220109",
+        "value": "2022-01-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20221231",
+        "value": "2022-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V002:41",
+      "file_id": "V002",
+      "line": 41,
+      "period_group": null,
+      "project": {
+        "raw": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "clean": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "key": "21년유라코퍼레이션협력사품질추적고도화sfdc",
+        "name": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "year": 2021,
+        "name_without_year": "유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유라코퍼레이션협력사품질추적고도화sfdc",
+        "key_without_suffix": "21년유라코퍼레이션협력사품질추적고도화",
+        "program_name_key": "유라코퍼레이션협력사품질추적sfdc"
+      },
+      "domains": [
+        "제조대외"
+      ],
+      "clients": [
+        {
+          "raw": "YuraCorp",
+          "clean": "YuraCorp",
+          "key": "yuracorp",
+          "name": "YuraCorp",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Mobile Developer",
+          "clean": "Mobile Developer",
+          "key": "mobiledeveloper",
+          "role_core": "모바일 개발자",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "품질 데이터 분석 처리 시간 25% 단축<br>정확한 품질 추적으로 고객 반품율 10% 감소",
+      "start_date": {
+        "raw": "20210615",
+        "value": "2021-06-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220209",
+        "value": "2022-02-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V002:18",
+      "sentence": "모바일 개발을 통한 사용자 경험 개선"
+    },
+    {
+      "row_id": "V002:19",
+      "sentence": "효율적인 코드 작성으로 유지보수성 향상"
+    },
+    {
+      "row_id": "V002:20",
+      "sentence": "협업을 통한 팀워크 및 커뮤니케이션 강화"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V002:25",
+      "category": null,
+      "skill": {
+        "raw": "SAP / CAP (Cloud Application Programming Model)",
+        "clean": "SAP / CAP (Cloud Application Programming Model)",
+        "key": "sapcapcloudapplicationprogrammingmodel"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V002:26",
+      "category": null,
+      "skill": {
+        "raw": "관리체계(Governance) 수립",
+        "clean": "관리체계(Governance) 수립",
+        "key": "관리체계governance수립"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V002:27",
+      "category": null,
+      "skill": {
+        "raw": "Java",
+        "clean": "Java",
+        "key": "java"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V002:28",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V002:29",
+      "category": null,
+      "skill": {
+        "raw": "Spring Cloud",
+        "clean": "Spring Cloud",
+        "key": "springcloud"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V002:30",
+      "category": null,
+      "skill": {
+        "raw": "mybatis",
+        "clean": "mybatis",
+        "key": "mybatis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V002:31",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "중"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V002:58",
+      "name": {
+        "raw": "리눅스마스터 1급",
+        "clean": "리눅스마스터 1급",
+        "key": "리눅스마스터1급"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국정보통신진흥협회",
+        "clean": "한국정보통신진흥협회",
+        "key": "한국정보통신진흥협회",
+        "name": "한국정보통신진흥협회",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-02-02",
+        "value": "2021-02-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V002:68",
+      "title": "우수 개발자",
+      "award_date": {
+        "raw": "2024-09-01",
+        "value": "2024-09-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "CEO",
+      "reason": "성과 기반 우수 개발자로 선정됨.",
+      "errors": []
+    },
+    {
+      "row_id": "V002:69",
+      "title": "팀원 우수상",
+      "award_date": {
+        "raw": "2022-06-28",
+        "value": "2022-06-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "부서장",
+      "reason": "팀 프로젝트에서의 뛰어난 기여로 수여됨.",
+      "errors": []
+    },
+    {
+      "row_id": "V002:70",
+      "title": "모바일 개발 감사패",
+      "award_date": {
+        "raw": "2021-12-20",
+        "value": "2021-12-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Client",
+      "reason": "고객 프로젝트에서의 우수한 성과로 수여됨.",
+      "errors": []
+    },
+    {
+      "row_id": "V002:71",
+      "title": "모범사원상",
+      "award_date": {
+        "raw": "2025-09-03",
+        "value": "2025-09-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "임원진",
+      "reason": "전반적인 업무 수행 및 팀 기여도를 인정받아 수여됨.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V002:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V002:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2023년_실시간이벤트운영7",
+      "clean": "2023년_실시간이벤트운영7",
+      "key": "2023년실시간이벤트운영7",
+      "attrs": {
+        "name": "2023년_실시간이벤트운영7",
+        "year": 2023,
+        "name_without_year": "실시간이벤트운영7",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "실시간이벤트운영7",
+        "key_without_suffix": "2023년실시간이벤트운영7",
+        "program_name_key": "실시간이벤트7"
+      },
+      "context": {
+        "project": "2023년_실시간이벤트운영7",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-01-19",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V002:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK플랫",
+      "clean": "SK플랫",
+      "key": "sk플랫",
+      "attrs": {
+        "name": "SK플랫",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2023년_실시간이벤트운영7",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-01-19",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:36:role:0",
+      "type": "ROLE",
+      "row_id": "V002:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프론트엔드 개발자",
+      "clean": "프론트엔드 개발자",
+      "key": "프론트엔드개발자",
+      "attrs": {
+        "role_core": "프론트엔드 개발자",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2023년_실시간이벤트운영7",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-01-19",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V002:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "포스트맨",
+      "clean": "포스트맨",
+      "key": "포스트맨",
+      "attrs": {
+        "name": "포스트맨"
+      },
+      "context": {
+        "project": "2023년_실시간이벤트운영7",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-01-19",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V002:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "2023년_실시간이벤트운영7",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-01-19",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V002:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "2023년_실시간이벤트운영7",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2023-01-19",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V002:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+      "clean": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+      "key": "22년한국장애인고용공단사업주지원서비스고도화",
+      "attrs": {
+        "name": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "year": 2022,
+        "name_without_year": "한국장애인고용공단 사업주 지원 서비스 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국장애인고용공단사업주지원서비스고도화",
+        "key_without_suffix": "22년한국장애인고용공단사업주지원서비스고도화",
+        "program_name_key": "한국장애인고용공단사업주지원서비스"
+      },
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-05-21",
+        "end": "2023-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V002:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "한국장애인고용공단",
+      "clean": "한국장애인고용공단",
+      "key": "한국장애인고용공단",
+      "attrs": {
+        "name": "한국장애인고용공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-05-21",
+        "end": "2023-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:37:role:0",
+      "type": "ROLE",
+      "row_id": "V002:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "모바일 앱 개발",
+      "clean": "모바일 앱 개발",
+      "key": "모바일앱개발",
+      "attrs": {
+        "role_core": "개발자",
+        "detail": "모바일 앱",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-05-21",
+        "end": "2023-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V002:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "mockito",
+      "clean": "mockito",
+      "key": "mockito",
+      "attrs": {
+        "name": "mockito"
+      },
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-05-21",
+        "end": "2023-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V002:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-05-21",
+        "end": "2023-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V002:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "22년한국장애인고용공단 사업주 지원 서비스 고도화",
+        "clients": [
+          "한국장애인고용공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2022-05-21",
+        "end": "2023-02-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V002:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국콜마 2022년 품질 시험 이력 관리 운영",
+      "clean": "한국콜마 2022년 품질 시험 이력 관리 운영",
+      "key": "한국콜마2022년품질시험이력관리운영",
+      "attrs": {
+        "name": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "year": 2022,
+        "name_without_year": "한국콜마 품질 시험 이력 관리 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국콜마품질시험이력관리운영",
+        "key_without_suffix": "한국콜마2022년품질시험이력관리운영",
+        "program_name_key": "한국콜마품질시험이력관리"
+      },
+      "context": {
+        "project": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "clients": [
+          "콜마코"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2022-01-25",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V002:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "콜마코",
+      "clean": "콜마코",
+      "key": "콜마코",
+      "attrs": {
+        "name": "콜마코",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "clients": [
+          "콜마코"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2022-01-25",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:38:role:0",
+      "type": "ROLE",
+      "row_id": "V002:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "clients": [
+          "콜마코"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2022-01-25",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V002:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "microsoft iis",
+      "clean": "microsoft iis",
+      "key": "microsoftiis",
+      "attrs": {
+        "name": "microsoft iis"
+      },
+      "context": {
+        "project": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "clients": [
+          "콜마코"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2022-01-25",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V002:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Pythn",
+      "clean": "Pythn",
+      "key": "pythn",
+      "attrs": {
+        "name": "Pythn"
+      },
+      "context": {
+        "project": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "clients": [
+          "콜마코"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2022-01-25",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V002:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "한국콜마 2022년 품질 시험 이력 관리 운영",
+        "clients": [
+          "콜마코"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2022-01-25",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V002:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+      "clean": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+      "key": "국립공원공단2022년탐방예약management운영wf1팀",
+      "attrs": {
+        "name": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "year": 2022,
+        "name_without_year": "국립공원공단 탐방 예약 Management 운영-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국립공원공단탐방예약management운영wf1팀",
+        "key_without_suffix": "국립공원공단2022년탐방예약management운영",
+        "program_name_key": "국립공원공단탐방예약managementwf1팀"
+      },
+      "context": {
+        "project": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-01-19",
+        "end": "2022-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V002:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "국공공단",
+      "clean": "국공공단",
+      "key": "국공공단",
+      "attrs": {
+        "name": "국공공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-01-19",
+        "end": "2022-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:39:role:0",
+      "type": "ROLE",
+      "row_id": "V002:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "개발 BA",
+      "clean": "개발 BA",
+      "key": "개발ba",
+      "attrs": {
+        "role_core": "BA",
+        "detail": "개발",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-01-19",
+        "end": "2022-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V002:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {
+        "name": "Java"
+      },
+      "context": {
+        "project": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-01-19",
+        "end": "2022-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V002:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {
+        "name": "css"
+      },
+      "context": {
+        "project": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-01-19",
+        "end": "2022-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V002:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "국립공원공단 2022년 탐방 예약 Management 운영-WF1팀",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2022-01-19",
+        "end": "2022-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V002:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "카카오페이 2022년 간편냐 결제 정산 운영",
+      "clean": "카카오페이 2022년 간편냐 결제 정산 운영",
+      "key": "카카오페이2022년간편냐결제정산운영",
+      "attrs": {
+        "name": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "year": 2022,
+        "name_without_year": "카카오페이 간편냐 결제 정산 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오페이간편냐결제정산운영",
+        "key_without_suffix": "카카오페이2022년간편냐결제정산운영",
+        "program_name_key": "카카오페이간편냐결제정산"
+      },
+      "context": {
+        "project": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-09",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V002:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "카페이",
+      "clean": "카페이",
+      "key": "카페이",
+      "attrs": {
+        "name": "카페이",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-09",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:40:role:0",
+      "type": "ROLE",
+      "row_id": "V002:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영SA",
+      "clean": "운영SA",
+      "key": "운영sa",
+      "attrs": {
+        "role_core": "SA",
+        "detail": "운영",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-09",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V002:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "MOCHA",
+      "clean": "MOCHA",
+      "key": "mocha",
+      "attrs": {
+        "name": "MOCHA"
+      },
+      "context": {
+        "project": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-09",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V002:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "마이바티스",
+      "clean": "마이바티스",
+      "key": "마이바티스",
+      "attrs": {
+        "name": "마이바티스"
+      },
+      "context": {
+        "project": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-09",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:40:skills:2",
+      "type": "SKILL",
+      "row_id": "V002:40",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "maven",
+      "clean": "maven",
+      "key": "maven",
+      "attrs": {
+        "name": "maven"
+      },
+      "context": {
+        "project": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-09",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:40:skills:3",
+      "type": "SKILL",
+      "row_id": "V002:40",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Ansible",
+      "clean": "Ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "Ansible"
+      },
+      "context": {
+        "project": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-09",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:40:skills:4",
+      "type": "SKILL",
+      "row_id": "V002:40",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "Mockito",
+      "clean": "Mockito",
+      "key": "mockito",
+      "attrs": {
+        "name": "Mockito"
+      },
+      "context": {
+        "project": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-09",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V002:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "카카오페이 2022년 간편냐 결제 정산 운영",
+        "clients": [
+          "카페이"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-01-09",
+        "end": "2022-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:41:project:0",
+      "type": "PROJECT",
+      "row_id": "V002:41",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+      "clean": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+      "key": "21년유라코퍼레이션협력사품질추적고도화sfdc",
+      "attrs": {
+        "name": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "year": 2021,
+        "name_without_year": "유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "유라코퍼레이션협력사품질추적고도화sfdc",
+        "key_without_suffix": "21년유라코퍼레이션협력사품질추적고도화",
+        "program_name_key": "유라코퍼레이션협력사품질추적sfdc"
+      },
+      "context": {
+        "project": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2021-06-15",
+        "end": "2022-02-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V002:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "YuraCorp",
+      "clean": "YuraCorp",
+      "key": "yuracorp",
+      "attrs": {
+        "name": "YuraCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2021-06-15",
+        "end": "2022-02-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:41:role:0",
+      "type": "ROLE",
+      "row_id": "V002:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Mobile Developer",
+      "clean": "Mobile Developer",
+      "key": "mobiledeveloper",
+      "attrs": {
+        "role_core": "모바일 개발자",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2021-06-15",
+        "end": "2022-02-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:41:skills:0",
+      "type": "SKILL",
+      "row_id": "V002:41",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2021-06-15",
+        "end": "2022-02-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V002:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조대외",
+      "clean": "제조대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC",
+        "clients": [
+          "YuraCorp"
+        ],
+        "domains": [
+          "제조대외"
+        ],
+        "start": "2021-06-15",
+        "end": "2022-02-09",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V002:46:team:0",
+      "type": "TEAM",
+      "row_id": "V002:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Digital플랫폼 3팀",
+      "clean": "Digital플랫폼 3팀",
+      "key": "digital플랫폼3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-06-15",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V002:47:team:0",
+      "type": "TEAM",
+      "row_id": "V002:47",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "DataAnalytics팀",
+      "clean": "DataAnalytics팀",
+      "key": "dataanalytics팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-08-05",
+        "end": "2026-06-14",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V002:48:team:0",
+      "type": "TEAM",
+      "row_id": "V002:48",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "pmo2팀",
+      "clean": "pmo2팀",
+      "key": "pmo2팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-12-22",
+        "end": "2025-08-04",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V002:49:team:0",
+      "type": "TEAM",
+      "row_id": "V002:49",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스서비스 2팀",
+      "clean": "서비스서비스 2팀",
+      "key": "서비스서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-04-06",
+        "end": "2024-12-21",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V002:50:team:0",
+      "type": "TEAM",
+      "row_id": "V002:50",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "전략기획팀",
+      "clean": "전략기획팀",
+      "key": "전략기획팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-01-20",
+        "end": "2024-04-05",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V002:51:team:0",
+      "type": "TEAM",
+      "row_id": "V002:51",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "ERP컨설팅팀",
+      "clean": "ERP컨설팅팀",
+      "key": "erp컨설팅팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-06-23",
+        "end": "2024-01-19",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V002:52:team:0",
+      "type": "TEAM",
+      "row_id": "V002:52",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "탤런트AX추진",
+      "clean": "탤런트AX추진",
+      "key": "탤런트ax추진",
+      "attrs": {},
+      "context": {
+        "start": "2021-10-09",
+        "end": "2023-06-22",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V002:53:team:0",
+      "type": "TEAM",
+      "row_id": "V002:53",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "제조사업 1팀",
+      "clean": "제조사업 1팀",
+      "key": "제조사업1팀",
+      "attrs": {},
+      "context": {
+        "start": "2021-06-15",
+        "end": "2021-10-08",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V002:13:job:0",
+      "type": "JOB",
+      "row_id": "V002:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "SW개발",
+      "clean": "SW개발",
+      "key": "sw개발",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V002:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V002:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V002:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V002:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "MobileDevelopment",
+      "clean": "MobileDevelopment",
+      "key": "mobiledevelopment",
+      "attrs": {},
+      "context": {
+        "job": "SW개발",
+        "job_grade": "PRO",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V002:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V002:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "SAP / CAP (Cloud Application Programming Model)",
+      "clean": "SAP / CAP (Cloud Application Programming Model)",
+      "key": "sapcapcloudapplicationprogrammingmodel",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V002:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V002:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "관리체계(Governance) 수립",
+      "clean": "관리체계(Governance) 수립",
+      "key": "관리체계governance수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V002:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V002:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Java",
+      "clean": "Java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V002:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V002:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V002:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V002:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spring Cloud",
+      "clean": "Spring Cloud",
+      "key": "springcloud",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V002:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V002:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "mybatis",
+      "clean": "mybatis",
+      "key": "mybatis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V002:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V002:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V002:58:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V002:58",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "리눅스마스터 1급",
+      "clean": "리눅스마스터 1급",
+      "key": "리눅스마스터1급",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2021-02-02",
+        "name": "리눅스마스터 1급",
+        "issuer": "한국정보통신진흥협회"
+      }
+    }
+  ]
+}

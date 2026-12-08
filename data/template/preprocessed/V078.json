@@ -1,0 +1,762 @@
+{
+  "file_id": "V078",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V078:8",
+      "member_id": null,
+      "file_id": "V078",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.4년",
+        "근속연수": "0.4년"
+      }
+    },
+    {
+      "id": "V078:13",
+      "member_id": null,
+      "file_id": "V078",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "Cloud Eng.",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 5개월",
+        "스킬셋 부여일": "2026-06-08",
+        "설명": "• 다양한 클라우드 서비스 아키텍처 설계<br>• CI/CD 파이프라인 구축 및 관리<br>• 클라우드 환경 구축 경험을 통해 기초적인 컴포넌트를 이해하고 있음을 입증<br>• DevOps 도구 사용 경험으로 팀 내 협업 개선을 도모"
+      }
+    },
+    {
+      "id": "V078:25",
+      "member_id": null,
+      "file_id": "V078",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V078:26",
+      "member_id": null,
+      "file_id": "V078",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "전용선, VPN(Site, Client)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V078:27",
+      "member_id": null,
+      "file_id": "V078",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "컨테이너 기반 플랫폼/서비스 아키텍처 설계 및 구축",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V078:28",
+      "member_id": null,
+      "file_id": "V078",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "serverless computing",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V078:33",
+      "member_id": null,
+      "file_id": "V078",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "크레버코",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "데브옵스 엔지니어",
+        "시작일": "20260526",
+        "종료일": "20260731",
+        "보유기술": "Ansible/java",
+        "고객커버범위": "-",
+        "주요성과": "시스템 안정성 99.9% 유지<br>고객 요청 응대 시간 20% 단축"
+      }
+    },
+    {
+      "id": "V078:38",
+      "member_id": null,
+      "file_id": "V078",
+      "line": 38,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업개발",
+        "발령 기간": "0년 5개월",
+        "시작일": "2026-05-26",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": ""
+      }
+    },
+    {
+      "id": "V078:43",
+      "member_id": null,
+      "file_id": "V078",
+      "line": 43,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Certified ScrumMster (CSM)",
+        "발급기관": "Scrum Alliance",
+        "구분": "국제인증",
+        "취득일": "2025-08-02"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V078:8",
+    "total_years": 0.4,
+    "tenure_years": 0.4
+  },
+  "profile_job": [
+    {
+      "row_id": "V078:13",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Cloud Eng.",
+        "clean": "Cloud Eng.",
+        "key": "cloudeng"
+      },
+      "level": 1,
+      "career": "0년 5개월",
+      "career_months": 5,
+      "granted_date": {
+        "raw": "2026-06-08",
+        "value": "2026-06-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V078:38",
+      "team": {
+        "raw": "서비스사업개발",
+        "clean": "서비스사업개발",
+        "key": "서비스사업개발"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2026-05-26",
+        "value": "2026-05-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V078:33",
+      "file_id": "V078",
+      "line": 33,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "크레버코",
+          "clean": "크레버코",
+          "key": "크레버코",
+          "name": "크레버코",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데브옵스 엔지니어",
+          "clean": "데브옵스 엔지니어",
+          "key": "데브옵스엔지니어",
+          "role_core": "DevOps 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Ansible",
+          "clean": "Ansible",
+          "key": "ansible",
+          "name": "Ansible"
+        },
+        {
+          "raw": "java",
+          "clean": "java",
+          "key": "java",
+          "name": "java"
+        }
+      ],
+      "achievement": "시스템 안정성 99.9% 유지<br>고객 요청 응대 시간 20% 단축",
+      "start_date": {
+        "raw": "20260526",
+        "value": "2026-05-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20260731",
+        "value": "2026-07-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V078:18",
+      "sentence": "Cloud 기반 인프라 설계 및 구축에 대한 전문성"
+    },
+    {
+      "row_id": "V078:19",
+      "sentence": "DevOps 프로세스 자동화 및 최적화 경험"
+    },
+    {
+      "row_id": "V078:20",
+      "sentence": "클라우드 서비스 배포 및 운영 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V078:25",
+      "category": null,
+      "skill": {
+        "raw": "java",
+        "clean": "java",
+        "key": "java"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V078:26",
+      "category": null,
+      "skill": {
+        "raw": "전용선, VPN(Site, Client)",
+        "clean": "전용선, VPN(Site, Client)",
+        "key": "전용선vpnsiteclient"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V078:27",
+      "category": null,
+      "skill": {
+        "raw": "컨테이너 기반 플랫폼/서비스 아키텍처 설계 및 구축",
+        "clean": "컨테이너 기반 플랫폼/서비스 아키텍처 설계 및 구축",
+        "key": "컨테이너기반플랫폼서비스아키텍처설계및구축"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V078:28",
+      "category": null,
+      "skill": {
+        "raw": "serverless computing",
+        "clean": "serverless computing",
+        "key": "serverlesscomputing"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V078:43",
+      "name": {
+        "raw": "Certified ScrumMster (CSM)",
+        "clean": "Certified ScrumMster (CSM)",
+        "key": "certifiedscrummstercsm"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "Scrum Alliance",
+        "clean": "Scrum Alliance",
+        "key": "scrumalliance",
+        "name": "Scrum Alliance",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-08-02",
+        "value": "2025-08-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V078:48",
+      "title": "클라우드 인프라 활용 강의",
+      "scope": "대외",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-10-05",
+        "value": "2026-10-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-10-05",
+        "value": "2026-10-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "최신 클라우드 기술을 활용한 인프라 구축 방법에 대해 강의하고 있습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V078:49",
+      "title": "사내 기술 공유 세미나",
+      "scope": "사내",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-06-14",
+        "value": "2026-06-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-07-14",
+        "value": "2026-07-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "신기술 및 프로젝트 경험을 공유하는 세미나를 주관하여 동료들과의 지식 교류를 활성화하고 있습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V078:50",
+      "title": "클라우드 기술 자문",
+      "scope": "사내",
+      "activity_type": "기술자문",
+      "start_date": {
+        "raw": "2026-08-10",
+        "value": "2026-08-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-09-09",
+        "value": "2026-09-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "사내 프로젝트에 대한 클라우드 기술 제공 및 문제 해결을 위한 자문 역할을 수행하고 있습니다.",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V078:55",
+      "title": "우수 프로젝트 기여상",
+      "award_date": {
+        "raw": "2026-09-21",
+        "value": "2026-09-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "운영팀",
+      "reason": "프로젝트 운영 안정성을 높이는 데 기여한 공로로 수여되었습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V078:56",
+      "title": "최우수 팀워크 상",
+      "award_date": {
+        "raw": "2026-09-12",
+        "value": "2026-09-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "DevOps 부서",
+      "reason": "팀 내 원활한 소통과 협업을 통해 프로젝트 목표를 초과 달성한 것으로 인정을 받았습니다.",
+      "errors": []
+    },
+    {
+      "row_id": "V078:57",
+      "title": "판매 성과 인증서",
+      "award_date": {
+        "raw": "2026-06-13",
+        "value": "2026-06-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "고객 요구에 대한 빠른 대응으로 매출 성장을 이끈 점을 높이 평가받았습니다.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V078:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V078:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "크레버코",
+      "clean": "크레버코",
+      "key": "크레버코",
+      "attrs": {
+        "name": "크레버코",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "크레버코"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V078:33:role:0",
+      "type": "ROLE",
+      "row_id": "V078:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데브옵스 엔지니어",
+      "clean": "데브옵스 엔지니어",
+      "key": "데브옵스엔지니어",
+      "attrs": {
+        "role_core": "DevOps 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "크레버코"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V078:33:skills:0",
+      "type": "SKILL",
+      "row_id": "V078:33",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Ansible",
+      "clean": "Ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "Ansible"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "크레버코"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V078:33:skills:1",
+      "type": "SKILL",
+      "row_id": "V078:33",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "java",
+      "clean": "java",
+      "key": "java",
+      "attrs": {
+        "name": "java"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "크레버코"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V078:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V078:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "크레버코"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-07-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V078:38:team:0",
+      "type": "TEAM",
+      "row_id": "V078:38",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스사업개발",
+      "clean": "서비스사업개발",
+      "key": "서비스사업개발",
+      "attrs": {},
+      "context": {
+        "start": "2026-05-26",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V078:13:job:0",
+      "type": "JOB",
+      "row_id": "V078:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Cloud Eng."
+      }
+    },
+    {
+      "mention_id": "V078:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V078:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Cloud Eng."
+      }
+    },
+    {
+      "mention_id": "V078:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V078:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Cloud Eng.",
+      "clean": "Cloud Eng.",
+      "key": "cloudeng",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Cloud Eng."
+      }
+    },
+    {
+      "mention_id": "V078:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V078:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "java",
+      "clean": "java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V078:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V078:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "전용선, VPN(Site, Client)",
+      "clean": "전용선, VPN(Site, Client)",
+      "key": "전용선vpnsiteclient",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V078:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V078:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "컨테이너 기반 플랫폼/서비스 아키텍처 설계 및 구축",
+      "clean": "컨테이너 기반 플랫폼/서비스 아키텍처 설계 및 구축",
+      "key": "컨테이너기반플랫폼서비스아키텍처설계및구축",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V078:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V078:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "serverless computing",
+      "clean": "serverless computing",
+      "key": "serverlesscomputing",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V078:43:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V078:43",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Certified ScrumMster (CSM)",
+      "clean": "Certified ScrumMster (CSM)",
+      "key": "certifiedscrummstercsm",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2025-08-02",
+        "name": "Certified ScrumMster (CSM)",
+        "issuer": "Scrum Alliance"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1005 @@
+{
+  "file_id": "V446",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V446:8",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.2년",
+        "근속연수": "1.1년"
+      }
+    },
+    {
+      "id": "V446:13",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Architect",
+        "직무등급": "Associate",
+        "스킬셋": "SW Architect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 3개월",
+        "스킬셋 부여일": "2026-04-05",
+        "설명": "• 시스템 아키텍처의 전반적인 설계 및 설계 문서 작성<br>• 코드 리뷰 및 기술 사양 설정<br>• 다양한 아키텍처 프로젝트 경험<br>• 설계 문서 작성 능력"
+      }
+    },
+    {
+      "id": "V446:14",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "Frontend Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 2개월",
+        "스킬셋 부여일": "2026-10-10",
+        "설명": "• 프론트엔드 애플리케이션 개발 및 유지보수<br>• UI/UX 최적화 작업 수행<br>• 기본적인 프론트엔드 개발 경험<br>• 실제 프로젝트에서 사용자 인터페이스 개선"
+      }
+    },
+    {
+      "id": "V446:26",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spring Cloud",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V446:27",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Framework 정의",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V446:28",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SAP/CAP (Cloud Application Programming Model)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V446:29",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V446:30",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Application Framework Software (Front-end, Back-end)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V446:31",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V446:36",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "고객사": "주식회사 선광",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "운영AA",
+        "시작일": "20251022",
+        "종료일": "20251022",
+        "보유기술": "사업지원 & Lnux<br>Pythn<br>dbeaver, Zabbix, BASH",
+        "고객커버범위": "-",
+        "주요성과": "데이터 마이그레이션 성공적 수행<br>프로젝트 일정 20% 단축"
+      }
+    },
+    {
+      "id": "V446:41",
+      "member_id": null,
+      "file_id": "V446",
+      "line": 41,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "AI Lab3팀",
+        "발령 기간": "1년 1개월",
+        "시작일": "2025-09-24",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": ""
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V446:8",
+    "total_years": 1.2,
+    "tenure_years": 1.1
+  },
+  "profile_job": [
+    {
+      "row_id": "V446:13",
+      "job": {
+        "raw": "Architect",
+        "clean": "Architect",
+        "key": "architect"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "SW Architect",
+        "clean": "SW Architect",
+        "key": "swarchitect"
+      },
+      "level": 1,
+      "career": "1년 3개월",
+      "career_months": 15,
+      "granted_date": {
+        "raw": "2026-04-05",
+        "value": "2026-04-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V446:14",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Frontend Development",
+        "clean": "Frontend Development",
+        "key": "frontenddevelopment"
+      },
+      "level": 1,
+      "career": "0년 2개월",
+      "career_months": 2,
+      "granted_date": {
+        "raw": "2026-10-10",
+        "value": "2026-10-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V446:41",
+      "team": {
+        "raw": "AI Lab3팀",
+        "clean": "AI Lab3팀",
+        "key": "ailab3팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-09-24",
+        "value": "2025-09-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V446:36",
+      "file_id": "V446",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clean": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "key": "선광업무데이터마이그레이션2차1팀프로젝트",
+        "name": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "year": null,
+        "name_without_year": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": "1팀 프로젝트",
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "선광업무데이터마이그레이션2차1팀프로젝트",
+        "key_without_suffix": "선광업무데이터마이그레이션2차",
+        "program_name_key": "선광업무데이터1팀프로젝트"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "주식회사 선광",
+          "clean": "주식회사 선광",
+          "key": "선광",
+          "name": "선광",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "운영AA",
+          "clean": "운영AA",
+          "key": "운영aa",
+          "role_core": "AA",
+          "detail": "운영",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "사업지원",
+          "clean": "사업지원",
+          "key": "사업지원",
+          "name": "사업지원"
+        },
+        {
+          "raw": "Lnux",
+          "clean": "Lnux",
+          "key": "lnux",
+          "name": "Lnux"
+        },
+        {
+          "raw": "Pythn",
+          "clean": "Pythn",
+          "key": "pythn",
+          "name": "Pythn"
+        },
+        {
+          "raw": "dbeaver",
+          "clean": "dbeaver",
+          "key": "dbeaver",
+          "name": "dbeaver"
+        },
+        {
+          "raw": "Zabbix",
+          "clean": "Zabbix",
+          "key": "zabbix",
+          "name": "Zabbix"
+        },
+        {
+          "raw": "BASH",
+          "clean": "BASH",
+          "key": "bash",
+          "name": "BASH"
+        }
+      ],
+      "achievement": "데이터 마이그레이션 성공적 수행<br>프로젝트 일정 20% 단축",
+      "start_date": {
+        "raw": "20251022",
+        "value": "2025-10-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251022",
+        "value": "2025-10-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V446:19",
+      "sentence": "복잡한 시스템 아키텍처 설계 능력 보유"
+    },
+    {
+      "row_id": "V446:20",
+      "sentence": "효율적인 프론트엔드 개발 스킬 보유"
+    },
+    {
+      "row_id": "V446:21",
+      "sentence": "팀 협업 및 커뮤니케이션 능력 우수"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V446:26",
+      "category": null,
+      "skill": {
+        "raw": "Spring Cloud",
+        "clean": "Spring Cloud",
+        "key": "springcloud"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V446:27",
+      "category": null,
+      "skill": {
+        "raw": "Framework 정의",
+        "clean": "Framework 정의",
+        "key": "framework정의"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V446:28",
+      "category": null,
+      "skill": {
+        "raw": "SAP/CAP (Cloud Application Programming Model)",
+        "clean": "SAP/CAP (Cloud Application Programming Model)",
+        "key": "sapcapcloudapplicationprogrammingmodel"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V446:29",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V446:30",
+      "category": null,
+      "skill": {
+        "raw": "Application Framework Software (Front-end, Back-end)",
+        "clean": "Application Framework Software (Front-end, Back-end)",
+        "key": "applicationframeworksoftwarefrontendbackend"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V446:31",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V446:56",
+      "title": "우수 프로젝트 부서장 표창",
+      "award_date": {
+        "raw": "2026-07-11",
+        "value": "2026-07-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "부서장",
+      "reason": "프로젝트 기한 내 성공적 완료 및 성과 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V446:57",
+      "title": "최우수 팀원상",
+      "award_date": {
+        "raw": "2026-02-14",
+        "value": "2026-02-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "프로젝트 매니저",
+      "reason": "팀 내 협업 및 성과 달성에 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V446:58",
+      "title": "혁신성장상",
+      "award_date": {
+        "raw": "2026-01-19",
+        "value": "2026-01-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "최신 기술 도입을 통한 성과 혁신",
+      "errors": []
+    },
+    {
+      "row_id": "V446:59",
+      "title": "팀워크 개선상",
+      "award_date": {
+        "raw": "2026-03-28",
+        "value": "2026-03-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사팀",
+      "reason": "팀 내 소통 활성화 및 협력 강화",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V446:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V446:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+      "clean": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+      "key": "선광업무데이터마이그레이션2차1팀프로젝트",
+      "attrs": {
+        "name": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "year": null,
+        "name_without_year": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "stage": 2,
+        "stage_raw": "2차",
+        "suffix": "1팀 프로젝트",
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "선광업무데이터마이그레이션2차1팀프로젝트",
+        "key_without_suffix": "선광업무데이터마이그레이션2차",
+        "program_name_key": "선광업무데이터1팀프로젝트"
+      },
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:36:client:0",
+      "type": "CLIENT",
+      "row_id": "V446:36",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "주식회사 선광",
+      "clean": "주식회사 선광",
+      "key": "선광",
+      "attrs": {
+        "name": "선광",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:36:role:0",
+      "type": "ROLE",
+      "row_id": "V446:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영AA",
+      "clean": "운영AA",
+      "key": "운영aa",
+      "attrs": {
+        "role_core": "AA",
+        "detail": "운영",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V446:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "사업지원",
+      "clean": "사업지원",
+      "key": "사업지원",
+      "attrs": {
+        "name": "사업지원"
+      },
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V446:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Lnux",
+      "clean": "Lnux",
+      "key": "lnux",
+      "attrs": {
+        "name": "Lnux"
+      },
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V446:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Pythn",
+      "clean": "Pythn",
+      "key": "pythn",
+      "attrs": {
+        "name": "Pythn"
+      },
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:36:skills:3",
+      "type": "SKILL",
+      "row_id": "V446:36",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "dbeaver",
+      "clean": "dbeaver",
+      "key": "dbeaver",
+      "attrs": {
+        "name": "dbeaver"
+      },
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:36:skills:4",
+      "type": "SKILL",
+      "row_id": "V446:36",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "Zabbix",
+      "clean": "Zabbix",
+      "key": "zabbix",
+      "attrs": {
+        "name": "Zabbix"
+      },
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:36:skills:5",
+      "type": "SKILL",
+      "row_id": "V446:36",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "BASH",
+      "clean": "BASH",
+      "key": "bash",
+      "attrs": {
+        "name": "BASH"
+      },
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V446:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "선광 업무 데이터 마이그레이션 2차-1팀 프로젝트",
+        "clients": [
+          "선광"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2025-10-22",
+        "end": "2025-10-22",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V446:41:team:0",
+      "type": "TEAM",
+      "row_id": "V446:41",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "AI Lab3팀",
+      "clean": "AI Lab3팀",
+      "key": "ailab3팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-09-24",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V446:13:job:0",
+      "type": "JOB",
+      "row_id": "V446:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Architect",
+      "clean": "Architect",
+      "key": "architect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V446:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V446:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V446:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V446:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "SW Architect",
+      "clean": "SW Architect",
+      "key": "swarchitect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "SW Architect"
+      }
+    },
+    {
+      "mention_id": "V446:14:job:0",
+      "type": "JOB",
+      "row_id": "V446:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V446:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V446:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V446:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V446:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Frontend Development",
+      "clean": "Frontend Development",
+      "key": "frontenddevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "Frontend Development"
+      }
+    },
+    {
+      "mention_id": "V446:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V446:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spring Cloud",
+      "clean": "Spring Cloud",
+      "key": "springcloud",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V446:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V446:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Framework 정의",
+      "clean": "Framework 정의",
+      "key": "framework정의",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V446:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V446:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "SAP/CAP (Cloud Application Programming Model)",
+      "clean": "SAP/CAP (Cloud Application Programming Model)",
+      "key": "sapcapcloudapplicationprogrammingmodel",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V446:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V446:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V446:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V446:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Application Framework Software (Front-end, Back-end)",
+      "clean": "Application Framework Software (Front-end, Back-end)",
+      "key": "applicationframeworksoftwarefrontendbackend",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V446:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V446:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

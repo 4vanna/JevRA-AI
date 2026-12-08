@@ -1,0 +1,808 @@
+{
+  "file_id": "V423",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V423:8",
+      "member_id": null,
+      "file_id": "V423",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "1.4년",
+        "근속연수": "1.1년"
+      }
+    },
+    {
+      "id": "V423:13",
+      "member_id": null,
+      "file_id": "V423",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "Associate",
+        "스킬셋": "애플리케이션 PM",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "1년 5개월",
+        "스킬셋 부여일": "2026-02-10",
+        "설명": "• 프로젝트 관리 전반에 대한 책임을 지며 스케줄 및 자원을 조정하여 효율적으로 프로젝트를 운영한다.<br>• 업무 절차를 명확하게 이해하고 이를 기반으로 실질적인 개선점을 도출할 수 있다."
+      }
+    },
+    {
+      "id": "V423:25",
+      "member_id": null,
+      "file_id": "V423",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 품질관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V423:26",
+      "member_id": null,
+      "file_id": "V423",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "제안서/Value Propositon 작성 및 제출",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V423:27",
+      "member_id": null,
+      "file_id": "V423",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 계획 수립",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V423:28",
+      "member_id": null,
+      "file_id": "V423",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 및 통제",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V423:29",
+      "member_id": null,
+      "file_id": "V423",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "위험 및 이슈관리",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V423:34",
+      "member_id": null,
+      "file_id": "V423",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "고객사": "서울특별시서울사옥",
+        "도메인": "공공",
+        "수행역할": "인프라 PL",
+        "시작일": "0년 4개월",
+        "종료일": "",
+        "보유기술": "React<br>py.test , 엘라스틱서치",
+        "고객커버범위": "-",
+        "주요성과": "고객 민원 상담 소요 시간 25% 감소<br>상담 만족도 98% 달성"
+      }
+    },
+    {
+      "id": "V423:39",
+      "member_id": null,
+      "file_id": "V423",
+      "line": 39,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "cloud Engineering1팀",
+        "발령 기간": "1년 2개월",
+        "시작일": "2025-09-13",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 클라우드 인프라 설계<br>- 아키텍처 검토<br>- 프로젝트 관리"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V423:8",
+    "total_years": 1.4,
+    "tenure_years": 1.1
+  },
+  "profile_job": [
+    {
+      "row_id": "V423:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "애플리케이션 PM",
+        "clean": "애플리케이션 PM",
+        "key": "애플리케이션pm"
+      },
+      "level": 1,
+      "career": "1년 5개월",
+      "career_months": 17,
+      "granted_date": {
+        "raw": "2026-02-10",
+        "value": "2026-02-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V423:39",
+      "team": {
+        "raw": "cloud Engineering1팀",
+        "clean": "cloud Engineering1팀",
+        "key": "cloudengineering1팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-09-13",
+        "value": "2025-09-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V423:34",
+      "file_id": "V423",
+      "line": 34,
+      "period_group": null,
+      "project": {
+        "raw": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "clean": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "key": "서울특별시2025년민원상담지식검색운영",
+        "name": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "year": 2025,
+        "name_without_year": "[서울특별시] 민원 상담 지식 검색 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서울특별시민원상담지식검색운영",
+        "key_without_suffix": "서울특별시2025년민원상담지식검색운영",
+        "program_name_key": "서울특별시민원상담지식검색"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "서울특별시서울사옥",
+          "clean": "서울특별시서울사옥",
+          "key": "서울특별시서울사옥",
+          "name": "서울특별시서울사옥",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "React",
+          "clean": "React",
+          "key": "react",
+          "name": "React"
+        },
+        {
+          "raw": "py.test",
+          "clean": "py.test",
+          "key": "py.test",
+          "name": "py.test"
+        },
+        {
+          "raw": "엘라스틱서치",
+          "clean": "엘라스틱서치",
+          "key": "엘라스틱서치",
+          "name": "엘라스틱서치"
+        }
+      ],
+      "achievement": "고객 민원 상담 소요 시간 25% 감소<br>상담 만족도 98% 달성",
+      "start_date": {
+        "raw": "0년 4개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V423:18",
+      "sentence": "복잡한 시스템을 효과적으로 관리할 수 있는 능력"
+    },
+    {
+      "row_id": "V423:19",
+      "sentence": "팀 내 협업을 극대화하는 커뮤니케이션 기술"
+    },
+    {
+      "row_id": "V423:20",
+      "sentence": "변화하는 요구사항에 유연하게 대응하는 문제 해결 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V423:25",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 품질관리",
+        "clean": "프로젝트 품질관리",
+        "key": "프로젝트품질관리"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V423:26",
+      "category": null,
+      "skill": {
+        "raw": "제안서/Value Propositon 작성 및 제출",
+        "clean": "제안서/Value Propositon 작성 및 제출",
+        "key": "제안서valuepropositon작성및제출"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V423:27",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 계획 수립",
+        "clean": "프로젝트 계획 수립",
+        "key": "프로젝트계획수립"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V423:28",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 및 통제",
+        "clean": "프로젝트 관리 및 통제",
+        "key": "프로젝트관리및통제"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V423:29",
+      "category": null,
+      "skill": {
+        "raw": "위험 및 이슈관리",
+        "clean": "위험 및 이슈관리",
+        "key": "위험및이슈관리"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [
+    {
+      "row_id": "V423:49",
+      "title": "사내 워크샵",
+      "scope": "사내",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-10-03",
+        "value": "2026-10-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-10-31",
+        "value": "2026-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "신기술 도입을 위한 워크샵을 조직하여 직원들의 인식을 제고했다.",
+      "errors": []
+    },
+    {
+      "row_id": "V423:50",
+      "title": "PM 강의",
+      "scope": "사내",
+      "activity_type": "강의",
+      "start_date": {
+        "raw": "2026-07-30",
+        "value": "2026-07-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-08-29",
+        "value": "2026-08-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "신입사원 대상 프로젝트 관리 기초 강의를 진행하여 팀의 전문성을 높이는데 기여했다.",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V423:55",
+      "title": "우수 실적상",
+      "award_date": {
+        "raw": "2026-02-07",
+        "value": "2026-02-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "서울특별시",
+      "reason": "민원 상담 시스템 운영 성과에 대한 공로를 인정받았다.",
+      "errors": []
+    },
+    {
+      "row_id": "V423:56",
+      "title": "팀 공로상",
+      "award_date": {
+        "raw": "2026-06-29",
+        "value": "2026-06-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Cloud Engineering1팀",
+      "reason": "팀 간 협업을 통해 목표 달성에 기여한 점이 인정받았다.",
+      "errors": []
+    },
+    {
+      "row_id": "V423:57",
+      "title": "최우수 프로젝트 상",
+      "award_date": {
+        "raw": "2026-04-22",
+        "value": "2026-04-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "사내 평가위원회",
+      "reason": "2025년 민원 상담 시스템 성공적인 운영을 통해 받았다.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V423:34:project:0",
+      "type": "PROJECT",
+      "row_id": "V423:34",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+      "clean": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+      "key": "서울특별시2025년민원상담지식검색운영",
+      "attrs": {
+        "name": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "year": 2025,
+        "name_without_year": "[서울특별시] 민원 상담 지식 검색 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서울특별시민원상담지식검색운영",
+        "key_without_suffix": "서울특별시2025년민원상담지식검색운영",
+        "program_name_key": "서울특별시민원상담지식검색"
+      },
+      "context": {
+        "project": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "clients": [
+          "서울특별시서울사옥"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V423:34:client:0",
+      "type": "CLIENT",
+      "row_id": "V423:34",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "서울특별시서울사옥",
+      "clean": "서울특별시서울사옥",
+      "key": "서울특별시서울사옥",
+      "attrs": {
+        "name": "서울특별시서울사옥",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "clients": [
+          "서울특별시서울사옥"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V423:34:role:0",
+      "type": "ROLE",
+      "row_id": "V423:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "clients": [
+          "서울특별시서울사옥"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V423:34:skills:0",
+      "type": "SKILL",
+      "row_id": "V423:34",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "React",
+      "clean": "React",
+      "key": "react",
+      "attrs": {
+        "name": "React"
+      },
+      "context": {
+        "project": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "clients": [
+          "서울특별시서울사옥"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V423:34:skills:1",
+      "type": "SKILL",
+      "row_id": "V423:34",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "py.test",
+      "clean": "py.test",
+      "key": "py.test",
+      "attrs": {
+        "name": "py.test"
+      },
+      "context": {
+        "project": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "clients": [
+          "서울특별시서울사옥"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V423:34:skills:2",
+      "type": "SKILL",
+      "row_id": "V423:34",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "엘라스틱서치",
+      "clean": "엘라스틱서치",
+      "key": "엘라스틱서치",
+      "attrs": {
+        "name": "엘라스틱서치"
+      },
+      "context": {
+        "project": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "clients": [
+          "서울특별시서울사옥"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V423:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V423:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "[서울특별시] 2025년 민원 상담 지식 검색 운영",
+        "clients": [
+          "서울특별시서울사옥"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 4,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V423:39:team:0",
+      "type": "TEAM",
+      "row_id": "V423:39",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "cloud Engineering1팀",
+      "clean": "cloud Engineering1팀",
+      "key": "cloudengineering1팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-09-13",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V423:13:job:0",
+      "type": "JOB",
+      "row_id": "V423:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V423:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V423:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V423:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V423:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "애플리케이션 PM",
+      "clean": "애플리케이션 PM",
+      "key": "애플리케이션pm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "Associate",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V423:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V423:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 품질관리",
+      "clean": "프로젝트 품질관리",
+      "key": "프로젝트품질관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V423:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V423:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "제안서/Value Propositon 작성 및 제출",
+      "clean": "제안서/Value Propositon 작성 및 제출",
+      "key": "제안서valuepropositon작성및제출",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V423:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V423:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 계획 수립",
+      "clean": "프로젝트 계획 수립",
+      "key": "프로젝트계획수립",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V423:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V423:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 및 통제",
+      "clean": "프로젝트 관리 및 통제",
+      "key": "프로젝트관리및통제",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V423:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V423:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "위험 및 이슈관리",
+      "clean": "위험 및 이슈관리",
+      "key": "위험및이슈관리",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

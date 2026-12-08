@@ -1,0 +1,319 @@
+{
+  "file_id": "V159",
+  "person_id": null,
+  "projects": [
+    {
+      "file_id": "V159",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "국민연금공단 공공 데이터 연계 전환 2차 구축",
+        "고객사": "국민연금공단",
+        "도메인": "공공",
+        "수행역할": "Ta",
+        "시작일": "20241215",
+        "종료일": "20241222",
+        "보유기술": "젠킨스<br>Lnux & Pytest<br>Pytest",
+        "고객커버범위": "-",
+        "주요성과": "분산 처리 시스템 적용으로 성능 40% 향상<br>이관 후 안정성 확보"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국교육과정평가원 업무 Data 마이그레이션",
+        "고객사": "교과평",
+        "도메인": "공공기관",
+        "수행역할": "인프라 PM",
+        "시작일": "20240920",
+        "종료일": "20241003",
+        "보유기술": "Pyhon / Apache NiFi / Pandas",
+        "고객커버범위": "-",
+        "주요성과": "데이터 정합성 검증을 통한 품질 100% 달성<br>스케줄 이행률 95% 초과"
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "file_id": "V159",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스서비스 1팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2026-07-21",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 서비스 개선안 제시 — 서비스 기획자"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Tech center1팀",
+        "발령 기간": "1년 0개월",
+        "시작일": "2025-07-05",
+        "종료일": "2026-07-20",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 프로젝트 계획 및 실행 — 프로젝트 매니저<br>- 자원 관리 — 팀 리더"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "erp사업개발팀",
+        "발령 기간": "0년 10개월",
+        "시작일": "2024-09-11",
+        "종료일": "2025-07-04",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- ERP 시스템 구축<br>- 사업 관리<br>- 고객 요구 분석"
+      }
+    }
+  ],
+  "formal_skills": [
+    {
+      "file_id": "V159",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "IaaS/PaaS 적용(Provisioning & Configuration)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Hybrid Cloud Architecture Design",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Infrastructure Design (On-Premise/Baremetal)",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 및 통제",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "제안서 / Value Proposition 작성 및 제출",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "D 구현",
+        "숙련도": "하"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "hw 가상화 및 컨테이너화",
+        "숙련도": "하"
+      }
+    }
+  ],
+  "job_skillsets": [],
+  "career_summary": [
+    {
+      "file_id": "V159",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.1년",
+        "근속연수": "2.1년"
+      }
+    }
+  ],
+  "profile_jobs": [
+    {
+      "file_id": "V159",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Architect",
+        "직무등급": "Associate",
+        "스킬셋": "infra architect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 1개월",
+        "스킬셋 부여일": "2025-06-14",
+        "설명": "• Infra Architect로서 복잡한 시스템 구조를 설계하며, 최적의 인프라 솔루션을 개발하고 있습니다.<br>• 다양한 프로젝트 경험을 기반으로 안정적인 시스템 개발에 기여하고 있으며, 복잡한 요구사항을 충족하는 데에 주력하고 있습니다."
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "file_id": "V159",
+      "line": 51,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Project Management Professional",
+        "발급기관": "PMI",
+        "구분": "국제인증",
+        "취득일": "2024-02-25"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 52,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "네관사 2급",
+        "발급기관": "한국정보통신자격협회",
+        "구분": "국가인증",
+        "취득일": "2026-07-26"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "리눅스마스터 2급",
+        "발급기관": "한국정보통신진흥협회",
+        "구분": "국가인증",
+        "취득일": "2025-11-27"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "컴퓨터시스템응용기술사",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2024-12-01"
+      }
+    },
+    {
+      "file_id": "V159",
+      "line": 55,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "PMP",
+        "발급기관": "PMI",
+        "구분": "국제인증",
+        "취득일": "2025-09-16"
+      }
+    }
+  ],
+  "competencies": [
+    {
+      "line": 18,
+      "text": "복잡한 시스템 설계 및 구축에 대한 이해"
+    },
+    {
+      "line": 19,
+      "text": "신뢰성 있는 인프라 솔루션 제시 능력"
+    },
+    {
+      "line": 20,
+      "text": "프로젝트 리더십 및 협업 능력"
+    }
+  ],
+  "activities": [],
+  "awards": [
+    {
+      "line": 65,
+      "head": "우수 프로젝트 공로상",
+      "date": "2026-08-13",
+      "by": "구축사업 관리부",
+      "reasons": [
+        "올해 가장 성공적인 구축 프로젝트로 선정"
+      ]
+    },
+    {
+      "line": 66,
+      "head": "팀 성과 특별상",
+      "date": "2025-03-26",
+      "by": "인사팀",
+      "reasons": [
+        "팀 전체의 합동 노력으로 고객 만족도 크게 향상"
+      ]
+    },
+    {
+      "line": 67,
+      "head": "혁신 아이디어 공로상",
+      "date": "2026-06-22",
+      "by": "기술 혁신 센터",
+      "reasons": [
+        "서비스 품질 개선을 위한 혁신 아이디어 제공"
+      ]
+    },
+    {
+      "line": 68,
+      "head": "서비스 우수상",
+      "date": "2026-04-23",
+      "by": "서비스 품질 관리팀",
+      "reasons": [
+        "고객 요구에 맞춘 서비스 개선 기여"
+      ]
+    }
+  ],
+  "warnings": []
+}

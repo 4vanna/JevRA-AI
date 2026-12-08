@@ -1,0 +1,3404 @@
+{
+  "file_id": "V154",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V154:8",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "6.6년",
+        "근속연수": "6.6년"
+      }
+    },
+    {
+      "id": "V154:13",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "애플리케이션 PM",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "6년 7개월",
+        "스킬셋 부여일": "2020-06-30",
+        "설명": "• 프로젝트 계획 및 일정 관리 능력 보유<br>• 팀과의 원활한 커뮤니케이션 진행<br>• 프로젝트 관리 경험 3년 이상<br>• 다양한 프로젝트 관리 주도"
+      }
+    },
+    {
+      "id": "V154:14",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "AI",
+        "직무등급": "PRO",
+        "스킬셋": "AI/Data Development",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "3년 8개월",
+        "스킬셋 부여일": "2026-06-04",
+        "설명": "• AI 모델 설계 및 데이터 처리 기술<br>• 최신 AI 기술 트렌드 반영<br>• AI 프로젝트 수행 경험 3년 이상<br>• 데이터 분석 및 처리 능력 강화"
+      }
+    },
+    {
+      "id": "V154:26",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "DOCKER",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V154:27",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V154:28",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Helm",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V154:29",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V154:30",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 및 통제",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V154:31",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sciklet-learn",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V154:32",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "java",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V154:33",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Html",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V154:38",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "SK 하이닉스(주)",
+        "도메인": "통신",
+        "수행역할": "DevOps 엔지니어",
+        "시작일": "0년 3개월",
+        "종료일": "",
+        "보유기술": "ZABBIX , sklearn",
+        "고객커버범위": "-",
+        "주요성과": "AI 상담 처리 시간 40% 단축<br>운영 안정성 개선"
+      }
+    },
+    {
+      "id": "V154:39",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "고객사": "철도공",
+        "도메인": "공공기관",
+        "수행역할": "고객사 담당자와 협의하며 업무 범위를 조율하는 Data Engineer로 참여",
+        "시작일": "20240321",
+        "종료일": "20241031",
+        "보유기술": "OAUTH 2.0<br>Spring Boot<br>html / SKT 내부 Framework",
+        "고객커버범위": "-",
+        "주요성과": "정산 데이터 변환 정확도 98% 유지<br>작업 소요 시간 20% 단축"
+      }
+    },
+    {
+      "id": "V154:40",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2023년_고객상담운영4",
+        "고객사": "SK텔레콤",
+        "도메인": "통신",
+        "수행역할": "Data Engineer",
+        "시작일": "20231012",
+        "종료일": "20240528",
+        "보유기술": "Transport layer security, JENKINS, prometheus , py.test & Postman, Mlflow",
+        "고객커버범위": "-",
+        "주요성과": "상담 처리량 30% 증가<br>고객 만족도 조사 결과 향상"
+      }
+    },
+    {
+      "id": "V154:41",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "카카오 검색 품질 분석 고도화 프로젝트",
+        "고객사": "KKO",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "카카오 검색 품질 분석 고도화 프로젝트에서 인프라 PL로서 시스템 설계 및 최적화를 담당하여 서비스 안정성을 높였다.",
+        "시작일": "20220309",
+        "종료일": "20220531",
+        "보유기술": "pyspark/apachespark / 깃",
+        "고객커버범위": "-",
+        "주요성과": "품질 분석 자동화 시스템 구축<br>운영 효율성 50% 개선"
+      }
+    },
+    {
+      "id": "V154:42",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 42,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "경기도 '22년 통합 민원 업무 운영",
+        "고객사": "GGProv",
+        "도메인": "공공",
+        "수행역할": "경기도 통합 민원 업무 운영 프로젝트에서 프로젝트 PM으로서 팀을 이끌고 프로젝트의 전반적인 진행과 관리 업무를 수행하였다.",
+        "시작일": "1년 0개월",
+        "종료일": "",
+        "보유기술": "APACHE TOMCAT, 제이미터, JUNIT/java, maven<br>html",
+        "고객커버범위": "-",
+        "주요성과": "처리 속도 25% 향상<br>고객 민원 처리 만족도 증대"
+      }
+    },
+    {
+      "id": "V154:43",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 43,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "국립공원공단 2019년 탐방 예약 관리 고도화",
+        "고객사": "국공공단",
+        "도메인": "공공기관",
+        "수행역할": "DevOps 엔지니어",
+        "시작일": "20210718",
+        "종료일": "20220121",
+        "보유기술": ".",
+        "고객커버범위": "-",
+        "주요성과": "예약 시스템 안정성 99% 유지<br>시스템 가용성 24/7 보장"
+      }
+    },
+    {
+      "id": "V154:44",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 44,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "코스맥스",
+        "도메인": "제조 대외",
+        "수행역할": "2019~2020 NMS 유지보수 사업 수행 / Security Engineer, 인프라 PL, 데이터 엔지니어 / 매년 3억 이상 규모",
+        "시작일": "20210310",
+        "종료일": "20220210",
+        "보유기술": ".NET, Pyhon & windowsserver<br>GRAFANA",
+        "고객커버범위": "-",
+        "주요성과": "시험 이력 관리 효율성 30% 향상<br>보안 강화 및 데이터 보호 조치"
+      }
+    },
+    {
+      "id": "V154:49",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 49,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공서비스3 팀",
+        "발령 기간": "0년 2개월",
+        "시작일": "2026-08-16",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- 민원 시스템 관리 — 운영 지원<br>- 고객 상담 — 상담원 교육"
+      }
+    },
+    {
+      "id": "V154:50",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 50,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공사업2팀",
+        "발령 기간": "0년 4개월",
+        "시작일": "2026-04-19",
+        "종료일": "2026-08-15",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 개발 지원"
+      }
+    },
+    {
+      "id": "V154:51",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 51,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Data Center2팀",
+        "발령 기간": "3년 1개월",
+        "시작일": "2023-03-10",
+        "종료일": "2026-04-18",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK텔레콤 2023년 고객 상담 AI 플랫폼 운영 — 데이터 엔지니어<br>- 한국철도공사 2023년 실적 정산 데이터 전환 구축 — 운영 지원<br>- SK하이닉스 고객 상담 AI 플랫폼 전환 구축 — 장애 대응 담당"
+      }
+    },
+    {
+      "id": "V154:52",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 52,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "ICT Clou1d팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2023-01-25",
+        "종료일": "2023-03-09",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 클라우드 솔루션 설계 — 시스템 엔지니어<br>- 구축 관리 — 프로젝트 오너<br>- 서비스 개선 — 기술 지원"
+      }
+    },
+    {
+      "id": "V154:53",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 53,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공서비스 2팀",
+        "발령 기간": "0년 1개월",
+        "시작일": "2022-12-24",
+        "종료일": "2023-01-24",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 프로젝트 기획 — 사업 관리자<br>- 팀 관리 — 팀 리더<br>- 효율성 증대 — 사전 검토 담당"
+      }
+    },
+    {
+      "id": "V154:54",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 54,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "제조서비스3팀",
+        "발령 기간": "1년 1개월",
+        "시작일": "2021-12-06",
+        "종료일": "2022-12-23",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 코스맥스 품질 시험 이력 관리 구축 — 보안 엔지니어<br>- 경기도 2022년 통합 민원 업무 운영 — PL<br>- 카카오 검색 품질 분석 고도화 — 데이터 엔지니어"
+      }
+    },
+    {
+      "id": "V154:55",
+      "member_id": null,
+      "file_id": "V154",
+      "line": 55,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공컨설팅팀",
+        "발령 기간": "1년 8개월",
+        "시작일": "2020-03-22",
+        "종료일": "2021-12-05",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 국립공원공단 2021년 탐방 예약 관리 고도화 — DevOps 엔지니어"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V154:8",
+    "total_years": 6.6,
+    "tenure_years": 6.6
+  },
+  "profile_job": [
+    {
+      "row_id": "V154:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "애플리케이션 PM",
+        "clean": "애플리케이션 PM",
+        "key": "애플리케이션pm"
+      },
+      "level": 2,
+      "career": "6년 7개월",
+      "career_months": 79,
+      "granted_date": {
+        "raw": "2020-06-30",
+        "value": "2020-06-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V154:14",
+      "job": {
+        "raw": "AI",
+        "clean": "AI",
+        "key": "ai"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "AI/Data Development",
+        "clean": "AI/Data Development",
+        "key": "aidatadevelopment"
+      },
+      "level": 2,
+      "career": "3년 8개월",
+      "career_months": 44,
+      "granted_date": {
+        "raw": "2026-06-04",
+        "value": "2026-06-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V154:49",
+      "team": {
+        "raw": "공공서비스3 팀",
+        "clean": "공공서비스3 팀",
+        "key": "공공서비스3팀"
+      },
+      "assignment_item": [
+        "운영 지원",
+        "상담원 교육"
+      ],
+      "start_date": {
+        "raw": "2026-08-16",
+        "value": "2026-08-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V154:50",
+      "team": {
+        "raw": "공공사업2팀",
+        "clean": "공공사업2팀",
+        "key": "공공사업2팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2026-04-19",
+        "value": "2026-04-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-08-15",
+        "value": "2026-08-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V154:51",
+      "team": {
+        "raw": "Data Center2팀",
+        "clean": "Data Center2팀",
+        "key": "datacenter2팀"
+      },
+      "assignment_item": [
+        "데이터 엔지니어",
+        "운영 지원",
+        "장애 대응 담당"
+      ],
+      "start_date": {
+        "raw": "2023-03-10",
+        "value": "2023-03-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-04-18",
+        "value": "2026-04-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V154:52",
+      "team": {
+        "raw": "ICT Clou1d팀",
+        "clean": "ICT Clou1d팀",
+        "key": "ictclou1d팀"
+      },
+      "assignment_item": [
+        "시스템 엔지니어",
+        "프로젝트 오너",
+        "기술 지원"
+      ],
+      "start_date": {
+        "raw": "2023-01-25",
+        "value": "2023-01-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-03-09",
+        "value": "2023-03-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V154:53",
+      "team": {
+        "raw": "공공서비스 2팀",
+        "clean": "공공서비스 2팀",
+        "key": "공공서비스2팀"
+      },
+      "assignment_item": [
+        "사업 관리자",
+        "팀 리더",
+        "사전 검토 담당"
+      ],
+      "start_date": {
+        "raw": "2022-12-24",
+        "value": "2022-12-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-01-24",
+        "value": "2023-01-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V154:54",
+      "team": {
+        "raw": "제조서비스3팀",
+        "clean": "제조서비스3팀",
+        "key": "제조서비스3팀"
+      },
+      "assignment_item": [
+        "보안 엔지니어",
+        "PL",
+        "데이터 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2021-12-06",
+        "value": "2021-12-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2022-12-23",
+        "value": "2022-12-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V154:55",
+      "team": {
+        "raw": "공공컨설팅팀",
+        "clean": "공공컨설팅팀",
+        "key": "공공컨설팅팀"
+      },
+      "assignment_item": [
+        "DevOps 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2020-03-22",
+        "value": "2020-03-22",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2021-12-05",
+        "value": "2021-12-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V154:38",
+      "file_id": "V154",
+      "line": 38,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK 하이닉스(주)",
+          "clean": "SK 하이닉스(주)",
+          "key": "sk하이닉스",
+          "name": "SK 하이닉스",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "DevOps 엔지니어",
+          "clean": "DevOps 엔지니어",
+          "key": "devops엔지니어",
+          "role_core": "DevOps 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "ZABBIX",
+          "clean": "ZABBIX",
+          "key": "zabbix",
+          "name": "ZABBIX"
+        },
+        {
+          "raw": "sklearn",
+          "clean": "sklearn",
+          "key": "sklearn",
+          "name": "sklearn"
+        }
+      ],
+      "achievement": "AI 상담 처리 시간 40% 단축<br>운영 안정성 개선",
+      "start_date": {
+        "raw": "0년 3개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V154:39",
+      "file_id": "V154",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clean": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "key": "한국철도공사2023년실적정산데이터전환구축1팀",
+        "name": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "year": 2023,
+        "name_without_year": "한국철도공사 실적 정산 데이터 전환 구축-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사실적정산데이터전환구축1팀",
+        "key_without_suffix": "한국철도공사2023년실적정산데이터전환구축",
+        "program_name_key": "한국철도공사실적정산데이터1팀"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "철도공",
+          "clean": "철도공",
+          "key": "철도공",
+          "name": "철도공",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 Data Engineer로 참여",
+          "clean": "고객사 담당자와 협의하며 업무 범위를 조율하는 Data Engineer로 참여",
+          "key": "고객사담당자와협의하며업무범위를조율하는dataengineer로참여",
+          "role_core": "데이터 엔지니어",
+          "detail": "고객사 담당자와 협의하며 업무 범위를 조율하는 로 참여",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "OAUTH 2.0",
+          "clean": "OAUTH 2.0",
+          "key": "oauth2.0",
+          "name": "OAUTH 2.0"
+        },
+        {
+          "raw": "Spring Boot",
+          "clean": "Spring Boot",
+          "key": "springboot",
+          "name": "Spring Boot"
+        },
+        {
+          "raw": "html",
+          "clean": "html",
+          "key": "html",
+          "name": "html"
+        },
+        {
+          "raw": "SKT 내부 Framework",
+          "clean": "SKT 내부 Framework",
+          "key": "skt내부framework",
+          "name": "SKT 내부 Framework"
+        }
+      ],
+      "achievement": "정산 데이터 변환 정확도 98% 유지<br>작업 소요 시간 20% 단축",
+      "start_date": {
+        "raw": "20240321",
+        "value": "2024-03-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20241031",
+        "value": "2024-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V154:40",
+      "file_id": "V154",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "2023년_고객상담운영4",
+        "clean": "2023년_고객상담운영4",
+        "key": "2023년고객상담운영4",
+        "name": "2023년_고객상담운영4",
+        "year": 2023,
+        "name_without_year": "고객상담운영4",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "고객상담운영4",
+        "key_without_suffix": "2023년고객상담운영4",
+        "program_name_key": "고객상담4"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK텔레콤",
+          "clean": "SK텔레콤",
+          "key": "sk텔레콤",
+          "name": "SK텔레콤",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "Data Engineer",
+          "clean": "Data Engineer",
+          "key": "dataengineer",
+          "role_core": "데이터 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        },
+        {
+          "raw": "JENKINS",
+          "clean": "JENKINS",
+          "key": "jenkins",
+          "name": "JENKINS"
+        },
+        {
+          "raw": "prometheus",
+          "clean": "prometheus",
+          "key": "prometheus",
+          "name": "prometheus"
+        },
+        {
+          "raw": "py.test",
+          "clean": "py.test",
+          "key": "py.test",
+          "name": "py.test"
+        },
+        {
+          "raw": "Postman",
+          "clean": "Postman",
+          "key": "postman",
+          "name": "Postman"
+        },
+        {
+          "raw": "Mlflow",
+          "clean": "Mlflow",
+          "key": "mlflow",
+          "name": "Mlflow"
+        }
+      ],
+      "achievement": "상담 처리량 30% 증가<br>고객 만족도 조사 결과 향상",
+      "start_date": {
+        "raw": "20231012",
+        "value": "2023-10-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240528",
+        "value": "2024-05-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V154:41",
+      "file_id": "V154",
+      "line": 41,
+      "period_group": null,
+      "project": {
+        "raw": "카카오 검색 품질 분석 고도화 프로젝트",
+        "clean": "카카오 검색 품질 분석 고도화 프로젝트",
+        "key": "카카오검색품질분석고도화프로젝트",
+        "name": "카카오 검색 품질 분석 고도화 프로젝트",
+        "year": null,
+        "name_without_year": "카카오 검색 품질 분석 고도화 프로젝트",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오검색품질분석고도화프로젝트",
+        "key_without_suffix": "카카오검색품질분석고도화프로젝트",
+        "program_name_key": "카카오검색품질분석프로젝트"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "KKO",
+          "clean": "KKO",
+          "key": "kko",
+          "name": "KKO",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "카카오 검색 품질 분석 고도화 프로젝트에서 인프라 PL로서 시스템 설계 및 최적화를 담당하여 서비스 안정성을 높였다.",
+          "clean": "카카오 검색 품질 분석 고도화 프로젝트에서 인프라 PL로서 시스템 설계 및 최적화를 담당하여 서비스 안정성을 높였다.",
+          "key": "카카오검색품질분석고도화프로젝트에서인프라pl로서시스템설계및최적화를담당하여서비스안정성을높였다",
+          "role_core": "PL",
+          "detail": "카카오 검색 품질 분석 고도화 프로젝트에서 인프라 로서 시스템 설계 및 최적화를 담당하여 서비스 안정성을 높였다.",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "pyspark",
+          "clean": "pyspark",
+          "key": "pyspark",
+          "name": "pyspark"
+        },
+        {
+          "raw": "apachespark",
+          "clean": "apachespark",
+          "key": "apachespark",
+          "name": "apachespark"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        }
+      ],
+      "achievement": "품질 분석 자동화 시스템 구축<br>운영 효율성 50% 개선",
+      "start_date": {
+        "raw": "20220309",
+        "value": "2022-03-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220531",
+        "value": "2022-05-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V154:42",
+      "file_id": "V154",
+      "line": 42,
+      "period_group": null,
+      "project": {
+        "raw": "경기도 '22년 통합 민원 업무 운영",
+        "clean": "경기도 '22년 통합 민원 업무 운영",
+        "key": "경기도22년통합민원업무운영",
+        "name": "경기도 '22년 통합 민원 업무 운영",
+        "year": 2022,
+        "name_without_year": "경기도 통합 민원 업무 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "경기도통합민원업무운영",
+        "key_without_suffix": "경기도22년통합민원업무운영",
+        "program_name_key": "경기도통합민원업무"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "GGProv",
+          "clean": "GGProv",
+          "key": "ggprov",
+          "name": "GGProv",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "경기도 통합 민원 업무 운영 프로젝트에서 프로젝트 PM으로서 팀을 이끌고 프로젝트의 전반적인 진행과 관리 업무를 수행하였다.",
+          "clean": "경기도 통합 민원 업무 운영 프로젝트에서 프로젝트 PM으로서 팀을 이끌고 프로젝트의 전반적인 진행과 관리 업무를 수행하였다.",
+          "key": "경기도통합민원업무운영프로젝트에서프로젝트pm으로서팀을이끌고프로젝트의전반적인진행과관리업무를수행하였다",
+          "role_core": "PM",
+          "detail": "경기도 통합 민원 업무 운영 프로젝트에서 프로젝트 으로서 팀을 이끌고 프로젝트의 전반적인 진행과 관리 업무를 수행하였다.",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "APACHE TOMCAT",
+          "clean": "APACHE TOMCAT",
+          "key": "apachetomcat",
+          "name": "APACHE TOMCAT"
+        },
+        {
+          "raw": "제이미터",
+          "clean": "제이미터",
+          "key": "제이미터",
+          "name": "제이미터"
+        },
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "java",
+          "clean": "java",
+          "key": "java",
+          "name": "java"
+        },
+        {
+          "raw": "maven",
+          "clean": "maven",
+          "key": "maven",
+          "name": "maven"
+        },
+        {
+          "raw": "html",
+          "clean": "html",
+          "key": "html",
+          "name": "html"
+        }
+      ],
+      "achievement": "처리 속도 25% 향상<br>고객 민원 처리 만족도 증대",
+      "start_date": {
+        "raw": "1년 0개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V154:43",
+      "file_id": "V154",
+      "line": 43,
+      "period_group": null,
+      "project": {
+        "raw": "국립공원공단 2019년 탐방 예약 관리 고도화",
+        "clean": "국립공원공단 2019년 탐방 예약 관리 고도화",
+        "key": "국립공원공단2019년탐방예약관리고도화",
+        "name": "국립공원공단 2019년 탐방 예약 관리 고도화",
+        "year": 2019,
+        "name_without_year": "국립공원공단 탐방 예약 관리 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국립공원공단탐방예약관리고도화",
+        "key_without_suffix": "국립공원공단2019년탐방예약관리고도화",
+        "program_name_key": "국립공원공단탐방예약관리"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "국공공단",
+          "clean": "국공공단",
+          "key": "국공공단",
+          "name": "국공공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "DevOps 엔지니어",
+          "clean": "DevOps 엔지니어",
+          "key": "devops엔지니어",
+          "role_core": "DevOps 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "예약 시스템 안정성 99% 유지<br>시스템 가용성 24/7 보장",
+      "start_date": {
+        "raw": "20210718",
+        "value": "2021-07-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220121",
+        "value": "2022-01-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V154:44",
+      "file_id": "V154",
+      "line": 44,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "제조 대외"
+      ],
+      "clients": [
+        {
+          "raw": "코스맥스",
+          "clean": "코스맥스",
+          "key": "코스맥스",
+          "name": "코스맥스",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "2019~2020 NMS 유지보수 사업 수행",
+          "clean": "2019~2020 NMS 유지보수 사업 수행",
+          "key": "20192020nms유지보수사업수행",
+          "role_core": null,
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": true,
+          "merged_raws": []
+        },
+        {
+          "raw": "Security Engineer",
+          "clean": "Security Engineer",
+          "key": "securityengineer",
+          "role_core": "보안 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        },
+        {
+          "raw": "인프라 PL",
+          "clean": "인프라 PL",
+          "key": "인프라pl",
+          "role_core": "PL",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        },
+        {
+          "raw": "데이터 엔지니어",
+          "clean": "데이터 엔지니어",
+          "key": "데이터엔지니어",
+          "role_core": "데이터 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        },
+        {
+          "raw": "매년 3억 이상 규모",
+          "clean": "매년 3억 이상 규모",
+          "key": "매년3억이상규모",
+          "role_core": null,
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": true,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": ".NET",
+          "clean": ".NET",
+          "key": "net",
+          "name": ".NET"
+        },
+        {
+          "raw": "Pyhon",
+          "clean": "Pyhon",
+          "key": "pyhon",
+          "name": "Pyhon"
+        },
+        {
+          "raw": "windowsserver",
+          "clean": "windowsserver",
+          "key": "windowsserver",
+          "name": "windowsserver"
+        },
+        {
+          "raw": "GRAFANA",
+          "clean": "GRAFANA",
+          "key": "grafana",
+          "name": "GRAFANA"
+        }
+      ],
+      "achievement": "시험 이력 관리 효율성 30% 향상<br>보안 강화 및 데이터 보호 조치",
+      "start_date": {
+        "raw": "20210310",
+        "value": "2021-03-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20220210",
+        "value": "2022-02-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": true
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V154:19",
+      "sentence": "프로젝트 관리 및 조정 능력 보유"
+    },
+    {
+      "row_id": "V154:20",
+      "sentence": "AI 데이터 처리 및 개발 전문성"
+    },
+    {
+      "row_id": "V154:21",
+      "sentence": "운영 최적화 및 효율성 증대 경험"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V154:26",
+      "category": null,
+      "skill": {
+        "raw": "DOCKER",
+        "clean": "DOCKER",
+        "key": "docker"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V154:27",
+      "category": null,
+      "skill": {
+        "raw": "Python",
+        "clean": "Python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V154:28",
+      "category": null,
+      "skill": {
+        "raw": "Helm",
+        "clean": "Helm",
+        "key": "helm"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V154:29",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V154:30",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 및 통제",
+        "clean": "프로젝트 관리 및 통제",
+        "key": "프로젝트관리및통제"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V154:31",
+      "category": null,
+      "skill": {
+        "raw": "sciklet-learn",
+        "clean": "sciklet-learn",
+        "key": "scikletlearn"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V154:32",
+      "category": null,
+      "skill": {
+        "raw": "java",
+        "clean": "java",
+        "key": "java"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V154:33",
+      "category": null,
+      "skill": {
+        "raw": "Html",
+        "clean": "Html",
+        "key": "html"
+      },
+      "proficiency": "중"
+    }
+  ],
+  "certification": [],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V154:70",
+      "title": "우수 실적 직원 인증",
+      "award_date": {
+        "raw": "2025-09-27",
+        "value": "2025-09-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "우수한 프로젝트 성과에 대한 인정",
+      "errors": []
+    },
+    {
+      "row_id": "V154:71",
+      "title": "커뮤니케이션 우수자",
+      "award_date": {
+        "raw": "2022-04-27",
+        "value": "2022-04-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사부",
+      "reason": "팀워크 및 협업 능력 우수한 점에 대한 포상",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V154:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V154:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK 하이닉스(주)",
+      "clean": "SK 하이닉스(주)",
+      "key": "sk하이닉스",
+      "attrs": {
+        "name": "SK 하이닉스",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:38:role:0",
+      "type": "ROLE",
+      "row_id": "V154:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "DevOps 엔지니어",
+      "clean": "DevOps 엔지니어",
+      "key": "devops엔지니어",
+      "attrs": {
+        "role_core": "DevOps 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V154:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "ZABBIX",
+      "clean": "ZABBIX",
+      "key": "zabbix",
+      "attrs": {
+        "name": "ZABBIX"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V154:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "sklearn",
+      "clean": "sklearn",
+      "key": "sklearn",
+      "attrs": {
+        "name": "sklearn"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V154:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SK 하이닉스"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 3,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V154:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+      "clean": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+      "key": "한국철도공사2023년실적정산데이터전환구축1팀",
+      "attrs": {
+        "name": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "year": 2023,
+        "name_without_year": "한국철도공사 실적 정산 데이터 전환 구축-1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "1팀",
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사실적정산데이터전환구축1팀",
+        "key_without_suffix": "한국철도공사2023년실적정산데이터전환구축",
+        "program_name_key": "한국철도공사실적정산데이터1팀"
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-03-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V154:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "철도공",
+      "clean": "철도공",
+      "key": "철도공",
+      "attrs": {
+        "name": "철도공",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-03-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:39:role:0",
+      "type": "ROLE",
+      "row_id": "V154:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 Data Engineer로 참여",
+      "clean": "고객사 담당자와 협의하며 업무 범위를 조율하는 Data Engineer로 참여",
+      "key": "고객사담당자와협의하며업무범위를조율하는dataengineer로참여",
+      "attrs": {
+        "role_core": "데이터 엔지니어",
+        "detail": "고객사 담당자와 협의하며 업무 범위를 조율하는 로 참여",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-03-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V154:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "OAUTH 2.0",
+      "clean": "OAUTH 2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "OAUTH 2.0"
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-03-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V154:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Spring Boot",
+      "clean": "Spring Boot",
+      "key": "springboot",
+      "attrs": {
+        "name": "Spring Boot"
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-03-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:39:skills:2",
+      "type": "SKILL",
+      "row_id": "V154:39",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "html",
+      "clean": "html",
+      "key": "html",
+      "attrs": {
+        "name": "html"
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-03-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:39:skills:3",
+      "type": "SKILL",
+      "row_id": "V154:39",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "SKT 내부 Framework",
+      "clean": "SKT 내부 Framework",
+      "key": "skt내부framework",
+      "attrs": {
+        "name": "SKT 내부 Framework"
+      },
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-03-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V154:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "한국철도공사 2023년 실적 정산 데이터 전환 구축-1팀",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2024-03-21",
+        "end": "2024-10-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V154:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2023년_고객상담운영4",
+      "clean": "2023년_고객상담운영4",
+      "key": "2023년고객상담운영4",
+      "attrs": {
+        "name": "2023년_고객상담운영4",
+        "year": 2023,
+        "name_without_year": "고객상담운영4",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "고객상담운영4",
+        "key_without_suffix": "2023년고객상담운영4",
+        "program_name_key": "고객상담4"
+      },
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V154:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK텔레콤",
+      "clean": "SK텔레콤",
+      "key": "sk텔레콤",
+      "attrs": {
+        "name": "SK텔레콤",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:role:0",
+      "type": "ROLE",
+      "row_id": "V154:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Data Engineer",
+      "clean": "Data Engineer",
+      "key": "dataengineer",
+      "attrs": {
+        "role_core": "데이터 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V154:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V154:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JENKINS",
+      "clean": "JENKINS",
+      "key": "jenkins",
+      "attrs": {
+        "name": "JENKINS"
+      },
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:skills:2",
+      "type": "SKILL",
+      "row_id": "V154:40",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "prometheus",
+      "clean": "prometheus",
+      "key": "prometheus",
+      "attrs": {
+        "name": "prometheus"
+      },
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:skills:3",
+      "type": "SKILL",
+      "row_id": "V154:40",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "py.test",
+      "clean": "py.test",
+      "key": "py.test",
+      "attrs": {
+        "name": "py.test"
+      },
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:skills:4",
+      "type": "SKILL",
+      "row_id": "V154:40",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "Postman",
+      "clean": "Postman",
+      "key": "postman",
+      "attrs": {
+        "name": "Postman"
+      },
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:skills:5",
+      "type": "SKILL",
+      "row_id": "V154:40",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "Mlflow",
+      "clean": "Mlflow",
+      "key": "mlflow",
+      "attrs": {
+        "name": "Mlflow"
+      },
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V154:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "2023년_고객상담운영4",
+        "clients": [
+          "SK텔레콤"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2023-10-12",
+        "end": "2024-05-28",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:41:project:0",
+      "type": "PROJECT",
+      "row_id": "V154:41",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "카카오 검색 품질 분석 고도화 프로젝트",
+      "clean": "카카오 검색 품질 분석 고도화 프로젝트",
+      "key": "카카오검색품질분석고도화프로젝트",
+      "attrs": {
+        "name": "카카오 검색 품질 분석 고도화 프로젝트",
+        "year": null,
+        "name_without_year": "카카오 검색 품질 분석 고도화 프로젝트",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오검색품질분석고도화프로젝트",
+        "key_without_suffix": "카카오검색품질분석고도화프로젝트",
+        "program_name_key": "카카오검색품질분석프로젝트"
+      },
+      "context": {
+        "project": "카카오 검색 품질 분석 고도화 프로젝트",
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-03-09",
+        "end": "2022-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V154:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "KKO",
+      "clean": "KKO",
+      "key": "kko",
+      "attrs": {
+        "name": "KKO",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "카카오 검색 품질 분석 고도화 프로젝트",
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-03-09",
+        "end": "2022-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:41:role:0",
+      "type": "ROLE",
+      "row_id": "V154:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "카카오 검색 품질 분석 고도화 프로젝트에서 인프라 PL로서 시스템 설계 및 최적화를 담당하여 서비스 안정성을 높였다.",
+      "clean": "카카오 검색 품질 분석 고도화 프로젝트에서 인프라 PL로서 시스템 설계 및 최적화를 담당하여 서비스 안정성을 높였다.",
+      "key": "카카오검색품질분석고도화프로젝트에서인프라pl로서시스템설계및최적화를담당하여서비스안정성을높였다",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "카카오 검색 품질 분석 고도화 프로젝트에서 인프라 로서 시스템 설계 및 최적화를 담당하여 서비스 안정성을 높였다.",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "카카오 검색 품질 분석 고도화 프로젝트",
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-03-09",
+        "end": "2022-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:41:skills:0",
+      "type": "SKILL",
+      "row_id": "V154:41",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "pyspark",
+      "clean": "pyspark",
+      "key": "pyspark",
+      "attrs": {
+        "name": "pyspark"
+      },
+      "context": {
+        "project": "카카오 검색 품질 분석 고도화 프로젝트",
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-03-09",
+        "end": "2022-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:41:skills:1",
+      "type": "SKILL",
+      "row_id": "V154:41",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "apachespark",
+      "clean": "apachespark",
+      "key": "apachespark",
+      "attrs": {
+        "name": "apachespark"
+      },
+      "context": {
+        "project": "카카오 검색 품질 분석 고도화 프로젝트",
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-03-09",
+        "end": "2022-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:41:skills:2",
+      "type": "SKILL",
+      "row_id": "V154:41",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "카카오 검색 품질 분석 고도화 프로젝트",
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-03-09",
+        "end": "2022-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V154:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "카카오 검색 품질 분석 고도화 프로젝트",
+        "clients": [
+          "KKO"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2022-03-09",
+        "end": "2022-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:project:0",
+      "type": "PROJECT",
+      "row_id": "V154:42",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "경기도 '22년 통합 민원 업무 운영",
+      "clean": "경기도 '22년 통합 민원 업무 운영",
+      "key": "경기도22년통합민원업무운영",
+      "attrs": {
+        "name": "경기도 '22년 통합 민원 업무 운영",
+        "year": 2022,
+        "name_without_year": "경기도 통합 민원 업무 운영",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "경기도통합민원업무운영",
+        "key_without_suffix": "경기도22년통합민원업무운영",
+        "program_name_key": "경기도통합민원업무"
+      },
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:client:0",
+      "type": "CLIENT",
+      "row_id": "V154:42",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "GGProv",
+      "clean": "GGProv",
+      "key": "ggprov",
+      "attrs": {
+        "name": "GGProv",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:role:0",
+      "type": "ROLE",
+      "row_id": "V154:42",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "경기도 통합 민원 업무 운영 프로젝트에서 프로젝트 PM으로서 팀을 이끌고 프로젝트의 전반적인 진행과 관리 업무를 수행하였다.",
+      "clean": "경기도 통합 민원 업무 운영 프로젝트에서 프로젝트 PM으로서 팀을 이끌고 프로젝트의 전반적인 진행과 관리 업무를 수행하였다.",
+      "key": "경기도통합민원업무운영프로젝트에서프로젝트pm으로서팀을이끌고프로젝트의전반적인진행과관리업무를수행하였다",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "경기도 통합 민원 업무 운영 프로젝트에서 프로젝트 으로서 팀을 이끌고 프로젝트의 전반적인 진행과 관리 업무를 수행하였다.",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:skills:0",
+      "type": "SKILL",
+      "row_id": "V154:42",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "APACHE TOMCAT",
+      "clean": "APACHE TOMCAT",
+      "key": "apachetomcat",
+      "attrs": {
+        "name": "APACHE TOMCAT"
+      },
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:skills:1",
+      "type": "SKILL",
+      "row_id": "V154:42",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "제이미터",
+      "clean": "제이미터",
+      "key": "제이미터",
+      "attrs": {
+        "name": "제이미터"
+      },
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:skills:2",
+      "type": "SKILL",
+      "row_id": "V154:42",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:skills:3",
+      "type": "SKILL",
+      "row_id": "V154:42",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "java",
+      "clean": "java",
+      "key": "java",
+      "attrs": {
+        "name": "java"
+      },
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:skills:4",
+      "type": "SKILL",
+      "row_id": "V154:42",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "maven",
+      "clean": "maven",
+      "key": "maven",
+      "attrs": {
+        "name": "maven"
+      },
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:skills:5",
+      "type": "SKILL",
+      "row_id": "V154:42",
+      "source_field": "skills",
+      "fragment_index": 5,
+      "raw": "html",
+      "clean": "html",
+      "key": "html",
+      "attrs": {
+        "name": "html"
+      },
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:42:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V154:42",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "경기도 '22년 통합 민원 업무 운영",
+        "clients": [
+          "GGProv"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 12,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:43:project:0",
+      "type": "PROJECT",
+      "row_id": "V154:43",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "국립공원공단 2019년 탐방 예약 관리 고도화",
+      "clean": "국립공원공단 2019년 탐방 예약 관리 고도화",
+      "key": "국립공원공단2019년탐방예약관리고도화",
+      "attrs": {
+        "name": "국립공원공단 2019년 탐방 예약 관리 고도화",
+        "year": 2019,
+        "name_without_year": "국립공원공단 탐방 예약 관리 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국립공원공단탐방예약관리고도화",
+        "key_without_suffix": "국립공원공단2019년탐방예약관리고도화",
+        "program_name_key": "국립공원공단탐방예약관리"
+      },
+      "context": {
+        "project": "국립공원공단 2019년 탐방 예약 관리 고도화",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2021-07-18",
+        "end": "2022-01-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:43:client:0",
+      "type": "CLIENT",
+      "row_id": "V154:43",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "국공공단",
+      "clean": "국공공단",
+      "key": "국공공단",
+      "attrs": {
+        "name": "국공공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "국립공원공단 2019년 탐방 예약 관리 고도화",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2021-07-18",
+        "end": "2022-01-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:43:role:0",
+      "type": "ROLE",
+      "row_id": "V154:43",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "DevOps 엔지니어",
+      "clean": "DevOps 엔지니어",
+      "key": "devops엔지니어",
+      "attrs": {
+        "role_core": "DevOps 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "국립공원공단 2019년 탐방 예약 관리 고도화",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2021-07-18",
+        "end": "2022-01-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:43:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V154:43",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "국립공원공단 2019년 탐방 예약 관리 고도화",
+        "clients": [
+          "국공공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2021-07-18",
+        "end": "2022-01-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:44:client:0",
+      "type": "CLIENT",
+      "row_id": "V154:44",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "코스맥스",
+      "clean": "코스맥스",
+      "key": "코스맥스",
+      "attrs": {
+        "name": "코스맥스",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2021-03-10",
+        "end": "2022-02-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:44:role:0",
+      "type": "ROLE",
+      "row_id": "V154:44",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Security Engineer",
+      "clean": "Security Engineer",
+      "key": "securityengineer",
+      "attrs": {
+        "role_core": "보안 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2021-03-10",
+        "end": "2022-02-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:44:role:1",
+      "type": "ROLE",
+      "row_id": "V154:44",
+      "source_field": "role",
+      "fragment_index": 1,
+      "raw": "인프라 PL",
+      "clean": "인프라 PL",
+      "key": "인프라pl",
+      "attrs": {
+        "role_core": "PL",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2021-03-10",
+        "end": "2022-02-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:44:role:2",
+      "type": "ROLE",
+      "row_id": "V154:44",
+      "source_field": "role",
+      "fragment_index": 2,
+      "raw": "데이터 엔지니어",
+      "clean": "데이터 엔지니어",
+      "key": "데이터엔지니어",
+      "attrs": {
+        "role_core": "데이터 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2021-03-10",
+        "end": "2022-02-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:44:skills:0",
+      "type": "SKILL",
+      "row_id": "V154:44",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": ".NET",
+      "clean": ".NET",
+      "key": "net",
+      "attrs": {
+        "name": ".NET"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2021-03-10",
+        "end": "2022-02-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:44:skills:1",
+      "type": "SKILL",
+      "row_id": "V154:44",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Pyhon",
+      "clean": "Pyhon",
+      "key": "pyhon",
+      "attrs": {
+        "name": "Pyhon"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2021-03-10",
+        "end": "2022-02-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:44:skills:2",
+      "type": "SKILL",
+      "row_id": "V154:44",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "windowsserver",
+      "clean": "windowsserver",
+      "key": "windowsserver",
+      "attrs": {
+        "name": "windowsserver"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2021-03-10",
+        "end": "2022-02-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:44:skills:3",
+      "type": "SKILL",
+      "row_id": "V154:44",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "GRAFANA",
+      "clean": "GRAFANA",
+      "key": "grafana",
+      "attrs": {
+        "name": "GRAFANA"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2021-03-10",
+        "end": "2022-02-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:44:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V154:44",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조 대외",
+      "clean": "제조 대외",
+      "key": "제조대외",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "코스맥스"
+        ],
+        "domains": [
+          "제조 대외"
+        ],
+        "start": "2021-03-10",
+        "end": "2022-02-10",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V154:49:team:0",
+      "type": "TEAM",
+      "row_id": "V154:49",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공서비스3 팀",
+      "clean": "공공서비스3 팀",
+      "key": "공공서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-08-16",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V154:50:team:0",
+      "type": "TEAM",
+      "row_id": "V154:50",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공사업2팀",
+      "clean": "공공사업2팀",
+      "key": "공공사업2팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-04-19",
+        "end": "2026-08-15",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V154:51:team:0",
+      "type": "TEAM",
+      "row_id": "V154:51",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Data Center2팀",
+      "clean": "Data Center2팀",
+      "key": "datacenter2팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-03-10",
+        "end": "2026-04-18",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V154:52:team:0",
+      "type": "TEAM",
+      "row_id": "V154:52",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "ICT Clou1d팀",
+      "clean": "ICT Clou1d팀",
+      "key": "ictclou1d팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-01-25",
+        "end": "2023-03-09",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V154:53:team:0",
+      "type": "TEAM",
+      "row_id": "V154:53",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공서비스 2팀",
+      "clean": "공공서비스 2팀",
+      "key": "공공서비스2팀",
+      "attrs": {},
+      "context": {
+        "start": "2022-12-24",
+        "end": "2023-01-24",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V154:54:team:0",
+      "type": "TEAM",
+      "row_id": "V154:54",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "제조서비스3팀",
+      "clean": "제조서비스3팀",
+      "key": "제조서비스3팀",
+      "attrs": {},
+      "context": {
+        "start": "2021-12-06",
+        "end": "2022-12-23",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V154:55:team:0",
+      "type": "TEAM",
+      "row_id": "V154:55",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공컨설팅팀",
+      "clean": "공공컨설팅팀",
+      "key": "공공컨설팅팀",
+      "attrs": {},
+      "context": {
+        "start": "2020-03-22",
+        "end": "2021-12-05",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V154:13:job:0",
+      "type": "JOB",
+      "row_id": "V154:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V154:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V154:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V154:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V154:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "애플리케이션 PM",
+      "clean": "애플리케이션 PM",
+      "key": "애플리케이션pm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션 PM"
+      }
+    },
+    {
+      "mention_id": "V154:14:job:0",
+      "type": "JOB",
+      "row_id": "V154:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "AI",
+      "clean": "AI",
+      "key": "ai",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V154:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V154:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V154:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V154:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "AI/Data Development",
+      "clean": "AI/Data Development",
+      "key": "aidatadevelopment",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V154:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V154:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "DOCKER",
+      "clean": "DOCKER",
+      "key": "docker",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V154:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V154:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Python",
+      "clean": "Python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V154:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V154:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Helm",
+      "clean": "Helm",
+      "key": "helm",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V154:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V154:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V154:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V154:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 및 통제",
+      "clean": "프로젝트 관리 및 통제",
+      "key": "프로젝트관리및통제",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V154:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V154:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sciklet-learn",
+      "clean": "sciklet-learn",
+      "key": "scikletlearn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V154:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V154:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "java",
+      "clean": "java",
+      "key": "java",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V154:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V154:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Html",
+      "clean": "Html",
+      "key": "html",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    }
+  ]
+}

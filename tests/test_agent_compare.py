@@ -129,7 +129,8 @@ class AgentCompareTest(unittest.TestCase):
         """검색 결과에 비교 집단(peers) 없이 분기 ④가 비교표까지"""
         r = self.ask(V014, {"skillIds": ["S001"]})                           # route 가 S001 → 보유기술 MS132·MS160 로 focus
         self.assertIsNone(r["agent"]["problem"])
-        self.assertEqual(r["agent"]["results"]["compare_people"]["table"]["average"]["level"], 1.5)
+        self.assertEqual(r["agent"]["results"]["compare_people"],                         # 원본은 사람 정보 없이 (#162)
+                         {"status": "ok", "basis": {"type": "memberSkill", "id": "MS132", "name": "Java"}})
         c = r["compare"]                                                      # BE Answer.compare 모양 (#135): 비교군 2명 < 5 → NOT_ENOUGH
         self.assertEqual((c["status"], c["basis"], c["skillset"], c["target"], c["holders"]),
                          ("NOT_ENOUGH", "MEMBER_SKILL", {"id": "MS132", "jobId": None, "name": "Java"}, None, []))
@@ -148,8 +149,7 @@ class AgentCompareTest(unittest.TestCase):
             again = self.ask(me, {}, pending=r["pending"], option=r["options"][0])
         self.assertEqual(again["type"], "answer")
         self.assertEqual((self.interpreted, len(self.searched)), (0, 1))      # 해석(LLM)은 안 부르고 검색만 다시
-        self.assertEqual(again["agent"]["results"]["compare_people"]["basis"]["id"], "MS132")
-        self.assertEqual(again["agent"]["results"]["compare_people"]["table"]["average"]["level"], 1.5)
+        self.assertEqual((again["compare"]["basis"], again["compare"]["skillset"]["id"]), ("MEMBER_SKILL", "MS132"))   # 고른 Java 로 비교
 
     def test_third_ask_is_too_many(self):
         """해석 단계 되묻기와 합쳐 세서 2번을 넘으면 TOO_MANY_CLARIFY"""
@@ -165,7 +165,7 @@ class AgentCompareTest(unittest.TestCase):
         self.assertEqual((r["type"], r["about"], r["pending"]["resume"]["step"]), ("clarify", "person", 0))
         again = self.ask(V014, {"skillIds": ["S001"]}, pending=r["pending"], option=r["options"][1])
         self.assertEqual((self.interpreted, self.searched[0]["target"]), (0, {"employeeName": "V020"}))
-        self.assertEqual(again["agent"]["results"]["compare_people"]["table"]["people"][0]["employeeId"], "V020")
+        self.assertEqual((again["agent"]["problem"], again["agent"]["results"]["compare_people"]["status"]), (None, "ok"))   # 고른 V020 으로 비교
 
     def test_other_option_reinterprets(self):
         """기타를 고르면 새 질문처럼 해석 (resume 하지 않음)"""
@@ -196,6 +196,66 @@ class AgentCompareTest(unittest.TestCase):
         with mock.patch.object(backend, "capabilities", side_effect=backend.BackendError("missing", "구성원 없음")):
             r = self.ask(V014, {"skillIds": ["S001"]})
         self.assertEqual((r["agent"]["problem"]["cause"], r["agent"]["repairs"], r["reason"]), ("missing", 0, "NOT_FOUND"))
+
+
+class CompareResponsePrivacyTest(unittest.TestCase):
+    """최소 비교군·익명화 규칙이 compare 뿐 아니라 최종 응답 전체(agent.results 포함)에 적용되는지 (#162).
+    응답 전체를 JSON 문자열로 훑어 보호 대상 값이 어느 칸에도 없는지 본다 (새 칸이 생겨도 잡히게)"""
+    def run_with(self, rows, career=7):
+        me = {"employeeId": "V014", "careerYears": career, "memberSkills": {"MS132": 3}, "skillsets": {}}
+        q = {"type": "query", "intent": "growth_check", "filters": {"skillIds": ["S001"]}, "target": {"employeeName": "V014"},
+             "resolved": [], "expand": []}
+        search = lambda a, p: {"status": "ok", "candidates": [{"employeeId": "V014", "projects": []}], "applied": a}
+        with mock.patch.object(agent, "respond", return_value=q), mock.patch.object(agent, "names", return_value=NAMES), \
+                mock.patch.dict(agent.TOOLS, {"search_people": search}), \
+                mock.patch.object(backend, "capabilities", return_value=me), mock.patch.object(backend, "holders", return_value=rows):
+            r = agent.run({"question": "V014 Java 비교", "askedAt": "2026-12-08"})
+        return r, json.dumps(r, ensure_ascii=False)
+
+    @staticmethod
+    def named(n):
+        return [{"employeeId": f"V1{i:02d}", "name": f"보유자{i}", "level": 2, "careerYears": 5.37 + i} for i in range(n)]
+
+    def test_fewer_than_min_peers_leaks_nothing(self):
+        for n in (0, 1, 4):
+            with self.subTest(peers=n):
+                rows = self.named(n)
+                r, text = self.run_with(rows)
+                self.assertEqual((r["compare"]["status"], r["compare"]["target"], r["compare"]["holders"]), ("NOT_ENOUGH", None, []))
+                self.assertNotIn("average", r["compare"])
+                for x in rows:
+                    self.assertNotIn(x["employeeId"], text)
+                    self.assertNotIn(str(x["careerYears"]), text)
+                self.assertNotIn('"peers"', text)                                         # 비교군 인원 수도
+
+    def test_no_target_career_leaks_nothing(self):
+        rows = self.named(5)
+        r, text = self.run_with(rows, career=None)
+        self.assertEqual((r["compare"]["status"], r["compare"]["message"]), ("NOT_ENOUGH", "이 직원은 비교할 경력 정보가 없어요."))
+        self.assertNotIn("average", r["compare"])
+        for x in rows:
+            self.assertNotIn(x["employeeId"], text)
+
+    def test_enough_peers_keep_only_processed_values(self):
+        """5명이면 비교. 범위 안은 소수 1자리, 익명은 정수 연차만 (반올림 전 값·원래 순서는 어디에도 없음)"""
+        rows = self.named(3) + [{"employeeId": None, "level": 1, "careerYears": 2.46}, {"employeeId": None, "level": 3, "careerYears": 11.62}]
+        r, text = self.run_with(rows)
+        c = r["compare"]
+        self.assertEqual((c["status"], len(c["holders"])), ("OK", 5))
+        self.assertIn("average", c)
+        self.assertIn({"years": 2, "level": 1}, c["holders"])
+        self.assertIn({"id": "V100", "name": "보유자0", "years": 5.4, "level": 2, "grade": None}, c["holders"])
+        for raw in ("5.37", "6.37", "7.37", "2.46", "11.62"):                            # 가공 전 연차
+            self.assertNotIn(raw, text)
+
+    def test_enough_peers_order_is_shuffled(self):
+        """순서도 보호: 보유자 순서를 섞고, 원래 순서가 남는 원본 경로(agent.results)에는 보유자가 없음"""
+        rows = self.named(3) + [{"employeeId": None, "level": 1, "careerYears": 2.46}, {"employeeId": None, "level": 3, "careerYears": 11.62}]
+        with mock.patch.object(agent.random, "shuffle", side_effect=lambda xs: xs.reverse()) as shuffle:   # 섞기를 뒤집기로 바꿔 확인
+            r, _ = self.run_with(rows)
+        shuffle.assert_called_once()
+        self.assertEqual([h.get("id") for h in r["compare"]["holders"]], [None, None, "V102", "V101", "V100"])
+        self.assertNotIn("points", json.dumps(r["agent"], ensure_ascii=False))
 
 
 if __name__ == "__main__":

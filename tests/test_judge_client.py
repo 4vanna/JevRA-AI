@@ -3,6 +3,7 @@
     python -m unittest tests/test_judge_client.py
 """
 import io
+import copy
 import json
 import os
 import sys
@@ -76,6 +77,65 @@ class JudgeClientTest(Base):
             results, _ = judge.judge_row([m])
         self.assertEqual(results[0]["decision"], "HR_REVIEW:UNDECIDABLE")
         self.assertEqual(results[0]["by"], "error")
+
+    def test_invalid_response_uses_fallback_and_does_not_cache_bad_answer(self):
+        with mock.patch("urllib.request.urlopen", side_effect=[ok({"answers": {}}), ok()]) as urlopen:
+            out = judge.call("문맥", {"q0": {"type": "choice"}}, retries=0)
+        self.assertEqual((out["model"], urlopen.call_count), ("gemini_decision", 2))
+        files = [name for name in os.listdir(judge.CACHE_DIR) if name.endswith(".json")]
+        self.assertEqual(len(files), 1)
+        with open(os.path.join(judge.CACHE_DIR, files[0]), encoding="utf-8") as stream:
+            self.assertEqual(json.load(stream)["answers"], ANSWER["answers"])
+
+    def test_invalid_response_from_both_models_goes_to_hr(self):
+        with mock.patch.object(judge, "resolve", return_value=NO_RULE), \
+                mock.patch("urllib.request.urlopen", return_value=ok({"answers": {}})):
+            results, _ = judge.judge_row([mention()], use_alias=False)
+        self.assertEqual((results[0]["by"], results[0]["decision"]), ("error", "HR_REVIEW:UNDECIDABLE"))
+        self.assertEqual(os.listdir(judge.CACHE_DIR), [])
+
+    def test_response_contract_rejects_bad_choice_and_probabilities(self):
+        questions = {"q0": {"type": "choice", "criteria": {"R01": "역할", "R02": "다른 역할"}}}
+        changes = [{"choice": "R99"}, {"probabilities": {}}, {"probabilities": {"R01": 1, "R99": 0}},
+                   {"probabilities": {"R01": -0.1}}, {"probabilities": {"R01": float("nan")}},
+                   {"probabilities": {"R01": True}}, {"confidence": 1.1}, {"confidence": None},
+                   {"confidence": float("inf")}, {"confidence": 10 ** 400}, {"type": "noul"}]
+        for change in changes:
+            body = copy.deepcopy(ANSWER)
+            body["answers"]["q0"].update(change)
+            with self.subTest(change=change), mock.patch("urllib.request.urlopen", return_value=ok(body)), \
+                    self.assertRaises(judge.JevError):
+                judge._post("jev", {"questions": questions}, 0)
+
+    def test_missing_response_structure_is_rejected(self):
+        for body in (None, [], {}, {"answers": []}, {"answers": {"q0": None}}, {**ANSWER, "usage": None}):
+            with self.subTest(body=body), mock.patch("urllib.request.urlopen", return_value=ok(body)), \
+                    self.assertRaises(judge.JevError):
+                judge._post("jev", {"questions": {"q0": {"type": "choice"}}}, 0)
+
+    def test_noul_is_validated(self):
+        questions = {"n0": {"type": "noul"}}
+        for value in (None, True, "0.5", -0.1, 1.1, float("nan"), float("inf")):
+            with self.subTest(value=value), self.assertRaises(judge.JevError):
+                judge._validate_response({"answers": {"n0": {"noul": value}}}, questions)
+        for value in (0, 0.5, 1):
+            judge._validate_response({"answers": {"n0": {"noul": value}}}, questions)
+
+    def test_corrupt_or_invalid_cached_response_is_refetched(self):
+        questions = {"q0": {"type": "choice"}}
+        for bad_cache in ('{"answers": {}}', '{"answers":'):
+            with mock.patch("urllib.request.urlopen", return_value=ok()) as urlopen:
+                judge._cached("jev", "문맥", questions, 0)
+                calls_before = urlopen.call_count
+                path = next(os.path.join(judge.CACHE_DIR, p) for p in os.listdir(judge.CACHE_DIR) if p.endswith(".json"))
+                with open(path, "w", encoding="utf-8") as stream:
+                    stream.write(bad_cache)
+                out = judge._cached("jev", "문맥", questions, 0)
+                self.assertEqual(urlopen.call_count, calls_before + 1)
+                self.assertEqual(out["answers"], ANSWER["answers"])
+                cached = judge._cached("jev", "문맥", questions, 0)
+                self.assertEqual(cached["usage"], {})
+                self.assertEqual(urlopen.call_count, calls_before + 1)
 
 
 class T1SecondOpinionTest(Base):

@@ -1,0 +1,2374 @@
+{
+  "file_id": "V350",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V350:8",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "4.7년",
+        "근속연수": "3.4년"
+      }
+    },
+    {
+      "id": "V350:13",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "AI",
+        "직무등급": "PRO",
+        "스킬셋": "AI/Data Development",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "4년 8개월",
+        "스킬셋 부여일": "2024-07-19",
+        "설명": "• 다양한 AI 모델 설계 및 개발 경험<br>• 대규모 데이터 세트의 분석 및 처리 능력<br>• AI/Data Development 분야에서의 실무 경험으로 중급 기술 보유<br>• 복잡한 문제를 효과적으로 해결했기 때문에"
+      }
+    },
+    {
+      "id": "V350:25",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "수집",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V350:26",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JavaScript",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V350:27",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "운영(성능 최적화)",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V350:28",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "iOS",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V350:29",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "MLOps",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V350:30",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V350:31",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "android",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V350:32",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "TENSORFLOW",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V350:37",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "고객사": "HRDK",
+        "도메인": "공공",
+        "수행역할": "모바일 개발자",
+        "시작일": "20240704",
+        "종료일": "20240708",
+        "보유기술": "Pandas<br>Transport layer security",
+        "고객커버범위": "-",
+        "주요성과": "마이그레이션 완료 후 데이터 정확도 99% 달성<br>작업 시간 20% 단축"
+      }
+    },
+    {
+      "id": "V350:38",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "SK브밴",
+        "도메인": "통신",
+        "수행역할": "데이터 분석가",
+        "시작일": "20240424",
+        "종료일": "20240430",
+        "보유기술": "ANSI SQL, 젠킨스<br>GRAFANA<br>Flaks",
+        "고객커버범위": "-",
+        "주요성과": "고객 문의 처리 시간 40% 단축<br>AI 모델 정확도 90% 이상 달성"
+      }
+    },
+    {
+      "id": "V350:39",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "고객사": "국민연금공단",
+        "도메인": "공공기관",
+        "수행역할": "",
+        "시작일": "0년 6개월",
+        "종료일": "",
+        "보유기술": "postman<br>aFstAPI<br>apachespark/aFstAPI",
+        "고객커버범위": "-",
+        "주요성과": "공공 데이터 연계 전환 성공적으로 구축<br>시스템 안정성 개선"
+      }
+    },
+    {
+      "id": "V350:40",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "고객사": "JejuProv",
+        "도메인": "공공기관",
+        "수행역할": "데이터 분석가; 인프라",
+        "시작일": "20230611",
+        "종료일": "20231231",
+        "보유기술": "NPM & JUNIT / oauth 2.0<br>Grafana",
+        "고객커버범위": "-",
+        "주요성과": "예약 시스템 운영 안정화<br>고객 만족도 15% 향상"
+      }
+    },
+    {
+      "id": "V350:41",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "‘22년 한국철도공사 행정 업무 통합 관리 구축",
+        "고객사": "철도공",
+        "도메인": "공공기관",
+        "수행역할": "데이터 분석가",
+        "시작일": "20230505",
+        "종료일": "20230621",
+        "보유기술": "APACHE JMETER/깃<br>Rediss<br>자바스크립트 / 자바스크립트",
+        "고객커버범위": "-",
+        "주요성과": "행정 업무 통합으로 운영 효율 30% 증가<br>관리체계 일원화"
+      }
+    },
+    {
+      "id": "V350:46",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "application개발1팀",
+        "발령 기간": "0년 9개월",
+        "시작일": "2026-02-08",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 애플리케이션 개발 — 주요 개발 담당"
+      }
+    },
+    {
+      "id": "V350:47",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "AILab2팀",
+        "발령 기간": "1년 7개월",
+        "시작일": "2024-07-20",
+        "종료일": "2026-02-07",
+        "수행업무 및 조직 맥락": "[공식 PMS 투입이력]<br>- AI 모델 개발 — 데이터 분석가"
+      }
+    },
+    {
+      "id": "V350:48",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 48,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "보안사업2",
+        "발령 기간": "1년 2개월",
+        "시작일": "2023-05-05",
+        "종료일": "2024-07-19",
+        "수행업무 및 조직 맥락": "[당시 조직 업무 · 동료 근거 기반 추정 · 본인 수행 미확인]<br>- 보안 솔루션 개발"
+      }
+    },
+    {
+      "id": "V350:53",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Azure Adminstrator Associate",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2022-01-17"
+      }
+    },
+    {
+      "id": "V350:54",
+      "member_id": null,
+      "file_id": "V350",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "OCP-DBA",
+        "발급기관": "Oracle",
+        "구분": "Vendor인증",
+        "취득일": "2022-02-23"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V350:8",
+    "total_years": 4.7,
+    "tenure_years": 3.4
+  },
+  "profile_job": [
+    {
+      "row_id": "V350:13",
+      "job": {
+        "raw": "AI",
+        "clean": "AI",
+        "key": "ai"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "AI/Data Development",
+        "clean": "AI/Data Development",
+        "key": "aidatadevelopment"
+      },
+      "level": 2,
+      "career": "4년 8개월",
+      "career_months": 56,
+      "granted_date": {
+        "raw": "2024-07-19",
+        "value": "2024-07-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V350:46",
+      "team": {
+        "raw": "application개발1팀",
+        "clean": "application개발1팀",
+        "key": "application개발1팀"
+      },
+      "assignment_item": [
+        "주요 개발 담당"
+      ],
+      "start_date": {
+        "raw": "2026-02-08",
+        "value": "2026-02-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V350:47",
+      "team": {
+        "raw": "AILab2팀",
+        "clean": "AILab2팀",
+        "key": "ailab2팀"
+      },
+      "assignment_item": [
+        "데이터 분석가"
+      ],
+      "start_date": {
+        "raw": "2024-07-20",
+        "value": "2024-07-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-02-07",
+        "value": "2026-02-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V350:48",
+      "team": {
+        "raw": "보안사업2",
+        "clean": "보안사업2",
+        "key": "보안사업2"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2023-05-05",
+        "value": "2023-05-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-07-19",
+        "value": "2024-07-19",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V350:37",
+      "file_id": "V350",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "clean": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "key": "한국산업인력공단업무데이터마이그레이션",
+        "name": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "year": null,
+        "name_without_year": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국산업인력공단업무데이터마이그레이션",
+        "key_without_suffix": "한국산업인력공단업무데이터마이그레이션",
+        "program_name_key": "한국산업인력공단업무데이터"
+      },
+      "domains": [
+        "공공"
+      ],
+      "clients": [
+        {
+          "raw": "HRDK",
+          "clean": "HRDK",
+          "key": "hrdk",
+          "name": "HRDK",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "모바일 개발자",
+          "clean": "모바일 개발자",
+          "key": "모바일개발자",
+          "role_core": "모바일 개발자",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Pandas",
+          "clean": "Pandas",
+          "key": "pandas",
+          "name": "Pandas"
+        },
+        {
+          "raw": "Transport layer security",
+          "clean": "Transport layer security",
+          "key": "transportlayersecurity",
+          "name": "Transport layer security"
+        }
+      ],
+      "achievement": "마이그레이션 완료 후 데이터 정확도 99% 달성<br>작업 시간 20% 단축",
+      "start_date": {
+        "raw": "20240704",
+        "value": "2024-07-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240708",
+        "value": "2024-07-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V350:38",
+      "file_id": "V350",
+      "line": 38,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK브밴",
+          "clean": "SK브밴",
+          "key": "sk브밴",
+          "name": "SK브밴",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데이터 분석가",
+          "clean": "데이터 분석가",
+          "key": "데이터분석가",
+          "role_core": "데이터 분석가",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "ANSI SQL",
+          "clean": "ANSI SQL",
+          "key": "ansisql",
+          "name": "ANSI SQL"
+        },
+        {
+          "raw": "젠킨스",
+          "clean": "젠킨스",
+          "key": "젠킨스",
+          "name": "젠킨스"
+        },
+        {
+          "raw": "GRAFANA",
+          "clean": "GRAFANA",
+          "key": "grafana",
+          "name": "GRAFANA"
+        },
+        {
+          "raw": "Flaks",
+          "clean": "Flaks",
+          "key": "flaks",
+          "name": "Flaks"
+        }
+      ],
+      "achievement": "고객 문의 처리 시간 40% 단축<br>AI 모델 정확도 90% 이상 달성",
+      "start_date": {
+        "raw": "20240424",
+        "value": "2024-04-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240430",
+        "value": "2024-04-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    },
+    {
+      "row_id": "V350:39",
+      "file_id": "V350",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "clean": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "key": "국민연금공단공공data연계전환1차구축",
+        "name": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "year": null,
+        "name_without_year": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국민연금공단공공data연계전환1차구축",
+        "key_without_suffix": "국민연금공단공공data연계전환1차구축",
+        "program_name_key": "국민연금공단공공data연계"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "국민연금공단",
+          "clean": "국민연금공단",
+          "key": "국민연금공단",
+          "name": "국민연금공단",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [],
+      "skills": [
+        {
+          "raw": "postman",
+          "clean": "postman",
+          "key": "postman",
+          "name": "postman"
+        },
+        {
+          "raw": "aFstAPI",
+          "clean": "aFstAPI",
+          "key": "afstapi",
+          "name": "aFstAPI"
+        },
+        {
+          "raw": "apachespark",
+          "clean": "apachespark",
+          "key": "apachespark",
+          "name": "apachespark"
+        }
+      ],
+      "achievement": "공공 데이터 연계 전환 성공적으로 구축<br>시스템 안정성 개선",
+      "start_date": {
+        "raw": "0년 6개월",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": 6,
+        "error": null
+      },
+      "end_date": {
+        "raw": "",
+        "value": null,
+        "precision": null,
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": true,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V350:40",
+      "file_id": "V350",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "clean": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "key": "제주특별자치도2023년공공시설예약운영sfdc",
+        "name": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "year": 2023,
+        "name_without_year": "제주특별자치도 공공 시설 예약 운영_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "제주특별자치도공공시설예약운영sfdc",
+        "key_without_suffix": "제주특별자치도2023년공공시설예약운영",
+        "program_name_key": "제주특별자치도공공시설예약sfdc"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "JejuProv",
+          "clean": "JejuProv",
+          "key": "jejuprov",
+          "name": "JejuProv",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데이터 분석가; 인프라",
+          "clean": "데이터 분석가; 인프라",
+          "key": "데이터분석가인프라",
+          "role_core": "데이터 분석가",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        },
+        {
+          "raw": "JUNIT",
+          "clean": "JUNIT",
+          "key": "junit",
+          "name": "JUNIT"
+        },
+        {
+          "raw": "oauth 2.0",
+          "clean": "oauth 2.0",
+          "key": "oauth2.0",
+          "name": "oauth 2.0"
+        },
+        {
+          "raw": "Grafana",
+          "clean": "Grafana",
+          "key": "grafana",
+          "name": "Grafana"
+        }
+      ],
+      "achievement": "예약 시스템 운영 안정화<br>고객 만족도 15% 향상",
+      "start_date": {
+        "raw": "20230611",
+        "value": "2023-06-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20231231",
+        "value": "2023-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V350:41",
+      "file_id": "V350",
+      "line": 41,
+      "period_group": null,
+      "project": {
+        "raw": "‘22년 한국철도공사 행정 업무 통합 관리 구축",
+        "clean": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "key": "22년한국철도공사행정업무통합관리구축",
+        "name": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "year": 2022,
+        "name_without_year": "한국철도공사 행정 업무 통합 관리 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사행정업무통합관리구축",
+        "key_without_suffix": "22년한국철도공사행정업무통합관리구축",
+        "program_name_key": "한국철도공사행정업무통합관리"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "철도공",
+          "clean": "철도공",
+          "key": "철도공",
+          "name": "철도공",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데이터 분석가",
+          "clean": "데이터 분석가",
+          "key": "데이터분석가",
+          "role_core": "데이터 분석가",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "APACHE JMETER",
+          "clean": "APACHE JMETER",
+          "key": "apachejmeter",
+          "name": "APACHE JMETER"
+        },
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "Rediss",
+          "clean": "Rediss",
+          "key": "rediss",
+          "name": "Rediss"
+        },
+        {
+          "raw": "자바스크립트",
+          "clean": "자바스크립트",
+          "key": "자바스크립트",
+          "name": "자바스크립트"
+        }
+      ],
+      "achievement": "행정 업무 통합으로 운영 효율 30% 증가<br>관리체계 일원화",
+      "start_date": {
+        "raw": "20230505",
+        "value": "2023-05-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230621",
+        "value": "2023-06-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V350:18",
+      "sentence": "AI와 데이터 처리에 대한 깊은 이해와 경험"
+    },
+    {
+      "row_id": "V350:19",
+      "sentence": "문제 해결 능력을 통한 효율적인 데이터 분석"
+    },
+    {
+      "row_id": "V350:20",
+      "sentence": "팀워크와 협업을 통한 프로젝트 성공 추진"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V350:25",
+      "category": null,
+      "skill": {
+        "raw": "수집",
+        "clean": "수집",
+        "key": "수집"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V350:26",
+      "category": null,
+      "skill": {
+        "raw": "JavaScript",
+        "clean": "JavaScript",
+        "key": "javascript"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V350:27",
+      "category": null,
+      "skill": {
+        "raw": "운영(성능 최적화)",
+        "clean": "운영(성능 최적화)",
+        "key": "운영성능최적화"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V350:28",
+      "category": null,
+      "skill": {
+        "raw": "iOS",
+        "clean": "iOS",
+        "key": "ios"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V350:29",
+      "category": null,
+      "skill": {
+        "raw": "MLOps",
+        "clean": "MLOps",
+        "key": "mlops"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V350:30",
+      "category": null,
+      "skill": {
+        "raw": "Redis",
+        "clean": "Redis",
+        "key": "redis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V350:31",
+      "category": null,
+      "skill": {
+        "raw": "android",
+        "clean": "android",
+        "key": "android"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V350:32",
+      "category": null,
+      "skill": {
+        "raw": "TENSORFLOW",
+        "clean": "TENSORFLOW",
+        "key": "tensorflow"
+      },
+      "proficiency": "중"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V350:53",
+      "name": {
+        "raw": "Azure Adminstrator Associate",
+        "clean": "Azure Adminstrator Associate",
+        "key": "azureadminstratorassociate"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-01-17",
+        "value": "2022-01-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V350:54",
+      "name": {
+        "raw": "OCP-DBA",
+        "clean": "OCP-DBA",
+        "key": "ocpdba"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Oracle",
+        "clean": "Oracle",
+        "key": "oracle",
+        "name": "Oracle",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2022-02-23",
+        "value": "2022-02-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V350:64",
+      "title": "우수 직원상",
+      "award_date": {
+        "raw": "2025-07-21",
+        "value": "2025-07-21",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "경영진",
+      "reason": "예년 대비 성과 향상에 기여함",
+      "errors": []
+    },
+    {
+      "row_id": "V350:65",
+      "title": "최우수 프로젝트상",
+      "award_date": {
+        "raw": "2023-12-28",
+        "value": "2023-12-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "프로젝트 평가위원회",
+      "reason": "프로젝트 성공리에 기여함",
+      "errors": []
+    },
+    {
+      "row_id": "V350:66",
+      "title": "특별 공로상",
+      "award_date": {
+        "raw": "2023-08-07",
+        "value": "2023-08-07",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "인사부",
+      "reason": "조직 혁신에 기여함",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V350:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V350:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[한국산업인력공단] 업무 데이터 마이그레이션",
+      "clean": "[한국산업인력공단] 업무 데이터 마이그레이션",
+      "key": "한국산업인력공단업무데이터마이그레이션",
+      "attrs": {
+        "name": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "year": null,
+        "name_without_year": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "마이그레이션"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국산업인력공단업무데이터마이그레이션",
+        "key_without_suffix": "한국산업인력공단업무데이터마이그레이션",
+        "program_name_key": "한국산업인력공단업무데이터"
+      },
+      "context": {
+        "project": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-04",
+        "end": "2024-07-08",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V350:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "HRDK",
+      "clean": "HRDK",
+      "key": "hrdk",
+      "attrs": {
+        "name": "HRDK",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-04",
+        "end": "2024-07-08",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:37:role:0",
+      "type": "ROLE",
+      "row_id": "V350:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "모바일 개발자",
+      "clean": "모바일 개발자",
+      "key": "모바일개발자",
+      "attrs": {
+        "role_core": "모바일 개발자",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-04",
+        "end": "2024-07-08",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V350:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Pandas",
+      "clean": "Pandas",
+      "key": "pandas",
+      "attrs": {
+        "name": "Pandas"
+      },
+      "context": {
+        "project": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-04",
+        "end": "2024-07-08",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V350:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Transport layer security",
+      "clean": "Transport layer security",
+      "key": "transportlayersecurity",
+      "attrs": {
+        "name": "Transport layer security"
+      },
+      "context": {
+        "project": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-04",
+        "end": "2024-07-08",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V350:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공",
+      "clean": "공공",
+      "key": "공공",
+      "attrs": {},
+      "context": {
+        "project": "[한국산업인력공단] 업무 데이터 마이그레이션",
+        "clients": [
+          "HRDK"
+        ],
+        "domains": [
+          "공공"
+        ],
+        "start": "2024-07-04",
+        "end": "2024-07-08",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V350:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK브밴",
+      "clean": "SK브밴",
+      "key": "sk브밴",
+      "attrs": {
+        "name": "SK브밴",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-04-24",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:38:role:0",
+      "type": "ROLE",
+      "row_id": "V350:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데이터 분석가",
+      "clean": "데이터 분석가",
+      "key": "데이터분석가",
+      "attrs": {
+        "role_core": "데이터 분석가",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-04-24",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V350:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "ANSI SQL",
+      "clean": "ANSI SQL",
+      "key": "ansisql",
+      "attrs": {
+        "name": "ANSI SQL"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-04-24",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V350:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "젠킨스",
+      "clean": "젠킨스",
+      "key": "젠킨스",
+      "attrs": {
+        "name": "젠킨스"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-04-24",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V350:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "GRAFANA",
+      "clean": "GRAFANA",
+      "key": "grafana",
+      "attrs": {
+        "name": "GRAFANA"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-04-24",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:38:skills:3",
+      "type": "SKILL",
+      "row_id": "V350:38",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Flaks",
+      "clean": "Flaks",
+      "key": "flaks",
+      "attrs": {
+        "name": "Flaks"
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-04-24",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V350:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SK브밴"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2024-04-24",
+        "end": "2024-04-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V350:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+      "clean": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+      "key": "국민연금공단공공data연계전환1차구축",
+      "attrs": {
+        "name": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "year": null,
+        "name_without_year": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "stage": 1,
+        "stage_raw": "1차",
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "국민연금공단공공data연계전환1차구축",
+        "key_without_suffix": "국민연금공단공공data연계전환1차구축",
+        "program_name_key": "국민연금공단공공data연계"
+      },
+      "context": {
+        "project": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 6,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V350:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "국민연금공단",
+      "clean": "국민연금공단",
+      "key": "국민연금공단",
+      "attrs": {
+        "name": "국민연금공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 6,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V350:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "postman",
+      "clean": "postman",
+      "key": "postman",
+      "attrs": {
+        "name": "postman"
+      },
+      "context": {
+        "project": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 6,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V350:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "aFstAPI",
+      "clean": "aFstAPI",
+      "key": "afstapi",
+      "attrs": {
+        "name": "aFstAPI"
+      },
+      "context": {
+        "project": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 6,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:39:skills:2",
+      "type": "SKILL",
+      "row_id": "V350:39",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "apachespark",
+      "clean": "apachespark",
+      "key": "apachespark",
+      "attrs": {
+        "name": "apachespark"
+      },
+      "context": {
+        "project": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 6,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V350:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "[국민연금공단] 공공 Data 연계 전환 1차 구축",
+        "clients": [
+          "국민연금공단"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": null,
+        "end": null,
+        "ongoing": false,
+        "duration_months": 6,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V350:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+      "clean": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+      "key": "제주특별자치도2023년공공시설예약운영sfdc",
+      "attrs": {
+        "name": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "year": 2023,
+        "name_without_year": "제주특별자치도 공공 시설 예약 운영_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "제주특별자치도공공시설예약운영sfdc",
+        "key_without_suffix": "제주특별자치도2023년공공시설예약운영",
+        "program_name_key": "제주특별자치도공공시설예약sfdc"
+      },
+      "context": {
+        "project": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "clients": [
+          "JejuProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-06-11",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V350:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "JejuProv",
+      "clean": "JejuProv",
+      "key": "jejuprov",
+      "attrs": {
+        "name": "JejuProv",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "clients": [
+          "JejuProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-06-11",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:40:role:0",
+      "type": "ROLE",
+      "row_id": "V350:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데이터 분석가; 인프라",
+      "clean": "데이터 분석가; 인프라",
+      "key": "데이터분석가인프라",
+      "attrs": {
+        "role_core": "데이터 분석가",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "clients": [
+          "JejuProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-06-11",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V350:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "clients": [
+          "JejuProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-06-11",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V350:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "JUNIT",
+      "clean": "JUNIT",
+      "key": "junit",
+      "attrs": {
+        "name": "JUNIT"
+      },
+      "context": {
+        "project": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "clients": [
+          "JejuProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-06-11",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:40:skills:2",
+      "type": "SKILL",
+      "row_id": "V350:40",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "oauth 2.0",
+      "clean": "oauth 2.0",
+      "key": "oauth2.0",
+      "attrs": {
+        "name": "oauth 2.0"
+      },
+      "context": {
+        "project": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "clients": [
+          "JejuProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-06-11",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:40:skills:3",
+      "type": "SKILL",
+      "row_id": "V350:40",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Grafana",
+      "clean": "Grafana",
+      "key": "grafana",
+      "attrs": {
+        "name": "Grafana"
+      },
+      "context": {
+        "project": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "clients": [
+          "JejuProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-06-11",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V350:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "제주특별자치도 2023년 공공 시설 예약 운영_SFDC",
+        "clients": [
+          "JejuProv"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-06-11",
+        "end": "2023-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:41:project:0",
+      "type": "PROJECT",
+      "row_id": "V350:41",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘22년 한국철도공사 행정 업무 통합 관리 구축",
+      "clean": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+      "key": "22년한국철도공사행정업무통합관리구축",
+      "attrs": {
+        "name": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "year": 2022,
+        "name_without_year": "한국철도공사 행정 업무 통합 관리 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사행정업무통합관리구축",
+        "key_without_suffix": "22년한국철도공사행정업무통합관리구축",
+        "program_name_key": "한국철도공사행정업무통합관리"
+      },
+      "context": {
+        "project": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-05-05",
+        "end": "2023-06-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V350:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "철도공",
+      "clean": "철도공",
+      "key": "철도공",
+      "attrs": {
+        "name": "철도공",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-05-05",
+        "end": "2023-06-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:41:role:0",
+      "type": "ROLE",
+      "row_id": "V350:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데이터 분석가",
+      "clean": "데이터 분석가",
+      "key": "데이터분석가",
+      "attrs": {
+        "role_core": "데이터 분석가",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-05-05",
+        "end": "2023-06-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:41:skills:0",
+      "type": "SKILL",
+      "row_id": "V350:41",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "APACHE JMETER",
+      "clean": "APACHE JMETER",
+      "key": "apachejmeter",
+      "attrs": {
+        "name": "APACHE JMETER"
+      },
+      "context": {
+        "project": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-05-05",
+        "end": "2023-06-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:41:skills:1",
+      "type": "SKILL",
+      "row_id": "V350:41",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-05-05",
+        "end": "2023-06-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:41:skills:2",
+      "type": "SKILL",
+      "row_id": "V350:41",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Rediss",
+      "clean": "Rediss",
+      "key": "rediss",
+      "attrs": {
+        "name": "Rediss"
+      },
+      "context": {
+        "project": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-05-05",
+        "end": "2023-06-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:41:skills:3",
+      "type": "SKILL",
+      "row_id": "V350:41",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "자바스크립트",
+      "clean": "자바스크립트",
+      "key": "자바스크립트",
+      "attrs": {
+        "name": "자바스크립트"
+      },
+      "context": {
+        "project": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-05-05",
+        "end": "2023-06-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V350:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "'22년 한국철도공사 행정 업무 통합 관리 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2023-05-05",
+        "end": "2023-06-21",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V350:46:team:0",
+      "type": "TEAM",
+      "row_id": "V350:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "application개발1팀",
+      "clean": "application개발1팀",
+      "key": "application개발1팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-02-08",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V350:47:team:0",
+      "type": "TEAM",
+      "row_id": "V350:47",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "AILab2팀",
+      "clean": "AILab2팀",
+      "key": "ailab2팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-07-20",
+        "end": "2026-02-07",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V350:48:team:0",
+      "type": "TEAM",
+      "row_id": "V350:48",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "보안사업2",
+      "clean": "보안사업2",
+      "key": "보안사업2",
+      "attrs": {},
+      "context": {
+        "start": "2023-05-05",
+        "end": "2024-07-19",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V350:13:job:0",
+      "type": "JOB",
+      "row_id": "V350:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "AI",
+      "clean": "AI",
+      "key": "ai",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V350:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V350:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V350:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V350:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "AI/Data Development",
+      "clean": "AI/Data Development",
+      "key": "aidatadevelopment",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V350:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V350:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "수집",
+      "clean": "수집",
+      "key": "수집",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V350:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V350:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JavaScript",
+      "clean": "JavaScript",
+      "key": "javascript",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V350:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V350:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "운영(성능 최적화)",
+      "clean": "운영(성능 최적화)",
+      "key": "운영성능최적화",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V350:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V350:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "iOS",
+      "clean": "iOS",
+      "key": "ios",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V350:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V350:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "MLOps",
+      "clean": "MLOps",
+      "key": "mlops",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V350:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V350:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Redis",
+      "clean": "Redis",
+      "key": "redis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V350:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V350:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "android",
+      "clean": "android",
+      "key": "android",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V350:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V350:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "TENSORFLOW",
+      "clean": "TENSORFLOW",
+      "key": "tensorflow",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V350:53:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V350:53",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Azure Adminstrator Associate",
+      "clean": "Azure Adminstrator Associate",
+      "key": "azureadminstratorassociate",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-01-17",
+        "name": "Azure Adminstrator Associate",
+        "issuer": "Microsoft"
+      }
+    },
+    {
+      "mention_id": "V350:54:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V350:54",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "OCP-DBA",
+      "clean": "OCP-DBA",
+      "key": "ocpdba",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2022-02-23",
+        "name": "OCP-DBA",
+        "issuer": "Oracle"
+      }
+    }
+  ]
+}

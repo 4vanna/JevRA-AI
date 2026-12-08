@@ -1,0 +1,1722 @@
+{
+  "file_id": "V333",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V333:8",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "2.6년",
+        "근속연수": "2.6년"
+      }
+    },
+    {
+      "id": "V333:13",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Cloud/Infra Engineering",
+        "직무등급": "Associate",
+        "스킬셋": "Middleware/Database Eng.",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "2년 7개월",
+        "스킬셋 부여일": "2026-08-05",
+        "설명": "• 클라우드 및 인프라 엔지니어링 분야에서의 전문 지식 경험이 있음.<br>• 클라우드 솔루션 설계 및 실무 경험 보유<br>• 팀 프로젝트에서 주요 역할 수행"
+      }
+    },
+    {
+      "id": "V333:25",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "css",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V333:26",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V333:27",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "SPRING",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V333:28",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V333:29",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Nginx",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V333:30",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Html",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V333:35",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 35,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "고객사": "철도공",
+        "도메인": "공공기관",
+        "수행역할": "인프라 PM",
+        "시작일": "20250506",
+        "종료일": "20250930",
+        "보유기술": "css, NPM / Spring Framework 3.x<br>그라파나",
+        "고객커버범위": "-",
+        "주요성과": "프로젝트 일정 15% 단축<br>고객 요구사항 100% 반영"
+      }
+    },
+    {
+      "id": "V333:36",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 36,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "고객사": "해당사항 없음",
+        "도메인": "1금융",
+        "수행역할": "인프라DBA",
+        "시작일": "20250115",
+        "종료일": "20251224",
+        "보유기술": "Nginx / pgvector/ansible",
+        "고객커버범위": "-",
+        "주요성과": "AI 상담 품질 15% 향상<br>시스템 가동률 99.9% 달성<br>운영 비용 20% 절감"
+      }
+    },
+    {
+      "id": "V333:37",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 37,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "고객사": "SKInno",
+        "도메인": "제조_대내_Process",
+        "수행역할": "운영AA",
+        "시작일": "20240523",
+        "종료일": "20240523",
+        "보유기술": "ansible, Rediss / Lnux, Mockito, html",
+        "고객커버범위": "-",
+        "주요성과": "API 성능 20% 향상<br>시스템 안정성 99% 유지<br>데이터 처리량 50% 증가"
+      }
+    },
+    {
+      "id": "V333:42",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 42,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Infra운영2팀",
+        "발령 기간": "0년 6개월",
+        "시작일": "2026-05-15",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- Infra 운영 지원 — 운영 지원"
+      }
+    },
+    {
+      "id": "V333:43",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 43,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Data Center2팀",
+        "발령 기간": "0년 7개월",
+        "시작일": "2025-10-13",
+        "종료일": "2026-05-14",
+        "수행업무 및 조직 맥락": "[본인 작성 · 성과노트 과제]<br>- 성과 노트 진행<br>- 데이터 관리"
+      }
+    },
+    {
+      "id": "V333:44",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 44,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "공공사업 1팀",
+        "발령 기간": "1년 4개월",
+        "시작일": "2024-06-13",
+        "종료일": "2025-10-12",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 한국철도공사 2024년 문서 기록 관리 실적 정산 전환 구축 — DBA<br>- 카카오뱅크 2025년 고객 상담 AI 플랫폼 운영 — 사업관리자<br>- 고객 상담 시스템 운영 — 운영 지원"
+      }
+    },
+    {
+      "id": "V333:45",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 45,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "금융서비스5 팀",
+        "발령 기간": "0년 3개월",
+        "시작일": "2024-03-08",
+        "종료일": "2024-06-12",
+        "수행업무 및 조직 맥락": ""
+      }
+    },
+    {
+      "id": "V333:50",
+      "member_id": null,
+      "file_id": "V333",
+      "line": 50,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "CEH",
+        "발급기관": "EC-Council",
+        "구분": "국제인증",
+        "취득일": "2021-10-31"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V333:8",
+    "total_years": 2.6,
+    "tenure_years": 2.6
+  },
+  "profile_job": [
+    {
+      "row_id": "V333:13",
+      "job": {
+        "raw": "Cloud/Infra Engineering",
+        "clean": "Cloud/Infra Engineering",
+        "key": "cloudinfraengineering"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Middleware/Database Eng.",
+        "clean": "Middleware/Database Eng.",
+        "key": "middlewaredatabaseeng"
+      },
+      "level": 1,
+      "career": "2년 7개월",
+      "career_months": 31,
+      "granted_date": {
+        "raw": "2026-08-05",
+        "value": "2026-08-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V333:42",
+      "team": {
+        "raw": "Infra운영2팀",
+        "clean": "Infra운영2팀",
+        "key": "infra운영2팀"
+      },
+      "assignment_item": [
+        "운영 지원"
+      ],
+      "start_date": {
+        "raw": "2026-05-15",
+        "value": "2026-05-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V333:43",
+      "team": {
+        "raw": "Data Center2팀",
+        "clean": "Data Center2팀",
+        "key": "datacenter2팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2025-10-13",
+        "value": "2025-10-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-05-14",
+        "value": "2026-05-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V333:44",
+      "team": {
+        "raw": "공공사업 1팀",
+        "clean": "공공사업 1팀",
+        "key": "공공사업1팀"
+      },
+      "assignment_item": [
+        "DBA",
+        "사업관리자",
+        "운영 지원"
+      ],
+      "start_date": {
+        "raw": "2024-06-13",
+        "value": "2024-06-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2025-10-12",
+        "value": "2025-10-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V333:45",
+      "team": {
+        "raw": "금융서비스5 팀",
+        "clean": "금융서비스5 팀",
+        "key": "금융서비스5팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2024-03-08",
+        "value": "2024-03-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2024-06-12",
+        "value": "2024-06-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V333:35",
+      "file_id": "V333",
+      "line": 35,
+      "period_group": null,
+      "project": {
+        "raw": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "clean": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "key": "한국철도공사2022년문서기록관리실적정산전환구축",
+        "name": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "year": 2022,
+        "name_without_year": "한국철도공사 문서 기록/관리 실적 정산 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사문서기록관리실적정산전환구축",
+        "key_without_suffix": "한국철도공사2022년문서기록관리실적정산전환구축",
+        "program_name_key": "한국철도공사문서기록관리실적정산"
+      },
+      "domains": [
+        "공공기관"
+      ],
+      "clients": [
+        {
+          "raw": "철도공",
+          "clean": "철도공",
+          "key": "철도공",
+          "name": "철도공",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PM",
+          "clean": "인프라 PM",
+          "key": "인프라pm",
+          "role_core": "PM",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "css",
+          "clean": "css",
+          "key": "css",
+          "name": "css"
+        },
+        {
+          "raw": "NPM",
+          "clean": "NPM",
+          "key": "npm",
+          "name": "NPM"
+        },
+        {
+          "raw": "Spring Framework 3.x",
+          "clean": "Spring Framework 3.x",
+          "key": "springframework3.x",
+          "name": "Spring Framework 3.x"
+        },
+        {
+          "raw": "그라파나",
+          "clean": "그라파나",
+          "key": "그라파나",
+          "name": "그라파나"
+        }
+      ],
+      "achievement": "프로젝트 일정 15% 단축<br>고객 요구사항 100% 반영",
+      "start_date": {
+        "raw": "20250506",
+        "value": "2025-05-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20250930",
+        "value": "2025-09-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V333:36",
+      "file_id": "V333",
+      "line": 36,
+      "period_group": null,
+      "project": {
+        "raw": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "clean": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "key": "카카오뱅크25년고객상담ai플랫폼운영sfdc",
+        "name": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "year": 2025,
+        "name_without_year": "카카오뱅크 고객 상담 AI 플랫폼 운영_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크고객상담ai플랫폼운영sfdc",
+        "key_without_suffix": "카카오뱅크25년고객상담ai플랫폼운영",
+        "program_name_key": "카카오뱅크고객상담ai플랫폼sfdc"
+      },
+      "domains": [
+        "1금융"
+      ],
+      "clients": [],
+      "roles": [
+        {
+          "raw": "인프라DBA",
+          "clean": "인프라DBA",
+          "key": "인프라dba",
+          "role_core": "DBA",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Nginx",
+          "clean": "Nginx",
+          "key": "nginx",
+          "name": "Nginx"
+        },
+        {
+          "raw": "pgvector",
+          "clean": "pgvector",
+          "key": "pgvector",
+          "name": "pgvector"
+        },
+        {
+          "raw": "ansible",
+          "clean": "ansible",
+          "key": "ansible",
+          "name": "ansible"
+        }
+      ],
+      "achievement": "AI 상담 품질 15% 향상<br>시스템 가동률 99.9% 달성<br>운영 비용 20% 절감",
+      "start_date": {
+        "raw": "20250115",
+        "value": "2025-01-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20251224",
+        "value": "2025-12-24",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": null,
+      "flags": {
+        "internal_unclear": true,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V333:37",
+      "file_id": "V333",
+      "line": 37,
+      "period_group": null,
+      "project": {
+        "raw": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clean": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "key": "sk이노베이션공정생산실적관리고도화",
+        "name": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "year": null,
+        "name_without_year": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk이노베이션공정생산실적관리고도화",
+        "key_without_suffix": "sk이노베이션공정생산실적관리고도화",
+        "program_name_key": "sk이노베이션공정생산실적관리"
+      },
+      "domains": [
+        "제조_대내_Process"
+      ],
+      "clients": [
+        {
+          "raw": "SKInno",
+          "clean": "SKInno",
+          "key": "skinno",
+          "name": "SKInno",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "운영AA",
+          "clean": "운영AA",
+          "key": "운영aa",
+          "role_core": "AA",
+          "detail": "운영",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "ansible",
+          "clean": "ansible",
+          "key": "ansible",
+          "name": "ansible"
+        },
+        {
+          "raw": "Rediss",
+          "clean": "Rediss",
+          "key": "rediss",
+          "name": "Rediss"
+        },
+        {
+          "raw": "Lnux",
+          "clean": "Lnux",
+          "key": "lnux",
+          "name": "Lnux"
+        },
+        {
+          "raw": "Mockito",
+          "clean": "Mockito",
+          "key": "mockito",
+          "name": "Mockito"
+        },
+        {
+          "raw": "html",
+          "clean": "html",
+          "key": "html",
+          "name": "html"
+        }
+      ],
+      "achievement": "API 성능 20% 향상<br>시스템 안정성 99% 유지<br>데이터 처리량 50% 증가",
+      "start_date": {
+        "raw": "20240523",
+        "value": "2024-05-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240523",
+        "value": "2024-05-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V333:18",
+      "sentence": "미들웨어 및 데이터베이스 설계와 최적화 경험 보유"
+    },
+    {
+      "row_id": "V333:19",
+      "sentence": "클라우드 인프라 구축 및 운영에 대한 깊은 이해"
+    },
+    {
+      "row_id": "V333:20",
+      "sentence": "고객 요구사항 분석 및 솔루션 제공 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V333:25",
+      "category": null,
+      "skill": {
+        "raw": "css",
+        "clean": "css",
+        "key": "css"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V333:26",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V333:27",
+      "category": null,
+      "skill": {
+        "raw": "SPRING",
+        "clean": "SPRING",
+        "key": "spring"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V333:28",
+      "category": null,
+      "skill": {
+        "raw": "Redis",
+        "clean": "Redis",
+        "key": "redis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V333:29",
+      "category": null,
+      "skill": {
+        "raw": "Nginx",
+        "clean": "Nginx",
+        "key": "nginx"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V333:30",
+      "category": null,
+      "skill": {
+        "raw": "Html",
+        "clean": "Html",
+        "key": "html"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V333:50",
+      "name": {
+        "raw": "CEH",
+        "clean": "CEH",
+        "key": "ceh"
+      },
+      "cert_type": "국제인증",
+      "issuer": {
+        "raw": "EC-Council",
+        "clean": "EC-Council",
+        "key": "eccouncil",
+        "name": "EC-Council",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-10-31",
+        "value": "2021-10-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V333:60",
+      "title": "우수 성과 포상",
+      "award_date": {
+        "raw": "2024-10-23",
+        "value": "2024-10-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "공공사업 1팀",
+      "reason": "향상된 시스템 성능으로 인한 비용 절감에 기여",
+      "errors": []
+    },
+    {
+      "row_id": "V333:61",
+      "title": "최우수 프로젝트팀",
+      "award_date": {
+        "raw": "2026-01-03",
+        "value": "2026-01-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "Infra운영2팀",
+      "reason": "안정적 운영으로 고객 만족도 향상 실현",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V333:35:project:0",
+      "type": "PROJECT",
+      "row_id": "V333:35",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+      "clean": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+      "key": "한국철도공사2022년문서기록관리실적정산전환구축",
+      "attrs": {
+        "name": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "year": 2022,
+        "name_without_year": "한국철도공사 문서 기록/관리 실적 정산 전환 구축",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "전환",
+          "구축"
+        ],
+        "business_type": "구축",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "한국철도공사문서기록관리실적정산전환구축",
+        "key_without_suffix": "한국철도공사2022년문서기록관리실적정산전환구축",
+        "program_name_key": "한국철도공사문서기록관리실적정산"
+      },
+      "context": {
+        "project": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-05-06",
+        "end": "2025-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:35:client:0",
+      "type": "CLIENT",
+      "row_id": "V333:35",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "철도공",
+      "clean": "철도공",
+      "key": "철도공",
+      "attrs": {
+        "name": "철도공",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-05-06",
+        "end": "2025-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:35:role:0",
+      "type": "ROLE",
+      "row_id": "V333:35",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PM",
+      "clean": "인프라 PM",
+      "key": "인프라pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-05-06",
+        "end": "2025-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:35:skills:0",
+      "type": "SKILL",
+      "row_id": "V333:35",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {
+        "name": "css"
+      },
+      "context": {
+        "project": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-05-06",
+        "end": "2025-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:35:skills:1",
+      "type": "SKILL",
+      "row_id": "V333:35",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "NPM",
+      "clean": "NPM",
+      "key": "npm",
+      "attrs": {
+        "name": "NPM"
+      },
+      "context": {
+        "project": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-05-06",
+        "end": "2025-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:35:skills:2",
+      "type": "SKILL",
+      "row_id": "V333:35",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Spring Framework 3.x",
+      "clean": "Spring Framework 3.x",
+      "key": "springframework3.x",
+      "attrs": {
+        "name": "Spring Framework 3.x"
+      },
+      "context": {
+        "project": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-05-06",
+        "end": "2025-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:35:skills:3",
+      "type": "SKILL",
+      "row_id": "V333:35",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "그라파나",
+      "clean": "그라파나",
+      "key": "그라파나",
+      "attrs": {
+        "name": "그라파나"
+      },
+      "context": {
+        "project": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-05-06",
+        "end": "2025-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:35:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V333:35",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "clean": "공공기관",
+      "key": "공공기관",
+      "attrs": {},
+      "context": {
+        "project": "한국철도공사 2022년 문서 기록/관리 실적 정산 전환 구축",
+        "clients": [
+          "철도공"
+        ],
+        "domains": [
+          "공공기관"
+        ],
+        "start": "2025-05-06",
+        "end": "2025-09-30",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:36:project:0",
+      "type": "PROJECT",
+      "row_id": "V333:36",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+      "clean": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+      "key": "카카오뱅크25년고객상담ai플랫폼운영sfdc",
+      "attrs": {
+        "name": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "year": 2025,
+        "name_without_year": "카카오뱅크 고객 상담 AI 플랫폼 운영_SFDC",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "SFDC",
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크고객상담ai플랫폼운영sfdc",
+        "key_without_suffix": "카카오뱅크25년고객상담ai플랫폼운영",
+        "program_name_key": "카카오뱅크고객상담ai플랫폼sfdc"
+      },
+      "context": {
+        "project": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "clients": [],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-12-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:36:role:0",
+      "type": "ROLE",
+      "row_id": "V333:36",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라DBA",
+      "clean": "인프라DBA",
+      "key": "인프라dba",
+      "attrs": {
+        "role_core": "DBA",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "clients": [],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-12-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:36:skills:0",
+      "type": "SKILL",
+      "row_id": "V333:36",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Nginx",
+      "clean": "Nginx",
+      "key": "nginx",
+      "attrs": {
+        "name": "Nginx"
+      },
+      "context": {
+        "project": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "clients": [],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-12-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:36:skills:1",
+      "type": "SKILL",
+      "row_id": "V333:36",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "pgvector",
+      "clean": "pgvector",
+      "key": "pgvector",
+      "attrs": {
+        "name": "pgvector"
+      },
+      "context": {
+        "project": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "clients": [],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-12-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:36:skills:2",
+      "type": "SKILL",
+      "row_id": "V333:36",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "ansible",
+      "clean": "ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "ansible"
+      },
+      "context": {
+        "project": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "clients": [],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-12-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:36:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V333:36",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "1금융",
+      "clean": "1금융",
+      "key": "1금융",
+      "attrs": {},
+      "context": {
+        "project": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC",
+        "clients": [],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2025-01-15",
+        "end": "2025-12-24",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:37:project:0",
+      "type": "PROJECT",
+      "row_id": "V333:37",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK이노베이션 공정 생산 실적 관리 고도화",
+      "clean": "SK이노베이션 공정 생산 실적 관리 고도화",
+      "key": "sk이노베이션공정생산실적관리고도화",
+      "attrs": {
+        "name": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "year": null,
+        "name_without_year": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk이노베이션공정생산실적관리고도화",
+        "key_without_suffix": "sk이노베이션공정생산실적관리고도화",
+        "program_name_key": "sk이노베이션공정생산실적관리"
+      },
+      "context": {
+        "project": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2024-05-23",
+        "end": "2024-05-23",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:37:client:0",
+      "type": "CLIENT",
+      "row_id": "V333:37",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKInno",
+      "clean": "SKInno",
+      "key": "skinno",
+      "attrs": {
+        "name": "SKInno",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2024-05-23",
+        "end": "2024-05-23",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:37:role:0",
+      "type": "ROLE",
+      "row_id": "V333:37",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영AA",
+      "clean": "운영AA",
+      "key": "운영aa",
+      "attrs": {
+        "role_core": "AA",
+        "detail": "운영",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2024-05-23",
+        "end": "2024-05-23",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:37:skills:0",
+      "type": "SKILL",
+      "row_id": "V333:37",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "ansible",
+      "clean": "ansible",
+      "key": "ansible",
+      "attrs": {
+        "name": "ansible"
+      },
+      "context": {
+        "project": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2024-05-23",
+        "end": "2024-05-23",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:37:skills:1",
+      "type": "SKILL",
+      "row_id": "V333:37",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Rediss",
+      "clean": "Rediss",
+      "key": "rediss",
+      "attrs": {
+        "name": "Rediss"
+      },
+      "context": {
+        "project": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2024-05-23",
+        "end": "2024-05-23",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:37:skills:2",
+      "type": "SKILL",
+      "row_id": "V333:37",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "Lnux",
+      "clean": "Lnux",
+      "key": "lnux",
+      "attrs": {
+        "name": "Lnux"
+      },
+      "context": {
+        "project": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2024-05-23",
+        "end": "2024-05-23",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:37:skills:3",
+      "type": "SKILL",
+      "row_id": "V333:37",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Mockito",
+      "clean": "Mockito",
+      "key": "mockito",
+      "attrs": {
+        "name": "Mockito"
+      },
+      "context": {
+        "project": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2024-05-23",
+        "end": "2024-05-23",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:37:skills:4",
+      "type": "SKILL",
+      "row_id": "V333:37",
+      "source_field": "skills",
+      "fragment_index": 4,
+      "raw": "html",
+      "clean": "html",
+      "key": "html",
+      "attrs": {
+        "name": "html"
+      },
+      "context": {
+        "project": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2024-05-23",
+        "end": "2024-05-23",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:37:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V333:37",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조_대내_Process",
+      "clean": "제조_대내_Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "SK이노베이션 공정 생산 실적 관리 고도화",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2024-05-23",
+        "end": "2024-05-23",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V333:42:team:0",
+      "type": "TEAM",
+      "row_id": "V333:42",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Infra운영2팀",
+      "clean": "Infra운영2팀",
+      "key": "infra운영2팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-05-15",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V333:43:team:0",
+      "type": "TEAM",
+      "row_id": "V333:43",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Data Center2팀",
+      "clean": "Data Center2팀",
+      "key": "datacenter2팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-10-13",
+        "end": "2026-05-14",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V333:44:team:0",
+      "type": "TEAM",
+      "row_id": "V333:44",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "공공사업 1팀",
+      "clean": "공공사업 1팀",
+      "key": "공공사업1팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-06-13",
+        "end": "2025-10-12",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V333:45:team:0",
+      "type": "TEAM",
+      "row_id": "V333:45",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "금융서비스5 팀",
+      "clean": "금융서비스5 팀",
+      "key": "금융서비스5팀",
+      "attrs": {},
+      "context": {
+        "start": "2024-03-08",
+        "end": "2024-06-12",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V333:13:job:0",
+      "type": "JOB",
+      "row_id": "V333:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Cloud/Infra Engineering",
+      "clean": "Cloud/Infra Engineering",
+      "key": "cloudinfraengineering",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Middleware/Database Eng."
+      }
+    },
+    {
+      "mention_id": "V333:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V333:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Middleware/Database Eng."
+      }
+    },
+    {
+      "mention_id": "V333:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V333:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Middleware/Database Eng.",
+      "clean": "Middleware/Database Eng.",
+      "key": "middlewaredatabaseeng",
+      "attrs": {},
+      "context": {
+        "job": "Cloud/Infra Engineering",
+        "job_grade": "Associate",
+        "skillset": "Middleware/Database Eng."
+      }
+    },
+    {
+      "mention_id": "V333:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V333:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "css",
+      "clean": "css",
+      "key": "css",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V333:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V333:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V333:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V333:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "SPRING",
+      "clean": "SPRING",
+      "key": "spring",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V333:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V333:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Redis",
+      "clean": "Redis",
+      "key": "redis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V333:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V333:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Nginx",
+      "clean": "Nginx",
+      "key": "nginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V333:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V333:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Html",
+      "clean": "Html",
+      "key": "html",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V333:50:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V333:50",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "CEH",
+      "clean": "CEH",
+      "key": "ceh",
+      "attrs": {},
+      "context": {
+        "cert_type": "국제인증",
+        "acquired": "2021-10-31",
+        "name": "CEH",
+        "issuer": "EC-Council"
+      }
+    }
+  ]
+}

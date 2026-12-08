@@ -1,0 +1,1172 @@
+{
+  "file_id": "V420",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V420:8",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.2년",
+        "근속연수": "0.2년"
+      }
+    },
+    {
+      "id": "V420:13",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Biz. Supporting",
+        "직무등급": "Associate",
+        "스킬셋": "Governance & Public Mgmt.",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 3개월",
+        "스킬셋 부여일": "2026-10-18",
+        "설명": "• 거버넌스 및 공공 관리 스킬을 활용한 비즈니스 지원<br>• 효과적인 프로젝트 관리 및 조율 능력 보유<br>• 직무에 대한 전문성이 뒷받침되기 때문<br>• 업무 수행 통해 성과를 도출한 경험이 있기 때문"
+      }
+    },
+    {
+      "id": "V420:25",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "spring",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V420:26",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Linux",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V420:27",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "방화벽",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V420:28",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V420:33",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2026년_서비스관제운영9",
+        "고객사": "SK플랫",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "운영 엔지니어",
+        "시작일": "20260814",
+        "종료일": "현재",
+        "보유기술": "깃/TRIVY, argocd / Keyloak",
+        "고객커버범위": "-",
+        "주요성과": "시스템 가용성 99.9% 유지<br>운영 자동화 도구 도입으로 효율성 향상"
+      }
+    },
+    {
+      "id": "V420:34",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2026년_공정생산운영3",
+        "고객사": "SKInno",
+        "도메인": "제조_대내_Process",
+        "수행역할": "2011~2016 ERP 유지보수 사업 수행 / Project Management Office / 매년 26억 이상 규모",
+        "시작일": "20260727",
+        "종료일": "현재",
+        "보유기술": "Spring Framework 3.x / linux",
+        "고객커버범위": "-",
+        "주요성과": "생산 공정 데이터 시각화를 통한 관리 체계 개선"
+      }
+    },
+    {
+      "id": "V420:39",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 39,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "platform운영3팀",
+        "발령 기간": "0년 7개월",
+        "시작일": "2026-07-27",
+        "종료일": "2027-02-12",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK플래닛 2026년 서비스 운영 관제 운영 — 운영 엔지니어"
+      }
+    },
+    {
+      "id": "V420:44",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "인터넷정보 기사",
+        "발급기관": "동아일보사",
+        "구분": "기타",
+        "취득일": "2026-05-03"
+      }
+    },
+    {
+      "id": "V420:45",
+      "member_id": null,
+      "file_id": "V420",
+      "line": 45,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Certified Kubernetes Application Developer (Ckad)",
+        "발급기관": "The Linux Foundation",
+        "구분": "Vendor인증",
+        "취득일": "2025-05-03"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V420:8",
+    "total_years": 0.2,
+    "tenure_years": 0.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V420:13",
+      "job": {
+        "raw": "Biz. Supporting",
+        "clean": "Biz. Supporting",
+        "key": "biz.supporting"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "Governance & Public Mgmt.",
+        "clean": "Governance & Public Mgmt.",
+        "key": "governance&publicmgmt"
+      },
+      "level": 1,
+      "career": "0년 3개월",
+      "career_months": 3,
+      "granted_date": {
+        "raw": "2026-10-18",
+        "value": "2026-10-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V420:39",
+      "team": {
+        "raw": "platform운영3팀",
+        "clean": "platform운영3팀",
+        "key": "platform운영3팀"
+      },
+      "assignment_item": [
+        "운영 엔지니어"
+      ],
+      "start_date": {
+        "raw": "2026-07-27",
+        "value": "2026-07-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2027-02-12",
+        "value": "2027-02-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V420:33",
+      "file_id": "V420",
+      "line": 33,
+      "period_group": null,
+      "project": {
+        "raw": "2026년_서비스관제운영9",
+        "clean": "2026년_서비스관제운영9",
+        "key": "2026년서비스관제운영9",
+        "name": "2026년_서비스관제운영9",
+        "year": 2026,
+        "name_without_year": "서비스관제운영9",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서비스관제운영9",
+        "key_without_suffix": "2026년서비스관제운영9",
+        "program_name_key": "서비스관제9"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "SK플랫",
+          "clean": "SK플랫",
+          "key": "sk플랫",
+          "name": "SK플랫",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "운영 엔지니어",
+          "clean": "운영 엔지니어",
+          "key": "운영엔지니어",
+          "role_core": "운영 엔지니어",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "깃",
+          "clean": "깃",
+          "key": "깃",
+          "name": "깃"
+        },
+        {
+          "raw": "TRIVY",
+          "clean": "TRIVY",
+          "key": "trivy",
+          "name": "TRIVY"
+        },
+        {
+          "raw": "argocd",
+          "clean": "argocd",
+          "key": "argocd",
+          "name": "argocd"
+        },
+        {
+          "raw": "Keyloak",
+          "clean": "Keyloak",
+          "key": "keyloak",
+          "name": "Keyloak"
+        }
+      ],
+      "achievement": "시스템 가용성 99.9% 유지<br>운영 자동화 도구 도입으로 효율성 향상",
+      "start_date": {
+        "raw": "20260814",
+        "value": "2026-08-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V420:34",
+      "file_id": "V420",
+      "line": 34,
+      "period_group": null,
+      "project": {
+        "raw": "2026년_공정생산운영3",
+        "clean": "2026년_공정생산운영3",
+        "key": "2026년공정생산운영3",
+        "name": "2026년_공정생산운영3",
+        "year": 2026,
+        "name_without_year": "공정생산운영3",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "공정생산운영3",
+        "key_without_suffix": "2026년공정생산운영3",
+        "program_name_key": "공정생산3"
+      },
+      "domains": [
+        "제조_대내_Process"
+      ],
+      "clients": [
+        {
+          "raw": "SKInno",
+          "clean": "SKInno",
+          "key": "skinno",
+          "name": "SKInno",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "2011~2016 ERP 유지보수 사업 수행",
+          "clean": "2011~2016 ERP 유지보수 사업 수행",
+          "key": "20112016erp유지보수사업수행",
+          "role_core": null,
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": true,
+          "merged_raws": []
+        },
+        {
+          "raw": "Project Management Office",
+          "clean": "Project Management Office",
+          "key": "projectmanagementoffice",
+          "role_core": null,
+          "detail": "Project Management Office",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        },
+        {
+          "raw": "매년 26억 이상 규모",
+          "clean": "매년 26억 이상 규모",
+          "key": "매년26억이상규모",
+          "role_core": null,
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": true,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Spring Framework 3.x",
+          "clean": "Spring Framework 3.x",
+          "key": "springframework3.x",
+          "name": "Spring Framework 3.x"
+        },
+        {
+          "raw": "linux",
+          "clean": "linux",
+          "key": "linux",
+          "name": "linux"
+        }
+      ],
+      "achievement": "생산 공정 데이터 시각화를 통한 관리 체계 개선",
+      "start_date": {
+        "raw": "20260727",
+        "value": "2026-07-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": true,
+        "role_title_only": false,
+        "role_is_description": true
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V420:18",
+      "sentence": "체계적인 거버넌스 구축 및 관리 역량"
+    },
+    {
+      "row_id": "V420:19",
+      "sentence": "공공 관리 분야의 전문 지식 보유"
+    },
+    {
+      "row_id": "V420:20",
+      "sentence": "프로젝트 관리 및 추진 능력 우수"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V420:25",
+      "category": null,
+      "skill": {
+        "raw": "spring",
+        "clean": "spring",
+        "key": "spring"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V420:26",
+      "category": null,
+      "skill": {
+        "raw": "Linux",
+        "clean": "Linux",
+        "key": "linux"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V420:27",
+      "category": null,
+      "skill": {
+        "raw": "방화벽",
+        "clean": "방화벽",
+        "key": "방화벽"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V420:28",
+      "category": null,
+      "skill": {
+        "raw": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+        "clean": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+        "key": "프로젝트관리프로세스테일러링계획수립및가이드"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V420:44",
+      "name": {
+        "raw": "인터넷정보 기사",
+        "clean": "인터넷정보 기사",
+        "key": "인터넷정보기사"
+      },
+      "cert_type": "기타",
+      "issuer": {
+        "raw": "동아일보사",
+        "clean": "동아일보사",
+        "key": "동아일보사",
+        "name": "동아일보사",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-05-03",
+        "value": "2026-05-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V420:45",
+      "name": {
+        "raw": "Certified Kubernetes Application Developer (Ckad)",
+        "clean": "Certified Kubernetes Application Developer (Ckad)",
+        "key": "certifiedkubernetesapplicationdeveloperckad"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "The Linux Foundation",
+        "clean": "The Linux Foundation",
+        "key": "thelinuxfoundation",
+        "name": "The Linux Foundation",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-05-03",
+        "value": "2025-05-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V420:55",
+      "title": "우수 성과상",
+      "award_date": {
+        "raw": "2026-10-02",
+        "value": "2026-10-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "운영 관리팀",
+      "reason": "2026년 서비스 운영 관제의 성과에 기여한 공로",
+      "errors": []
+    },
+    {
+      "row_id": "V420:56",
+      "title": "개선 노력상",
+      "award_date": {
+        "raw": "2026-08-04",
+        "value": "2026-08-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "프로젝트 담당 부서",
+      "reason": "공정 생산 실적 관리 운영 시스템 개선에 대한 공로",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V420:33:project:0",
+      "type": "PROJECT",
+      "row_id": "V420:33",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2026년_서비스관제운영9",
+      "clean": "2026년_서비스관제운영9",
+      "key": "2026년서비스관제운영9",
+      "attrs": {
+        "name": "2026년_서비스관제운영9",
+        "year": 2026,
+        "name_without_year": "서비스관제운영9",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "서비스관제운영9",
+        "key_without_suffix": "2026년서비스관제운영9",
+        "program_name_key": "서비스관제9"
+      },
+      "context": {
+        "project": "2026년_서비스관제운영9",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-08-14",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V420:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK플랫",
+      "clean": "SK플랫",
+      "key": "sk플랫",
+      "attrs": {
+        "name": "SK플랫",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2026년_서비스관제운영9",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-08-14",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:33:role:0",
+      "type": "ROLE",
+      "row_id": "V420:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "운영 엔지니어",
+      "clean": "운영 엔지니어",
+      "key": "운영엔지니어",
+      "attrs": {
+        "role_core": "운영 엔지니어",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2026년_서비스관제운영9",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-08-14",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:33:skills:0",
+      "type": "SKILL",
+      "row_id": "V420:33",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "깃",
+      "clean": "깃",
+      "key": "깃",
+      "attrs": {
+        "name": "깃"
+      },
+      "context": {
+        "project": "2026년_서비스관제운영9",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-08-14",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:33:skills:1",
+      "type": "SKILL",
+      "row_id": "V420:33",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "TRIVY",
+      "clean": "TRIVY",
+      "key": "trivy",
+      "attrs": {
+        "name": "TRIVY"
+      },
+      "context": {
+        "project": "2026년_서비스관제운영9",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-08-14",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:33:skills:2",
+      "type": "SKILL",
+      "row_id": "V420:33",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "argocd",
+      "clean": "argocd",
+      "key": "argocd",
+      "attrs": {
+        "name": "argocd"
+      },
+      "context": {
+        "project": "2026년_서비스관제운영9",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-08-14",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:33:skills:3",
+      "type": "SKILL",
+      "row_id": "V420:33",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Keyloak",
+      "clean": "Keyloak",
+      "key": "keyloak",
+      "attrs": {
+        "name": "Keyloak"
+      },
+      "context": {
+        "project": "2026년_서비스관제운영9",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-08-14",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V420:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "2026년_서비스관제운영9",
+        "clients": [
+          "SK플랫"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2026-08-14",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:34:project:0",
+      "type": "PROJECT",
+      "row_id": "V420:34",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2026년_공정생산운영3",
+      "clean": "2026년_공정생산운영3",
+      "key": "2026년공정생산운영3",
+      "attrs": {
+        "name": "2026년_공정생산운영3",
+        "year": 2026,
+        "name_without_year": "공정생산운영3",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "공정생산운영3",
+        "key_without_suffix": "2026년공정생산운영3",
+        "program_name_key": "공정생산3"
+      },
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-07-27",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:34:client:0",
+      "type": "CLIENT",
+      "row_id": "V420:34",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKInno",
+      "clean": "SKInno",
+      "key": "skinno",
+      "attrs": {
+        "name": "SKInno",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-07-27",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:34:role:0",
+      "type": "ROLE",
+      "row_id": "V420:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "Project Management Office",
+      "clean": "Project Management Office",
+      "key": "projectmanagementoffice",
+      "attrs": {
+        "role_core": null,
+        "detail": "Project Management Office",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-07-27",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:34:skills:0",
+      "type": "SKILL",
+      "row_id": "V420:34",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Spring Framework 3.x",
+      "clean": "Spring Framework 3.x",
+      "key": "springframework3.x",
+      "attrs": {
+        "name": "Spring Framework 3.x"
+      },
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-07-27",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:34:skills:1",
+      "type": "SKILL",
+      "row_id": "V420:34",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "linux",
+      "clean": "linux",
+      "key": "linux",
+      "attrs": {
+        "name": "linux"
+      },
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-07-27",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V420:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조_대내_Process",
+      "clean": "제조_대내_Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SKInno"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-07-27",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V420:39:team:0",
+      "type": "TEAM",
+      "row_id": "V420:39",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "platform운영3팀",
+      "clean": "platform운영3팀",
+      "key": "platform운영3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-07-27",
+        "end": "2027-02-12",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V420:13:job:0",
+      "type": "JOB",
+      "row_id": "V420:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Biz. Supporting",
+      "clean": "Biz. Supporting",
+      "key": "biz.supporting",
+      "attrs": {},
+      "context": {
+        "job": "Biz. Supporting",
+        "job_grade": "Associate",
+        "skillset": "Governance & Public Mgmt."
+      }
+    },
+    {
+      "mention_id": "V420:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V420:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Biz. Supporting",
+        "job_grade": "Associate",
+        "skillset": "Governance & Public Mgmt."
+      }
+    },
+    {
+      "mention_id": "V420:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V420:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "Governance & Public Mgmt.",
+      "clean": "Governance & Public Mgmt.",
+      "key": "governance&publicmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Biz. Supporting",
+        "job_grade": "Associate",
+        "skillset": "Governance & Public Mgmt."
+      }
+    },
+    {
+      "mention_id": "V420:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V420:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "spring",
+      "clean": "spring",
+      "key": "spring",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V420:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V420:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Linux",
+      "clean": "Linux",
+      "key": "linux",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V420:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V420:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "방화벽",
+      "clean": "방화벽",
+      "key": "방화벽",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V420:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V420:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+      "clean": "프로젝트 관리 프로세스 테일러링, 계획 수립 및 가이드",
+      "key": "프로젝트관리프로세스테일러링계획수립및가이드",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V420:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V420:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "인터넷정보 기사",
+      "clean": "인터넷정보 기사",
+      "key": "인터넷정보기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "기타",
+        "acquired": "2026-05-03",
+        "name": "인터넷정보 기사",
+        "issuer": "동아일보사"
+      }
+    },
+    {
+      "mention_id": "V420:45:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V420:45",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Certified Kubernetes Application Developer (Ckad)",
+      "clean": "Certified Kubernetes Application Developer (Ckad)",
+      "key": "certifiedkubernetesapplicationdeveloperckad",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-05-03",
+        "name": "Certified Kubernetes Application Developer (Ckad)",
+        "issuer": "The Linux Foundation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,808 @@
+{
+  "file_id": "V306",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V306:8",
+      "member_id": null,
+      "file_id": "V306",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.8년",
+        "근속연수": "0.8년"
+      }
+    },
+    {
+      "id": "V306:13",
+      "member_id": null,
+      "file_id": "V306",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Domain Expert",
+        "직무등급": "Associate",
+        "스킬셋": "제조",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 9개월",
+        "스킬셋 부여일": "2026-10-23",
+        "설명": "• 제조 분야의 지식과 경험으로 프로젝트의 성공적인 진행을 지원하고, 예상치 못한 문제를 해결하는 데 기여함<br>• 주요 업무에 대한 이해도가 높고, 다양한 사례 연구를 통해 전문성을 쌓음"
+      }
+    },
+    {
+      "id": "V306:25",
+      "member_id": null,
+      "file_id": "V306",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "업무 프로세스 분석",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V306:26",
+      "member_id": null,
+      "file_id": "V306",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "사업 발굴",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V306:27",
+      "member_id": null,
+      "file_id": "V306",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Spirng Boot",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V306:28",
+      "member_id": null,
+      "file_id": "V306",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "산업별 업무 이해",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V306:33",
+      "member_id": null,
+      "file_id": "V306",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "SK가스 2025년 설비 정비 관리",
+        "고객사": "SKGasCorp",
+        "도메인": "제조(대내) Process",
+        "수행역할": "BA담당",
+        "시작일": "20260110",
+        "종료일": "20260111",
+        "보유기술": "Spring Security, Jest, APACHE TOMCAT/sprinboot",
+        "고객커버범위": "-",
+        "주요성과": "설비 효율성 25% 향상<br>정비 주기 20% 단축"
+      }
+    },
+    {
+      "id": "V306:38",
+      "member_id": null,
+      "file_id": "V306",
+      "line": 38,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "AI Lab3팀",
+        "발령 기간": "2년 2개월",
+        "시작일": "2026-01-04",
+        "종료일": "2028-03-13",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK가스 2025년 설비 정비 관리 고도화 — 비즈니스 분석가<br>- 프로젝트 계획 수립 — PL<br>- 성공 기준 설정 — 프로젝트 관리"
+      }
+    },
+    {
+      "id": "V306:43",
+      "member_id": null,
+      "file_id": "V306",
+      "line": 43,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "전자계산기조직응용 기사",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2024-09-02"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V306:8",
+    "total_years": 0.8,
+    "tenure_years": 0.8
+  },
+  "profile_job": [
+    {
+      "row_id": "V306:13",
+      "job": {
+        "raw": "Domain Expert",
+        "clean": "Domain Expert",
+        "key": "domainexpert"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "제조",
+        "clean": "제조",
+        "key": "제조"
+      },
+      "level": 1,
+      "career": "0년 9개월",
+      "career_months": 9,
+      "granted_date": {
+        "raw": "2026-10-23",
+        "value": "2026-10-23",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V306:38",
+      "team": {
+        "raw": "AI Lab3팀",
+        "clean": "AI Lab3팀",
+        "key": "ailab3팀"
+      },
+      "assignment_item": [
+        "비즈니스 분석가",
+        "PL",
+        "프로젝트 관리"
+      ],
+      "start_date": {
+        "raw": "2026-01-04",
+        "value": "2026-01-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2028-03-13",
+        "value": "2028-03-13",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V306:33",
+      "file_id": "V306",
+      "line": 33,
+      "period_group": null,
+      "project": {
+        "raw": "SK가스 2025년 설비 정비 관리",
+        "clean": "SK가스 2025년 설비 정비 관리",
+        "key": "sk가스2025년설비정비관리",
+        "name": "SK가스 2025년 설비 정비 관리",
+        "year": 2025,
+        "name_without_year": "SK가스 설비 정비 관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스설비정비관리",
+        "key_without_suffix": "sk가스2025년설비정비관리",
+        "program_name_key": "sk가스설비정비관리"
+      },
+      "domains": [
+        "제조(대내) Process"
+      ],
+      "clients": [
+        {
+          "raw": "SKGasCorp",
+          "clean": "SKGasCorp",
+          "key": "skgascorp",
+          "name": "SKGasCorp",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "BA담당",
+          "clean": "BA담당",
+          "key": "ba담당",
+          "role_core": "BA",
+          "detail": "담당",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Spring Security",
+          "clean": "Spring Security",
+          "key": "springsecurity",
+          "name": "Spring Security"
+        },
+        {
+          "raw": "Jest",
+          "clean": "Jest",
+          "key": "jest",
+          "name": "Jest"
+        },
+        {
+          "raw": "APACHE TOMCAT",
+          "clean": "APACHE TOMCAT",
+          "key": "apachetomcat",
+          "name": "APACHE TOMCAT"
+        },
+        {
+          "raw": "sprinboot",
+          "clean": "sprinboot",
+          "key": "sprinboot",
+          "name": "sprinboot"
+        }
+      ],
+      "achievement": "설비 효율성 25% 향상<br>정비 주기 20% 단축",
+      "start_date": {
+        "raw": "20260110",
+        "value": "2026-01-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20260111",
+        "value": "2026-01-11",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V306:18",
+      "sentence": "제조 분야의 시스템 분석과 설계에 대한 전문성"
+    },
+    {
+      "row_id": "V306:19",
+      "sentence": "효율적인 운영 방안을 제시할 수 있는 능력"
+    },
+    {
+      "row_id": "V306:20",
+      "sentence": "복잡한 데이터 처리 및 문제 해결 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V306:25",
+      "category": null,
+      "skill": {
+        "raw": "업무 프로세스 분석",
+        "clean": "업무 프로세스 분석",
+        "key": "업무프로세스분석"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V306:26",
+      "category": null,
+      "skill": {
+        "raw": "사업 발굴",
+        "clean": "사업 발굴",
+        "key": "사업발굴"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V306:27",
+      "category": null,
+      "skill": {
+        "raw": "Spirng Boot",
+        "clean": "Spirng Boot",
+        "key": "spirngboot"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V306:28",
+      "category": null,
+      "skill": {
+        "raw": "산업별 업무 이해",
+        "clean": "산업별 업무 이해",
+        "key": "산업별업무이해"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V306:43",
+      "name": {
+        "raw": "전자계산기조직응용 기사",
+        "clean": "전자계산기조직응용 기사",
+        "key": "전자계산기조직응용기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-09-02",
+        "value": "2024-09-02",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [
+    {
+      "row_id": "V306:48",
+      "title": "내부 워크숍 진행",
+      "scope": "사내",
+      "activity_type": "기타",
+      "start_date": {
+        "raw": "2026-07-12",
+        "value": "2026-07-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-07-12",
+        "value": "2026-07-12",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "description": "제조 혁신을 위한 최신 기술 동향과 사례를 공유하는 세미나를 주관",
+      "errors": []
+    }
+  ],
+  "award": [
+    {
+      "row_id": "V306:53",
+      "title": "우수 프로젝트 수행상",
+      "award_date": {
+        "raw": "2026-05-26",
+        "value": "2026-05-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "AI Lab3팀",
+      "reason": "프로젝트의 목표 달성을 위한 기여와 성과를 인정받아 수여됨",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V306:33:project:0",
+      "type": "PROJECT",
+      "row_id": "V306:33",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "SK가스 2025년 설비 정비 관리",
+      "clean": "SK가스 2025년 설비 정비 관리",
+      "key": "sk가스2025년설비정비관리",
+      "attrs": {
+        "name": "SK가스 2025년 설비 정비 관리",
+        "year": 2025,
+        "name_without_year": "SK가스 설비 정비 관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스설비정비관리",
+        "key_without_suffix": "sk가스2025년설비정비관리",
+        "program_name_key": "sk가스설비정비관리"
+      },
+      "context": {
+        "project": "SK가스 2025년 설비 정비 관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-10",
+        "end": "2026-01-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V306:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V306:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SKGasCorp",
+      "clean": "SKGasCorp",
+      "key": "skgascorp",
+      "attrs": {
+        "name": "SKGasCorp",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "SK가스 2025년 설비 정비 관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-10",
+        "end": "2026-01-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V306:33:role:0",
+      "type": "ROLE",
+      "row_id": "V306:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "BA담당",
+      "clean": "BA담당",
+      "key": "ba담당",
+      "attrs": {
+        "role_core": "BA",
+        "detail": "담당",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "SK가스 2025년 설비 정비 관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-10",
+        "end": "2026-01-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V306:33:skills:0",
+      "type": "SKILL",
+      "row_id": "V306:33",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Spring Security",
+      "clean": "Spring Security",
+      "key": "springsecurity",
+      "attrs": {
+        "name": "Spring Security"
+      },
+      "context": {
+        "project": "SK가스 2025년 설비 정비 관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-10",
+        "end": "2026-01-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V306:33:skills:1",
+      "type": "SKILL",
+      "row_id": "V306:33",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Jest",
+      "clean": "Jest",
+      "key": "jest",
+      "attrs": {
+        "name": "Jest"
+      },
+      "context": {
+        "project": "SK가스 2025년 설비 정비 관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-10",
+        "end": "2026-01-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V306:33:skills:2",
+      "type": "SKILL",
+      "row_id": "V306:33",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "APACHE TOMCAT",
+      "clean": "APACHE TOMCAT",
+      "key": "apachetomcat",
+      "attrs": {
+        "name": "APACHE TOMCAT"
+      },
+      "context": {
+        "project": "SK가스 2025년 설비 정비 관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-10",
+        "end": "2026-01-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V306:33:skills:3",
+      "type": "SKILL",
+      "row_id": "V306:33",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "sprinboot",
+      "clean": "sprinboot",
+      "key": "sprinboot",
+      "attrs": {
+        "name": "sprinboot"
+      },
+      "context": {
+        "project": "SK가스 2025년 설비 정비 관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-10",
+        "end": "2026-01-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V306:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V306:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조(대내) Process",
+      "clean": "제조(대내) Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "SK가스 2025년 설비 정비 관리",
+        "clients": [
+          "SKGasCorp"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-10",
+        "end": "2026-01-11",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V306:38:team:0",
+      "type": "TEAM",
+      "row_id": "V306:38",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "AI Lab3팀",
+      "clean": "AI Lab3팀",
+      "key": "ailab3팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-01-04",
+        "end": "2028-03-13",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V306:13:job:0",
+      "type": "JOB",
+      "row_id": "V306:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Domain Expert",
+      "clean": "Domain Expert",
+      "key": "domainexpert",
+      "attrs": {},
+      "context": {
+        "job": "Domain Expert",
+        "job_grade": "Associate",
+        "skillset": "제조"
+      }
+    },
+    {
+      "mention_id": "V306:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V306:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Domain Expert",
+        "job_grade": "Associate",
+        "skillset": "제조"
+      }
+    },
+    {
+      "mention_id": "V306:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V306:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "제조",
+      "clean": "제조",
+      "key": "제조",
+      "attrs": {},
+      "context": {
+        "job": "Domain Expert",
+        "job_grade": "Associate",
+        "skillset": "제조"
+      }
+    },
+    {
+      "mention_id": "V306:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V306:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "업무 프로세스 분석",
+      "clean": "업무 프로세스 분석",
+      "key": "업무프로세스분석",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V306:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V306:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "사업 발굴",
+      "clean": "사업 발굴",
+      "key": "사업발굴",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V306:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V306:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Spirng Boot",
+      "clean": "Spirng Boot",
+      "key": "spirngboot",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V306:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V306:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "산업별 업무 이해",
+      "clean": "산업별 업무 이해",
+      "key": "산업별업무이해",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V306:43:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V306:43",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "전자계산기조직응용 기사",
+      "clean": "전자계산기조직응용 기사",
+      "key": "전자계산기조직응용기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2024-09-02",
+        "name": "전자계산기조직응용 기사",
+        "issuer": "한국산업인력공단"
+      }
+    }
+  ]
+}

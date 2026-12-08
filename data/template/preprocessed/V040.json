@@ -1,0 +1,538 @@
+{
+  "file_id": "V040",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V040:8",
+      "member_id": null,
+      "file_id": "V040",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.9년",
+        "근속연수": "0.9년"
+      }
+    },
+    {
+      "id": "V040:13",
+      "member_id": null,
+      "file_id": "V040",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Architect",
+        "직무등급": "Associate",
+        "스킬셋": "InfraArchitect",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 11개월",
+        "스킬셋 부여일": "2026-02-18",
+        "설명": "• 인프라 아키텍트로서의 깊은 전문성과 인프라 설계 능력을 바탕으로 팀 프로젝트에서 기여하였으며,<br>• 적극적인 기술 지원과 문제 해결을 통해 팀의 성과에 기여하였기 때문입니다."
+      }
+    },
+    {
+      "id": "V040:30",
+      "member_id": null,
+      "file_id": "V040",
+      "line": 30,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2026년_공정생산운영3",
+        "고객사": "SK이노베",
+        "도메인": "제조(대내) Process",
+        "수행역할": "프로젝트TA",
+        "시작일": "20260104",
+        "종료일": "현재",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "생산 실적 관리 시스템을 통한 생산성 20% 향상<br>시스템 안정성 99.9% 도달"
+      }
+    },
+    {
+      "id": "V040:35",
+      "member_id": null,
+      "file_id": "V040",
+      "line": 35,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "금융서비스5팀",
+        "발령 기간": "0년 11개월",
+        "시작일": "2025-11-27",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK이노베이션 2026년 공정 생산 실적 관리 운영 — 장애 대응 담당<br>- 생산 실적 관리 시스템 — PL"
+      }
+    },
+    {
+      "id": "V040:40",
+      "member_id": null,
+      "file_id": "V040",
+      "line": 40,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "사무자동화 산기",
+        "발급기관": "한국산업인력공단",
+        "구분": "국가인증",
+        "취득일": "2025-05-16"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V040:8",
+    "total_years": 0.9,
+    "tenure_years": 0.9
+  },
+  "profile_job": [
+    {
+      "row_id": "V040:13",
+      "job": {
+        "raw": "Architect",
+        "clean": "Architect",
+        "key": "architect"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "InfraArchitect",
+        "clean": "InfraArchitect",
+        "key": "infraarchitect"
+      },
+      "level": 1,
+      "career": "0년 11개월",
+      "career_months": 11,
+      "granted_date": {
+        "raw": "2026-02-18",
+        "value": "2026-02-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V040:35",
+      "team": {
+        "raw": "금융서비스5팀",
+        "clean": "금융서비스5팀",
+        "key": "금융서비스5팀"
+      },
+      "assignment_item": [
+        "장애 대응 담당",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2025-11-27",
+        "value": "2025-11-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V040:30",
+      "file_id": "V040",
+      "line": 30,
+      "period_group": null,
+      "project": {
+        "raw": "2026년_공정생산운영3",
+        "clean": "2026년_공정생산운영3",
+        "key": "2026년공정생산운영3",
+        "name": "2026년_공정생산운영3",
+        "year": 2026,
+        "name_without_year": "공정생산운영3",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "공정생산운영3",
+        "key_without_suffix": "2026년공정생산운영3",
+        "program_name_key": "공정생산3"
+      },
+      "domains": [
+        "제조(대내) Process"
+      ],
+      "clients": [
+        {
+          "raw": "SK이노베",
+          "clean": "SK이노베",
+          "key": "sk이노베",
+          "name": "SK이노베",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프로젝트TA",
+          "clean": "프로젝트TA",
+          "key": "프로젝트ta",
+          "role_core": "TA",
+          "detail": "프로젝트",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "생산 실적 관리 시스템을 통한 생산성 20% 향상<br>시스템 안정성 99.9% 도달",
+      "start_date": {
+        "raw": "20260104",
+        "value": "2026-01-04",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V040:18",
+      "sentence": "복잡한 인프라 시스템 설계 및 구현 능력"
+    },
+    {
+      "row_id": "V040:19",
+      "sentence": "효율적인 리소스 관리 및 최적화 스킬"
+    },
+    {
+      "row_id": "V040:20",
+      "sentence": "프로젝트 리더십과 팀 협력 능력"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [],
+  "certification": [
+    {
+      "row_id": "V040:40",
+      "name": {
+        "raw": "사무자동화 산기",
+        "clean": "사무자동화 산기",
+        "key": "사무자동화산기"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국산업인력공단",
+        "clean": "한국산업인력공단",
+        "key": "한국산업인력공단",
+        "name": "한국산업인력공단",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-05-16",
+        "value": "2025-05-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V040:50",
+      "title": "우수 성과 포상",
+      "award_date": {
+        "raw": "2026-08-16",
+        "value": "2026-08-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK이노베이션",
+      "reason": "2026년 공정 생산 실적 관리 운영 프로젝트에서 탁월한 성과를 이룬 공로로 수여됨.",
+      "errors": []
+    },
+    {
+      "row_id": "V040:51",
+      "title": "탁월한 기여 인정",
+      "award_date": {
+        "raw": "2025-12-16",
+        "value": "2025-12-16",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "금융서비스5팀",
+      "reason": "프로젝트 목표 달성을 위한 헌신적인 노력으로 인정받음.",
+      "errors": []
+    },
+    {
+      "row_id": "V040:52",
+      "title": "팀워크 우수상",
+      "award_date": {
+        "raw": "2026-05-26",
+        "value": "2026-05-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "SK AX",
+      "reason": "팀원 간의 협력과 소통을 통해 프로젝트의 성공에 기여한 성과로 수여됨.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V040:30:project:0",
+      "type": "PROJECT",
+      "row_id": "V040:30",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2026년_공정생산운영3",
+      "clean": "2026년_공정생산운영3",
+      "key": "2026년공정생산운영3",
+      "attrs": {
+        "name": "2026년_공정생산운영3",
+        "year": 2026,
+        "name_without_year": "공정생산운영3",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "공정생산운영3",
+        "key_without_suffix": "2026년공정생산운영3",
+        "program_name_key": "공정생산3"
+      },
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-04",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V040:30:client:0",
+      "type": "CLIENT",
+      "row_id": "V040:30",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK이노베",
+      "clean": "SK이노베",
+      "key": "sk이노베",
+      "attrs": {
+        "name": "SK이노베",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-04",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V040:30:role:0",
+      "type": "ROLE",
+      "row_id": "V040:30",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프로젝트TA",
+      "clean": "프로젝트TA",
+      "key": "프로젝트ta",
+      "attrs": {
+        "role_core": "TA",
+        "detail": "프로젝트",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-04",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V040:30:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V040:30",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조(대내) Process",
+      "clean": "제조(대내) Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "2026년_공정생산운영3",
+        "clients": [
+          "SK이노베"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2026-01-04",
+        "end": null,
+        "ongoing": true,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V040:35:team:0",
+      "type": "TEAM",
+      "row_id": "V040:35",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "금융서비스5팀",
+      "clean": "금융서비스5팀",
+      "key": "금융서비스5팀",
+      "attrs": {},
+      "context": {
+        "start": "2025-11-27",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V040:13:job:0",
+      "type": "JOB",
+      "row_id": "V040:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Architect",
+      "clean": "Architect",
+      "key": "architect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V040:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V040:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V040:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V040:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "InfraArchitect",
+      "clean": "InfraArchitect",
+      "key": "infraarchitect",
+      "attrs": {},
+      "context": {
+        "job": "Architect",
+        "job_grade": "Associate",
+        "skillset": "InfraArchitect"
+      }
+    },
+    {
+      "mention_id": "V040:40:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V040:40",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "사무자동화 산기",
+      "clean": "사무자동화 산기",
+      "key": "사무자동화산기",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2025-05-16",
+        "name": "사무자동화 산기",
+        "issuer": "한국산업인력공단"
+      }
+    }
+  ]
+}

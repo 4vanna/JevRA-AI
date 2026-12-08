@@ -1,0 +1,38 @@
+# 프로젝트 행 → 스킬셋 근거 (#170). 생성기(generator/generate.py)와 검사(generator/check.py)가 같이 쓴다.
+# 한 행의 역할(R…)이 아래 스킬셋의 관련 프로젝트가 된다. 도메인 전문가 스킬셋(J07)은 domain_roles 역할로 그 도메인 행을 했을 때.
+# 보유기술(MS…)의 관련 프로젝트 = 같은 이름 기술(S…)을 쓴 행 + 분류(tech_category)의 스킬셋 근거가 있는 행.
+role_skillset:
+  R01: [SS01, SS02]          # PM → Application PM, Infra PM
+  R02: [SS01]                # PL
+  R03: [SS24, SS16]          # PMO → PMO, Governance & Public Management
+  R04: [SS18]                # BA → Strategy Planning (+ 도메인)
+  R05: [SS10]                # SA → Software Architect
+  R06: [SS10]                # AA
+  R07: [SS09]                # TA → Infra Architect
+  R08: [SS08]                # DA → Data Architect
+  R09: [SS05]                # DBA → Middleware/Database Engineering
+  R10: [SS13]                # 백엔드 개발자
+  R11: [SS14]                # 프론트엔드 개발자
+  R12: [SS15]                # 모바일 개발자
+  R13: [SS11]                # 데이터 엔지니어 → AI/Data Development
+  R14: [SS11]                # 데이터 분석가
+  R15: [SS12, SS11]          # AI/ML 엔지니어 → Generative AI, AI/Data
+  R16: [SS03]                # DevOps 엔지니어 → Cloud Engineering
+  R17: [SS04, SS07]          # 인프라 엔지니어 → Data Center, System/Network
+  R18: [SS06]                # 보안 엔지니어
+  R19: [SS25]                # QA/테스트 엔지니어 → Software Quality Assurance
+  R20: [SS14]                # UI/UX 디자이너 → Front-end Development
+  R21: [SS07, SS04]          # 운영 엔지니어
+  R22: [SS07]                # 기술지원 엔지니어
+  R23: [SS17, SS18]          # 제안 담당 → New Biz. Development, Strategy Planning
+domain_roles: [R04, R23]     # 이 역할로 한 행은 그 도메인의 도메인 전문가 스킬셋 근거
+domain_skillset:
+  D01: SS23                  # 통신
+  D02: SS22                  # 제조 대내 Hi-Tech → 제조
+  D04: SS22
+  D05: SS22
+  D03: SS21                  # 유통/물류/서비스 → 유통/서비스
+  D09: SS21                  # 미디어/콘텐츠
+  D06: SS19                  # 공공
+  D07: SS20                  # 제1금융 → 금융
+  D08: SS20

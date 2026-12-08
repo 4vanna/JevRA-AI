@@ -2,7 +2,7 @@
 개발용으로 고치고, 시험용(--profiles 'data/test/profiles/*.md' --gold data/test/gold_test.jsonl)은 마지막에 1회만.
 
 사용법 (저장소 루트에서):
-    python eval/pipeline.py                 # 전체 200건 (Jev 응답은 캐시 사용)
+    python eval/pipeline.py                 # 개발용 전체 (Jev 응답은 캐시 사용)
     python eval/pipeline.py --limit 5       # 앞 5건만 (빠른 확인)
     python eval/pipeline.py --retry         # 재질의 켜고 비교 (기본은 끔: 중간 구간은 바로 HR)
     python eval/pipeline.py --no-reuse      # 같은 표기 답 재사용 끄고 비교

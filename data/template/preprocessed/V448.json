@@ -1,0 +1,871 @@
+{
+  "file_id": "V448",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V448:8",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "0.4년",
+        "근속연수": "0.4년"
+      }
+    },
+    {
+      "id": "V448:13",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "소프트웨어 개발",
+        "직무등급": "Associate",
+        "스킬셋": "MobileDevelopment",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 5개월",
+        "스킬셋 부여일": "2026-06-10",
+        "설명": "• 모바일 어플리케이션 개발 및 유지보수• 사용자 경험을 고려한 UI/UX 설계• 다양한 플랫폼과의 연동 작업 수행<br>• 실제 프로젝트에서 사용자 피드백을 바탕으로 개선 작업을 수행했기 때문입니다.<br>• 기본적인 기능 구현을 성공적으로 완료하였습니다."
+      }
+    },
+    {
+      "id": "V448:25",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 25,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "android",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V448:26",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "iOS",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V448:27",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "REACT NATIVE",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V448:28",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Flutter",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V448:33",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 33,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "26년_AI Architect팀_활동관리",
+        "고객사": "SK AX",
+        "도메인": "통신",
+        "수행역할": "모바일 개발자",
+        "시작일": "20260526",
+        "종료일": "20261217",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "기능 개선을 통해 사용자 만족도 25% 증가<br>버그 수정률 40% 향상"
+      }
+    },
+    {
+      "id": "V448:34",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 34,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "",
+        "고객사": "SK AX",
+        "도메인": "제조_대내_Process",
+        "수행역할": "모바일 개발자; 품질",
+        "시작일": "20260526",
+        "종료일": "20261231",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "모바일 애플리케이션 사용자 경험 개선<br>시스템 안정성 15% 향상"
+      }
+    },
+    {
+      "id": "V448:39",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 39,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "Data Cener1팀",
+        "발령 기간": "0년 5개월",
+        "시작일": "2026-05-26",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[근거 없음 · 동료 후보 11건이 있으나 기간 커버리지·공통근거 기준을 충족하지 못함]"
+      }
+    },
+    {
+      "id": "V448:44",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 44,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "SPLUNK CORE CERTIFIED USER",
+        "발급기관": "Splunk",
+        "구분": "Vendor인증",
+        "취득일": "2025-10-08"
+      }
+    },
+    {
+      "id": "V448:45",
+      "member_id": null,
+      "file_id": "V448",
+      "line": 45,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "google cloud associate cloud engineer",
+        "발급기관": "Google Cloud",
+        "구분": "Vendor인증",
+        "취득일": "2026-04-30"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V448:8",
+    "total_years": 0.4,
+    "tenure_years": 0.4
+  },
+  "profile_job": [
+    {
+      "row_id": "V448:13",
+      "job": {
+        "raw": "소프트웨어 개발",
+        "clean": "소프트웨어 개발",
+        "key": "소프트웨어개발"
+      },
+      "job_grade": {
+        "raw": "Associate",
+        "clean": "Associate",
+        "key": "associate"
+      },
+      "skillset": {
+        "raw": "MobileDevelopment",
+        "clean": "MobileDevelopment",
+        "key": "mobiledevelopment"
+      },
+      "level": 1,
+      "career": "0년 5개월",
+      "career_months": 5,
+      "granted_date": {
+        "raw": "2026-06-10",
+        "value": "2026-06-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V448:39",
+      "team": {
+        "raw": "Data Cener1팀",
+        "clean": "Data Cener1팀",
+        "key": "datacener1팀"
+      },
+      "assignment_item": [],
+      "start_date": {
+        "raw": "2026-05-26",
+        "value": "2026-05-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V448:33",
+      "file_id": "V448",
+      "line": 33,
+      "period_group": null,
+      "project": {
+        "raw": "26년_AI Architect팀_활동관리",
+        "clean": "26년_AI Architect팀_활동관리",
+        "key": "26년aiarchitect팀활동관리",
+        "name": "26년_AI Architect팀_활동관리",
+        "year": 2026,
+        "name_without_year": "AI Architect팀_활동관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "활동관리",
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "aiarchitect팀활동관리",
+        "key_without_suffix": "26년aiarchitect팀",
+        "program_name_key": "aiarchitect팀활동관리"
+      },
+      "domains": [
+        "통신"
+      ],
+      "clients": [
+        {
+          "raw": "SK AX",
+          "clean": "SK AX",
+          "key": "skax",
+          "name": "SK AX",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "모바일 개발자",
+          "clean": "모바일 개발자",
+          "key": "모바일개발자",
+          "role_core": "모바일 개발자",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "기능 개선을 통해 사용자 만족도 25% 증가<br>버그 수정률 40% 향상",
+      "start_date": {
+        "raw": "20260526",
+        "value": "2026-05-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20261217",
+        "value": "2026-12-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": true,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V448:34",
+      "file_id": "V448",
+      "line": 34,
+      "period_group": null,
+      "project": null,
+      "domains": [
+        "제조_대내_Process"
+      ],
+      "clients": [
+        {
+          "raw": "SK AX",
+          "clean": "SK AX",
+          "key": "skax",
+          "name": "SK AX",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "모바일 개발자; 품질",
+          "clean": "모바일 개발자; 품질",
+          "key": "모바일개발자품질",
+          "role_core": "모바일 개발자",
+          "detail": "품질",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "모바일 애플리케이션 사용자 경험 개선<br>시스템 안정성 15% 향상",
+      "start_date": {
+        "raw": "20260526",
+        "value": "2026-05-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20261231",
+        "value": "2026-12-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": true,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": [
+        "프로젝트명 빈 값"
+      ]
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V448:18",
+      "sentence": "모바일 플랫폼에 대한 깊은 이해와 경험"
+    },
+    {
+      "row_id": "V448:19",
+      "sentence": "효율적인 코드 작성과 유지보수 능력"
+    },
+    {
+      "row_id": "V448:20",
+      "sentence": "프로젝트 요구사항에 맞춘 창의적 문제 해결"
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V448:25",
+      "category": null,
+      "skill": {
+        "raw": "android",
+        "clean": "android",
+        "key": "android"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V448:26",
+      "category": null,
+      "skill": {
+        "raw": "iOS",
+        "clean": "iOS",
+        "key": "ios"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V448:27",
+      "category": null,
+      "skill": {
+        "raw": "REACT NATIVE",
+        "clean": "REACT NATIVE",
+        "key": "reactnative"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V448:28",
+      "category": null,
+      "skill": {
+        "raw": "Flutter",
+        "clean": "Flutter",
+        "key": "flutter"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V448:44",
+      "name": {
+        "raw": "SPLUNK CORE CERTIFIED USER",
+        "clean": "SPLUNK CORE CERTIFIED USER",
+        "key": "splunkcorecertifieduser"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Splunk",
+        "clean": "Splunk",
+        "key": "splunk",
+        "name": "Splunk",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2025-10-08",
+        "value": "2025-10-08",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V448:45",
+      "name": {
+        "raw": "google cloud associate cloud engineer",
+        "clean": "google cloud associate cloud engineer",
+        "key": "googlecloudassociatecloudengineer"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Google Cloud",
+        "clean": "Google Cloud",
+        "key": "googlecloud",
+        "name": "Google Cloud",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2026-04-30",
+        "value": "2026-04-30",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V448:55",
+      "title": "우수 개발자상",
+      "award_date": {
+        "raw": "2026-10-15",
+        "value": "2026-10-15",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "사업부 관리팀",
+      "reason": "프로젝트 목표를 초과 달성하여 팀에 기여한 결과",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V448:33:project:0",
+      "type": "PROJECT",
+      "row_id": "V448:33",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "26년_AI Architect팀_활동관리",
+      "clean": "26년_AI Architect팀_활동관리",
+      "key": "26년aiarchitect팀활동관리",
+      "attrs": {
+        "name": "26년_AI Architect팀_활동관리",
+        "year": 2026,
+        "name_without_year": "AI Architect팀_활동관리",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "활동관리",
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "aiarchitect팀활동관리",
+        "key_without_suffix": "26년aiarchitect팀",
+        "program_name_key": "aiarchitect팀활동관리"
+      },
+      "context": {
+        "project": "26년_AI Architect팀_활동관리",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-12-17",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V448:33:client:0",
+      "type": "CLIENT",
+      "row_id": "V448:33",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK AX",
+      "clean": "SK AX",
+      "key": "skax",
+      "attrs": {
+        "name": "SK AX",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "26년_AI Architect팀_활동관리",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-12-17",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V448:33:role:0",
+      "type": "ROLE",
+      "row_id": "V448:33",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "모바일 개발자",
+      "clean": "모바일 개발자",
+      "key": "모바일개발자",
+      "attrs": {
+        "role_core": "모바일 개발자",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "26년_AI Architect팀_활동관리",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-12-17",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V448:33:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V448:33",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "통신",
+      "clean": "통신",
+      "key": "통신",
+      "attrs": {},
+      "context": {
+        "project": "26년_AI Architect팀_활동관리",
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "통신"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-12-17",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V448:34:client:0",
+      "type": "CLIENT",
+      "row_id": "V448:34",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK AX",
+      "clean": "SK AX",
+      "key": "skax",
+      "attrs": {
+        "name": "SK AX",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V448:34:role:0",
+      "type": "ROLE",
+      "row_id": "V448:34",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "모바일 개발자; 품질",
+      "clean": "모바일 개발자; 품질",
+      "key": "모바일개발자품질",
+      "attrs": {
+        "role_core": "모바일 개발자",
+        "detail": "품질",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": null,
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V448:34:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V448:34",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조_대내_Process",
+      "clean": "제조_대내_Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": null,
+        "clients": [
+          "SK AX"
+        ],
+        "domains": [
+          "제조_대내_Process"
+        ],
+        "start": "2026-05-26",
+        "end": "2026-12-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V448:39:team:0",
+      "type": "TEAM",
+      "row_id": "V448:39",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "Data Cener1팀",
+      "clean": "Data Cener1팀",
+      "key": "datacener1팀",
+      "attrs": {},
+      "context": {
+        "start": "2026-05-26",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V448:13:job:0",
+      "type": "JOB",
+      "row_id": "V448:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "소프트웨어 개발",
+      "clean": "소프트웨어 개발",
+      "key": "소프트웨어개발",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V448:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V448:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "Associate",
+      "clean": "Associate",
+      "key": "associate",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V448:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V448:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "MobileDevelopment",
+      "clean": "MobileDevelopment",
+      "key": "mobiledevelopment",
+      "attrs": {},
+      "context": {
+        "job": "소프트웨어 개발",
+        "job_grade": "Associate",
+        "skillset": "MobileDevelopment"
+      }
+    },
+    {
+      "mention_id": "V448:25:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V448:25",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "android",
+      "clean": "android",
+      "key": "android",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V448:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V448:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "iOS",
+      "clean": "iOS",
+      "key": "ios",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V448:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V448:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "REACT NATIVE",
+      "clean": "REACT NATIVE",
+      "key": "reactnative",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V448:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V448:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Flutter",
+      "clean": "Flutter",
+      "key": "flutter",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V448:44:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V448:44",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "SPLUNK CORE CERTIFIED USER",
+      "clean": "SPLUNK CORE CERTIFIED USER",
+      "key": "splunkcorecertifieduser",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2025-10-08",
+        "name": "SPLUNK CORE CERTIFIED USER",
+        "issuer": "Splunk"
+      }
+    },
+    {
+      "mention_id": "V448:45:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V448:45",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "google cloud associate cloud engineer",
+      "clean": "google cloud associate cloud engineer",
+      "key": "googlecloudassociatecloudengineer",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2026-04-30",
+        "name": "google cloud associate cloud engineer",
+        "issuer": "Google Cloud"
+      }
+    }
+  ]
+}

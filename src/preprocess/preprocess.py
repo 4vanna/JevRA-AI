@@ -14,12 +14,15 @@ P3 칸별 정리: 고객사 법인·관리 꼬리표 분리, 프로젝트 연도
 """
 from __future__ import annotations
 
+import contextlib
 import functools
 import html
 import os
 import re
+import threading
 import unicodedata
 from datetime import date
+from typing import Iterator
 
 import yaml
 
@@ -33,6 +36,56 @@ STANDARD_PATH = os.environ.get(
 
 
 NAME_FIELDS = {"member_skill": "skill", "tech_category": "category"}   # 표 이름과 다른 이름 칸
+
+# 요청끼리는 함께 읽고, 갱신은 진행 중인 요청이 끝난 뒤 단독으로 적용한다.
+_standard_condition = threading.Condition()
+_standard_readers = 0
+_standard_writer: int | None = None
+_standard_waiting = 0
+_standard_local = threading.local()
+
+
+@contextlib.contextmanager
+def standard_snapshot() -> Iterator[None]:
+    """한 요청/파이프라인이 같은 표준·별칭·캐시 버전을 끝까지 사용한다."""
+    global _standard_readers
+    with _standard_condition:
+        nested = getattr(_standard_local, "depth", 0) > 0
+        while _standard_writer is not None or (_standard_waiting and not nested):
+            _standard_condition.wait()
+        _standard_readers += 1
+        _standard_local.depth = getattr(_standard_local, "depth", 0) + 1
+    try:
+        yield
+    finally:
+        with _standard_condition:
+            _standard_readers -= 1
+            _standard_local.depth -= 1
+            _standard_condition.notify_all()
+
+
+@contextlib.contextmanager
+def standard_update() -> Iterator[None]:
+    """표준·BE 별칭 갱신 잠금. 같은 스레드의 중첩 갱신은 허용한다."""
+    global _standard_writer, _standard_waiting
+    owner = threading.get_ident()
+    with _standard_condition:
+        nested = _standard_writer == owner
+        if not nested:
+            _standard_waiting += 1
+            try:
+                while _standard_writer is not None or _standard_readers:
+                    _standard_condition.wait()
+                _standard_writer = owner
+            finally:
+                _standard_waiting -= 1
+    try:
+        yield
+    finally:
+        if not nested:
+            with _standard_condition:
+                _standard_writer = None
+                _standard_condition.notify_all()
 
 
 @functools.lru_cache(maxsize=None)
@@ -129,8 +182,9 @@ def text_list(value: str) -> list[str] | None:
 
 
 def split_lines(value: str) -> list[str]:
-    """셀 안 줄바꿈(<br>)으로 나누기."""
-    return [p for p in re.split(r"<br\s*/?>", value or "", flags=re.I)]
+    """셀 안 줄바꿈(<br>)으로 나누기. HTML 엔티티를 먼저 풀어 둔다: 클라이언트 템플릿은 `&`를 `&amp;`로 쓰는데
+    그대로 두면 기술 칸 `;` 구분자에 걸려 `X &amp` + 빈 조각으로 깨진다 (역할 칸 `;` 상세도 같음)."""
+    return [p for p in re.split(r"<br\s*/?>", html.unescape(value or ""), flags=re.I)]
 
 
 def split_multi(value: str, seps: str) -> list[str]:
@@ -463,14 +517,18 @@ def preprocess_roles(raw: str | list) -> list[dict]:
 
 def merge_same_core(items: list[dict]) -> list[dict]:
     """같은 핵심어는 한 조각으로 (`운영 PM<br>PM` → PM 하나, 상세 `운영`).
-    participation_role의 (참여, 역할) 유일 제약 때문. 합쳐진 원문은 merged_raws에 남긴다."""
+    participation_role의 (참여, 역할) 유일 제약 때문. 합쳐진 원문은 merged_raws에 남긴다.
+    핵심어가 standard 역할이 아닌 일반어(엔지니어·개발자·컨설턴트 등)면 상세까지 같을 때만 합친다
+    (`AI 엔지니어<br>시스템 엔지니어`는 다른 역할)."""
     out, by_core = [], {}
+    std = set(standard_names("role"))
     for it in items:
-        first = by_core.get(it["role_core"]) if it["role_core"] else None
+        core = it["role_core"] if it["role_core"] in std else (it["role_core"], it["detail"])
+        first = by_core.get(core) if it["role_core"] else None
         if first is None:
             out.append({**it, "merged_raws": []})
             if it["role_core"]:
-                by_core[it["role_core"]] = out[-1]
+                by_core[core] = out[-1]
             continue
         first["merged_raws"].append(it["raw"])
         details = [d for d in (first["detail"], it["detail"]) if d]

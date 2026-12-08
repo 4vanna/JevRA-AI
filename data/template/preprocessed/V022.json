@@ -1,0 +1,2064 @@
+{
+  "file_id": "V022",
+  "member_id": null,
+  "source_rows": [
+    {
+      "id": "V022:8",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 8,
+      "section": "프로필",
+      "subsection": null,
+      "cells": {
+        "전체 경력": "3.2년",
+        "근속연수": "3.2년"
+      }
+    },
+    {
+      "id": "V022:13",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 13,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "Project Mgmt.",
+        "직무등급": "PRO",
+        "스킬셋": "애플리케이션PM",
+        "스킬셋 수준": "Lv.2",
+        "직무별 경력": "3년 2개월",
+        "스킬셋 부여일": "2025-08-10",
+        "설명": "• 애플리케이션 PM 영역에서 중급 수준의 역량을 보유하고 있습니다.<br>• 프로젝트 관리 경험이 풍부하며 다양한 상황에서의 문제 해결능력을 갖춤."
+      }
+    },
+    {
+      "id": "V022:14",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 14,
+      "section": "직무 및 스킬셋",
+      "subsection": null,
+      "cells": {
+        "직무": "AI",
+        "직무등급": "PRO",
+        "스킬셋": "AI/Data Development",
+        "스킬셋 수준": "Lv.1",
+        "직무별 경력": "0년 3개월",
+        "스킬셋 부여일": "2026-10-14",
+        "설명": "• AI 및 데이터 개발에 대한 기초 이해도를 보유하고 있습니다.<br>• 기본적인 AI 개념을 이해하고 있으며, 데이터 분석 기초를 적용할 수 있음."
+      }
+    },
+    {
+      "id": "V022:26",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 26,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "sciklet-learn",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V022:27",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 27,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Redis",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V022:28",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 28,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "DBMS 성능개선",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V022:29",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 29,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "JDBC",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V022:30",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 30,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "Nginx",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V022:31",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 31,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "수집",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V022:32",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 32,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "MLOps",
+        "숙련도": "중"
+      }
+    },
+    {
+      "id": "V022:33",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 33,
+      "section": "보유기술",
+      "subsection": null,
+      "cells": {
+        "기술": "python",
+        "숙련도": "하"
+      }
+    },
+    {
+      "id": "V022:38",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 38,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "고객사": "NaverCo",
+        "도메인": "유통/물리/서비스",
+        "수행역할": "데이터 분석가",
+        "시작일": "20240418",
+        "종료일": "20240427",
+        "보유기술": "sklearn & Grafana & pandas",
+        "고객커버범위": "-",
+        "주요성과": "서비스 안정성 향상<br>데이터 분석 정확도 개선"
+      }
+    },
+    {
+      "id": "V022:39",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 39,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "고객사": "㈜카카오뱅크",
+        "도메인": "1금융",
+        "수행역할": "수석 DBA",
+        "시작일": "20240220",
+        "종료일": "20240531",
+        "보유기술": "JENKINS, NumPy/sklearn",
+        "고객커버범위": "-",
+        "주요성과": "AI 모델 정확도 15% 향상<br>처리 시간 20% 단축"
+      }
+    },
+    {
+      "id": "V022:40",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 40,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "고객사": "Showbx",
+        "도메인": "미디어, 콘텐츠",
+        "수행역할": "프로젝트 PM, 데이터 분석가; DB",
+        "시작일": "20240217",
+        "종료일": "20240331",
+        "보유기술": "Pythn<br>Grafana",
+        "고객커버범위": "-",
+        "주요성과": "고객 요구사항 반영 및 이슈 해결"
+      }
+    },
+    {
+      "id": "V022:41",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 41,
+      "section": "프로젝트 수행이력",
+      "subsection": null,
+      "cells": {
+        "프로젝트": "[SK가스] '23년 원료 수급 관리 고도화",
+        "고객사": "에스케이 주식회사",
+        "도메인": "제조(대내) Process",
+        "수행역할": "인프라 PM",
+        "시작일": "20230825",
+        "종료일": "20230901",
+        "보유기술": "",
+        "고객커버범위": "-",
+        "주요성과": "프로세스 효율성 25% 증가<br>정확한 예측 가능"
+      }
+    },
+    {
+      "id": "V022:46",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 46,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "서비스사업3",
+        "발령 기간": "0년 4개월",
+        "시작일": "2026-06-29",
+        "종료일": "현재",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 서비스 운영 — 운영 지원<br>- 프로젝트 관리 — 장애 대응"
+      }
+    },
+    {
+      "id": "V022:47",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 47,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "db서비스팀",
+        "발령 기간": "2년 7개월",
+        "시작일": "2023-12-06",
+        "종료일": "2026-06-28",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- 쇼박스 2023년 콘텐츠 자산 검색 고도화 — PM"
+      }
+    },
+    {
+      "id": "V022:48",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 48,
+      "section": "발령 이력",
+      "subsection": null,
+      "cells": {
+        "팀 이름": "PMO3팀",
+        "발령 기간": "0년 4개월",
+        "시작일": "2023-08-09",
+        "종료일": "2023-12-05",
+        "수행업무 및 조직 맥락": "[본인 작성 · 프로젝트 수행이력]<br>- SK가스 2023년 원료 수급 관리 고도화 — PM<br>- 품질 점검 — 단위업무 PL<br>- 시스템 운영 지원 — PL"
+      }
+    },
+    {
+      "id": "V022:53",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 53,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "Azure DevOps Engineer Expert",
+        "발급기관": "Microsoft",
+        "구분": "Vendor인증",
+        "취득일": "2024-10-26"
+      }
+    },
+    {
+      "id": "V022:54",
+      "member_id": null,
+      "file_id": "V022",
+      "line": 54,
+      "section": "자격증",
+      "subsection": null,
+      "cells": {
+        "자격명": "무선설비 기사",
+        "발급기관": "한국방송통신전파진흥원",
+        "구분": "국가인증",
+        "취득일": "2021-11-27"
+      }
+    }
+  ],
+  "profile_career": {
+    "row_id": "V022:8",
+    "total_years": 3.2,
+    "tenure_years": 3.2
+  },
+  "profile_job": [
+    {
+      "row_id": "V022:13",
+      "job": {
+        "raw": "Project Mgmt.",
+        "clean": "Project Mgmt.",
+        "key": "projectmgmt"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "애플리케이션PM",
+        "clean": "애플리케이션PM",
+        "key": "애플리케이션pm"
+      },
+      "level": 2,
+      "career": "3년 2개월",
+      "career_months": 38,
+      "granted_date": {
+        "raw": "2025-08-10",
+        "value": "2025-08-10",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    },
+    {
+      "row_id": "V022:14",
+      "job": {
+        "raw": "AI",
+        "clean": "AI",
+        "key": "ai"
+      },
+      "job_grade": {
+        "raw": "PRO",
+        "clean": "PRO",
+        "key": "pro"
+      },
+      "skillset": {
+        "raw": "AI/Data Development",
+        "clean": "AI/Data Development",
+        "key": "aidatadevelopment"
+      },
+      "level": 1,
+      "career": "0년 3개월",
+      "career_months": 3,
+      "granted_date": {
+        "raw": "2026-10-14",
+        "value": "2026-10-14",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "job_definition": null,
+      "skillset_scope": null
+    }
+  ],
+  "assignment": [
+    {
+      "row_id": "V022:46",
+      "team": {
+        "raw": "서비스사업3",
+        "clean": "서비스사업3",
+        "key": "서비스사업3"
+      },
+      "assignment_item": [
+        "운영 지원",
+        "장애 대응"
+      ],
+      "start_date": {
+        "raw": "2026-06-29",
+        "value": "2026-06-29",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "현재",
+        "value": null,
+        "precision": null,
+        "ongoing": true,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": true,
+      "errors": []
+    },
+    {
+      "row_id": "V022:47",
+      "team": {
+        "raw": "db서비스팀",
+        "clean": "db서비스팀",
+        "key": "db서비스팀"
+      },
+      "assignment_item": [
+        "PM"
+      ],
+      "start_date": {
+        "raw": "2023-12-06",
+        "value": "2023-12-06",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2026-06-28",
+        "value": "2026-06-28",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    },
+    {
+      "row_id": "V022:48",
+      "team": {
+        "raw": "PMO3팀",
+        "clean": "PMO3팀",
+        "key": "pmo3팀"
+      },
+      "assignment_item": [
+        "PM",
+        "단위업무 PL",
+        "PL"
+      ],
+      "start_date": {
+        "raw": "2023-08-09",
+        "value": "2023-08-09",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "2023-12-05",
+        "value": "2023-12-05",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_current": false,
+      "errors": []
+    }
+  ],
+  "project": [
+    {
+      "row_id": "V022:38",
+      "file_id": "V022",
+      "line": 38,
+      "period_group": null,
+      "project": {
+        "raw": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "clean": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "key": "2023년네이버개인화추천서비스고도화시스템유지보수",
+        "name": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "year": 2023,
+        "name_without_year": "네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화",
+          "유지보수"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "네이버개인화추천서비스고도화시스템유지보수",
+        "key_without_suffix": "2023년네이버개인화추천서비스고도화시스템유지보수",
+        "program_name_key": "네이버개인화추천서비스시스템"
+      },
+      "domains": [
+        "유통/물리/서비스"
+      ],
+      "clients": [
+        {
+          "raw": "NaverCo",
+          "clean": "NaverCo",
+          "key": "naverco",
+          "name": "NaverCo",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "데이터 분석가",
+          "clean": "데이터 분석가",
+          "key": "데이터분석가",
+          "role_core": "데이터 분석가",
+          "detail": null,
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "sklearn",
+          "clean": "sklearn",
+          "key": "sklearn",
+          "name": "sklearn"
+        },
+        {
+          "raw": "Grafana",
+          "clean": "Grafana",
+          "key": "grafana",
+          "name": "Grafana"
+        },
+        {
+          "raw": "pandas",
+          "clean": "pandas",
+          "key": "pandas",
+          "name": "pandas"
+        }
+      ],
+      "achievement": "서비스 안정성 향상<br>데이터 분석 정확도 개선",
+      "start_date": {
+        "raw": "20240418",
+        "value": "2024-04-18",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240427",
+        "value": "2024-04-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": true,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V022:39",
+      "file_id": "V022",
+      "line": 39,
+      "period_group": null,
+      "project": {
+        "raw": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clean": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "key": "23년카카오뱅크고객상담ai플랫폼",
+        "name": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "year": 2023,
+        "name_without_year": "카카오뱅크 고객 상담 AI 플랫폼",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크고객상담ai플랫폼",
+        "key_without_suffix": "23년카카오뱅크고객상담ai플랫폼",
+        "program_name_key": "카카오뱅크고객상담ai플랫폼"
+      },
+      "domains": [
+        "1금융"
+      ],
+      "clients": [
+        {
+          "raw": "㈜카카오뱅크",
+          "clean": "(주)카카오뱅크",
+          "key": "카카오뱅크",
+          "name": "카카오뱅크",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "수석 DBA",
+          "clean": "수석 DBA",
+          "key": "수석dba",
+          "role_core": "DBA",
+          "detail": null,
+          "titles": [
+            "수석"
+          ],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "JENKINS",
+          "clean": "JENKINS",
+          "key": "jenkins",
+          "name": "JENKINS"
+        },
+        {
+          "raw": "NumPy",
+          "clean": "NumPy",
+          "key": "numpy",
+          "name": "NumPy"
+        },
+        {
+          "raw": "sklearn",
+          "clean": "sklearn",
+          "key": "sklearn",
+          "name": "sklearn"
+        }
+      ],
+      "achievement": "AI 모델 정확도 15% 향상<br>처리 시간 20% 단축",
+      "start_date": {
+        "raw": "20240220",
+        "value": "2024-02-20",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240531",
+        "value": "2024-05-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V022:40",
+      "file_id": "V022",
+      "line": 40,
+      "period_group": null,
+      "project": {
+        "raw": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clean": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "key": "쇼박스2023년콘텐츠자산검색고도화wf1팀",
+        "name": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "year": 2023,
+        "name_without_year": "쇼박스 콘텐츠 자산 검색 고도화-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "쇼박스콘텐츠자산검색고도화wf1팀",
+        "key_without_suffix": "쇼박스2023년콘텐츠자산검색고도화",
+        "program_name_key": "쇼박스콘텐츠자산검색wf1팀"
+      },
+      "domains": [
+        "미디어, 콘텐츠"
+      ],
+      "clients": [
+        {
+          "raw": "Showbx",
+          "clean": "Showbx",
+          "key": "showbx",
+          "name": "Showbx",
+          "legal_form": null,
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "프로젝트 PM; DB",
+          "clean": "프로젝트 PM; DB",
+          "key": "프로젝트pmdb",
+          "role_core": "PM",
+          "detail": "프로젝트; DB",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        },
+        {
+          "raw": "데이터 분석가; DB",
+          "clean": "데이터 분석가; DB",
+          "key": "데이터분석가db",
+          "role_core": "데이터 분석가",
+          "detail": "DB",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [
+        {
+          "raw": "Pythn",
+          "clean": "Pythn",
+          "key": "pythn",
+          "name": "Pythn"
+        },
+        {
+          "raw": "Grafana",
+          "clean": "Grafana",
+          "key": "grafana",
+          "name": "Grafana"
+        }
+      ],
+      "achievement": "고객 요구사항 반영 및 이슈 해결",
+      "start_date": {
+        "raw": "20240217",
+        "value": "2024-02-17",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20240331",
+        "value": "2024-03-31",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    },
+    {
+      "row_id": "V022:41",
+      "file_id": "V022",
+      "line": 41,
+      "period_group": null,
+      "project": {
+        "raw": "[SK가스] '23년 원료 수급 관리 고도화",
+        "clean": "[SK가스] '23년 원료 수급 관리 고도화",
+        "key": "sk가스23년원료수급관리고도화",
+        "name": "[SK가스] '23년 원료 수급 관리 고도화",
+        "year": 2023,
+        "name_without_year": "[SK가스] 원료 수급 관리 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스원료수급관리고도화",
+        "key_without_suffix": "sk가스23년원료수급관리고도화",
+        "program_name_key": "sk가스원료수급관리"
+      },
+      "domains": [
+        "제조(대내) Process"
+      ],
+      "clients": [
+        {
+          "raw": "에스케이 주식회사",
+          "clean": "에스케이 주식회사",
+          "key": "에스케이",
+          "name": "에스케이",
+          "legal_form": "주식회사",
+          "admin_tags": []
+        }
+      ],
+      "roles": [
+        {
+          "raw": "인프라 PM",
+          "clean": "인프라 PM",
+          "key": "인프라pm",
+          "role_core": "PM",
+          "detail": "인프라",
+          "titles": [],
+          "title_only": false,
+          "is_description": false,
+          "merged_raws": []
+        }
+      ],
+      "skills": [],
+      "achievement": "프로세스 효율성 25% 증가<br>정확한 예측 가능",
+      "start_date": {
+        "raw": "20230825",
+        "value": "2023-08-25",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "end_date": {
+        "raw": "20230901",
+        "value": "2023-09-01",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "is_internal": false,
+      "flags": {
+        "internal_unclear": false,
+        "business_type_ambiguous": false,
+        "multi_client": false,
+        "duration_only": false,
+        "role_unresolved": false,
+        "role_title_only": false,
+        "role_is_description": false
+      },
+      "errors": []
+    }
+  ],
+  "core_competency": [
+    {
+      "row_id": "V022:19",
+      "sentence": "프로젝트 관리에 대한 전문성과 경험을 바탕으로 다양한 프로젝트를 성공적으로 이끌어 나감."
+    },
+    {
+      "row_id": "V022:20",
+      "sentence": "AI 및 데이터 개발 분야에서의 기초부터 실무까지의 skillset을 보유."
+    },
+    {
+      "row_id": "V022:21",
+      "sentence": "단위업무와 팀 프로젝트의 협업을 통해 목표 달성을 위한 노력과 기여를 할 수 있음."
+    }
+  ],
+  "member_job": [],
+  "member_skill": [
+    {
+      "row_id": "V022:26",
+      "category": null,
+      "skill": {
+        "raw": "sciklet-learn",
+        "clean": "sciklet-learn",
+        "key": "scikletlearn"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V022:27",
+      "category": null,
+      "skill": {
+        "raw": "Redis",
+        "clean": "Redis",
+        "key": "redis"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V022:28",
+      "category": null,
+      "skill": {
+        "raw": "DBMS 성능개선",
+        "clean": "DBMS 성능개선",
+        "key": "dbms성능개선"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V022:29",
+      "category": null,
+      "skill": {
+        "raw": "JDBC",
+        "clean": "JDBC",
+        "key": "jdbc"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V022:30",
+      "category": null,
+      "skill": {
+        "raw": "Nginx",
+        "clean": "Nginx",
+        "key": "nginx"
+      },
+      "proficiency": "하"
+    },
+    {
+      "row_id": "V022:31",
+      "category": null,
+      "skill": {
+        "raw": "수집",
+        "clean": "수집",
+        "key": "수집"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V022:32",
+      "category": null,
+      "skill": {
+        "raw": "MLOps",
+        "clean": "MLOps",
+        "key": "mlops"
+      },
+      "proficiency": "중"
+    },
+    {
+      "row_id": "V022:33",
+      "category": null,
+      "skill": {
+        "raw": "python",
+        "clean": "python",
+        "key": "python"
+      },
+      "proficiency": "하"
+    }
+  ],
+  "certification": [
+    {
+      "row_id": "V022:53",
+      "name": {
+        "raw": "Azure DevOps Engineer Expert",
+        "clean": "Azure DevOps Engineer Expert",
+        "key": "azuredevopsengineerexpert"
+      },
+      "cert_type": "Vendor인증",
+      "issuer": {
+        "raw": "Microsoft",
+        "clean": "Microsoft",
+        "key": "microsoft",
+        "name": "Microsoft",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2024-10-26",
+        "value": "2024-10-26",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    },
+    {
+      "row_id": "V022:54",
+      "name": {
+        "raw": "무선설비 기사",
+        "clean": "무선설비 기사",
+        "key": "무선설비기사"
+      },
+      "cert_type": "국가인증",
+      "issuer": {
+        "raw": "한국방송통신전파진흥원",
+        "clean": "한국방송통신전파진흥원",
+        "key": "한국방송통신전파진흥원",
+        "name": "한국방송통신전파진흥원",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "acquired_date": {
+        "raw": "2021-11-27",
+        "value": "2021-11-27",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      }
+    }
+  ],
+  "expert_activity": [],
+  "award": [
+    {
+      "row_id": "V022:64",
+      "title": "우수 프로젝트 관리 승인",
+      "award_date": {
+        "raw": "2026-10-03",
+        "value": "2026-10-03",
+        "precision": "day",
+        "ongoing": false,
+        "duration_months": null,
+        "error": null
+      },
+      "awarded_by": "PMO 팀",
+      "reason": "프로젝트 성공적 수행으로 팀의 목표를 달성함.",
+      "errors": []
+    }
+  ],
+  "warnings": [],
+  "mentions": [
+    {
+      "mention_id": "V022:38:project:0",
+      "type": "PROJECT",
+      "row_id": "V022:38",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+      "clean": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+      "key": "2023년네이버개인화추천서비스고도화시스템유지보수",
+      "attrs": {
+        "name": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "year": 2023,
+        "name_without_year": "네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화",
+          "유지보수"
+        ],
+        "business_type": "운영",
+        "business_type_ambiguous": true,
+        "project_code": null,
+        "key_without_year": "네이버개인화추천서비스고도화시스템유지보수",
+        "key_without_suffix": "2023년네이버개인화추천서비스고도화시스템유지보수",
+        "program_name_key": "네이버개인화추천서비스시스템"
+      },
+      "context": {
+        "project": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-04-18",
+        "end": "2024-04-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:38:client:0",
+      "type": "CLIENT",
+      "row_id": "V022:38",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "NaverCo",
+      "clean": "NaverCo",
+      "key": "naverco",
+      "attrs": {
+        "name": "NaverCo",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-04-18",
+        "end": "2024-04-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:38:role:0",
+      "type": "ROLE",
+      "row_id": "V022:38",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "데이터 분석가",
+      "clean": "데이터 분석가",
+      "key": "데이터분석가",
+      "attrs": {
+        "role_core": "데이터 분석가",
+        "detail": null,
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-04-18",
+        "end": "2024-04-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:38:skills:0",
+      "type": "SKILL",
+      "row_id": "V022:38",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "sklearn",
+      "clean": "sklearn",
+      "key": "sklearn",
+      "attrs": {
+        "name": "sklearn"
+      },
+      "context": {
+        "project": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-04-18",
+        "end": "2024-04-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:38:skills:1",
+      "type": "SKILL",
+      "row_id": "V022:38",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Grafana",
+      "clean": "Grafana",
+      "key": "grafana",
+      "attrs": {
+        "name": "Grafana"
+      },
+      "context": {
+        "project": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-04-18",
+        "end": "2024-04-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:38:skills:2",
+      "type": "SKILL",
+      "row_id": "V022:38",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "pandas",
+      "clean": "pandas",
+      "key": "pandas",
+      "attrs": {
+        "name": "pandas"
+      },
+      "context": {
+        "project": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-04-18",
+        "end": "2024-04-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:38:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V022:38",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "유통/물리/서비스",
+      "clean": "유통/물리/서비스",
+      "key": "유통물리서비스",
+      "attrs": {},
+      "context": {
+        "project": "2023년 네이버 개인화 추천 서비스 고도화 시스템 유지보수",
+        "clients": [
+          "NaverCo"
+        ],
+        "domains": [
+          "유통/물리/서비스"
+        ],
+        "start": "2024-04-18",
+        "end": "2024-04-27",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:39:project:0",
+      "type": "PROJECT",
+      "row_id": "V022:39",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+      "clean": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+      "key": "23년카카오뱅크고객상담ai플랫폼",
+      "attrs": {
+        "name": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "year": 2023,
+        "name_without_year": "카카오뱅크 고객 상담 AI 플랫폼",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [],
+        "business_type": null,
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "카카오뱅크고객상담ai플랫폼",
+        "key_without_suffix": "23년카카오뱅크고객상담ai플랫폼",
+        "program_name_key": "카카오뱅크고객상담ai플랫폼"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-02-20",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:39:client:0",
+      "type": "CLIENT",
+      "row_id": "V022:39",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "㈜카카오뱅크",
+      "clean": "(주)카카오뱅크",
+      "key": "카카오뱅크",
+      "attrs": {
+        "name": "카카오뱅크",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-02-20",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:39:role:0",
+      "type": "ROLE",
+      "row_id": "V022:39",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "수석 DBA",
+      "clean": "수석 DBA",
+      "key": "수석dba",
+      "attrs": {
+        "role_core": "DBA",
+        "detail": null,
+        "titles": [
+          "수석"
+        ],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-02-20",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:39:skills:0",
+      "type": "SKILL",
+      "row_id": "V022:39",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "JENKINS",
+      "clean": "JENKINS",
+      "key": "jenkins",
+      "attrs": {
+        "name": "JENKINS"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-02-20",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:39:skills:1",
+      "type": "SKILL",
+      "row_id": "V022:39",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "NumPy",
+      "clean": "NumPy",
+      "key": "numpy",
+      "attrs": {
+        "name": "NumPy"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-02-20",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:39:skills:2",
+      "type": "SKILL",
+      "row_id": "V022:39",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "sklearn",
+      "clean": "sklearn",
+      "key": "sklearn",
+      "attrs": {
+        "name": "sklearn"
+      },
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-02-20",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:39:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V022:39",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "1금융",
+      "clean": "1금융",
+      "key": "1금융",
+      "attrs": {},
+      "context": {
+        "project": "23년 카카오뱅크 고객 상담 AI 플랫폼",
+        "clients": [
+          "카카오뱅크"
+        ],
+        "domains": [
+          "1금융"
+        ],
+        "start": "2024-02-20",
+        "end": "2024-05-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:40:project:0",
+      "type": "PROJECT",
+      "row_id": "V022:40",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+      "clean": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+      "key": "쇼박스2023년콘텐츠자산검색고도화wf1팀",
+      "attrs": {
+        "name": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "year": 2023,
+        "name_without_year": "쇼박스 콘텐츠 자산 검색 고도화-WF1팀",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": "WF1팀",
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "쇼박스콘텐츠자산검색고도화wf1팀",
+        "key_without_suffix": "쇼박스2023년콘텐츠자산검색고도화",
+        "program_name_key": "쇼박스콘텐츠자산검색wf1팀"
+      },
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2024-02-17",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:40:client:0",
+      "type": "CLIENT",
+      "row_id": "V022:40",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "Showbx",
+      "clean": "Showbx",
+      "key": "showbx",
+      "attrs": {
+        "name": "Showbx",
+        "legal_form": null,
+        "admin_tags": []
+      },
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2024-02-17",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:40:role:0",
+      "type": "ROLE",
+      "row_id": "V022:40",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "프로젝트 PM; DB",
+      "clean": "프로젝트 PM; DB",
+      "key": "프로젝트pmdb",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "프로젝트; DB",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2024-02-17",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:40:role:1",
+      "type": "ROLE",
+      "row_id": "V022:40",
+      "source_field": "role",
+      "fragment_index": 1,
+      "raw": "데이터 분석가; DB",
+      "clean": "데이터 분석가; DB",
+      "key": "데이터분석가db",
+      "attrs": {
+        "role_core": "데이터 분석가",
+        "detail": "DB",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2024-02-17",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:40:skills:0",
+      "type": "SKILL",
+      "row_id": "V022:40",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Pythn",
+      "clean": "Pythn",
+      "key": "pythn",
+      "attrs": {
+        "name": "Pythn"
+      },
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2024-02-17",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:40:skills:1",
+      "type": "SKILL",
+      "row_id": "V022:40",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "Grafana",
+      "clean": "Grafana",
+      "key": "grafana",
+      "attrs": {
+        "name": "Grafana"
+      },
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2024-02-17",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:40:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V022:40",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "미디어, 콘텐츠",
+      "clean": "미디어, 콘텐츠",
+      "key": "미디어콘텐츠",
+      "attrs": {},
+      "context": {
+        "project": "쇼박스 2023년 콘텐츠 자산 검색 고도화-WF1팀",
+        "clients": [
+          "Showbx"
+        ],
+        "domains": [
+          "미디어, 콘텐츠"
+        ],
+        "start": "2024-02-17",
+        "end": "2024-03-31",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:41:project:0",
+      "type": "PROJECT",
+      "row_id": "V022:41",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "[SK가스] '23년 원료 수급 관리 고도화",
+      "clean": "[SK가스] '23년 원료 수급 관리 고도화",
+      "key": "sk가스23년원료수급관리고도화",
+      "attrs": {
+        "name": "[SK가스] '23년 원료 수급 관리 고도화",
+        "year": 2023,
+        "name_without_year": "[SK가스] 원료 수급 관리 고도화",
+        "stage": null,
+        "stage_raw": null,
+        "suffix": null,
+        "project_types": [
+          "고도화"
+        ],
+        "business_type": "고도화",
+        "business_type_ambiguous": false,
+        "project_code": null,
+        "key_without_year": "sk가스원료수급관리고도화",
+        "key_without_suffix": "sk가스23년원료수급관리고도화",
+        "program_name_key": "sk가스원료수급관리"
+      },
+      "context": {
+        "project": "[SK가스] '23년 원료 수급 관리 고도화",
+        "clients": [
+          "에스케이"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2023-08-25",
+        "end": "2023-09-01",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:41:client:0",
+      "type": "CLIENT",
+      "row_id": "V022:41",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "에스케이 주식회사",
+      "clean": "에스케이 주식회사",
+      "key": "에스케이",
+      "attrs": {
+        "name": "에스케이",
+        "legal_form": "주식회사",
+        "admin_tags": []
+      },
+      "context": {
+        "project": "[SK가스] '23년 원료 수급 관리 고도화",
+        "clients": [
+          "에스케이"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2023-08-25",
+        "end": "2023-09-01",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:41:role:0",
+      "type": "ROLE",
+      "row_id": "V022:41",
+      "source_field": "role",
+      "fragment_index": 0,
+      "raw": "인프라 PM",
+      "clean": "인프라 PM",
+      "key": "인프라pm",
+      "attrs": {
+        "role_core": "PM",
+        "detail": "인프라",
+        "titles": [],
+        "title_only": false,
+        "is_description": false,
+        "merged_raws": []
+      },
+      "context": {
+        "project": "[SK가스] '23년 원료 수급 관리 고도화",
+        "clients": [
+          "에스케이"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2023-08-25",
+        "end": "2023-09-01",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:41:domain:0",
+      "type": "DOMAIN",
+      "row_id": "V022:41",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "제조(대내) Process",
+      "clean": "제조(대내) Process",
+      "key": "제조대내process",
+      "attrs": {},
+      "context": {
+        "project": "[SK가스] '23년 원료 수급 관리 고도화",
+        "clients": [
+          "에스케이"
+        ],
+        "domains": [
+          "제조(대내) Process"
+        ],
+        "start": "2023-08-25",
+        "end": "2023-09-01",
+        "ongoing": false,
+        "duration_months": null,
+        "period_group": null
+      }
+    },
+    {
+      "mention_id": "V022:46:team:0",
+      "type": "TEAM",
+      "row_id": "V022:46",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "서비스사업3",
+      "clean": "서비스사업3",
+      "key": "서비스사업3",
+      "attrs": {},
+      "context": {
+        "start": "2026-06-29",
+        "end": null,
+        "ongoing": true
+      }
+    },
+    {
+      "mention_id": "V022:47:team:0",
+      "type": "TEAM",
+      "row_id": "V022:47",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "db서비스팀",
+      "clean": "db서비스팀",
+      "key": "db서비스팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-12-06",
+        "end": "2026-06-28",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V022:48:team:0",
+      "type": "TEAM",
+      "row_id": "V022:48",
+      "source_field": "team",
+      "fragment_index": 0,
+      "raw": "PMO3팀",
+      "clean": "PMO3팀",
+      "key": "pmo3팀",
+      "attrs": {},
+      "context": {
+        "start": "2023-08-09",
+        "end": "2023-12-05",
+        "ongoing": false
+      }
+    },
+    {
+      "mention_id": "V022:13:job:0",
+      "type": "JOB",
+      "row_id": "V022:13",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "Project Mgmt.",
+      "clean": "Project Mgmt.",
+      "key": "projectmgmt",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V022:13:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V022:13",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V022:13:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V022:13",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "애플리케이션PM",
+      "clean": "애플리케이션PM",
+      "key": "애플리케이션pm",
+      "attrs": {},
+      "context": {
+        "job": "Project Mgmt.",
+        "job_grade": "PRO",
+        "skillset": "애플리케이션PM"
+      }
+    },
+    {
+      "mention_id": "V022:14:job:0",
+      "type": "JOB",
+      "row_id": "V022:14",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "AI",
+      "clean": "AI",
+      "key": "ai",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V022:14:job_grade:0",
+      "type": "JOB_GRADE",
+      "row_id": "V022:14",
+      "source_field": "job_grade",
+      "fragment_index": 0,
+      "raw": "PRO",
+      "clean": "PRO",
+      "key": "pro",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V022:14:skillset:0",
+      "type": "SKILLSET",
+      "row_id": "V022:14",
+      "source_field": "skillset",
+      "fragment_index": 0,
+      "raw": "AI/Data Development",
+      "clean": "AI/Data Development",
+      "key": "aidatadevelopment",
+      "attrs": {},
+      "context": {
+        "job": "AI",
+        "job_grade": "PRO",
+        "skillset": "AI/Data Development"
+      }
+    },
+    {
+      "mention_id": "V022:26:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V022:26",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "sciklet-learn",
+      "clean": "sciklet-learn",
+      "key": "scikletlearn",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V022:27:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V022:27",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Redis",
+      "clean": "Redis",
+      "key": "redis",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V022:28:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V022:28",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "DBMS 성능개선",
+      "clean": "DBMS 성능개선",
+      "key": "dbms성능개선",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V022:29:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V022:29",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "JDBC",
+      "clean": "JDBC",
+      "key": "jdbc",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V022:30:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V022:30",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "Nginx",
+      "clean": "Nginx",
+      "key": "nginx",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V022:31:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V022:31",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "수집",
+      "clean": "수집",
+      "key": "수집",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V022:32:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V022:32",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "MLOps",
+      "clean": "MLOps",
+      "key": "mlops",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V022:33:member_skill:0",
+      "type": "MEMBER_SKILL",
+      "row_id": "V022:33",
+      "source_field": "member_skill",
+      "fragment_index": 0,
+      "raw": "python",
+      "clean": "python",
+      "key": "python",
+      "attrs": {},
+      "context": {
+        "category": null
+      }
+    },
+    {
+      "mention_id": "V022:53:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V022:53",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "Azure DevOps Engineer Expert",
+      "clean": "Azure DevOps Engineer Expert",
+      "key": "azuredevopsengineerexpert",
+      "attrs": {},
+      "context": {
+        "cert_type": "Vendor인증",
+        "acquired": "2024-10-26",
+        "name": "Azure DevOps Engineer Expert",
+        "issuer": "Microsoft"
+      }
+    },
+    {
+      "mention_id": "V022:54:cert_name:0",
+      "type": "CERT_NAME",
+      "row_id": "V022:54",
+      "source_field": "cert_name",
+      "fragment_index": 0,
+      "raw": "무선설비 기사",
+      "clean": "무선설비 기사",
+      "key": "무선설비기사",
+      "attrs": {},
+      "context": {
+        "cert_type": "국가인증",
+        "acquired": "2021-11-27",
+        "name": "무선설비 기사",
+        "issuer": "한국방송통신전파진흥원"
+      }
+    }
+  ]
+}
