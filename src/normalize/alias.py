@@ -20,6 +20,8 @@ import os
 import yaml
 
 from candidates import ROOT, _standard, clients_in_name, entity_types, key_of, make_key, row_client_ids, year_conflict
+from json_store import write_json_files
+from preprocess import standard_update
 
 ALIAS_PATH = os.path.join(ROOT, "out", "alias", "aliases.jsonl")
 BE_ALIAS_PATH = os.path.join(ROOT, "out", "alias", "be_aliases.json")
@@ -95,13 +97,10 @@ def _put_be(table: dict, r: dict) -> None:
                 "raw": r.get("alias_text"), "from_be": True}
 
 
+@standard_update()
 def set_be_aliases(rows: list) -> None:
     """표준 목록 갱신 때 받은 BE 별칭 전체로 바꾼다."""
-    os.makedirs(os.path.dirname(BE_ALIAS_PATH), exist_ok=True)
-    tmp = BE_ALIAS_PATH + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump([r for r in rows if isinstance(r, dict)], f, ensure_ascii=False)
-    os.replace(tmp, BE_ALIAS_PATH)
+    write_json_files({BE_ALIAS_PATH: [r for r in rows if isinstance(r, dict)]})
     _table.cache_clear()
 
 
