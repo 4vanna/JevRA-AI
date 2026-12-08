@@ -680,7 +680,7 @@ def to_compare(c: dict, people: list[dict]) -> dict | None:
     {status OK | NOT_ENOUGH, message?, basis SKILLSET | MEMBER_SKILL, skillset {id, jobId}, target, holders}
     target·범위 안 holder = {id, name, years(소수 1자리), level, grade} / 범위 밖(사번 없음) = {years(정수), level} 익명
     grade = 스킬셋 기준이면 직무등급(jobGradeId), 보유기술 기준이면 None. holders 는 본인 제외, 순서를 섞는다 (익명 보호)
-    대상 경력이 없거나 비교군이 MIN_PEERS 명 미만이면 NOT_ENOUGH (target None, holders [])"""
+    대상 경력이 없거나 비교군이 MIN_PEERS 명 미만이면 NOT_ENOUGH (target None, holders [], average 없음)"""
     if not isinstance(c.get("basis"), dict):
         return None
     who = {p.get("employeeId"): p.get("name") for p in people}
@@ -699,7 +699,7 @@ def to_compare(c: dict, people: list[dict]) -> dict | None:
             "basis": "MEMBER_SKILL" if b["type"] == "memberSkill" else "SKILLSET",
             "skillset": {"id": b["id"], "jobId": b.get("jobId"), "name": b["name"]},          # BE: {id, jobId}. name 은 화면 표시용
             "target": named(me) if enough else None, "holders": holders if enough else [],
-            "average": (c.get("table") or {}).get("average")}
+            **({"average": (c.get("table") or {}).get("average")} if enough else {})}   # 평균도 비교군이 충분할 때만 (#162)
 
 
 def to_distribution(bars: list[dict]) -> dict | None:
@@ -726,8 +726,13 @@ def to_result(d: dict, n: dict[str, str], asked_at: str) -> dict:
 
 
 def slim(done: dict) -> dict:
-    """agent.results 에 둘 도구 원본: 응답 다른 칸과 겹치는 큰 값(사람 상세·원문 MD)은 뺀다"""
+    """agent.results 에 둘 도구 원본: 응답 다른 칸과 겹치는 큰 값(사람 상세·원문 MD)은 뺀다.
+    비교 원본은 사람 정보(사번·숙련도·반올림 전 연차·순서·인원 수)를 모두 뺀다: 최소 비교군·익명화 규칙은 compare 에만 적용되므로 (#162)"""
     out = dict(done)
+    if "compare_people" in out:
+        b = out["compare_people"].get("basis") or {}
+        out["compare_people"] = {"status": out["compare_people"].get("status"),
+                                 "basis": {k: b.get(k) for k in ("type", "id", "name")}}
     if "search_people" in out:
         out["search_people"] = {**out["search_people"], "candidates": [c.get("employeeId") for c in out["search_people"].get("candidates") or []]}
     if "get_career_evidence" in out:
