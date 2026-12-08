@@ -85,6 +85,26 @@ class SearchTest(unittest.TestCase):
     def test_name_and_career(self):
         self.assertEqual(self.find(target={"employeeName": "V002"})["candidates"][0]["name"], "이가")
         self.assertEqual(ids(self.find({"minCareerYears": 10, "maxCareerYears": 15})), ["V001"])
+
+    def test_short_term_support_only_searches_my_team(self):
+        """목적별 최종 검색 조건: 단기 지원만 내 팀원(myTeam), 투입 가능은 전사 (#165)"""
+        q = lambda intent: {"intent": intent, "filters": {"skillIds": ["S1"]}, "resolved": []}
+        self.assertEqual(agent.search_filters(q("short_term_support")), {"skillIds": ["S1"], "myTeam": True})
+        self.assertEqual(agent.search_filters(q("available_staff")), {"skillIds": ["S1"]})
+
+    def test_eval_scores_short_term_and_staffing_differently(self):
+        """검색 범위가 다르니 채점도 다르게: 단기 지원을 투입으로 읽으면 틀림 (eval/questions.py, #165)"""
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
+        import questions
+        self.assertFalse(questions.same_intent("short_term_support", "available_staff"))
+        self.assertTrue(questions.same_intent("available_staff", "available_staff"))
+
+    def test_career_min_inclusive_max_exclusive(self):
+        """경력 하한은 이상, 상한은 미만 (질문 해석 max = 미만, 화면 "7년 미만", #165)"""
+        data = [{**people()[0], "employeeId": f"V{i}", "careerYears": y} for i, y in enumerate((6.9, 7, 7.1))]
+        self.assertEqual(ids(self.find({"maxCareerYears": 7}, data=data)), ["V0"])                 # 7년은 7년 미만에 없음
+        self.assertEqual(ids(self.find({"minCareerYears": 7}, data=data)), ["V1", "V2"])           # 7년은 7년 이상에 있음
+        self.assertEqual(self.find({"minCareerYears": 7, "maxCareerYears": 7}, data=data)["status"], "error")   # 빈 범위
         self.assertEqual(self.find(target={"employeeName": "없는사람"})["status"], "ok")
         self.assertEqual(self.find(target={"employeeName": "없는사람"})["candidates"], [])
 
