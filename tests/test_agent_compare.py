@@ -248,6 +248,15 @@ class CompareResponsePrivacyTest(unittest.TestCase):
         for raw in ("5.37", "6.37", "7.37", "2.46", "11.62"):                            # 가공 전 연차
             self.assertNotIn(raw, text)
 
+    def test_enough_peers_order_is_shuffled(self):
+        """순서도 보호: 보유자 순서를 섞고, 원래 순서가 남는 원본 경로(agent.results)에는 보유자가 없음"""
+        rows = self.named(3) + [{"employeeId": None, "level": 1, "careerYears": 2.46}, {"employeeId": None, "level": 3, "careerYears": 11.62}]
+        with mock.patch.object(agent.random, "shuffle", side_effect=lambda xs: xs.reverse()) as shuffle:   # 섞기를 뒤집기로 바꿔 확인
+            r, _ = self.run_with(rows)
+        shuffle.assert_called_once()
+        self.assertEqual([h.get("id") for h in r["compare"]["holders"]], [None, None, "V102", "V101", "V100"])
+        self.assertNotIn("points", json.dumps(r["agent"], ensure_ascii=False))
+
 
 if __name__ == "__main__":
     unittest.main()
