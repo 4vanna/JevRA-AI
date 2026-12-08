@@ -133,6 +133,22 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(jev.calls, 2 * 2 * (agent.MAX_REPAIR + 1))                               # 2명 × (처음 + 한 번 더) × 실행 횟수
         self.assertIn("search_people", r["agent"]["results"])
 
+    def test_failed_person_not_ranked_even_without_axes(self):
+        """평가 실패자는 축이 없어도(점수가 같아 축 0개) 순위·추천 없이 뒤로 (#165: all([]) 이 참이라 1등이 되던 문제)"""
+        out, _ = run(query(JAVA), 3, [None, [0.9], [0.9]])                                          # 동점 + 일부 실패
+        r = out["ranked"]
+        self.assertEqual(r["axes"], [])
+        self.assertEqual([(x["employeeId"], x["rank"], x["recommended"]) for x in r["rows"]],
+                         [("V001", 1, True), ("V002", 2, True), ("V000", None, False)])
+        self.assertTrue(any("실패" in n for n in r["notes"]))                                       # 안내와 동작이 같음
+
+    def test_unevaluated_by_limit_not_ranked_without_axes(self):
+        """평가 인원 상한으로 평가하지 않은 사람도 축과 상관없이 순위 없음"""
+        with mock.patch.object(evaluate, "JEV_LIMIT", 1):
+            out, _ = run(query(JAVA), 3, [[0.9], [0.9], [0.9]])
+        self.assertEqual([(x["employeeId"], x["rank"], x["recommended"]) for x in out["ranked"]["rows"]],
+                         [("V000", 1, True), ("V001", None, False), ("V002", None, False)])
+
     def test_jev_limit(self):
         with mock.patch.object(evaluate, "JEV_LIMIT", 3):
             out, jev = run(query(JAVA, PAY), 5, [[0.9, 0.1], [0.1, 0.9], [0.5, 0.5], [0.9, 0.9], [0.9, 0.9]])

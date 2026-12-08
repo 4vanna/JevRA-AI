@@ -81,11 +81,21 @@ def pick_axes(conds: list[dict], rows: list[dict]) -> tuple[list[str], list[dict
     return axes, stats
 
 
+def _ranked(r: dict, axes: list[str]) -> bool:
+    """순위를 받는 사람: 평가된 사람(점수가 하나라도 있음) 중 축 점수가 다 있는 사람.
+    점수가 전부 None = 평가 실패·평가 인원 상한으로 미평가 → 축이 없어도 순위 없음 (#165).
+    평가 조건 자체가 없으면 점수 칸이 비어 있어 전원 순위 (검색 순서)"""
+    vals = r["scores"].values()
+    if vals and all(v is None for v in vals):
+        return False
+    return all(r["scores"][k] is not None for k in axes)
+
+
 def order(rows: list[dict], axes: list[str]) -> list[dict]:
-    """순위 매기기. 축 점수가 다 있는 사람만 순위, 나머지는 검색 순서로 뒤에 (rank None)"""
+    """순위 매기기. 순위를 받는 사람(_ranked)만 순위, 나머지는 검색 순서로 뒤에 (rank None, 추천 안 함)"""
     scored, rest = [], []
-    for r in rows:                                                       # 한 번 돌며 둘로 나눔 (축 0개면 전원 scored)
-        (scored if all(r["scores"][k] is not None for k in axes) else rest).append(r)
+    for r in rows:
+        (scored if _ranked(r, axes) else rest).append(r)
     if axes:
         for r in scored:
             d = math.dist([r["scores"][k] for k in axes], [1.0] * len(axes))
