@@ -2,8 +2,8 @@
   "file_id": "V002",
   "member_id": null,
   "summary": {
-    "AUTO": 50,
-    "HR": 7
+    "AUTO": 47,
+    "HR": 10
   },
   "mentions": [
     {
@@ -24,44 +24,27 @@
       "reason": "규칙: 역할 핵심어"
     },
     {
-      "mention_id": "V002:36:project:0",
+      "mention_id": "V002:36:skills:1",
       "row_id": "V002:36",
-      "type": "PROJECT",
-      "source_field": "project",
-      "fragment_index": 0,
-      "raw": "2023년_실시간이벤트운영7",
-      "status": "AUTO",
-      "standard_id": "P0108",
-      "standard_name": "SK플래닛 2023년 실시간 이벤트 데이터 허브 운영",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.75,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "SK플래닛 2023년 실시간 이벤트 데이터 허브 운영 선택 (확률 0.77, 2순위 HR_REVIEW:NEW 0.20)"
-    },
-    {
-      "mention_id": "V002:36:client:0",
-      "row_id": "V002:36",
-      "type": "CLIENT",
-      "source_field": "client",
-      "fragment_index": 0,
-      "raw": "SK플랫",
+      "type": "SKILL",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "깃",
       "status": "HR",
       "standard_id": null,
       "standard_name": null,
       "hr_reason": "LOW_CONFIDENCE",
       "suggestions": [
         {
-          "standard_id": "C06",
-          "name": "SK플래닛",
-          "probability": 0.59
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
         }
       ],
-      "confidence": 0.58,
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "SK플래닛 선택 (확률 0.59, 2순위 HR_REVIEW:NEW 0.32)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V002:36:domain:0",
@@ -78,13 +61,53 @@
         {
           "standard_id": "D03",
           "name": "유통/물류/서비스",
-          "probability": 0.7
+          "probability": 0.73
         }
       ],
-      "confidence": 0.68,
+      "confidence": 0.71,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "유통/물류/서비스 선택 (확률 0.70, 2순위 HR_REVIEW:NEW 0.23)"
+      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.73, 2순위 HR_REVIEW:NEW 0.21)"
+    },
+    {
+      "mention_id": "V002:36:project:0",
+      "row_id": "V002:36",
+      "type": "PROJECT",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "2023년_실시간이벤트운영7",
+      "status": "AUTO",
+      "standard_id": "P0108",
+      "standard_name": "SK플래닛 2023년 실시간 이벤트 데이터 허브 운영",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.82,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "SK플래닛 2023년 실시간 이벤트 데이터 허브 운영 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.14)"
+    },
+    {
+      "mention_id": "V002:36:client:0",
+      "row_id": "V002:36",
+      "type": "CLIENT",
+      "source_field": "client",
+      "fragment_index": 0,
+      "raw": "SK플랫",
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "C06",
+          "name": "SK플래닛",
+          "probability": 0.58
+        }
+      ],
+      "confidence": 0.57,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "SK플래닛 선택 (확률 0.58, 2순위 HR_REVIEW:NEW 0.33)"
     },
     {
       "mention_id": "V002:36:skills:0",
@@ -102,23 +125,6 @@
       "by": "jev",
       "model_version": "jev-1.13.0",
       "reason": "종류 테스트·품질 → Postman 선택 (확률 0.99, 2순위 HR_REVIEW:NEW 0.01)"
-    },
-    {
-      "mention_id": "V002:36:skills:1",
-      "row_id": "V002:36",
-      "type": "SKILL",
-      "source_field": "skills",
-      "fragment_index": 1,
-      "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
     },
     {
       "mention_id": "V002:37:client:0",
@@ -161,15 +167,21 @@
       "source_field": "skills",
       "fragment_index": 1,
       "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
+        }
+      ],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V002:37:project:0",
@@ -473,6 +485,23 @@
       "reason": "규칙: 키 일치"
     },
     {
+      "mention_id": "V002:40:skills:2",
+      "row_id": "V002:40",
+      "type": "SKILL",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "maven",
+      "status": "AUTO",
+      "standard_id": "S318",
+      "standard_name": "Apache Maven",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.99,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Apache Maven 선택 (확률 0.99, 2순위 EXCLUDED 0.01)"
+    },
+    {
       "mention_id": "V002:40:skills:3",
       "row_id": "V002:40",
       "type": "SKILL",
@@ -541,10 +570,10 @@
       "standard_name": "카카오페이 2022년 간편 결제 정산 운영",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.82,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "카카오페이 2022년 간편 결제 정산 운영 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "카카오페이 2022년 간편 결제 정산 운영 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.13)"
     },
     {
       "mention_id": "V002:40:client:0",
@@ -557,11 +586,17 @@
       "standard_id": null,
       "standard_name": null,
       "hr_reason": "NEW",
-      "suggestions": [],
-      "confidence": 0.87,
+      "suggestions": [
+        {
+          "standard_id": "C12",
+          "name": "카카오페이",
+          "probability": 0.12
+        }
+      ],
+      "confidence": 0.81,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "HR_REVIEW:NEW 선택 (확률 0.87, 2순위 카카오페이 0.08)"
+      "reason": "HR_REVIEW:NEW 선택 (확률 0.81, 2순위 카카오페이 0.12)"
     },
     {
       "mention_id": "V002:40:skills:1",
@@ -579,23 +614,6 @@
       "by": "jev",
       "model_version": "jev-1.13.0",
       "reason": "종류 백엔드·프레임워크 → MyBatis 선택 (확률 0.97, 2순위 EXCLUDED 0.01)"
-    },
-    {
-      "mention_id": "V002:40:skills:2",
-      "row_id": "V002:40",
-      "type": "SKILL",
-      "source_field": "skills",
-      "fragment_index": 2,
-      "raw": "maven",
-      "status": "AUTO",
-      "standard_id": "S318",
-      "standard_name": "Apache Maven",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.96,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "종류 DevOps·빌드·배포 → Apache Maven 선택 (확률 0.96, 2순위 EXCLUDED 0.02)"
     },
     {
       "mention_id": "V002:41:role:0",
@@ -621,15 +639,21 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
+        }
+      ],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V002:41:domain:0",

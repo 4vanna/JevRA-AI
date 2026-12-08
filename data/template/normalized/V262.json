@@ -2,8 +2,8 @@
   "file_id": "V262",
   "member_id": null,
   "summary": {
-    "AUTO": 157,
-    "HR": 14,
+    "AUTO": 156,
+    "HR": 15,
     "EXCLUDED": 1
   },
   "mentions": [
@@ -105,15 +105,21 @@
       "source_field": "skills",
       "fragment_index": 4,
       "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
+        }
+      ],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V262:51:domain:0",
@@ -127,10 +133,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V262:51:project:0",
@@ -785,10 +791,10 @@
       "standard_name": "Linux",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.91, 2순위 HR_REVIEW:UNDECIDABLE 0.05)"
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V262:56:skills:2",
@@ -1107,11 +1113,17 @@
       "standard_id": null,
       "standard_name": null,
       "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [],
-      "confidence": 0.49,
+      "suggestions": [
+        {
+          "standard_id": "R21",
+          "name": "운영 엔지니어",
+          "probability": 0.53
+        }
+      ],
+      "confidence": 0.51,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 운영 엔지니어 선택 (확률 0.51, 2순위 HR_REVIEW:NEW 0.33)"
+      "reason": "같은 표기 재사용: 운영 엔지니어 선택 (확률 0.53, 2순위 HR_REVIEW:NEW 0.36)"
     },
     {
       "mention_id": "V262:59:role:2",
@@ -1199,10 +1211,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V262:59:project:0",
@@ -1659,10 +1671,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V262:63:project:0",
@@ -1784,10 +1796,10 @@
       "standard_name": "Java",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.99,
+      "confidence": 0.98,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.99, 2순위 HR_REVIEW:UNDECIDABLE 0.01)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V262:64:skills:3",
@@ -1818,10 +1830,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V262:64:project:0",

@@ -2,8 +2,8 @@
   "file_id": "V032",
   "member_id": null,
   "summary": {
-    "AUTO": 98,
-    "HR": 12,
+    "AUTO": 97,
+    "HR": 13,
     "EXCLUDED": 1
   },
   "mentions": [
@@ -252,15 +252,21 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
+        }
+      ],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V032:45:skills:1",
@@ -410,10 +416,10 @@
       "standard_name": "OpenCV",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 AI·머신러닝 → OpenCV 선택 (확률 0.98, 2순위 EXCLUDED 0.01)"
+      "reason": "같은 표기 재사용: 종류 AI·머신러닝 → OpenCV 선택 (확률 0.95, 2순위 EXCLUDED 0.02)"
     },
     {
       "mention_id": "V032:46:skills:2",

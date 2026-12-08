@@ -34,11 +34,17 @@
       "standard_id": null,
       "standard_name": null,
       "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [],
-      "confidence": 0.49,
+      "suggestions": [
+        {
+          "standard_id": "R21",
+          "name": "운영 엔지니어",
+          "probability": 0.53
+        }
+      ],
+      "confidence": 0.51,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 운영 엔지니어 선택 (확률 0.51, 2순위 HR_REVIEW:NEW 0.33)"
+      "reason": "같은 표기 재사용: 운영 엔지니어 선택 (확률 0.53, 2순위 HR_REVIEW:NEW 0.36)"
     },
     {
       "mention_id": "V122:37:skills:0",

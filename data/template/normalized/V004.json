@@ -225,7 +225,7 @@
       "confidence": 0.99,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 제조 대내 Hi-Tech 선택 (확률 0.99, 2순위 HR_REVIEW:NEW 0.01)"
+      "reason": "제조 대내 Hi-Tech 선택 (확률 0.99, 2순위 HR_REVIEW:NEW 0.01)"
     },
     {
       "mention_id": "V004:36:skills:1",
@@ -421,6 +421,23 @@
       "reason": "규칙: 키 일치"
     },
     {
+      "mention_id": "V004:38:project:0",
+      "row_id": "V004:38",
+      "type": "PROJECT",
+      "source_field": "project",
+      "fragment_index": 0,
+      "raw": "‘23년 카카오페이 결제 데이터 분석 고도화",
+      "status": "AUTO",
+      "standard_id": "P0216",
+      "standard_name": "카카오페이 결제 데이터 분석 고도화",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.86,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "카카오페이 결제 데이터 분석 고도화 선택 (확률 0.87, 2순위 HR_REVIEW:NEW 0.07)"
+    },
+    {
       "mention_id": "V004:38:domain:0",
       "row_id": "V004:38",
       "type": "DOMAIN",
@@ -435,30 +452,13 @@
         {
           "standard_id": "D03",
           "name": "유통/물류/서비스",
-          "probability": 0.73
+          "probability": 0.68
         }
       ],
-      "confidence": 0.71,
+      "confidence": 0.65,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.73, 2순위 HR_REVIEW:NEW 0.21)"
-    },
-    {
-      "mention_id": "V004:38:project:0",
-      "row_id": "V004:38",
-      "type": "PROJECT",
-      "source_field": "project",
-      "fragment_index": 0,
-      "raw": "‘23년 카카오페이 결제 데이터 분석 고도화",
-      "status": "AUTO",
-      "standard_id": "P0216",
-      "standard_name": "카카오페이 결제 데이터 분석 고도화",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.82,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "카카오페이 결제 데이터 분석 고도화 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.09)"
+      "reason": "유통/물류/서비스 선택 (확률 0.68, 2순위 HR_REVIEW:NEW 0.25)"
     },
     {
       "mention_id": "V004:43:team:0",

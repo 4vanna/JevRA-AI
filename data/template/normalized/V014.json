@@ -2,8 +2,8 @@
   "file_id": "V014",
   "member_id": null,
   "summary": {
-    "AUTO": 90,
-    "HR": 3
+    "AUTO": 89,
+    "HR": 4
   },
   "mentions": [
     {
@@ -120,10 +120,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V014:42:project:0",
@@ -245,10 +245,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V014:43:project:0",
@@ -552,15 +552,21 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
+        }
+      ],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V014:46:skills:1",
@@ -863,10 +869,27 @@
       "standard_name": "JavaScript",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → JavaScript 선택 (확률 0.98, 2순위 EXCLUDED 0.01)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → JavaScript 선택 (확률 0.97, 2순위 EXCLUDED 0.01)"
+    },
+    {
+      "mention_id": "V014:48:skills:2",
+      "row_id": "V014:48",
+      "type": "SKILL",
+      "source_field": "skills",
+      "fragment_index": 2,
+      "raw": "오라클db",
+      "status": "AUTO",
+      "standard_id": "S104",
+      "standard_name": "Oracle Database",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 1.0,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "같은 표기 재사용: 종류 데이터베이스·검색 → Oracle Database 선택 (확률 1.00)"
     },
     {
       "mention_id": "V014:48:skills:3",
@@ -917,24 +940,7 @@
       "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "코스맥스 화장품 배합 생산 관리 구축 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.11)"
-    },
-    {
-      "mention_id": "V014:48:skills:2",
-      "row_id": "V014:48",
-      "type": "SKILL",
-      "source_field": "skills",
-      "fragment_index": 2,
-      "raw": "오라클db",
-      "status": "AUTO",
-      "standard_id": "S104",
-      "standard_name": "Oracle Database",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 1.0,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "종류 데이터베이스·검색 → Oracle Database 선택 (확률 1.00)"
+      "reason": "코스맥스 화장품 배합 생산 관리 구축 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.12)"
     },
     {
       "mention_id": "V014:49:role:0",
@@ -1016,10 +1022,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V014:49:project:0",

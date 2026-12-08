@@ -2256,7 +2256,7 @@
 {"mention_id": "V019:42:domain:0", "file_id": "V019", "line": 42, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
 {"mention_id": "V019:43:project:0", "file_id": "V019", "line": 43, "field": "project", "raw": "성우하이텍 협력사 Quality 추적 구축", "gold": "P0366", "rules": ["PJ-LANG"], "level": "medium"}
 {"mention_id": "V019:43:client:0", "file_id": "V019", "line": 43, "field": "client", "raw": "성우하이텍 주식회사", "gold": "C22", "rules": ["CL-LEGAL"], "level": "easy"}
-{"mention_id": "V019:43:skills:0", "file_id": "V019", "line": 43, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V019:43:skills:0", "file_id": "V019", "line": 43, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V019:43:skills:1", "file_id": "V019", "line": 43, "field": "skills", "raw": "windowsserver", "gold": "S278", "rules": ["SK-JOIN"], "level": "easy"}
 {"mention_id": "V019:43:skills:2", "file_id": "V019", "line": 43, "field": "skills", "raw": "Pyhon", "gold": "S002", "rules": ["SK-TYPO"], "level": "hard"}
 {"mention_id": "V019:43:skills:3", "file_id": "V019", "line": 43, "field": "skills", "raw": "OpenCV", "gold": "S225", "rules": [], "level": null}
@@ -2471,7 +2471,7 @@
 {"mention_id": "V024:42:skills:2", "file_id": "V024", "line": 42, "field": "skills", "raw": "젠킨스", "gold": "S303", "rules": ["SK-LANG"], "level": "medium"}
 {"mention_id": "V024:42:skills:3", "file_id": "V024", "line": 42, "field": "skills", "raw": "Transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy"}
 {"mention_id": "V024:42:skills:4", "file_id": "V024", "line": 42, "field": "skills", "raw": "ANSI SQL", "gold": "S025", "rules": ["SK-SHORT"], "level": "easy"}
-{"mention_id": "V024:42:skills:5", "file_id": "V024", "line": 42, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V024:42:skills:5", "file_id": "V024", "line": 42, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V024:42:domain:0", "file_id": "V024", "line": 42, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
 {"mention_id": "V024:43:project:0", "file_id": "V024", "line": 43, "field": "project", "raw": "'25년 주성엔지니어링 생산 이력 데이터 마이그레이션 2차_개발", "gold": "P0415", "rules": ["PJ-SUFFIX", "PJ-YEAR-PREFIX"], "level": "medium"}
 {"mention_id": "V024:43:client:0", "file_id": "V024", "line": 43, "field": "client", "raw": "주성 엔지니어링", "gold": "C24", "rules": ["CL-SPACE"], "level": "easy"}
@@ -2648,7 +2648,7 @@
 {"mention_id": "V025:48:skills:1", "file_id": "V025", "line": 48, "field": "skills", "raw": "포스트맨", "gold": "S392", "rules": ["SK-LANG"], "level": "medium"}
 {"mention_id": "V025:48:skills:2", "file_id": "V025", "line": 48, "field": "skills", "raw": ".NET", "gold": "S087", "rules": [], "level": null}
 {"mention_id": "V025:48:skills:3", "file_id": "V025", "line": 48, "field": "skills", "raw": "깃", "gold": "S299", "rules": ["SK-LANG"], "level": "medium"}
-{"mention_id": "V025:48:skills:4", "file_id": "V025", "line": 48, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V025:48:skills:4", "file_id": "V025", "line": 48, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V025:48:domain:0", "file_id": "V025", "line": 48, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
 {"mention_id": "V025:49:client:0", "file_id": "V025", "line": 49, "field": "client", "raw": "SK 하이닉스(주)", "gold": "C04", "rules": ["CL-LEGAL", "CL-SPACE"], "level": "easy"}
 {"mention_id": "V025:49:role:0", "file_id": "V025", "line": 49, "field": "role", "raw": "Backend Developer", "gold": "R10", "rules": ["RL-ENGLISH"], "level": "medium"}
@@ -3938,7 +3938,7 @@
 {"mention_id": "V037:68:role:1", "file_id": "V037", "line": 68, "field": "role", "raw": "기술지원 엔지니어담당", "gold": "R22", "rules": ["RL-SUFFIX", "RL-COMBO"], "level": "medium"}
 {"mention_id": "V037:68:role:2", "file_id": "V037", "line": 68, "field": "role", "raw": "QA/테스트 엔지니어", "gold": "R19", "rules": ["RL-COMBO"], "level": "medium"}
 {"mention_id": "V037:68:skills:0", "file_id": "V037", "line": 68, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
-{"mention_id": "V037:68:skills:1", "file_id": "V037", "line": 68, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V037:68:skills:1", "file_id": "V037", "line": 68, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V037:68:skills:2", "file_id": "V037", "line": 68, "field": "skills", "raw": "Transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy"}
 {"mention_id": "V037:68:skills:3", "file_id": "V037", "line": 68, "field": "skills", "raw": "powershell", "gold": "S029", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V037:68:skills:4", "file_id": "V037", "line": 68, "field": "skills", "raw": "Opencv", "gold": "S225", "rules": ["SK-CASE"], "level": "easy"}
@@ -4498,7 +4498,7 @@
 {"mention_id": "V039:58:client:0", "file_id": "V039", "line": 58, "field": "client", "raw": "YuraCorp", "gold": "C21", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V039:58:role:0", "file_id": "V039", "line": 58, "field": "role", "raw": "인프라 PM", "gold": "R01", "rules": ["RL-MODIFIER"], "level": "easy"}
 {"mention_id": "V039:58:skills:0", "file_id": "V039", "line": 58, "field": "skills", "raw": "Pythn", "gold": "S002", "rules": ["SK-TYPO"], "level": "hard"}
-{"mention_id": "V039:58:skills:1", "file_id": "V039", "line": 58, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V039:58:skills:1", "file_id": "V039", "line": 58, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V039:58:skills:2", "file_id": "V039", "line": 58, "field": "skills", "raw": "Posman", "gold": "S392", "rules": ["SK-TYPO"], "level": "hard"}
 {"mention_id": "V039:58:domain:0", "file_id": "V039", "line": 58, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
 {"mention_id": "V039:59:project:0", "file_id": "V039", "line": 59, "field": "project", "raw": "'20년 국민연금공단 문서 기록 관리 구축", "gold": "P0248", "rules": ["PJ-YEAR-PREFIX"], "level": "medium"}
@@ -5736,7 +5736,7 @@
 {"mention_id": "V050:46:client:0", "file_id": "V050", "line": 46, "field": "client", "raw": "YuraCorp", "gold": "C21", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V050:46:role:0", "file_id": "V050", "line": 46, "field": "role", "raw": "UI/UX 디자이너", "gold": "R20", "rules": [], "level": null}
 {"mention_id": "V050:46:skills:0", "file_id": "V050", "line": 46, "field": "skills", "raw": "Postman", "gold": "S392", "rules": [], "level": null}
-{"mention_id": "V050:46:skills:1", "file_id": "V050", "line": 46, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V050:46:skills:1", "file_id": "V050", "line": 46, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V050:46:skills:2", "file_id": "V050", "line": 46, "field": "skills", "raw": "Zabbix", "gold": "S424", "rules": [], "level": null}
 {"mention_id": "V050:46:skills:3", "file_id": "V050", "line": 46, "field": "skills", "raw": "asp.net core", "gold": "S094", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V050:46:skills:4", "file_id": "V050", "line": 46, "field": "skills", "raw": "windowsserver", "gold": "S278", "rules": ["SK-JOIN"], "level": "easy"}
@@ -6980,7 +6980,7 @@
 {"mention_id": "V061:66:skills:1", "file_id": "V061", "line": 66, "field": "skills", "raw": "ANSI SQL", "gold": "S025", "rules": ["SK-SHORT"], "level": "easy"}
 {"mention_id": "V061:66:skills:2", "file_id": "V061", "line": 66, "field": "skills", "raw": "NUGET", "gold": "S327", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V061:66:skills:3", "file_id": "V061", "line": 66, "field": "skills", "raw": "IIS (microsoft iis)", "gold": "S442", "rules": ["SK-CASE", "SK-PAREN"], "level": "easy"}
-{"mention_id": "V061:66:skills:4", "file_id": "V061", "line": 66, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V061:66:skills:4", "file_id": "V061", "line": 66, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V061:66:skills:5", "file_id": "V061", "line": 66, "field": "skills", "raw": "래빗MQ", "gold": "S444", "rules": ["SK-LANG"], "level": "medium"}
 {"mention_id": "V061:66:domain:0", "file_id": "V061", "line": 66, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
 {"mention_id": "V061:67:project:0", "file_id": "V061", "line": 67, "field": "project", "raw": "2020년 카카오뱅크 비대면 금융 채널 구축-1팀", "gold": "P0221", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium"}
@@ -8430,7 +8430,7 @@
 {"mention_id": "V069:71:client:0", "file_id": "V069", "line": 71, "field": "client", "raw": "한미 반도체", "gold": "C27", "rules": ["CL-SPACE"], "level": "easy"}
 {"mention_id": "V069:71:role:0", "file_id": "V069", "line": 71, "field": "role", "raw": "QA/테스트 엔지니어", "gold": "R19", "rules": [], "level": null}
 {"mention_id": "V069:71:skills:0", "file_id": "V069", "line": 71, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
-{"mention_id": "V069:71:skills:1", "file_id": "V069", "line": 71, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V069:71:skills:1", "file_id": "V069", "line": 71, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V069:71:skills:2", "file_id": "V069", "line": 71, "field": "skills", "raw": ".NET", "gold": "S087", "rules": [], "level": null}
 {"mention_id": "V069:71:skills:3", "file_id": "V069", "line": 71, "field": "skills", "raw": "Pyhon", "gold": "S002", "rules": ["SK-TYPO"], "level": "hard"}
 {"mention_id": "V069:71:skills:4", "file_id": "V069", "line": 71, "field": "skills", "raw": "T-SQL", "gold": "S027", "rules": ["SK-CASE"], "level": "easy"}
@@ -10931,7 +10931,7 @@
 {"mention_id": "V084:39:client:0", "file_id": "V084", "line": 39, "field": "client", "raw": "성우HT", "gold": "C22", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V084:39:role:0", "file_id": "V084", "line": 39, "field": "role", "raw": "BA", "gold": "R04", "rules": [], "level": null}
 {"mention_id": "V084:39:skills:0", "file_id": "V084", "line": 39, "field": "skills", "raw": "tls", "gold": "S336", "rules": ["SK-CASE"], "level": "easy"}
-{"mention_id": "V084:39:skills:1", "file_id": "V084", "line": 39, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V084:39:skills:1", "file_id": "V084", "line": 39, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V084:39:skills:2", "file_id": "V084", "line": 39, "field": "skills", "raw": "zabbix", "gold": "S424", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V084:39:skills:3", "file_id": "V084", "line": 39, "field": "skills", "raw": "Windows server", "gold": "S278", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V084:39:domain:0", "file_id": "V084", "line": 39, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
@@ -11558,7 +11558,7 @@
 {"mention_id": "V088:51:client:0", "file_id": "V088", "line": 51, "field": "client", "raw": "콜마코", "gold": "C31", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V088:51:role:0", "file_id": "V088", "line": 51, "field": "role", "raw": "서버 개발자", "gold": "R10", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V088:51:skills:0", "file_id": "V088", "line": 51, "field": "skills", "raw": "NUGET", "gold": "S327", "rules": ["SK-CASE"], "level": "easy"}
-{"mention_id": "V088:51:skills:1", "file_id": "V088", "line": 51, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V088:51:skills:1", "file_id": "V088", "line": 51, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V088:51:skills:2", "file_id": "V088", "line": 51, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
 {"mention_id": "V088:51:skills:3", "file_id": "V088", "line": 51, "field": "skills", "raw": "ANSI SQL", "gold": "S025", "rules": ["SK-SHORT"], "level": "easy"}
 {"mention_id": "V088:51:skills:4", "file_id": "V088", "line": 51, "field": "skills", "raw": "RabbitMQ", "gold": "S444", "rules": [], "level": null}
@@ -12072,7 +12072,7 @@
 {"mention_id": "V093:50:project:0", "file_id": "V093", "line": 50, "field": "project", "raw": "주성엔지니어링 현장 서비스 품질 관리 고도화_개발", "gold": "P0407", "rules": ["PJ-SUFFIX"], "level": "medium"}
 {"mention_id": "V093:50:client:0", "file_id": "V093", "line": 50, "field": "client", "raw": "주성엔지니어링대전사업장", "gold": "C24", "rules": ["CL-SITE"], "level": "hard"}
 {"mention_id": "V093:50:role:0", "file_id": "V093", "line": 50, "field": "role", "raw": "고객사 담당자와 협의하며 업무 범위를 조율하는 PM로 참여", "gold": "R01", "rules": ["RL-VERBOSE"], "level": "hard"}
-{"mention_id": "V093:50:skills:0", "file_id": "V093", "line": 50, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V093:50:skills:0", "file_id": "V093", "line": 50, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V093:50:skills:1", "file_id": "V093", "line": 50, "field": "skills", "raw": "JENKINS", "gold": "S303", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V093:50:skills:2", "file_id": "V093", "line": 50, "field": "skills", "raw": ".NET", "gold": "S087", "rules": [], "level": null}
 {"mention_id": "V093:50:domain:0", "file_id": "V093", "line": 50, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
@@ -14154,7 +14154,7 @@
 {"mention_id": "V112:49:role:0", "file_id": "V112", "line": 49, "field": "role", "raw": "프로젝트 PM", "gold": "R01", "rules": ["RL-MODIFIER"], "level": "easy"}
 {"mention_id": "V112:49:skills:0", "file_id": "V112", "line": 49, "field": "skills", "raw": "asp.net core", "gold": "S094", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V112:49:skills:1", "file_id": "V112", "line": 49, "field": "skills", "raw": "포스트맨", "gold": "S392", "rules": ["SK-LANG"], "level": "medium"}
-{"mention_id": "V112:49:skills:2", "file_id": "V112", "line": 49, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V112:49:skills:2", "file_id": "V112", "line": 49, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V112:49:skills:3", "file_id": "V112", "line": 49, "field": "skills", "raw": "JENKINS", "gold": "S303", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V112:49:domain:0", "file_id": "V112", "line": 49, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
 {"mention_id": "V112:50:project:0", "file_id": "V112", "line": 50, "field": "project", "raw": "2019년 유진테크 반도체 장비 생산 관리 구축", "gold": "P0416", "rules": ["PJ-YEAR-PREFIX"], "level": "medium"}
@@ -14858,7 +14858,7 @@
 {"mention_id": "V120:55:role:0", "file_id": "V120", "line": 55, "field": "role", "raw": "TA 역할", "gold": "R07", "rules": ["RL-SUFFIX"], "level": "easy"}
 {"mention_id": "V120:55:skills:0", "file_id": "V120", "line": 55, "field": "skills", "raw": "nuget", "gold": "S327", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V120:55:skills:1", "file_id": "V120", "line": 55, "field": "skills", "raw": "그라파나", "gold": "S411", "rules": ["SK-LANG"], "level": "medium"}
-{"mention_id": "V120:55:skills:2", "file_id": "V120", "line": 55, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V120:55:skills:2", "file_id": "V120", "line": 55, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V120:55:domain:0", "file_id": "V120", "line": 55, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
 {"mention_id": "V120:56:project:0", "file_id": "V120", "line": 56, "field": "project", "raw": "카카오뱅크 '25년 고객 상담 AI 플랫폼 운영_SFDC", "gold": "P0229", "rules": ["PJ-YEAR-FORMAT", "PJ-SUFFIX"], "level": "medium"}
 {"mention_id": "V120:56:client:0", "file_id": "V120", "line": 56, "field": "client", "raw": "카카오뱅크", "gold": "C13", "rules": [], "level": null}
@@ -16032,7 +16032,7 @@
 {"mention_id": "V129:46:skills:0", "file_id": "V129", "line": 46, "field": "skills", "raw": "OEPNCV", "gold": "S225", "rules": ["SK-CASE", "SK-TYPO"], "level": "hard"}
 {"mention_id": "V129:46:skills:1", "file_id": "V129", "line": 46, "field": "skills", "raw": "windowsserver", "gold": "S278", "rules": ["SK-JOIN"], "level": "easy"}
 {"mention_id": "V129:46:skills:2", "file_id": "V129", "line": 46, "field": "skills", "raw": "Grafana", "gold": "S411", "rules": [], "level": null}
-{"mention_id": "V129:46:skills:3", "file_id": "V129", "line": 46, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V129:46:skills:3", "file_id": "V129", "line": 46, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V129:46:skills:4", "file_id": "V129", "line": 46, "field": "skills", "raw": "microsoft iis", "gold": "S442", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V129:46:skills:5", "file_id": "V129", "line": 46, "field": "skills", "raw": "Posman", "gold": "S392", "rules": ["SK-TYPO"], "level": "hard"}
 {"mention_id": "V129:46:domain:0", "file_id": "V129", "line": 46, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
@@ -18807,7 +18807,7 @@
 {"mention_id": "V151:45:client:0", "file_id": "V151", "line": 45, "field": "client", "raw": "주성 엔지니어링", "gold": "C24", "rules": ["CL-SPACE"], "level": "easy"}
 {"mention_id": "V151:45:role:0", "file_id": "V151", "line": 45, "field": "role", "raw": "프로젝트 PM; 품질", "gold": "R01", "rules": ["RL-MODIFIER", "RL-DETAIL"], "level": "easy"}
 {"mention_id": "V151:45:skills:0", "file_id": "V151", "line": 45, "field": "skills", "raw": "깃", "gold": "S299", "rules": ["SK-LANG"], "level": "medium"}
-{"mention_id": "V151:45:skills:1", "file_id": "V151", "line": 45, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V151:45:skills:1", "file_id": "V151", "line": 45, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V151:45:skills:2", "file_id": "V151", "line": 45, "field": "skills", "raw": "IIS (microsoft iis)", "gold": "S442", "rules": ["SK-CASE", "SK-PAREN"], "level": "easy"}
 {"mention_id": "V151:45:skills:3", "file_id": "V151", "line": 45, "field": "skills", "raw": "T-SQL", "gold": "S027", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V151:45:skills:4", "file_id": "V151", "line": 45, "field": "skills", "raw": "tls", "gold": "S336", "rules": ["SK-CASE"], "level": "easy"}
@@ -21385,7 +21385,7 @@
 {"mention_id": "V175:45:skills:0", "file_id": "V175", "line": 45, "field": "skills", "raw": "ANSI SQL", "gold": "S025", "rules": ["SK-SHORT"], "level": "easy"}
 {"mention_id": "V175:45:skills:1", "file_id": "V175", "line": 45, "field": "skills", "raw": "Posman", "gold": "S392", "rules": ["SK-TYPO"], "level": "hard"}
 {"mention_id": "V175:45:skills:2", "file_id": "V175", "line": 45, "field": "skills", "raw": "깃", "gold": "S299", "rules": ["SK-LANG"], "level": "medium"}
-{"mention_id": "V175:45:skills:3", "file_id": "V175", "line": 45, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V175:45:skills:3", "file_id": "V175", "line": 45, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V175:45:skills:4", "file_id": "V175", "line": 45, "field": "skills", "raw": "JENKINS", "gold": "S303", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V175:45:domain:0", "file_id": "V175", "line": 45, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
 {"mention_id": "V175:46:project:0", "file_id": "V175", "line": 46, "field": "project", "raw": "SK스퀘어 공시 자리 관리 고도화", "gold": "P0134", "rules": ["LLM-TYPO"], "level": "hard"}
@@ -26722,7 +26722,7 @@
 {"mention_id": "V219:41:skills:0", "file_id": "V219", "line": 41, "field": "skills", "raw": "Pythn", "gold": "S002", "rules": ["SK-TYPO"], "level": "hard"}
 {"mention_id": "V219:41:skills:1", "file_id": "V219", "line": 41, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
 {"mention_id": "V219:41:skills:2", "file_id": "V219", "line": 41, "field": "skills", "raw": "깃", "gold": "S299", "rules": ["SK-LANG"], "level": "medium"}
-{"mention_id": "V219:41:skills:3", "file_id": "V219", "line": 41, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V219:41:skills:3", "file_id": "V219", "line": 41, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V219:41:skills:4", "file_id": "V219", "line": 41, "field": "skills", "raw": "Postman", "gold": "S392", "rules": [], "level": null}
 {"mention_id": "V219:41:domain:0", "file_id": "V219", "line": 41, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
 {"mention_id": "V219:42:project:0", "file_id": "V219", "line": 42, "field": "project", "raw": "성우하이텍 ‘23년 부품 생산 실행 관리 운영", "gold": "P0364", "rules": ["PJ-YEAR-FORMAT"], "level": "easy"}
@@ -32270,7 +32270,7 @@
 {"mention_id": "V268:45:project:0", "file_id": "V268", "line": 45, "field": "project", "raw": "성우하이텍 협력사 품질 추적 구축", "gold": "P0366", "rules": [], "level": null}
 {"mention_id": "V268:45:client:0", "file_id": "V268", "line": 45, "field": "client", "raw": "성우하이텍 주식회사", "gold": "C22", "rules": ["CL-LEGAL"], "level": "easy"}
 {"mention_id": "V268:45:role:0", "file_id": "V268", "line": 45, "field": "role", "raw": "QA/테스트 엔지니어", "gold": "R19", "rules": [], "level": null}
-{"mention_id": "V268:45:skills:0", "file_id": "V268", "line": 45, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V268:45:skills:0", "file_id": "V268", "line": 45, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V268:45:skills:1", "file_id": "V268", "line": 45, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
 {"mention_id": "V268:45:skills:2", "file_id": "V268", "line": 45, "field": "skills", "raw": "Windows server", "gold": "S278", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V268:45:skills:3", "file_id": "V268", "line": 45, "field": "skills", "raw": ".net", "gold": "S087", "rules": ["SK-CASE"], "level": "easy"}
@@ -32441,7 +32441,7 @@
 {"mention_id": "V271:56:skills:1", "file_id": "V271", "line": 56, "field": "skills", "raw": "asp.net core", "gold": "S094", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V271:56:skills:2", "file_id": "V271", "line": 56, "field": "skills", "raw": "JENKINS", "gold": "S303", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V271:56:skills:3", "file_id": "V271", "line": 56, "field": "skills", "raw": "Opencv", "gold": "S225", "rules": ["SK-CASE"], "level": "easy"}
-{"mention_id": "V271:56:skills:4", "file_id": "V271", "line": 56, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V271:56:skills:4", "file_id": "V271", "line": 56, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V271:56:skills:5", "file_id": "V271", "line": 56, "field": "skills", "raw": "microsoft iis", "gold": "S442", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V271:57:project:0", "file_id": "V271", "line": 57, "field": "project", "raw": "[한국산업인력공단] 업무 데이터 마이그레이션", "gold": "P0664", "rules": ["PJ-ORDER"], "level": "medium"}
 {"mention_id": "V271:57:role:0", "file_id": "V271", "line": 57, "field": "role", "raw": "인프라 PL", "gold": "R02", "rules": ["RL-MODIFIER"], "level": "easy"}
@@ -33375,7 +33375,7 @@
 {"mention_id": "V280:43:project:0", "file_id": "V280", "line": 43, "field": "project", "raw": "파크시스템스 검사 장비 생산 이력 고도화", "gold": "P0489", "rules": [], "level": null}
 {"mention_id": "V280:43:client:0", "file_id": "V280", "line": 43, "field": "client", "raw": "파크시스", "gold": "C29", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V280:43:role:0", "file_id": "V280", "line": 43, "field": "role", "raw": "프론트엔드 개발자담당", "gold": "R11", "rules": ["RL-SUFFIX"], "level": "easy"}
-{"mention_id": "V280:43:skills:0", "file_id": "V280", "line": 43, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V280:43:skills:0", "file_id": "V280", "line": 43, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V280:43:skills:1", "file_id": "V280", "line": 43, "field": "skills", "raw": "Sonarqube", "gold": "S399", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V280:43:skills:2", "file_id": "V280", "line": 43, "field": "skills", "raw": "zabbix", "gold": "S424", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V280:43:domain:0", "file_id": "V280", "line": 43, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
@@ -34680,7 +34680,7 @@
 {"mention_id": "V295:41:role:0", "file_id": "V295", "line": 41, "field": "role", "raw": "총괄 DA", "gold": "R08", "rules": ["RL-MODIFIER"], "level": "easy"}
 {"mention_id": "V295:41:skills:0", "file_id": "V295", "line": 41, "field": "skills", "raw": "Microsoft SQL Server", "gold": "S108", "rules": [], "level": null}
 {"mention_id": "V295:41:skills:1", "file_id": "V295", "line": 41, "field": "skills", "raw": "Windows server", "gold": "S278", "rules": ["SK-CASE"], "level": "easy"}
-{"mention_id": "V295:41:skills:2", "file_id": "V295", "line": 41, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V295:41:skills:2", "file_id": "V295", "line": 41, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V295:41:domain:0", "file_id": "V295", "line": 41, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
 {"mention_id": "V295:42:project:0", "file_id": "V295", "line": 42, "field": "project", "raw": "2024년 실시간 이벤트 데이터 허브 구축 기반 기능 개선", "gold": "P1127", "rules": ["PJ-PARTIAL", "PJ-YEAR-PREFIX"], "level": "hard"}
 {"mention_id": "V295:42:client:0", "file_id": "V295", "line": 42, "field": "client", "raw": "SK플랫", "gold": "C06", "rules": ["SEED"], "level": "hard"}
@@ -35922,7 +35922,7 @@
 {"mention_id": "V305:43:skills:0", "file_id": "V305", "line": 43, "field": "skills", "raw": "Opencv", "gold": "S225", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V305:43:skills:1", "file_id": "V305", "line": 43, "field": "skills", "raw": "NUGET", "gold": "S327", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V305:43:skills:2", "file_id": "V305", "line": 43, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
-{"mention_id": "V305:43:skills:3", "file_id": "V305", "line": 43, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V305:43:skills:3", "file_id": "V305", "line": 43, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V305:43:domain:0", "file_id": "V305", "line": 43, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
 {"mention_id": "V305:44:project:0", "file_id": "V305", "line": 44, "field": "project", "raw": "주성엔지니어링 2025년 생산 설비 데이터 허브 운영_인터페이스", "gold": "P0413", "rules": ["PJ-SUFFIX"], "level": "medium"}
 {"mention_id": "V305:44:client:0", "file_id": "V305", "line": 44, "field": "client", "raw": "주성 엔지니어링", "gold": "C24", "rules": ["CL-SPACE"], "level": "easy"}
@@ -40970,7 +40970,7 @@
 {"mention_id": "V340:42:project:0", "file_id": "V340", "line": 42, "field": "project", "raw": "주성엔지니어링 24년 실적 정산 Data 전환 구축", "gold": "P1339", "rules": ["PJ-YEAR-FORMAT", "PJ-LANG"], "level": "medium"}
 {"mention_id": "V340:42:client:0", "file_id": "V340", "line": 42, "field": "client", "raw": "주성 엔지니어링", "gold": "C24", "rules": ["CL-SPACE"], "level": "easy"}
 {"mention_id": "V340:42:role:0", "file_id": "V340", "line": 42, "field": "role", "raw": "운영 엔지니어", "gold": "R21", "rules": [], "level": null}
-{"mention_id": "V340:42:skills:0", "file_id": "V340", "line": 42, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V340:42:skills:0", "file_id": "V340", "line": 42, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V340:42:skills:1", "file_id": "V340", "line": 42, "field": "skills", "raw": "IIS (microsoft iis)", "gold": "S442", "rules": ["SK-CASE", "SK-PAREN"], "level": "easy"}
 {"mention_id": "V340:42:skills:2", "file_id": "V340", "line": 42, "field": "skills", "raw": "ASP.NET CORE", "gold": "S094", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V340:42:skills:3", "file_id": "V340", "line": 42, "field": "skills", "raw": "T-SQL", "gold": "S027", "rules": ["SK-CASE"], "level": "easy"}
@@ -41326,7 +41326,7 @@
 {"mention_id": "V342:41:skills:0", "file_id": "V342", "line": 41, "field": "skills", "raw": "포스트맨", "gold": "S392", "rules": ["SK-LANG"], "level": "medium"}
 {"mention_id": "V342:41:skills:1", "file_id": "V342", "line": 41, "field": "skills", "raw": "OpenCV", "gold": "S225", "rules": [], "level": null}
 {"mention_id": "V342:41:skills:2", "file_id": "V342", "line": 41, "field": "skills", "raw": "Grafana", "gold": "S411", "rules": [], "level": null}
-{"mention_id": "V342:41:skills:3", "file_id": "V342", "line": 41, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V342:41:skills:3", "file_id": "V342", "line": 41, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V342:41:skills:4", "file_id": "V342", "line": 41, "field": "skills", "raw": "JENKINS", "gold": "S303", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V342:41:skills:5", "file_id": "V342", "line": 41, "field": "skills", "raw": "깃", "gold": "S299", "rules": ["SK-LANG"], "level": "medium"}
 {"mention_id": "V342:41:domain:0", "file_id": "V342", "line": 41, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
@@ -42585,7 +42585,7 @@
 {"mention_id": "V352:56:skills:0", "file_id": "V352", "line": 56, "field": "skills", "raw": "tls", "gold": "S336", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V352:56:skills:1", "file_id": "V352", "line": 56, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
 {"mention_id": "V352:56:skills:2", "file_id": "V352", "line": 56, "field": "skills", "raw": "사업제안", "gold": "EXCLUDED", "rules": ["SKILL-NOISE-WORK"], "level": null}
-{"mention_id": "V352:56:skills:3", "file_id": "V352", "line": 56, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V352:56:skills:3", "file_id": "V352", "line": 56, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V352:56:domain:0", "file_id": "V352", "line": 56, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
 {"mention_id": "V352:57:project:0", "file_id": "V352", "line": 57, "field": "project", "raw": "2024년 카카오 서비스 운영 관제 전환 2차 구축_SFDC", "gold": "P1160", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium"}
 {"mention_id": "V352:57:client:0", "file_id": "V352", "line": 57, "field": "client", "raw": "KKO", "gold": "C11", "rules": ["SEED"], "level": "hard"}
@@ -43651,7 +43651,7 @@
 {"mention_id": "V360:39:client:0", "file_id": "V360", "line": 39, "field": "client", "raw": "YuraCorp", "gold": "C21", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V360:39:role:0", "file_id": "V360", "line": 39, "field": "role", "raw": "Data Engineer", "gold": "R13", "rules": ["RL-ENGLISH", "RL-DESCRIPTION"], "level": "hard"}
 {"mention_id": "V360:39:skills:0", "file_id": "V360", "line": 39, "field": "skills", "raw": "Zabbix", "gold": "S424", "rules": [], "level": null}
-{"mention_id": "V360:39:skills:1", "file_id": "V360", "line": 39, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V360:39:skills:1", "file_id": "V360", "line": 39, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V360:39:skills:2", "file_id": "V360", "line": 39, "field": "skills", "raw": "깃", "gold": "S299", "rules": ["SK-LANG"], "level": "medium"}
 {"mention_id": "V360:39:skills:3", "file_id": "V360", "line": 39, "field": "skills", "raw": "젠킨스", "gold": "S303", "rules": ["SK-LANG"], "level": "medium"}
 {"mention_id": "V360:39:domain:0", "file_id": "V360", "line": 39, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
@@ -46201,7 +46201,7 @@
 {"mention_id": "V383:47:project:0", "file_id": "V383", "line": 47, "field": "project", "raw": "한미반도체 현장 서비스 품질 관리 고도위", "gold": "P0461", "rules": ["LLM-TYPO"], "level": "hard"}
 {"mention_id": "V383:47:client:0", "file_id": "V383", "line": 47, "field": "client", "raw": "한미 반도체", "gold": "C27", "rules": ["CL-SPACE"], "level": "easy"}
 {"mention_id": "V383:47:role:0", "file_id": "V383", "line": 47, "field": "role", "raw": "인프라 PL", "gold": "R02", "rules": ["RL-MODIFIER"], "level": "easy"}
-{"mention_id": "V383:47:skills:0", "file_id": "V383", "line": 47, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V383:47:skills:0", "file_id": "V383", "line": 47, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V383:47:skills:1", "file_id": "V383", "line": 47, "field": "skills", "raw": "ASP.NET CORE", "gold": "S094", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V383:47:skills:2", "file_id": "V383", "line": 47, "field": "skills", "raw": "사업관리", "gold": "EXCLUDED", "rules": ["SKILL-NOISE-ROLE"], "level": null}
 {"mention_id": "V383:47:skills:3", "file_id": "V383", "line": 47, "field": "skills", "raw": "Pyhon", "gold": "S002", "rules": ["SK-TYPO"], "level": "hard"}
@@ -48765,7 +48765,7 @@
 {"mention_id": "V405:46:skills:0", "file_id": "V405", "line": 46, "field": "skills", "raw": "T-SQL", "gold": "S027", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V405:46:skills:1", "file_id": "V405", "line": 46, "field": "skills", "raw": "JENKINS", "gold": "S303", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V405:46:skills:2", "file_id": "V405", "line": 46, "field": "skills", "raw": "windowsserver", "gold": "S278", "rules": ["SK-JOIN"], "level": "easy"}
-{"mention_id": "V405:46:skills:3", "file_id": "V405", "line": 46, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V405:46:skills:3", "file_id": "V405", "line": 46, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V405:46:domain:0", "file_id": "V405", "line": 46, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
 {"mention_id": "V405:47:project:0", "file_id": "V405", "line": 47, "field": "project", "raw": "2024년_온라인수강운영9", "gold": "P0946", "rules": ["PJ-YEARLY-OPS"], "level": "hard"}
 {"mention_id": "V405:47:client:0", "file_id": "V405", "line": 47, "field": "client", "raw": "메가스터디교육(주)", "gold": "C55", "rules": ["CL-LEGAL"], "level": "easy"}
@@ -48776,7 +48776,7 @@
 {"mention_id": "V405:48:project:0", "file_id": "V405", "line": 48, "field": "project", "raw": "한미반도체 ‘23년 현장 서비스 품질 관리 운영", "gold": "P0463", "rules": ["PJ-YEAR-FORMAT"], "level": "easy"}
 {"mention_id": "V405:48:client:0", "file_id": "V405", "line": 48, "field": "client", "raw": "한미 반도체", "gold": "C27", "rules": ["CL-SPACE"], "level": "easy"}
 {"mention_id": "V405:48:role:0", "file_id": "V405", "line": 48, "field": "role", "raw": "데이터 분석가", "gold": "R14", "rules": [], "level": null}
-{"mention_id": "V405:48:skills:0", "file_id": "V405", "line": 48, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V405:48:skills:0", "file_id": "V405", "line": 48, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V405:48:skills:1", "file_id": "V405", "line": 48, "field": "skills", "raw": "Pythn", "gold": "S002", "rules": ["SK-TYPO"], "level": "hard"}
 {"mention_id": "V405:48:skills:2", "file_id": "V405", "line": 48, "field": "skills", "raw": ".NET", "gold": "S087", "rules": [], "level": null}
 {"mention_id": "V405:48:skills:3", "file_id": "V405", "line": 48, "field": "skills", "raw": "RABBITMQ", "gold": "S444", "rules": ["SK-CASE"], "level": "easy"}
@@ -51156,7 +51156,7 @@
 {"mention_id": "V430:45:member_skill:0", "file_id": "V430", "line": 45, "field": "member_skill", "raw": "운영(성능 최적화)", "gold": "MS110", "rules": [], "level": null}
 {"mention_id": "V431:50:project:0", "file_id": "V431", "line": 50, "field": "project", "raw": "주성엔지니어링 24년 실적 정산 Data 전환 구축", "gold": "P1339", "rules": ["PJ-YEAR-FORMAT", "PJ-LANG"], "level": "medium"}
 {"mention_id": "V431:50:role:0", "file_id": "V431", "line": 50, "field": "role", "raw": "데이터 분석가", "gold": "R14", "rules": [], "level": null}
-{"mention_id": "V431:50:skills:0", "file_id": "V431", "line": 50, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V431:50:skills:0", "file_id": "V431", "line": 50, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V431:50:skills:1", "file_id": "V431", "line": 50, "field": "skills", "raw": ".NET", "gold": "S087", "rules": [], "level": null}
 {"mention_id": "V431:50:skills:2", "file_id": "V431", "line": 50, "field": "skills", "raw": "Microsoft SQL Server", "gold": "S108", "rules": [], "level": null}
 {"mention_id": "V431:50:skills:3", "file_id": "V431", "line": 50, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
@@ -53124,7 +53124,7 @@
 {"mention_id": "V450:54:project:0", "file_id": "V450", "line": 54, "field": "project", "raw": "주성엔지니어링 2023년 현장 서비스 품질 관리 운영", "gold": "P0408", "rules": [], "level": null}
 {"mention_id": "V450:54:client:0", "file_id": "V450", "line": 54, "field": "client", "raw": "주성 엔지니어링", "gold": "C24", "rules": ["CL-SPACE"], "level": "easy"}
 {"mention_id": "V450:54:skills:0", "file_id": "V450", "line": 54, "field": "skills", "raw": "Microsoft SQL Server", "gold": "S108", "rules": [], "level": null}
-{"mention_id": "V450:54:skills:1", "file_id": "V450", "line": 54, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V450:54:skills:1", "file_id": "V450", "line": 54, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V450:54:skills:2", "file_id": "V450", "line": 54, "field": "skills", "raw": ".NET", "gold": "S087", "rules": [], "level": null}
 {"mention_id": "V450:54:skills:3", "file_id": "V450", "line": 54, "field": "skills", "raw": "T-SQL", "gold": "S027", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V450:54:skills:4", "file_id": "V450", "line": 54, "field": "skills", "raw": "ANSI SQL", "gold": "S025", "rules": ["SK-SHORT"], "level": "easy"}
@@ -53574,7 +53574,7 @@
 {"mention_id": "V455:64:role:0", "file_id": "V455", "line": 64, "field": "role", "raw": "UX 디자이너", "gold": "R20", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V455:64:skills:0", "file_id": "V455", "line": 64, "field": "skills", "raw": "오픈CV", "gold": "S225", "rules": ["SK-LANG"], "level": "medium"}
 {"mention_id": "V455:64:skills:1", "file_id": "V455", "line": 64, "field": "skills", "raw": "windowsserver", "gold": "S278", "rules": ["SK-JOIN"], "level": "easy"}
-{"mention_id": "V455:64:skills:2", "file_id": "V455", "line": 64, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V455:64:skills:2", "file_id": "V455", "line": 64, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V455:64:skills:3", "file_id": "V455", "line": 64, "field": "skills", "raw": "Microsoft SQL Server", "gold": "S108", "rules": [], "level": null}
 {"mention_id": "V455:64:skills:4", "file_id": "V455", "line": 64, "field": "skills", "raw": "Transport layer security", "gold": "S336", "rules": ["SK-SHORT", "SK-CASE"], "level": "easy"}
 {"mention_id": "V455:64:skills:5", "file_id": "V455", "line": 64, "field": "skills", "raw": "T-SQL", "gold": "S027", "rules": ["SK-CASE"], "level": "easy"}
@@ -55365,7 +55365,7 @@
 {"mention_id": "V469:35:client:0", "file_id": "V469", "line": 35, "field": "client", "raw": "주성 엔지니어링", "gold": "C24", "rules": ["CL-SPACE"], "level": "easy"}
 {"mention_id": "V469:35:role:0", "file_id": "V469", "line": 35, "field": "role", "raw": "프로젝트 PM", "gold": "R01", "rules": ["RL-MODIFIER"], "level": "easy"}
 {"mention_id": "V469:35:skills:0", "file_id": "V469", "line": 35, "field": "skills", "raw": "오픈CV", "gold": "S225", "rules": ["SK-LANG"], "level": "medium"}
-{"mention_id": "V469:35:skills:1", "file_id": "V469", "line": 35, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V469:35:skills:1", "file_id": "V469", "line": 35, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V469:35:skills:2", "file_id": "V469", "line": 35, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
 {"mention_id": "V469:35:skills:3", "file_id": "V469", "line": 35, "field": "skills", "raw": "asp.net core", "gold": "S094", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V469:35:skills:4", "file_id": "V469", "line": 35, "field": "skills", "raw": "NuGet", "gold": "S327", "rules": [], "level": null}
@@ -57321,7 +57321,7 @@
 {"mention_id": "V488:41:role:0", "file_id": "V488", "line": 41, "field": "role", "raw": "수석 DBA; 사업관리", "gold": "R09", "rules": ["RL-RANK", "RL-DETAIL"], "level": "easy"}
 {"mention_id": "V488:41:skills:0", "file_id": "V488", "line": 41, "field": "skills", "raw": "OpenCV", "gold": "S225", "rules": [], "level": null}
 {"mention_id": "V488:41:skills:1", "file_id": "V488", "line": 41, "field": "skills", "raw": "그라파나", "gold": "S411", "rules": ["SK-LANG"], "level": "medium"}
-{"mention_id": "V488:41:skills:2", "file_id": "V488", "line": 41, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V488:41:skills:2", "file_id": "V488", "line": 41, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V488:41:skills:3", "file_id": "V488", "line": 41, "field": "skills", "raw": "ASP.NET CORE", "gold": "S094", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V488:41:skills:4", "file_id": "V488", "line": 41, "field": "skills", "raw": "ANSI SQL", "gold": "S025", "rules": ["SK-SHORT"], "level": "easy"}
 {"mention_id": "V488:41:skills:5", "file_id": "V488", "line": 41, "field": "skills", "raw": "Windows server", "gold": "S278", "rules": ["SK-CASE"], "level": "easy"}
@@ -57695,7 +57695,7 @@
 {"mention_id": "V490:66:project:0", "file_id": "V490", "line": 66, "field": "project", "raw": "[고영테크놀러지] 검사 장비 생산 이력 고도화", "gold": "P0471", "rules": ["PJ-ORDER"], "level": "medium"}
 {"mention_id": "V490:66:client:0", "file_id": "V490", "line": 66, "field": "client", "raw": "KYTech", "gold": "C28", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V490:66:role:0", "file_id": "V490", "line": 66, "field": "role", "raw": "운영 엔지니어", "gold": "R21", "rules": [], "level": null}
-{"mention_id": "V490:66:skills:0", "file_id": "V490", "line": 66, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V490:66:skills:0", "file_id": "V490", "line": 66, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V490:66:skills:1", "file_id": "V490", "line": 66, "field": "skills", "raw": "GRAFANA", "gold": "S411", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V490:66:skills:2", "file_id": "V490", "line": 66, "field": "skills", "raw": "NuGet", "gold": "S327", "rules": [], "level": null}
 {"mention_id": "V490:66:skills:3", "file_id": "V490", "line": 66, "field": "skills", "raw": "tls", "gold": "S336", "rules": ["SK-CASE"], "level": "easy"}
@@ -58965,7 +58965,7 @@
 {"mention_id": "V496:49:client:0", "file_id": "V496", "line": 49, "field": "client", "raw": "주성 엔지니어링", "gold": "C24", "rules": ["CL-SPACE"], "level": "easy"}
 {"mention_id": "V496:49:role:0", "file_id": "V496", "line": 49, "field": "role", "raw": "모바일 앱 개발", "gold": "R12", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V496:49:skills:0", "file_id": "V496", "line": 49, "field": "skills", "raw": "NUnit", "gold": "S384", "rules": [], "level": null}
-{"mention_id": "V496:49:skills:1", "file_id": "V496", "line": 49, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V496:49:skills:1", "file_id": "V496", "line": 49, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V496:49:skills:2", "file_id": "V496", "line": 49, "field": "skills", "raw": "microsoft iis", "gold": "S442", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V496:49:domain:0", "file_id": "V496", "line": 49, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
 {"mention_id": "V496:50:project:0", "file_id": "V496", "line": 50, "field": "project", "raw": "SK텔레콤 고객 상담 AI 플랫폼 운영 용역", "gold": "P0035", "rules": ["PJ-YEAR-DROP", "PJ-CONTRACT-WORD"], "level": "hard"}
@@ -58997,7 +58997,7 @@
 {"mention_id": "V496:54:project:0", "file_id": "V496", "line": 54, "field": "project", "raw": "21년 유라코퍼레이션 협력사 품질 추적 고도화_SFDC", "gold": "P0349", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium"}
 {"mention_id": "V496:54:client:0", "file_id": "V496", "line": 54, "field": "client", "raw": "YuraCorp", "gold": "C21", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V496:54:role:0", "file_id": "V496", "line": 54, "field": "role", "raw": "운영 담당", "gold": "R21", "rules": ["SEED"], "level": "hard"}
-{"mention_id": "V496:54:skills:0", "file_id": "V496", "line": 54, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V496:54:skills:0", "file_id": "V496", "line": 54, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V496:54:skills:1", "file_id": "V496", "line": 54, "field": "skills", "raw": "JENKINS", "gold": "S303", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V496:54:domain:0", "file_id": "V496", "line": 54, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}
 {"mention_id": "V496:55:project:0", "file_id": "V496", "line": 55, "field": "project", "raw": "쇼박스 콘텐츠 판권 관리 구축", "gold": "P1033", "rules": [], "level": null}
@@ -59017,7 +59017,7 @@
 {"mention_id": "V496:57:role:0", "file_id": "V496", "line": 57, "field": "role", "raw": "선임 DA; 운영", "gold": "R08", "rules": ["RL-RANK", "RL-DETAIL"], "level": "easy"}
 {"mention_id": "V496:57:skills:0", "file_id": "V496", "line": 57, "field": "skills", "raw": "Sonarqube", "gold": "S399", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V496:57:skills:1", "file_id": "V496", "line": 57, "field": "skills", "raw": "NUGET", "gold": "S327", "rules": ["SK-CASE"], "level": "easy"}
-{"mention_id": "V496:57:skills:2", "file_id": "V496", "line": 57, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V496:57:skills:2", "file_id": "V496", "line": 57, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V496:57:domain:0", "file_id": "V496", "line": 57, "field": "domain", "raw": "제조 대외", "gold": "D05", "rules": [], "level": null}
 {"mention_id": "V496:58:project:0", "file_id": "V496", "line": 58, "field": "project", "raw": "SKT 통합 과금 플랫폼 구축", "gold": "P0021", "rules": ["PJ-CLIENT-ABBR"], "level": "easy"}
 {"mention_id": "V496:58:client:0", "file_id": "V496", "line": 58, "field": "client", "raw": "SK텔레콤", "gold": "C02", "rules": [], "level": null}
@@ -59245,7 +59245,7 @@
 {"mention_id": "V498:41:project:0", "file_id": "V498", "line": 41, "field": "project", "raw": "2022년 실적 정산 데이터 전환 구축(에스엘)", "gold": "P1334", "rules": ["PJ-ORDER"], "level": "medium"}
 {"mention_id": "V498:41:client:0", "file_id": "V498", "line": 41, "field": "client", "raw": "에셀", "gold": "C23", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V498:41:role:0", "file_id": "V498", "line": 41, "field": "role", "raw": "인프라 PL", "gold": "R02", "rules": ["RL-MODIFIER"], "level": "easy"}
-{"mention_id": "V498:41:skills:0", "file_id": "V498", "line": 41, "field": "skills", "raw": "C&#35", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
+{"mention_id": "V498:41:skills:0", "file_id": "V498", "line": 41, "field": "skills", "raw": "C#", "gold": "S007", "rules": ["SK-ENCODING"], "level": "hard"}
 {"mention_id": "V498:41:skills:1", "file_id": "V498", "line": 41, "field": "skills", "raw": "깃", "gold": "S299", "rules": ["SK-LANG"], "level": "medium"}
 {"mention_id": "V498:41:skills:2", "file_id": "V498", "line": 41, "field": "skills", "raw": "Windows server", "gold": "S278", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V498:41:domain:0", "file_id": "V498", "line": 41, "field": "domain", "raw": "제조대외", "gold": "D05", "rules": ["DM-SPACE"], "level": "easy"}

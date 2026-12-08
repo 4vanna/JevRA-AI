@@ -2,8 +2,8 @@
   "file_id": "V268",
   "member_id": null,
   "summary": {
-    "AUTO": 97,
-    "HR": 6
+    "AUTO": 96,
+    "HR": 7
   },
   "mentions": [
     {
@@ -35,10 +35,10 @@
       "standard_name": "Linux",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.91, 2순위 HR_REVIEW:UNDECIDABLE 0.05)"
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V268:42:skills:1",
@@ -64,15 +64,21 @@
       "source_field": "skills",
       "fragment_index": 2,
       "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
+        }
+      ],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V268:42:skills:3",
@@ -103,10 +109,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V268:42:project:0",
@@ -205,10 +211,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V268:43:project:0",
@@ -426,7 +432,7 @@
       "type": "SKILL",
       "source_field": "skills",
       "fragment_index": 0,
-      "raw": "C&#35",
+      "raw": "C#",
       "status": "AUTO",
       "standard_id": "S007",
       "standard_name": "C#",
@@ -738,10 +744,10 @@
       "standard_name": "Keycloak",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 기업용 솔루션·미들웨어 → Keycloak 선택 (확률 0.98, 2순위 HR_REVIEW:NEW 0.02)"
+      "reason": "같은 표기 재사용: 종류 기업용 솔루션·미들웨어 → Keycloak 선택 (확률 0.97, 2순위 HR_REVIEW:NEW 0.02)"
     },
     {
       "mention_id": "V268:48:skills:1",
@@ -971,10 +977,10 @@
       "standard_name": "Linux",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.91, 2순위 HR_REVIEW:UNDECIDABLE 0.05)"
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V268:50:skills:2",
@@ -1039,10 +1045,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V268:50:project:0",
@@ -1107,10 +1113,10 @@
       "standard_name": "Linux",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.91, 2순위 HR_REVIEW:UNDECIDABLE 0.05)"
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V268:51:skills:1",

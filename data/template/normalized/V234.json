@@ -245,10 +245,10 @@
       "standard_name": "Redis",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.9,
+      "confidence": 0.91,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 데이터베이스·검색 → Redis 선택 (확률 0.90, 2순위 HR_REVIEW:UNDECIDABLE 0.07)"
+      "reason": "같은 표기 재사용: 종류 데이터베이스·검색 → Redis 선택 (확률 0.91, 2순위 HR_REVIEW:NEW 0.06)"
     },
     {
       "mention_id": "V234:36:skills:4",
@@ -262,10 +262,10 @@
       "standard_name": "Linux",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.91, 2순위 HR_REVIEW:UNDECIDABLE 0.05)"
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V234:36:domain:0",
@@ -500,10 +500,10 @@
       "standard_name": "Azure Fundamentals",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 1.0,
+      "confidence": 0.99,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: Azure Fundamentals 선택 (확률 1.00)"
+      "reason": "같은 표기 재사용: Azure Fundamentals 선택 (확률 0.99, 2순위 HR_REVIEW:NEW 0.01)"
     },
     {
       "mention_id": "V234:48:cert_name:0",

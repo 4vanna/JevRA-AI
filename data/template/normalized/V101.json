@@ -2,8 +2,8 @@
   "file_id": "V101",
   "member_id": null,
   "summary": {
-    "AUTO": 89,
-    "HR": 5
+    "AUTO": 88,
+    "HR": 6
   },
   "mentions": [
     {
@@ -52,10 +52,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V101:44:project:0",
@@ -432,10 +432,10 @@
       "standard_name": "Redis",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.9,
+      "confidence": 0.91,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 데이터베이스·검색 → Redis 선택 (확률 0.90, 2순위 HR_REVIEW:UNDECIDABLE 0.07)"
+      "reason": "같은 표기 재사용: 종류 데이터베이스·검색 → Redis 선택 (확률 0.91, 2순위 HR_REVIEW:NEW 0.06)"
     },
     {
       "mention_id": "V101:47:skills:2",
@@ -466,10 +466,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V101:47:project:0",
@@ -597,15 +597,21 @@
       "source_field": "skills",
       "fragment_index": 4,
       "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
+        }
+      ],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V101:48:skills:5",

@@ -308,10 +308,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V356:61:project:0",
@@ -853,10 +853,10 @@
       "standard_name": "전자정부 표준프레임워크",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.97,
+      "confidence": 0.98,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 백엔드·프레임워크 → 전자정부 표준프레임워크 선택 (확률 0.97, 2순위 HR_REVIEW:NEW 0.03)"
+      "reason": "같은 표기 재사용: 종류 백엔드·프레임워크 → 전자정부 표준프레임워크 선택 (확률 0.98, 2순위 HR_REVIEW:NEW 0.02)"
     },
     {
       "mention_id": "V356:66:skills:2",
@@ -904,10 +904,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V356:66:project:0",
@@ -972,10 +972,10 @@
       "standard_name": "Linux",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.91, 2순위 HR_REVIEW:UNDECIDABLE 0.05)"
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V356:67:skills:2",
@@ -1454,10 +1454,10 @@
       "standard_name": "JavaScript",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → JavaScript 선택 (확률 0.98, 2순위 EXCLUDED 0.01)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → JavaScript 선택 (확률 0.97, 2순위 EXCLUDED 0.01)"
     },
     {
       "mention_id": "V356:71:skills:2",
@@ -1488,10 +1488,10 @@
       "standard_name": "Visual Basic",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.88,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.83, 2순위 HR_REVIEW:UNDECIDABLE 0.14)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.88, 2순위 HR_REVIEW:UNDECIDABLE 0.10)"
     },
     {
       "mention_id": "V356:71:skills:4",
@@ -1624,10 +1624,10 @@
       "standard_name": "JavaScript",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → JavaScript 선택 (확률 0.98, 2순위 EXCLUDED 0.01)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → JavaScript 선택 (확률 0.97, 2순위 EXCLUDED 0.01)"
     },
     {
       "mention_id": "V356:72:skills:3",
@@ -2396,10 +2396,10 @@
       "standard_name": "Router",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.87,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 네트워크·보안 → Router 선택 (확률 0.84, 2순위 HR_REVIEW:UNDECIDABLE 0.08)"
+      "reason": "같은 표기 재사용: 종류 네트워크·보안 → Router 선택 (확률 0.87, 2순위 HR_REVIEW:NEW 0.07)"
     },
     {
       "mention_id": "V356:78:domain:0",
@@ -2770,10 +2770,10 @@
       "standard_name": "Linux",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.91, 2순위 HR_REVIEW:UNDECIDABLE 0.05)"
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V356:81:domain:0",
@@ -2855,10 +2855,10 @@
       "standard_name": "JavaScript",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → JavaScript 선택 (확률 0.98, 2순위 EXCLUDED 0.01)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → JavaScript 선택 (확률 0.97, 2순위 EXCLUDED 0.01)"
     },
     {
       "mention_id": "V356:82:skills:3",

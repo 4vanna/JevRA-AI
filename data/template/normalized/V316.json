@@ -53,10 +53,10 @@
       "standard_name": "Keycloak",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 기업용 솔루션·미들웨어 → Keycloak 선택 (확률 0.98, 2순위 HR_REVIEW:NEW 0.02)"
+      "reason": "같은 표기 재사용: 종류 기업용 솔루션·미들웨어 → Keycloak 선택 (확률 0.97, 2순위 HR_REVIEW:NEW 0.02)"
     },
     {
       "mention_id": "V316:44:skills:2",
@@ -485,10 +485,10 @@
       "standard_name": "Linux",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.91, 2순위 HR_REVIEW:UNDECIDABLE 0.05)"
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V316:47:skills:5",
@@ -621,10 +621,10 @@
       "standard_name": "전자정부 표준프레임워크",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.97,
+      "confidence": 0.98,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 백엔드·프레임워크 → 전자정부 표준프레임워크 선택 (확률 0.97, 2순위 HR_REVIEW:NEW 0.03)"
+      "reason": "같은 표기 재사용: 종류 백엔드·프레임워크 → 전자정부 표준프레임워크 선택 (확률 0.98, 2순위 HR_REVIEW:NEW 0.02)"
     },
     {
       "mention_id": "V316:48:skills:3",
@@ -638,10 +638,10 @@
       "standard_name": "Java",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.99,
+      "confidence": 0.98,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.99, 2순위 HR_REVIEW:UNDECIDABLE 0.01)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V316:48:domain:0",
@@ -876,10 +876,10 @@
       "standard_name": "Java",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.99,
+      "confidence": 0.98,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.99, 2순위 HR_REVIEW:UNDECIDABLE 0.01)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V316:50:skills:1",
@@ -1387,10 +1387,10 @@
       "standard_name": "Router",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.87,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 네트워크·보안 → Router 선택 (확률 0.84, 2순위 HR_REVIEW:UNDECIDABLE 0.08)"
+      "reason": "같은 표기 재사용: 종류 네트워크·보안 → Router 선택 (확률 0.87, 2순위 HR_REVIEW:NEW 0.07)"
     },
     {
       "mention_id": "V316:55:skills:1",
@@ -1574,10 +1574,10 @@
       "standard_name": "Linux",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.91, 2순위 HR_REVIEW:UNDECIDABLE 0.05)"
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V316:56:domain:0",
@@ -1710,10 +1710,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V316:57:project:0",
@@ -1829,10 +1829,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V316:58:project:0",
@@ -2753,10 +2753,10 @@
       "standard_name": "Azure Fundamentals",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 1.0,
+      "confidence": 0.99,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: Azure Fundamentals 선택 (확률 1.00)"
+      "reason": "같은 표기 재사용: Azure Fundamentals 선택 (확률 0.99, 2순위 HR_REVIEW:NEW 0.01)"
     }
   ]
 }

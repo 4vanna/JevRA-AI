@@ -2,8 +2,8 @@
   "file_id": "V005",
   "member_id": null,
   "summary": {
-    "AUTO": 222,
-    "HR": 16,
+    "AUTO": 220,
+    "HR": 18,
     "EXCLUDED": 4
   },
   "mentions": [
@@ -400,15 +400,21 @@
       "source_field": "skills",
       "fragment_index": 1,
       "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
+        }
+      ],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V005:51:skills:2",
@@ -547,6 +553,23 @@
       "reason": "규칙: 키 일치"
     },
     {
+      "mention_id": "V005:53:skills:0",
+      "row_id": "V005:53",
+      "type": "SKILL",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Oracle DB (ORACLE DATABASE)",
+      "status": "AUTO",
+      "standard_id": "S104",
+      "standard_name": "Oracle Database",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.97,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "같은 표기 재사용: 종류 데이터베이스·검색 → Oracle Database 선택 (확률 0.97, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
+    },
+    {
       "mention_id": "V005:53:skills:1",
       "row_id": "V005:53",
       "type": "SKILL",
@@ -646,30 +669,13 @@
         {
           "standard_id": "P1056",
           "name": "SK텔레콤 2024년 통합 과금 플랫폼 유지관리",
-          "probability": 0.23
+          "probability": 0.24
         }
       ],
-      "confidence": 0.71,
+      "confidence": 0.68,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "HR_REVIEW:NEW 선택 (확률 0.74, 2순위 SK텔레콤 2024년 통합 과금 플랫폼 유지관리 0.23)"
-    },
-    {
-      "mention_id": "V005:53:skills:0",
-      "row_id": "V005:53",
-      "type": "SKILL",
-      "source_field": "skills",
-      "fragment_index": 0,
-      "raw": "Oracle DB (ORACLE DATABASE)",
-      "status": "AUTO",
-      "standard_id": "S104",
-      "standard_name": "Oracle Database",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.98,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "종류 데이터베이스·검색 → Oracle Database 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.01)"
+      "reason": "HR_REVIEW:NEW 선택 (확률 0.72, 2순위 SK텔레콤 2024년 통합 과금 플랫폼 유지관리 0.24)"
     },
     {
       "mention_id": "V005:54:role:0",
@@ -689,6 +695,23 @@
       "reason": "규칙: 역할 핵심어"
     },
     {
+      "mention_id": "V005:54:domain:0",
+      "row_id": "V005:54",
+      "type": "DOMAIN",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "status": "AUTO",
+      "standard_id": "D06",
+      "standard_name": "공공",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.83,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+    },
+    {
       "mention_id": "V005:54:project:0",
       "row_id": "V005:54",
       "type": "PROJECT",
@@ -703,13 +726,13 @@
         {
           "standard_id": "P1311",
           "name": "한국철도공사 2023년 실적 정산 데이터 전환 구축",
-          "probability": 0.61
+          "probability": 0.64
         }
       ],
-      "confidence": 0.58,
+      "confidence": 0.61,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "한국철도공사 2023년 실적 정산 데이터 전환 구축 선택 (확률 0.61, 2순위 HR_REVIEW:UNDECIDABLE 0.19)"
+      "reason": "한국철도공사 2023년 실적 정산 데이터 전환 구축 선택 (확률 0.64, 2순위 HR_REVIEW:UNDECIDABLE 0.18)"
     },
     {
       "mention_id": "V005:54:client:0",
@@ -727,23 +750,6 @@
       "by": "jev",
       "model_version": "jev-1.13.0",
       "reason": "한국철도공사 선택 (확률 0.99, 2순위 HR_REVIEW:NEW 0.01)"
-    },
-    {
-      "mention_id": "V005:54:domain:0",
-      "row_id": "V005:54",
-      "type": "DOMAIN",
-      "source_field": "domain",
-      "fragment_index": 0,
-      "raw": "공공기관",
-      "status": "AUTO",
-      "standard_id": "D06",
-      "standard_name": "공공",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
     },
     {
       "mention_id": "V005:55:client:0",
@@ -1228,6 +1234,23 @@
       "reason": "규칙: 역할 핵심어"
     },
     {
+      "mention_id": "V005:59:skills:1",
+      "row_id": "V005:59",
+      "type": "SKILL",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "오픈CV",
+      "status": "AUTO",
+      "standard_id": "S225",
+      "standard_name": "OpenCV",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.95,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "같은 표기 재사용: 종류 AI·머신러닝 → OpenCV 선택 (확률 0.95, 2순위 EXCLUDED 0.02)"
+    },
+    {
       "mention_id": "V005:59:skills:2",
       "row_id": "V005:59",
       "type": "SKILL",
@@ -1313,23 +1336,6 @@
       "reason": "종류 프로그래밍 언어 → Python 선택 (확률 0.97, 2순위 HR_REVIEW:NEW 0.02)"
     },
     {
-      "mention_id": "V005:59:skills:1",
-      "row_id": "V005:59",
-      "type": "SKILL",
-      "source_field": "skills",
-      "fragment_index": 1,
-      "raw": "오픈CV",
-      "status": "AUTO",
-      "standard_id": "S225",
-      "standard_name": "OpenCV",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.98,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "종류 AI·머신러닝 → OpenCV 선택 (확률 0.98, 2순위 EXCLUDED 0.01)"
-    },
-    {
       "mention_id": "V005:60:role:0",
       "row_id": "V005:60",
       "type": "ROLE",
@@ -1370,15 +1376,21 @@
       "source_field": "skills",
       "fragment_index": 2,
       "raw": "깃",
-      "status": "AUTO",
-      "standard_id": "S299",
-      "standard_name": "Git",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
+      "status": "HR",
+      "standard_id": null,
+      "standard_name": null,
+      "hr_reason": "LOW_CONFIDENCE",
+      "suggestions": [
+        {
+          "standard_id": "S299",
+          "name": "Git",
+          "probability": 0.76
+        }
+      ],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.08)"
+      "reason": "같은 표기 재사용: 종류 DevOps·빌드·배포 → Git 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.10)"
     },
     {
       "mention_id": "V005:60:skills:3",
@@ -1432,10 +1444,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V005:60:project:0",
@@ -1563,23 +1575,6 @@
       "reason": "규칙: 키 일치"
     },
     {
-      "mention_id": "V005:61:domain:0",
-      "row_id": "V005:61",
-      "type": "DOMAIN",
-      "source_field": "domain",
-      "fragment_index": 0,
-      "raw": "공공기관",
-      "status": "AUTO",
-      "standard_id": "D06",
-      "standard_name": "공공",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.84,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
-    },
-    {
       "mention_id": "V005:61:skills:1",
       "row_id": "V005:61",
       "type": "SKILL",
@@ -1591,10 +1586,27 @@
       "standard_name": "JavaScript",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "종류 프로그래밍 언어 → JavaScript 선택 (확률 0.98, 2순위 EXCLUDED 0.01)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → JavaScript 선택 (확률 0.97, 2순위 EXCLUDED 0.01)"
+    },
+    {
+      "mention_id": "V005:61:domain:0",
+      "row_id": "V005:61",
+      "type": "DOMAIN",
+      "source_field": "domain",
+      "fragment_index": 0,
+      "raw": "공공기관",
+      "status": "AUTO",
+      "standard_id": "D06",
+      "standard_name": "공공",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.83,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V005:61:skills:2",
@@ -1608,10 +1620,10 @@
       "standard_name": "Redis",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.9,
+      "confidence": 0.91,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "종류 데이터베이스·검색 → Redis 선택 (확률 0.90, 2순위 HR_REVIEW:UNDECIDABLE 0.07)"
+      "reason": "종류 데이터베이스·검색 → Redis 선택 (확률 0.91, 2순위 HR_REVIEW:NEW 0.06)"
     },
     {
       "mention_id": "V005:62:client:0",
@@ -2266,10 +2278,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V005:66:project:0",
@@ -2368,10 +2380,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V005:67:project:0",
@@ -2828,6 +2840,23 @@
       "reason": "규칙: 키 일치"
     },
     {
+      "mention_id": "V005:71:skills:3",
+      "row_id": "V005:71",
+      "type": "SKILL",
+      "source_field": "skills",
+      "fragment_index": 3,
+      "raw": "Lnux",
+      "status": "AUTO",
+      "standard_id": "S270",
+      "standard_name": "Linux",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.95,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
+    },
+    {
       "mention_id": "V005:71:domain:0",
       "row_id": "V005:71",
       "type": "DOMAIN",
@@ -2839,10 +2868,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.84,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.85, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
     },
     {
       "mention_id": "V005:71:project:0",
@@ -2856,10 +2885,10 @@
       "standard_name": "건강보험심사평가원 2012년 통합 유지보수 3차",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "건강보험심사평가원 2012년 통합 유지보수 3차 선택 (확률 0.98, 2순위 HR_REVIEW:NEW 0.02)"
+      "reason": "건강보험심사평가원 2012년 통합 유지보수 3차 선택 (확률 0.97, 2순위 HR_REVIEW:NEW 0.03)"
     },
     {
       "mention_id": "V005:71:client:0",
@@ -2877,23 +2906,6 @@
       "by": "jev",
       "model_version": "jev-1.13.0",
       "reason": "건강보험심사평가원 선택 (확률 0.99, 2순위 HR_REVIEW:NEW 0.01)"
-    },
-    {
-      "mention_id": "V005:71:skills:3",
-      "row_id": "V005:71",
-      "type": "SKILL",
-      "source_field": "skills",
-      "fragment_index": 3,
-      "raw": "Lnux",
-      "status": "AUTO",
-      "standard_id": "S270",
-      "standard_name": "Linux",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.96,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.96, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V005:72:role:0",
@@ -3117,6 +3129,23 @@
       "reason": "규칙: 역할 핵심어"
     },
     {
+      "mention_id": "V005:74:skills:0",
+      "row_id": "V005:74",
+      "type": "SKILL",
+      "source_field": "skills",
+      "fragment_index": 0,
+      "raw": "Lnux",
+      "status": "AUTO",
+      "standard_id": "S270",
+      "standard_name": "Linux",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.95,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "같은 표기 재사용: 종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.95, 2순위 HR_REVIEW:NEW 0.03)"
+    },
+    {
       "mention_id": "V005:74:skills:1",
       "row_id": "V005:74",
       "type": "SKILL",
@@ -3216,30 +3245,13 @@
         {
           "standard_id": "C63",
           "name": "대구광역시지하철건설본부",
-          "probability": 0.52
+          "probability": 0.55
         }
       ],
-      "confidence": 0.51,
+      "confidence": 0.54,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "대구광역시지하철건설본부 선택 (확률 0.52, 2순위 HR_REVIEW:NEW 0.43)"
-    },
-    {
-      "mention_id": "V005:74:skills:0",
-      "row_id": "V005:74",
-      "type": "SKILL",
-      "source_field": "skills",
-      "fragment_index": 0,
-      "raw": "Lnux",
-      "status": "AUTO",
-      "standard_id": "S270",
-      "standard_name": "Linux",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.93,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "종류 운영체제·인프라·가상화 → Linux 선택 (확률 0.93, 2순위 HR_REVIEW:UNDECIDABLE 0.04)"
+      "reason": "대구광역시지하철건설본부 선택 (확률 0.55, 2순위 HR_REVIEW:NEW 0.41)"
     },
     {
       "mention_id": "V005:75:client:0",
@@ -3274,6 +3286,23 @@
       "by": "rule",
       "model_version": null,
       "reason": "규칙: 역할 핵심어"
+    },
+    {
+      "mention_id": "V005:75:skills:1",
+      "row_id": "V005:75",
+      "type": "SKILL",
+      "source_field": "skills",
+      "fragment_index": 1,
+      "raw": "oracledb",
+      "status": "AUTO",
+      "standard_id": "S104",
+      "standard_name": "Oracle Database",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.92,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "같은 표기 재사용: 종류 데이터베이스·검색 → Oracle Database 선택 (확률 0.92, 2순위 HR_REVIEW:NEW 0.05)"
     },
     {
       "mention_id": "V005:75:skills:2",
@@ -3344,10 +3373,10 @@
       "standard_name": "세스코 2007년 시스템 증설",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.85,
+      "confidence": 0.87,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "세스코 2007년 시스템 증설 선택 (확률 0.86, 2순위 HR_REVIEW:NEW 0.13)"
+      "reason": "세스코 2007년 시스템 증설 선택 (확률 0.88, 2순위 HR_REVIEW:NEW 0.11)"
     },
     {
       "mention_id": "V005:75:skills:0",
@@ -3365,23 +3394,6 @@
       "by": "jev",
       "model_version": "jev-1.13.0",
       "reason": "EXCLUDED 선택 (확률 0.97, 2순위 SKILL 0.03)"
-    },
-    {
-      "mention_id": "V005:75:skills:1",
-      "row_id": "V005:75",
-      "type": "SKILL",
-      "source_field": "skills",
-      "fragment_index": 1,
-      "raw": "oracledb",
-      "status": "AUTO",
-      "standard_id": "S104",
-      "standard_name": "Oracle Database",
-      "hr_reason": null,
-      "suggestions": [],
-      "confidence": 0.99,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "종류 데이터베이스·검색 → Oracle Database 선택 (확률 0.99, 2순위 HR_REVIEW:UNDECIDABLE 0.01)"
     },
     {
       "mention_id": "V005:80:team:0",
