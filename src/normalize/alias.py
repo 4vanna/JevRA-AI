@@ -9,6 +9,9 @@
 저장소: out/alias/aliases.jsonl (한 줄에 판정 하나, 덧붙이기만).
 BE 별칭(ERD entity_alias)이 원본: 표준 목록 갱신 때 함께 받아 out/alias/be_aliases.json에 두고, AI 별칭보다 우선한다.
 is_active가 false인 BE 별칭은 같은 키의 AI 별칭까지 지운다 (BE에서 비활성화한 별칭으로 자동 확정하지 않게).
+문맥이 빈 BE 별칭은 모든 문맥에 쓴다: BE는 HR 묶음 확정 별칭을 묶음 키로 저장해 프로젝트·고객사·팀은 context_key가 빈 값이고,
+수동 등록 별칭도 문맥이 없다. 문맥까지 같은 HR 별칭이 먼저, 없으면 문맥 없는 BE 별칭, 그다음 모델 별칭.
+비활성화도 같다: 문맥이 빈 BE 별칭을 끄면 같은 유형·키의 AI 별칭을 문맥과 상관없이 지운다.
 """
 from __future__ import annotations
 
@@ -88,7 +91,8 @@ def _put_be(table: dict, r: dict) -> None:
         return
     k = (t, key, r.get("context_key") or "")
     if r.get("is_active") is False:
-        table.pop(k, None)
+        for old in [x for x in table if x == k or (not k[2] and x[:2] == k[:2])]:   # 문맥 없는 BE 별칭 끄기 → 모든 문맥
+            table.pop(old)
         return
     if r.get("standard_id") not in LABELS and r.get("standard_id") not in _ids(t):
         return
@@ -105,7 +109,14 @@ def set_be_aliases(rows: list) -> None:
 
 
 def lookup(m: dict) -> dict | None:
-    return _table().get(_k(m))
+    """문맥까지 같은 별칭 → (그게 HR 별칭이 아니면) 문맥이 빈 BE 별칭이 있으면 그것"""
+    table, k = _table(), _k(m)
+    e = table.get(k)
+    if k[2] and (e is None or e["source"] != "hr"):
+        be = table.get((k[0], k[1], ""))
+        if be and be.get("from_be"):
+            return be
+    return e
 
 
 def save(m: dict, decision: str, source: str, confidence: float = 1.0, decided_by: str | None = None) -> bool:
