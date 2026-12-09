@@ -2,8 +2,7 @@
   "file_id": "V021",
   "member_id": null,
   "summary": {
-    "AUTO": 26,
-    "HR": 2
+    "AUTO": 28
   },
   "mentions": [
     {
@@ -319,22 +318,11 @@
       "source_field": "job",
       "fragment_index": 0,
       "raw": "아키텍트",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "J03",
-          "name": "Architect",
-          "probability": 0.79
-        },
-        {
-          "standard_id": "J02",
-          "name": "Cloud/Infra Engineering",
-          "probability": 0.17
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "J03",
+      "standard_name": "Architect",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.77,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -398,17 +386,11 @@
       "source_field": "member_skill",
       "fragment_index": 0,
       "raw": "node.j",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "MS133",
-          "name": "node.js",
-          "probability": 0.73
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "MS133",
+      "standard_name": "node.js",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.73,
       "by": "jev",
       "model_version": "jev-1.13.0",

@@ -2,8 +2,8 @@
   "file_id": "V185",
   "member_id": null,
   "summary": {
-    "AUTO": 19,
-    "HR": 2,
+    "AUTO": 20,
+    "HR": 1,
     "EXCLUDED": 1
   },
   "mentions": [
@@ -31,17 +31,11 @@
       "source_field": "role",
       "fragment_index": 1,
       "raw": "AI 엔지니어",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "R15",
-          "name": "AI/ML 엔지니어",
-          "probability": 0.77
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "R15",
+      "standard_name": "AI/ML 엔지니어",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",

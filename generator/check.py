@@ -1,9 +1,13 @@
 """생성 규칙 검사 (#170): 연차 분포 · 상관계수 · 정합성 · 등급 규칙(직무등급·스킬셋 수준·숙련도) · 같은 연차 안 다양성
 
-    python generator/check.py data/generated data/gold/gold_normalize.jsonl
-    python generator/check.py data/test/profiles data/test/gold_test.jsonl
+    python generator/check.py data/generated data/gold/gold_normalize.jsonl              # 생성기 형식
+    python generator/check.py data/template/profiles data/template/gold_normalize.jsonl  # BE 템플릿 형식
+    python generator/check.py data/test/profiles data/test/gold_test.jsonl               # 시험용 (템플릿 형식)
 
-결과는 화면과 out/check/generation_<폴더 이름>.json 에 남긴다 (추천 로직 검증은 별도 파일, 이 스크립트 범위 밖).
+프로필은 파이프라인 파서(parse_profile)로 읽어 두 형식 모두 검사한다.
+같은 이름 보유기술(Java MS132·MS160 등)은 대표 ID 하나로 센다 (템플릿은 같은 이름 행을 대표 ID로 합침, AI도 하나로 취급).
+
+결과는 화면과 out/check/generation_<폴더 이름>.json 에 남긴다 (profiles 폴더면 상위 폴더 이름) (추천 로직 검증은 별도 파일, 이 스크립트 범위 밖).
 정답지(gold)로 행마다 표준 ID(S…·MS…·R…·D…)를 안다. 기준을 못 맞추면 종료 코드 1.
 """
 import collections
@@ -19,6 +23,8 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate import (BASE_DATE, CAREER_BANDS, ROOT, _standard, build_index, job_grade, part_months,  # noqa: E402
                       proficiency, related_rows, skillset_level)
+from parser import parse_profile  # noqa: E402  (to_template 이 src/preprocess 를 경로에 넣음)
+from to_template import CANONICAL  # noqa: E402
 
 PROF = {"하": 1, "중": 2, "상": 3}
 MIN_CORR = {"경력–프로젝트 수": 0.7, "경력–숙련도(상 비율)": 0.5, "직무별 경력–스킬셋 수준": 0.6}
@@ -49,50 +55,49 @@ def band(years: float) -> str:
 
 
 def person(path: str, gold: dict) -> dict:
-    """프로필 한 명 → 경력·스킬셋·프로젝트(행 번호별 기술·역할·도메인 ID, 개월)·보유기술(ID → 숙련도)"""
-    lines = open(path, encoding="utf-8").read().splitlines()
-    t = "\n".join(lines)
-    total, tenure = map(float, re.search(r"\| ([\d.]+)년 \| ([\d.]+)년 \|", t).groups())
+    """프로필 한 명 → 경력·스킬셋·프로젝트(행 번호별 기술·역할·도메인 ID, 개월)·보유기술(대표 ID → 숙련도)"""
     by_line = collections.defaultdict(lambda: collections.defaultdict(set))
     for g in gold:                                     # 조각이 합쳐진 mention은 정답이 목록 (예: 역할 조합 ["R17", "R15"])
         by_line[g["line"]][g["field"]].update([g["gold"]] if isinstance(g["gold"], str) else g["gold"])
-    projects, held, jobs = [], {}, []
-    in_proj = in_jobs = False
-    for no, ln in enumerate(lines, 1):
-        in_jobs = (in_jobs or ln.startswith("| 직무 | 직무등급 |") and not jobs) and not ln.startswith("## ")  # 맨 위 요약 표만
-        in_proj = (in_proj or ln.startswith("## 프로젝트 수행이력")) and not ln.startswith("## 보유역량")
-        cells = [c.strip() for c in ln.strip().strip("|").split(" | ")] if ln.startswith("| ") else []
-        if in_jobs and by_line[no]["skillset"]:
-            jobs.append({"skillset": min(by_line[no]["skillset"]), "grade": min(by_line[no]["job_grade"], default=None),
-                         "level": int(cells[3][3:]), "years": _ym(cells[4]), "granted": cells[5]})
-        if in_proj and len(cells) == 9 and cells[0] != "프로젝트" and not cells[0].startswith("---"):
-            ids = by_line[no]
-            projects.append({"start": cells[7], "months": _row_months(cells[7], cells[8]),
-                             "skills": {i for i in ids["skills"] if i.startswith("S")},
-                             "roles": {i for i in ids["role"] if i.startswith("R")},
-                             "domains": {i for i in ids["domain"] if i.startswith("D")}})
-        if len(cells) == 3 and cells[2] in PROF and by_line[no]["member_skill"]:
-            for ms in by_line[no]["member_skill"]:
-                held[ms] = cells[2]
-    return {"id": os.path.basename(path)[:-3], "total": total, "tenure": tenure,
-            "jobs": jobs,
-            "projects": projects, "held": held}
+    p = parse_profile(path)
+    summary = p.career_summary[0].cells
+    total, tenure = (float(summary[k].rstrip("년")) for k in ("전체 경력", "근속연수"))
+    jobs = [{"skillset": min(ids["skillset"]), "grade": min(ids["job_grade"], default=None),
+             "level": int(r.cells["스킬셋 수준"][3:]), "years": _ym(r.cells["직무별 경력"]), "granted": r.cells["스킬셋 부여일"]}
+            for r in p.profile_jobs if (ids := by_line[r.line])["skillset"]]      # 맨 위 요약 표 (직무 상세 표는 빼고)
+    projects = [{"start": r.cells["시작일"], "months": _row_months(r.cells["시작일"], r.cells["종료일"]),
+                 "skills": {i for i in ids["skills"] if i.startswith("S")},
+                 "roles": {i for i in ids["role"] if i.startswith("R")},
+                 "domains": {i for i in ids["domain"] if i.startswith("D")}}
+                for r in p.projects for ids in [by_line[r.line]]]
+    held = {}                                          # 같은 이름 보유기술은 대표 ID 하나, 숙련도는 그중 높은 것
+    for r in p.formal_skills:
+        for ms in by_line[r.line]["member_skill"]:
+            if r.cells.get("숙련도") in PROF:
+                c = CANONICAL.get(ms, ms)
+                held[c] = max(held.get(c, "하"), r.cells["숙련도"], key=PROF.get)
+    return {"id": p.file_id, "total": total, "tenure": tenure, "jobs": jobs, "projects": projects, "held": held}
 
 
 def check_rules(people: list[dict], idx: dict) -> dict:
     """등급 규칙 (#170): 보이는 프로젝트 행으로 관련 행을 다시 세어 생성 규칙과 같은지 본다.
     - 직무등급 = job_grade(전체 경력, 전체 행) · 스킬셋 수준 = skillset_level(직무별 경력, 그 스킬셋 관련 행)
     - 숙련도 = proficiency(전체 경력, 그 보유기술 관련 행) · 프로젝트에서 쓴 기술(같은 이름 보유기술)은 보유
+    - 같은 이름 보유기술은 대표 ID로 묶고, 숙련도는 묶음 안 ID 중 하나의 규칙과 맞으면 통과
     - 주 스킬셋 근거: 역할 근거가 있는 사람 중 첫 스킬셋이 관련 행 최다 스킬셋인 비율 (기록만)"""
+    group = collections.defaultdict(set)               # 대표 ID → 같은 이름 보유기술 ID들
+    for m, c in CANONICAL.items():
+        group[c].add(m)
     out = collections.Counter()
     for p in people:
         ss_rows, ms_rows = related_rows(p["projects"], idx)
-        used = {m for r in p["projects"] for s in r["skills"] for m in idx["s2ms"].get(s, ())}
+        used = {CANONICAL.get(m, m) for r in p["projects"] for s in r["skills"] for m in idx["s2ms"].get(s, ())}
         out["위반: 사용했는데 미보유"] += len(used - set(p["held"]))
-        for m, prof in p["held"].items():
+        for c, prof in p["held"].items():
+            rows = [ms_rows[m] for m in group.get(c, {c})]   # 합친 뒤에는 어느 ID 행이었는지 모름 → 그중 하나의 규칙과 맞으면 됨
             out["보유기술"] += 1
-            out["보유 + 관련 행" if ms_rows[m] else "보유만 (관련 행 없음)"] += 1
-            out["위반: 숙련도 ≠ 규칙"] += prof != proficiency(p["total"], ms_rows[m])
+            out["보유 + 관련 행" if max(rows) else "보유만 (관련 행 없음)"] += 1
+            out["위반: 숙련도 ≠ 규칙"] += prof not in {proficiency(p["total"], n) for n in rows}
         for j in p["jobs"]:
             out["위반: 직무등급 ≠ 규칙"] += j["grade"] != job_grade(p["total"], len(p["projects"]))
             out["위반: 스킬셋 수준 ≠ 규칙"] += j["level"] != skillset_level(j["years"], ss_rows[j["skillset"]])
@@ -168,7 +173,10 @@ def main(folder: str, gold_path: str) -> int:
                          for name, *_ in CAREER_BANDS if (g := groups[name])}
     result["fails"], result["pass"] = fails, not fails
 
-    path = os.path.join(ROOT, "out", "check", f"generation_{os.path.basename(os.path.normpath(folder))}.json")
+    name = os.path.basename(os.path.normpath(folder))
+    if name == "profiles":                             # data/template/profiles · data/test/profiles → template · test
+        name = os.path.basename(os.path.dirname(os.path.normpath(folder)))
+    path = os.path.join(ROOT, "out", "check", f"generation_{name}.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)

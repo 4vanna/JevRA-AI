@@ -2,8 +2,8 @@
   "file_id": "V291",
   "member_id": null,
   "summary": {
-    "AUTO": 38,
-    "HR": 6
+    "AUTO": 39,
+    "HR": 5
   },
   "mentions": [
     {
@@ -172,17 +172,11 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "aFstAPI",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S093",
-          "name": "FastAPI",
-          "probability": 0.77
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S093",
+      "standard_name": "FastAPI",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.77,
       "by": "jev",
       "model_version": "jev-1.13.0",

@@ -2,9 +2,8 @@
   "file_id": "V448",
   "member_id": null,
   "summary": {
-    "AUTO": 14,
-    "EXCLUDED": 2,
-    "HR": 1
+    "AUTO": 15,
+    "EXCLUDED": 2
   },
   "mentions": [
     {
@@ -133,17 +132,11 @@
       "source_field": "team",
       "fragment_index": 0,
       "raw": "Data Cener1팀",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "T099",
-          "name": "Data Center1팀",
-          "probability": 0.77
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "T099",
+      "standard_name": "Data Center1팀",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.75,
       "by": "jev",
       "model_version": "jev-1.13.0",

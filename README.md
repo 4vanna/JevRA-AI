@@ -42,7 +42,7 @@ python src/pipeline.py 폼입력.json --out out               # 직접 입력(�
 ```
 
 ```text
-parse → preprocess → judge ─(확신도 0.5~0.8 있음)→ retry → output
+parse → preprocess → judge ─(확신도 0.5~자동 기준 있음)→ retry → output
                            └─(없음)──────────────────────↗
 out/parsed/<파일ID>.json · out/preprocessed/<파일ID>.json · out/normalized/<파일ID>.json
 ```
@@ -59,12 +59,13 @@ python eval/judge.py --target 100       # Jev 판정 소량 시험 (API 호출, 
 python eval/judge.py --all --model jev  # 개발용 전체 평가: 기준값별 자동화율·자동 정밀도·위험 오류 (약 $1.2)
 python eval/judge.py --report out/judge/all.jsonl   # 저장된 결과로 다시 집계 (호출 X)
 python eval/pipeline.py                 # 통과 테스트: 개발용 전체 흐름 → 흐름 오류·자동 처리 정밀도·HR 사유 (별칭 끔)
+python eval/calibration.py              # 유형별 확신도 보정: 정규화 결과(data/template) × 정답지 → 구간별 정답률·기준값별 자동화율 (호출 X)
 python -m unittest discover tests       # 단위 테스트 (네트워크 없이)
 python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
 ```
 
-- `data/test/`(시험용 프로필·정답지)는 최종 평가 1회용입니다. 개발 중에는 돌리지 않습니다.
-- 가상 프로필 생성기는 `generator/`에 있습니다 (#170에서 다시 추가). 생성 기준은 `generator/생성기준.md`, 생성 뒤 `python generator/check.py data/generated data/gold/gold_normalize.jsonl`로 연차 분포·상관계수·정합성·등급 규칙(직무등급·스킬셋 수준·숙련도)·다양성을 검사합니다 (결과 `out/check/`).
+- `data/test/`(시험용 100명·정답지, BE 템플릿 형식)는 최종 평가용입니다. 개발 중에는 돌리지 않습니다 (사용 이력: 2026-12-09 확신도 기준값 검증 1회).
+- 가상 프로필 생성기는 `generator/`에 있습니다 (#170에서 다시 추가). 생성 기준은 `generator/생성기준.md`, 생성 뒤 `python generator/check.py data/generated data/gold/gold_normalize.jsonl`(템플릿 형식도 됨: `data/template/profiles`·`data/test/profiles`)로 연차 분포·상관계수·정합성·등급 규칙(직무등급·스킬셋 수준·숙련도)·다양성을 검사합니다 (결과 `out/check/`).
 - BE 적재용 개발용 500명은 `data/template/`에 있습니다: 클라이언트 경력 템플릿 형식 원본 `profiles/V*.md` → `parsed/` → `preprocessed/` → `normalized/` (단계별 JSON, 파일 ID 같음), 정답지 `gold_normalize.jsonl`. `python generator/to_template.py data/generated <폴더> data/gold/gold_normalize.jsonl`로 템플릿 MD·정답지를 만들고 `src/pipeline.py`로 단계별 JSON을 만듭니다.
 - 응답은 `out/cache/judge/`에 저장되어, 같은 질문의 유효한 캐시는 다시 호출하지 않습니다. 질문별 답변·후보·확률 형식을 검증하고, 손상되거나 형식이 맞지 않는 캐시는 다시 호출해 교체합니다.
 - Jev 호출 또는 응답 형식 검증이 실패하면 `config/models.yml`의 `fallback`(Gemini Decision)으로 교체 호출하고, 그래도 실패하면 HR 검토로 넘깁니다.
@@ -98,7 +99,7 @@ interpret ─(되묻기·안내)→ 끝
 | 도구 | 파일 | 입력 (`*` 필수) | 필수 결과 | 재실행 | 설명 |
 |---|---|---|---|---|---|
 | 사람 찾기 `search_people` | `src/chatbot/search.py` | `filters`, `target`, `askedAt` | `candidates` | O | 질문 조건으로 사람별 상세를 거름, 0명도 정상. 데이터는 `backend.search()` |
-| 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | `query`*, `askedAt` | `ranked` | O | 조건별 축 값(등급 + 관련 프로젝트 수, 룰베이스) → 축 2개 → 추천 최대 10명 |
+| 항목별 평가 `evaluate_candidates` | `src/chatbot/evaluate.py` | `query`*, `askedAt` | `ranked` | O | 조건별 축 값(등급 → 관련 → 전체 프로젝트 수, 룰베이스) → 축 2개 → 추천 최대 10명 |
 | 경력 근거 `get_career_evidence` | `src/chatbot/evidence.py` | `expand` | `evidence` | O | 추천 인원의 원문 경력 MD 전체 + 그래프에 있는 펼칠 것 노드 (그래프에 없는 경력은 원문 MD로, `backend.profile_md()`) |
 | 분포 집계 `aggregate_capabilities` | `src/chatbot/aggregate.py` | `dimensions`*, `askedAt` | `bars` | X | 검색된 사람의 기술·역할·도메인·고객사·프로젝트·직무별 인원 (화면은 트리맵) |
 | 비교 `compare_people` | `src/chatbot/compare.py` | `focus` | `table` | O | 한 명 vs 비교 집단 평균 (비교표·평균 대비 산점도) |
@@ -118,7 +119,7 @@ python eval/recommend.py                # 룰베이스 추천 검증: 적재 데
 ```
 
 - 질문 세트(`data/questions/`)와 기준은 [docs/question_set.md](docs/question_set.md). 고칠 때는 개발용·개발용2만 보고, 검증용은 합계만 봅니다. 시험용은 쓰지 않습니다.
-- 추천(#171)은 Jev 확신도 대신 룰베이스입니다: 조건마다 축 값 = (등급 하·중·상 + 같은 등급 안 관련 프로젝트 수 위치) / 3, 후보 간 차이가 큰 조건 2개가 산점도 축, 추천도 = 1 − (1,1)까지 거리/√2. 조건이 1개면 x 축 = 경력. 등급 규칙은 데이터 생성과 같은 `src/grade.py`입니다.
+- 추천(#171)은 Jev 확신도 대신 룰베이스입니다: 조건마다 축 값 = (등급 하·중·상 + 같은 등급 안 관련 프로젝트 수 위치, 같으면 전체 프로젝트 수) / 3, 후보 간 차이가 큰 조건 2개가 산점도 축, 추천도 = 1 − (1,1)까지 거리/√2. 조건이 1개면 x 축 = 경력. 등급 규칙은 데이터 생성과 같은 `src/grade.py`입니다.
 
 ## API 서버 실행
 
@@ -194,7 +195,7 @@ JevRA-AI/
 │     ├─ agent.py             # 챗봇 에이전트 (LangGraph): 해석 → 계획 → 도구 실행 → 검증·보정 → 답변
 │     ├─ backend.py           # 백엔드 호출 모듈: 표준 목록·검색·경력서·역량·보유자 (가짜 데이터·오류 분류)
 │     ├─ query.py             # 질문 해석: query / clarify / notice (LLM①·규칙·LLM②)
-│     ├─ evaluate.py          # 항목별 평가 도구: 조건별 축 값(등급 + 관련 프로젝트 수, 룰베이스) → 축 선택 → 추천 순위
+│     ├─ evaluate.py          # 항목별 평가 도구: 조건별 축 값(등급 → 관련 → 전체 프로젝트 수, 룰베이스) → 축 선택 → 추천 순위
 │     ├─ score.py             # 평가 조건 뽑기·후보 근거 문장 (evaluate.py가 씀), 옛 choice 평가
 │     └─ llm.py               # 챗봇 LLM 호출
 ├─ eval/                      # 정답지 대조 평가 (시스템은 안 읽음)

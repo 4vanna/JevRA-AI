@@ -2,8 +2,8 @@
   "file_id": "V004",
   "member_id": null,
   "summary": {
-    "AUTO": 39,
-    "HR": 4
+    "AUTO": 40,
+    "HR": 3
   },
   "mentions": [
     {
@@ -529,34 +529,6 @@
       "reason": "규칙: 키+사용 연도 일치"
     },
     {
-      "mention_id": "V004:13:job:0",
-      "row_id": "V004:13",
-      "type": "JOB",
-      "source_field": "job",
-      "fragment_index": 0,
-      "raw": "아키텍트",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "J03",
-          "name": "Architect",
-          "probability": 0.79
-        },
-        {
-          "standard_id": "J02",
-          "name": "Cloud/Infra Engineering",
-          "probability": 0.17
-        }
-      ],
-      "confidence": 0.77,
-      "by": "jev",
-      "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: Architect 선택 (확률 0.79, 2순위 Cloud/Infra Engineering 0.17)"
-    },
-    {
       "mention_id": "V004:13:job_grade:0",
       "row_id": "V004:13",
       "type": "JOB_GRADE",
@@ -589,6 +561,23 @@
       "by": "rule",
       "model_version": null,
       "reason": "규칙: 키 일치"
+    },
+    {
+      "mention_id": "V004:13:job:0",
+      "row_id": "V004:13",
+      "type": "JOB",
+      "source_field": "job",
+      "fragment_index": 0,
+      "raw": "아키텍트",
+      "status": "AUTO",
+      "standard_id": "J03",
+      "standard_name": "Architect",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.76,
+      "by": "jev",
+      "model_version": "jev-1.13.0",
+      "reason": "Architect 선택 (확률 0.78, 2순위 Cloud/Infra Engineering 0.17)"
     },
     {
       "mention_id": "V004:25:member_skill:0",

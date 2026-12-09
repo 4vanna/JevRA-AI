@@ -12,13 +12,12 @@ models:
     context_field: state         # 행 문맥을 담는 요청 칸
     timeout_s: 10                # 측정: 호출 한 번 평균 0.19초, 최대 0.45초 (가상 프로필 10개, 2026-11-25)
     price_per_m_input: 0.042     # 달러, 입력 100만 토큰당 (출력 무료)
-    # 확신도 기준값: 개발용 가상 200건 전체로 측정 (#44, #45 질문 개선 후 재확인, jev-1.13.0)
+    # 확신도 기준값: 개발용 500명(data/template) Jev 판정 22,713건으로 유형별 보정 (eval/calibration.py, jev-1.13.0)
     #   auto 이상 → 자동 확정 / review 이상 auto 미만 → HR 검토 + 1순위 제안 / review 미만 → HR 검토 (제안 없이)
-    #   auto 0.8: 모델 판정 68.3% 자동, 자동 정밀도 100.0% (0.8~0.9 구간 1순위 정답 97.2%)
-    #   review 0.5: 0.5 미만은 1순위 정답 45.6%라 제안이 오히려 헷갈린다
-    #   auto_by_type PROJECT 0.7: 꼬리말(-1팀 PJT, _인터페이스) 때문에 정답을 1순위로 골라도 NEW 라벨로 확률이 새서
-    #     0.8을 못 넘는다. 개발용 200건 0.7~0.8 구간 272건 모두 정답 (#98, 시험용 100건으로 확인)
-    thresholds: {auto: 0.8, review: 0.5, auto_by_type: {PROJECT: 0.7}}
+    #   auto 0.7: 0.7~0.8 구간 표준 ID 답 정답 99.3% (0.8~0.9 99.6%와 비슷) → 0.8 대비 HR 5,520 → 2,883, 오답 13건 그대로
+    #   auto_by_type CLIENT 0.8: 0.7~0.8 구간 정답 89.8% ("SK IT팀" → SK 계열사 오선택), 낮추면 오답 12 → 35건
+    #   review 0.5: 0.5 미만은 1순위 정답 45.6%라 제안이 오히려 헷갈린다 (#44)
+    thresholds: {auto: 0.7, review: 0.5, auto_by_type: {CLIENT: 0.8}}
 
   gemini_decision:
     # 무료 등급은 보낸 내용을 Google이 학습에 쓴다 → 실제 구성원 프로필은 유료 등급 키로만
@@ -30,3 +29,66 @@ models:
     timeout_s: 60
     price_per_m_input: 0.10
     thresholds: {auto: null, review: null}   # 확신도 보정이 Jev와 달라 따로 측정
+
+  openai_decision:
+    format: openai_decision          # judge._openai_decision (questions list, choices list)
+    endpoint: https://api.openai.com/v1/decisions
+    model: gpt-6-luna                # 유일한 지원 모델 (2026-11-30, OpenAI Decisions 가이드)
+    api_key_env: OPENAI_API_KEY
+    auth: bearer
+    context_field: input
+    timeout_s: 60
+    price_per_m_input: 0.10          # 출력 무료
+    thresholds: {auto: null, review: null}
+
+  decider_2b:
+    # Strands Decider 로컬 서버 (Jev와 같은 /v1/systemone 형식). 실행:
+    #   strands-decider serve StrandsAgents/strands-decider-2B-qwen3.5-v1-2610 --device mlx --port 8000
+    endpoint: http://127.0.0.1:8000/v1/systemone
+    model: strands-decider-2B-qwen3.5-v1-2610
+    api_key_env: DECIDER_API_KEY     # 로컬 서버는 인증 없음 → 아무 값
+    auth: bearer
+    context_field: state
+    timeout_s: 120
+    price_per_m_input: 0             # 직접 호스팅
+    thresholds: {auto: null, review: null}
+
+  decider_e2b:
+    # strands-decider serve StrandsAgents/strands-decider-E2B-gemma4-v2-2611 --device mps --port 8000
+    endpoint: http://127.0.0.1:8000/v1/systemone
+    model: strands-decider-E2B-gemma4-v2-2611
+    api_key_env: DECIDER_API_KEY
+    auth: bearer
+    context_field: state
+    timeout_s: 300
+    price_per_m_input: 0
+    thresholds: {auto: null, review: null}
+
+  # 비교 실험용 일반 LLM (format: chat → judge._chat, OpenAI 호환 chat/completions)
+  # 확률은 모델이 스스로 적은 값이라 기준값은 미측정 (eval/judge.py --model gpt 로 잰다)
+  # 단가는 2026-11 기준 추정치, 실제 청구는 각 콘솔에서 확인
+  gpt:
+    format: chat
+    endpoint: https://api.openai.com/v1/chat/completions
+    model: gpt-4.1-mini
+    api_key_env: OPENAI_API_KEY
+    auth: bearer
+    context_field: state
+    temperature: 0
+    timeout_s: 120
+    price_per_m_input: 0.40
+    price_per_m_output: 1.60
+    thresholds: {auto: null, review: null}
+
+  gemini:
+    format: chat
+    endpoint: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+    model: gemini-3.5-flash-lite    # 무료 등급 실험용 (3.8-flash 무료는 하루 20번, 2.5 계열은 신규 사용자에게 막힘, 2026-11-30)
+    api_key_env: GEMINI_API_KEY      # 유료 등급 키 (무료 등급은 보낸 내용이 학습에 쓰임)
+    auth: bearer
+    context_field: state
+    temperature: 0
+    timeout_s: 120
+    price_per_m_input: 0.30        # Standard 등급 공식 단가 (2026-11-30 확인)
+    price_per_m_output: 2.50
+    thresholds: {auto: null, review: null}

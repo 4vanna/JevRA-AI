@@ -2,8 +2,8 @@
   "file_id": "V086",
   "member_id": null,
   "summary": {
-    "AUTO": 43,
-    "HR": 6
+    "AUTO": 45,
+    "HR": 4
   },
   "mentions": [
     {
@@ -183,17 +183,11 @@
       "source_field": "role",
       "fragment_index": 0,
       "raw": "AI 엔지니어",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "R15",
-          "name": "AI/ML 엔지니어",
-          "probability": 0.77
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "R15",
+      "standard_name": "AI/ML 엔지니어",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -291,17 +285,11 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "깃",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S299",
-          "name": "Git",
-          "probability": 0.76
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S299",
+      "standard_name": "Git",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",

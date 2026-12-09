@@ -166,6 +166,29 @@ class StandardsTest(unittest.TestCase):
             client.post("/api/v1/standards/refresh")
         self.assertIsNone(alias.lookup(role))                                            # BE에서 비활성화 → AI 별칭도 안 씀
 
+    def test_be_alias_without_context_applies_to_all_contexts(self):
+        """BE는 프로젝트·고객사·팀 HR 별칭을 빈 context_key로 저장 → 문맥 있는 mention에도 적용 (문맥 같은 HR 별칭이 먼저)"""
+        std = copy.deepcopy(_standard())
+        pid, other = std["project"][0]["id"], std["project"][1]["id"]
+        std["entity_alias"] = [{"entity_type": "PROJECT", "alias_text": "차세대 뱅킹", "lookup_key": "차세대뱅킹",
+                                "context_key": "", "standard_id": pid, "is_active": True}]
+        with mock.patch.object(backend, "standards", return_value={"version": "ctx1", "standard": std}):
+            client.post("/api/v1/standards/refresh")
+        project = {"type": "PROJECT", "key": "차세대뱅킹", "raw": "차세대 뱅킹", "mention_id": "F:1:project:0", "attrs": {},
+                   "context": {"clients": ["카카오뱅크"]}}
+        self.assertTrue(alias.context_key(project))                                       # 프로젝트는 문맥이 늘 있음
+        self.assertEqual(alias.lookup(project)["decision"], pid)                          # 문맥 없는 BE 별칭으로 찾음
+
+        alias.save(project, other, "jev", 0.99)                                           # 문맥 같은 모델 별칭 < BE HR 별칭
+        self.assertEqual(alias.lookup(project)["decision"], pid)
+        alias.save_hr(project, other)                                                     # 문맥 같은 HR 별칭이 가장 먼저
+        self.assertEqual(alias.lookup(project)["decision"], other)
+
+        std["entity_alias"][0]["is_active"] = False                                       # BE에서 끄면 문맥 상관없이 지움
+        with mock.patch.object(backend, "standards", return_value={"version": "ctx2", "standard": std}):
+            client.post("/api/v1/standards/refresh")
+        self.assertIsNone(alias.lookup(project))
+
     def test_hr_returns_alias_row(self):
         mention = {"mentionId": "F:1:role:0", "type": "ROLE", "key": "infrasa", "raw": "InfraSA", "attrs": {}, "context": {}}
         r = client.post("/api/v1/normalize/hr-decisions", json={"decisions": [{"mention": mention, "decision": "R05"}]}).json()

@@ -7,8 +7,9 @@ Jev·LLM 호출 없음 (같은 질문·같은 데이터면 같은 순위).
               ID 조건: 프로젝트·기술·역할·고객사·도메인 ID 중 하나라도 / 비슷한 경험: 기준 프로젝트이거나 고객사·도메인 공유
     등급      하·중·상 (K = 3). 기술 조건은 같은 이름 보유기술의 숙련도(BE currentSkills.proficiency)가 있으면 그것,
               없으면 grade.proficiency(전체 경력, n) — 데이터 생성(generator)과 같은 규칙 (src/grade.py)
-    축 값     (등급 순번 + n / (같은 조건·같은 등급 후보 중 최대 n + 1)) / K → 하 0~0.33 · 중 0.33~0.67 · 상 0.67~1
-              등급이 먼저, 같은 등급 안에서는 관련 프로젝트가 많을수록 위
+    축 값     (등급 순번 + (n + t / (같은 등급·같은 n 중 최대 t + 1)) / (같은 등급 중 최대 n + 1)) / K
+              → 하 0~0.33 · 중 0.33~0.67 · 상 0.67~1. t = 전체 프로젝트 행 수 (수행 시기 조건 반영)
+              등급 → 관련 프로젝트 수 → 전체 프로젝트 수 순 (뒤 기준은 앞 기준 한 칸을 넘지 않아 순서가 뒤집히지 않음)
               경력 조건 = 경력 / 후보 중 최대 경력 · 투입 가능 조건 = 기간 안에 투입 가능 1, 아니면 0 (모르면 None)
     축        후보 간 표준편차가 0보다 큰 조건 중 큰 순 2개 (축 고르기와 순위가 같은 값에서 나옴)
               하나뿐이면 x = 전체 경력(조건 key "career" 를 덧붙임), y = 그 조건. 화면은 축이 2개면 산점도
@@ -16,7 +17,7 @@ Jev·LLM 호출 없음 (같은 질문·같은 데이터면 같은 순위).
               축 0개면 경력 순 (추천도 없음). 축 값이 None 인 사람은 순위 없이 뒤에. 추천 = 순위 TOP 이내
 
 결과 모양: agent.py "결과 모양"의 ranked (Jev 때와 같은 칸). 화면용으로 조건의 field·ids, axisStats(축 근거, snr 은 None)·
-recommend(추천도)·notes, 행마다 detail {조건 key: {grade 하·중·상, rows 관련 행 수}} (설명용) 을 더 담는다.
+recommend(추천도)·notes, 행마다 detail {조건 key: {grade 하·중·상, rows 관련 행 수, total 전체 행 수}} (설명용) 을 더 담는다.
 """
 from __future__ import annotations
 
@@ -49,17 +50,19 @@ def grade_of(cond: dict, person: dict, c: dict, n: int) -> int:
     """등급 순번 0 하 · 1 중 · 2 상. 기술 조건은 같은 이름 보유기술의 기록된 숙련도(1~3) 우선"""
     held = {s.get("skillId"): s.get("proficiency") for s in person.get("skills") or []}
     recorded = [held[m] for s in cond["ids"] for m in member_skill_ids().get(s, []) if held.get(m) in (1, 2, 3)]
+    if cond["field"] == "memberSkillIds":
+        recorded += [held[m] for m in cond["ids"] if held.get(m) in (1, 2, 3)]
     if recorded:
         return max(recorded) - 1
     return PROFICIENCY.index(proficiency(c.get("careerYears") or 0, n))
 
 
-def axis_values(pairs: list[tuple[int, int]]) -> list[float]:
-    """(등급, 관련 행) → 0~1. 같은 등급 안 위치 = n / (그 등급 최대 n + 1)"""
-    top = collections.defaultdict(int)
-    for g, n in pairs:
-        top[g] = max(top[g], n)
-    return [round((g + n / (top[g] + 1)) / K, 3) for g, n in pairs]
+def axis_values(triples: list[tuple[int, int, int]]) -> list[float]:
+    """(등급, 관련 행 n, 전체 행 t) → 0~1. 같은 등급 안 위치 = (n + t / (같은 (등급, n) 최대 t + 1)) / (그 등급 최대 n + 1)"""
+    top_n, top_t = collections.defaultdict(int), collections.defaultdict(int)
+    for g, n, t in triples:
+        top_n[g], top_t[g, n] = max(top_n[g], n), max(top_t[g, n], t)
+    return [round((g + (n + t / (top_t[g, n] + 1)) / (top_n[g] + 1)) / K, 4) for g, n, t in triples]
 
 
 def career_values(cands: list[dict]) -> list[float | None]:
@@ -80,13 +83,21 @@ def fill(cond: dict, q: dict, asked: str, people: list[dict], cands: list[dict],
         for r, c in zip(rows, cands):
             r["scores"][key] = None if c["availableFrom"] is None else float(c["availableFrom"] <= to)
         return
-    pairs = []
+    triples = []
     for person, c in zip(people, cands):
-        n = related(evidence(c, q, asked), cond)
-        pairs.append((grade_of(cond, person, c, n), n))
-    for r, v, (g, n) in zip(rows, axis_values(pairs), pairs):
+        ev = evidence(c, q, asked)
+        n = related(ev, cond)
+        triples.append((grade_of(cond, person, c, n), n, len(ev)))
+    for r, v, (g, n, t) in zip(rows, axis_values(triples), triples):
         r["scores"][key] = v
-        r["detail"][key] = {"grade": PROFICIENCY[g], "rows": n}
+        r["detail"][key] = {"grade": PROFICIENCY[g], "rows": n, "total": t}
+    if cond.get("preferred"):
+        # 경험이 없는 우대 기술에는 경력 등급만으로 점수를 주지 않는다.
+        for r, person, (_, n, _) in zip(rows, people, triples):
+            held = {s.get("skillId") for s in person.get("skills") or []}
+            direct = cond["field"] == "memberSkillIds" and bool(held & set(cond["ids"]))
+            if not n and not direct and not any(m in held for s in cond["ids"] for m in member_skill_ids().get(s, [])):
+                r["scores"][key] = 0.0
 
 
 def pick_axes(conds: list[dict], rows: list[dict]) -> tuple[list[str], list[dict]]:
@@ -102,7 +113,7 @@ def pick_axes(conds: list[dict], rows: list[dict]) -> tuple[list[str], list[dict
     return axes, stats
 
 
-def order(rows: list[dict], axes: list[str], career: list) -> list[dict]:
+def order(rows: list[dict], axes: list[str], career: list, preferred: tuple[str, ...] = ()) -> list[dict]:
     """순위 매기기. 축 값이 다 있는 사람만 순위, 나머지는 검색 순서로 뒤에 (rank None, 추천 안 함)"""
     keys = [k for k in axes if k != CAREER["key"]]                 # 경력 축은 x 로만 (추천도에서 뺌)
     x = {id(r): v or 0 for r, v in zip(rows, career)}
@@ -111,8 +122,9 @@ def order(rows: list[dict], axes: list[str], career: list) -> list[dict]:
         (scored if all(r["scores"].get(k) is not None for k in axes) else rest).append(r)
     for r in scored:
         d = math.dist([r["scores"][k] for k in keys], [1.0] * len(keys)) if keys else None
-        r["recommend"] = None if d is None else round(1 - d / math.sqrt(len(keys)), 3)
-    scored.sort(key=lambda r: (-(r["recommend"] or 0), -x[id(r)]))  # 안정 정렬: 같으면 경력, 그다음 검색 순서
+        r["recommend"] = None if d is None else round(1 - d / math.sqrt(len(keys)), 4)
+    # 우대 경험 점수 → 기존 추천도 → 경력. 우대가 없는 후보도 순위에 남긴다.
+    scored.sort(key=lambda r: (-sum(r["scores"].get(k) or 0 for k in preferred), -(r["recommend"] or 0), -x[id(r)]))
     for i, r in enumerate(scored):
         r["rank"], r["recommended"] = i + 1, i < TOP
     for r in rest:
@@ -140,4 +152,4 @@ def run(args: dict, prev: dict) -> dict:
         stats.append({"key": CAREER["key"], "sd": round(sd, 3), "snr": None, "axis": True})
         axes = [CAREER["key"], axes[0]]
     return {"status": "ok", "ranked": {"conditions": [{k: c[k] for k in ("key", "label", "kind", "field", "ids")} for c in conds],
-                                       "rows": order(rows, axes, career), "axes": axes, "axisStats": stats, "notes": notes}}
+                                       "rows": order(rows, axes, career, tuple(c["key"] for c in conds if c.get("preferred"))), "axes": axes, "axisStats": stats, "notes": notes}}

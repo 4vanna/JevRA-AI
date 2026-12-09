@@ -2,8 +2,8 @@
   "file_id": "V092",
   "member_id": null,
   "summary": {
-    "AUTO": 45,
-    "HR": 5
+    "AUTO": 48,
+    "HR": 2
   },
   "mentions": [
     {
@@ -183,17 +183,11 @@
       "source_field": "skills",
       "fragment_index": 1,
       "raw": "깃",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S299",
-          "name": "Git",
-          "probability": 0.76
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S299",
+      "standard_name": "Git",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -524,17 +518,11 @@
       "source_field": "skills",
       "fragment_index": 5,
       "raw": "aFstAPI",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S093",
-          "name": "FastAPI",
-          "probability": 0.77
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S093",
+      "standard_name": "FastAPI",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.77,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -785,17 +773,11 @@
       "source_field": "member_skill",
       "fragment_index": 0,
       "raw": "node.j",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "MS133",
-          "name": "node.js",
-          "probability": 0.73
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "MS133",
+      "standard_name": "node.js",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.73,
       "by": "jev",
       "model_version": "jev-1.13.0",

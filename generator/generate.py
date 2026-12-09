@@ -5,7 +5,8 @@
 
 시험용 (다른 seed·ID 접두어 T·LLM 오타 추가, 개발용 정답지에 없던 표기는 unseen: true):
     python generator/generate.py --count 100 --seed 20261117 --prefix T --llm-typo \
-        --out data/test/profiles --gold data/test/gold_test.jsonl --known-gold data/gold/gold_normalize.jsonl
+        --out out/generated_test --gold out/generated_test/gold.jsonl --known-gold data/gold/gold_normalize.jsonl
+    → generator/to_template.py 로 BE 템플릿 형식으로 바꿔 data/test 에 둔다 (generator/생성기준.md)
 
 - 난수는 variant_rules.yml의 meta.seed로 고정한다 (--seed로 바꿈). 입력 파일과 --count가 같으면 결과도 같다.
 - 정답지는 생성한 프로필을 src/preprocess로 다시 처리해 mention_id마다 정답 ID·적용 규칙·난이도를 붙인다.
