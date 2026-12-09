@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import functools
 import json
+import math
 import os
 import re
 import sys
@@ -35,9 +36,9 @@ from preprocess import _mention as mention, _standard, base_item, make_key, prep
 # 조건 칸 → 정규화 유형 (확정 규칙·후보 목록)
 FIELD_TYPE = {"skillIds": "SKILL", "roleIds": "ROLE", "domainIds": "DOMAIN", "clientIds": "CLIENT", "projectIds": "PROJECT",
               "certificationIds": "CERT_NAME", "jobIds": "JOB", "skillsetIds": "SKILLSET", "jobGradeIds": "JOB_GRADE",
-              "teamIds": "TEAM"}
+              "teamIds": "TEAM", "memberSkillIds": "MEMBER_SKILL"}
 TYPE_SECTION = {"SKILL": "skill", "ROLE": "role", "DOMAIN": "domain", "CLIENT": "client", "PROJECT": "project",
-                "CERT_NAME": "certification", "JOB": "job", "SKILLSET": "skillset", "JOB_GRADE": "job_grade", "TEAM": "team"}
+                "CERT_NAME": "certification", "JOB": "job", "SKILLSET": "skillset", "JOB_GRADE": "job_grade", "TEAM": "team", "MEMBER_SKILL": "member_skill"}
 ITEM = {"SKILL": preprocess_skill, "CLIENT": preprocess_client, "PROJECT": preprocess_project, "ROLE": preprocess_role}
 GENERIC_TYPES = ("DOMAIN",)       # 여러 표준 이름에 걸치는 일반 표현을 모두로 푸는 유형 (금융 → 제1금융·제2금융)
 CROSS_FIELDS = ("skillIds", "roleIds", "jobIds", "skillsetIds", "domainIds", "clientIds", "projectIds")   # 못 찾으면 서로의 표도 찾는 칸
@@ -108,6 +109,10 @@ PARSE = f"""너는 회사 인력·프로젝트 검색 챗봇의 질문에서 처
   "시스템", "프로젝트", "구축", "개발", "플랫폼"처럼 어느 프로젝트에나 있는 말은 넣지 않는다. 이름이 분명한 조건은 keywords를 비운다.
   "A이나 B", "A 또는 B"처럼 둘 중 하나면 되는 경험은 조건 하나로 적는다 (text는 그 부분 전체, keywords는 둘의 핵심 낱말).
 
+preferred: 조건마다 "우대", "있으면 좋다", "선택 사항"인 조건만 true. 필수 조건은 false. 우대 조건도 conditions에 적는다.
+sameProject: 고객사·도메인·프로젝트와 기술·역할을 같은 프로젝트에서 만족해야 하면 true.
+  "A 고객사 프로젝트에서 B를 사용"은 true. 각각 별개 경험을 요구하면 false. 언급하지 않으면 null.
+
 branch (처리 방식, 하나):
 {_list(BRANCH)}
 
@@ -151,7 +156,7 @@ career (총 경력 연수 조건, 년): {{"min": 이상, "max": 미만}} 또는 
 projectStatus (프로젝트 진행 상태 조건): 이미 끝난 프로젝트만 보면 "ended", 지금 진행 중인 프로젝트만 보면 "ongoing", 상태를 따지지 않으면 null.
   앞으로의 일정(언제 끝나면 투입 등)은 상태 조건이 아니다 (null). 부정("안 끝난")은 뜻대로 바꾼다.
 
-형식: {{"branch": "...", "intent": "...", "conditions": [{{"field": "...", "text": "...", "alias": "...", "keywords": []}}], "expand": [...], "projectStatus": null, "career": null}}
+형식: {{"branch": "...", "intent": "...", "conditions": [{{"field": "...", "text": "...", "alias": "...", "keywords": [], "preferred": false}}], "expand": [...], "projectStatus": null, "career": null, "sameProject": null}}
 employeeName도 conditions에 field로 적는다.
 
 예시 (이름은 지어낸 것):
@@ -353,7 +358,8 @@ def parse(req: dict, base: dict) -> dict:
                 field, marked = f, True
         if t and make_key(t) in make_key(q) and t not in STOP:
             kws = [k.strip() for k in c.get("keywords") or [] if isinstance(k, str) and k.strip() and make_key(k) in make_key(q)]   # 질문에 있는 낱말만
-            conds.append({"field": field, "text": t, "alias": str(c.get("alias") or "").strip(), "marked": marked, "keywords": kws})
+            conds.append({"field": field, "text": t, "alias": str(c.get("alias") or "").strip(), "marked": marked, "keywords": kws,
+                          **({"preferred": True} if c.get("preferred") is True else {})})
     for c in conds:                                            # 핵심 낱말에서 다른 조건 이름은 뺌 ("Java기반 결제…" → Java 는 기술 조건)
         others = {make_key(o["text"]) for o in conds if o is not c}
         c["keywords"] = [k for k in c.get("keywords", []) if make_key(k) not in others]
@@ -370,11 +376,12 @@ def parse(req: dict, base: dict) -> dict:
             intent = "growth_check"
     expand = [e for e in dict.fromkeys(a.get("expand") or []) if e in EXPAND]   # 펼칠 정보 (LLM). 모르는 값은 버림
     status = a.get("projectStatus") if a.get("projectStatus") in ("ended", "ongoing") else None
-    num = lambda v: int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 60 else None   # 서버 칸이 정수
+    num = lambda v: int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0 else None   # 서버 칸이 정수
     car = a.get("career") if isinstance(a.get("career"), dict) else {}
     career = {"min": num(car.get("min")), "max": num(car.get("max"))}
     return {"branch": branch, "intent": intent, "conditions": conds, "expand": expand, "projectStatus": status,
-            "career": career if career["min"] is not None or career["max"] is not None else None}
+            "career": career if career["min"] is not None or career["max"] is not None else None,
+            "sameProject": a.get("sameProject") if isinstance(a.get("sameProject"), bool) else None}
 
 
 EXPAND = ("skill", "role", "domain", "client", "project")
@@ -394,6 +401,10 @@ def own_ids(text: str) -> tuple[str | None, list[str]]:
 
 def rule_ids(field: str, text: str, question: str, only: bool = False) -> tuple[str | None, list[str]]:
     """규칙 확정 → (칸, ID들). LLM이 고른 종류 → 헷갈리기 쉬운 종류 → 프로젝트를 뺀 나머지 표 순 (only: 그 표만)."""
+    # 보유기술의 정확한 이름은 다른 기술·스킬셋의 뜻 후보보다 먼저 확정한다.
+    if field == "skillIds" and not index("SKILL").exact.get(key_of("SKILL", text)):
+        if ids := index("MEMBER_SKILL").exact.get(key_of("MEMBER_SKILL", text)):
+            return "memberSkillIds", [min(ids)]
     for f in [field] if only else dict.fromkeys(NEAR[field] + list(CROSS_FIELDS[:-1])):
         ids = generic_ids(FIELD_TYPE[f], text, question)
         if not ids and f == "jobIds" and text in BARE_JOB:
@@ -568,12 +579,16 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
     base = _base(req)
     parsed = parsed or parse(req, base)
     resolved, name = link_conditions(q, parsed["conditions"])
+    preferred = {c["text"] for c in parsed["conditions"] if c.get("preferred")}
+    for r in resolved:
+        if r["text"] in preferred:
+            r["preferred"] = True
 
     projects = [r["text"] for r in resolved if r["field"] == "projectIds" and r["status"] == "linked"]
     filters = json.loads(json.dumps(base["filters"]))
     target = dict(base["target"])
     for r in resolved:
-        if r["status"] != "linked":
+        if r["status"] != "linked" or r.get("preferred"):
             continue
         if r["field"] == "clientIds" and any(_in_project(q, r["text"], p) for p in projects):
             r.update(status="excluded", standardIds=[], hrReason="IN_PROJECT_NAME")   # 프로젝트 이름 속 고객사는 조건 아님
@@ -589,7 +604,10 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
     if filters.get("skillIds"):
         ms = [m for s in filters["skillIds"] for m in member_skill_ids().get(s, [])]
         if ms:
-            filters["memberSkillIds"] = list(dict.fromkeys(ms))
+            filters["memberSkillIds"] = list(dict.fromkeys([*filters.get("memberSkillIds", []), *ms]))
+
+    if parsed.get("sameProject") is not None:
+        filters["sameProject"] = parsed["sameProject"]
 
     num = lambda pat: int(m[1]) if (m := re.search(pat, q)) else None
     month, period = MONTH.search(q), PERIOD.search(q)
@@ -656,12 +674,16 @@ def choose(req: dict) -> dict:
              "resolved": list(p.get("resolved") or []), "limit": p.get("limit") or DEFAULT_LIMIT}
     f, sid = o.get("field"), o.get("standardId")
     if f in FIELD_TYPE and sid:
-        bucket = query["filters"].setdefault(f, [])
-        bucket += [sid] if sid not in bucket else []
-        if f == "skillIds" and (ms := member_skill_ids().get(sid)):
-            query["filters"]["memberSkillIds"] = list(dict.fromkeys(query["filters"].get("memberSkillIds", []) + ms))
+        preferred = any(r.get("preferred") and any(x.get("standardId") == sid for x in r.get("suggestions") or [])
+                        for r in query["resolved"])
+        if not preferred:
+            bucket = query["filters"].setdefault(f, [])
+            bucket += [sid] if sid not in bucket else []
+            if f == "skillIds" and (ms := member_skill_ids().get(sid)):
+                query["filters"]["memberSkillIds"] = list(dict.fromkeys(query["filters"].get("memberSkillIds", []) + ms))
         query["resolved"].append({"text": o.get("label"), "field": f, "standardIds": [sid], "status": "linked",
-                                  "confidence": None, "suggestions": [], "hrReason": None})
+                                  "confidence": None, "suggestions": [], "hrReason": None,
+                                  **({"preferred": True} if preferred else {})})
     if o.get("availability"):
         query["filters"]["availability"] = o["availability"]
     if o.get("employeeName"):

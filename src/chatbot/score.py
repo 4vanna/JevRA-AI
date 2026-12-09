@@ -25,7 +25,7 @@ from judge import JevError, _by_id
 from judge import call as jev_call
 from preprocess import _standard
 
-FACT = {"skillIds": "기술", "clientIds": "고객사", "roleIds": "역할", "domainIds": "도메인", "projectIds": "프로젝트"}
+FACT = {"skillIds": "기술", "memberSkillIds": "기술", "clientIds": "고객사", "roleIds": "역할", "domainIds": "도메인", "projectIds": "프로젝트"}
 FIT = {"적합": "적합하다", "일부 적합": "일부만 적합하다", "부적합": "적합하지 않다"}
 ASK = "「{label}」에 이 후보는 얼마나 적합한가? 후보 근거에 적힌 것만 보고 판단한다.\n후보 근거:\n{evidence}"
 TOP = 10            # 추천(카드·관계 그래프 하이라이트) 최대 인원. 나머지는 산점도 회색 점
@@ -156,6 +156,7 @@ def candidate(d: dict, asked_at: str) -> dict:
 
 def base_conditions(q: dict) -> list[dict]:
     """질문 해석 → 표준 조건·경력·투입 시점 (LLM 없음)"""
+    from query import member_skill_ids
     f, t = q.get("filters") or {}, q.get("target") or {}
     out, seen = [], set()
     ref = t.get("similarToProjectId")
@@ -167,11 +168,16 @@ def base_conditions(q: dict) -> list[dict]:
             if same:
                 same["ids"] += r["standardIds"]
             else:
-                out.append({"field": r["field"], "ids": list(r["standardIds"]), "label": r["text"], "kind": "요구" if r.get("vague") else FACT[r["field"]]})
+                out.append({"field": r["field"], "ids": list(r["standardIds"]), "label": r["text"], "kind": "요구" if r.get("vague") else FACT[r["field"]],
+                            **({"preferred": True} if r.get("preferred") else {})})
             seen |= set(r["standardIds"])
+            if r["field"] == "skillIds":
+                seen.update(m for s in r["standardIds"] for m in member_skill_ids().get(s, []))
     for field, kind in FACT.items():              # 되묻기 보기를 고른 응답은 resolved 가 비어 filters 에만 조건이 있음
         if ids := [i for i in f.get(field) or [] if i not in seen]:
             out.append({"field": field, "ids": ids, "label": ", ".join(map(name, ids)), "kind": kind})
+            if field == "skillIds":
+                seen.update(m for s in ids for m in member_skill_ids().get(s, []))
     if s := t.get("similarToProjectId"):
         n = name(s)
         wa = "과" if "가" <= n[-1:] <= "힣" and (ord(n[-1]) - 0xAC00) % 28 else "와"

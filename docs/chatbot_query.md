@@ -119,6 +119,12 @@ intent는 7개입니다 (채용 `hiring_needs`·교육 대상 `training_targets`
 
 ### resolved (화면에 "이렇게 이해했어요"로 보여 줄 것)
 
+우대 조건은 `resolved[].preferred: true`로 구분하며 검색 `filters`에는 넣지 않는다. 추천 순위는 우대 경험 점수, 기존 추천도, 경력 순으로 정한다. 우대 경험이 없는 후보도 결과에 남긴다.
+
+"고객사 프로젝트에서 특정 기술을 사용"처럼 같은 프로젝트의 경험을 요구하면 `filters.sameProject: true`를 보낸다. 경력 조건은 60년 초과도 그대로 전달하며, 만족하는 사람이 없으면 정상 0명 결과를 반환한다.
+
+프로젝트 기술 표에 없고 보유기술 표의 이름과 정확히 일치하는 기술은 `memberSkillIds`로 연결한다. 비교 기준에는 직접 연결한 보유기술과 `personSkills`의 후보도 포함하고, 여러 후보 중 대상이 실제 가진 기술을 먼저 확인한다. 표시 이름은 표준 목록의 `name`을 쓴다.
+
 ```json
 [{"text": "자바", "field": "skillIds", "standardIds": ["S001"], "status": "linked", "confidence": 1.0, "suggestions": [], "hrReason": null},
  {"text": "EugTech", "field": "clientIds", "standardIds": [], "status": "unresolved", "confidence": 0.57,
