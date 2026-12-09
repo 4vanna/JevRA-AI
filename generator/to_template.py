@@ -1,7 +1,7 @@
 """생성 프로필 → 클라이언트 경력 템플릿(`<!-- JevRA career template v1 -->`) 형식으로 바꾼다. 내용은 그대로.
 
     python generator/to_template.py data/generated out/template/generated data/gold/gold_normalize.jsonl
-    python generator/to_template.py data/test/profiles out/template/test data/test/gold_test.jsonl
+    python generator/to_template.py out/generated_test data/test/profiles out/generated_test/gold.jsonl   # 시험용 → data/test
 
 - 칸 안 | → &#124; (클라이언트 careerTemplate.ts가 | 로 칸을 나눈다), 줄바꿈은 <br> 그대로.
   & 는 그대로 둔다: 클라이언트는 & 그대로 읽고, AI 전처리는 기술 칸을 ; 로도 나눠 &amp; 가 `X &amp` + 빈 조각으로 깨진다
