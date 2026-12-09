@@ -2,7 +2,7 @@
 
 분기 (config/models.yml thresholds, 판정한 모델 기준):
     규칙 판정, 또는 확신도 ≥ auto        → AUTO (표준 ID) / EXCLUDED
-        auto = 유형별 값(auto_by_type, 프로젝트 0.7)이 있으면 그 값, 없으면 auto(0.8). 미측정(None) 모델은 자동 확정 안 함
+        auto = 유형별 값(auto_by_type, 고객사 0.8)이 있으면 그 값, 없으면 auto(0.7). 미측정(None) 모델은 자동 확정 안 함
     review ≤ 확신도 < auto → 재질의(RETRY=True일 때만, 기본 끔) 또는 HR + 1순위 제안
     확신도 < review, HR_REVIEW 라벨, 호출 실패 → HR (review 이상이면 1순위 제안 포함)
 
