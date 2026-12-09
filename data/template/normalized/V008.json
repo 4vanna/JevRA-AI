@@ -2,8 +2,8 @@
   "file_id": "V008",
   "member_id": null,
   "summary": {
-    "AUTO": 21,
-    "HR": 3
+    "AUTO": 22,
+    "HR": 2
   },
   "mentions": [
     {
@@ -144,21 +144,15 @@
       "source_field": "role",
       "fragment_index": 0,
       "raw": "모바일 앱 개발",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "R12",
-          "name": "모바일 개발자",
-          "probability": 0.76
-        }
-      ],
-      "confidence": 0.75,
+      "status": "AUTO",
+      "standard_id": "R12",
+      "standard_name": "모바일 개발자",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 모바일 개발자 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 모바일 개발자 선택 (확률 0.77, 2순위 HR_REVIEW:NEW 0.13)"
     },
     {
       "mention_id": "V008:36:domain:0",

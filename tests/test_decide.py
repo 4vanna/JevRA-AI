@@ -41,7 +41,8 @@ class DecideTest(unittest.TestCase):
 
     def test_thresholds_from_config(self):
         self.assertEqual(decide.thresholds("PROJECT"), (0.7, 0.5))
-        self.assertEqual(decide.thresholds("ROLE"), (0.8, 0.5))
+        self.assertEqual(decide.thresholds("ROLE"), (0.7, 0.5))
+        self.assertEqual(decide.thresholds("CLIENT"), (0.8, 0.5))
         self.assertEqual(decide.thresholds("PROJECT", "gemini_decision"), (None, 0.5))   # review는 기본 모델 값
 
     def test_output(self):

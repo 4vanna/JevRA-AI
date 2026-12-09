@@ -41,7 +41,12 @@ def ids(r):
 class AxisValueTest(unittest.TestCase):
     def test_grade_first_then_rows_within_grade(self):
         """등급 먼저: 하 등급에서 관련 행이 많아도 중 등급보다 아래. 같은 등급 안에서는 관련 행이 많을수록 위"""
-        self.assertEqual(evaluate.axis_values([(0, 9), (1, 0), (1, 3), (2, 1)]), [0.3, 0.333, 0.583, 0.833])
+        self.assertEqual(evaluate.axis_values([(0, 9, 9), (1, 0, 0), (1, 3, 3), (2, 1, 1)]), [0.33, 0.3333, 0.6458, 0.9167])
+
+    def test_total_rows_break_ties_without_crossing(self):
+        """같은 등급·같은 관련 행이면 전체 프로젝트가 많을수록 위. 그래도 관련 행이 더 많은 사람은 못 넘음"""
+        v = evaluate.axis_values([(1, 2, 5), (1, 2, 10), (1, 3, 3)])
+        self.assertTrue(v[0] < v[1] < v[2])
 
     def test_recorded_proficiency_wins_over_rule(self):
         """기술 조건: 같은 이름 보유기술 숙련도가 있으면 그 값 (없으면 경력 + 관련 행 규칙)"""
@@ -59,7 +64,7 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual((out["status"], r["axes"]), ("ok", ["c0", "c1"]))
         self.assertEqual(ids(r)[0], "V000")                                                         # (1,1)에 가장 가까움
         self.assertEqual(ids(r)[-1], "V003")
-        self.assertEqual(r["rows"][0]["detail"]["c0"], {"grade": "상", "rows": 4})
+        self.assertEqual(r["rows"][0]["detail"]["c0"], {"grade": "상", "rows": 4, "total": 4})
         self.assertTrue(all(x["snr"] is None for x in r["axisStats"]))
         self.assertTrue(agent.SHAPE["ranked"](r))
 

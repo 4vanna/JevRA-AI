@@ -2,8 +2,8 @@
   "file_id": "V188",
   "member_id": null,
   "summary": {
-    "AUTO": 39,
-    "HR": 6
+    "AUTO": 41,
+    "HR": 4
   },
   "mentions": [
     {
@@ -563,22 +563,11 @@
       "source_field": "job",
       "fragment_index": 0,
       "raw": "아키텍트",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "J03",
-          "name": "Architect",
-          "probability": 0.79
-        },
-        {
-          "standard_id": "J02",
-          "name": "Cloud/Infra Engineering",
-          "probability": 0.17
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "J03",
+      "standard_name": "Architect",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.77,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -744,17 +733,11 @@
       "source_field": "cert_name",
       "fragment_index": 0,
       "raw": "VCP-DC",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "CE096",
-          "name": "VCP-DCV",
-          "probability": 0.74
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "CE096",
+      "standard_name": "VCP-DCV",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.74,
       "by": "jev",
       "model_version": "jev-1.13.0",

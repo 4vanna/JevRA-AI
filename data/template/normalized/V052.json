@@ -3,8 +3,8 @@
   "member_id": null,
   "summary": {
     "EXCLUDED": 1,
-    "AUTO": 20,
-    "HR": 4
+    "AUTO": 21,
+    "HR": 3
   },
   "mentions": [
     {
@@ -122,17 +122,11 @@
       "source_field": "skills",
       "fragment_index": 1,
       "raw": "ANSI SQL",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S025",
-          "name": "SQL",
-          "probability": 0.79
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S025",
+      "standard_name": "SQL",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.79,
       "by": "jev",
       "model_version": "jev-1.13.0",
