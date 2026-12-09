@@ -61,7 +61,7 @@
                                        "rows": [{"employeeId", "rank", "recommended", "scores": {조건 key: 0~1 | None}}],
                                        "axes": [조건 key 0~2개]}
                                        rows 는 순위 순 (rank 1부터, 순위 없으면 None). recommended 최대 TOP명.
-                                       scores = 축 값 0~1 (등급 + 관련 프로젝트 수, evaluate.py), 값을 모르면 None (0 아님).
+                                       scores = 축 값 0~1 (등급 → 관련 프로젝트 수 → 전체 프로젝트 수, evaluate.py), 값을 모르면 None (0 아님).
                                        산점도는 axes 가 2개일 때만 (조건 1개면 경력 축 "career" 를 conditions 에 덧붙여 2개)
     get_career_evidence   evidence    [{"employeeId", "markdown", "nodes": [{"type", "id", "name", "source"}]}]
                                        type = skill·role·domain·client·project (펼칠 것), source = graph (그래프에 없는 경력은 markdown 원문)
@@ -337,7 +337,7 @@ _SPECS: dict[str, ToolSpec] = {
         ToolSpec(
             name="evaluate_candidates",
             label="항목별 평가",
-            description="조건별 축 값(등급 + 관련 프로젝트 수, 룰베이스) → 축 2개 → 추천 최대 10명",
+            description="조건별 축 값(등급 → 관련 → 전체 프로젝트 수, 룰베이스) → 축 2개 → 추천 최대 10명",
             module="src/chatbot/evaluate.py",
             input_schema={
                 "type": "object",
