@@ -238,8 +238,8 @@ def names() -> dict[str, str]:
     out = {}
     for section, rows in _standard().items():
         for r in rows:
-            if "id" in r:
-                out[r["id"]] = str(next(v for k, v in r.items() if k != "id"))
+            if "id" in r and r.get("name"):
+                out[r["id"]] = str(r["name"])
     return out
 
 
@@ -253,10 +253,12 @@ def route(q: dict, question: str) -> dict:
     said = q["expand"] if "expand" in q else list(dict.fromkeys(EXPAND_WORD[a or b] for a, b in EXPAND_RE.findall(question)))
     out = {"branch": branch, "find": FIND[branch], "view": VIEW[branch], "expand": said or EXPAND_DEFAULT.get(intent, [])}
     if branch == "growth":
-        skills = (q.get("filters") or {}).get("skillIds") or []
+        f = q.get("filters") or {}
+        skills = list(dict.fromkeys([*(f.get("skillIds") or []), *(s for group in f.get("personSkills") or [] for s in group)]))
         ms = member_skill_ids()
-        out["focus"] = {"via": "기술", "skillIds": skills, "memberSkillIds": [m for s in skills for m in ms.get(s, [])],
-                        "skillsetIds": (q.get("filters") or {}).get("skillsetIds") or [], "names": [names().get(s, s) for s in skills]}
+        members = list(dict.fromkeys([*(f.get("memberSkillIds") or []), *(m for s in skills for m in ms.get(s, []))]))
+        out["focus"] = {"via": "기술", "skillIds": skills, "memberSkillIds": members,
+                        "skillsetIds": f.get("skillsetIds") or [], "names": [names().get(s, s) for s in skills]}
     return out
 
 
@@ -267,7 +269,7 @@ def search_filters(q: dict) -> dict:
     """질문 해석 filters → 검색 조건. 모호한 조건(관련 ID 여러 개)은 칸에서 빼 anyOf 묶음으로: 그중 하나라도 해 본 사람.
     그대로 두면 검색이 ID 를 전부(AND) 요구해 0명이 된다"""
     f = {k: list(v) if isinstance(v, list) else v for k, v in (q.get("filters") or {}).items()}
-    rows = [x for x in q.get("resolved") or [] if x.get("status") == "linked" and x.get("field") in ID_FIELDS]
+    rows = [x for x in q.get("resolved") or [] if x.get("status") == "linked" and x.get("field") in ID_FIELDS and not x.get("preferred")]
     exact = {(x["field"], i) for x in rows if not x.get("vague") for i in x.get("standardIds") or []}
     groups = {}
     for x in rows:
@@ -521,7 +523,15 @@ def interpret(s: State) -> State:
     n = names()
     for x in r.get("resolved") or []:
         x["name"] = x["text"] if x.get("vague") else ", ".join(n.get(i, i) for i in x.get("standardIds") or []) or None
-    (r.get("filters") or {}).pop("memberSkillIds", None)    # /api/v1/chat 과 같게: 서버 검색이 같은 기술의 보유기술까지 모두 요구하지 않게
+    f = r.get("filters") or {}
+    if r.get("intent") != "growth_check":
+        # 검색에는 기술에서 자동 파생한 보유기술만 빼고, 직접 요청한 보유기술은 남긴다.
+        explicit = {m for x in r.get("resolved") or [] if x.get("field") == "memberSkillIds" and x.get("status") == "linked"
+                    and not x.get("preferred") for m in x.get("standardIds") or []}
+        if remaining := [m for m in f.get("memberSkillIds") or [] if m in explicit or not f.get("skillIds")]:
+            f["memberSkillIds"] = remaining
+        else:
+            f.pop("memberSkillIds", None)
     return {"query": r}
 
 

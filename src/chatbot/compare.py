@@ -11,14 +11,14 @@
           백엔드 오류는 backend 의 kind 그대로 {"status": "error", "kind": network | request | missing} (재실행 규칙은 #136)
 
     비교 기준 (위에서 먼저 맞는 것)
-        1. 질문의 기술 → 보유기술(focus.memberSkillIds) 중 대상이 가졌거나 보유자가 있는 첫 번째
+        1. 질문의 기술 → 보유기술(focus.memberSkillIds) 중 대상이 가진 첫 번째 (대상에게 없으면 수준 0으로 비교하지 않음)
         2. 질문의 스킬셋(focus.skillsetIds) 중 대상이 가진 첫 번째
         3. 질문에 기술·스킬셋이 없을 때만: 대상이 가진 스킬셋 중 그 직무 경력(years)이 가장 긴 것
         4. 없으면 기준 없음 → 되묻기 (보기 = 대상의 보유기술, 숙련도 높은 순 3개)
-           질문한 기술·스킬셋으로 비교할 수 없을 때(보유자 없음·대상에게 스킬셋 없음)도 다른 것으로 바꾸지 않고 되묻는다
+           질문한 기술·스킬셋으로 비교할 수 없을 때(대상에게 보유기술·스킬셋 없음)도 다른 것으로 바꾸지 않고 되묻는다
 
     지표 (두 개, 산점도 축과 같음)
-        보유기술 기준  level = 숙련도 (0 없음 · 1 하 · 2 중 · 3 상, 대상에게 없으면 0)   years = 총 경력(년)
+        보유기술 기준  level = 숙련도 (0 없음 · 1 하 · 2 중 · 3 상)   years = 총 경력(년)
         스킬셋 기준    level = 스킬셋 수준 (Lv.1~5)                                     years = 그 직무 경력(년)
     평균 = 기준을 가진 비교 집단(대상 본인 제외)의 산술 평균, 소수 둘째 자리. 비교 집단이 0명이면 None
     점수는 서버가 준 값만 쓴다 (새 점수를 만들지 않음).
@@ -41,10 +41,10 @@ def _avg(xs: list) -> float | None:
 def _basis(me: dict, focus: dict) -> dict | None:
     """비교 기준 → {type, id, rows(보유자), level·years(대상 값)}. 보유자는 backend.holders()"""
     mine_ms = me.get("memberSkills") or {}
-    for ms in focus.get("memberSkillIds") or []:
-        rows = backend.holders(member_skill_id=ms)
-        if ms in mine_ms or rows:
-            return {"type": "memberSkill", "id": ms, "rows": rows, "level": mine_ms.get(ms, 0), "years": me.get("careerYears"), "grade": None}
+    # 후보가 여러 개면 대상이 실제로 가진 첫 번째. 없는 기술을 수준 0으로 비교하지 않는다 (#181)
+    if ms := next((m for m in focus.get("memberSkillIds") or [] if m in mine_ms), None):
+        return {"type": "memberSkill", "id": ms, "rows": backend.holders(member_skill_id=ms), "level": mine_ms[ms],
+                "years": me.get("careerYears"), "grade": None}
     mine = me.get("skillsets") or {}
     ss = next((s for s in focus.get("skillsetIds") or [] if s in mine), None)
     if not ss and not _asked(focus):                                   # 질문한 것이 있으면 다른 스킬셋으로 바꾸지 않음
@@ -67,7 +67,7 @@ def _no_basis(me: dict, focus: dict) -> dict:
     n, held = names(), me.get("memberSkills") or {}
     skills = dict.fromkeys(to_skill[m] for m in sorted(held, key=lambda m: -held[m]) if m in to_skill)
     asked = list(dict.fromkeys([*(focus.get("names") or []), *(n.get(s, s) for s in focus.get("skillsetIds") or [])]))
-    question = f"{', '.join(asked)} 기준으로는 비교할 사람이 없어요. 어떤 기술로 비교할까요?" if asked else QUESTION
+    question = f"이 직원은 {', '.join(asked)} 보유 기록이 없어 비교할 수 없어요. 어떤 기술로 비교할까요?" if asked else QUESTION
     return {"status": "ask", "error": "비교 기준 없음: " + ("질문한 기술·스킬셋으로 비교할 수 없음" if asked else "질문에 기술·스킬셋이 없고 대상에게 스킬셋도 없음"),
             "ask": {"about": "basis", "question": question,
                     "options": [{"label": n.get(s, s), "field": "skillIds", "standardId": s} for s in list(skills)[:OPTIONS]]}}
