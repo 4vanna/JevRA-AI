@@ -2,8 +2,8 @@
   "file_id": "V140",
   "member_id": null,
   "summary": {
-    "AUTO": 70,
-    "HR": 3
+    "AUTO": 72,
+    "HR": 1
   },
   "mentions": [
     {
@@ -160,10 +160,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.15)"
     },
     {
       "mention_id": "V140:39:project:0",
@@ -279,10 +279,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.15)"
     },
     {
       "mention_id": "V140:40:project:0",
@@ -495,21 +495,15 @@
       "source_field": "role",
       "fragment_index": 0,
       "raw": "모바일 앱 개발",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "R12",
-          "name": "모바일 개발자",
-          "probability": 0.76
-        }
-      ],
-      "confidence": 0.75,
+      "status": "AUTO",
+      "standard_id": "R12",
+      "standard_name": "모바일 개발자",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 모바일 개발자 선택 (확률 0.76, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 모바일 개발자 선택 (확률 0.77, 2순위 HR_REVIEW:NEW 0.13)"
     },
     {
       "mention_id": "V140:42:skills:0",
@@ -603,17 +597,11 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "aFstAPI",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S093",
-          "name": "FastAPI",
-          "probability": 0.77
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S093",
+      "standard_name": "FastAPI",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.77,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -750,10 +738,10 @@
       "standard_name": "Java",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.97, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V140:44:skills:2",

@@ -2,8 +2,8 @@
   "file_id": "V090",
   "member_id": null,
   "summary": {
-    "AUTO": 186,
-    "HR": 20,
+    "AUTO": 195,
+    "HR": 11,
     "EXCLUDED": 1
   },
   "mentions": [
@@ -133,21 +133,15 @@
       "source_field": "domain",
       "fragment_index": 0,
       "raw": "유통/물리/서비스",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "D03",
-          "name": "유통/물류/서비스",
-          "probability": 0.73
-        }
-      ],
-      "confidence": 0.71,
+      "status": "AUTO",
+      "standard_id": "D03",
+      "standard_name": "유통/물류/서비스",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.73, 2순위 HR_REVIEW:NEW 0.21)"
+      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.12)"
     },
     {
       "mention_id": "V090:47:project:0",
@@ -213,17 +207,11 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "깃",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S299",
-          "name": "Git",
-          "probability": 0.76
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S299",
+      "standard_name": "Git",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -287,21 +275,15 @@
       "source_field": "domain",
       "fragment_index": 0,
       "raw": "유통/물리/서비스",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "D03",
-          "name": "유통/물류/서비스",
-          "probability": 0.73
-        }
-      ],
-      "confidence": 0.71,
+      "status": "AUTO",
+      "standard_id": "D03",
+      "standard_name": "유통/물류/서비스",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.73, 2순위 HR_REVIEW:NEW 0.21)"
+      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.12)"
     },
     {
       "mention_id": "V090:48:project:0",
@@ -531,17 +513,11 @@
       "source_field": "skills",
       "fragment_index": 2,
       "raw": "깃",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S299",
-          "name": "Git",
-          "probability": 0.76
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S299",
+      "standard_name": "Git",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -627,10 +603,10 @@
       "standard_name": "Java",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.97, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V090:51:skills:2",
@@ -644,10 +620,10 @@
       "standard_name": "Spring Security",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.97,
+      "confidence": 0.98,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 백엔드·프레임워크 → Spring Security 선택 (확률 0.97, 2순위 HR_REVIEW:NEW 0.02)"
+      "reason": "같은 표기 재사용: 종류 백엔드·프레임워크 → Spring Security 선택 (확률 0.98, 2순위 HR_REVIEW:NEW 0.02)"
     },
     {
       "mention_id": "V090:51:skills:3",
@@ -695,10 +671,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.15)"
     },
     {
       "mention_id": "V090:51:client:0",
@@ -934,17 +910,11 @@
       "source_field": "skills",
       "fragment_index": 3,
       "raw": "깃",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S299",
-          "name": "Git",
-          "probability": 0.76
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S299",
+      "standard_name": "Git",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -1064,10 +1034,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.15)"
     },
     {
       "mention_id": "V090:54:project:0",
@@ -1246,17 +1216,11 @@
       "source_field": "skills",
       "fragment_index": 6,
       "raw": "ANSI SQL",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S025",
-          "name": "SQL",
-          "probability": 0.79
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S025",
+      "standard_name": "SQL",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.79,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -1274,10 +1238,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.15)"
     },
     {
       "mention_id": "V090:55:project:0",
@@ -1597,10 +1561,10 @@
       "standard_name": "Visual Basic",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.88,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.88, 2순위 HR_REVIEW:UNDECIDABLE 0.10)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.83, 2순위 HR_REVIEW:UNDECIDABLE 0.14)"
     },
     {
       "mention_id": "V090:58:skills:3",
@@ -1694,17 +1658,11 @@
       "source_field": "skills",
       "fragment_index": 1,
       "raw": "Nexcore 2.x",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S520",
-          "name": "Nexcore",
-          "probability": 0.7
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S520",
+      "standard_name": "Nexcore",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.7,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -1756,10 +1714,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.15)"
     },
     {
       "mention_id": "V090:59:project:0",
@@ -1938,10 +1896,10 @@
       "standard_name": "Visual Basic",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.88,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.88, 2순위 HR_REVIEW:UNDECIDABLE 0.10)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.83, 2순위 HR_REVIEW:UNDECIDABLE 0.14)"
     },
     {
       "mention_id": "V090:61:skills:1",
@@ -2273,21 +2231,15 @@
       "source_field": "skills",
       "fragment_index": 2,
       "raw": "Visual Basic(VB)",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S529",
-          "name": "Visual Basic",
-          "probability": 0.79
-        }
-      ],
-      "confidence": 0.79,
+      "status": "AUTO",
+      "standard_id": "S529",
+      "standard_name": "Visual Basic",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.75,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.79, 2순위 HR_REVIEW:UNDECIDABLE 0.15)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.75, 2순위 HR_REVIEW:UNDECIDABLE 0.19)"
     },
     {
       "mention_id": "V090:63:skills:3",
@@ -3209,22 +3161,11 @@
       "source_field": "job",
       "fragment_index": 0,
       "raw": "아키텍트",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "J03",
-          "name": "Architect",
-          "probability": 0.79
-        },
-        {
-          "standard_id": "J02",
-          "name": "Cloud/Infra Engineering",
-          "probability": 0.17
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "J03",
+      "standard_name": "Architect",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.77,
       "by": "jev",
       "model_version": "jev-1.13.0",

@@ -2,8 +2,8 @@
   "file_id": "V215",
   "member_id": null,
   "summary": {
-    "AUTO": 249,
-    "HR": 18
+    "AUTO": 255,
+    "HR": 12
   },
   "mentions": [
     {
@@ -149,21 +149,15 @@
       "source_field": "domain",
       "fragment_index": 0,
       "raw": "유통/물리/서비스",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "D03",
-          "name": "유통/물류/서비스",
-          "probability": 0.73
-        }
-      ],
-      "confidence": 0.71,
+      "status": "AUTO",
+      "standard_id": "D03",
+      "standard_name": "유통/물류/서비스",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.73, 2순위 HR_REVIEW:NEW 0.21)"
+      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.12)"
     },
     {
       "mention_id": "V215:54:role:0",
@@ -416,17 +410,11 @@
       "source_field": "role",
       "fragment_index": 0,
       "raw": "운영 담당으로서 시스템 안정화를 위해 지속적인 모니터링 및 개선 작업을 수행했습니다.",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "R21",
-          "name": "운영 엔지니어",
-          "probability": 0.77
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "R21",
+      "standard_name": "운영 엔지니어",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -881,10 +869,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.15)"
     },
     {
       "mention_id": "V215:59:project:0",
@@ -1272,10 +1260,10 @@
       "standard_name": "Java",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.97, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V215:62:skills:2",
@@ -1391,10 +1379,10 @@
       "standard_name": "Java",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.97, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V215:63:skills:1",
@@ -1698,21 +1686,15 @@
       "source_field": "domain",
       "fragment_index": 0,
       "raw": "유통/물리/서비스",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "D03",
-          "name": "유통/물류/서비스",
-          "probability": 0.73
-        }
-      ],
-      "confidence": 0.71,
+      "status": "AUTO",
+      "standard_id": "D03",
+      "standard_name": "유통/물류/서비스",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.73, 2순위 HR_REVIEW:NEW 0.21)"
+      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.12)"
     },
     {
       "mention_id": "V215:65:project:0",
@@ -2372,10 +2354,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.15)"
     },
     {
       "mention_id": "V215:70:project:0",
@@ -2679,21 +2661,15 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "Visual Basic(VB)",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S529",
-          "name": "Visual Basic",
-          "probability": 0.79
-        }
-      ],
-      "confidence": 0.79,
+      "status": "AUTO",
+      "standard_id": "S529",
+      "standard_name": "Visual Basic",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.75,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.79, 2순위 HR_REVIEW:UNDECIDABLE 0.15)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.75, 2순위 HR_REVIEW:UNDECIDABLE 0.19)"
     },
     {
       "mention_id": "V215:73:skills:1",
@@ -2719,17 +2695,11 @@
       "source_field": "skills",
       "fragment_index": 2,
       "raw": "Nexcore 2.x",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S520",
-          "name": "Nexcore",
-          "probability": 0.7
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S520",
+      "standard_name": "Nexcore",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.7,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -2798,10 +2768,10 @@
       "standard_name": "Visual Basic",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.88,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.88, 2순위 HR_REVIEW:UNDECIDABLE 0.10)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.83, 2순위 HR_REVIEW:UNDECIDABLE 0.14)"
     },
     {
       "mention_id": "V215:74:skills:1",
@@ -2917,10 +2887,10 @@
       "standard_name": "Visual Basic",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.88,
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.88, 2순위 HR_REVIEW:UNDECIDABLE 0.10)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Visual Basic 선택 (확률 0.83, 2순위 HR_REVIEW:UNDECIDABLE 0.14)"
     },
     {
       "mention_id": "V215:75:skills:1",
@@ -3054,21 +3024,15 @@
       "source_field": "domain",
       "fragment_index": 0,
       "raw": "유통/물리/서비스",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "D03",
-          "name": "유통/물류/서비스",
-          "probability": 0.73
-        }
-      ],
-      "confidence": 0.71,
+      "status": "AUTO",
+      "standard_id": "D03",
+      "standard_name": "유통/물류/서비스",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.73, 2순위 HR_REVIEW:NEW 0.21)"
+      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.12)"
     },
     {
       "mention_id": "V215:76:project:0",
@@ -3156,10 +3120,10 @@
       "standard_name": "Java",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.97, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V215:77:skills:2",
@@ -3207,10 +3171,10 @@
       "standard_name": "공공",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.83,
+      "confidence": 0.82,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 공공 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.14)"
+      "reason": "같은 표기 재사용: 공공 선택 (확률 0.83, 2순위 HR_REVIEW:NEW 0.15)"
     },
     {
       "mention_id": "V215:77:project:0",
@@ -3292,10 +3256,10 @@
       "standard_name": "Java",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.98,
+      "confidence": 0.97,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.98, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
+      "reason": "같은 표기 재사용: 종류 프로그래밍 언어 → Java 선택 (확률 0.97, 2순위 HR_REVIEW:UNDECIDABLE 0.02)"
     },
     {
       "mention_id": "V215:78:skills:3",

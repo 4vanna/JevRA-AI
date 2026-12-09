@@ -2,8 +2,8 @@
   "file_id": "V281",
   "member_id": null,
   "summary": {
-    "AUTO": 21,
-    "HR": 5
+    "AUTO": 24,
+    "HR": 2
   },
   "mentions": [
     {
@@ -64,17 +64,11 @@
       "source_field": "skills",
       "fragment_index": 2,
       "raw": "깃",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S299",
-          "name": "Git",
-          "probability": 0.76
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S299",
+      "standard_name": "Git",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -121,17 +115,11 @@
       "source_field": "skills",
       "fragment_index": 5,
       "raw": "ANSI SQL",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S025",
-          "name": "SQL",
-          "probability": 0.79
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S025",
+      "standard_name": "SQL",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.79,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -218,22 +206,11 @@
       "source_field": "job",
       "fragment_index": 0,
       "raw": "아키텍트",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "J03",
-          "name": "Architect",
-          "probability": 0.79
-        },
-        {
-          "standard_id": "J02",
-          "name": "Cloud/Infra Engineering",
-          "probability": 0.17
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "J03",
+      "standard_name": "Architect",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.77,
       "by": "jev",
       "model_version": "jev-1.13.0",

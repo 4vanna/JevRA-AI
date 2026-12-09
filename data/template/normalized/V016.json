@@ -2,8 +2,8 @@
   "file_id": "V016",
   "member_id": null,
   "summary": {
-    "AUTO": 72,
-    "HR": 12,
+    "AUTO": 76,
+    "HR": 8,
     "EXCLUDED": 1
   },
   "mentions": [
@@ -314,10 +314,10 @@
       "standard_name": "Spring Security",
       "hr_reason": null,
       "suggestions": [],
-      "confidence": 0.97,
+      "confidence": 0.98,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 종류 백엔드·프레임워크 → Spring Security 선택 (확률 0.97, 2순위 HR_REVIEW:NEW 0.02)"
+      "reason": "같은 표기 재사용: 종류 백엔드·프레임워크 → Spring Security 선택 (확률 0.98, 2순위 HR_REVIEW:NEW 0.02)"
     },
     {
       "mention_id": "V016:41:skills:2",
@@ -360,21 +360,15 @@
       "source_field": "domain",
       "fragment_index": 0,
       "raw": "유통/물리/서비스",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "D03",
-          "name": "유통/물류/서비스",
-          "probability": 0.73
-        }
-      ],
-      "confidence": 0.71,
+      "status": "AUTO",
+      "standard_id": "D03",
+      "standard_name": "유통/물류/서비스",
+      "hr_reason": null,
+      "suggestions": [],
+      "confidence": 0.83,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.73, 2순위 HR_REVIEW:NEW 0.21)"
+      "reason": "같은 표기 재사용: 유통/물류/서비스 선택 (확률 0.84, 2순위 HR_REVIEW:NEW 0.12)"
     },
     {
       "mention_id": "V016:41:project:0",
@@ -440,17 +434,11 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "깃",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S299",
-          "name": "Git",
-          "probability": 0.76
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S299",
+      "standard_name": "Git",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.76,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -735,17 +723,11 @@
       "source_field": "skills",
       "fragment_index": 2,
       "raw": "ANSI SQL",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S025",
-          "name": "SQL",
-          "probability": 0.79
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S025",
+      "standard_name": "SQL",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.79,
       "by": "jev",
       "model_version": "jev-1.13.0",
@@ -1172,22 +1154,11 @@
       "source_field": "job",
       "fragment_index": 0,
       "raw": "아키텍트",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "J03",
-          "name": "Architect",
-          "probability": 0.79
-        },
-        {
-          "standard_id": "J02",
-          "name": "Cloud/Infra Engineering",
-          "probability": 0.17
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "J03",
+      "standard_name": "Architect",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.77,
       "by": "jev",
       "model_version": "jev-1.13.0",

@@ -2,8 +2,7 @@
   "file_id": "V385",
   "member_id": null,
   "summary": {
-    "AUTO": 17,
-    "HR": 1
+    "AUTO": 18
   },
   "mentions": [
     {
@@ -47,17 +46,11 @@
       "source_field": "skills",
       "fragment_index": 0,
       "raw": "ANSI SQL",
-      "status": "HR",
-      "standard_id": null,
-      "standard_name": null,
-      "hr_reason": "LOW_CONFIDENCE",
-      "suggestions": [
-        {
-          "standard_id": "S025",
-          "name": "SQL",
-          "probability": 0.79
-        }
-      ],
+      "status": "AUTO",
+      "standard_id": "S025",
+      "standard_name": "SQL",
+      "hr_reason": null,
+      "suggestions": [],
       "confidence": 0.79,
       "by": "jev",
       "model_version": "jev-1.13.0",
