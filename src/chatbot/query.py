@@ -171,13 +171,22 @@ employeeName도 conditions에 field로 적는다.
 답: {{"branch": "QUERY", "intent": "employee_search", "conditions": [{{"field": "clientIds", "text": "라마전자", "alias": ""}}, {{"field": "roleIds", "text": "데이터 엔지니어", "alias": ""}}], "expand": ["domain", "role"], "projectStatus": null}}"""
 # 이어지는 질문에만 PARSE 끝에 붙인다 (첫 질문의 프롬프트·답은 그대로)
 FOLLOWUP = """
-이어지는 질문이다. 답에 두 칸을 더한다.
+이어지는 질문이다. 답에 세 칸을 더한다.
 replaceFields: 이전 조건을 버리고 이번 값으로 바꾸라는 칸 목록. "기술만 Java로 바꿔서" → ["skillIds"], "류유민으로 바꿔서" → ["employeeName"].
   조건을 더하거나 좁히는 질문("그중 Python도 쓰는 사람")은 []. 새 이름이 나왔다는 것만으로 바꾸지 않는다.
   바꾸는 칸의 새 값도 conditions에 적는다. "같은 사람", "그 사람"처럼 앞 대상을 가리키는 말은 이름이 아니다 (적지 않는다).
 comparisonBasis (성장 비교만): 이번 질문이 비교 기준을 정하면 보유기술은 "memberSkill", 스킬셋은 "skillset". 말하지 않으면 null.
   기술 이름 없이 "그 사람 기술로 비교"도 "memberSkill" (스킬셋으로 대신하지 않는다).
-형식에 더할 칸: "replaceFields": [], "comparisonBasis": null"""
+sameTarget: 이번 질문이 사람 이름 없이 앞 대화의 대상을 가리키면 true ("같은 사람", "그분", "이 사람" 등 표기와 관계없이 문맥으로).
+  다른 사람 이름이 나오면 false이고, 그 이름을 conditions의 employeeName에 적는다.
+형식에 더할 칸: "replaceFields": [], "comparisonBasis": null, "sameTarget": false"""
+# 월 표현이 있는 질문에만 붙인다 (월 없는 질문의 프롬프트 유지).
+TIMES = """
+질문의 월 표현마다 역할을 정해 times에 적는다. text는 연도 말을 포함한 질문 속 월 표현 그대로 복사한다.
+- availability: 그 달에 새 일을 맡을 수 있어야 하는 투입·가용 시점.
+- period: 그 달에 수행·참여한 경력의 시기.
+날짜가 지났는지가 아니라 문맥으로 판단한다. 월이 여러 개면 각각 적는다.
+형식에 더할 칸: "times": [{"text": "<질문 속 월 표현 그대로>", "role": "availability" 또는 "period"}]"""
 PICK = """너는 회사 인력 검색 챗봇이다. 질문 속 조건 표기마다 후보 표준 항목 중 맞는 것을 고른다. JSON 객체 하나로 답한다.
 - 후보 목록에 있는 ID만 쓴다.
 - 표기와 같은 것이 있으면 status "same", 그것만 (줄임말·한글/영문 표기·오타·같은 뜻의 다른 말 포함).
@@ -208,7 +217,6 @@ OTHER = {"label": "기타 (직접 입력)", "other": True}   # 되묻기 보기 
 MONTH = re.compile(r"다음\s*달|담달|이번\s*달|(?:(?:\d{4}\s*년|내년|작년|올해)\s*(?:에\s*)?)?\d{1,2}\s*월")
 PERIOD = re.compile(r"작년|올해|최근\s*\d+\s*년")
 ENDED = re.compile(r"끝난|끝나|끝났|종료|마친|완료된")
-PERFORMED = re.compile(r"진행한|진행했던|했던|(?<![가-힣])한\b|수행|참여했던|참여한|" + ENDED.pattern)
 # 이어지는 질문에서 목적을 바꾸는 말: LLM이 다른 목적을 골랐고 질문에 그 목적의 말이 있을 때만 바꾼다 (없으면 앞 목적)
 INTENT_WORDS = {"similar_experience": r"비슷", "skill_distribution": r"분포|구성|인원\s*수|몇\s*명",
                 "project_review": ENDED.pattern, "growth_check": r"평균|연차\s*대비|정체",
@@ -270,7 +278,7 @@ def resolve_period(text: str | None, asked_at: str) -> dict | None:
     return resolve_month(text, asked_at)
 
 
-def time_filters(q: str, asked: str) -> dict:
+def time_filters(q: str, asked: str, times: list[dict]) -> dict:
     """월마다 투입·수행을 나눈다. 수행 시기는 앞서 받은 투입 시점을 지우지 않는다."""
     months = list(MONTH.finditer(q))
     out = {}
@@ -278,15 +286,10 @@ def time_filters(q: str, asked: str) -> dict:
         if not any(m.start() <= period.start() < m.end() for m in months):
             if span := resolve_period(period[0], asked):
                 out["period"] = span
-    for i, month in enumerate(months):
-        span = resolve_month(month[0], asked)
-        if not span:
-            continue
-        # 다음 시점·절까지의 지난 일 표현만 본다.
-        end = months[i + 1].start() if i + 1 < len(months) else len(q)
-        near = re.split(r"하고|[,.!?]|(?:그리고|이며)", q[month.end():end], maxsplit=1)[0][:24]
-        past = span["to"] < asked[:7] or bool(PERFORMED.search(near))
-        out["period" if past else "availability"] = resolve_month(month[0], asked, past=past)
+    for month in months:
+        role = next((t["role"] for t in times if make_key(t["text"]) == make_key(month[0])), "availability")
+        if span := resolve_month(month[0], asked, past=role == "period"):
+            out[role] = span
     return out
 
 
@@ -387,6 +390,8 @@ def parse(req: dict, base: dict) -> dict:
     """질문 → {branch, intent, conditions: [{field, text, alias, marked}]}. 질문에 없는 표기·일반어는 버린다. LLMError는 호출하는 쪽이."""
     q = req["question"]
     system = PARSE + FOLLOWUP if base["intent"] or base["filters"] or base["target"] else PARSE
+    if MONTH.search(q):
+        system += TIMES
     a = llm_json(system, _user_message(req, base), model=PARSE_MODEL, timeout=PARSE_TIMEOUT, retries=PARSE_RETRIES)
     conds = []
     for c in a.get("conditions") or []:
@@ -419,7 +424,18 @@ def parse(req: dict, base: dict) -> dict:
     num = lambda v: int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0 else None   # 서버 칸이 정수
     car = a.get("career") if isinstance(a.get("career"), dict) else {}
     career = {"min": num(car.get("min")), "max": num(car.get("max"))}
-    return {"branch": branch, "intent": intent, "conditions": conds, "expand": expand, "projectStatus": status,
+    raw_times = a.get("times") if isinstance(a.get("times"), list) else []
+    times = []
+    for month in MONTH.finditer(q):
+        if not resolve_month(month[0], req["askedAt"]):
+            continue
+        role = next((t.get("role") for t in raw_times if isinstance(t, dict) and isinstance(t.get("text"), str)
+                     and make_key(t["text"]) == make_key(month[0])), None)
+        times.append({"text": month[0], "role": role if role in ("availability", "period") else "availability"})
+    if a.get("sameTarget") is True:
+        conds = [c for c in conds if c["field"] != "employeeName"]
+    return {"branch": branch, "intent": intent, "conditions": conds, "times": times, "sameTarget": a.get("sameTarget") is True,
+            "expand": expand, "projectStatus": status,
             "career": career if career["min"] is not None or career["max"] is not None else None,
             "sameProject": a.get("sameProject") if isinstance(a.get("sameProject"), bool) else None,
             "comparisonBasis": a.get("comparisonBasis") if a.get("comparisonBasis") in ("memberSkill", "skillset") else None,
@@ -598,15 +614,12 @@ def words(q: str) -> list[tuple[str, int, int]]:
 
 NAME_JOSA = ("에게", "한테", "께서", "이랑", "이나")
 NAME_JOSA1 = "이가의은는도을를와과랑만"
-REFER = re.compile(r"(그|이|저|같은|해당|동일한)\s*(사람|분|구성원|직원|팀원)")   # 앞 대상을 가리키는 말 (이어지는 질문)
 
 
 def person_name(span: str, question: str) -> str | None:
     """사람 이름 조각 → 이름. 조각의 첫 낱말(지시어 그·이·저 제외)을 질문 속 원래 낱말로 되살리고 조사를 한 번만 뗀다
     ("박우도의" → 박우도, 조사를 두 번 떼면 끝 글자 '도'까지 잘림). 한글 2~4자가 아니면 이름이 아니다 (AA로, Kartae).
     ponytail: 3글자 낱말은 조사를 떼지 않는다 (한국 이름 대부분이 3글자). 2글자 이름 + 조사 한 글자("유경은")는 3글자로 본다"""
-    if REFER.fullmatch(span.strip()):
-        return None
     first = next((t for t in span.split() if t not in ("그", "이", "저")), "")
     word = next((w for w, _, _ in words(question) if first and w.startswith(first)), first)
     j = next((j for j in NAME_JOSA if word.endswith(j) and len(word) - len(j) >= 2), None)
@@ -643,7 +656,10 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
     q, asked = req["question"], req.get("askedAt") or "2026-11-25"
     base = _base(req)
     parsed = parsed or parse(req, base)
-    resolved, name = link_conditions(q, parsed["conditions"])
+    conds = [c for c in parsed["conditions"] if not (parsed.get("sameTarget") is True and c["field"] == "employeeName")]
+    resolved, name = link_conditions(q, conds)
+    if parsed.get("sameTarget") is True:
+        name = None
     preferred = {c["text"] for c in parsed["conditions"] if c.get("preferred")}
     for r in resolved:
         if r["text"] in preferred:
@@ -657,7 +673,7 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
     if base["intent"] and parsed["intent"] == "growth_check" and (parsed.get("comparisonBasis") or any(r["field"] in COMPARE_FIELDS for r in resolved)):
         replacing |= COMPARE_FIELDS
     removed = clear_filters(filters, replacing)
-    if "employeeName" in removed:
+    if "employeeName" in removed and parsed.get("sameTarget") is not True:
         target.pop("employeeName", None)
     for r in resolved:
         if r["status"] != "linked" or r.get("preferred"):
@@ -682,7 +698,7 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         filters["sameProject"] = parsed["sameProject"]
 
     num = lambda pat: int(m[1]) if (m := re.search(pat, q)) else None
-    filters.update(time_filters(q, asked))
+    filters.update(time_filters(q, asked, parsed.get("times") or []))
     if parsed.get("projectStatus"):                           # 프로젝트 상태: 질문 해석(LLM). 이어지는 질문은 앞 조건을 그대로 둠
         filters["projectStatus"] = parsed["projectStatus"]
     if c := parsed.get("career"):                              # 경력 (LLM①: 숫자·수준 → 년 범위). 이어지는 질문은 앞 조건을 그대로 둠

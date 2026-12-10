@@ -59,11 +59,14 @@ def project_links() -> tuple[dict, dict]:
 
 
 def project_reference(pid: str, records: list[dict], links=None) -> dict:
-    """비슷한 경험의 기준도 레코드 값 우선. 빈 목록은 그대로 둔다."""
+    """기준 프로젝트의 칸별 기록을 모은다. 빈 목록도 명시 값, 칸이 전부 없을 때만 표준 목록."""
     clients, domains = links if links is not None else project_links()
-    ref = next((p for p in records if p.get("projectId") == pid), {})
-    return {"clientIds": ref["clientIds"] if "clientIds" in ref else clients.get(pid, []),
-            "domainIds": ref["domainIds"] if "domainIds" in ref else domains.get(pid, [])}
+    refs = [p for p in records if p.get("projectId") == pid]
+    out = {}
+    for field, standard in (("clientIds", clients), ("domainIds", domains)):
+        values = [p[field] for p in refs if field in p]
+        out[field] = sorted({i for ids in values for i in ids}) if values else standard.get(pid, [])
+    return out
 
 
 def _month(asked_at: str) -> str:

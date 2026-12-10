@@ -33,6 +33,9 @@ def case(name, question, expected, previous=None, absent=()):
 
 
 CASES = [
+    case('month-availability', '5월에 투입 가능한 Java 개발자 한 명', {'type': 'query', 'filters.availability': {'from': '2027-05', 'to': '2027-05'}}, absent=('filters.period',)),
+    case('month-experience', '5월에 금융 고객사의 대규모 결제 시스템 고도화를 진행한 Java 개발자', {'filters.period': {'from': '2026-05', 'to': '2026-05'}}, absent=('filters.availability',)),
+    case('month-explicit-year', '2023년 5월에 진행한 프로젝트에서 Java 쓴 사람', {'type': 'query', 'filters.period': {'from': '2023-05', 'to': '2023-05'}}, absent=('filters.availability',)),
     case('replace-original', '기술만 Java로 바꿔서 같은 조건으로 찾아줘.', {'type': 'query', 'filters.skillIds': ['S001'], 'filters.minCareerYears': 5, 'limit': 3}, BASE),
     case('replace-paraphrase', '앞서 지정한 언어 요건은 폐기하고 Java 경험을 요구해 줘. 연수와 인원은 유지해.', {'type': 'query', 'filters.skillIds': ['S001'], 'filters.minCareerYears': 5, 'limit': 3}, BASE),
     case('replace-paraphrase2', '이전 언어 경험은 더 이상 요구하지 않을게. Java를 경험한 분들을 동일한 경력과 인원으로 알아봐줘.', {'type': 'query', 'filters.skillIds': ['S001'], 'limit': 3}, BASE),
