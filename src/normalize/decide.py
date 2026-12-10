@@ -44,9 +44,13 @@ def _name(cid: str | None) -> str | None:
 def route(r: dict) -> str:
     """AUTO / RETRY / HR. 판정 결과의 type·by로 그 유형·모델의 기준값을 쓴다."""
     auto, review = thresholds(r.get("type"), _model(r))
-    if r["by"] == "rule" or r.get("source") == "hr":          # 규칙·HR 확정 별칭은 확신도·모델 기준과 관계없이 확정
+    if r["by"] == "rule":
         return "AUTO"
-    if r["by"] == "error" or r["decision"] in HR_LABELS or r["confidence"] < review:
+    if r["by"] == "error" or r["decision"] in HR_LABELS:     # HR 별칭이라도 라벨(HR_REVIEW:NEW 등) 결정은 HR로
+        return "HR"
+    if r.get("source") == "hr":                              # HR 확정 별칭은 확신도·모델 기준과 관계없이 확정
+        return "AUTO"
+    if r["confidence"] < review:
         return "HR"
     if auto is not None and r["confidence"] >= auto:        # 기준 미측정 모델은 자동 확정 안 함
         return "AUTO"
