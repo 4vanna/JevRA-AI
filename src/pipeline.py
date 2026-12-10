@@ -42,6 +42,7 @@ class State(TypedDict, total=False):
     file_id: str            # 입력: 파일 ID (없으면 MD 파일 이름 / 폼의 file_id)
     member_id: str          # 입력: 구성원 ID (있으면 MD 제목·폼보다 우선)
     use_alias: bool         # 평가에서는 False (외운 답 방지)
+    memo: dict              # 같은 표기 Jev 답 재사용 범위 (judge.judge_row memo). 실행 한 번마다 새로
     parsed: object
     pre: dict
     rows: dict              # row_id → mentions
@@ -74,7 +75,7 @@ def preprocess(s: State) -> State:
 
 def judge(s: State) -> State:
     rids = list(s["rows"])
-    done = _map(lambda r: judge_row(s["rows"][r], s["near"][r], s.get("use_alias", True)), rids)
+    done = _map(lambda r: judge_row(s["rows"][r], s["near"][r], s.get("use_alias", True), memo=s["memo"]), rids)
     usage = collections.Counter()
     for _, u in done:
         usage.update(u)
@@ -140,9 +141,10 @@ GRAPH = build()
 
 @standard_snapshot()
 def run(path: str | None = None, form: dict | None = None, use_alias: bool = True,
-        file_id: str | None = None, member_id: str | None = None) -> State:
-    """프로필 하나 → 최종 State (parsed·pre·output 포함)"""
-    return GRAPH.invoke({"path": path, "form": form, "use_alias": use_alias, "file_id": file_id, "member_id": member_id})
+        file_id: str | None = None, member_id: str | None = None, memo: dict | None = None) -> State:
+    """프로필 하나 → 최종 State (parsed·pre·output 포함). memo: 여러 프로필이 같은 표기 답을 나눌 때 같은 dict를 넘긴다"""
+    return GRAPH.invoke({"path": path, "form": form, "use_alias": use_alias, "file_id": file_id, "member_id": member_id,
+                         "memo": {} if memo is None else memo})
 
 
 def run_files(files: list[str], out: str, use_alias: bool = True) -> list[dict]:
@@ -152,14 +154,14 @@ def run_files(files: list[str], out: str, use_alias: bool = True) -> list[dict]:
 
     from run import save_failures, save_json
 
-    failures, done = [], collections.Counter()
+    failures, done, memo = [], collections.Counter(), {}      # 같은 실행의 파일끼리 같은 표기 답을 나눈다
     for path in files:
         try:
             if path.endswith(".json"):
                 with open(path, encoding="utf-8") as f:
-                    s = run(form=json.load(f), use_alias=use_alias)
+                    s = run(form=json.load(f), use_alias=use_alias, memo=memo)
             else:
-                s = run(path, use_alias=use_alias)
+                s = run(path, use_alias=use_alias, memo=memo)
         except StageError as e:
             failures.append({"file": path, "stage": e.stage, "error": str(e.__cause__)})
             print(f"{path}: 실패 ({e})")

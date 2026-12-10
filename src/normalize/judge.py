@@ -328,7 +328,7 @@ def _client_conflict(results: list[dict], mentions: list[dict]):
     if not named or named & row:
         return
     for r in results:
-        if r["mention_id"] in clients and r["by"] != "rule" and r["decision"] not in LABELS:
+        if r["mention_id"] in clients and r["by"] not in ("rule", "alias") and r["decision"] not in LABELS:
             r.update(decision="HR_REVIEW:UNDECIDABLE", reason=f"프로젝트명 고객사와 다름 → HR 검토 ({r['reason']})")
 
 
@@ -337,7 +337,7 @@ def _year_conflict(results: list[dict], mentions: list[dict]):
     ms = {m["mention_id"]: m for m in mentions if m["type"] == "PROJECT"}
     for r in results:
         m = ms.get(r["mention_id"])
-        if m and r["by"] != "rule" and r["decision"] not in LABELS and year_conflict(m):
+        if m and r["by"] not in ("rule", "alias") and r["decision"] not in LABELS and year_conflict(m):
             r.update(decision="HR_REVIEW:UNDECIDABLE", reason=f"이름 속 연도 {m['attrs']['year']}가 수행 기간과 2년 이상 차이 → HR 검토 ({r['reason']})")
 
 
@@ -358,20 +358,22 @@ def neighbors(profile_mentions: list[dict], row_id: str) -> list[str]:
 
 def _from_alias(m: dict, e: dict) -> dict:
     return {"mention_id": m["mention_id"], "type": m["type"], "decision": e["decision"], "by": "alias", "confidence": e["confidence"],
+            "source": e["source"],                       # hr 또는 저장한 모델 키 (분기 기준값을 그 모델로)
             "probabilities": {}, "reason": f"별칭: {e['source']} 판정 ({e['decided_at']})"}
 
 
 def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bool = True,
-              reuse: bool = True) -> tuple[list[dict], dict]:
+              reuse: bool = True, memo: dict | None = None) -> tuple[list[dict], dict]:
     """같은 행의 mention들 → 판정 결과 (결과, 토큰 사용량). 규칙·별칭으로 끝나는 건 Jev를 부르지 않는다.
     near: 인접 행 프로젝트명 (neighbors()), state 끝에 붙인다.
     use_alias=False: 별칭을 읽지도 쓰지도 않는다 (평가용, 외운 답 방지).
-    reuse=False: 다른 행의 Jev 답을 쓰지도 퍼뜨리지도 않는다 (챗봇: 질문마다 따로, 실행 순서와 무관한 결과)."""
-    results, usage = _judge(mentions, near, use_alias, reuse and REUSE)
+    reuse=False: 다른 행의 Jev 답을 쓰지도 퍼뜨리지도 않는다 (챗봇: 질문마다 따로, 실행 순서와 무관한 결과).
+    memo: 재사용 답을 나눌 범위 (pipeline.run 한 번 또는 평가 실행 한 번). 없으면 프로세스 전역 _reused."""
+    results, usage = _judge(mentions, near, use_alias, reuse and REUSE, _reused if memo is None else memo)
     if use_alias:
         ms = {m["mention_id"]: m for m in mentions}
         for r in results:
-            if r["by"] not in ("rule", "alias", "error"):
+            if r["by"] not in ("rule", "alias", "error") and not r.get("reused"):   # 재사용 답은 처음 답을 저장했으므로 다시 쓰지 않음
                 alias.save(ms[r["mention_id"]], r["decision"], r["by"], r["confidence"])
     return results, usage
 
@@ -379,7 +381,7 @@ def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bo
 # 같은 실행 안에서 Jev 답 재사용 (문맥이 판정에 안 쓰이는 유형: 개발용 200건에서 같은 표기는 행이 달라도 같은 ID).
 # 정답이 아니라 모델이 방금 낸 답을 다시 쓴다. 고객사·팀·프로젝트·스킬셋·보유기술은 같은 행 문맥에 따라 답이 달라 제외
 # #70 비교: 호출 10,199 → 5,793, 위험 오류 4 → 2. 먼저 끝난 행의 답을 쓰므로 실행마다 결과가 조금 다를 수 있다
-# ponytail: 프로세스 전역 dict. 오래 도는 서버에서는 표준 목록이 바뀌면 비워야 한다 (_reused.clear())
+# 서버는 요청(pipeline.run)마다 새 memo를 써서 다른 요청의 답이 섞이지 않는다. 전역 _reused는 memo 없이 부른 경우만 (표준 갱신 때 비움)
 REUSE = True
 REUSE_TYPES = ("SKILL", "ROLE", "JOB", "JOB_GRADE", "DOMAIN", "CERT_NAME")
 _reused: dict[tuple[str, str], dict] = {}
@@ -390,8 +392,8 @@ def _reuse_key(m: dict, reuse: bool) -> tuple[str, str] | None:
     return (m["type"], m["key"]) if reuse and m["type"] in REUSE_TYPES else None
 
 
-def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool) -> tuple[list[dict], dict]:
-    results, usage = _judge_calls(mentions, near, use_alias, reuse)
+def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool, memo: dict) -> tuple[list[dict], dict]:
+    results, usage = _judge_calls(mentions, near, use_alias, reuse, memo)
     if reuse:
         ms = {m["mention_id"]: m for m in mentions}
         with _reuse_lock:
@@ -399,11 +401,11 @@ def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse:
                 k = _reuse_key(ms[r["mention_id"]], reuse)
                 # EXCLUDED는 사람이 안 보므로 퍼뜨리지 않는다 (틀린 EXCLUDED 하나가 같은 표기 전체로 번짐: NugGet 2 → 12건)
                 if k and r["by"] not in ("rule", "alias", "error") and r["decision"] != "EXCLUDED":
-                    _reused.setdefault(k, r)
+                    memo.setdefault(k, r)
     return results, usage
 
 
-def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool) -> tuple[list[dict], dict]:
+def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool, memo: dict) -> tuple[list[dict], dict]:
     usage = collections.Counter()
     results, pending, skills = [], {}, {}
     for i, m in enumerate(mentions):
@@ -412,8 +414,8 @@ def _judge_calls(mentions: list[dict], near: list[str] | None, use_alias: bool, 
             results.append(_from_alias(m, a))
             continue
         k = _reuse_key(m, reuse)
-        if k and k in _reused:
-            prev = _reused[k]
+        if k and k in memo:
+            prev = memo[k]
             results.append({**prev, "mention_id": m["mention_id"], "by": prev["by"], "reused": True,
                             "reason": "같은 표기 재사용: " + prev["reason"]})
             continue

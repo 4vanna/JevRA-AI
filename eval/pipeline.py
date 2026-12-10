@@ -48,9 +48,11 @@ def main():
     unseen = {g["mention_id"] for g in records if g.get("unseen") is True}   # 시험용 정답지에만 있음 (eval/judge.py와 같은 기준)
     paths = sorted(glob.glob(args.profiles))[: args.limit]
 
+    memo = {}                                               # 실행 전체가 같은 표기 답을 나눈다 (#70 재사용 기준)
+
     def one(path):
         try:
-            return path, pipeline.run(path, use_alias=False)["output"], None
+            return path, pipeline.run(path, use_alias=False, memo=memo)["output"], None
         except Exception:                                   # 흐름 오류: 어느 프로필 어느 단계인지 남긴다
             return path, None, traceback.format_exc(limit=3)
 
