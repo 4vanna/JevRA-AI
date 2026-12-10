@@ -694,8 +694,10 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         if ms:
             filters["memberSkillIds"] = list(dict.fromkeys([*filters.get("memberSkillIds", []), *ms]))
 
-    if parsed.get("sameProject") is not None:
-        filters["sameProject"] = parsed["sameProject"]
+    if parsed.get("sameProject") is True:
+        filters["sameProject"] = True
+    elif parsed.get("sameProject") is False:
+        filters.pop("sameProject", None)                       # 같은 프로젝트 조건 해제
 
     num = lambda pat: int(m[1]) if (m := re.search(pat, q)) else None
     filters.update(time_filters(q, asked, parsed.get("times") or []))

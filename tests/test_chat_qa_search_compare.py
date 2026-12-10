@@ -37,7 +37,7 @@ class SearchCompareQATest(unittest.TestCase):
     def test_independent_experience_does_not_force_same_project(self):
         q = self.interpret('SK텔레콤 경험도 있고 Java도 아는 사람', [
             {'field': 'clientIds', 'text': 'SK텔레콤'}, {'field': 'skillIds', 'text': 'Java'}], sameProject=False)
-        self.assertFalse(agent.search_filters(q)['sameProject'])
+        self.assertNotIn('sameProject', agent.search_filters(q))
 
     def test_optional_skill_is_not_a_search_filter_and_changes_ranking(self):
         q = self.interpret('Java는 필수고 Kubernetes는 있으면 좋아', [
