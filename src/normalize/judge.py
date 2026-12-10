@@ -491,7 +491,9 @@ def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bo
 
 # 같은 실행 안에서 Jev 답 재사용 (문맥이 판정에 안 쓰이는 유형: 개발용 200건에서 같은 표기는 행이 달라도 같은 ID).
 # 정답이 아니라 모델이 방금 낸 답을 다시 쓴다. 고객사·팀·프로젝트·스킬셋·보유기술은 같은 행 문맥에 따라 답이 달라 제외
-# #70 비교: 호출 10,199 → 5,793, 위험 오류 4 → 2. 먼저 끝난 행의 답을 쓰므로 실행마다 결과가 조금 다를 수 있다
+# #70 비교: 호출 10,199 → 5,793, 위험 오류 4 → 2.
+# 자동 확정 기준값 이상인 답만 퍼뜨린다: 낮은 답 하나가 같은 표기 전체를 HR로 보내고, 어느 행이 먼저 끝나느냐에 따라
+# 실행마다 결과가 달라졌다 (#186 실험 B: "유통/물리/서비스" 1,080건이 0.84면 AUTO, 0.68이면 HR). 낮은 답은 다음 행에서 다시 판정
 # 서버는 요청(pipeline.run)마다 새 memo를 써서 다른 요청의 답이 섞이지 않는다. 전역 _reused는 memo 없이 부른 경우만 (표준 갱신 때 비움)
 REUSE = True
 REUSE_TYPES = ("SKILL", "ROLE", "JOB", "JOB_GRADE", "DOMAIN", "CERT_NAME")
@@ -503,6 +505,12 @@ def _reuse_key(m: dict, reuse: bool) -> tuple[str, str] | None:
     return (m["type"], m["key"]) if reuse and m["type"] in REUSE_TYPES else None
 
 
+def _auto_ok(r: dict) -> bool:
+    """자동 확정 기준값 이상인 답인지 (decide.route의 AUTO 조건과 같은 기준, 미측정 모델은 False)"""
+    auto = auto_threshold(r["by"], r["type"])
+    return auto is not None and r["confidence"] >= auto
+
+
 def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool, memo: dict) -> tuple[list[dict], dict]:
     results, usage = _judge_calls(mentions, near, use_alias, reuse, memo)
     if reuse:
@@ -511,7 +519,7 @@ def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse:
             for r in results:
                 k = _reuse_key(ms[r["mention_id"]], reuse)
                 # EXCLUDED는 사람이 안 보므로 퍼뜨리지 않는다 (틀린 EXCLUDED 하나가 같은 표기 전체로 번짐: NugGet 2 → 12건)
-                if k and r["by"] not in ("rule", "alias", "error") and r["decision"] != "EXCLUDED":
+                if k and r["by"] not in ("rule", "alias", "error") and r["decision"] not in LABELS and _auto_ok(r):
                     memo.setdefault(k, r)
     return results, usage
 
