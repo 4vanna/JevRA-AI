@@ -259,6 +259,8 @@ def route(q: dict, question: str) -> dict:
         members = list(dict.fromkeys([*(f.get("memberSkillIds") or []), *(m for s in skills for m in ms.get(s, []))]))
         out["focus"] = {"via": "기술", "skillIds": skills, "memberSkillIds": members,
                         "skillsetIds": f.get("skillsetIds") or [], "names": [names().get(s, s) for s in skills]}
+        if q.get("comparisonBasis") == "memberSkill":
+            out["focus"]["requireMemberSkill"] = True
     return out
 
 
@@ -502,7 +504,12 @@ def resume(req: dict) -> State:
     q = copy.deepcopy(r["query"])
     if o.get("employeeId"):                     # 동명이인: 고른 사번으로 검색 (이름 대신)
         q.setdefault("target", {})["employeeName"] = o["employeeId"]
-    elif o.get("field") and o.get("standardId"):  # 비교 기준 등: 고른 표준 ID 를 조건에 더함
+    elif o.get("field") and o.get("standardId"):
+        if req["pending"].get("clarify") == "basis":
+            from query import COMPARE_FIELDS, clear_filters
+            clear_filters(q.setdefault("filters", {}), COMPARE_FIELDS)
+            q["resolved"] = [x for x in q.get("resolved") or [] if x.get("field") not in COMPARE_FIELDS]
+            q["comparisonBasis"] = "skillset" if o["field"] == "skillsetIds" else "memberSkill"
         bucket = q.setdefault("filters", {}).setdefault(o["field"], [])
         bucket += [o["standardId"]] if o["standardId"] not in bucket else []
         q.setdefault("resolved", []).append({"text": o.get("label"), "field": o["field"], "standardIds": [o["standardId"]],
