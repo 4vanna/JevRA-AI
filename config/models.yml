@@ -26,6 +26,7 @@ models:
     api_key_env: GEMINI_API_KEY
     auth: x-goog-api-key
     context_field: input
+    empty_context: (행 문맥 없음)    # 빈 input은 HTTP 400 "Missing text" (보유기술 행: BE 템플릿에 분류 칸 없음, 2026-12-10)
     timeout_s: 60
     price_per_m_input: 0.10
     thresholds: {auto: null, review: null}   # 확신도 보정이 Jev와 달라 따로 측정

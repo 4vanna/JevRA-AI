@@ -120,6 +120,17 @@ class JudgeClientTest(Base):
             resp = judge._post("gemini_decision", {"questions": {"q0": {"type": "choice"}}}, 0)
         self.assertEqual(resp["usage"], {"input_tokens": 6146, "output_tokens": 0})
 
+    def test_empty_context_is_filled_only_for_models_that_reject_it(self):
+        sent = {}
+        def urlopen(req, timeout):
+            sent[json.loads(req.data)["model"]] = json.loads(req.data)
+            return ok()
+        with mock.patch("urllib.request.urlopen", urlopen):
+            judge._post("gemini_decision", {"model": "gemini-decision-1", "input": "", "questions": {"q0": {"type": "choice"}}}, 0)
+            judge._post("jev", {"model": "jev", "state": "", "questions": {"q0": {"type": "choice"}}}, 0)
+        self.assertEqual(sent["gemini-decision-1"]["input"], "(행 문맥 없음)")      # Gemini Decision은 빈 input을 HTTP 400으로 거절
+        self.assertEqual(sent["jev"]["state"], "")                                  # Jev 요청은 그대로 (캐시·답 안 바뀜)
+
     def test_comparison_adapters_return_jev_shape(self):
         questions = {"q0": {"type": "choice", "instructions": "역할을 고른다", "criteria": {"R01": "역할", "R02": "다른 역할",
                                                                          "HR_REVIEW:UNDECIDABLE": "판단 불가"}}}   # 실제 질문처럼 HR 라벨 포함

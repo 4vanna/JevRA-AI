@@ -367,6 +367,8 @@ def _post(name: str, payload: dict, retries: int) -> dict:
     cfg = model_config(name)
     key = api_key(name)
     auth = {"Authorization": f"Bearer {key}"} if cfg["auth"] == "bearer" else {cfg["auth"]: key}
+    if cfg.get("empty_context") and not payload.get(cfg["context_field"]):   # 빈 문맥을 거절하는 모델 (Gemini Decision HTTP 400)
+        payload = {**payload, cfg["context_field"]: cfg["empty_context"]}      # 캐시 키는 원래 요청 그대로 (_cached)
     adapter = ADAPTERS.get(cfg.get("format"))                   # 없으면 Jev 형식 그대로 (jev, gemini_decision)
     if adapter:
         payload, questions = adapter[0](cfg, payload)
