@@ -23,7 +23,8 @@ HR_LABELS = ("HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 
 
 def _model(r: dict) -> str:
-    return r["by"].removesuffix("-retry")
+    """기준값을 볼 모델. 별칭은 저장한 모델 (기본 모델 기준으로 보면 대체 모델이 저장한 별칭이 매번 HR로 감)"""
+    return r.get("source") or r["by"].removesuffix("-retry")
 
 
 def thresholds(kind: str | None = None, model: str | None = None) -> tuple[float | None, float]:
@@ -45,7 +46,11 @@ def route(r: dict) -> str:
     auto, review = thresholds(r.get("type"), _model(r))
     if r["by"] == "rule":
         return "AUTO"
-    if r["by"] == "error" or r["decision"] in HR_LABELS or r["confidence"] < review:
+    if r["by"] == "error" or r["decision"] in HR_LABELS:     # HR 별칭이라도 라벨(HR_REVIEW:NEW 등) 결정은 HR로
+        return "HR"
+    if r.get("source") == "hr":                              # HR 확정 별칭은 확신도·모델 기준과 관계없이 확정
+        return "AUTO"
+    if r["confidence"] < review:
         return "HR"
     if auto is not None and r["confidence"] >= auto:        # 기준 미측정 모델은 자동 확정 안 함
         return "AUTO"

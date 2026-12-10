@@ -705,7 +705,7 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
     current = {(r["field"], r["text"]) for r in resolved}       # 이전 턴의 연결 조건은 이어받고, 지운 칸·이번에 다시 나온 것은 뺀다
     kept = [r for r in base.get("resolved") or [] if r.get("status") == "linked" and r.get("field") not in removed
             and (r["field"], r["text"]) not in current]
-    resolved = json.loads(json.dumps(kept)) + resolved
+    resolved = [{**r, "carried": True} for r in json.loads(json.dumps(kept))] + resolved   # carried: 이전 턴에서 이어받음
     basis = parsed.get("comparisonBasis")                      # 비교 기준: 말한 것 → 이번 조건의 종류 → 이전 기준
     if not basis:
         current_fields = {field for field, _ in current}
@@ -749,7 +749,7 @@ def respond(req: dict) -> dict:
 def choose(req: dict) -> dict:
     """고른 보기를 pending에 더해 바로 검색 조건으로 (Jev·LLM 호출 없음). 필수 칸이 아직 비었으면 다시 되묻는다."""
     p, o = req["pending"], req["option"]
-    if set(o) <= {"label"} and not p.get("resolved"):          # "빼고 찾기"를 골랐는데 연결된 조건이 하나도 없음 → 전원 검색 대신
+    if set(o) <= {"label"} and not any(not r.get("carried") for r in p.get("resolved") or []):          # "빼고 찾기"를 골랐는데 연결된 조건이 하나도 없음 → 전원 검색 대신
         return {"type": "notice", "reason": "NOT_FOUND"}
     query = {"type": "query", "intent": o.get("intent") or p.get("intent") or "employee_search",
              "filters": json.loads(json.dumps(p.get("filters") or {})), "target": dict(p.get("target") or {}),
@@ -817,7 +817,7 @@ def linked_or_ask(req: dict, query: dict) -> dict:
         후보가 있는데 하나로 못 정함 → 후보 보기 되묻기 (후보 3개 + 빼고 찾기 + 기타=직접 입력). 고르면 choose 가 반영
         후보조차 없음 → 그 조건만 빼고 계속 (resolved 에 unresolved 로 남아 화면에 '확인하지 못한 조건')
     이번 질문 조건이 하나도 연결 안 되고 못 찾은 것만 있음 → NOT_FOUND"""
-    rs = query["resolved"]
+    rs = [r for r in query["resolved"] if not r.get("carried")]          # 이번 질문 조건만 (이어받은 조건으로 NOT_FOUND를 끄지 않음)
     linked = {r["text"] for r in rs if r["status"] in ("linked", "name")}
     missed = [r for r in rs if r["status"] == "unresolved" and r["text"] not in linked]
     have = {i for v in query["filters"].values() if isinstance(v, list) for i in v if isinstance(i, str)}

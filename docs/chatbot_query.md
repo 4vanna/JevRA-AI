@@ -144,7 +144,7 @@ intent는 7개입니다 (채용 `hiring_needs`·교육 대상 `training_targets`
 
 ## 이어지는 질문, 되묻기 답
 
-- `pending`이 있으면 그 `filters`·`target`·`intent`를, 없으면 `history`의 마지막 assistant 턴 `query`를 이어받습니다. 인원 수와 이전 턴의 연결 조건(`resolved`)도 이어받습니다.
+- `pending`이 있으면 그 `filters`·`target`·`intent`를, 없으면 `history`의 마지막 assistant 턴 `query`를 이어받습니다. 인원 수와 이전 턴의 연결 조건(`resolved`, `carried: true` 표시)도 이어받습니다. "이번 질문 조건이 하나도 연결 안 됨 → `NOT_FOUND`"는 이어받은 조건을 빼고 판단합니다.
 - "그중에 자바 되는 사람만"처럼 좁히는 질문은 조건을 더합니다.
 - "기술만 Java로 바꿔서"처럼 바꾸는 질문은 질문 해석 LLM이 `replaceFields`로 알려 주고, 그 칸을 지운 뒤 새 값을 넣습니다. 기술 칸을 바꾸면 거기서 나온 OR 묶음(`personSkills`, `anyOf`)과 보유기술(`memberSkillIds`)도 같이 지웁니다. 경력·고객사·인원 수 등 다른 조건은 그대로입니다.
 - 성장 비교에서 새 기술·스킬셋을 말하거나 비교 기준 보기를 고르면 이전 비교 기준(기술·스킬셋)을 모두 지웁니다. `query.comparisonBasis`는 `memberSkill`(보유기술) 또는 `skillset`입니다. 기술 이름 없이 "그 사람 기술로 바꿔 줘"라고 하면 기술을 되묻고, 스킬셋으로 대신 비교하지 않습니다.

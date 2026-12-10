@@ -18,7 +18,7 @@ python src/pipeline.py data/generated/V072.md --out out   # → out/normalized/V
 
 ## HR 확정 결과 받기
 
-HR이 `HR` 건을 확정하면 그 결과를 `alias.save_hr(mention, 표준 ID 또는 라벨)`로 저장합니다. 같은 표기·문맥이 다시 나오면 Jev를 부르지 않고 HR 결과를 씁니다 (`by: alias`). BE에서 HR 확정 결과를 AI로 넘기는 API는 BE 연동 이슈에서 정합니다.
+HR이 `HR` 건을 확정하면 그 결과를 `alias.save_hr(mention, 표준 ID 또는 라벨)`로 저장합니다. 같은 표기·문맥이 다시 나오면 Jev를 부르지 않고 HR 결과를 씁니다 (`by: alias`). HR 확정 별칭은 모델 기준값과 관계없이 `AUTO`이고(결정이 `HR_REVIEW:*` 라벨이면 HR), 고객사·연도 충돌 검사로도 바뀌지 않습니다. 모델이 저장한 별칭은 저장한 모델의 기준값으로 분기하고 충돌 검사도 받습니다. 같은 표기 Jev 답 재사용(`judge.REUSE`)은 정규화 요청 한 번 안에서만 나누고, 재사용한 답은 별칭으로 다시 저장하지 않습니다. BE에서 HR 확정 결과를 AI로 넘기는 API는 BE 연동 이슈에서 정합니다.
 
 ## 프로필 단위
 
