@@ -113,6 +113,31 @@ class JudgeClientTest(Base):
                     self.assertRaises(judge.JevError):
                 judge._post("jev", {"questions": {"q0": {"type": "choice"}}}, 0)
 
+    def test_gemini_decision_usage_with_modality_list_is_normalized(self):
+        body = {**ANSWER, "usage": {"total_tokens": 6146, "total_input_tokens": 6146, "total_output_tokens": 0,
+                                    "input_tokens_by_modality": [{"modality": "text", "tokens": 6146}]}}
+        with mock.patch("urllib.request.urlopen", return_value=ok(body)):
+            resp = judge._post("gemini_decision", {"questions": {"q0": {"type": "choice"}}}, 0)
+        self.assertEqual(resp["usage"], {"input_tokens": 6146, "output_tokens": 0})
+
+    def test_comparison_adapters_return_jev_shape(self):
+        questions = {"q0": {"type": "choice", "instructions": "역할을 고른다", "criteria": {"R01": "역할", "R02": "다른 역할",
+                                                                         "HR_REVIEW:UNDECIDABLE": "판단 불가"}}}   # 실제 질문처럼 HR 라벨 포함
+        chat = lambda choice: {"choices": [{"message": {"content": json.dumps(
+            {"answers": {"q0": {"choice": choice, "probabilities": [{"key": "R01", "p": 0.7}, {"key": "R99", "p": 0.3}]}}})}}],
+            "usage": {"prompt_tokens": 50, "completion_tokens": 7}}
+        with mock.patch("urllib.request.urlopen", return_value=ok(chat("R01"))):
+            resp = judge._post("gpt", {"questions": questions, "state": "행"}, 0)
+        self.assertEqual(resp["answers"]["q0"], {"choice": "R01", "probabilities": {"R01": 0.7}, "confidence": 0.7})
+        self.assertEqual(resp["usage"], {"input_tokens": 50, "output_tokens": 7})
+        with mock.patch("urllib.request.urlopen", return_value=ok(chat("R99"))):      # 보기 밖 → 확률 높은 보기
+            self.assertEqual(judge._post("gpt", {"questions": questions, "state": "행"}, 0)["answers"]["q0"]["choice"], "R01")
+
+        refusal = {"answers": [{"name": "q0", "type": "refusal"}], "usage": {"input_tokens": 40, "output_tokens": 0}}
+        with mock.patch("urllib.request.urlopen", return_value=ok(refusal)):        # 거절 → 판단 불가로 HR
+            resp = judge._post("openai_decision", {"questions": questions, "input": "행"}, 0)
+        self.assertEqual(resp["answers"]["q0"]["choice"], "HR_REVIEW:UNDECIDABLE")
+
     def test_noul_is_validated(self):
         questions = {"n0": {"type": "noul"}}
         for value in (None, True, "0.5", -0.1, 1.1, float("nan"), float("inf")):
