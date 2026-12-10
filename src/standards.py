@@ -23,7 +23,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RUNTIME_PATH = os.path.join(ROOT, "out", "standard", "standard.json")
 VERSION = "repo"            # 지금 쓰는 표준 목록 버전 (BE가 준 version, 저장소 파일이면 "repo")
 # 표준 목록에서 만든 캐시가 있는 모듈 (이름으로 찾아 불러온 것만 비운다)
-CACHED = ("preprocess", "candidates", "judge", "alias", "decide", "query", "score")
+CACHED = ("preprocess", "candidates", "judge", "alias", "decide", "query", "score", "agent")
 
 
 class StandardsError(RuntimeError):

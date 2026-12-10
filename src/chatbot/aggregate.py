@@ -19,6 +19,8 @@ from __future__ import annotations
 import collections
 import datetime
 
+from project_period import project_status
+
 PROJECT_FIELD = {"role": "roleIds", "domain": "domainIds", "client": "clientIds", "skill": "skillIds"}
 GROUP_FIELD = {"skill": "kind", "member_skill": "category", "client": "group_name"}   # 표준 목록 섹션 → 트리맵 묶음 칸
 
@@ -36,13 +38,9 @@ def _records(person: dict, filters: dict, today: str) -> list[dict] | None:
     status = filters.get("projectStatus")
     if not ids and not status:
         return None
-    # search.py 와 같은 판단 (월 단위): 끝남 = 시작 ≤ 기준월 이고 종료 < 기준월 / 진행 중 = 시작 ≤ 기준월 ≤ 종료(없으면 진행 중)
-    started = lambda p: bool(p.get("start")) and p["start"][:7] <= today
-    ended = lambda p: started(p) and bool(p.get("end")) and p["end"][:7] < today
-    ongoing = lambda p: started(p) and (not p.get("end") or p["end"][:7] >= today)
     return [p for p in person.get("projects") or []
             if (not ids or p.get("projectId") in ids)
-            and (status != "ended" or ended(p)) and (status != "ongoing" or ongoing(p))]
+            and (status not in ("ended", "ongoing") or project_status(p, today) == status)]
 
 
 def _values(person: dict, dim: str, records: list[dict] | None) -> set[str]:

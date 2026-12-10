@@ -68,6 +68,17 @@ class StandardRefreshTest(unittest.TestCase):
         self.assertNotIn("D99", old_domains[did])
         self.assertEqual(data, before)
 
+    def test_names_are_cached_and_refreshed_with_standard_version(self):
+        agent.names.cache_clear()
+        original = agent._standard
+        with patch.object(agent, "_standard", wraps=original) as read:
+            first = agent.names()
+            self.assertIs(agent.names(), first)
+            self.assertEqual(read.call_count, 1)
+            standards.apply(self.data("new-client-name"))
+            self.assertEqual(agent.names()[self.standard["client"][0]["id"]], "new-client-name")
+            self.assertEqual(read.call_count, 2)
+
     def test_failed_alias_replace_restores_files_state_and_cached_relations(self):
         for existing in (False, True):
             with self.subTest(existing=existing):
