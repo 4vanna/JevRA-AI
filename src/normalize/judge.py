@@ -254,19 +254,20 @@ def _cached(name: str, state: str, questions: dict, retries: int) -> dict:
     payload = {"model": cfg["model"], cfg["context_field"]: state, "questions": questions}
     if cfg.get("format") == "chat":
         payload["chat_adapter"] = CHAT_VERSION          # 어댑터를 고치면 캐시를 새로 (보내기 전에 _chat이 뺌)
+    check = _undecidable_ok(questions) if cfg.get("format") in ADAPTERS else questions   # 비교 모델: 판단 불가 라벨 허용 (_undecidable_ok)
     path = os.path.join(CACHE_DIR, hashlib.sha256(
         json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest() + ".json")
     if USE_CACHE:
         try:
             with open(path, encoding="utf-8") as f:
                 cached = json.load(f)
-            _validate_response(cached, questions)
+            _validate_response(cached, check)
         except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError, JevError):
             pass                                      # 손상·구형 캐시는 다시 호출해 교체
         else:
             return {**cached, "usage": {}}
     resp = _post(name, payload, retries)
-    _validate_response(resp, questions)
+    _validate_response(resp, check)
     write_json_files({path: resp})
     return resp
 

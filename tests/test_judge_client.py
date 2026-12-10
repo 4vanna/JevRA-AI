@@ -150,7 +150,7 @@ class JudgeClientTest(Base):
         self.assertEqual(resp["answers"]["q0"]["choice"], "HR_REVIEW:UNDECIDABLE")
         kind = {"q0": {"type": "choice", "instructions": "기술 종류", "criteria": {"언어": "프로그래밍 언어", "DB": "데이터베이스"}}}
         with mock.patch("urllib.request.urlopen", return_value=ok(refusal)):        # 보기에 HR 라벨이 없는 기술 종류 질문도 거절이면 판단 불가 (요청 전체 실패 아님)
-            resp = judge._post("openai_decision", {"questions": kind, "input": "행"}, 0)
+            resp = judge._cached("openai_decision", "행", kind, 0)                  # 실제 경로: 응답 검사가 _post 밖에서 한 번 더
         self.assertEqual(resp["answers"]["q0"]["choice"], "HR_REVIEW:UNDECIDABLE")
 
     def test_noul_is_validated(self):
