@@ -167,23 +167,23 @@ PROFILES='data/template/profiles/*.md'   # 따옴표 필수
 GOLD=data/template/gold_normalize.jsonl
 
 # 1. 유형별 성능·오류 분석 (운영 기본, 순서 고정)
-python eval/pipeline.py --profiles "$PROFILES" --gold "$GOLD" --serial --name base_v2
+python -m eval.pipeline --profiles "$PROFILES" --gold "$GOLD" --serial --name base_v2
 
 # 2. 단계 빼보기 (재사용 끔 기준. 결과는 out/eval/pipeline_<name>.json)
-python eval/pipeline.py --profiles "$PROFILES" --gold "$GOLD" --no-reuse --name no_reuse
-python eval/pipeline.py --profiles "$PROFILES" --gold "$GOLD" --no-reuse --retry --name nr_retry
-python eval/pipeline.py --profiles "$PROFILES" --gold "$GOLD" --no-reuse --top-n 5 --name nr_top5
-python eval/pipeline.py --profiles "$PROFILES" --gold "$GOLD" --no-reuse --top-n 30 --name nr_top30
-python eval/pipeline.py --profiles "$PROFILES" --gold "$GOLD" --no-reuse --no-rules --name nr_no_rules
-python eval/pipeline.py --profiles "$PROFILES" --gold "$GOLD" --no-reuse --top-n 250 --name nr_top250
+python -m eval.pipeline --profiles "$PROFILES" --gold "$GOLD" --no-reuse --name no_reuse
+python -m eval.pipeline --profiles "$PROFILES" --gold "$GOLD" --no-reuse --retry --name nr_retry
+python -m eval.pipeline --profiles "$PROFILES" --gold "$GOLD" --no-reuse --top-n 5 --name nr_top5
+python -m eval.pipeline --profiles "$PROFILES" --gold "$GOLD" --no-reuse --top-n 30 --name nr_top30
+python -m eval.pipeline --profiles "$PROFILES" --gold "$GOLD" --no-reuse --no-rules --name nr_no_rules
+python -m eval.pipeline --profiles "$PROFILES" --gold "$GOLD" --no-reuse --top-n 250 --name nr_top250
 
 # 4. 별칭 누적 (별칭 저장소는 out/eval/alias_<name>/에 새로 만듦, 운영 별칭은 안 건드림)
-python eval/alias_batches.py --name model
-python eval/alias_batches.py --hr --name hr
-python eval/alias_batches.py --plot model hr experiments/alias_batches.png
+python -m eval.alias_batches --name model
+python -m eval.alias_batches --hr --name hr
+python -m eval.alias_batches --plot model hr experiments/alias_batches.png
 
 # 5. LLM 전면 사용 기준선 (약 $0.8)
-python eval/llm_baseline.py --target 2000 --seed 7 --profiles "$PROFILES" --gold "$GOLD"
+python -m eval.llm_baseline --target 2000 --seed 7 --profiles "$PROFILES" --gold "$GOLD"
 ```
 
 - 셸 환경 변수 OPENAI_API_KEY가 있으면 .env보다 먼저 읽힙니다. 키가 다르면 `env -u OPENAI_API_KEY`를 앞에 붙이세요. 이 키가 틀리면 Jev가 실패했을 때 예비 판정(openai_decision)도 401로 실패합니다.

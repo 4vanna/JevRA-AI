@@ -105,15 +105,15 @@
 이 결과는 가상 개발용 데이터와 명시한 20개 사례·변경 범위에 한정된다. 독립 계산기 역시 명세 해석을 공유하므로 손계산·경계·출력 변조 탐지 테스트로 보완했다. 파싱·정규화의 별도 정확도, 시험용 일반화, 사람 선호와의 일치는 결론에 포함하지 않는다. 민감도가 작다는 이유로 경계값의 근거가 입증되는 것도, 단순 정렬과 다르다는 이유로 더 우수해지는 것도 아니다.
 
 ```bash
-python eval/recommend.py
-python eval/recommend_rules.py --out out/eval/recommend-rules.json
+python -m eval.recommend
+python -m eval.recommend_rules --out out/eval/recommend-rules.json
 python -m unittest discover -s tests
 ```
 
 193번 이전 `out/eval/recommend.json`을 보관한 경우 아래처럼 당시 후보 수·상위 10명·추천도를 추가로 대조한다. 새로 덮어쓴 파일을 과거 결과라고 간주하면 안 된다. 이번 실행은 188번 준비 때 `8f7b6cd`에서 저장한 파일을 사용했고 해시를 실행 결과에 기록했다.
 
 ```bash
-python eval/recommend_rules.py --snapshot out/eval/recommend.json
+python -m eval.recommend_rules --snapshot out/eval/recommend.json
 ```
 
 손계산·경계·source 대조·변조 탐지 테스트 14개를 추가했다. 원격 develop 변경 통합 후 전체 단위 테스트 324개 실행 결과 성공(기존 1개 건너뜀), `git diff --check` 통과. 이번 작업은 추천 운영 코드를 수정하지 않는다.

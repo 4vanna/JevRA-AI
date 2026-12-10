@@ -1,19 +1,19 @@
 """Jev 판정 평가 (정답지 대조) — 개발용 가상 프로필 전용. 시험용 데이터에는 쓰지 않는다.
 
 사용법 (저장소 루트에서):
-    python eval/judge.py --target 100                    # 소량: Jev 판정 mention이 100건 이상 될 때까지 행을 무작위로 뽑는다
-    python eval/judge.py --all --model jev               # 전체 평가 (fallback 끔: 모델 하나의 실력만 본다)
-    python eval/judge.py --report out/judge/all.jsonl    # 저장된 결과로 다시 집계만 (호출 X)
+    python -m eval.judge --target 100                    # 소량: Jev 판정 mention이 100건 이상 될 때까지 행을 무작위로 뽑는다
+    python -m eval.judge --all --model jev               # 전체 평가 (fallback 끔: 모델 하나의 실력만 본다)
+    python -m eval.judge --report out/judge/all.jsonl    # 저장된 결과로 다시 집계만 (호출 X)
 
     # 추가 실험
-    python eval/judge.py --target 50 --seed 3 --no-cache --name repeat1   # 재현성: 같은 표본 두 번
-    python eval/judge.py --target 50 --seed 3 --no-cache --name repeat2
-    python eval/judge.py --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
-    python eval/judge.py --target 300 --seed 5 --no-context --name nocontext   # 행 문맥(state) 빼기
-    python eval/judge.py --target 100 --model gemini_decision                 # 다른 모델만으로
-    python eval/judge.py --target 100 --alias                                 # 별칭 재사용 켬 (기본은 끔: 외운 답 방지)
-    python eval/judge.py --all --model jev --no-neighbors --name a   # #45 비교: 인접 행 빼기 (--no-t1: 기술 T1 질문 빼기)
-    python eval/judge.py --target 1000 --seed 21 --model jev --version jev-preview --name preview   # 버전 비교
+    python -m eval.judge --target 50 --seed 3 --no-cache --name repeat1   # 재현성: 같은 표본 두 번
+    python -m eval.judge --target 50 --seed 3 --no-cache --name repeat2
+    python -m eval.judge --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
+    python -m eval.judge --target 300 --seed 5 --no-context --name nocontext   # 행 문맥(state) 빼기
+    python -m eval.judge --target 100 --model gemini_decision                 # 다른 모델만으로
+    python -m eval.judge --target 100 --alias                                 # 별칭 재사용 켬 (기본은 끔: 외운 답 방지)
+    python -m eval.judge --all --model jev --no-neighbors --name a   # #45 비교: 인접 행 빼기 (--no-t1: 기술 T1 질문 빼기)
+    python -m eval.judge --target 1000 --seed 21 --model jev --version jev-preview --name preview   # 버전 비교
 
 출력
     유형별 정답률, 확신도 구간별 정답률, 기준값별 자동화율·자동 확정 정밀도·위험한 오류,
@@ -28,16 +28,13 @@ import json
 import os
 import random
 import statistics
-import sys
 import time
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
-from candidates import resolve  # noqa: E402
-import judge  # noqa: E402
-from parser import parse_profile  # noqa: E402
-from preprocess import preprocess_profile  # noqa: E402
+from src.normalize.candidates import resolve  # noqa: E402
+from src.normalize import judge
+from src.preprocess.parser import parse_profile  # noqa: E402
+from src.preprocess.preprocess import preprocess_profile  # noqa: E402
 
 HR = ("HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 BINS = [(0.9, 1.01), (0.8, 0.9), (0.7, 0.8), (0.6, 0.7), (0.5, 0.6), (0.0, 0.5)]

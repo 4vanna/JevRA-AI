@@ -14,9 +14,9 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
 
-import backend
-from preprocess import _standard
-from score import TOP
+from src.chatbot import backend
+from src.preprocess.preprocess import _standard
+from src.chatbot.score import TOP
 
 KINDS = {"skill", "role", "domain", "client", "project"}
 PROJECT_FIELDS = {"skill": "skillIds", "role": "roleIds", "domain": "domainIds", "client": "clientIds"}

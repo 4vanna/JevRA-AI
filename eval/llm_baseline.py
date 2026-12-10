@@ -9,7 +9,7 @@
     기준값: 비교를 위해 Jev 기준값(유형별)을 똑같이 적용
 
 사용법 (저장소 루트에서):
-    python eval/llm_baseline.py --target 2000 --seed 7 --profiles 'data/template/profiles/*.md' --gold data/template/gold_normalize.jsonl
+    python -m eval.llm_baseline --target 2000 --seed 7 --profiles 'data/template/profiles/*.md' --gold data/template/gold_normalize.jsonl
     (모델 설정은 config/models.yml의 gpt. 셸에 다른 OPENAI_API_KEY가 있으면 env -u OPENAI_API_KEY 를 앞에 붙인다)
 
 출력: 정확도(전체·유형별)·자동화율·위험 오류·비용·시간, out/eval/llm_baseline.jsonl (+ .summary.json)
@@ -20,16 +20,12 @@ import concurrent.futures
 import json
 import os
 import statistics
-import sys
 import time
 import urllib.error
 import urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-import importlib.util  # noqa: E402
-_spec = importlib.util.spec_from_file_location("eval_judge", os.path.join(ROOT, "eval", "judge.py"))   # 표본 뽑기를 같게
-ej = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(ej)
+from eval import judge as ej
 judge = ej.judge
 
 LABELS = ("EXCLUDED", "HR_REVIEW:NEW", "HR_REVIEW:UNDECIDABLE")

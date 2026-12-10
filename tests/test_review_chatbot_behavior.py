@@ -4,18 +4,15 @@
 """
 import os
 from itertools import permutations
-import sys
 import unittest
 from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "src", "chatbot"))
-import query as Q  # noqa: E402
-import score  # noqa: E402
-import backend  # noqa: E402
-import evaluate  # noqa: E402
-from test_chatbot_query import ASKED, R, respond  # noqa: E402   ASKED = 2026-11-25
+from src.chatbot import query as Q
+from src.chatbot import score
+from src.chatbot import backend
+from src.chatbot import evaluate
+from tests.test_chatbot_query import ASKED, R, respond  # noqa: E402   ASKED = 2026-11-25
 
 JAVA = [R("Java", "skillIds", ["S001"])]
 

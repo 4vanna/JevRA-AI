@@ -11,9 +11,9 @@
 """
 from __future__ import annotations
 
-import judge
-from candidates import OWN_CLIENT
-from judge import LABELS, JevError, _by_id, call, item_question, state_text
+from src.normalize import judge
+from src.normalize.candidates import OWN_CLIENT
+from src.normalize.judge import LABELS, JevError, _by_id, call, item_question, state_text
 
 # 재질의 끔: 개발용 200건에서 호출 1,289번(전체의 13%)으로 자동 반영 13건뿐 (#70 비교). 다른 모델에서 다시 볼 때 True
 RETRY = False

@@ -16,14 +16,19 @@ import json
 import os
 import sys
 
-import preprocess
-from json_store import write_json_files
+from src.normalize import alias
+from src.preprocess import preprocess
+from src.preprocess.json_store import write_json_files
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RUNTIME_PATH = os.path.join(ROOT, "out", "standard", "standard.json")
 VERSION = "repo"            # 지금 쓰는 표준 목록 버전 (BE가 준 version, 저장소 파일이면 "repo")
 # 표준 목록에서 만든 캐시가 있는 모듈 (이름으로 찾아 불러온 것만 비운다)
-CACHED = ("preprocess", "candidates", "judge", "alias", "decide", "query", "score", "agent")
+CACHED = (
+    "src.preprocess.preprocess", "src.normalize.candidates", "src.normalize.judge",
+    "src.normalize.alias", "src.normalize.decide", "src.normalize.model_settings",
+    "src.chatbot.query", "src.chatbot.score", "src.chatbot.catalog", "src.chatbot.agent",
+)
 
 
 class StandardsError(RuntimeError):
@@ -92,7 +97,6 @@ def apply(data: dict) -> dict:
     if missing:
         raise StandardsError("INVALID", f"빠졌거나 빈 표: {', '.join(missing)}")
     files = {RUNTIME_PATH: std}
-    import alias
     if isinstance(aliases, list):
         files[alias.BE_ALIAS_PATH] = [row for row in aliases if isinstance(row, dict)]
     try:
@@ -144,6 +148,6 @@ def clear_caches() -> None:
         for v in vars(mod).values() if mod else ():
             if isinstance(v, functools._lru_cache_wrapper):
                 v.cache_clear()
-    judge = sys.modules.get("judge")
+    judge = sys.modules.get("src.normalize.judge")
     if judge:
         judge._reused.clear()

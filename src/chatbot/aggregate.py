@@ -16,10 +16,13 @@
 """
 from __future__ import annotations
 
+from src.chatbot.catalog import names
+from src.preprocess.preprocess import _standard
+
 import collections
 import datetime
 
-from project_period import project_status
+from src.chatbot.project_period import project_status
 
 PROJECT_FIELD = {"role": "roleIds", "domain": "domainIds", "client": "clientIds", "skill": "skillIds"}
 GROUP_FIELD = {"skill": "kind", "member_skill": "category", "client": "group_name"}   # 표준 목록 섹션 → 트리맵 묶음 칸
@@ -27,7 +30,6 @@ GROUP_FIELD = {"skill": "kind", "member_skill": "category", "client": "group_nam
 
 def groups() -> dict[str, str]:
     """표준 ID → 트리맵 묶음 이름 (분류가 있는 섹션만)"""
-    from preprocess import _standard
     st = _standard()
     return {r["id"]: r[f] for sec, f in GROUP_FIELD.items() for r in st.get(sec) or [] if r.get(f)}
 
@@ -56,7 +58,6 @@ def _values(person: dict, dim: str, records: list[dict] | None) -> set[str]:
 
 
 def run(args: dict, prev: dict) -> dict:
-    from agent import names              # agent 가 이 파일을 불러 도구로 등록하므로 순환을 피해 여기서
     dims = [d for d in dict.fromkeys(args.get("dimensions") or []) if d in PROJECT_FIELD or d in ("project", "job")]
     people = (prev.get("search_people") or {}).get("candidates") or []
     filters = ((prev.get("search_people") or {}).get("applied") or {}).get("filters") or {}

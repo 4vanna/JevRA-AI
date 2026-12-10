@@ -2,14 +2,14 @@
 개발용으로 고치고, 시험용(--profiles 'data/test/profiles/*.md' --gold data/test/gold_test.jsonl)은 마지막에 1회만.
 
 사용법 (저장소 루트에서):
-    python eval/pipeline.py                 # 개발용 전체 (Jev 응답은 캐시 사용)
-    python eval/pipeline.py --limit 5       # 앞 5건만 (빠른 확인)
-    python eval/pipeline.py --retry         # 재질의 켜고 비교 (기본은 끔: 중간 구간은 바로 HR)
-    python eval/pipeline.py --no-reuse      # 같은 표기 답 재사용 끄고 비교
-    python eval/pipeline.py --no-rules      # 단계 빼보기: 호출 전 규칙 끄기 (모든 표기를 후보와 함께 Jev로)
-    python eval/pipeline.py --top-n 250     # 단계 빼보기: 큰 목록(프로젝트·기술·팀) 후보 수 (기본 10, 보기 상한 255라 250이 최대)
-    python eval/pipeline.py --name base     # 핵심 숫자를 out/eval/pipeline_base.json으로 (단계 빼보기 표용)
-    python eval/pipeline.py --serial        # 순서 고정: 재사용은 기준값 이상인 첫 답을 나눠 쓰므로 병렬이면 몇 건 달라질 수 있음 (완전히 같은 결과가 필요할 때)
+    python -m eval.pipeline                 # 개발용 전체 (Jev 응답은 캐시 사용)
+    python -m eval.pipeline --limit 5       # 앞 5건만 (빠른 확인)
+    python -m eval.pipeline --retry         # 재질의 켜고 비교 (기본은 끔: 중간 구간은 바로 HR)
+    python -m eval.pipeline --no-reuse      # 같은 표기 답 재사용 끄고 비교
+    python -m eval.pipeline --no-rules      # 단계 빼보기: 호출 전 규칙 끄기 (모든 표기를 후보와 함께 Jev로)
+    python -m eval.pipeline --top-n 250     # 단계 빼보기: 큰 목록(프로젝트·기술·팀) 후보 수 (기본 10, 보기 상한 255라 250이 최대)
+    python -m eval.pipeline --name base     # 핵심 숫자를 out/eval/pipeline_base.json으로 (단계 빼보기 표용)
+    python -m eval.pipeline --serial        # 순서 고정: 재사용은 기준값 이상인 첫 답을 나눠 쓰므로 병렬이면 몇 건 달라질 수 있음 (완전히 같은 결과가 필요할 때)
 
 별칭(alias)은 끈다: 이전 실행에서 저장한 답을 다시 읽으면 점수가 부풀려진다.
 출력: 흐름 오류(예외·호출 실패) 수, 상태별 건수·정밀도, 위험 오류, 재질의 효과, HR 사유별 건수와 제안 정답률,
@@ -22,16 +22,14 @@ import concurrent.futures
 import glob
 import json
 import os
-import sys
 import time
 import traceback
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src"))
-import pipeline  # noqa: E402
-import decide  # noqa: E402  (pipeline이 경로를 넣은 뒤)
-import candidates  # noqa: E402
-import judge  # noqa: E402
+from src import pipeline
+from src.normalize import decide
+from src.normalize import candidates
+from src.normalize import judge
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 SHOWN: dict[str, list[str]] = {}          # mention_id → Jev에 보기로 보낸 표준 ID (마지막 질문 기준: 기술은 2차)

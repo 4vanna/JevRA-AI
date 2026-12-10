@@ -1,14 +1,12 @@
 """JEV-289: sameProject false는 조건 없음. LLM·BE 호출 없음"""
 import copy
 import os
-import sys
 import unittest
 from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "chatbot"))
-import agent  # noqa: E402
-import query as Q  # noqa: E402
+from src.chatbot import agent
+from src.chatbot import query as Q
 
 
 class SameProjectTest(unittest.TestCase):

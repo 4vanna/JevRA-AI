@@ -2,10 +2,10 @@
 
 사용법 (저장소 루트에서):
     for m in jev gemini_decision openai_decision gpt gemini; do
-      python eval/judge.py --target 2000 --seed 7 --no-cache --model $m --name s_$m --profiles '...' --gold ...
+      python -m eval.judge --target 2000 --seed 7 --no-cache --model $m --name s_$m --profiles '...' --gold ...
     done
-    python eval/compare_models.py jev gemini_decision openai_decision gpt gemini          # out/judge/s_<모델>.*
-    python eval/compare_models.py --prefix m jev gpt                                     # out/judge/m_<모델>.*
+    python -m eval.compare_models jev gemini_decision openai_decision gpt gemini          # out/judge/s_<모델>.*
+    python -m eval.compare_models --prefix m jev gpt                                     # out/judge/m_<모델>.*
 
 보는 것 (마크다운 표로 출력)
     1순위 정답    : 모델 판정 중 1순위 답이 정답인 비율 (호출 실패는 오답)
@@ -16,14 +16,11 @@
 """
 import argparse
 import collections
-import importlib.util
 import json
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-_spec = importlib.util.spec_from_file_location("eval_judge", os.path.join(ROOT, "eval", "judge.py"))   # src judge와 이름이 겹쳐 파일로 읽음
-ej = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(ej)
+from eval import judge as ej
 
 
 def table(rows: list[dict]) -> str:

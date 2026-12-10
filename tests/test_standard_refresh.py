@@ -2,7 +2,6 @@
 import copy
 import json
 import os
-import sys
 import tempfile
 import threading
 import unittest
@@ -13,15 +12,15 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
 import main  # noqa: E402
-import alias  # noqa: E402
-import agent  # noqa: E402
-import json_store  # noqa: E402
-import pipeline  # noqa: E402
-import preprocess  # noqa: E402
-import score  # noqa: E402
-import standards  # noqa: E402
+from src.normalize import alias
+from src.chatbot import agent
+from src.chatbot import catalog
+from src.preprocess import json_store
+from src import pipeline
+from src.preprocess import preprocess
+from src.chatbot import score
+from src import standards
 
 
 class StandardRefreshTest(unittest.TestCase):
@@ -70,8 +69,8 @@ class StandardRefreshTest(unittest.TestCase):
 
     def test_names_are_cached_and_refreshed_with_standard_version(self):
         agent.names.cache_clear()
-        original = agent._standard
-        with patch.object(agent, "_standard", wraps=original) as read:
+        original = catalog._standard
+        with patch("src.chatbot.catalog._standard", wraps=original) as read:
             first = agent.names()
             self.assertIs(agent.names(), first)
             self.assertEqual(read.call_count, 1)

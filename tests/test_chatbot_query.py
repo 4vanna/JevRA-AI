@@ -3,13 +3,11 @@
     python -m unittest tests/test_chatbot_query.py
 """
 import os
-import sys
 import unittest
 from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "chatbot"))
-import query as Q  # noqa: E402
+from src.chatbot import query as Q
 
 ASKED = "2026-11-25"
 

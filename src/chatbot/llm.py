@@ -14,7 +14,7 @@ import time
 import urllib.error
 import urllib.request
 
-from json_store import write_json_files
+from src.preprocess.json_store import write_json_files
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CACHE = os.path.join(ROOT, "out", "cache", "chatbot")

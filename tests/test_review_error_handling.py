@@ -1,6 +1,5 @@
 """#192: 외부 API 없이 캐시 손상·호출 실패·입력 오류·저장 재시도를 재현한다."""
 import json
-import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -9,14 +8,13 @@ from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import main
-import agent
-import alias
-import judge
-import json_store
-import llm
-import query
+from src.chatbot import agent
+from src.normalize import alias
+from src.normalize import judge
+from src.preprocess import json_store
+from src.chatbot import llm
+from src.chatbot import query
 
 
 class LLMCacheTest(unittest.TestCase):

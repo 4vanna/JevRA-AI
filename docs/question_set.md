@@ -5,16 +5,16 @@
 챗봇이 **질문을 제대로 이해했는지**를 채점하는 평가셋입니다. 정답은 AI가 BE에 돌려줄 응답(자연어 질의 JSON 수정안 v2의 `query` / `clarify` / `notice`) 그대로입니다. 최종 답변(`answer`)의 정답은 계산 규칙(투입 가능, 교육 시급 등)이 정해진 뒤 추가합니다.
 
 ```bash
-python generator/questions.py                 # 개발용 150개 → data/questions/dev.jsonl
-python generator/questions.py --make-templates test  # 시험용 뼈대 → generator/test_templates.yml (챗봇 개발자가 아닌 사람이 검토)
-python generator/questions.py --set test      # 시험용 150개 → data/questions/test.jsonl (챗봇을 고칠 때 열지 않음)
-python generator/questions.py --make-templates val   # 검증용 문장 뼈대를 LLM으로 새로 → generator/val_templates.yml (검토 후)
-python generator/questions.py --make-templates dev2  # 개발용2 뼈대 → generator/dev2_templates.yml (검토 후)
-python generator/questions.py --set dev2      # 개발용2 150개 → data/questions/dev2.jsonl (고칠 때 봄)
-python generator/questions.py --set val       # 검증용 150개 → data/questions/val.jsonl (방식 비교용, 합계만 봄)
-python generator/questions.py --make-templates dev3  # 개발용3 뼈대 → generator/dev3_templates.yml (검토 후)
-python generator/questions.py --set dev3      # 개발용3 155개 → data/questions/dev3.jsonl (고칠 때 봄)
-python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문장 그대로
+python -m generator.questions                 # 개발용 150개 → data/questions/dev.jsonl
+python -m generator.questions --make-templates test  # 시험용 뼈대 → generator/test_templates.yml (챗봇 개발자가 아닌 사람이 검토)
+python -m generator.questions --set test      # 시험용 150개 → data/questions/test.jsonl (챗봇을 고칠 때 열지 않음)
+python -m generator.questions --make-templates val   # 검증용 문장 뼈대를 LLM으로 새로 → generator/val_templates.yml (검토 후)
+python -m generator.questions --make-templates dev2  # 개발용2 뼈대 → generator/dev2_templates.yml (검토 후)
+python -m generator.questions --set dev2      # 개발용2 150개 → data/questions/dev2.jsonl (고칠 때 봄)
+python -m generator.questions --set val       # 검증용 150개 → data/questions/val.jsonl (방식 비교용, 합계만 봄)
+python -m generator.questions --make-templates dev3  # 개발용3 뼈대 → generator/dev3_templates.yml (검토 후)
+python -m generator.questions --set dev3      # 개발용3 155개 → data/questions/dev3.jsonl (고칠 때 봄)
+python -m generator.questions --no-llm        # LLM 말투 변형 없이 틀 문장 그대로
 ```
 
 ## 만드는 방법
@@ -26,7 +26,7 @@ python generator/questions.py --no-llm        # LLM 말투 변형 없이 틀 문
 4-1. **말투 변형 검사**: LLM이 말투를 바꾼 문장에서 정답 조건이 되는 말(끝난·종료, 비슷, N명, 다음 달, N년 차 이상, 직무, 스킬셋)이 빠지거나 새로 생기면 틀 문장을 그대로 씁니다 ("끝난"이 빠져 정답의 `projectStatus`만 남던 문제, 2026-11-26부터).
 5. **사람 이름**: 가상 프로필 ID에 가짜 이름을 붙입니다 (`data/questions/names_<set>.yml`, 개발용 V001~, 시험용 T001~ 따로). 실제 사람이 아닙니다.
 
-검증용은 시험용을 두 번 쓴 뒤(JEV-105) 방식을 비교하려고 만들었습니다. 개발용 틀과 다르게, 조건 명세(시나리오·빈칸·뜻)는 코드가 정하고 문장 뼈대는 LLM이 새로 씁니다 (개발용 틀은 보여 주지 않음, `python generator/questions.py --make-templates val` → `generator/val_templates.yml`). 코드 검사(빈칸·뜻 낱말·조사·시점 두 개·다른 칸 표시·범위 밖 낱말)를 통과한 것 중 사람이 뜻이 다른 문장을 지웠습니다. 기술·고객사·프로젝트·역할은 개발용에 나온 항목을 빼고 채우고, 교육·채용 시나리오는 지금 범위 밖이라 뺍니다. 개발용과 같은 틀·질문은 0개입니다. 개발용2도 같은 방식으로 만들되 검증용과 같은 문장은 버리고, 검증용에 나온 기술·고객사·프로젝트·역할은 빼고 채웁니다 (검증용 이름을 외우지 않게). 개발용2와 개발용·검증용 사이 같은 틀·질문도 0개입니다. 개발용3(2026-12-01, seed 20261202·이름 seed 55)은 챗봇 앞단을 LLM으로 바꿀 때 검증용을 한 번 본 뒤 새로 만든 개발용입니다. 개발용2와 같은 방식이고 개발용·개발용2·검증용 항목은 빼고 채웠습니다. 뼈대 검토는 챗봇 개발자가 했고(개발용이라), 뜻이 다른 11줄을 지웠습니다. 끝난 프로젝트 점검 문장은 생성 검사를 통과하지 못해 없습니다. 다섯 번째 시험용에서 목적이 바뀌는 이어지는 질문이 약점으로 나와, 시험용에만 있던 이 유형 6개를 개발용3에 넣어 155개로 다시 만들었습니다 (12-01). 다음 시험용은 개발용3 항목도 빼고 채웁니다. 시험용(2026-11-25 새로 만듦, 150개)도 같은 방식으로 뼈대를 LLM이 새로 쓰고, 개발용·개발용2·검증용과 같은 문장은 버리며, 이 세 세트에 나온 기술·고객사·프로젝트는 빼고 채웁니다 (역할처럼 빼면 5개도 안 남는 칸은 그대로). 시험용 가상 프로필(T001~)을 씁니다. 뼈대 검토(뜻이 다른 문장 줄 지우기)는 챗봇 개발자가 아닌 사람이 해서, 개발자가 시험용 문장을 보지 않게 합니다. 예전 시험용(70개, 옛 틀·정규화 시험용 고객사 변형)은 두 번 써서 폐기했고, 11-25판은 한 번 써서 2026-11-26에 새 뼈대(seed 20261130, 예전 시험용 뼈대와 같은 문장도 버림)로 교체했습니다. 개발용과 시험용은 seed와 이름 표가 다릅니다. 같은 seed로 다시 돌리면 같은 틀 문장이 나옵니다 (LLM 답은 캐시 `out/cache/generate`).
+검증용은 시험용을 두 번 쓴 뒤(JEV-105) 방식을 비교하려고 만들었습니다. 개발용 틀과 다르게, 조건 명세(시나리오·빈칸·뜻)는 코드가 정하고 문장 뼈대는 LLM이 새로 씁니다 (개발용 틀은 보여 주지 않음, `python -m generator.questions --make-templates val` → `generator/val_templates.yml`). 코드 검사(빈칸·뜻 낱말·조사·시점 두 개·다른 칸 표시·범위 밖 낱말)를 통과한 것 중 사람이 뜻이 다른 문장을 지웠습니다. 기술·고객사·프로젝트·역할은 개발용에 나온 항목을 빼고 채우고, 교육·채용 시나리오는 지금 범위 밖이라 뺍니다. 개발용과 같은 틀·질문은 0개입니다. 개발용2도 같은 방식으로 만들되 검증용과 같은 문장은 버리고, 검증용에 나온 기술·고객사·프로젝트·역할은 빼고 채웁니다 (검증용 이름을 외우지 않게). 개발용2와 개발용·검증용 사이 같은 틀·질문도 0개입니다. 개발용3(2026-12-01, seed 20261202·이름 seed 55)은 챗봇 앞단을 LLM으로 바꿀 때 검증용을 한 번 본 뒤 새로 만든 개발용입니다. 개발용2와 같은 방식이고 개발용·개발용2·검증용 항목은 빼고 채웠습니다. 뼈대 검토는 챗봇 개발자가 했고(개발용이라), 뜻이 다른 11줄을 지웠습니다. 끝난 프로젝트 점검 문장은 생성 검사를 통과하지 못해 없습니다. 다섯 번째 시험용에서 목적이 바뀌는 이어지는 질문이 약점으로 나와, 시험용에만 있던 이 유형 6개를 개발용3에 넣어 155개로 다시 만들었습니다 (12-01). 다음 시험용은 개발용3 항목도 빼고 채웁니다. 시험용(2026-11-25 새로 만듦, 150개)도 같은 방식으로 뼈대를 LLM이 새로 쓰고, 개발용·개발용2·검증용과 같은 문장은 버리며, 이 세 세트에 나온 기술·고객사·프로젝트는 빼고 채웁니다 (역할처럼 빼면 5개도 안 남는 칸은 그대로). 시험용 가상 프로필(T001~)을 씁니다. 뼈대 검토(뜻이 다른 문장 줄 지우기)는 챗봇 개발자가 아닌 사람이 해서, 개발자가 시험용 문장을 보지 않게 합니다. 예전 시험용(70개, 옛 틀·정규화 시험용 고객사 변형)은 두 번 써서 폐기했고, 11-25판은 한 번 써서 2026-11-26에 새 뼈대(seed 20261130, 예전 시험용 뼈대와 같은 문장도 버림)로 교체했습니다. 개발용과 시험용은 seed와 이름 표가 다릅니다. 같은 seed로 다시 돌리면 같은 틀 문장이 나옵니다 (LLM 답은 캐시 `out/cache/generate`).
 
 ## 분기와 응답 type (gold.branch → gold.type)
 

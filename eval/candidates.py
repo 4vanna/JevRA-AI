@@ -1,8 +1,8 @@
 """호출 전 규칙·후보 찾기 평가 (정답지 대조)
 
 사용법 (저장소 루트에서):
-    python eval/candidates.py                     # data/generated 전체
-    python eval/candidates.py --show-wrong 20     # 규칙 오답 예시 출력
+    python -m eval.candidates                     # data/generated 전체
+    python -m eval.candidates --show-wrong 20     # 규칙 오답 예시 출력
 
 보는 것
     규칙 정확도  : 규칙으로 확정한 mention 중 정답과 같은 비율
@@ -15,14 +15,11 @@ import collections
 import glob
 import json
 import os
-import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
-from candidates import resolve  # noqa: E402
-from parser import parse_profile  # noqa: E402
-from preprocess import preprocess_profile  # noqa: E402
+from src.normalize.candidates import resolve  # noqa: E402
+from src.preprocess.parser import parse_profile  # noqa: E402
+from src.preprocess.preprocess import preprocess_profile  # noqa: E402
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 

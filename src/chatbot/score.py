@@ -10,11 +10,12 @@ import collections
 import functools
 import time
 
-import judge
-from judge import JevError, _by_id
-from judge import call as jev_call
-from preprocess import _standard
-from project_period import project_status
+from src.normalize import judge
+from src.normalize.judge import JevError, _by_id
+from src.normalize.judge import call as jev_call
+from src.preprocess.preprocess import _standard
+from src.chatbot.project_period import project_status
+from src.chatbot import query
 
 FACT = {"skillIds": "기술", "memberSkillIds": "기술", "clientIds": "고객사", "roleIds": "역할", "domainIds": "도메인", "projectIds": "프로젝트"}
 FIT = {"적합": "적합하다", "일부 적합": "일부만 적합하다", "부적합": "적합하지 않다"}
@@ -157,7 +158,6 @@ def candidate(d: dict, asked_at: str) -> dict:
 
 def base_conditions(q: dict) -> list[dict]:
     """질문 해석 → 표준 조건·경력·투입 시점 (LLM 없음)"""
-    from query import member_skill_ids
     f, t = q.get("filters") or {}, q.get("target") or {}
     out, seen = [], set()
     ref = t.get("similarToProjectId")
@@ -173,12 +173,12 @@ def base_conditions(q: dict) -> list[dict]:
                             **({"preferred": True} if r.get("preferred") else {})})
             seen |= set(r["standardIds"])
             if r["field"] == "skillIds":
-                seen.update(m for s in r["standardIds"] for m in member_skill_ids().get(s, []))
+                seen.update(m for s in r["standardIds"] for m in query.member_skill_ids().get(s, []))
     for field, kind in FACT.items():              # 되묻기 보기를 고른 응답은 resolved 가 비어 filters 에만 조건이 있음
         if ids := [i for i in f.get(field) or [] if i not in seen]:
             out.append({"field": field, "ids": ids, "label": ", ".join(map(name, ids)), "kind": kind})
             if field == "skillIds":
-                seen.update(m for s in ids for m in member_skill_ids().get(s, []))
+                seen.update(m for s in ids for m in query.member_skill_ids().get(s, []))
     if s := t.get("similarToProjectId"):
         n = name(s)
         wa = "과" if "가" <= n[-1:] <= "힣" and (ord(n[-1]) - 0xAC00) % 28 else "와"

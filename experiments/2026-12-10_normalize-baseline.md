@@ -168,22 +168,22 @@ PROFILES='data/template/profiles/*.md'   # 따옴표 필수: 셸이 펼치지 �
 GOLD=data/template/gold_normalize.jsonl
 
 # 호출 없음
-python generator/check.py data/template/profiles data/template/gold_normalize.jsonl
-python generator/check.py data/test/profiles data/test/gold_test.jsonl
-python eval/calibration.py
-python eval/candidates.py --profiles "$PROFILES" --gold "$GOLD"
+python -m generator.check data/template/profiles data/template/gold_normalize.jsonl
+python -m generator.check data/test/profiles data/test/gold_test.jsonl
+python -m eval.calibration
+python -m eval.candidates --profiles "$PROFILES" --gold "$GOLD"
 
 # Jev 호출
-python eval/pipeline.py --profiles "$PROFILES" --gold "$GOLD"
-python eval/judge.py --target 50 --seed 3 --no-cache --name repeat1 --profiles "$PROFILES" --gold "$GOLD"
-python eval/judge.py --target 50 --seed 3 --no-cache --name repeat2 --profiles "$PROFILES" --gold "$GOLD"
-python eval/judge.py --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
+python -m eval.pipeline --profiles "$PROFILES" --gold "$GOLD"
+python -m eval.judge --target 50 --seed 3 --no-cache --name repeat1 --profiles "$PROFILES" --gold "$GOLD"
+python -m eval.judge --target 50 --seed 3 --no-cache --name repeat2 --profiles "$PROFILES" --gold "$GOLD"
+python -m eval.judge --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
 
 # 모델 비교 (모델마다 하나씩 차례로)
 for m in jev gemini_decision openai_decision gpt gemini; do
-  python eval/judge.py --target 2000 --seed 7 --no-cache --model $m --name s_$m --profiles "$PROFILES" --gold "$GOLD"
+  python -m eval.judge --target 2000 --seed 7 --no-cache --model $m --name s_$m --profiles "$PROFILES" --gold "$GOLD"
 done
-python eval/compare_models.py jev gemini_decision openai_decision gpt gemini   # 6번 비교표·유형별 표
+python -m eval.compare_models jev gemini_decision openai_decision gpt gemini   # 6번 비교표·유형별 표
 ```
 
 - 결과는 out/judge/s_<모델>.jsonl과 s_<모델>.summary.json(호출 수·토큰·비용·시간)에 남습니다.

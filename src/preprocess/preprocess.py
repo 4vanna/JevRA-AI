@@ -26,7 +26,7 @@ from typing import Iterator
 
 import yaml
 
-from parser import ASSIGNMENT_COLUMNS, PROJECT_COLUMNS, PROJECT_PERIODS, ParsedProfile, TableRow
+from src.preprocess.parser import ASSIGNMENT_COLUMNS, PROJECT_COLUMNS, PROJECT_PERIODS, ParsedProfile, TableRow
 
 # 저장소 구조: src/preprocess/preprocess.py → config/standard.yml (환경변수 STANDARD_PATH로 바꿀 수 있음)
 STANDARD_PATH = os.environ.get(

@@ -1,9 +1,9 @@
 """별칭 누적 효과: 빈 별칭 저장소에서 프로필을 배치로 나눠 별칭을 켠 채 차례로 정규화 → 배치별 Jev 호출 수·HR 비율·정밀도
 
 사용법 (저장소 루트에서):
-    python eval/alias_batches.py --name model        # 모델 별칭만 (자동 확정 답이 쌓임)
-    python eval/alias_batches.py --hr --name hr      # + 배치가 끝나면 HR이 HR 검토 건을 정답으로 확정했다고 보고 HR 별칭 저장
-    python eval/alias_batches.py --plot model hr experiments/alias_batches.png   # 저장된 결과 → 그래프 (호출 없음)
+    python -m eval.alias_batches --name model        # 모델 별칭만 (자동 확정 답이 쌓임)
+    python -m eval.alias_batches --hr --name hr      # + 배치가 끝나면 HR이 HR 검토 건을 정답으로 확정했다고 보고 HR 별칭 저장
+    python -m eval.alias_batches --plot model hr experiments/alias_batches.png   # 저장된 결과 → 그래프 (호출 없음)
 
     별칭 저장소는 out/eval/alias_<name>/ 에 새로 만든다 (out/alias/ 운영 별칭은 건드리지 않음)
     요청마다 새 재사용 범위(memo)로 돌린다: 서버에서 프로필 하나 = 요청 하나와 같게
@@ -22,11 +22,10 @@ import sys
 import time
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src"))
-import pipeline  # noqa: E402
-import alias  # noqa: E402  (pipeline이 경로를 넣은 뒤)
-import decide  # noqa: E402
-import judge  # noqa: E402
+from src import pipeline
+from src.normalize import alias
+from src.normalize import decide
+from src.normalize import judge
 
 
 SERIES = {"model": ("모델 별칭만", "#257de0", "o"), "hr": ("+ HR 확정 별칭", "#f47230", "s")}   # dataviz 기본 팔레트 1·2번 (검증 통과)

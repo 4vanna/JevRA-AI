@@ -3,14 +3,11 @@
     python -m unittest tests/test_rules.py
 """
 import os
-import sys
 import unittest
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
-import candidates as C  # noqa: E402
-from preprocess import make_key, preprocess_skill  # noqa: E402
+from src.normalize import candidates as C
+from src.preprocess.preprocess import make_key, preprocess_skill  # noqa: E402
 
 
 def team(raw, start):

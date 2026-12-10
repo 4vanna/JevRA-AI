@@ -1,8 +1,8 @@
 """#182 실제 LLM 회귀 평가. 원문·바꿔 쓴 요청·반대 사례를 함께 확인한다.
 기술 교체·비교 기준 교체(1번)를 본다.
 
-python eval/query_followup_qa.py
-CHATBOT_PARSE_MODEL=<모델> python eval/query_followup_qa.py   (2번: 질문 해석 모델을 바꿔 비교)
+python -m eval.query_followup_qa
+CHATBOT_PARSE_MODEL=<모델> python -m eval.query_followup_qa   (2번: 질문 해석 모델을 바꿔 비교)
 네트워크/LLM 호출이 있다. 개발용 평가이며 시험용 데이터는 읽지 않는다.
 단위 테스트의 mock과 별도로, query.respond의 전체 질문 해석을 실행한다.
 결과: out/eval/query_followup_qa.jsonl. 기대값은 모델 입력에 넣지 않는다.
@@ -14,11 +14,9 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'src/chatbot'))
-import query
+from src.chatbot import query
 
 BASE = {'type': 'query', 'intent': 'employee_search', 'filters': {'skillIds': ['S002'], 'minCareerYears': 5,
         'careerScope': 'total'}, 'target': {}, 'limit': 3}
