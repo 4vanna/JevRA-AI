@@ -279,6 +279,12 @@ CHAT_VERSION = 2   # 1: json_object, 2: Structured Outputs + 보기에 없는 �
 ENUM_MAX = 1000     # OpenAI Structured Outputs: 스키마 전체 enum 값 1000개 이하. 넘으면 choice를 enum 없이 (보기 밖 답은 _from_chat이 HR로)
 
 
+def _undecidable_ok(qs: dict) -> dict:
+    """응답 검사용 질문: 거절·보기 밖 답을 바꾼 판단 불가(HR 라벨)를 보기에 없는 질문(기술 종류)에서도 받는다.
+    안 받으면 그 요청에 묶인 다른 질문까지 모두 실패한다. 기술 종류 답이 라벨이면 그 기술만 HR (_judge_calls)"""
+    return {q: {**spec, "criteria": {**spec.get("criteria", {}), "HR_REVIEW:UNDECIDABLE": "판단 불가"}} for q, spec in qs.items()}
+
+
 def _chat_instructions(spec: dict) -> str:
     """보기에 없는 라벨(EXCLUDED·HR_REVIEW)을 가리키는 기준 줄은 뺀다 (기술 종류 질문: 라벨 없이 종류만 고름).
     Jev는 보기 안에서만 골라 문제가 안 되지만, LLM은 그 기준을 보고 보기 밖 라벨을 답한다."""
@@ -306,7 +312,7 @@ def _chat(cfg: dict, payload: dict) -> tuple[dict, dict]:
             "messages": [{"role": "system", "content": CHAT_SYSTEM}, {"role": "user", "content": user}]}
     if cfg.get("temperature") is not None:
         body["temperature"] = cfg["temperature"]
-    return body, qs
+    return body, _undecidable_ok(qs)
 
 
 def _from_chat(resp: dict, questions: dict) -> dict:
@@ -338,7 +344,7 @@ def _openai_decision(cfg: dict, payload: dict) -> tuple[dict, dict]:
             "questions": [{"type": "choice", "name": q, "instructions": spec["instructions"],
                            "choices": [{"value": k, "description": v} for k, v in spec["criteria"].items()]}
                           for q, spec in qs.items()]}
-    return body, qs
+    return body, _undecidable_ok(qs)
 
 
 def _from_openai_decision(resp: dict, questions: dict) -> dict:
