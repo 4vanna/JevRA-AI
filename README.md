@@ -117,6 +117,7 @@ interpret ─(되묻기·안내)→ 끝
 python eval/compare.py                  # 질의 해석: 개발용·개발용2·검증용 요약 (검증용은 합계만)
 python eval/questions.py --set dev2     # 질의 해석 한 세트 자세히
 python eval/recommend.py                # 룰베이스 추천 검증: 적재 데이터(data/template)로 정해 둔 질문 → 순위·축 검사 (LLM·Jev 없음, out/eval/recommend.json)
+python eval/recommend_rules.py          # 추천 수치 독립 대조·민감도·경력순/관련 행 수순 비교 (개발용만, LLM·Jev 없음)
 ```
 
 - 질문 세트(`data/questions/`)와 기준은 [docs/question_set.md](docs/question_set.md). 고칠 때는 개발용·개발용2만 보고, 검증용은 합계만 봅니다. 시험용은 쓰지 않습니다.
