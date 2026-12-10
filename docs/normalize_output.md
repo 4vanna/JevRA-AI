@@ -3,7 +3,7 @@
 파이프라인(`src/pipeline.py`)이 프로필 하나마다 만드는 결과입니다. 분기·출력 규칙은 `src/normalize/decide.py`에 있습니다.
 
 ```bash
-python src/pipeline.py data/generated/V072.md --out out   # → out/normalized/V072.json
+python -m src.pipeline data/generated/V072.md --out out   # → out/normalized/V072.json
 ```
 
 ## 분기

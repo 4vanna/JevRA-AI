@@ -27,8 +27,8 @@ import datetime as dt
 import math
 import re
 
-import backend
-from project_period import project_status
+from src.chatbot import backend
+from src.chatbot.project_period import project_status
 
 ID_FIELDS = ("skillIds", "roleIds", "domainIds", "clientIds", "projectIds")
 UNSUPPORTED = {"jobIds": "직무", "skillsetIds": "스킬셋", "certificationIds": "자격증", "jobGradeIds": "직급", "teamIds": "팀",

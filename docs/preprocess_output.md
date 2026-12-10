@@ -5,7 +5,7 @@
 폼 JSON의 `line`은 전체 표·목록 섹션에서 중복 없는 1 이상의 정수입니다. 생략하거나 `null`로 보내면 명시된 번호를 피해서 자동 할당합니다. 중복·잘못된 번호는 파싱 오류로 거부하며, 정규화 API는 `422 PARSE_FAILED`를 반환합니다.
 
 ```bash
-python src/preprocess/run.py data/generated/V001.md --out out   # → out/parsed, out/preprocessed, (실패 시) out/errors.json
+python -m src.preprocess.run data/generated/V001.md --out out   # → out/parsed, out/preprocessed, (실패 시) out/errors.json
 ```
 
 - 최상위 키는 데이터 정리(v 3.0)의 표 이름과 같습니다

@@ -16,7 +16,6 @@ import contextlib
 import logging
 import os
 import re
-import sys
 import tempfile
 from datetime import date
 
@@ -26,16 +25,14 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(ROOT, "src", d) for d in ("chatbot", "normalize", "preprocess")] + [os.path.join(ROOT, "src")]
-import agent  # noqa: E402
-import alias  # noqa: E402
-import backend  # noqa: E402
-import judge  # noqa: E402
-import pipeline  # noqa: E402
-import standards  # noqa: E402
-from candidates import entity_types  # noqa: E402
-from preprocess import standard_snapshot  # noqa: E402
+from src.chatbot import agent
+from src.normalize import alias
+from src.chatbot import backend
+from src.normalize import judge
+from src import pipeline
+from src import standards
+from src.normalize.candidates import entity_types  # noqa: E402
+from src.preprocess.preprocess import standard_snapshot  # noqa: E402
 
 log = logging.getLogger("jevra")
 

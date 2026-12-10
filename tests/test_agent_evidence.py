@@ -2,14 +2,12 @@
 import copy
 import os
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/chatbot"))
-import agent  # noqa: E402
-import evidence  # noqa: E402
+from src.chatbot import agent
+from src.chatbot import evidence
 
 MD = """# 구성원 V001
 ## 프로젝트 수행이력

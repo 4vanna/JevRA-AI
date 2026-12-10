@@ -3,13 +3,11 @@
     cd ai && python -m unittest tests.test_link_check
 """
 import os
-import sys
 import unittest
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src", "chatbot"))
-import query  # noqa: E402
-from llm import LLMError  # noqa: E402
+from src.chatbot import query
+from src.chatbot.llm import LLMError  # noqa: E402
 
 REQ = {"question": "결제 시스템 설계 경험 있는 Java 개발자", "askedAt": "2026-12-04"}
 COND = {"field": "projectIds", "text": "결제 시스템 설계", "alias": "", "marked": False, "keywords": ["결제"]}

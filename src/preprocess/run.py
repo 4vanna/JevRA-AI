@@ -1,8 +1,8 @@
 """프로필 파일 → 1차 파싱 JSON → 2차 전처리 JSON + 요약
 
 사용법 (저장소 루트에서):
-    python src/preprocess/run.py data/generated/*.md --out out
-    python src/preprocess/run.py 폼입력.json --out out      # 폼 입력: 파싱 후 JSON 모양 → 파싱 건너뜀
+    python -m src.preprocess.run data/generated/*.md --out out
+    python -m src.preprocess.run 폼입력.json --out out      # 폼 입력: 파싱 후 JSON 모양 → 파싱 건너뜀
 
 출력:
     out/parsed/<파일ID>.json        1차: 파싱 결과 (원문 그대로 표 행으로 나눈 것)
@@ -15,8 +15,8 @@ import dataclasses
 import json
 import os
 
-from parser import load_parsed, parse_profile
-from preprocess import preprocess_profile
+from src.preprocess.parser import load_parsed, parse_profile
+from src.preprocess.preprocess import preprocess_profile
 
 
 def save_json(data, out_dir: str, file_id: str) -> str:

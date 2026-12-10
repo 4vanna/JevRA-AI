@@ -3,14 +3,12 @@ import copy
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/chatbot"))
-import agent  # noqa: E402
-import search  # noqa: E402
+from src.chatbot import agent
+from src.chatbot import search
 
 
 def project(pid, skills, roles, **kw):
@@ -94,8 +92,7 @@ class SearchTest(unittest.TestCase):
 
     def test_eval_scores_short_term_and_staffing_differently(self):
         """검색 범위가 다르니 채점도 다르게: 단기 지원을 투입으로 읽으면 틀림 (eval/questions.py, #165)"""
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
-        import questions
+        from eval import questions
         self.assertFalse(questions.same_intent("short_term_support", "available_staff"))
         self.assertTrue(questions.same_intent("available_staff", "available_staff"))
 

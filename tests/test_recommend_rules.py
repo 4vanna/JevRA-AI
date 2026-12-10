@@ -3,15 +3,13 @@ import copy
 import itertools
 import json
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
-import recommend_reference as reference
-import recommend_rules as rules
-import score
+from eval import recommend_reference as reference
+from eval import recommend_rules as rules
+from src.chatbot import score
 
 STANDARD = {"skill": [{"id": "S1", "name": "Java"}],
             "member_skill": [{"id": "MS1", "name": "Java"}, {"id": "MS2", "name": "Java"}],
@@ -89,7 +87,7 @@ class PipelineOracleTest(unittest.TestCase):
     def evaluate(self, case, people):
         standard_links = ({"REF": ["CSTD"]}, {"REF": ["DSTD"]})
         with patch.object(rules.evaluate, "member_skill_ids", return_value={"S1": ["MS1"]}), \
-                patch("query.member_skill_ids", return_value={"S1": ["MS1"]}), \
+                patch('src.chatbot.query.member_skill_ids', return_value={"S1": ["MS1"]}), \
                 patch.object(rules.evaluate, "project_links", return_value=standard_links), \
                 patch.object(score, "project_links", return_value=standard_links):
             actual = rules.evaluate.run({"query": case["query"], "askedAt": rules.ASKED},

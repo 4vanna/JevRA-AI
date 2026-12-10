@@ -25,9 +25,12 @@
 """
 from __future__ import annotations
 
+from src.chatbot.catalog import names
+from src.chatbot import query
+
 from statistics import mean
 
-import backend
+from src.chatbot import backend
 
 QUESTION = "어떤 기술을 기준으로 평균과 비교할까요?"
 OPTIONS = 3
@@ -63,9 +66,7 @@ def _asked(focus: dict) -> bool:
 
 
 def _no_basis(me: dict, focus: dict) -> dict:
-    from query import member_skill_ids   # 보유기술 → 기술 ID (보기를 고르면 질문 조건 skillIds 로 들어감)
-    to_skill = {m: s for s, ms in member_skill_ids().items() if s.startswith("S") for m in ms or []}
-    from agent import names
+    to_skill = {m: s for s, ms in query.member_skill_ids().items() if s.startswith("S") for m in ms or []}
     n, held = names(), me.get("memberSkills") or {}
     skills = dict.fromkeys(to_skill[m] for m in sorted(held, key=lambda m: -held[m]) if m in to_skill)
     asked = list(dict.fromkeys([*(focus.get("names") or []), *(n.get(s, s) for s in focus.get("skillsetIds") or [])]))
@@ -87,12 +88,10 @@ def run(args: dict, prev: dict) -> dict:
         return {"status": "error", "kind": e.kind, "error": str(e)}
     if not b:
         return _no_basis(me, focus)
-    from agent import names
-    from query import member_skill_ids
     n = names()
     name = n.get(b["id"], b["id"])
     if b["type"] == "memberSkill":                                     # 보유기술 이름 대신 질문한 기술 이름 (되묻기로 기술이 늘어도 비교한 것)
-        ms = member_skill_ids()
+        ms = query.member_skill_ids()
         name = next((label for s, label in zip(focus.get("skillIds") or [], focus.get("names") or []) if b["id"] in (ms.get(s) or [])), name)
         metrics = [{"key": "level", "label": f"{name} 숙련도"}, {"key": "years", "label": "총 경력(년)"}]
         years = "careerYears"

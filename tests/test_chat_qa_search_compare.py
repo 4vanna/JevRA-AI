@@ -1,16 +1,14 @@
 """JEV-261: 실제 QA에서 발견한 검색 조건·비교 기준의 회귀 테스트. 네트워크 호출 없음."""
 import os
-import sys
 import unittest
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'chatbot'))
-import agent
-import backend
-import compare
-import evaluate
-import query as Q
-import search
+from src.chatbot import agent
+from src.chatbot import backend
+from src.chatbot import compare
+from src.chatbot import evaluate
+from src.chatbot import query as Q
+from src.chatbot import search
 
 
 class SearchCompareQATest(unittest.TestCase):
@@ -67,7 +65,9 @@ class SearchCompareQATest(unittest.TestCase):
         self.assertEqual(out['candidates'], [])
 
     def test_display_name_is_not_job_id_when_fields_are_reordered(self):
-        with mock.patch.object(agent, '_standard', return_value={'skillset': [
+        agent.names.cache_clear()
+        self.addCleanup(agent.names.cache_clear)
+        with mock.patch('src.chatbot.catalog._standard', return_value={'skillset': [
                 {'id': 'SS10', 'job_id': 'J03', 'name': 'Software Architect'}]}):
             self.assertEqual(agent.names()['SS10'], 'Software Architect')
 
@@ -109,7 +109,7 @@ class SearchCompareQATest(unittest.TestCase):
         focus = {'skillIds': [], 'memberSkillIds': ['MS050'], 'skillsetIds': [], 'names': ['LangChain']}
         with mock.patch.object(backend, 'capabilities', return_value=me), \
                 mock.patch.object(backend, 'holders', return_value=[{'employeeId': 'B', 'level': 2}]) as holders, \
-                mock.patch('query.member_skill_ids', return_value={'S077': ['MS077']}):
+                mock.patch('src.chatbot.query.member_skill_ids', return_value={'S077': ['MS077']}):
             out = compare.run({'focus': focus}, {'search_people': {'candidates': [{'employeeId': 'A'}]}})
         self.assertEqual(out['status'], 'ask')
         self.assertIn('LangChain', out['ask']['question'])

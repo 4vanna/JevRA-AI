@@ -1,7 +1,7 @@
 """#188 추천 수치 대조·민감도·단순 정렬 비교. 개발용만, 네트워크·모델 호출 없음.
 
-python eval/recommend_rules.py --out out/eval/recommend-rules.json
-python eval/recommend_rules.py --snapshot out/eval/recommend.json  # #193 이전 저장 결과와 6개 질문 회귀 비교
+python -m eval.recommend_rules --out out/eval/recommend-rules.json
+python -m eval.recommend_rules --snapshot out/eval/recommend.json  # #193 이전 저장 결과와 6개 질문 회귀 비교
 """
 from __future__ import annotations
 
@@ -15,9 +15,9 @@ import re
 import subprocess
 import sys
 
-from recommend import ASKED, DATA, QUESTIONS, ROOT, evaluate, people, query, search
-from preprocess import _standard
-from recommend_reference import Policy, calculate, skill_mapping
+from eval.recommend import ASKED, DATA, QUESTIONS, ROOT, evaluate, people, query, search
+from src.preprocess.preprocess import _standard
+from eval.recommend_reference import Policy, calculate, skill_mapping
 
 KINDS = {"skillIds": "기술", "memberSkillIds": "기술", "roleIds": "역할", "clientIds": "고객사",
          "domainIds": "도메인", "projectIds": "프로젝트"}
@@ -104,7 +104,7 @@ class Checks:
 
 def audit_inputs(everyone, standard, checks):
     """개발용 템플릿 표 행·정답 ID로 입력을 별도 대조한다. loader의 parser/등급 함수는 쓰지 않는다."""
-    from recommend_reference import links
+    from eval.recommend_reference import links
     gold = {}
     path = Path(DATA) / "gold_normalize.jsonl"
     for line in path.read_text(encoding="utf-8").splitlines():

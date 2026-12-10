@@ -1,20 +1,18 @@
 """#193: 월 경계 일치·검색 결과 독립성·원문 동시 요청과 요청별 토큰을 검증한다."""
 import copy
 from pathlib import Path
-import sys
 import threading
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import main
-import aggregate
-import backend
-import evidence
-import score
-import search
-from parser import parse_markdown
-from project_period import project_status
+from src.chatbot import aggregate
+from src.chatbot import backend
+from src.chatbot import evidence
+from src.chatbot import score
+from src.chatbot import search
+from src.preprocess.parser import parse_markdown
+from src.chatbot.project_period import project_status
 
 
 class ProjectStatusTest(unittest.TestCase):

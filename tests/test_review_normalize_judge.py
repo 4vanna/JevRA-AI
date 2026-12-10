@@ -4,19 +4,15 @@
 """
 import collections
 import os
-import sys
 import unittest
 from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
-import alias  # noqa: E402
-import candidates  # noqa: E402
-import decide  # noqa: E402
-import judge  # noqa: E402
-from test_judge_client import NO_RULE, Base, answer, mention, ok  # noqa: E402
+from src.normalize import alias
+from src.normalize import candidates
+from src.normalize import decide
+from src.normalize import judge
+from tests.test_judge_client import NO_RULE, Base, answer, mention, ok  # noqa: E402
 
 
 def result(by, decision="C05", **extra):

@@ -23,8 +23,9 @@ import threading
 
 import yaml
 
-from candidates import ROOT, _standard, clients_in_name, entity_types, key_of, make_key, row_client_ids, year_conflict
-from json_store import write_bytes_files
+from src.normalize.candidates import ROOT, _standard, clients_in_name, entity_types, key_of, make_key, row_client_ids, year_conflict
+from src.normalize.model_settings import auto_threshold
+from src.preprocess.json_store import write_bytes_files
 
 ALIAS_PATH = os.path.join(ROOT, "out", "alias", "aliases.jsonl")
 BE_ALIAS_PATH = os.path.join(ROOT, "out", "alias", "be_aliases.json")
@@ -122,8 +123,7 @@ def save(m: dict, decision: str, source: str, confidence: float = 1.0, decided_b
 def _save(m: dict, decision: str, source: str, confidence: float, decided_by: str | None) -> bool:
     """모델 판정은 표준 ID이면서 확신도가 그 모델·유형의 자동 확정 기준값 이상만 저장 (출력의 AUTO와 같은 기준).
     HR 판정은 라벨도 저장. 저장했으면 True."""
-    import judge                                     # judge가 alias를 불러서, 순환을 피해 여기서
-    t = None if source == "hr" else judge.auto_threshold(source, m["type"])
+    t = None if source == "hr" else auto_threshold(source, m["type"])
     if source != "hr" and (decision in LABELS or t is None or confidence < t):
         return False
     e = {"type": m["type"], "key": m["key"], "context": context_key(m), "decision": decision, "source": source,

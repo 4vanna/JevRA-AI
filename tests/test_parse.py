@@ -8,15 +8,13 @@ import collections
 import glob
 import os
 import re
-import sys
 import tempfile
 import unittest
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "src", "preprocess")]
-from parser import load_parsed, parse_profile  # noqa: E402
-from preprocess import assignment_items, preprocess_profile, preprocess_roles, preprocess_skills  # noqa: E402
-import run  # noqa: E402
+from src.preprocess.parser import load_parsed, parse_profile  # noqa: E402
+from src.preprocess.preprocess import assignment_items, preprocess_profile, preprocess_roles, preprocess_skills  # noqa: E402
+from src.preprocess import run
 
 SAMPLE_DIR = os.environ.get("SAMPLE_DIR", os.path.join(ROOT, "..", "..", "Test", "masked_profiles_10"))
 TABLES = ("projects", "assignments", "formal_skills", "job_skillsets", "career_summary", "profile_jobs", "certifications")
@@ -120,7 +118,7 @@ class FormLineTest(unittest.TestCase):
                 load_parsed({"file_id": "F", "projects": [{"line": line, "cells": {}}]})
 
     def test_mixed_lines_preserve_normalized_mentions(self):
-        import pipeline
+        from src import pipeline
         data = {"file_id": "F", "formal_skills": [
             {"line": 1, "cells": {"분류": "언어", "기술": "Java"}},
             {"cells": {"분류": "언어", "기술": "Python"}}]}
@@ -147,7 +145,7 @@ class FailureTest(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(d, "errors.json")))
 
     def test_pipeline_stage(self):
-        import pipeline
+        from src import pipeline
         with tempfile.TemporaryDirectory() as d:
             bad = os.path.join(d, "BAD.md")
             with open(bad, "wb") as f:

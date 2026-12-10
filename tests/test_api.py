@@ -3,7 +3,6 @@
     python -m unittest tests/test_api.py
 """
 import os
-import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -11,13 +10,12 @@ from unittest import mock
 from fastapi.testclient import TestClient
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, ROOT)
 import main  # noqa: E402
 import copy  # noqa: E402
 
 from main import agent, alias, backend, judge, pipeline, standards  # noqa: E402
-from preprocess import _standard  # noqa: E402
-import preprocess  # noqa: E402
+from src.preprocess.preprocess import _standard  # noqa: E402
+from src.preprocess import preprocess
 
 client = TestClient(main.app)
 PROFILE = os.path.join(ROOT, "data", "generated", "V072.md")
@@ -153,7 +151,7 @@ class StandardsTest(unittest.TestCase):
         std = preprocess._standard()
         self.assertEqual(std["member_skill"][0]["category"], tc["category"])            # 분류 ID → 분류 이름
         self.assertTrue(std["project"][0]["start_date"])
-        from candidates import index, key_of
+        from src.normalize.candidates import index, key_of
         self.assertEqual(index("SKILL").exact[key_of("SKILL", "자바")], {erd["skill"][0]["id"]})   # 한글 기술명 → 규칙 확정
         role = {"type": "ROLE", "key": key_of("ROLE", "인프라SA"), "context": {}}
         self.assertEqual(alias.lookup(role)["decision"], "R05")                          # BE 별칭

@@ -24,15 +24,12 @@ from __future__ import annotations
 import functools
 import json
 import math
-import os
 import re
-import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize"), os.path.join(HERE, "..")]   # ..: src/grade.py
-from candidates import FULL_LIST_MAX, index, key_of, record, resolve  # noqa: E402
-from llm import LLMError, env, llm_json  # noqa: E402
-from preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
+from src.normalize import judge
+from src.normalize.candidates import FULL_LIST_MAX, index, key_of, record, resolve  # noqa: E402
+from src.chatbot.llm import LLMError, env, llm_json  # noqa: E402
+from src.preprocess.preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
 
 # 조건 칸 → 정규화 유형 (확정 규칙·후보 목록)
 FIELD_TYPE = {"skillIds": "SKILL", "roleIds": "ROLE", "domainIds": "DOMAIN", "clientIds": "CLIENT", "projectIds": "PROJECT",
@@ -342,7 +339,6 @@ def generic_ids(kind: str, text: str, question: str = "") -> list[str]:
     return [x["id"] for x in hits]
 
 
-
 def _mention(i: int, field: str, text: str, question: str) -> dict:
     kind = FIELD_TYPE[field]
     return mention(kind, "q", field, i, ITEM.get(kind, base_item)(text), {"question": question})
@@ -567,7 +563,6 @@ JEV_RELATED = 0.5             # LLM②가 못 골라도 Jev 2단계 관련 확�
 def jev_candidates(kind: str, text: str) -> dict[str, float]:
     """관련 표준을 250개씩 동시에 묻는다. 대체 모델도 호출에 실패하면 빈 후보를 쓴다. 코드 오류는 전파한다."""
     from concurrent.futures import ThreadPoolExecutor
-    import judge
     by_name: dict[str, list[str]] = {}
     for r in _standard()[TYPE_SECTION[kind]]:
         if "id" in r and isinstance(n := r.get("name"), str) and n:

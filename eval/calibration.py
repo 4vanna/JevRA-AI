@@ -1,6 +1,6 @@
 """유형별 확신도 보정: 정규화 결과(data/template/normalized) × 정답지 → 확신도 구간별 Jev 1순위 정답률, 기준값별 자동화율·정밀도. 호출 없음
 
-    python eval/calibration.py [데이터 폴더]
+    python -m eval.calibration [데이터 폴더]
 
 구간 정답률 = 표준 ID·EXCLUDED 로 답한 건만 (HR 라벨 답은 기준값과 무관하게 HR → '라벨답'으로 따로)
 Jev 1순위 = AUTO 표준 ID / EXCLUDED / HR 라벨(NEW·UNDECIDABLE) / LOW_CONFIDENCE 는 제안 1순위

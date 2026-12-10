@@ -1,6 +1,6 @@
 """룰베이스 추천 검증 (#171): BE 적재 데이터(data/template)로 정해 둔 질문을 검색 → 평가 도구에 넣어 순위·축을 본다. LLM·Jev 없음
 
-    python eval/recommend.py
+    python -m eval.recommend
 
 사람별 상세 = 템플릿 MD + 정답지(표준 ID) + 숙련도 칸 (BE 가 정규화 결과로 적재한 모양과 같게, 대표 ID).
 질문은 질문 해석 결과(resolved·filters)를 직접 적는다 (해석 단계는 이 검증 범위 밖).
@@ -17,12 +17,11 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path[:0] = [os.path.join(ROOT, "src", "chatbot")]
-import evaluate  # noqa: E402  (src·preprocess 경로는 query 가 넣는다)
-import search  # noqa: E402
-from grade import proficiency  # noqa: E402
-from parser import parse_profile  # noqa: E402
-from score import project_links  # noqa: E402
+from src.chatbot import evaluate
+from src.chatbot import search
+from src.grade import proficiency  # noqa: E402
+from src.preprocess.parser import parse_profile  # noqa: E402
+from src.chatbot.score import project_links  # noqa: E402
 
 DATA = os.path.join(ROOT, "data", "template")
 ASKED = "2026-10-31"                                           # 생성 기준일

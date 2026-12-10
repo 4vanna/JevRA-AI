@@ -13,8 +13,7 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src/chatbot"))
-import agent  # noqa: E402
+from src.chatbot import agent
 
 
 FAKE_PREV = {
@@ -145,7 +144,7 @@ class StandaloneCliTest(unittest.TestCase):
 
             # 실제 subprocess 로도 단독 실행 가능
             proc = subprocess.run(
-                [sys.executable, str(ROOT / "src/chatbot/agent.py"), "aggregate_capabilities",
+                [sys.executable, "-m", "src.chatbot.agent", "aggregate_capabilities",
                  "--args", str(args_path), "--prev", str(prev_path)],
                 capture_output=True, text=True, check=False,
             )

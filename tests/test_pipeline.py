@@ -3,15 +3,13 @@
     python -m unittest tests/test_pipeline.py
 """
 import os
-import sys
 import unittest
 from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src"))
-import pipeline  # noqa: E402
-import decide  # noqa: E402
-import judge  # noqa: E402
+from src import pipeline
+from src.normalize import decide
+from src.normalize import judge
 
 PROFILE = os.path.join(ROOT, "data", "generated", "V072.md")
 

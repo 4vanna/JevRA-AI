@@ -6,17 +6,14 @@ import io
 import copy
 import json
 import os
-import sys
 import tempfile
 import unittest
 import urllib.error
 from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
-import alias  # noqa: E402
-import judge  # noqa: E402
+from src.normalize import alias
+from src.normalize import judge
 
 ANSWER = {"answers": {"q0": {"choice": "R01", "probabilities": {"R01": 0.9, "R02": 0.1}, "confidence": 0.9}},
           "usage": {"input_tokens": 100, "output_tokens": 0}}
