@@ -49,13 +49,21 @@ def name(sid) -> str:
 
 @functools.lru_cache(maxsize=None)
 def project_links() -> tuple[dict, dict]:
-    """프로젝트 ID → 고객사 ID들, 도메인 ID들 (표준 목록). 참여 기록에 BE 값이 없을 때(가짜 데이터)와 비슷한 경험의 기준 프로젝트에 쓴다"""
+    """프로젝트 ID → 고객사 ID들, 도메인 ID들 (표준 목록). 레코드에 값이 없을 때 쓴다"""
     clients, domains = collections.defaultdict(list), collections.defaultdict(list)
     for x in _standard().get("project_client") or []:
         clients[x["project_id"]].append(x["client_id"])
     for x in _standard().get("project_domain") or []:
         domains[x["project_id"]].append(x["domain_id"])
     return dict(clients), dict(domains)
+
+
+def project_reference(pid: str, records: list[dict], links=None) -> dict:
+    """비슷한 경험의 기준도 레코드 값 우선. 빈 목록은 그대로 둔다."""
+    clients, domains = links if links is not None else project_links()
+    ref = next((p for p in records if p.get("projectId") == pid), {})
+    return {"clientIds": ref["clientIds"] if "clientIds" in ref else clients.get(pid, []),
+            "domainIds": ref["domainIds"] if "domainIds" in ref else domains.get(pid, [])}
 
 
 def _month(asked_at: str) -> str:
@@ -82,14 +90,14 @@ def evidence(c: dict, query: dict, asked_at: str) -> list[dict]:
     return out
 
 
-def _hits(p: dict, f: dict, similar: str | None) -> int:
+def _hits(p: dict, f: dict, similar: str | None, reference: dict | None = None) -> int:
     """그 프로젝트가 맞춘 조건 수 (글에 쓸 프로젝트 순서용)"""
     n = sum(len(set(p.get(k) or []) & set(f.get(k) or [])) for k in ("skillIds", "roleIds", "clientIds", "domainIds"))
     n += p.get("projectId") in (f.get("projectIds") or [])
     if similar:
-        clients, domains = project_links()
+        ref = reference if reference is not None else project_reference(similar, [])
         n += p.get("projectId") == similar
-        n += bool(set(p["clientIds"]) & set(clients.get(similar, [])) or set(p["domainIds"]) & set(domains.get(similar, [])))
+        n += any(set(p[k]) & set(ref[k]) for k in ("clientIds", "domainIds"))
     return n
 
 
@@ -102,10 +110,12 @@ def _names(ids, wanted) -> str:
     return ", ".join(shown) + (f" 외 {len(rest) - MAX_LIST}개" if len(rest) > MAX_LIST else "")
 
 
-def candidate_text(c: dict, projects: list[dict], query: dict) -> str:
+def candidate_text(c: dict, projects: list[dict], query: dict, reference: dict | None = None) -> str:
     """후보 근거를 표준 이름으로 (Jev 질문의 instructions에 들어감)"""
     f = query.get("filters") or {}
     similar = (query.get("target") or {}).get("similarToProjectId")
+    if similar and reference is None:
+        reference = project_reference(similar, c.get("projects") or [])
     lines = []
     head = [f"경력 {c['careerYears']}년" if c.get("careerYears") is not None else "경력 정보 없음",
             f"투입 가능 {c['availableFrom']}부터" if c.get("availableFrom") else "투입 가능 시점 정보 없음"]
@@ -117,7 +127,7 @@ def candidate_text(c: dict, projects: list[dict], query: dict) -> str:
     if c.get("memberSkillIds"):
         lines.append(f"보유기술: {_names(c['memberSkillIds'], set(f.get('memberSkillIds') or []))}")
     order = sorted(projects, key=lambda p: p.get("end") or "9999", reverse=True)      # 최근 순 (진행 중이 맨 앞)
-    order = sorted(order, key=lambda p: -_hits(p, f, similar))                         # 조건에 맞는 것 먼저
+    order = sorted(order, key=lambda p: -_hits(p, f, similar, reference))              # 조건에 맞는 것 먼저
     if not projects:
         lines.append("프로젝트: 없음 (조건의 수행 시기에 맞는 프로젝트 없음)" if f.get("period") or f.get("projectStatus") else "프로젝트: 없음")
     for p in order[:MAX_PROJECTS]:
@@ -206,8 +216,11 @@ def judge_condition(c: dict, req: dict, cands: list[dict], calls: list) -> dict[
     크기 거절은 예비 모델(Gemini)로 넘기지 않는다 (무료 한도에 걸려 분 단위로 기다림)"""
     q = req["query"]
     state = f"판단할 조건: {c['label']} / 기준일: {req['askedAt']}"
+    similar = (q.get("target") or {}).get("similarToProjectId")
+    records = [*(req.get("projects") or []), *(p for x in cands for p in x.get("projects") or [])]
+    reference = project_reference(similar, records) if similar else None
     questions = {f"q{i}": {"type": "choice", "criteria": FIT,
-                           "instructions": ASK.format(label=c["label"], evidence=candidate_text(x, evidence(x, q, req["askedAt"]), q))}
+                           "instructions": ASK.format(label=c["label"], evidence=candidate_text(x, evidence(x, q, req["askedAt"]), q, reference))}
                  for i, x in enumerate(cands)}
     entry = {"condition": c["key"], "label": c["label"], "state": state, "questions": questions}
     t = time.time()

@@ -28,20 +28,19 @@ from datetime import date
 
 from query import member_skill_ids   # 먼저: src·preprocess·normalize 를 sys.path 에 넣는다
 from grade import PROFICIENCY, proficiency   # noqa: E402
-from score import TOP, base_conditions, candidate, evidence, project_links   # noqa: E402
+from score import TOP, base_conditions, candidate, evidence, project_links, project_reference   # noqa: E402
 
 K = len(PROFICIENCY)
 CAREER = {"key": "career", "label": "경력", "kind": "경력", "field": "careerYears", "ids": []}   # 조건 1개일 때 x 축
 
 
-def related(projects: list[dict], cond: dict) -> int:
+def related(projects: list[dict], cond: dict, records: list[dict] | None = None) -> int:
     """조건에 맞는 프로젝트 행 수"""
     ids = set(cond["ids"])
     if cond["field"] == "similarToProjectId":
-        clients, domains = project_links()
         ref = cond["ids"][0]
-        return sum(p.get("projectId") == ref or bool(set(p["clientIds"]) & set(clients.get(ref, []))
-                                                     or set(p["domainIds"]) & set(domains.get(ref, []))) for p in projects)
+        reference = project_reference(ref, records if records is not None else projects, project_links())
+        return sum(p.get("projectId") == ref or any(set(p[k]) & set(reference[k]) for k in ("clientIds", "domainIds")) for p in projects)
     return sum(bool(ids & {p.get("projectId"), *(p.get("skillIds") or []), *(p.get("roleIds") or []),
                            *p["clientIds"], *p["domainIds"]}) for p in projects)
 
@@ -84,9 +83,10 @@ def fill(cond: dict, q: dict, asked: str, people: list[dict], cands: list[dict],
             r["scores"][key] = None if c["availableFrom"] is None else float(c["availableFrom"] <= to)
         return
     triples = []
+    records = [p for c in cands for p in c.get("projects") or []]
     for person, c in zip(people, cands):
         ev = evidence(c, q, asked)
-        n = related(ev, cond)
+        n = related(ev, cond, records)
         triples.append((grade_of(cond, person, c, n), n, len(ev)))
     for r, v, (g, n, t) in zip(rows, axis_values(triples), triples):
         r["scores"][key] = v

@@ -205,10 +205,10 @@ INTENT_LABEL = {"available_staff": "투입 가능한 사람 찾기", "short_term
                 "employee_search": "조건에 맞는 사람 찾기"}
 OTHER = {"label": "기타 (직접 입력)", "other": True}   # 되묻기 보기 마지막에 항상
 
-MONTH = re.compile(r"다음\s*달|담달|이번\s*달|(?:\d{4}\s*년\s*|내년\s*|작년\s*|올해\s*)?\d{1,2}\s*월")
-TIME_INTENTS = ("available_staff", "short_term_support")   # "N월"을 투입 시점(availability)으로 보는 목적
+MONTH = re.compile(r"다음\s*달|담달|이번\s*달|(?:(?:\d{4}\s*년|내년|작년|올해)\s*(?:에\s*)?)?\d{1,2}\s*월")
 PERIOD = re.compile(r"작년|올해|최근\s*\d+\s*년")
 ENDED = re.compile(r"끝난|끝나|끝났|종료|마친|완료된")
+PERFORMED = re.compile(r"진행한|진행했던|했던|(?<![가-힣])한\b|수행|참여했던|참여한|" + ENDED.pattern)
 # 이어지는 질문에서 목적을 바꾸는 말: LLM이 다른 목적을 골랐고 질문에 그 목적의 말이 있을 때만 바꾼다 (없으면 앞 목적)
 INTENT_WORDS = {"similar_experience": r"비슷", "skill_distribution": r"분포|구성|인원\s*수|몇\s*명",
                 "project_review": ENDED.pattern, "growth_check": r"평균|연차\s*대비|정체",
@@ -229,7 +229,7 @@ def resolve_month(text: str | None, asked_at: str, past: bool = False) -> dict |
     if not text:
         return None
     y, m = int(asked_at[:4]), int(asked_at[5:7])
-    t = text.replace(" ", "")
+    t = re.sub(r"\s|(?<=년)에", "", text)
     if "다음달" in t or "담달" in t:
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
         return {"from": _ym(y, m), "to": _ym(y, m)}
@@ -268,6 +268,26 @@ def resolve_period(text: str | None, asked_at: str) -> dict | None:
     if year:
         return {"from": f"{year[1]}-01", "to": f"{year[1]}-12"}
     return resolve_month(text, asked_at)
+
+
+def time_filters(q: str, asked: str) -> dict:
+    """월마다 투입·수행을 나눈다. 수행 시기는 앞서 받은 투입 시점을 지우지 않는다."""
+    months = list(MONTH.finditer(q))
+    out = {}
+    for period in PERIOD.finditer(q):
+        if not any(m.start() <= period.start() < m.end() for m in months):
+            if span := resolve_period(period[0], asked):
+                out["period"] = span
+    for i, month in enumerate(months):
+        span = resolve_month(month[0], asked)
+        if not span:
+            continue
+        # 다음 시점·절까지의 지난 일 표현만 본다.
+        end = months[i + 1].start() if i + 1 < len(months) else len(q)
+        near = re.split(r"하고|[,.!?]|(?:그리고|이며)", q[month.end():end], maxsplit=1)[0][:24]
+        past = span["to"] < asked[:7] or bool(PERFORMED.search(near))
+        out["period" if past else "availability"] = resolve_month(month[0], asked, past=past)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -662,12 +682,7 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         filters["sameProject"] = parsed["sameProject"]
 
     num = lambda pat: int(m[1]) if (m := re.search(pat, q)) else None
-    month, period = MONTH.search(q), PERIOD.search(q)
-    avail = resolve_month(month[0], asked) if month else None
-    if avail:
-        filters["availability"] = avail
-    if period and (span := resolve_period(period[0], asked)):
-        filters["period"] = span
+    filters.update(time_filters(q, asked))
     if parsed.get("projectStatus"):                           # 프로젝트 상태: 질문 해석(LLM). 이어지는 질문은 앞 조건을 그대로 둠
         filters["projectStatus"] = parsed["projectStatus"]
     if c := parsed.get("career"):                              # 경력 (LLM①: 숫자·수준 → 년 범위). 이어지는 질문은 앞 조건을 그대로 둠
@@ -687,10 +702,6 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         intent = p if p != base["intent"] and re.search(INTENT_WORDS.get(p, r"$^"), q) else base["intent"]
     else:
         intent = parsed["intent"]                              # 목적은 질문 해석(LLM) 그대로
-    # "N월"은 투입 시점. 지난 달이거나 투입과 관계없는 목적이면 수행 시기 ("2023년 5월에 진행한 프로젝트")
-    if avail and (avail["to"] < asked[:7] or (parsed.get("branch") == "QUERY" and intent not in TIME_INTENTS)):
-        filters.pop("availability", None)
-        filters["period"] = resolve_month(month[0], asked, past=True)
     current = {(r["field"], r["text"]) for r in resolved}       # 이전 턴의 연결 조건은 이어받고, 지운 칸·이번에 다시 나온 것은 뺀다
     kept = [r for r in base.get("resolved") or [] if r.get("status") == "linked" and r.get("field") not in removed
             and (r["field"], r["text"]) not in current]

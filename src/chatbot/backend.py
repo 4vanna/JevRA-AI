@@ -148,7 +148,8 @@ def _person(d: dict) -> dict:
     prof = {s["memberSkillId"]: s["proficiency"] for s in held if s.get("memberSkillId") and s.get("proficiency") in (1, 2, 3)}
     projects = [{"projectId": p["projectId"], "name": p.get("projectName"),
                  "roleIds": _ids(p.get("roles"), "roleId"), "skillIds": _ids(p.get("skills"), "skillId"),
-                 "clientIds": _ids(p.get("clients"), "clientId"), "domainIds": _ids(p.get("domains"), "domainId"),
+                 **{field: _ids(p[key], sid) for key, field, sid in (("clients", "clientIds", "clientId"),
+                                                                    ("domains", "domainIds", "domainId")) if key in p},
                  "start": p.get("startDate") or p.get("startMonth"),
                  "end": None if p.get("isOngoing") else p.get("endDate") or p.get("endMonth")}
                 for p in d.get("participations") or [] if isinstance(p, dict) and p.get("projectId")]
