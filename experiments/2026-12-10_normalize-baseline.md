@@ -129,6 +129,10 @@ Jev가 판정한 22,713건 기준입니다. 규칙으로 끝난 37,074건은 제
 - **일반 LLM은 판정 API보다 비싸고 느립니다.** gpt는 정확도가 비슷하지만 비용이 jev의 약 9배이고, 스스로 적은 확신도가 높게 나와 위험 오류가 19건으로 가장 많습니다.
 - 기준값은 Jev 확신도로 보정한 값이라 다른 모델에는 최적이 아닐 수 있습니다. 다른 모델의 자동화율과 위험 오류는 같은 기준을 적용했을 때의 값입니다.
 
+**결정: 예비 모델을 gemini_decision → openai_decision으로 변경** (config/models.yml `fallback`)
+- 예비 모델 답은 기준값이 미측정이라 모두 HR 검토로 갑니다. 그래서 정확도보다 Jev 장애 때 막히지 않고 빨리 답하는 것이 중요합니다.
+- openai_decision은 호출 한도에 걸리지 않았고(p95 0.36초) 위험 오류가 가장 적습니다(1건). gemini_decision은 정확도가 가장 높지만 429 때문에 p95가 59초입니다.
+
 **참고: jev 전체 판정** (22,713건, 캐시 없이): 1순위 정답 94.9%, 호출 7,080번, 비용 $1.02, 2분 48초 (호출 중앙값 0.18초)
 
 ## 실험 중 찾아서 고친 문제
@@ -164,6 +168,7 @@ python eval/judge.py --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
 for m in jev gemini_decision openai_decision gpt gemini; do
   python eval/judge.py --target 2000 --seed 7 --no-cache --model $m --name s_$m --profiles "$PROFILES" --gold "$GOLD"
 done
+python eval/compare_models.py jev gemini_decision openai_decision gpt gemini   # 6번 비교표·유형별 표
 ```
 
 - 결과는 out/judge/s_<모델>.jsonl과 s_<모델>.summary.json(호출 수·토큰·비용·시간)에 남습니다.
