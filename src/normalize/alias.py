@@ -6,7 +6,7 @@
 값 = 표준 ID(HR은 라벨도) · 출처("hr" | 모델 키) · 확신도 · 판정 시각
 같은 키는 HR이 모델 판정보다 이기고, 출처가 같으면 나중 것이 이긴다.
 
-저장소: out/alias/aliases.jsonl (한 줄에 판정 하나, 덧붙이기만).
+저장소: out/alias/aliases.jsonl (한 줄에 판정 하나, 이전 기록을 보존해 원자적으로 교체).
 BE 별칭(ERD entity_alias)이 원본: 표준 목록 갱신 때 함께 받아 out/alias/be_aliases.json에 두고, AI 별칭보다 우선한다.
 is_active가 false인 BE 별칭은 같은 키의 AI 별칭까지 지운다 (BE에서 비활성화한 별칭으로 자동 확정하지 않게).
 문맥이 빈 BE 별칭은 모든 문맥에 쓴다: BE는 HR 묶음 확정 별칭을 묶음 키로 저장해 프로젝트·고객사·팀은 context_key가 빈 값이고,
@@ -19,16 +19,18 @@ import datetime
 import functools
 import json
 import os
+import threading
 
 import yaml
 
 from candidates import ROOT, _standard, clients_in_name, entity_types, key_of, make_key, row_client_ids, year_conflict
-from json_store import write_json_files
+from json_store import write_bytes_files, write_json_files
 from preprocess import standard_update
 
 ALIAS_PATH = os.path.join(ROOT, "out", "alias", "aliases.jsonl")
 BE_ALIAS_PATH = os.path.join(ROOT, "out", "alias", "be_aliases.json")
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
+_save_lock = threading.RLock()
 
 
 @functools.lru_cache(maxsize=None)
@@ -120,6 +122,12 @@ def lookup(m: dict) -> dict | None:
 
 
 def save(m: dict, decision: str, source: str, confidence: float = 1.0, decided_by: str | None = None) -> bool:
+    """동시 저장을 직렬화한다. 같은 HR 결정의 재전송은 저장 성공으로 인정한다."""
+    with _save_lock:
+        return _save(m, decision, source, confidence, decided_by)
+
+
+def _save(m: dict, decision: str, source: str, confidence: float, decided_by: str | None) -> bool:
     """모델 판정은 표준 ID이면서 확신도가 그 모델·유형의 자동 확정 기준값 이상만 저장 (출력의 AUTO와 같은 기준).
     HR 판정은 라벨도 저장. 저장했으면 True."""
     import judge                                     # judge가 alias를 불러서, 순환을 피해 여기서
@@ -131,10 +139,20 @@ def save(m: dict, decision: str, source: str, confidence: float = 1.0, decided_b
          "raw": m["raw"], "mention_id": m["mention_id"]}
     if decided_by:
         e["decided_by"] = decided_by                     # HR 담당자 ID (감사 기록)
-    os.makedirs(os.path.dirname(ALIAS_PATH), exist_ok=True)
-    with open(ALIAS_PATH, "a", encoding="utf-8") as f:
-        f.write(json.dumps(e, ensure_ascii=False) + "\n")
-    _put(_table(), e)
+    content = ""
+    if os.path.exists(ALIAS_PATH):
+        with open(ALIAS_PATH, encoding="utf-8") as f:
+            content = f.read()
+    if source == "hr":
+        previous = next((r for line in reversed(content.splitlines()) if line.strip()
+                         and (r := json.loads(line)).get("source") == "hr"
+                         and r.get("mention_id") == m["mention_id"]
+                         and (r.get("type"), r.get("key"), r.get("context")) == _k(m)), None)
+        if previous and all(previous.get(k) == e.get(k) for k in ("decision", "mention_id", "decided_by")):
+            return True
+    content = content.rstrip("\n") + ("\n" if content else "") + json.dumps(e, ensure_ascii=False) + "\n"
+    write_bytes_files({ALIAS_PATH: content.encode("utf-8")})
+    _table.cache_clear()
     return True
 
 

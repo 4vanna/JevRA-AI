@@ -524,6 +524,7 @@ def interpret(s: State) -> State:
     try:
         r = respond(s["req"])
     except Exception:
+        log.exception("chat interpret 실패")
         return {"response": {"type": "notice", "reason": "TEMPORARY_ERROR"}}
     if r.get("type") != "query":
         return {"response": r}                                   # 되묻기·안내는 그대로

@@ -14,6 +14,8 @@ import time
 import urllib.error
 import urllib.request
 
+from json_store import write_json_files
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CACHE = os.path.join(ROOT, "out", "cache", "chatbot")
 DEFAULT_URL = "https://api.openai.com/v1/chat/completions"
@@ -50,9 +52,13 @@ def llm_json(system: str, user: str, retries: int = 4, model: str | None = None,
     if not key:
         raise LLMError("CHATBOT_LLM_API_KEY(또는 GENERATOR_LLM_API_KEY)가 없음")
     path = os.path.join(CACHE, hashlib.sha256(f"{model}\n{system}\n{user}".encode()).hexdigest()[:32] + ".json")
-    if os.path.exists(path):
+    try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f)
+            cached = json.load(f)
+        if isinstance(cached, dict):
+            return cached
+    except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError):
+        pass  # 손상된 캐시는 재호출 후 원자적으로 교체한다.
     body = json.dumps({"model": model, "temperature": 0, "response_format": {"type": "json_object"},
                        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}).encode()
     req = urllib.request.Request(url, data=body, method="POST",
@@ -68,13 +74,12 @@ def llm_json(system: str, user: str, retries: int = 4, model: str | None = None,
             err = e
             if e.code not in (429, 500, 502, 503, 504):
                 raise LLMError(f"LLM HTTP {e.code}") from e
-        except (urllib.error.URLError, TimeoutError, KeyError, AttributeError, json.JSONDecodeError) as e:
+        except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, AttributeError,
+                UnicodeDecodeError, json.JSONDecodeError) as e:
             err = e
         if attempt < retries:
             time.sleep(2 ** attempt)
     else:
         raise LLMError(f"LLM 실패: {err}")
-    os.makedirs(CACHE, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False)
+    write_json_files({path: data})
     return data
