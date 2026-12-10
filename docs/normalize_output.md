@@ -20,7 +20,7 @@ python src/pipeline.py data/generated/V072.md --out out   # → out/normalized/V
 
 `POST /api/v1/normalize/hr-decisions`는 항목별 처리 결과를 `saved`, `skipped`, `aliases`로 반환합니다. 저장하지 못한 항목은 `skipped`에 `reason: STORE_FAILED`로 담고, 성공한 항목만 `aliases`에 넣습니다. 같은 유형·키·문맥·mentionId의 마지막 HR 기록과 결정·담당자가 같으면 재전송해도 기록을 추가하지 않으며 저장 성공으로 응답합니다. 결정이 바뀌면 새 기록을 남깁니다.
 
-HR이 `HR` 건을 확정하면 그 결과를 `alias.save_hr(mention, 표준 ID 또는 라벨)`로 저장합니다. 같은 표기·문맥이 다시 나오면 Jev를 부르지 않고 HR 결과를 씁니다 (`by: alias`). HR 확정 별칭은 모델 기준값과 관계없이 `AUTO`이고(결정이 `HR_REVIEW:*` 라벨이면 HR), 고객사·연도 충돌 검사로도 바뀌지 않습니다. 모델이 저장한 별칭은 저장한 모델의 기준값으로 분기하고 충돌 검사도 받습니다. 같은 표기 Jev 답 재사용(`judge.REUSE`)은 정규화 요청 한 번 안에서만 나누고, 재사용한 답은 별칭으로 다시 저장하지 않습니다. BE에서 HR 확정 결과를 AI로 넘기는 API는 BE 연동 이슈에서 정합니다.
+HR이 `HR` 건을 확정하면 그 결과를 `alias.save_hr(mention, 표준 ID 또는 라벨)`로 저장합니다. 같은 표기·문맥이 다시 나오면 Jev를 부르지 않고 HR 결과를 씁니다 (`by: alias`). HR 확정 별칭은 모델 기준값과 관계없이 `AUTO`이고(결정이 `HR_REVIEW:*` 라벨이면 HR), 고객사·연도 충돌 검사로도 바뀌지 않습니다. 모델이 저장한 별칭은 저장한 모델의 기준값으로 분기하고 충돌 검사도 받습니다. 같은 표기 Jev 답 재사용(`judge.REUSE`)은 정규화 요청 한 번 안에서만 나누고, 자동 확정 기준값 이상인 답만 퍼뜨리며(낮은 답은 행마다 다시 판정), 재사용한 답은 별칭으로 다시 저장하지 않습니다. BE에서 HR 확정 결과를 AI로 넘기는 API는 BE 연동 이슈에서 정합니다.
 
 ## 프로필 단위
 
