@@ -116,4 +116,4 @@ python -m unittest discover -s tests
 python eval/recommend_rules.py --snapshot out/eval/recommend.json
 ```
 
-손계산·경계·source 대조·변조 탐지 테스트 14개를 추가했다. 전체 단위 테스트 323개 실행 결과 성공(기존 1개 건너뜀), `git diff --check` 통과. 이번 작업은 추천 운영 코드를 수정하지 않는다.
+손계산·경계·source 대조·변조 탐지 테스트 14개를 추가했다. 원격 develop 변경 통합 후 전체 단위 테스트 324개 실행 결과 성공(기존 1개 건너뜀), `git diff --check` 통과. 이번 작업은 추천 운영 코드를 수정하지 않는다.
