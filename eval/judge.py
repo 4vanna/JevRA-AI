@@ -27,7 +27,9 @@ import glob
 import json
 import os
 import random
+import statistics
 import sys
+import time
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
@@ -277,13 +279,35 @@ def main():
 
     os.makedirs(os.path.join(ROOT, "out", "judge"), exist_ok=True)
     out_path = os.path.join(ROOT, "out", "judge", f"{args.name or ('all' if args.all else args.seed)}.jsonl")
+    lat, post = [], judge._post                 # 호출 시간: 캐시에 없어 실제로 보낸 요청만 (재시도·대기 포함)
+    def timed(*a, **k):
+        t = time.perf_counter()
+        try:
+            return post(*a, **k)
+        finally:
+            lat.append(time.perf_counter() - t)
+    judge._post = timed
+    t0 = time.perf_counter()
     records, usage = run(rows, picked, gold, out_path, args.workers, not args.no_neighbors, args.alias)
+    wall = time.perf_counter() - t0
     report(records, args.show_wrong)
 
+    cfg = judge.model_config()
     n_model = sum(r["by"] != "rule" for r in records)
-    cost = usage["input_tokens"] / 1e6 * judge.model_config()["price_per_m_input"]   # ponytail: fallback 섞이면 default 단가로 근사
+    cost = (usage["input_tokens"] * cfg.get("price_per_m_input", 0)
+            + usage["output_tokens"] * cfg.get("price_per_m_output", 0)) / 1e6   # ponytail: fallback 섞이면 default 단가로 근사
+    q = statistics.quantiles(lat, n=20) if len(lat) > 1 else [0] * 19
+    summary = {"model": args.model or "default", "version": cfg["model"], "cache": not args.no_cache, "workers": args.workers,
+               "mentions": len(records), "model_mentions": n_model, "calls": len(lat),
+               "failed": sum(r["by"] == "error" for r in records),
+               "input_tokens": usage["input_tokens"], "output_tokens": usage["output_tokens"], "cost_usd": round(cost, 4),
+               "wall_s": round(wall, 1), "call_p50_s": round(statistics.median(lat), 3) if lat else None,
+               "call_p95_s": round(q[18], 3) if lat else None}
     print(f"\n토큰(캐시 제외 새 호출만): 입력 {usage['input_tokens']:,} / 출력 {usage['output_tokens']:,} → 약 ${cost:.4f}"
           f" (모델 판정 1건당 입력 {usage['input_tokens'] // max(1, n_model):,} 토큰)")
+    print(f"시간: 전체 {wall:.0f}초 (동시 {args.workers}) · 새 호출 {len(lat):,}번 · 1번당 중앙값 {summary['call_p50_s']}초 · p95 {summary['call_p95_s']}초")
+    with open(out_path.replace(".jsonl", ".summary.json"), "w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1)
     print(f"결과: {out_path}")
 
 

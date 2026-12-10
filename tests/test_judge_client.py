@@ -22,6 +22,9 @@ ANSWER = {"answers": {"q0": {"choice": "R01", "probabilities": {"R01": 0.9, "R02
           "usage": {"input_tokens": 100, "output_tokens": 0}}
 
 
+ROLE_Q = {"q0": {"type": "choice", "instructions": "역할을 고른다", "criteria": {"R01": "역할", "R02": "다른 역할"}}}
+
+
 def ok(body=ANSWER):
     return mock.MagicMock(__enter__=lambda s: io.BytesIO(json.dumps(body).encode()), __exit__=lambda *a: False)
 
@@ -53,21 +56,24 @@ class JudgeClientTest(Base):
         self.assertEqual(second["usage"], {})
         self.assertEqual(second["answers"], first["answers"])
 
-    def test_fallback_to_gemini(self):
-        gemini = {**ANSWER, "usage": {"total_input_tokens": 70, "total_output_tokens": 0}}
+    def test_fallback_to_openai_decision(self):
+        openai = {"answers": [{"type": "choice", "name": "q0", "choice": "R01", "confidence": 0.9,
+                               "probabilities": [{"value": "R01", "probability": 0.9}, {"value": "R02", "probability": 0.1}]}],
+                  "usage": {"input_tokens": 70, "output_tokens": 0}}
 
         def urlopen(req, timeout):
             if "typesafe" in req.full_url:
                 raise urllib.error.URLError("down")
             self.sent = req
-            return ok(gemini)
+            return ok(openai)
 
         with mock.patch("urllib.request.urlopen", side_effect=urlopen):
-            resp = judge.call("문맥", {"q0": {"type": "choice"}})
-        self.assertEqual(resp["model"], "gemini_decision")
+            resp = judge.call("문맥", ROLE_Q)
+        self.assertEqual(resp["model"], "openai_decision")
+        self.assertEqual(resp["answers"], ANSWER["answers"])                  # OpenAI 답도 Jev 응답 모양으로
         self.assertEqual(resp["usage"]["input_tokens"], 70)
         self.assertEqual(json.loads(self.sent.data)["input"], "문맥")
-        self.assertEqual(self.sent.get_header("X-goog-api-key"), "test-key")
+        self.assertEqual(self.sent.get_header("Authorization"), "Bearer test-key")
 
     def test_all_fail_goes_to_hr_review(self):
         m = {"mention_id": "V001:1:role:0", "type": "ROLE", "raw": "테스트 담당", "key": "테스트담당",
@@ -79,9 +85,11 @@ class JudgeClientTest(Base):
         self.assertEqual(results[0]["by"], "error")
 
     def test_invalid_response_uses_fallback_and_does_not_cache_bad_answer(self):
-        with mock.patch("urllib.request.urlopen", side_effect=[ok({"answers": {}}), ok()]) as urlopen:
-            out = judge.call("문맥", {"q0": {"type": "choice"}}, retries=0)
-        self.assertEqual((out["model"], urlopen.call_count), ("gemini_decision", 2))
+        openai = {"answers": [{"type": "choice", "name": "q0", "choice": "R01", "confidence": 0.9,
+                               "probabilities": [{"value": "R01", "probability": 0.9}, {"value": "R02", "probability": 0.1}]}]}
+        with mock.patch("urllib.request.urlopen", side_effect=[ok({"answers": {}}), ok(openai)]) as urlopen:
+            out = judge.call("문맥", ROLE_Q, retries=0)
+        self.assertEqual((out["model"], urlopen.call_count), ("openai_decision", 2))
         files = [name for name in os.listdir(judge.CACHE_DIR) if name.endswith(".json")]
         self.assertEqual(len(files), 1)
         with open(os.path.join(judge.CACHE_DIR, files[0]), encoding="utf-8") as stream:
@@ -112,6 +120,46 @@ class JudgeClientTest(Base):
             with self.subTest(body=body), mock.patch("urllib.request.urlopen", return_value=ok(body)), \
                     self.assertRaises(judge.JevError):
                 judge._post("jev", {"questions": {"q0": {"type": "choice"}}}, 0)
+
+    def test_gemini_decision_usage_with_modality_list_is_normalized(self):
+        body = {**ANSWER, "usage": {"total_tokens": 6146, "total_input_tokens": 6146, "total_output_tokens": 0,
+                                    "input_tokens_by_modality": [{"modality": "text", "tokens": 6146}]}}
+        with mock.patch("urllib.request.urlopen", return_value=ok(body)):
+            resp = judge._post("gemini_decision", {"questions": {"q0": {"type": "choice"}}}, 0)
+        self.assertEqual(resp["usage"], {"input_tokens": 6146, "output_tokens": 0})
+
+    def test_empty_context_is_filled_only_for_models_that_reject_it(self):
+        sent = {}
+        def urlopen(req, timeout):
+            sent[json.loads(req.data)["model"]] = json.loads(req.data)
+            return ok()
+        with mock.patch("urllib.request.urlopen", urlopen):
+            judge._post("gemini_decision", {"model": "gemini-decision-1", "input": "", "questions": {"q0": {"type": "choice"}}}, 0)
+            judge._post("jev", {"model": "jev", "state": "", "questions": {"q0": {"type": "choice"}}}, 0)
+        self.assertEqual(sent["gemini-decision-1"]["input"], "(행 문맥 없음)")      # Gemini Decision은 빈 input을 HTTP 400으로 거절
+        self.assertEqual(sent["jev"]["state"], "")                                  # Jev 요청은 그대로 (캐시·답 안 바뀜)
+
+    def test_comparison_adapters_return_jev_shape(self):
+        questions = {"q0": {"type": "choice", "instructions": "역할을 고른다", "criteria": {"R01": "역할", "R02": "다른 역할",
+                                                                         "HR_REVIEW:UNDECIDABLE": "판단 불가"}}}   # 실제 질문처럼 HR 라벨 포함
+        chat = lambda choice: {"choices": [{"message": {"content": json.dumps(
+            {"answers": {"q0": {"choice": choice, "probabilities": [{"key": "R01", "p": 0.7}, {"key": "R99", "p": 0.3}]}}})}}],
+            "usage": {"prompt_tokens": 50, "completion_tokens": 7}}
+        with mock.patch("urllib.request.urlopen", return_value=ok(chat("R01"))):
+            resp = judge._post("gpt", {"questions": questions, "state": "행"}, 0)
+        self.assertEqual(resp["answers"]["q0"], {"choice": "R01", "probabilities": {"R01": 0.7}, "confidence": 0.7})
+        self.assertEqual(resp["usage"], {"input_tokens": 50, "output_tokens": 7})
+        with mock.patch("urllib.request.urlopen", return_value=ok(chat("R99"))):      # 보기 밖 → 확률 높은 보기
+            self.assertEqual(judge._post("gpt", {"questions": questions, "state": "행"}, 0)["answers"]["q0"]["choice"], "R01")
+
+        refusal = {"answers": [{"name": "q0", "type": "refusal"}], "usage": {"input_tokens": 40, "output_tokens": 0}}
+        with mock.patch("urllib.request.urlopen", return_value=ok(refusal)):        # 거절 → 판단 불가로 HR
+            resp = judge._post("openai_decision", {"questions": questions, "input": "행"}, 0)
+        self.assertEqual(resp["answers"]["q0"]["choice"], "HR_REVIEW:UNDECIDABLE")
+        kind = {"q0": {"type": "choice", "instructions": "기술 종류", "criteria": {"언어": "프로그래밍 언어", "DB": "데이터베이스"}}}
+        with mock.patch("urllib.request.urlopen", return_value=ok(refusal)):        # 보기에 HR 라벨이 없는 기술 종류 질문도 거절이면 판단 불가 (요청 전체 실패 아님)
+            resp = judge._cached("openai_decision", "행", kind, 0)                  # 실제 경로: 응답 검사가 _post 밖에서 한 번 더
+        self.assertEqual(resp["answers"]["q0"]["choice"], "HR_REVIEW:UNDECIDABLE")
 
     def test_noul_is_validated(self):
         questions = {"n0": {"type": "noul"}}

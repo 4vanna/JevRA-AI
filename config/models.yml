@@ -1,7 +1,9 @@
 # 누구에게 물을지 (모델별). 무엇을 물을지는 entity_types.yml (모든 모델 공통)
 # 요청 형식이 같은 결정 API만 넣는다 (choice 질문 → choice·probabilities·confidence)
 default: jev
-fallback: gemini_decision     # default 호출 실패 시 교체 호출. 비우면 바로 HR 검토
+fallback: openai_decision     # default 호출 실패 시 교체 호출. 비우면 바로 HR 검토
+#   openai_decision: 호출 한도에 안 걸림(중앙값 0.25초·p95 0.36초), 위험 오류 가장 적음 (#185 표본 2,001건: 1순위 92.3%, 위험 1건)
+#   gemini_decision은 정확도 98.0%지만 429로 p95 59초 (대체 판정은 기준값 미측정이라 어차피 모두 HR 검토로 감)
 
 models:
   jev:
@@ -26,6 +28,7 @@ models:
     api_key_env: GEMINI_API_KEY
     auth: x-goog-api-key
     context_field: input
+    empty_context: (행 문맥 없음)    # 빈 input은 HTTP 400 "Missing text" (보유기술 행: BE 템플릿에 분류 칸 없음, 2026-12-10)
     timeout_s: 60
     price_per_m_input: 0.10
     thresholds: {auto: null, review: null}   # 확신도 보정이 Jev와 달라 따로 측정
