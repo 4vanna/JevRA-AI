@@ -83,6 +83,7 @@ python -m generator.questions --no-llm        # LLM 말투 변형 없이 틀 문
           "query": {"intent": "available_staff",
                     "filters": {"roleIds": ["R01", "R12"], "availability": {"from": "2027-05", "to": "2027-05"}},
                     "target": {}, "limit": 20},
+          "tools": ["search_people", "evaluate_candidates", "get_career_evidence"],
           "clarify": null, "notice": null,
           "resolved": [{"text": "UX 디자이너", "field": "roleIds", "standardIds": ["R12"]}]}}
 ```
@@ -95,6 +96,7 @@ python -m generator.questions --no-llm        # LLM 말투 변형 없이 틀 문
 | `history` | 최근 대화 `[{role, text, query?}]`. assistant 턴의 `query`는 그 턴에 쓴 조건 |
 | `pending` | 직전에 되물은 내용 `{intent, filters, target, clarify, clarifyCount}` (수정안 v2 ②의 pending) |
 | `gold.query` | `{intent, filters, target, limit}`. `filters`·`target`은 값이 있는 칸만. 칸 이름은 수정안 v2 ① 그대로 (`skillIds` `memberSkillIds` `roleIds` `domainIds` `clientIds` `projectIds` `jobIds` `skillsetIds` `minCareerYears` `careerScope` `period` `availability` `projectStatus` / `employeeName` `similarToProjectId`) |
+| `gold.tools` | 분기 정답: 이 질문에 실행할 도구 순서 (흐름 v5.1 목적 → 분기 → 도구 순서, `agent.ORDER`). 되묻기·안내는 `[]`. 2026-12-10 정답 `query`에서 만들어 넣음 (#187) |
 | `gold.clarify` | `{about, pending}`. `about`: `purpose`(목적) / `target`(대상). `pending`: 되물을 때 이미 확정한 조건 |
 | `gold.notice` | `{reason}` |
 | `gold.resolved` | 질문 속 표기 → 표준 ID `[{text, field, standardIds}]`. 사람은 `field: employeeName`, `standardIds: []`, 가짜 DB 테스트용 `testMemberId` |
