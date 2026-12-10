@@ -24,8 +24,7 @@ import threading
 import yaml
 
 from candidates import ROOT, _standard, clients_in_name, entity_types, key_of, make_key, row_client_ids, year_conflict
-from json_store import write_bytes_files, write_json_files
-from preprocess import standard_update
+from json_store import write_bytes_files
 
 ALIAS_PATH = os.path.join(ROOT, "out", "alias", "aliases.jsonl")
 BE_ALIAS_PATH = os.path.join(ROOT, "out", "alias", "be_aliases.json")
@@ -101,13 +100,6 @@ def _put_be(table: dict, r: dict) -> None:
     table[k] = {"type": t, "key": key, "context": k[2], "decision": r["standard_id"], "source": "hr",
                 "confidence": 1.0, "decided_at": r.get("decided_at") or r.get("created_at") or "",   # 판정 근거 문구에 씀 (없으면 KeyError)
                 "raw": r.get("alias_text"), "from_be": True}
-
-
-@standard_update()
-def set_be_aliases(rows: list) -> None:
-    """표준 목록 갱신 때 받은 BE 별칭 전체로 바꾼다."""
-    write_json_files({BE_ALIAS_PATH: [r for r in rows if isinstance(r, dict)]})
-    _table.cache_clear()
 
 
 def lookup(m: dict) -> dict | None:

@@ -117,12 +117,17 @@ def _call(path: str, label: str, *, body: dict | None = None, params: dict | Non
     headers = {"Content-Type": "application/json", **({"Authorization": f"Bearer {token}"} if token else {})}
     req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode("utf-8"), headers=headers,
                                  method="GET" if body is None else "POST")
+    return _request_json(req, label)
+
+
+def _request_json(req: urllib.request.Request, label: str, *, read_error_code: bool = True):
+    """BE JSON 전송·오류 분류 공용 경로. 인증과 주소는 호출자가 결정한다."""
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         try:
-            raise _http_error(e, label, _error_code(e)) from e
+            raise _http_error(e, label, _error_code(e) if read_error_code else None) from e
         finally:
             e.close()
     except (urllib.error.URLError, TimeoutError, OSError) as e:
@@ -167,18 +172,7 @@ def standards(url: str | None = None) -> dict:
         raise BackendError("request", "BE_STANDARDS_URL 없음", code="NOT_CONFIGURED")
     token = os.environ.get("BE_STANDARDS_TOKEN")
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"} if token else {})
-    try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        try:
-            raise _http_error(e, "표준 목록") from e
-        finally:
-            e.close()
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        raise BackendError("network", f"표준 목록을 가져오지 못함: {e}") from e
-    except ValueError as e:
-        raise BackendError("network", f"표준 목록 응답이 JSON 이 아님: {e}") from e
+    return _request_json(req, "표준 목록", read_error_code=False)
 
 
 def search(filters: dict | None = None, target: dict | None = None, asked_at: str | None = None) -> dict:
