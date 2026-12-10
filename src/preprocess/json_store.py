@@ -29,9 +29,14 @@ def _staged(path: str, content: bytes) -> Iterator[str]:
 def write_json_files(values: dict[str, object]) -> None:
     """모든 JSON 직렬화·준비가 성공한 뒤 교체. OSError 발생 시 이전 파일 복원."""
     encoded = {path: json.dumps(value, ensure_ascii=False).encode("utf-8") for path, value in values.items()}
+    write_bytes_files(encoded)
+
+
+def write_bytes_files(encoded: dict[str, bytes]) -> None:
+    """JSONL 등 직렬화가 끝난 파일도 같은 원자적 교체를 사용한다."""
     with contextlib.ExitStack() as stack:
         staged = {path: stack.enter_context(_staged(path, content)) for path, content in encoded.items()}
-        previous = {path: Path(path).read_bytes() if os.path.exists(path) else None for path in values}
+        previous = {path: Path(path).read_bytes() if os.path.exists(path) else None for path in encoded}
         backups = {path: stack.enter_context(_staged(path, content))
                    for path, content in previous.items() if content is not None}
         replaced = []

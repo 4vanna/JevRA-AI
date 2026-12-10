@@ -26,7 +26,7 @@ from typing import Iterator
 
 import yaml
 
-from parser import ASSIGNMENT_COLUMNS, PROJECT_COLUMNS, PROJECT_PERIODS, ParsedProfile, TableRow
+from src.preprocess.parser import ASSIGNMENT_COLUMNS, PROJECT_COLUMNS, PROJECT_PERIODS, ParsedProfile, TableRow
 
 # 저장소 구조: src/preprocess/preprocess.py → config/standard.yml (환경변수 STANDARD_PATH로 바꿀 수 있음)
 STANDARD_PATH = os.environ.get(
@@ -95,6 +95,11 @@ def _standard() -> dict:
         raise FileNotFoundError(f"standard.yml 없음: {os.path.normpath(STANDARD_PATH)} (STANDARD_PATH로 지정)")
     with open(STANDARD_PATH, encoding="utf-8") as f:
         std = yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+    return prepare_standard(std)
+
+
+def prepare_standard(std: dict) -> dict:
+    """읽기와 갱신 검증이 같은 변환을 사용한다. 호출자가 소유한 목록을 변환한다."""
     # v3.0은 이름 칸이 표 이름과 같다 (client.client, skill.skill …, 보유기술은 member_skill.skill)
     # → 코드 공통 이름 칸 name으로 맞춘다
     for section, items in std.items():

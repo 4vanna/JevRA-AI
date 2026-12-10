@@ -13,6 +13,7 @@
 ## 로컬 환경 준비
 
 저장소 최상위 폴더에서 실행합니다.
+스크립트는 `python -m src.preprocess.run`, `python -m eval.recommend`처럼 패키지 모듈로 실행합니다. import 전환과 변경 전후 검증 내용은 [docs/package_imports.md](docs/package_imports.md)에 있습니다.
 
 ```bash
 python3 -m venv .venv
@@ -23,8 +24,8 @@ python -m pip install -r requirements.txt
 ## 프로필 전처리 실행
 
 ```bash
-python src/preprocess/run.py data/generated/*.md --out out     # MD 업로드
-python src/preprocess/run.py 폼입력.json --out out              # 직접 입력(폼): 파싱 후 JSON 모양, 파싱 건너뜀
+python -m src.preprocess.run data/generated/*.md --out out     # MD 업로드
+python -m src.preprocess.run 폼입력.json --out out              # 직접 입력(폼): 파싱 후 JSON 모양, 파싱 건너뜀
 ```
 
 ```text
@@ -37,8 +38,8 @@ python src/preprocess/run.py 폼입력.json --out out              # 직접 입�
 프로필 하나를 넣으면 파싱부터 정규화 결과까지 한 번에 실행합니다 (LangGraph, `src/pipeline.py`).
 
 ```bash
-python src/pipeline.py data/generated/V072.md --out out   # MD 업로드 (Jev 호출, .env 필요)
-python src/pipeline.py 폼입력.json --out out               # 직접 입력(폼)
+python -m src.pipeline data/generated/V072.md --out out   # MD 업로드 (Jev 호출, .env 필요)
+python -m src.pipeline 폼입력.json --out out               # 직접 입력(폼)
 ```
 
 ```text
@@ -54,21 +55,22 @@ out/parsed/<파일ID>.json · out/preprocessed/<파일ID>.json · out/normalized
 ## 정규화 평가
 
 ```bash
-python eval/candidates.py               # 호출 전 규칙 정확도·후보 적중률 (정답지 대조)
-python eval/judge.py --target 100       # Jev 판정 소량 시험 (API 호출, .env의 TYPESAFE_API_KEY 필요)
-python eval/judge.py --all --model jev  # 개발용 전체 평가: 기준값별 자동화율·자동 정밀도·위험 오류 (약 $1.2)
-python eval/judge.py --report out/judge/all.jsonl   # 저장된 결과로 다시 집계 (호출 X)
-python eval/pipeline.py                 # 통과 테스트: 개발용 전체 흐름 → 흐름 오류·자동 처리 정밀도·HR 사유 (별칭 끔)
-python eval/calibration.py              # 유형별 확신도 보정: 정규화 결과(data/template) × 정답지 → 구간별 정답률·기준값별 자동화율 (호출 X)
+python -m eval.candidates               # 호출 전 규칙 정확도·후보 적중률 (정답지 대조)
+python -m eval.judge --target 100       # Jev 판정 소량 시험 (API 호출, .env의 TYPESAFE_API_KEY 필요)
+python -m eval.judge --all --model jev  # 개발용 전체 평가: 기준값별 자동화율·자동 정밀도·위험 오류 (약 $1.2)
+python -m eval.judge --report out/judge/all.jsonl   # 저장된 결과로 다시 집계 (호출 X)
+python -m eval.pipeline                 # 통과 테스트: 개발용 전체 흐름 → 흐름 오류·자동 처리 정밀도·HR 사유 (별칭 끔)
+python -m eval.calibration              # 유형별 확신도 보정: 정규화 결과(data/template) × 정답지 → 구간별 정답률·기준값별 자동화율 (호출 X)
 python -m unittest discover tests       # 단위 테스트 (네트워크 없이)
-python eval/judge.py --target 100 --model gemini_decision   # 대체 모델만으로 시험 (GEMINI_API_KEY 필요)
+python -m eval.judge --target 100 --model openai_decision   # 대체 모델만으로 시험 (OPENAI_API_KEY 필요)
+python -m eval.compare_models jev gpt …   # 같은 표본을 모델마다 돌린 judge.py 결과 → 정확도·비용·시간 비교표 (호출 X, experiments/ 참고)
 ```
 
 - `data/test/`(시험용 100명·정답지, BE 템플릿 형식)는 최종 평가용입니다. 개발 중에는 돌리지 않습니다 (사용 이력: 2026-12-09 확신도 기준값 검증 1회).
-- 가상 프로필 생성기는 `generator/`에 있습니다 (#170에서 다시 추가). 생성 기준은 `generator/생성기준.md`, 생성 뒤 `python generator/check.py data/generated data/gold/gold_normalize.jsonl`(템플릿 형식도 됨: `data/template/profiles`·`data/test/profiles`)로 연차 분포·상관계수·정합성·등급 규칙(직무등급·스킬셋 수준·숙련도)·다양성을 검사합니다 (결과 `out/check/`).
-- BE 적재용 개발용 500명은 `data/template/`에 있습니다: 클라이언트 경력 템플릿 형식 원본 `profiles/V*.md` → `parsed/` → `preprocessed/` → `normalized/` (단계별 JSON, 파일 ID 같음), 정답지 `gold_normalize.jsonl`. `python generator/to_template.py data/generated <폴더> data/gold/gold_normalize.jsonl`로 템플릿 MD·정답지를 만들고 `src/pipeline.py`로 단계별 JSON을 만듭니다.
+- 가상 프로필 생성기는 `generator/`에 있습니다 (#170에서 다시 추가). 생성 기준은 `generator/생성기준.md`, 생성 뒤 `python -m generator.check data/generated data/gold/gold_normalize.jsonl`(템플릿 형식도 됨: `data/template/profiles`·`data/test/profiles`)로 연차 분포·상관계수·정합성·등급 규칙(직무등급·스킬셋 수준·숙련도)·다양성을 검사합니다 (결과 `out/check/`).
+- BE 적재용 개발용 500명은 `data/template/`에 있습니다: 클라이언트 경력 템플릿 형식 원본 `profiles/V*.md` → `parsed/` → `preprocessed/` → `normalized/` (단계별 JSON, 파일 ID 같음), 정답지 `gold_normalize.jsonl`. `python -m generator.to_template data/generated <폴더> data/gold/gold_normalize.jsonl`로 템플릿 MD·정답지를 만들고 `src/pipeline.py`로 단계별 JSON을 만듭니다.
 - 응답은 `out/cache/judge/`에 저장되어, 같은 질문의 유효한 캐시는 다시 호출하지 않습니다. 질문별 답변·후보·확률 형식을 검증하고, 손상되거나 형식이 맞지 않는 캐시는 다시 호출해 교체합니다.
-- Jev 호출 또는 응답 형식 검증이 실패하면 `config/models.yml`의 `fallback`(Gemini Decision)으로 교체 호출하고, 그래도 실패하면 HR 검토로 넘깁니다.
+- Jev 호출 또는 응답 형식 검증이 실패하면 `config/models.yml`의 `fallback`(OpenAI Decisions)으로 교체 호출하고, 그래도 실패하면 HR 검토로 넘깁니다.
 - 판정 순서: HR 별칭 → 호출 전 규칙 → 모델 별칭 → Jev. 별칭은 `out/alias/aliases.jsonl`에 쌓입니다 (모델 판정은 그 모델의 자동 확정 기준값 `thresholds.auto` 이상만). `eval/judge.py`는 외운 답을 막으려고 기본으로 별칭을 끄며, `--alias`로 켭니다.
 - Gemini 무료 등급 키는 보낸 내용이 Google 학습에 쓰이므로 가상 프로필에만 씁니다. 실제 구성원 프로필은 유료 등급 키로만 보냅니다.
 
@@ -106,16 +108,17 @@ interpret ─(되묻기·안내)→ 끝
 | 되묻기 `ask_user` | `src/chatbot/agent.py` | `about`*, `question`*, `options`* | `ask` | X | 사용자에게 선택지(보기)를 제시해 되묻기 요청 (이어서 실행은 #137) |
 <!-- TOOLS_TABLE:END -->
 
-- 도구는 `run(args, prev)`로 만들고 `agent.py`의 `TOOLS` 명세 등록부에 등록합니다. 도구 표는 `python src/chatbot/agent.py --sync-readme`로 자동 생성하며, 결과 모양은 `agent.py` 맨 위 "결과 모양", 예시는 `tests/test_agent.py`의 `EXAMPLE`
-- 도구 단독 실행: `python src/chatbot/agent.py <도구이름> --args args.json --prev prev.json` (목록은 `--list`)
+- 도구는 `run(args, prev)`로 만들고 `agent.py`의 `TOOLS` 명세 등록부에 등록합니다. 도구 표는 `python -m src.chatbot.agent --sync-readme`로 자동 생성하며, 결과 모양은 `agent.py` 맨 위 "결과 모양", 예시는 `tests/test_agent.py`의 `EXAMPLE`
+- 도구 단독 실행: `python -m src.chatbot.agent <도구이름> --args args.json --prev prev.json` (목록은 `--list`)
 - 찾는 범위(내 팀·전사)는 서버가 로그인 권한으로 정합니다
 
 ## 챗봇 평가
 
 ```bash
-python eval/compare.py                  # 질의 해석: 개발용·개발용2·검증용 요약 (검증용은 합계만)
-python eval/questions.py --set dev2     # 질의 해석 한 세트 자세히
-python eval/recommend.py                # 룰베이스 추천 검증: 적재 데이터(data/template)로 정해 둔 질문 → 순위·축 검사 (LLM·Jev 없음, out/eval/recommend.json)
+python -m eval.compare                  # 질의 해석: 개발용·개발용2·검증용 요약 (검증용은 합계만)
+python -m eval.questions --set dev2     # 질의 해석 한 세트 자세히
+python -m eval.recommend                # 룰베이스 추천 검증: 적재 데이터(data/template)로 정해 둔 질문 → 순위·축 검사 (LLM·Jev 없음, out/eval/recommend.json)
+python -m eval.recommend_rules          # 추천 수치 독립 대조·민감도·경력순/관련 행 수순 비교 (개발용만, LLM·Jev 없음)
 ```
 
 - 질문 세트(`data/questions/`)와 기준은 [docs/question_set.md](docs/question_set.md). 고칠 때는 개발용·개발용2만 보고, 검증용은 합계만 봅니다. 시험용은 쓰지 않습니다.

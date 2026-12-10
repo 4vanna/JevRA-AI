@@ -5,18 +5,16 @@
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 import urllib.error
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/chatbot"))
-import agent  # noqa: E402
-import backend  # noqa: E402
-import evidence  # noqa: E402
-import judge  # noqa: E402
-import search  # noqa: E402
+from src.chatbot import agent
+from src.chatbot import backend
+from src.chatbot import evidence
+from src.normalize import judge
+from src.chatbot import search
 
 SAMPLE_PEOPLE = [
     {
@@ -413,7 +411,6 @@ class BackendRealApiTest(unittest.TestCase):
 
     def test_chat_header_token_reaches_tools(self):
         """/chat 의 Authorization 이 에이전트 도구 안의 BE 호출까지 간다 (LangGraph 가 다른 스레드에서 돌려도)"""
-        sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
         import main
         from fastapi.testclient import TestClient
         fake = self.be({"/employees/search": lambda body: {"items": [BE_DETAIL], "applied": body, "unapplied": []},

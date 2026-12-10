@@ -3,13 +3,11 @@
     python -m unittest tests.test_agent_aggregate
 """
 import os
-import sys
 import unittest
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src", "chatbot"))
-import agent  # noqa: E402
-from aggregate import run as aggregate_capabilities  # noqa: E402
+from src.chatbot import agent
+from src.chatbot.aggregate import run as aggregate_capabilities  # noqa: E402
 
 NAMES = {"S001": "Java", "S002": "Python", "MS1": "Java", "R01": "PM", "R02": "개발자", "D01": "통신", "C01": "SK텔레콤",
          "P0001": "결제 고도화", "P0002": "물류 구축", "J05": "개발"}
@@ -32,7 +30,7 @@ GROUPS = {"S001": "프로그래밍 언어", "S002": "프로그래밍 언어", "M
 
 
 def run(dims, filters=None, people=PEOPLE, asked_at=None):
-    with mock.patch.object(agent, "names", return_value=NAMES), mock.patch("aggregate.groups", return_value=GROUPS):
+    with mock.patch("src.chatbot.aggregate.names", return_value=NAMES), mock.patch.object(agent, "names", return_value=NAMES), mock.patch('src.chatbot.aggregate.groups', return_value=GROUPS):
         found = {"candidates": people, "applied": {"filters": filters or {}, "target": {}}}
         out = aggregate_capabilities({"dimensions": dims, **({"askedAt": asked_at} if asked_at else {})}, {"search_people": found})
     return out, {b["dimension"]: b for b in out["bars"]}
@@ -44,7 +42,7 @@ def counts(bar):
 
 class AggregateTest(unittest.TestCase):
     def test_groups_from_standard(self):
-        import aggregate
+        from src.chatbot import aggregate
         g = aggregate.groups()
         self.assertEqual(g["S001"], "프로그래밍 언어")                         # 실제 표준 목록: Java 의 종류
         self.assertNotIn("R01", g)                                            # 역할은 분류 없음
@@ -93,7 +91,7 @@ class AggregateTest(unittest.TestCase):
              "target": {}, "resolved": [], "expand": []}
         applied = {"filters": q["filters"], "target": {}}
         search = lambda args, prev: {"status": "ok", "candidates": PEOPLE, "applied": applied}
-        with mock.patch.object(agent, "respond", return_value=q), mock.patch.object(agent, "names", return_value=NAMES), \
+        with mock.patch.object(agent, "respond", return_value=q), mock.patch("src.chatbot.aggregate.names", return_value=NAMES), mock.patch.object(agent, "names", return_value=NAMES), \
                 mock.patch.dict(agent.TOOLS, {"search_people": search}):
             r = agent.run({"question": "결제 고도화 끝난 프로젝트 점검", "askedAt": "2026-12-04"})
         self.assertIsNone(r["agent"]["problem"])

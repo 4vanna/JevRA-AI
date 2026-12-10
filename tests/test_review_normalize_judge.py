@@ -4,19 +4,15 @@
 """
 import collections
 import os
-import sys
 import unittest
 from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
-import alias  # noqa: E402
-import candidates  # noqa: E402
-import decide  # noqa: E402
-import judge  # noqa: E402
-from test_judge_client import NO_RULE, Base, answer, mention, ok  # noqa: E402
+from src.normalize import alias
+from src.normalize import candidates
+from src.normalize import decide
+from src.normalize import judge
+from tests.test_judge_client import NO_RULE, Base, answer, mention, ok  # noqa: E402
 
 
 def result(by, decision="C05", **extra):
@@ -99,9 +95,9 @@ class ReuseScopeTest(Base):
         p.start()
         self.addCleanup(p.stop)
 
-    def run_rows(self, memos, use_alias=False):
+    def run_rows(self, memos, use_alias=False, conf=0.95):
         with mock.patch.object(judge, "resolve", return_value=NO_RULE), \
-             mock.patch("urllib.request.urlopen", return_value=ok(answer("R01", 0.95))) as urlopen:
+             mock.patch("urllib.request.urlopen", return_value=ok(answer("R01", conf))) as urlopen:
             out = [judge.judge_row([mention(start=f"202{i}-01", mid=f"V00{i}:1:x:0")], use_alias=use_alias, memo=m)[0][0]
                    for i, m in enumerate(memos)]
         return out, urlopen.call_count
@@ -114,6 +110,12 @@ class ReuseScopeTest(Base):
         memo = {}
         out, calls = self.run_rows([memo, memo])
         self.assertEqual((calls, out[1].get("reused")), (1, True))
+
+    def test_low_confidence_not_reused(self):
+        """기준값 미만 답은 퍼뜨리지 않는다: 같은 표기도 행마다 다시 판정 (첫 답 하나가 표기 전체를 HR로 보내지 않게)"""
+        memo = {}
+        out, calls = self.run_rows([memo, memo], conf=0.6)
+        self.assertEqual((calls, out[1].get("reused"), memo), (2, None, {}))
 
     def test_reused_answer_not_saved_again(self):
         memo = {}

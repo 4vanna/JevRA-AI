@@ -1,16 +1,14 @@
 """JEV-262: 이어 묻기의 기술 교체와 성장 비교 기준 교체를 대화 흐름에서 검증한다. 외부 호출 없음."""
 import copy
 import os
-import sys
 import unittest
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'chatbot'))
-import agent
-import backend
-import compare
-import query as Q
-import search
+from src.chatbot import agent
+from src.chatbot import backend
+from src.chatbot import compare
+from src.chatbot import query as Q
+from src.chatbot import search
 
 ASKED = '2026-12-09'
 

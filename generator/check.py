@@ -1,8 +1,8 @@
 """생성 규칙 검사 (#170): 연차 분포 · 상관계수 · 정합성 · 등급 규칙(직무등급·스킬셋 수준·숙련도) · 같은 연차 안 다양성
 
-    python generator/check.py data/generated data/gold/gold_normalize.jsonl              # 생성기 형식
-    python generator/check.py data/template/profiles data/template/gold_normalize.jsonl  # BE 템플릿 형식
-    python generator/check.py data/test/profiles data/test/gold_test.jsonl               # 시험용 (템플릿 형식)
+    python -m generator.check data/generated data/gold/gold_normalize.jsonl              # 생성기 형식
+    python -m generator.check data/template/profiles data/template/gold_normalize.jsonl  # BE 템플릿 형식
+    python -m generator.check data/test/profiles data/test/gold_test.jsonl               # 시험용 (템플릿 형식)
 
 프로필은 파이프라인 파서(parse_profile)로 읽어 두 형식 모두 검사한다.
 같은 이름 보유기술(Java MS132·MS160 등)은 대표 ID 하나로 센다 (템플릿은 같은 이름 행을 대표 ID로 합침, AI도 하나로 취급).
@@ -20,11 +20,10 @@ import statistics as st
 import sys
 from datetime import date
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from generate import (BASE_DATE, CAREER_BANDS, ROOT, _standard, build_index, job_grade, part_months,  # noqa: E402
+from generator.generate import (BASE_DATE, CAREER_BANDS, ROOT, _standard, build_index, job_grade, part_months,  # noqa: E402
                       proficiency, related_rows, skillset_level)
-from parser import parse_profile  # noqa: E402  (to_template 이 src/preprocess 를 경로에 넣음)
-from to_template import CANONICAL  # noqa: E402
+from src.preprocess.parser import parse_profile  # noqa: E402  (to_template 이 src/preprocess 를 경로에 넣음)
+from generator.to_template import CANONICAL  # noqa: E402
 
 PROF = {"하": 1, "중": 2, "상": 3}
 MIN_CORR = {"경력–프로젝트 수": 0.7, "경력–숙련도(상 비율)": 0.5, "직무별 경력–스킬셋 수준": 0.6}

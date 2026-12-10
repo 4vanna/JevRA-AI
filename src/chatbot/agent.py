@@ -51,8 +51,8 @@
                   aggregate_capabilities (aggregate.py), compare_people (compare.py), ask_user (agent.py, 처리는 #137)
 
 단독 실행 · README 표 생성:
-    python src/chatbot/agent.py <도구이름> --args args.json --prev prev.json
-    python src/chatbot/agent.py --sync-readme
+    python -m src.chatbot.agent <도구이름> --args args.json --prev prev.json
+    python -m src.chatbot.agent --sync-readme
 
 결과 모양 (REQUIRED 칸 안. 적힌 키는 꼭 있어야 하고(SHAPE 가 검사), 다른 키는 더 넣어도 된다):
     search_people         candidates  [{"employeeId", "careerYears", "projects": [{"projectId", "roleIds", "skillIds", "start", "end"}],
@@ -83,16 +83,17 @@ from typing import Any, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from query import MAX_CLARIFY, OTHER, member_skill_ids, respond   # 먼저: src 하위 폴더(preprocess·normalize)를 sys.path 에 넣는다
-from preprocess import _standard, standard_snapshot
-import aggregate
-import backend
-import compare
-import evaluate
-import evidence
-import judge
-import search
-from score import candidate
+from src.chatbot.catalog import names
+from src.chatbot.query import MAX_CLARIFY, OTHER, member_skill_ids, respond
+from src.preprocess.preprocess import standard_snapshot
+from src.chatbot import aggregate
+from src.chatbot import backend
+from src.chatbot import compare
+from src.chatbot import evaluate
+from src.chatbot import evidence
+from src.normalize import judge
+from src.chatbot import search
+from src.chatbot.score import candidate
 
 log = logging.getLogger("jevra.agent")       # main.py 의 jevra 로거 아래
 
@@ -231,16 +232,6 @@ def _validate_value(value: Any, schema: dict, path: str) -> str | None:
 def validate_args(spec: ToolSpec, args: Any) -> str | None:
     """도구 입력이 명세의 input_schema 와 맞는지 검사. 맞으면 None, 틀리면 이유 문장."""
     return _validate_value(args, spec.input_schema, "args")
-
-
-def names() -> dict[str, str]:
-    """표준 ID → 이름. ID 앞글자(S·MS·C·P·R·D…)가 섹션마다 달라 한 사전에 담는다."""
-    out = {}
-    for section, rows in _standard().items():
-        for r in rows:
-            if "id" in r and r.get("name"):
-                out[r["id"]] = str(r["name"])
-    return out
 
 
 def route(q: dict, question: str) -> dict:
@@ -506,7 +497,7 @@ def resume(req: dict) -> State:
         q.setdefault("target", {})["employeeName"] = o["employeeId"]
     elif o.get("field") and o.get("standardId"):
         if req["pending"].get("clarify") == "basis":
-            from query import COMPARE_FIELDS, clear_filters
+            from src.chatbot.query import COMPARE_FIELDS, clear_filters
             clear_filters(q.setdefault("filters", {}), COMPARE_FIELDS)
             q["resolved"] = [x for x in q.get("resolved") or [] if x.get("field") not in COMPARE_FIELDS]
             q["comparisonBasis"] = "skillset" if o["field"] == "skillsetIds" else "memberSkill"
@@ -524,6 +515,7 @@ def interpret(s: State) -> State:
     try:
         r = respond(s["req"])
     except Exception:
+        log.exception("chat interpret 실패")
         return {"response": {"type": "notice", "reason": "TEMPORARY_ERROR"}}
     if r.get("type") != "query":
         return {"response": r}                                   # 되묻기·안내는 그대로
@@ -599,8 +591,12 @@ def _same_conditions(args: dict, out: dict) -> bool:
     filters·target 만 비교한다 (기준일 askedAt 은 조건이 아님)"""
     skip = {u.get("field") for u in out.get("unapplied") or [] if isinstance(u, dict)}
     got = out.get("applied") if isinstance(out.get("applied"), dict) else {}
-    want = ({k: v for k, v in (args.get("filters") or {}).items() if k not in skip}, args.get("target") or {})
-    return (got.get("filters") or {}, got.get("target") or {}) == want
+    want_filters = {k: v for k, v in (args.get("filters") or {}).items() if k not in skip}
+    got_filters = dict(got.get("filters") or {})
+    for filters in (want_filters, got_filters):                # false는 같은 프로젝트 조건 없음
+        if filters.get("sameProject") is False:
+            filters.pop("sameProject")
+    return (got_filters, got.get("target") or {}) == (want_filters, args.get("target") or {})
 
 
 FIELD_LABEL = {"skillIds": "기술", "roleIds": "역할", "domainIds": "도메인", "clientIds": "고객사", "projectIds": "프로젝트",

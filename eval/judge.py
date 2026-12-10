@@ -1,19 +1,19 @@
 """Jev 판정 평가 (정답지 대조) — 개발용 가상 프로필 전용. 시험용 데이터에는 쓰지 않는다.
 
 사용법 (저장소 루트에서):
-    python eval/judge.py --target 100                    # 소량: Jev 판정 mention이 100건 이상 될 때까지 행을 무작위로 뽑는다
-    python eval/judge.py --all --model jev               # 전체 평가 (fallback 끔: 모델 하나의 실력만 본다)
-    python eval/judge.py --report out/judge/all.jsonl    # 저장된 결과로 다시 집계만 (호출 X)
+    python -m eval.judge --target 100                    # 소량: Jev 판정 mention이 100건 이상 될 때까지 행을 무작위로 뽑는다
+    python -m eval.judge --all --model jev               # 전체 평가 (fallback 끔: 모델 하나의 실력만 본다)
+    python -m eval.judge --report out/judge/all.jsonl    # 저장된 결과로 다시 집계만 (호출 X)
 
     # 추가 실험
-    python eval/judge.py --target 50 --seed 3 --no-cache --name repeat1   # 재현성: 같은 표본 두 번
-    python eval/judge.py --target 50 --seed 3 --no-cache --name repeat2
-    python eval/judge.py --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
-    python eval/judge.py --target 300 --seed 5 --no-context --name nocontext   # 행 문맥(state) 빼기
-    python eval/judge.py --target 100 --model gemini_decision                 # 다른 모델만으로
-    python eval/judge.py --target 100 --alias                                 # 별칭 재사용 켬 (기본은 끔: 외운 답 방지)
-    python eval/judge.py --all --model jev --no-neighbors --name a   # #45 비교: 인접 행 빼기 (--no-t1: 기술 T1 질문 빼기)
-    python eval/judge.py --target 1000 --seed 21 --model jev --version jev-preview --name preview   # 버전 비교
+    python -m eval.judge --target 50 --seed 3 --no-cache --name repeat1   # 재현성: 같은 표본 두 번
+    python -m eval.judge --target 50 --seed 3 --no-cache --name repeat2
+    python -m eval.judge --compare out/judge/repeat1.jsonl out/judge/repeat2.jsonl
+    python -m eval.judge --target 300 --seed 5 --no-context --name nocontext   # 행 문맥(state) 빼기
+    python -m eval.judge --target 100 --model gemini_decision                 # 다른 모델만으로
+    python -m eval.judge --target 100 --alias                                 # 별칭 재사용 켬 (기본은 끔: 외운 답 방지)
+    python -m eval.judge --all --model jev --no-neighbors --name a   # #45 비교: 인접 행 빼기 (--no-t1: 기술 T1 질문 빼기)
+    python -m eval.judge --target 1000 --seed 21 --model jev --version jev-preview --name preview   # 버전 비교
 
 출력
     유형별 정답률, 확신도 구간별 정답률, 기준값별 자동화율·자동 확정 정밀도·위험한 오류,
@@ -27,15 +27,14 @@ import glob
 import json
 import os
 import random
-import sys
+import statistics
+import time
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
-from candidates import resolve  # noqa: E402
-import judge  # noqa: E402
-from parser import parse_profile  # noqa: E402
-from preprocess import preprocess_profile  # noqa: E402
+from src.normalize.candidates import resolve  # noqa: E402
+from src.normalize import judge
+from src.preprocess.parser import parse_profile  # noqa: E402
+from src.preprocess.preprocess import preprocess_profile  # noqa: E402
 
 HR = ("HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 BINS = [(0.9, 1.01), (0.8, 0.9), (0.7, 0.8), (0.6, 0.7), (0.5, 0.6), (0.0, 0.5)]
@@ -277,13 +276,35 @@ def main():
 
     os.makedirs(os.path.join(ROOT, "out", "judge"), exist_ok=True)
     out_path = os.path.join(ROOT, "out", "judge", f"{args.name or ('all' if args.all else args.seed)}.jsonl")
+    lat, post = [], judge._post                 # 호출 시간: 캐시에 없어 실제로 보낸 요청만 (재시도·대기 포함)
+    def timed(*a, **k):
+        t = time.perf_counter()
+        try:
+            return post(*a, **k)
+        finally:
+            lat.append(time.perf_counter() - t)
+    judge._post = timed
+    t0 = time.perf_counter()
     records, usage = run(rows, picked, gold, out_path, args.workers, not args.no_neighbors, args.alias)
+    wall = time.perf_counter() - t0
     report(records, args.show_wrong)
 
+    cfg = judge.model_config()
     n_model = sum(r["by"] != "rule" for r in records)
-    cost = usage["input_tokens"] / 1e6 * judge.model_config()["price_per_m_input"]   # ponytail: fallback 섞이면 default 단가로 근사
+    cost = (usage["input_tokens"] * cfg.get("price_per_m_input", 0)
+            + usage["output_tokens"] * cfg.get("price_per_m_output", 0)) / 1e6   # ponytail: fallback 섞이면 default 단가로 근사
+    q = statistics.quantiles(lat, n=20) if len(lat) > 1 else [0] * 19
+    summary = {"model": args.model or "default", "version": cfg["model"], "cache": not args.no_cache, "workers": args.workers,
+               "mentions": len(records), "model_mentions": n_model, "calls": len(lat),
+               "failed": sum(r["by"] == "error" for r in records),
+               "input_tokens": usage["input_tokens"], "output_tokens": usage["output_tokens"], "cost_usd": round(cost, 4),
+               "wall_s": round(wall, 1), "call_p50_s": round(statistics.median(lat), 3) if lat else None,
+               "call_p95_s": round(q[18], 3) if lat else None}
     print(f"\n토큰(캐시 제외 새 호출만): 입력 {usage['input_tokens']:,} / 출력 {usage['output_tokens']:,} → 약 ${cost:.4f}"
           f" (모델 판정 1건당 입력 {usage['input_tokens'] // max(1, n_model):,} 토큰)")
+    print(f"시간: 전체 {wall:.0f}초 (동시 {args.workers}) · 새 호출 {len(lat):,}번 · 1번당 중앙값 {summary['call_p50_s']}초 · p95 {summary['call_p95_s']}초")
+    with open(out_path.replace(".jsonl", ".summary.json"), "w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1)
     print(f"결과: {out_path}")
 
 

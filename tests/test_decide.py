@@ -3,13 +3,10 @@
     python -m unittest tests/test_decide.py
 """
 import os
-import sys
 import unittest
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "preprocess"))
-sys.path.insert(0, os.path.join(ROOT, "src", "normalize"))
-import decide  # noqa: E402
+from src.normalize import decide
 
 M = {"mention_id": "V1:10:client:0", "row_id": "V1:10", "type": "CLIENT", "source_field": "client", "fragment_index": 0, "raw": "SKT"}
 

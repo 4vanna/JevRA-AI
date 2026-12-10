@@ -1,7 +1,7 @@
 """세트별 점수 한 장 요약: 개발용·개발용2·검증용 → 완전 일치, query, 응답 type, 틀린 ID, 개발용과 검증용 차이
 
-    python eval/compare.py                         # 개발용·개발용2·검증용
-    python eval/compare.py --sets dev2 val         # 고른 세트만
+    python -m eval.compare                         # 개발용·개발용2·검증용
+    python -m eval.compare --sets dev2 val         # 고른 세트만
 
 고칠 때는 개발용·개발용2(문항을 봐도 됨)만 보고, 검증용(val)은 이 요약의 합계로만 판단한다.
 받아들이는 기준: 개발용2가 올라도 검증용이 떨어지거나 '차이'(dev2 - val)가 벌어지면 버린다. 틀린 ID가 늘어도 버린다.
@@ -24,7 +24,7 @@ PATTERNS = {
 
 
 def run(set_name: str) -> dict:
-    out = subprocess.run([sys.executable, os.path.join(HERE, "questions.py"), "--set", set_name, "--examples", "0"],
+    out = subprocess.run([sys.executable, "-m", "eval.questions", "--set", set_name, "--examples", "0"],
                          capture_output=True, text=True, check=True).stdout
     return {k: float(m[1]) if (m := re.search(p, out)) else None for k, p in PATTERNS.items()}
 

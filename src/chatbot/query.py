@@ -24,15 +24,12 @@ from __future__ import annotations
 import functools
 import json
 import math
-import os
 import re
-import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "preprocess"), os.path.join(HERE, "..", "normalize"), os.path.join(HERE, "..")]   # ..: src/grade.py
-from candidates import FULL_LIST_MAX, index, key_of, record, resolve  # noqa: E402
-from llm import LLMError, env, llm_json  # noqa: E402
-from preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
+from src.normalize import judge
+from src.normalize.candidates import FULL_LIST_MAX, index, key_of, record, resolve  # noqa: E402
+from src.chatbot.llm import LLMError, env, llm_json  # noqa: E402
+from src.preprocess.preprocess import _mention as mention, _standard, base_item, make_key, preprocess_client, preprocess_project, preprocess_role, preprocess_skill  # noqa: E402
 
 # 조건 칸 → 정규화 유형 (확정 규칙·후보 목록)
 FIELD_TYPE = {"skillIds": "SKILL", "roleIds": "ROLE", "domainIds": "DOMAIN", "clientIds": "CLIENT", "projectIds": "PROJECT",
@@ -342,7 +339,6 @@ def generic_ids(kind: str, text: str, question: str = "") -> list[str]:
     return [x["id"] for x in hits]
 
 
-
 def _mention(i: int, field: str, text: str, question: str) -> dict:
     kind = FIELD_TYPE[field]
     return mention(kind, "q", field, i, ITEM.get(kind, base_item)(text), {"question": question})
@@ -565,12 +561,11 @@ JEV_RELATED = 0.5             # LLM②가 못 골라도 Jev 2단계 관련 확�
 
 
 def jev_candidates(kind: str, text: str) -> dict[str, float]:
-    """조건 표기와 뜻이 같은·관련 있는 표준 항목 (글자가 안 겹쳐도). 표 전체를 250개씩 나눠 Jev 에 동시에 묻는다. 실패하면 []"""
+    """관련 표준을 250개씩 동시에 묻는다. 대체 모델도 호출에 실패하면 빈 후보를 쓴다. 코드 오류는 전파한다."""
     from concurrent.futures import ThreadPoolExecutor
-    import judge
     by_name: dict[str, list[str]] = {}
     for r in _standard()[TYPE_SECTION[kind]]:
-        if "id" in r and (n := next((v for k, v in r.items() if k != "id" and isinstance(v, str)), None)):
+        if "id" in r and isinstance(n := r.get("name"), str) and n:
             by_name.setdefault(n, []).append(r["id"])
     names = list(by_name)
 
@@ -579,8 +574,8 @@ def jev_candidates(kind: str, text: str) -> dict[str, float]:
         q = {"q": {"type": "choice", "criteria": {**opts, "NONE": "이 목록에는 관련 항목 없음"},
                    "instructions": f"「{text}」(으)로 볼 수 있는 항목을 고른다. 이름에 같은 낱말이 없어도 뜻·하는 일이 같으면 관련 있다. 없으면 NONE."}}
         try:
-            a = judge._cached(judge.models()["default"], f"찾는 것: {text}", q, 0)["answers"]["q"]
-        except Exception:
+            a = judge.call(f"찾는 것: {text}", q, retries=0)["answers"]["q"]
+        except judge.JevError:
             return []
         return [(p, opts[o]) for o, p in (a.get("probabilities") or {}).items() if o in opts and p >= JEV_MIN]
 
@@ -591,8 +586,8 @@ def jev_candidates(kind: str, text: str) -> dict[str, float]:
     qs = {f"q{i}": {"type": "choice", "criteria": {"관련": f"「{text}」(으)로 볼 수 있다", "무관": f"「{text}」(으)로 볼 수 없다"},
                     "instructions": f"항목 「{n}」은 「{text}」(으)로 볼 수 있는가? 이름 낱말이 달라도 뜻·하는 일이 같으면 관련."} for i, n in enumerate(top)}
     try:
-        ans = judge._cached(judge.models()["default"], f"찾는 것: {text}", qs, 0)["answers"] if qs else {}
-    except Exception:
+        ans = judge.call(f"찾는 것: {text}", qs, retries=0)["answers"] if qs else {}
+    except judge.JevError:
         ans = {}
     p_rel = {n: (ans.get(f"q{i}") or {}).get("probabilities", {}).get("관련", p) for i, (p, n) in enumerate(hits)}
     return {i: round(p_rel[n], 3) for n in top for i in by_name[n]}   # 표준 ID → Jev 관련 확률
@@ -694,8 +689,10 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         if ms:
             filters["memberSkillIds"] = list(dict.fromkeys([*filters.get("memberSkillIds", []), *ms]))
 
-    if parsed.get("sameProject") is not None:
-        filters["sameProject"] = parsed["sameProject"]
+    if parsed.get("sameProject") is True:
+        filters["sameProject"] = True
+    elif parsed.get("sameProject") is False:
+        filters.pop("sameProject", None)                       # 같은 프로젝트 조건 해제
 
     num = lambda pat: int(m[1]) if (m := re.search(pat, q)) else None
     filters.update(time_filters(q, asked, parsed.get("times") or []))
@@ -876,7 +873,7 @@ def clarify_question(req: dict, about: str) -> str:
               "존댓말 한 문장으로 짧게 묻는다. 질문에 없는 사람·회사·조건을 지어내지 않고, 보기를 나열하지 않는다. "
               '답은 JSON 객체 하나: {"question": "되물을 문장"}')
     try:
-        q = llm_json(system, _user_message(req, _base(req))).get("question")
+        q = llm_json(system, _user_message(req, _base(req)), retries=0, timeout=5).get("question")
     except LLMError:
         q = None
     return q.strip() if isinstance(q, str) and 0 < len(q.strip()) <= 100 else CLARIFY[about][0]

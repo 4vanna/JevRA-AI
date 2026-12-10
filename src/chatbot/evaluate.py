@@ -26,9 +26,9 @@ import math
 import statistics as st
 from datetime import date
 
-from query import member_skill_ids   # 먼저: src·preprocess·normalize 를 sys.path 에 넣는다
-from grade import PROFICIENCY, proficiency   # noqa: E402
-from score import TOP, base_conditions, candidate, evidence, project_links, project_reference   # noqa: E402
+from src.chatbot.query import member_skill_ids
+from src.grade import PROFICIENCY, proficiency   # noqa: E402
+from src.chatbot.score import TOP, base_conditions, candidate, evidence, project_links, project_reference   # noqa: E402
 
 K = len(PROFICIENCY)
 CAREER = {"key": "career", "label": "경력", "kind": "경력", "field": "careerYears", "ids": []}   # 조건 1개일 때 x 축

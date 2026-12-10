@@ -12,12 +12,10 @@ import collections
 import functools
 import os
 import re
-import sys
 
 import yaml
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "preprocess"))
-from preprocess import _standard, make_key, preprocess_client, preprocess_skill  # noqa: E402
+from src.preprocess.preprocess import _standard, make_key, preprocess_client, preprocess_skill  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 OWN_CLIENT = "C80"          # SK AX (자사)

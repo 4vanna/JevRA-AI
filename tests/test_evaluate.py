@@ -3,13 +3,11 @@
     cd ai && python -m unittest tests.test_evaluate
 """
 import os
-import sys
 import unittest
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src", "chatbot"))
-import agent  # noqa: E402
-import evaluate  # noqa: E402
+from src.chatbot import agent
+from src.chatbot import evaluate
 
 JAVA = {"text": "Java", "field": "skillIds", "standardIds": ["S001"], "status": "linked"}           # S001 = Java → 보유기술 MS132
 PM = {"text": "PM", "field": "roleIds", "standardIds": ["R01"], "status": "linked"}
@@ -30,7 +28,7 @@ def person(i, years, java=0, pm=0, prof=None):
 
 def run(q, found):
     with mock.patch.object(evaluate, "project_links", return_value=({}, {})), \
-            mock.patch("judge._cached", side_effect=AssertionError("Jev 를 부르면 안 됨")):
+            mock.patch('src.normalize.judge._cached', side_effect=AssertionError("Jev 를 부르면 안 됨")):
         return evaluate.run({"query": q, "askedAt": "2026-12-04"}, {"search_people": {"candidates": found}})
 
 
@@ -111,7 +109,7 @@ class EvaluateTest(unittest.TestCase):
                           {"projectId": "P2", "start": "2027-01", "end": None},             # 아직 시작 전 → 둘 다 아님
                           {"projectId": "P3", "start": "2025-01", "end": "2025-06"}]}       # 끝남
         pick = lambda status: [p["projectId"] for p in evaluate.evidence(c, {"filters": {"projectStatus": status}}, "2026-12-07")]
-        with mock.patch("score.project_links", return_value=({}, {})):
+        with mock.patch('src.chatbot.score.project_links', return_value=({}, {})):
             self.assertEqual((pick("ongoing"), pick("ended")), (["P1"], ["P3"]))
 
     def test_available_from_is_month_after_latest_end(self):
@@ -128,7 +126,7 @@ class AgentTest(unittest.TestCase):
                  "get_career_evidence": lambda args, prev: {"status": "ok", "evidence": [
                      {"employeeId": "V000", "markdown": "# 원문", "nodes": [{"type": "skill", "id": "S001", "name": "Java", "source": "graph"}]}]}}
         with mock.patch.object(agent, "respond", return_value=q), mock.patch.dict(agent.TOOLS, tools), \
-                mock.patch("judge._cached", side_effect=AssertionError("Jev 를 부르면 안 됨")):
+                mock.patch('src.normalize.judge._cached', side_effect=AssertionError("Jev 를 부르면 안 됨")):
             return agent.run({"question": "PM 해 본 Java 개발자", "askedAt": "2026-12-04"})
 
     def test_inside_agent_and_answer_shape(self):

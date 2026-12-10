@@ -27,7 +27,8 @@ import datetime as dt
 import math
 import re
 
-import backend
+from src.chatbot import backend
+from src.chatbot.project_period import project_status
 
 ID_FIELDS = ("skillIds", "roleIds", "domainIds", "clientIds", "projectIds")
 UNSUPPORTED = {"jobIds": "직무", "skillsetIds": "스킬셋", "certificationIds": "자격증", "jobGradeIds": "직급", "teamIds": "팀",
@@ -160,10 +161,19 @@ def search(args, candidates, *, projects=(), asked_at=None) -> dict:
     """사람별 상세를 그대로 두고 조건에 맞는 사람 전원을 돌려준다. 정상 0명과 실행 실패를 구분한다."""
     try:
         f, target = _validate(args)
+        return _search(args, candidates, projects=projects, asked_at=asked_at, filters=f, target=target)
+    except ValueError as e:
+        return {"status": "error", "kind": "request", "error": str(e)}
+
+
+def _search(args, candidates, *, projects, asked_at, filters, target) -> dict:
+    """검증한 조건으로 검색한다. public search와 run 모두 검증을 한 번만 거친다."""
+    f = filters
+    try:
         if not isinstance(candidates, list):
             raise ValueError("candidates 는 목록이어야 합니다.")
         people, seen, bad = [], set(), 0
-        for p in copy.deepcopy(candidates):
+        for p in candidates:
             if not isinstance(p, dict) or not isinstance(p.get("employeeId"), str) or not p["employeeId"] or p["employeeId"] in seen:
                 raise ValueError("후보 사번이 없거나 중복되었습니다.")
             seen.add(p["employeeId"])
@@ -202,10 +212,8 @@ def search(args, candidates, *, projects=(), asked_at=None) -> dict:
                     continue
             if reference:
                 records = [r for r in records if any(set(r.get(k) or []) & set(reference.get(k) or []) for k in ("clientIds", "domainIds"))]
-            if f.get("projectStatus") == "ended":
-                records = [r for r in records if r.get("start") and _month(r["start"]) <= now and _end(r) < now]
-            elif f.get("projectStatus") == "ongoing":
-                records = [r for r in records if r.get("start") and _month(r["start"]) <= now and _end(r) >= now]
+            if f.get("projectStatus") in ("ended", "ongoing"):
+                records = [r for r in records if project_status(r, now) == f["projectStatus"]]
             if "period" in f:
                 a, b = _span(f["period"])
                 records = [r for r in records if r.get("start") and _month(r["start"]) <= b and _end(r) >= a]
@@ -239,13 +247,13 @@ def _result(args: dict, target: dict, found: list, notes: list, unapplied: list)
                 "ask": {"about": "person", "question": f"「{name}」 이름의 구성원이 {len(found)}명이에요. 어느 분인가요?",
                         "options": [{"label": f"{p.get('name') or p['employeeId']} ({p['employeeId']})", "employeeId": p["employeeId"]}
                                     for p in found[:SAME_NAME_OPTIONS]]}}
-    return {"status": "ok", "candidates": found, "applied": applied, "unapplied": unapplied, "notes": notes}
+    return {"status": "ok", "candidates": copy.deepcopy(found), "applied": applied, "unapplied": unapplied, "notes": notes}
 
 
 def run(args: dict, prev: dict) -> dict:
     """도구 진입점. 사람별 상세는 backend.search() 에서 가져온다."""
     try:
-        _validate(args)
+        f, target = _validate(args)
         data = backend.search(args.get("filters") or {}, args.get("target") or {}, args.get("askedAt"))
     except ValueError as e:
         return {"status": "error", "kind": "request", "error": str(e)}
@@ -257,5 +265,5 @@ def run(args: dict, prev: dict) -> dict:
         unapplied = [u for u in data.get("unapplied") or [] if isinstance(u, dict) and isinstance(u.get("field"), str)]
         out = _result(args, args.get("target") or {}, data.get("candidates") or [], list(data.get("notes") or []), unapplied)
         return {**out, "applied": data["applied"] if isinstance(data.get("applied"), dict) else out["applied"]}   # BE 가 실제로 거른 조건
-    return search(args, data.get("candidates"), projects=data.get("projects") or [],
-                  asked_at=data.get("askedAt"))
+    return _search(args, data.get("candidates"), projects=data.get("projects") or [],
+                   asked_at=data.get("askedAt"), filters=f, target=target)

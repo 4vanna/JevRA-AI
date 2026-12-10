@@ -2,9 +2,9 @@
 개발용으로 고치고, 시험용(--set test)은 마지막에 1회만.
 
 사용법 (저장소 루트에서):
-    python eval/questions.py              # 개발용 전체 (query·clarify·notice)
-    python eval/questions.py --limit 10   # 앞 10개만
-    python eval/questions.py --set val    # 검증용 (합계만 본다)
+    python -m eval.questions              # 개발용 전체 (query·clarify·notice)
+    python -m eval.questions --limit 10   # 앞 10개만
+    python -m eval.questions --set val    # 검증용 (합계만 본다)
 
 Jev 답은 캐시를 쓴다 (out/cache/judge). 별칭은 끈다.
 intent는 그대로 비교한다. 단기 지원(short_term_support)은 내 팀원만(myTeam) 검색해 투입 가능(available_staff)과 범위가 달라
@@ -18,12 +18,10 @@ import collections
 import concurrent.futures
 import json
 import os
-import sys
 import traceback
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, os.path.join(ROOT, "src", "chatbot"))
-import query  # noqa: E402
+from src.chatbot import query
 
 
 

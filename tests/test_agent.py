@@ -3,12 +3,10 @@
     cd ai && python -m unittest tests.test_agent
 """
 import os
-import sys
 import unittest
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src", "chatbot"))
-import agent  # noqa: E402
+from src.chatbot import agent
 
 QUERY = {"type": "query", "intent": "employee_search", "filters": {"skillIds": ["S001"], "memberSkillIds": ["MS1"]}, "target": {},
          "resolved": [{"text": "Java", "field": "skillIds", "standardIds": ["S001"], "status": "linked"}], "limit": 20, "expand": []}

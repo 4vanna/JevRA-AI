@@ -19,6 +19,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import threading
 import time
 import urllib.error
@@ -26,9 +27,10 @@ import urllib.request
 
 import yaml
 
-import alias
-from candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve, year_conflict
-from json_store import write_json_files
+from src.normalize.model_settings import auto_threshold, model_config, models
+from src.normalize import alias
+from src.normalize.candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve, year_conflict
+from src.preprocess.json_store import write_json_files
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 MAX_OPTIONS = 255
@@ -45,24 +47,6 @@ TYPE_NAMES = {"PROJECT": "프로젝트", "CLIENT": "고객사", "ROLE": "역할"
 
 class JevError(RuntimeError):
     """판정 모델 호출 실패 (키 없음, 재시도 후에도 HTTP·연결 오류)"""
-
-
-@functools.lru_cache(maxsize=None)
-def models() -> dict:
-    """models.yml 전체. eval에서 default·fallback을 바꿔 쓸 수 있게 dict 그대로 둔다."""
-    with open(os.path.join(ROOT, "config", "models.yml"), encoding="utf-8") as f:
-        return yaml.safe_load(f)
-
-
-def model_config(name: str | None = None) -> dict:
-    return models()["models"][name or models()["default"]]
-
-
-def auto_threshold(model: str | None, kind: str | None = None) -> float | None:
-    """그 모델의 자동 확정 기준값. 유형별 값(auto_by_type)이 있으면 그 값, 미측정(None)이면 자동 확정·별칭 저장 안 함.
-    모델 키가 아니면(rule·alias·error) 기본 모델 기준."""
-    t = model_config(model if model in models()["models"] else None)["thresholds"]
-    return (t.get("auto_by_type") or {}).get(kind, t.get("auto"))
 
 
 @functools.lru_cache(maxsize=None)
@@ -251,27 +235,133 @@ def _cached(name: str, state: str, questions: dict, retries: int) -> dict:
     """캐시(요청 내용 해시)에 있으면 그 응답 (usage는 비움: 비용 집계에서 빠지게), 없으면 호출 후 저장."""
     cfg = model_config(name)
     payload = {"model": cfg["model"], cfg["context_field"]: state, "questions": questions}
+    if cfg.get("format") == "chat":
+        payload["chat_adapter"] = CHAT_VERSION          # 어댑터를 고치면 캐시를 새로 (보내기 전에 _chat이 뺌)
+    check = _undecidable_ok(questions) if cfg.get("format") in ADAPTERS else questions   # 비교 모델: 판단 불가 라벨 허용 (_undecidable_ok)
     path = os.path.join(CACHE_DIR, hashlib.sha256(
         json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest() + ".json")
     if USE_CACHE:
         try:
             with open(path, encoding="utf-8") as f:
                 cached = json.load(f)
-            _validate_response(cached, questions)
+            _validate_response(cached, check)
         except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError, JevError):
             pass                                      # 손상·구형 캐시는 다시 호출해 교체
         else:
             return {**cached, "usage": {}}
     resp = _post(name, payload, retries)
-    _validate_response(resp, questions)
+    _validate_response(resp, check)
     write_json_files({path: resp})
     return resp
+
+
+CHAT_SYSTEM = ("너는 인사 데이터 정규화 판정기다. 질문마다 보기(criteria의 키) 중 하나를 고른다. "
+               "instructions의 기준을 따르고, state는 그 원문 행의 문맥이다. "
+               "probabilities에는 가능성 있는 보기 키 최대 3개와 확률(0~1, 합 1 이하)을 적고, choice는 그중 가장 높은 것. "
+               '답은 JSON 객체 하나: {"answers": {"<질문 id>": {"choice": "<보기 키>", "probabilities": [{"key": "<보기 키>", "p": 0.9}]}}}')
+CHAT_VERSION = 2   # 1: json_object, 2: Structured Outputs + 보기에 없는 라벨 기준 줄 빼기
+ENUM_MAX = 1000     # OpenAI Structured Outputs: 스키마 전체 enum 값 1000개 이하. 넘으면 choice를 enum 없이 (보기 밖 답은 _from_chat이 HR로)
+
+
+def _undecidable_ok(qs: dict) -> dict:
+    """응답 검사용 질문: 거절·보기 밖 답을 바꾼 판단 불가(HR 라벨)를 보기에 없는 질문(기술 종류)에서도 받는다.
+    안 받으면 그 요청에 묶인 다른 질문까지 모두 실패한다. 기술 종류 답이 라벨이면 그 기술만 HR (_judge_calls)"""
+    return {q: {**spec, "criteria": {**spec.get("criteria", {}), "HR_REVIEW:UNDECIDABLE": "판단 불가"}} for q, spec in qs.items()}
+
+
+def _chat_instructions(spec: dict) -> str:
+    """보기에 없는 라벨(EXCLUDED·HR_REVIEW)을 가리키는 기준 줄은 뺀다 (기술 종류 질문: 라벨 없이 종류만 고름).
+    Jev는 보기 안에서만 골라 문제가 안 되지만, LLM은 그 기준을 보고 보기 밖 라벨을 답한다."""
+    missing = [lb for lb in LABELS if lb not in spec["criteria"]]
+    return "\n".join(ln for ln in spec["instructions"].split("\n")
+                     if not (ln.startswith("- ") and any(lb in ln for lb in missing)))
+
+
+def _chat(cfg: dict, payload: dict) -> tuple[dict, dict]:
+    """choice 질문 → OpenAI 호환 chat/completions 요청 본문, 그리고 답을 Jev 응답 모양으로 바꾸는 함수에 쓸 질문 목록.
+    Jev와 같은 질문(state·instructions·criteria)을 보내고, Structured Outputs로 choice를 보기 키 안에서만, 모든 질문에 답하게 한다.
+    ponytail: 확률은 모델이 스스로 적은 값 (Jev처럼 보정된 값이 아님) → 기준값은 eval/judge.py로 따로 잰다."""
+    qs = payload["questions"]
+    sent = {q: {**spec, "instructions": _chat_instructions(spec)} for q, spec in qs.items()}
+    user = json.dumps({"state": payload[cfg["context_field"]], "questions": sent}, ensure_ascii=False)
+    use_enum = sum(len(spec["criteria"]) for spec in qs.values()) <= ENUM_MAX
+    if not use_enum:
+        CALLS["enum 생략"] += 1
+    obj = lambda props: {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
+    answer = lambda spec: obj({"choice": {"type": "string", **({"enum": list(spec["criteria"])} if use_enum else {})},
+                               "probabilities": {"type": "array", "items": obj({"key": {"type": "string"}, "p": {"type": "number"}})}})
+    schema = obj({"answers": obj({q: answer(spec) for q, spec in qs.items()})})
+    body = {"model": cfg["model"],
+            "response_format": {"type": "json_schema", "json_schema": {"name": "decisions", "strict": True, "schema": schema}},
+            "messages": [{"role": "system", "content": CHAT_SYSTEM}, {"role": "user", "content": user}]}
+    if cfg.get("temperature") is not None:
+        body["temperature"] = cfg["temperature"]
+    return body, _undecidable_ok(qs)
+
+
+def _from_chat(resp: dict, questions: dict) -> dict:
+    """chat 답 → {"answers": {q: {choice, probabilities, confidence}}, "usage"} (Jev 응답 모양).
+    보기에 없는 키는 버리고, 답이 빠진 질문은 실패(재시도), 보기 밖 choice는 판단 불가로 HR."""
+    got = json.loads(resp["choices"][0]["message"]["content"]).get("answers") or {}
+    answers = {}
+    for q, spec in questions.items():
+        a = got.get(q) or {}
+        if not a:
+            raise json.JSONDecodeError(f"질문 {q}의 답이 없음", "", 0)
+        raw = a.get("probabilities") or []
+        pairs = raw.items() if isinstance(raw, dict) else [(x.get("key"), x.get("p")) for x in raw if isinstance(x, dict)]
+        probs = {k: float(v) for k, v in pairs if k in spec["criteria"] and isinstance(v, (int, float))}
+        choice = a.get("choice") if a.get("choice") in spec["criteria"] else max(probs, key=probs.get, default=None)
+        if choice is None:                      # 보기 밖 답 (Jev API는 보기 안에서만 고름) → 판단 불가로 HR
+            CALLS["보기 밖 답"] += 1
+            choice, probs = "HR_REVIEW:UNDECIDABLE", {}
+        probs.setdefault(choice, 0.0)
+        answers[q] = {"choice": choice, "probabilities": probs, "confidence": probs[choice]}
+    u = resp.get("usage") or {}
+    return {"answers": answers, "usage": {"input_tokens": u.get("prompt_tokens", 0), "output_tokens": u.get("completion_tokens", 0)}}
+
+
+def _openai_decision(cfg: dict, payload: dict) -> tuple[dict, dict]:
+    """Jev 요청 → OpenAI Decisions (POST /v1/decisions): questions dict → list(name = 질문 id), criteria dict → choices list."""
+    qs = payload["questions"]
+    body = {"model": cfg["model"], "input": payload[cfg["context_field"]],
+            "questions": [{"type": "choice", "name": q, "instructions": spec["instructions"],
+                           "choices": [{"value": k, "description": v} for k, v in spec["criteria"].items()]}
+                          for q, spec in qs.items()]}
+    return body, _undecidable_ok(qs)
+
+
+def _from_openai_decision(resp: dict, questions: dict) -> dict:
+    """OpenAI Decisions 답 → Jev 응답 모양. answers list → dict, probabilities list → dict.
+    거절(type: refusal)은 판단 불가로 HR (확신 0)."""
+    got = {a.get("name"): a for a in resp.get("answers") or []}
+    answers = {}
+    for q in questions:
+        a = got.get(q)
+        if a is None:
+            raise json.JSONDecodeError(f"질문 {q}의 답이 없음", "", 0)
+        if a.get("type") != "choice":
+            CALLS["거절"] += 1
+            answers[q] = {"choice": "HR_REVIEW:UNDECIDABLE", "probabilities": {"HR_REVIEW:UNDECIDABLE": 0.0}, "confidence": 0.0}
+            continue
+        answers[q] = {"choice": a["choice"], "confidence": a["confidence"],
+                      "probabilities": {p["value"]: p["probability"] for p in a.get("probabilities") or []}}
+    u = resp.get("usage") or {}
+    return {"answers": answers, "usage": {"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0)}}
+
+
+ADAPTERS = {"chat": (_chat, _from_chat), "openai_decision": (_openai_decision, _from_openai_decision)}   # 형식 → (요청 변환, 응답 변환)
 
 
 def _post(name: str, payload: dict, retries: int) -> dict:
     cfg = model_config(name)
     key = api_key(name)
     auth = {"Authorization": f"Bearer {key}"} if cfg["auth"] == "bearer" else {cfg["auth"]: key}
+    if cfg.get("empty_context") and not payload.get(cfg["context_field"]):   # 빈 문맥을 거절하는 모델 (Gemini Decision HTTP 400)
+        payload = {**payload, cfg["context_field"]: cfg["empty_context"]}      # 캐시 키는 원래 요청 그대로 (_cached)
+    adapter = ADAPTERS.get(cfg.get("format"))                   # 없으면 Jev 형식 그대로 (jev, gemini_decision)
+    if adapter:
+        payload, questions = adapter[0](cfg, payload)
     req = urllib.request.Request(cfg["endpoint"], data=json.dumps(payload).encode(), method="POST",
                                  headers={**auth, "Content-Type": "application/json"})
     # 재시도 2번: 최악 timeout_s × 3 + 대기 3초 (Jev 10초면 약 33초). 측정: 호출 한 번 최대 0.45초 (2026-11-25)
@@ -280,21 +370,25 @@ def _post(name: str, payload: dict, retries: int) -> dict:
         try:
             with urllib.request.urlopen(req, timeout=cfg["timeout_s"]) as r:
                 resp = json.loads(r.read())
-            _validate_response(resp, payload["questions"])
+            if adapter:
+                resp = adapter[1](resp, questions)
+            u = resp.get("usage") if isinstance(resp, dict) else None
+            if isinstance(u, dict) and "total_input_tokens" in u:                        # Gemini Decision → Jev 키로 통일 (검사 전에: 목록 칸이 섞여 옴)
+                resp["usage"] = {"input_tokens": u["total_input_tokens"], "output_tokens": u.get("total_output_tokens", 0)}
+            _validate_response(resp, questions if adapter else payload["questions"])
             break
         except urllib.error.HTTPError as e:
+            body = e.read()[:600].decode(errors="replace")
             if e.code in RETRY_HTTP and attempt < retries:
-                time.sleep(2 ** attempt)
+                hint = re.search(r"retry in ([\d.]+)\s*s", body)       # 429 분당 한도: 응답이 알려 준 만큼 기다린다 (Gemini 무료 등급)
+                time.sleep(min(float(hint[1]) + 1, 90) if hint else 2 ** attempt)
                 continue
-            raise JevError(f"{name} HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from e
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError, JevError) as e:
+            raise JevError(f"{name} HTTP {e.code}: {body[:300]}") from e
+        except (urllib.error.URLError, TimeoutError, UnicodeDecodeError, JevError, KeyError, ValueError) as e:   # 연결 실패·타임아웃·빈 응답·답 모양 틀림 (JSONDecodeError ⊂ ValueError)
             if attempt < retries:
                 time.sleep(2 ** attempt)
                 continue
             raise JevError(f"{name} 연결 실패·응답 오류: {e}") from e
-    u = resp.get("usage", {})
-    if "total_input_tokens" in u:                                # Gemini Decision → Jev 키로 통일
-        resp["usage"] = {"input_tokens": u["total_input_tokens"], "output_tokens": u.get("total_output_tokens", 0)}
     return resp
 
 
@@ -380,7 +474,9 @@ def judge_row(mentions: list[dict], near: list[str] | None = None, use_alias: bo
 
 # 같은 실행 안에서 Jev 답 재사용 (문맥이 판정에 안 쓰이는 유형: 개발용 200건에서 같은 표기는 행이 달라도 같은 ID).
 # 정답이 아니라 모델이 방금 낸 답을 다시 쓴다. 고객사·팀·프로젝트·스킬셋·보유기술은 같은 행 문맥에 따라 답이 달라 제외
-# #70 비교: 호출 10,199 → 5,793, 위험 오류 4 → 2. 먼저 끝난 행의 답을 쓰므로 실행마다 결과가 조금 다를 수 있다
+# #70 비교: 호출 10,199 → 5,793, 위험 오류 4 → 2.
+# 자동 확정 기준값 이상인 답만 퍼뜨린다: 낮은 답 하나가 같은 표기 전체를 HR로 보내고, 어느 행이 먼저 끝나느냐에 따라
+# 실행마다 결과가 달라졌다 (#186 실험 B: "유통/물리/서비스" 1,080건이 0.84면 AUTO, 0.68이면 HR). 낮은 답은 다음 행에서 다시 판정
 # 서버는 요청(pipeline.run)마다 새 memo를 써서 다른 요청의 답이 섞이지 않는다. 전역 _reused는 memo 없이 부른 경우만 (표준 갱신 때 비움)
 REUSE = True
 REUSE_TYPES = ("SKILL", "ROLE", "JOB", "JOB_GRADE", "DOMAIN", "CERT_NAME")
@@ -392,6 +488,12 @@ def _reuse_key(m: dict, reuse: bool) -> tuple[str, str] | None:
     return (m["type"], m["key"]) if reuse and m["type"] in REUSE_TYPES else None
 
 
+def _auto_ok(r: dict) -> bool:
+    """자동 확정 기준값 이상인 답인지 (decide.route의 AUTO 조건과 같은 기준, 미측정 모델은 False)"""
+    auto = auto_threshold(r["by"], r["type"])
+    return auto is not None and r["confidence"] >= auto
+
+
 def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse: bool, memo: dict) -> tuple[list[dict], dict]:
     results, usage = _judge_calls(mentions, near, use_alias, reuse, memo)
     if reuse:
@@ -400,7 +502,7 @@ def _judge(mentions: list[dict], near: list[str] | None, use_alias: bool, reuse:
             for r in results:
                 k = _reuse_key(ms[r["mention_id"]], reuse)
                 # EXCLUDED는 사람이 안 보므로 퍼뜨리지 않는다 (틀린 EXCLUDED 하나가 같은 표기 전체로 번짐: NugGet 2 → 12건)
-                if k and r["by"] not in ("rule", "alias", "error") and r["decision"] != "EXCLUDED":
+                if k and r["by"] not in ("rule", "alias", "error") and r["decision"] not in LABELS and _auto_ok(r):
                     memo.setdefault(k, r)
     return results, usage
 

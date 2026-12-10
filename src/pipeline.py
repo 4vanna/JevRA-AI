@@ -10,8 +10,8 @@
     output     5단계: 자동 반영·EXCLUDED·HR 분기 + 표준 ID 매핑 (decide.output) — 형식은 docs/normalize_output.md
 
 사용법 (저장소 루트에서):
-    python src/pipeline.py data/generated/V072.md --out out    # → out/parsed, out/preprocessed, out/normalized
-    python src/pipeline.py 폼입력.json --out out
+    python -m src.pipeline data/generated/V072.md --out out    # → out/parsed, out/preprocessed, out/normalized
+    python -m src.pipeline 폼입력.json --out out
     여러 파일을 넣으면 실패한 파일은 건너뛰고 out/errors.json에 (파일, 단계, 오류)를 남긴다.
 
 오류: 어느 단계에서 났는지 StageError.stage로 알 수 있다 (parse / preprocess / judge / retry / output).
@@ -21,17 +21,14 @@ from __future__ import annotations
 import collections
 import concurrent.futures
 import os
-import sys
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(HERE, "preprocess"), os.path.join(HERE, "normalize")]
-import decide  # noqa: E402
-from judge import judge_row, neighbors  # noqa: E402
-from parser import load_parsed, parse_profile  # noqa: E402
-from preprocess import preprocess_profile, standard_snapshot  # noqa: E402
+from src.normalize import decide
+from src.normalize.judge import judge_row, neighbors  # noqa: E402
+from src.preprocess.parser import load_parsed, parse_profile  # noqa: E402
+from src.preprocess.preprocess import preprocess_profile, standard_snapshot  # noqa: E402
 
 WORKERS = 8         # 행 단위 Jev 요청 동시 수
 
@@ -152,7 +149,7 @@ def run_files(files: list[str], out: str, use_alias: bool = True) -> list[dict]:
     import dataclasses
     import json
 
-    from run import save_failures, save_json
+    from src.preprocess.run import save_failures, save_json
 
     failures, done, memo = [], collections.Counter(), {}      # 같은 실행의 파일끼리 같은 표기 답을 나눈다
     for path in files:

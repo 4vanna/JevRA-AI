@@ -11,12 +11,14 @@ respond({"question": "5월에 투입 가능한 자바 개발자 있어?", "asked
 ```
 
 ```bash
-python eval/compare.py                 # 개발용·개발용2·검증용 요약
-python eval/questions.py --set dev2    # 한 세트 자세히 (틀린 예시 포함)
+python -m eval.compare                 # 개발용·개발용2·검증용 요약
+python -m eval.questions --set dev2    # 한 세트 자세히 (틀린 예시 포함)
 python -m unittest tests/test_chatbot_query.py
 ```
 
 ## 흐름 (`src/chatbot/query.py`)
+
+`POST /api/v1/chat`은 `question`·`askedAt`과 `history`·`pending`·`option`의 구조를 실행 전에 검사합니다. 잘못된 형식은 HTTP 400 `error.code: INVALID_INPUT`으로 응답합니다. 되묻기 문장 생성은 시간 초과 5초·추가 재시도 없이 호출하고, 실패하면 정해 둔 문구를 사용합니다.
 
 | 단계 | 하는 일 | 코드 |
 |---|---|---|
@@ -156,16 +158,16 @@ intent는 7개입니다 (채용 `hiring_needs`·교육 대상 `training_targets`
 | 세트 | 쓰임 |
 |---|---|
 | 개발용 `dev` 118, 개발용2 `dev2` 150, 개발용3 `dev3` 155 (교육·채용 문항은 범위 밖이라 개발용에서 뺌) | 틀린 문항을 보고 고침. 개발용3은 LLM 해석으로 바꿀 때 검증용을 한 번 본 뒤 새로 만듦 (끝난 프로젝트 점검 문장은 생성 검사를 못 통과해 없음) |
-| 검증용 `val` 150 | 합계만 (`python eval/compare.py`). 오르지 않거나 틀린 ID가 늘면 버림 |
+| 검증용 `val` 150 | 합계만 (`python -m eval.compare`). 오르지 않거나 틀린 ID가 늘면 버림 |
 | 시험용 `test` 150 | 고도화를 마친 뒤 새로 만든 것으로 한 번만, 합계만 (뼈대 검토는 다른 사람) |
 
 정답은 예전 동작 기준이라 후보 선택 되묻기와 `NOT_FOUND`도 오답으로 셉니다. 만드는 방법은 `docs/question_set.md`.
 
-`python eval/query_followup_qa.py`는 #182의 원래 요청·표현을 바꾼 요청·의미가 반대인 요청 9개를 실제 LLM으로 실행합니다. `CHATBOT_PARSE_MODEL`로 질문 해석 모델을 바꿔 비교할 수 있습니다. 기대값을 모델 입력에 넣지 않고, `out/eval/query_followup_qa.jsonl`에 응답과 실패 항목을 남깁니다. 단위 테스트의 mock과 별개이며 BE 검색·배포 서버 QA를 대신하지 않습니다.
+`python -m eval.query_followup_qa`는 #182의 원래 요청·표현을 바꾼 요청·의미가 반대인 요청 9개를 실제 LLM으로 실행합니다. `CHATBOT_PARSE_MODEL`로 질문 해석 모델을 바꿔 비교할 수 있습니다. 기대값을 모델 입력에 넣지 않고, `out/eval/query_followup_qa.jsonl`에 응답과 실패 항목을 남깁니다. 단위 테스트의 mock과 별개이며 BE 검색·배포 서버 QA를 대신하지 않습니다.
 
 **JEV-118 시작점 (2026-11-26, Jev만 쓰는 운영 코드)**
 
-| `python eval/compare.py` | 개발용 | 개발용2 | 검증용 |
+| `python -m eval.compare` | 개발용 | 개발용2 | 검증용 |
 |---|---|---|---|
 | 완전 일치 | 76.7% | 77.3% | 76.0% |
 | query 완전 일치 | 72.8% | 74.6% | 73.0% |

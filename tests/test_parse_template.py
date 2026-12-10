@@ -3,13 +3,11 @@
     python -m unittest tests/test_parse_template.py
 """
 import os
-import sys
 import unittest
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "src", "preprocess")]
-from parser import parse_markdown  # noqa: E402
-from preprocess import preprocess_profile  # noqa: E402
+from src.preprocess.parser import parse_markdown  # noqa: E402
+from src.preprocess.preprocess import preprocess_profile  # noqa: E402
 
 TEMPLATE = """<!-- JevRA career template v1 -->
 # JevRA 경력 템플릿

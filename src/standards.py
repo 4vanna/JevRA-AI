@@ -5,24 +5,30 @@
     BE_STANDARDS_TOKEN   (있으면) Authorization: Bearer <값>
 
 서버가 시작할 때 한 번, BE가 POST /api/v1/standards/refresh로 알릴 때마다 가져온다 (호출은 src/chatbot/backend.py).
-주소가 없거나 가져오기에 실패하면 지금 쓰는 목록을 그대로 둔다 (처음에는 저장소 config/standard.yml).
+시작 때 마지막 저장본의 표준·별칭·버전을 먼저 복원한다. 주소가 없거나 가져오기에 실패하면 지금 쓰는 목록을 그대로 둔다.
 받은 목록은 out/standard/standard.json에 쓰고 STANDARD_PATH를 그 파일로 바꾼 뒤, 표준 목록에서 만든 캐시를 모두 비운다.
 """
 from __future__ import annotations
 
 import copy
 import functools
+import json
 import os
 import sys
 
-import preprocess
-from json_store import write_json_files
+from src.normalize import alias
+from src.preprocess import preprocess
+from src.preprocess.json_store import write_json_files
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RUNTIME_PATH = os.path.join(ROOT, "out", "standard", "standard.json")
 VERSION = "repo"            # 지금 쓰는 표준 목록 버전 (BE가 준 version, 저장소 파일이면 "repo")
 # 표준 목록에서 만든 캐시가 있는 모듈 (이름으로 찾아 불러온 것만 비운다)
-CACHED = ("preprocess", "candidates", "judge", "alias", "decide", "query", "score")
+CACHED = (
+    "src.preprocess.preprocess", "src.normalize.candidates", "src.normalize.judge",
+    "src.normalize.alias", "src.normalize.decide", "src.normalize.model_settings",
+    "src.chatbot.query", "src.chatbot.score", "src.chatbot.catalog", "src.chatbot.agent",
+)
 
 
 class StandardsError(RuntimeError):
@@ -55,6 +61,25 @@ def from_erd(std: dict) -> dict:
     return std
 
 
+def validate(std: dict) -> dict:
+    """파일을 바꾸기 전에 표 구조와 실제 읽기 변환을 검사한다."""
+    try:
+        if any(not isinstance(rows, list) or any(not isinstance(r, dict) for r in rows)
+               for rows in std.values()):
+            raise ValueError("표는 객체의 목록이어야 함")
+        std = from_erd(copy.deepcopy(std))
+        for table, rows in std.items():
+            fields = {"project_domain": ("project_id", "domain_id"),
+                      "project_client": ("project_id", "client_id")}.get(table, ("id",))
+            if table == "entity_alias":
+                continue
+            if any(not isinstance(r.get(k), str) or not r[k] for r in rows for k in fields):
+                raise ValueError(f"{table}: 필수 ID 없음")
+        return preprocess.prepare_standard(std)
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        raise StandardsError("INVALID", f"표준 목록 형식 오류: {e}") from e
+
+
 @preprocess.standard_update()
 def apply(data: dict) -> dict:
     """{"version", "standard"} → 새 목록으로 바꾸고 {version, counts}. 지금 목록의 표가 하나라도 빠졌거나 비면 바꾸지 않는다.
@@ -63,7 +88,7 @@ def apply(data: dict) -> dict:
     std = data.get("standard") if isinstance(data, dict) else None
     if not isinstance(std, dict):
         raise StandardsError("INVALID", "standard 없음")
-    std = from_erd(copy.deepcopy(std))
+    std = validate(std)
     aliases = std.pop("entity_alias", None)
     if aliases is not None and not isinstance(aliases, list):
         raise StandardsError("INVALID", "entity_alias는 목록이어야 함")
@@ -71,15 +96,20 @@ def apply(data: dict) -> dict:
     missing = [k for k in need if not isinstance(std.get(k), list) or not std[k]]
     if missing:
         raise StandardsError("INVALID", f"빠졌거나 빈 표: {', '.join(missing)}")
-    bad = [k for k in need if any(not isinstance(x, dict) or not x.get("id") and k not in ("project_domain", "project_client")
-                                  for x in std[k])]
-    if bad:
-        raise StandardsError("INVALID", f"id 없는 항목이 있는 표: {', '.join(bad)}")
     files = {RUNTIME_PATH: std}
     if isinstance(aliases, list):
-        import alias                                 # normalize 경로가 sys.path에 있을 때만 (main·테스트)
         files[alias.BE_ALIAS_PATH] = [row for row in aliases if isinstance(row, dict)]
     try:
+        # 단일 복원 파일에 표준·별칭·버전을 함께 보관한다. 재시작 때 같은 세대를 복원한다.
+        saved_aliases = aliases
+        if saved_aliases is None:
+            saved_aliases = []
+            if os.path.exists(alias.BE_ALIAS_PATH):
+                with open(alias.BE_ALIAS_PATH, encoding="utf-8") as stream:
+                    saved_aliases = json.load(stream)
+        files[RUNTIME_PATH + ".snapshot.json"] = {
+            "version": str(data.get("version") or "unknown"),
+            "standard": {**std, "entity_alias": saved_aliases}}
         write_json_files(files)
     except (OSError, TypeError, ValueError) as e:
         raise StandardsError("STORE_FAILED", "표준·별칭 저장 실패. 이전 목록을 유지합니다") from e
@@ -92,6 +122,25 @@ def apply(data: dict) -> dict:
     return {"version": VERSION, "counts": counts}
 
 
+def restore() -> bool:
+    """마지막 갱신의 표준·BE 별칭·버전을 복원한다. 저장본이 없으면 저장소 목록 유지."""
+    path = RUNTIME_PATH + ".snapshot.json"
+    if not os.path.exists(path):
+        # 이전 서버 버전이 저장한 표준도 재사용한다.
+        if not os.path.exists(RUNTIME_PATH):
+            return False
+        path = RUNTIME_PATH
+    try:
+        with open(path, encoding="utf-8") as stream:
+            data = json.load(stream)
+    except (OSError, ValueError) as e:
+        raise StandardsError("INVALID", "저장된 표준 목록을 읽을 수 없음") from e
+    if path == RUNTIME_PATH:
+        data = {"version": "unknown", "standard": data}
+    apply(data)
+    return True
+
+
 def clear_caches() -> None:
     """갱신 잠금 안에서 표준 파생 캐시를 비운다 (후보·별칭·평가 관계·재사용 답)."""
     for name in CACHED:
@@ -99,6 +148,6 @@ def clear_caches() -> None:
         for v in vars(mod).values() if mod else ():
             if isinstance(v, functools._lru_cache_wrapper):
                 v.cache_clear()
-    judge = sys.modules.get("judge")
+    judge = sys.modules.get("src.normalize.judge")
     if judge:
         judge._reused.clear()

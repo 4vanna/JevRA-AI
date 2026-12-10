@@ -4,14 +4,12 @@
 """
 import json
 import os
-import sys
 import unittest
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src", "chatbot"))
-import agent  # noqa: E402
-import backend  # noqa: E402
-import compare  # noqa: E402
+from src.chatbot import agent
+from src.chatbot import backend
+from src.chatbot import compare
 
 NAMES = {"S001": "Java", "S002": "Python", "MS132": "Java", "MS160": "Java", "MS200": "Python",
          "SS01": "Application PM", "SS02": "Infra PM"}
@@ -31,7 +29,7 @@ JAVA = {"skillIds": ["S001"], "memberSkillIds": ["MS132", "MS160"], "skillsetIds
 
 def run(focus, me=V014, others=None):
     data = {**(DATA if others is None else others), "V014": me}
-    with mock.patch.dict(backend.FAKE_CAPABILITIES, data, clear=True), mock.patch.object(agent, "names", return_value=NAMES):
+    with mock.patch.dict(backend.FAKE_CAPABILITIES, data, clear=True), mock.patch("src.chatbot.compare.names", return_value=NAMES), mock.patch.object(agent, "names", return_value=NAMES):
         return compare.run({"focus": focus}, {"search_people": {"candidates": [{"employeeId": "V014", "projects": []}]}})
 
 
@@ -68,7 +66,7 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(out["basis"]["peers"], 0)
 
     def test_no_basis_is_error_with_ask_options(self):
-        with mock.patch("query.member_skill_ids", return_value={"S001": ["MS132", "MS160"], "S002": ["MS200"], "MS132": None}):
+        with mock.patch('src.chatbot.query.member_skill_ids', return_value={"S001": ["MS132", "MS160"], "S002": ["MS200"], "MS132": None}):
             out = run({}, me=cap(7, {"MS200": 1, "MS132": 3}))
         self.assertEqual(out["status"], "ask")
         self.assertEqual(out["ask"]["options"], [{"label": "Java", "field": "skillIds", "standardId": "S001"},
@@ -77,14 +75,14 @@ class CompareTest(unittest.TestCase):
     def test_asked_skill_nobody_has_asks_instead_of_switching(self):
         """질문한 기술 보유자가 없으면 다른 스킬셋으로 몰래 바꾸지 않고 되묻는다"""
         rust = {"skillIds": ["S009"], "memberSkillIds": ["MS999"], "skillsetIds": [], "names": ["Rust"]}
-        with mock.patch("query.member_skill_ids", return_value={"S001": ["MS132", "MS160"], "S009": ["MS999"]}):
+        with mock.patch('src.chatbot.query.member_skill_ids', return_value={"S001": ["MS132", "MS160"], "S009": ["MS999"]}):
             out = run(rust)                                              # V014 는 SS01 이 있지만 그걸로 바꾸지 않음
         self.assertEqual((out["status"], out["ask"]["about"]), ("ask", "basis"))
         self.assertIn("Rust", out["ask"]["question"])
         self.assertEqual(out["ask"]["options"], [{"label": "Java", "field": "skillIds", "standardId": "S001"}])
 
     def test_asked_skillset_target_lacks_asks(self):
-        with mock.patch("query.member_skill_ids", return_value={"S001": ["MS132", "MS160"]}):
+        with mock.patch('src.chatbot.query.member_skill_ids', return_value={"S001": ["MS132", "MS160"]}):
             out = run({"skillsetIds": ["SS02"]})                          # V014 는 SS02 없음 (SS01 로 바꾸지 않음)
         self.assertEqual(out["status"], "ask")
         self.assertIn("Infra PM", out["ask"]["question"])
@@ -92,7 +90,7 @@ class CompareTest(unittest.TestCase):
     def test_label_is_the_compared_skill_after_answer(self):
         """되묻기 답으로 기술이 [Rust, Java]가 돼도 지표 이름은 실제로 비교한 Java"""
         focus = {"skillIds": ["S009", "S001"], "memberSkillIds": ["MS999", "MS132", "MS160"], "skillsetIds": [], "names": ["Rust", "Java"]}
-        with mock.patch("query.member_skill_ids", return_value={"S001": ["MS132", "MS160"], "S009": ["MS999"]}):
+        with mock.patch('src.chatbot.query.member_skill_ids', return_value={"S001": ["MS132", "MS160"], "S009": ["MS999"]}):
             out = run(focus)
         self.assertEqual(out["table"]["metrics"][0]["label"], "Java 숙련도")
 
@@ -118,7 +116,7 @@ class AgentCompareTest(unittest.TestCase):
             {"status": "ok", "candidates": [{"employeeId": args["target"]["employeeName"], "projects": []}], "applied": args,
              **({**search_out, "applied": args} if search_out else {})}
         respond = mock.Mock(return_value=q)
-        with mock.patch.object(agent, "respond", respond), mock.patch.object(agent, "names", return_value=NAMES), \
+        with mock.patch.object(agent, "respond", respond), mock.patch("src.chatbot.compare.names", return_value=NAMES), mock.patch.object(agent, "names", return_value=NAMES), \
                 mock.patch.dict(agent.TOOLS, {"search_people": search}), \
                 mock.patch.dict(backend.FAKE_CAPABILITIES, {**DATA, "V014": me} if search_out is None else DATA, clear=True):
             out = agent.run({"question": "V014 Java 평균 대비", "askedAt": "2026-12-04", "pending": pending, "option": option})
@@ -140,7 +138,7 @@ class AgentCompareTest(unittest.TestCase):
         """비교 기준 없음 → clarify (보기 + 기타) → 보기를 고르면 질문을 다시 해석하지 않고 비교표 (#137)"""
         me = cap(7, {"MS132": 3})                                            # 질문에 기술 없음, 스킬셋 없음 → 기준 없음
         ms = {"S001": ["MS132", "MS160"], "MS132": None}
-        with mock.patch("query.member_skill_ids", return_value=ms), mock.patch.object(agent, "member_skill_ids", return_value=ms):
+        with mock.patch('src.chatbot.query.member_skill_ids', return_value=ms), mock.patch.object(agent, "member_skill_ids", return_value=ms):
             r = self.ask(me, {})
             self.assertEqual((r["type"], r["about"], r["pending"]["clarifyCount"]), ("clarify", "basis", 1))
             self.assertEqual(r["options"], [{"label": "Java", "field": "skillIds", "standardId": "S001"}, {"label": "기타 (직접 입력)", "other": True}])
@@ -206,7 +204,7 @@ class CompareResponsePrivacyTest(unittest.TestCase):
         q = {"type": "query", "intent": "growth_check", "filters": {"skillIds": ["S001"]}, "target": {"employeeName": "V014"},
              "resolved": [], "expand": []}
         search = lambda a, p: {"status": "ok", "candidates": [{"employeeId": "V014", "projects": []}], "applied": a}
-        with mock.patch.object(agent, "respond", return_value=q), mock.patch.object(agent, "names", return_value=NAMES), \
+        with mock.patch.object(agent, "respond", return_value=q), mock.patch("src.chatbot.compare.names", return_value=NAMES), mock.patch.object(agent, "names", return_value=NAMES), \
                 mock.patch.dict(agent.TOOLS, {"search_people": search}), \
                 mock.patch.object(backend, "capabilities", return_value=me), mock.patch.object(backend, "holders", return_value=rows):
             r = agent.run({"question": "V014 Java 비교", "askedAt": "2026-12-08"})

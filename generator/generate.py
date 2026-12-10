@@ -1,10 +1,10 @@
 """가상 프로필 생성: standard.yml + variant_rules.yml + variant_seeds.yml (+ LLM) → V001.md ~
 
 재생성 (저장소 루트에서, LLM 키는 .env의 GENERATOR_LLM_API_KEY):
-    python generator/generate.py --count 500 --llm-typo --out data/generated --gold data/gold/gold_normalize.jsonl
+    python -m generator.generate --count 500 --llm-typo --out data/generated --gold data/gold/gold_normalize.jsonl
 
 시험용 (다른 seed·ID 접두어 T·LLM 오타 추가, 개발용 정답지에 없던 표기는 unseen: true):
-    python generator/generate.py --count 100 --seed 20261117 --prefix T --llm-typo \
+    python -m generator.generate --count 100 --seed 20261117 --prefix T --llm-typo \
         --out out/generated_test --gold out/generated_test/gold.jsonl --known-gold data/gold/gold_normalize.jsonl
     → generator/to_template.py 로 BE 템플릿 형식으로 바꿔 data/test 에 둔다 (generator/생성기준.md)
 
@@ -28,7 +28,6 @@ import math
 import os
 import re
 import statistics
-import sys
 import time
 import unicodedata
 import urllib.error
@@ -40,10 +39,9 @@ from random import Random
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [os.path.join(ROOT, "src", "preprocess"), os.path.join(ROOT, "src")]
-from grade import job_grade, proficiency, skillset_level  # noqa: E402,F401  (등급 규칙: 추천과 같은 src/grade.py, check.py 도 여기서 가져감)
-from parser import parse_profile  # noqa: E402
-from preprocess import (_standard, base_item, make_key, preprocess_client, preprocess_domains,  # noqa: E402
+from src.grade import job_grade, proficiency, skillset_level  # noqa: E402,F401  (등급 규칙: 추천과 같은 src/grade.py, check.py 도 여기서 가져감)
+from src.preprocess.parser import parse_profile  # noqa: E402
+from src.preprocess.preprocess import (_standard, base_item, make_key, preprocess_client, preprocess_domains,  # noqa: E402
                         preprocess_profile, preprocess_project, preprocess_skill, preprocess_skills)
 
 # 정답지를 mention에 맞출 때 쓰는 칸별 비교 키: 전처리가 mention key를 만드는 함수와 같게
