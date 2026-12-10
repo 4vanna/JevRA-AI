@@ -141,13 +141,15 @@ def _years(months) -> float | None:
 
 def _person(d: dict) -> dict:
     """BE 상세(EmployeeDetailResponse) → 도구가 쓰는 사람별 상세 {employeeId, name, careerYears, skills, projects}.
-    보유기술은 보유기술 ID(MS)와 표준 기술 ID(S)를 둘 다 skills 에 (검색·평가가 둘 다 본다). 진행 중이면 end 없음.
+    보유기술은 보유기술 ID(MS). BE 보유기술 항목(CurrentSkillItem)에는 표준 기술 ID가 없어 standardSkillId는 지금 비어 있다
+    (BE가 보내게 되면 같은 기술이 MS·S로 두 번 들어가므로 집계 aggregate.py에서 한 번만 세게 바꿔야 함). 진행 중이면 end 없음.
     MS 항목에는 숙련도(proficiency 1 하 · 2 중 · 3 상)를 붙인다 (추천 등급, evaluate.py)"""
     held = [s for s in d.get("currentSkills") or [] if isinstance(s, dict)]
     prof = {s["memberSkillId"]: s["proficiency"] for s in held if s.get("memberSkillId") and s.get("proficiency") in (1, 2, 3)}
     projects = [{"projectId": p["projectId"], "name": p.get("projectName"),
                  "roleIds": _ids(p.get("roles"), "roleId"), "skillIds": _ids(p.get("skills"), "skillId"),
-                 "clientIds": _ids(p.get("clients"), "clientId"), "domainIds": _ids(p.get("domains"), "domainId"),
+                 **{field: _ids(p[key], sid) for key, field, sid in (("clients", "clientIds", "clientId"),
+                                                                    ("domains", "domainIds", "domainId")) if key in p},
                  "start": p.get("startDate") or p.get("startMonth"),
                  "end": None if p.get("isOngoing") else p.get("endDate") or p.get("endMonth")}
                 for p in d.get("participations") or [] if isinstance(p, dict) and p.get("projectId")]

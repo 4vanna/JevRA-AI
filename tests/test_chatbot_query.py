@@ -20,9 +20,9 @@ def R(text, field, ids=(), status=None, suggestions=()):
             "confidence": 1.0 if ids else 0.6, "suggestions": list(suggestions), "hrReason": None if ids else "LOW_CONFIDENCE"}
 
 
-def respond(question, branch="QUERY", resolved=(), intent="employee_search", name=None, history=None, pending=None, llm=None, career=None, status=None):
+def respond(question, branch="QUERY", resolved=(), intent="employee_search", name=None, history=None, pending=None, llm=None, career=None, status=None, times=(), sameTarget=False):
     """질문 해석(분기·intent·경력·프로젝트 상태)과 조건 연결 결과를 정해 두고 respond. llm: 되묻는 문장 LLM 답 (None이면 호출 실패)"""
-    parsed = {"branch": branch, "intent": intent, "conditions": [], "career": career, "projectStatus": status}
+    parsed = {"branch": branch, "intent": intent, "conditions": [], "career": career, "projectStatus": status, "times": list(times), "sameTarget": sameTarget}
     with mock.patch.object(Q, "parse", return_value=parsed) as ask, \
             mock.patch.object(Q, "link_conditions", return_value=([dict(r) for r in resolved], name)), \
             mock.patch.object(Q, "member_skill_ids", return_value={"S001": ["MS001"]}), \
