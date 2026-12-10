@@ -22,6 +22,9 @@ ANSWER = {"answers": {"q0": {"choice": "R01", "probabilities": {"R01": 0.9, "R02
           "usage": {"input_tokens": 100, "output_tokens": 0}}
 
 
+ROLE_Q = {"q0": {"type": "choice", "instructions": "역할을 고른다", "criteria": {"R01": "역할", "R02": "다른 역할"}}}
+
+
 def ok(body=ANSWER):
     return mock.MagicMock(__enter__=lambda s: io.BytesIO(json.dumps(body).encode()), __exit__=lambda *a: False)
 
@@ -53,21 +56,24 @@ class JudgeClientTest(Base):
         self.assertEqual(second["usage"], {})
         self.assertEqual(second["answers"], first["answers"])
 
-    def test_fallback_to_gemini(self):
-        gemini = {**ANSWER, "usage": {"total_input_tokens": 70, "total_output_tokens": 0}}
+    def test_fallback_to_openai_decision(self):
+        openai = {"answers": [{"type": "choice", "name": "q0", "choice": "R01", "confidence": 0.9,
+                               "probabilities": [{"value": "R01", "probability": 0.9}, {"value": "R02", "probability": 0.1}]}],
+                  "usage": {"input_tokens": 70, "output_tokens": 0}}
 
         def urlopen(req, timeout):
             if "typesafe" in req.full_url:
                 raise urllib.error.URLError("down")
             self.sent = req
-            return ok(gemini)
+            return ok(openai)
 
         with mock.patch("urllib.request.urlopen", side_effect=urlopen):
-            resp = judge.call("문맥", {"q0": {"type": "choice"}})
-        self.assertEqual(resp["model"], "gemini_decision")
+            resp = judge.call("문맥", ROLE_Q)
+        self.assertEqual(resp["model"], "openai_decision")
+        self.assertEqual(resp["answers"], ANSWER["answers"])                  # OpenAI 답도 Jev 응답 모양으로
         self.assertEqual(resp["usage"]["input_tokens"], 70)
         self.assertEqual(json.loads(self.sent.data)["input"], "문맥")
-        self.assertEqual(self.sent.get_header("X-goog-api-key"), "test-key")
+        self.assertEqual(self.sent.get_header("Authorization"), "Bearer test-key")
 
     def test_all_fail_goes_to_hr_review(self):
         m = {"mention_id": "V001:1:role:0", "type": "ROLE", "raw": "테스트 담당", "key": "테스트담당",
@@ -79,9 +85,11 @@ class JudgeClientTest(Base):
         self.assertEqual(results[0]["by"], "error")
 
     def test_invalid_response_uses_fallback_and_does_not_cache_bad_answer(self):
-        with mock.patch("urllib.request.urlopen", side_effect=[ok({"answers": {}}), ok()]) as urlopen:
-            out = judge.call("문맥", {"q0": {"type": "choice"}}, retries=0)
-        self.assertEqual((out["model"], urlopen.call_count), ("gemini_decision", 2))
+        openai = {"answers": [{"type": "choice", "name": "q0", "choice": "R01", "confidence": 0.9,
+                               "probabilities": [{"value": "R01", "probability": 0.9}, {"value": "R02", "probability": 0.1}]}]}
+        with mock.patch("urllib.request.urlopen", side_effect=[ok({"answers": {}}), ok(openai)]) as urlopen:
+            out = judge.call("문맥", ROLE_Q, retries=0)
+        self.assertEqual((out["model"], urlopen.call_count), ("openai_decision", 2))
         files = [name for name in os.listdir(judge.CACHE_DIR) if name.endswith(".json")]
         self.assertEqual(len(files), 1)
         with open(os.path.join(judge.CACHE_DIR, files[0]), encoding="utf-8") as stream:
