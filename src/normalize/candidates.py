@@ -81,9 +81,9 @@ class Index:
             n = len(self.keys)
         scored = []
         ranked = sorted(hits.items(), key=lambda x: (-x[1], x[0]))     # 동점은 ID순 (실행마다 같은 순서 → 같은 질문·캐시 적중)
+        if allowed is not None:                      # 자르기 전에 거른다 (흔한 글자 묶음이 많은 이름은 같은 고객사 후보가 n*20위 밖일 수 있음)
+            ranked = [x for x in ranked if x[0] in allowed]
         for cid, _ in ranked[: n if full else n * 20]:
-            if allowed is not None and cid not in allowed:
-                continue
             best = max(2 * len(q & bigrams(k)) / (len(q) + len(bigrams(k))) for k in self.keys[cid]) if q else 0.0
             scored.append((cid, round(best, 3)))
         return sorted(scored, key=lambda x: (-x[1], x[0]))[:n]
