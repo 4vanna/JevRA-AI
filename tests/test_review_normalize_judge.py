@@ -29,17 +29,21 @@ class ConflictKeepsAliasTest(unittest.TestCase):
     CLIENT = {"mention_id": "V001:1:client:0", "type": "CLIENT", "context": {"project": "SK 차세대"}}
     PROJECT = {"mention_id": "V001:1:client:0", "type": "PROJECT", "attrs": {"year": "2019"}, "context": {}}
 
+    CASES = (("alias", "hr", False), ("alias", "jev", True), ("jev", None, True))   # (by, source, HR로 돌림) 모델 별칭은 검사 (#198)
+
     def test_client_conflict(self):
-        for by, expected in (("alias", "C05"), ("jev", "HR_REVIEW:UNDECIDABLE")):
-            with self.subTest(by=by), mock.patch.object(judge, "clients_in_name", return_value={"C02"}):
-                rs = [result(by)]
+        for by, source, hr in self.CASES:
+            with self.subTest(by=by, source=source), mock.patch.object(judge, "clients_in_name", return_value={"C02"}):
+                rs = [result(by, source=source)]
+                expected = "HR_REVIEW:UNDECIDABLE" if hr else "C05"
                 judge._client_conflict(rs, [self.CLIENT])
                 self.assertEqual(rs[0]["decision"], expected)
 
     def test_year_conflict(self):
-        for by, expected in (("alias", "P0001"), ("jev", "HR_REVIEW:UNDECIDABLE")):
-            with self.subTest(by=by), mock.patch.object(judge, "year_conflict", return_value=True):
-                rs = [result(by, "P0001", type="PROJECT")]
+        for by, source, hr in self.CASES:
+            with self.subTest(by=by, source=source), mock.patch.object(judge, "year_conflict", return_value=True):
+                rs = [result(by, "P0001", type="PROJECT", source=source)]
+                expected = "HR_REVIEW:UNDECIDABLE" if hr else "P0001"
                 judge._year_conflict(rs, [self.PROJECT])
                 self.assertEqual(rs[0]["decision"], expected)
 
@@ -59,6 +63,13 @@ class AliasThresholdTest(unittest.TestCase):
         r = result("alias", type="ROLE", confidence=1.0, source="hr")
         with mock.patch.object(judge, "auto_threshold", return_value=None):
             self.assertEqual(decide.route(r), "AUTO")
+
+    def test_hr_alias_label_goes_to_hr(self):
+        """BE 별칭은 HR_REVIEW 라벨도 source hr로 저장한다 → 라벨은 AUTO가 아니라 HR (#198)"""
+        for label in decide.HR_LABELS:
+            with self.subTest(label=label):
+                r = result("alias", label, type="ROLE", confidence=1.0, source="hr")
+                self.assertEqual(decide.route(r), "HR")
 
     def test_alias_result_keeps_source(self):
         e = {"decision": "R01", "confidence": 0.9, "source": "jev", "decided_at": "2026-12-10T00:00:00"}
