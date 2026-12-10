@@ -73,6 +73,7 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass
+import functools
 import random
 from datetime import date
 import json
@@ -233,6 +234,7 @@ def validate_args(spec: ToolSpec, args: Any) -> str | None:
     return _validate_value(args, spec.input_schema, "args")
 
 
+@functools.lru_cache(maxsize=1)
 def names() -> dict[str, str]:
     """표준 ID → 이름. ID 앞글자(S·MS·C·P·R·D…)가 섹션마다 달라 한 사전에 담는다."""
     out = {}
@@ -524,6 +526,7 @@ def interpret(s: State) -> State:
     try:
         r = respond(s["req"])
     except Exception:
+        log.exception("chat interpret 실패")
         return {"response": {"type": "notice", "reason": "TEMPORARY_ERROR"}}
     if r.get("type") != "query":
         return {"response": r}                                   # 되묻기·안내는 그대로
