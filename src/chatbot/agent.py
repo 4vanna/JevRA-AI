@@ -599,8 +599,12 @@ def _same_conditions(args: dict, out: dict) -> bool:
     filters·target 만 비교한다 (기준일 askedAt 은 조건이 아님)"""
     skip = {u.get("field") for u in out.get("unapplied") or [] if isinstance(u, dict)}
     got = out.get("applied") if isinstance(out.get("applied"), dict) else {}
-    want = ({k: v for k, v in (args.get("filters") or {}).items() if k not in skip}, args.get("target") or {})
-    return (got.get("filters") or {}, got.get("target") or {}) == want
+    want_filters = {k: v for k, v in (args.get("filters") or {}).items() if k not in skip}
+    got_filters = dict(got.get("filters") or {})
+    for filters in (want_filters, got_filters):                # false는 같은 프로젝트 조건 없음
+        if filters.get("sameProject") is False:
+            filters.pop("sameProject")
+    return (got_filters, got.get("target") or {}) == (want_filters, args.get("target") or {})
 
 
 FIELD_LABEL = {"skillIds": "기술", "roleIds": "역할", "domainIds": "도메인", "clientIds": "고객사", "projectIds": "프로젝트",
