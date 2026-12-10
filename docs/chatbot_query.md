@@ -18,6 +18,8 @@ python -m unittest tests/test_chatbot_query.py
 
 ## 흐름 (`src/chatbot/query.py`)
 
+`POST /api/v1/chat`은 `question`·`askedAt`과 `history`·`pending`·`option`의 구조를 실행 전에 검사합니다. 잘못된 형식은 HTTP 400 `error.code: INVALID_INPUT`으로 응답합니다. 되묻기 문장 생성은 시간 초과 5초·추가 재시도 없이 호출하고, 실패하면 정해 둔 문구를 사용합니다.
+
 | 단계 | 하는 일 | 코드 |
 |---|---|---|
 | 입력 검사 | 빈 입력·2자 미만·500자 초과 → `INVALID_INPUT` | `respond` |

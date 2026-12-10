@@ -18,6 +18,9 @@ import os
 import re
 import sys
 import tempfile
+from datetime import date
+
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr, ValidationError
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -39,12 +42,16 @@ log = logging.getLogger("jevra")
 
 @contextlib.asynccontextmanager
 async def lifespan(app):
-    """시작할 때 BE에서 표준 목록을 한 번 가져온다. 주소가 없거나 실패하면 저장소 config/standard.yml로 시작"""
+    """마지막 표준·별칭을 복원한 뒤 BE 갱신을 시도한다. 실패하면 복원한 목록 유지."""
+    try:
+        standards.restore()
+    except standards.StandardsError as e:
+        log.error("저장된 표준 목록 복원 실패: %s", e)
     if os.environ.get("BE_STANDARDS_URL"):
         try:
             log.info("표준 목록 %s", standards.apply(snake(backend.standards()))["version"])
         except (backend.BackendError, standards.StandardsError) as e:
-            log.error("표준 목록을 못 가져와 저장소 파일로 시작: %s", e)
+            log.error("표준 목록을 못 가져와 현재 목록(%s) 유지: %s", standards.VERSION, e)
     yield
 
 
@@ -166,6 +173,9 @@ def hr_decisions(body: dict):
                             "contextKey": alias.context_key(m), "standardId": decision})   # BE entity_alias에 그대로 넣을 값
         except (KeyError, TypeError, AttributeError):                 # mention 모양이 틀림
             skipped.append({"mentionId": mid, "reason": "BAD_MENTION"})
+        except OSError:
+            log.exception("HR 결정 저장 실패: %s", mid)
+            skipped.append({"mentionId": mid, "reason": "STORE_FAILED"})
     return {"saved": saved, "skipped": skipped, "aliases": aliases}
 
 
@@ -173,11 +183,66 @@ def hr_decisions(body: dict):
 # 챗봇
 # ---------------------------------------------------------------------------
 
+class ChatContext(BaseModel):
+    model_config = ConfigDict(extra="allow", strict=True)
+    intent: StrictStr | None = None
+    filters: dict | None = None
+    target: dict | None = None
+    resolved: list[dict] | None = None
+    limit: StrictInt | None = None
+
+
+class ChatResume(BaseModel):
+    model_config = ConfigDict(extra="allow", strict=True)
+    query: ChatContext
+    step: StrictStr | None = None
+
+
+class ChatPending(ChatContext):
+    clarify: StrictStr | None = None
+    clarifyCount: StrictInt = 0
+    resume: ChatResume | None = None
+
+
+class ChatTurn(BaseModel):
+    model_config = ConfigDict(extra="allow", strict=True)
+    role: StrictStr
+    text: StrictStr
+    query: ChatContext | None = None
+
+
+class ChatOption(BaseModel):
+    model_config = ConfigDict(extra="allow", strict=True)
+    label: StrictStr | None = None
+    field: StrictStr | None = None
+    standardId: StrictStr | None = None
+    employeeId: StrictStr | None = None
+    employeeName: StrictStr | None = None
+    intent: StrictStr | None = None
+    other: StrictBool = False
+    availability: dict[str, StrictStr] | None = None
+
+
+class ChatRequest(BaseModel):
+    model_config = ConfigDict(extra="allow", strict=True)
+    question: StrictStr
+    askedAt: StrictStr
+    history: list[ChatTurn] | None = None
+    pending: ChatPending | None = None
+    option: ChatOption | None = None
+    role: StrictStr | None = None
+
+
 @app.post("/api/v1/chat")
 def chat(body: dict, request: Request):
-    if "question" not in body or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(body.get("askedAt") or "")):
-        return error(400, "INVALID_INPUT", "question 또는 askedAt(YYYY-MM-DD) 없음")
-    req = {"question": body["question"] if isinstance(body["question"], str) else "", "askedAt": body["askedAt"],
+    try:
+        ChatRequest.model_validate(body)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", body["askedAt"]):
+            raise ValueError("askedAt")
+        date.fromisoformat(body["askedAt"])
+    except (ValidationError, ValueError):
+        return error(400, "INVALID_INPUT", "question·askedAt(YYYY-MM-DD)·history·pending·option 형식 오류")
+    req = {"question": body["question"], "askedAt": body["askedAt"],
            "history": body.get("history") or [], "pending": body.get("pending"), "option": body.get("option"), "role": body.get("role")}
     auth = request.headers.get("authorization") or ""
     token = backend.TOKEN.set(auth[7:].strip() if auth[:7].lower() == "bearer " else None)   # 이 요청의 BE 호출에만 (저장하지 않음)

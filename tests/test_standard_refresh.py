@@ -75,7 +75,7 @@ class StandardRefreshTest(unittest.TestCase):
                     standards.apply(self.data("v1"))
                 old_path, old_version = preprocess.STANDARD_PATH, standards.VERSION
                 old_links = score.project_links()
-                paths = [standards.RUNTIME_PATH, alias.BE_ALIAS_PATH]
+                paths = [standards.RUNTIME_PATH, alias.BE_ALIAS_PATH, standards.RUNTIME_PATH + ".snapshot.json"]
                 old_files = {p: Path(p).read_bytes() if Path(p).exists() else None for p in paths}
                 replace = os.replace
 
@@ -102,6 +102,45 @@ class StandardRefreshTest(unittest.TestCase):
             standards.apply(data)
         self.assertEqual(standards.VERSION, "v1")
         self.assertEqual(preprocess._standard()["client"][0]["name"], "v1")
+
+    def test_malformed_standard_keeps_files_version_and_caches(self):
+        standards.apply(self.data("v1"))
+        before = {p: Path(p).read_bytes() for p in (standards.RUNTIME_PATH, alias.BE_ALIAS_PATH,
+                                                  standards.RUNTIME_PATH + ".snapshot.json")}
+        for table, field in (("project_domain", "domain_id"), ("project_client", "project_id"),
+                             ("tech_category", "id"), ("project", "id")):
+            with self.subTest(table=table):
+                broken = self.data("v2")
+                broken["standard"][table][0].pop(field)
+                with self.assertRaises(standards.StandardsError) as caught:
+                    standards.apply(broken)
+                self.assertEqual(caught.exception.code, "INVALID")
+                self.assertEqual(standards.VERSION, "v1")
+                self.assertEqual(preprocess._standard()["client"][0]["name"], "v1")
+                for path, content in before.items():
+                    self.assertEqual(Path(path).read_bytes(), content)
+
+    def test_restart_restores_matching_standard_and_alias_when_backend_fails(self):
+        data = self.data("v2", "R99")
+        data["standard"]["role"].append({"id": "R99", "name": "신규역할"})
+        standards.apply(data)
+        # 런타임 파일·별칭이 따로 바뀌어 있어도 단일 저장본을 기준으로 복원한다.
+        Path(alias.BE_ALIAS_PATH).write_text("[]")
+        preprocess.STANDARD_PATH = str(ROOT / "config" / "standard.yml")
+        standards.VERSION = "repo"
+        standards.clear_caches()
+        with patch.dict(os.environ, {"BE_STANDARDS_URL": "https://example.test"}), \
+                patch.object(main.backend, "standards", side_effect=main.backend.BackendError("network", "offline")), \
+                self.assertLogs("jevra", level="ERROR"), TestClient(main.app):
+            self.assertEqual(standards.VERSION, "v2")
+            self.assertIn("R99", alias._ids("ROLE"))
+            self.assertEqual(alias.lookup({"type": "ROLE", "key": "검증별칭", "context": {}})["decision"], "R99")
+
+    def test_restart_without_backend_url_still_restores(self):
+        standards.apply(self.data("v2"))
+        standards.VERSION = "repo"
+        with patch.dict(os.environ, {"BE_STANDARDS_URL": ""}), TestClient(main.app):
+            self.assertEqual(standards.VERSION, "v2")
 
     def test_api_reports_store_failure_and_duplicate_form_line(self):
         with patch.object(main.backend, "standards", return_value=self.data("v1")), \
