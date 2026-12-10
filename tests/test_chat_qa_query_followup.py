@@ -115,3 +115,26 @@ class QueryFollowupQATest(unittest.TestCase):
         q = self.respond('이번에는 같은 사람의 Python 숙련도로 비교해줘.', [condition('같은 사람', 'employeeName'), condition('Python')],
                          previous=old, intent='growth_check')
         self.assertEqual(q['target']['employeeName'], '남연주')
+
+    def test_unlinked_followup_is_not_found_even_with_previous_resolved(self):
+        """이전 턴 연결 조건(carried)으로 NOT_FOUND가 꺼지지 않는다 (#198). 실제 BE history query에는 resolved가 있다"""
+        old = {'intent': 'employee_search', 'filters': {'clientIds': ['C02'], 'skillIds': ['S001']}, 'target': {}, 'limit': 3,
+               'resolved': [{'field': 'clientIds', 'text': 'SK텔레콤', 'standardIds': ['C02'], 'status': 'linked'},
+                            {'field': 'skillIds', 'text': 'Java', 'standardIds': ['S001'], 'status': 'linked'}]}
+        unknown = {'text': '없는기술', 'field': 'skillIds', 'standardIds': [], 'status': 'unresolved', 'suggestions': []}
+        for question, replace in (('기술을 없는기술로 바꿔줘', ['skillIds']), ('그중 없는기술 하는 사람', [])):
+            with self.subTest(question=question), mock.patch.object(Q, 'link_conditions', return_value=([dict(unknown)], None)):
+                q = self.respond(question, [condition('없는기술')], previous=old, replaceFields=replace)
+                self.assertEqual(q, {'type': 'notice', 'reason': 'NOT_FOUND'})
+
+    def test_skip_option_with_only_carried_conditions_is_not_found(self):
+        pending = {'intent': 'employee_search', 'filters': {'clientIds': ['C02']}, 'target': {}, 'clarify': 'candidate',
+                   'resolved': [{'field': 'clientIds', 'text': 'SK텔레콤', 'standardIds': ['C02'], 'status': 'linked', 'carried': True}]}
+        out = Q.choose({'pending': pending, 'option': {'label': '「스프링」 빼고 찾기'}})
+        self.assertEqual(out, {'type': 'notice', 'reason': 'NOT_FOUND'})
+
+    def test_carried_conditions_are_marked(self):
+        old = {'intent': 'employee_search', 'filters': {'clientIds': ['C02']}, 'target': {},
+               'resolved': [{'field': 'clientIds', 'text': 'SK텔레콤', 'standardIds': ['C02'], 'status': 'linked'}]}
+        q = self.respond('그중 Java 쓰는 사람', [condition('Java')], previous=old)
+        self.assertEqual([(r['text'], r.get('carried', False)) for r in q['resolved']], [('SK텔레콤', True), ('Java', False)])

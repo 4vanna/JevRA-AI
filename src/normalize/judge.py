@@ -328,7 +328,7 @@ def _client_conflict(results: list[dict], mentions: list[dict]):
     if not named or named & row:
         return
     for r in results:
-        if r["mention_id"] in clients and r["by"] not in ("rule", "alias") and r["decision"] not in LABELS:
+        if r["mention_id"] in clients and r["by"] != "rule" and r.get("source") != "hr" and r["decision"] not in LABELS:
             r.update(decision="HR_REVIEW:UNDECIDABLE", reason=f"프로젝트명 고객사와 다름 → HR 검토 ({r['reason']})")
 
 
@@ -337,7 +337,7 @@ def _year_conflict(results: list[dict], mentions: list[dict]):
     ms = {m["mention_id"]: m for m in mentions if m["type"] == "PROJECT"}
     for r in results:
         m = ms.get(r["mention_id"])
-        if m and r["by"] not in ("rule", "alias") and r["decision"] not in LABELS and year_conflict(m):
+        if m and r["by"] != "rule" and r.get("source") != "hr" and r["decision"] not in LABELS and year_conflict(m):
             r.update(decision="HR_REVIEW:UNDECIDABLE", reason=f"이름 속 연도 {m['attrs']['year']}가 수행 기간과 2년 이상 차이 → HR 검토 ({r['reason']})")
 
 
