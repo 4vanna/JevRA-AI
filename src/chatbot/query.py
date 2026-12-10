@@ -13,7 +13,8 @@
                      후보조차 없음(LLM② "없음") → 그 조건만 빼고 계속 / 이번 질문 조건이 하나도 연결 안 됨 → NOT_FOUND
     규칙              기간("다음 달", "5월"은 askedAt 기준), 끝난 프로젝트, N년 차 이상, N명
     되묻기            목적·대상 모호, 필수 칸(투입 시점·성장 확인 대상) 빔 → LLM이 되물을 문장 (실패하면 정해 둔 문구). 보기는 정해 둔 것
-    이어지는 질문      history의 마지막 assistant query, 또는 pending 조건에 새 조건을 더한다 (목적은 앞 목적 그대로)
+    이어지는 질문      history의 마지막 assistant query, 또는 pending 조건에 새 조건을 더한다 (목적은 앞 목적 그대로).
+                     교체 요청("기술만 Java로 바꿔서")이면 그 칸을 지우고 바꾼다. 비교에서 새 기준을 말하면 이전 기준을 지운다
     사람              이름(employeeName)만 넘긴다. 이름 → 구성원 ID와 권한은 BE
 
 요청·응답 형식: docs/chatbot_query.md
@@ -168,6 +169,15 @@ employeeName도 conditions에 field로 적는다.
 답: {{"branch": "QUERY", "intent": "employee_search", "conditions": [{{"field": "projectIds", "text": "물류 정산 시스템을 처음부터 구축", "alias": "", "keywords": ["물류", "정산"]}}, {{"field": "skillIds", "text": "Go", "alias": "Go"}}, {{"field": "jobIds", "text": "개발자", "alias": ""}}], "expand": [], "projectStatus": null}}
 질문: 라마전자 프로젝트 해 본 데이터 엔지니어들은 주로 어떤 업종 일을 했고 무슨 역할이었어?
 답: {{"branch": "QUERY", "intent": "employee_search", "conditions": [{{"field": "clientIds", "text": "라마전자", "alias": ""}}, {{"field": "roleIds", "text": "데이터 엔지니어", "alias": ""}}], "expand": ["domain", "role"], "projectStatus": null}}"""
+# 이어지는 질문에만 PARSE 끝에 붙인다 (첫 질문의 프롬프트·답은 그대로)
+FOLLOWUP = """
+이어지는 질문이다. 답에 두 칸을 더한다.
+replaceFields: 이전 조건을 버리고 이번 값으로 바꾸라는 칸 목록. "기술만 Java로 바꿔서" → ["skillIds"], "류유민으로 바꿔서" → ["employeeName"].
+  조건을 더하거나 좁히는 질문("그중 Python도 쓰는 사람")은 []. 새 이름이 나왔다는 것만으로 바꾸지 않는다.
+  바꾸는 칸의 새 값도 conditions에 적는다. "같은 사람", "그 사람"처럼 앞 대상을 가리키는 말은 이름이 아니다 (적지 않는다).
+comparisonBasis (성장 비교만): 이번 질문이 비교 기준을 정하면 보유기술은 "memberSkill", 스킬셋은 "skillset". 말하지 않으면 null.
+  기술 이름 없이 "그 사람 기술로 비교"도 "memberSkill" (스킬셋으로 대신하지 않는다).
+형식에 더할 칸: "replaceFields": [], "comparisonBasis": null"""
 PICK = """너는 회사 인력 검색 챗봇이다. 질문 속 조건 표기마다 후보 표준 항목 중 맞는 것을 고른다. JSON 객체 하나로 답한다.
 - 후보 목록에 있는 ID만 쓴다.
 - 표기와 같은 것이 있으면 status "same", 그것만 (줄임말·한글/영문 표기·오타·같은 뜻의 다른 말 포함).
@@ -312,11 +322,13 @@ def _base(req: dict) -> dict:
     """이어서 처리할 이전 조건: pending(되물은 뒤 답) → 마지막 assistant 턴의 query → 없음."""
     if req.get("pending"):
         p = req["pending"]
-        return {"intent": p.get("intent"), "filters": p.get("filters") or {}, "target": p.get("target") or {}, "limit": p.get("limit")}
+        return {"intent": p.get("intent"), "filters": p.get("filters") or {}, "target": p.get("target") or {},
+                "limit": p.get("limit"), "resolved": p.get("resolved") or [], "comparisonBasis": p.get("comparisonBasis")}
     for turn in reversed(req.get("history") or []):
         if turn.get("role") == "assistant" and turn.get("query"):
             q = turn["query"]
-            return {"intent": q.get("intent"), "filters": q.get("filters") or {}, "target": q.get("target") or {}}
+            return {"intent": q.get("intent"), "filters": q.get("filters") or {}, "target": q.get("target") or {},
+                    "limit": q.get("limit"), "resolved": q.get("resolved") or [], "comparisonBasis": q.get("comparisonBasis")}
     return {"intent": None, "filters": {}, "target": {}}
 
 
@@ -347,7 +359,8 @@ def _in_project(q: str, client: str, project: str) -> bool:
 def parse(req: dict, base: dict) -> dict:
     """질문 → {branch, intent, conditions: [{field, text, alias, marked}]}. 질문에 없는 표기·일반어는 버린다. LLMError는 호출하는 쪽이."""
     q = req["question"]
-    a = llm_json(PARSE, _user_message(req, base), model=PARSE_MODEL, timeout=PARSE_TIMEOUT, retries=PARSE_RETRIES)
+    system = PARSE + FOLLOWUP if base["intent"] or base["filters"] or base["target"] else PARSE
+    a = llm_json(system, _user_message(req, base), model=PARSE_MODEL, timeout=PARSE_TIMEOUT, retries=PARSE_RETRIES)
     conds = []
     for c in a.get("conditions") or []:
         if not (isinstance(c, dict) and isinstance(c.get("text"), str) and c.get("field") in (*LINK_FIELDS, "employeeName")):
@@ -381,7 +394,9 @@ def parse(req: dict, base: dict) -> dict:
     career = {"min": num(car.get("min")), "max": num(car.get("max"))}
     return {"branch": branch, "intent": intent, "conditions": conds, "expand": expand, "projectStatus": status,
             "career": career if career["min"] is not None or career["max"] is not None else None,
-            "sameProject": a.get("sameProject") if isinstance(a.get("sameProject"), bool) else None}
+            "sameProject": a.get("sameProject") if isinstance(a.get("sameProject"), bool) else None,
+            "comparisonBasis": a.get("comparisonBasis") if a.get("comparisonBasis") in ("memberSkill", "skillset") else None,
+            "replaceFields": [f for f in a.get("replaceFields") or [] if isinstance(f, str) and f in (*LINK_FIELDS, "employeeName")]}
 
 
 EXPAND = ("skill", "role", "domain", "client", "project")
@@ -556,12 +571,15 @@ def words(q: str) -> list[tuple[str, int, int]]:
 
 NAME_JOSA = ("에게", "한테", "께서", "이랑", "이나")
 NAME_JOSA1 = "이가의은는도을를와과랑만"
+REFER = re.compile(r"(그|이|저|같은|해당|동일한)\s*(사람|분|구성원|직원|팀원)")   # 앞 대상을 가리키는 말 (이어지는 질문)
 
 
 def person_name(span: str, question: str) -> str | None:
     """사람 이름 조각 → 이름. 조각의 첫 낱말(지시어 그·이·저 제외)을 질문 속 원래 낱말로 되살리고 조사를 한 번만 뗀다
     ("박우도의" → 박우도, 조사를 두 번 떼면 끝 글자 '도'까지 잘림). 한글 2~4자가 아니면 이름이 아니다 (AA로, Kartae).
     ponytail: 3글자 낱말은 조사를 떼지 않는다 (한국 이름 대부분이 3글자). 2글자 이름 + 조사 한 글자("유경은")는 3글자로 본다"""
+    if REFER.fullmatch(span.strip()):
+        return None
     first = next((t for t in span.split() if t not in ("그", "이", "저")), "")
     word = next((w for w, _, _ in words(question) if first and w.startswith(first)), first)
     j = next((j for j in NAME_JOSA if word.endswith(j) and len(word) - len(j) >= 2), None)
@@ -570,6 +588,26 @@ def person_name(span: str, question: str) -> str | None:
     elif len(word) >= 4 and word[-1] in NAME_JOSA1:
         word = word[:-1]
     return word if re.fullmatch(r"[가-힣]{2,4}", word) else None
+
+
+TECH_FIELDS = {"skillIds", "memberSkillIds", "personSkills"}
+COMPARE_FIELDS = TECH_FIELDS | {"skillsetIds"}
+
+
+def clear_filters(filters: dict, fields) -> set[str]:
+    """교체할 조건과 그 조건에서 파생된 OR·보유기술 조건을 함께 지운다."""
+    removed = set(fields)
+    if removed & TECH_FIELDS:
+        removed |= TECH_FIELDS
+    for key in removed:
+        filters.pop(key, None)
+    if "anyOf" in filters:
+        groups = [g for g in filters["anyOf"] if not set(g) & removed]
+        if groups:
+            filters["anyOf"] = groups
+        else:
+            filters.pop("anyOf")
+    return removed
 
 
 def build_query(req: dict, parsed: dict | None = None) -> dict:
@@ -587,6 +625,13 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
     projects = [r["text"] for r in resolved if r["field"] == "projectIds" and r["status"] == "linked"]
     filters = json.loads(json.dumps(base["filters"]))
     target = dict(base["target"])
+    replacing = set(parsed.get("replaceFields") or [])
+    # 비교에서 새 기준을 지정하면 이전 기술·스킬셋 중 먼저 잡힌 것으로 돌아가지 않는다.
+    if base["intent"] and parsed["intent"] == "growth_check" and (parsed.get("comparisonBasis") or any(r["field"] in COMPARE_FIELDS for r in resolved)):
+        replacing |= COMPARE_FIELDS
+    removed = clear_filters(filters, replacing)
+    if "employeeName" in removed:
+        target.pop("employeeName", None)
     for r in resolved:
         if r["status"] != "linked" or r.get("preferred"):
             continue
@@ -634,8 +679,22 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         intent = p if p != base["intent"] and re.search(INTENT_WORDS.get(p, r"$^"), q) else base["intent"]
     else:
         intent = parsed["intent"]                              # 목적은 질문 해석(LLM) 그대로
+    current = {(r["field"], r["text"]) for r in resolved}       # 이전 턴의 연결 조건은 이어받고, 지운 칸·이번에 다시 나온 것은 뺀다
+    kept = [r for r in base.get("resolved") or [] if r.get("status") == "linked" and r.get("field") not in removed
+            and (r["field"], r["text"]) not in current]
+    resolved = json.loads(json.dumps(kept)) + resolved
+    basis = parsed.get("comparisonBasis")                      # 비교 기준: 말한 것 → 이번 조건의 종류 → 이전 기준
+    if not basis:
+        current_fields = {field for field, _ in current}
+        if current_fields & TECH_FIELDS:
+            basis = "memberSkill"
+        elif "skillsetIds" in current_fields:
+            basis = "skillset"
+        else:
+            basis = base.get("comparisonBasis")
     return {"type": "query", "intent": intent, "filters": filters, "target": target, "resolved": resolved,
-            "limit": num(r"(\d+)\s*명") or base.get("limit") or DEFAULT_LIMIT, "expand": parsed.get("expand", [])}
+            "limit": num(r"(\d+)\s*명") or base.get("limit") or DEFAULT_LIMIT, "expand": parsed.get("expand", []),
+            **({"comparisonBasis": basis} if intent == "growth_check" and basis else {})}
 
 
 def respond(req: dict) -> dict:
@@ -671,7 +730,8 @@ def choose(req: dict) -> dict:
         return {"type": "notice", "reason": "NOT_FOUND"}
     query = {"type": "query", "intent": o.get("intent") or p.get("intent") or "employee_search",
              "filters": json.loads(json.dumps(p.get("filters") or {})), "target": dict(p.get("target") or {}),
-             "resolved": list(p.get("resolved") or []), "limit": p.get("limit") or DEFAULT_LIMIT}
+             "resolved": list(p.get("resolved") or []), "limit": p.get("limit") or DEFAULT_LIMIT,
+             **({"comparisonBasis": p["comparisonBasis"]} if p.get("comparisonBasis") else {})}
     f, sid = o.get("field"), o.get("standardId")
     if f in FIELD_TYPE and sid:
         preferred = any(r.get("preferred") and any(x.get("standardId") == sid for x in r.get("suggestions") or [])
@@ -762,6 +822,7 @@ def clarify(req: dict, query: dict, about: str, question: str | None = None, opt
             "options": opts + [OTHER], "resolved": query["resolved"],
             "pending": {"intent": query["intent"] if keep_intent or about == "candidate" else None, "filters": query["filters"],
                         "target": query["target"], "limit": query.get("limit"), "clarify": about, "clarifyCount": count,
+                        **({"comparisonBasis": query["comparisonBasis"]} if query.get("comparisonBasis") else {}),
                         "resolved": [r for r in query["resolved"] if r["status"] == "linked"]}}
 
 

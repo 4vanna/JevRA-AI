@@ -45,6 +45,8 @@ def _basis(me: dict, focus: dict) -> dict | None:
     if ms := next((m for m in focus.get("memberSkillIds") or [] if m in mine_ms), None):
         return {"type": "memberSkill", "id": ms, "rows": backend.holders(member_skill_id=ms), "level": mine_ms[ms],
                 "years": me.get("careerYears"), "grade": None}
+    if focus.get("requireMemberSkill"):
+        return None  # 기술을 명시했는데 이름이 없거나 보유 기록이 없으면 스킬셋으로 대신 비교하지 않는다.
     mine = me.get("skillsets") or {}
     ss = next((s for s in focus.get("skillsetIds") or [] if s in mine), None)
     if not ss and not _asked(focus):                                   # 질문한 것이 있으면 다른 스킬셋으로 바꾸지 않음
