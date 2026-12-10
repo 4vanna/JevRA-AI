@@ -49,7 +49,7 @@ def name(sid) -> str:
 
 @functools.lru_cache(maxsize=None)
 def project_links() -> tuple[dict, dict]:
-    """프로젝트 ID → 고객사 ID들, 도메인 ID들 (BE가 보내지 않고 표준 목록에서 찾음)"""
+    """프로젝트 ID → 고객사 ID들, 도메인 ID들 (표준 목록). 참여 기록에 BE 값이 없을 때(가짜 데이터)와 비슷한 경험의 기준 프로젝트에 쓴다"""
     clients, domains = collections.defaultdict(list), collections.defaultdict(list)
     for x in _standard().get("project_client") or []:
         clients[x["project_id"]].append(x["client_id"])
@@ -63,7 +63,7 @@ def _month(asked_at: str) -> str:
 
 
 def evidence(c: dict, query: dict, asked_at: str) -> list[dict]:
-    """조건의 수행 시기·끝난 프로젝트에 맞는 프로젝트만. 각 프로젝트에 표준 목록의 고객사·도메인을 붙인다."""
+    """조건의 수행 시기·끝난 프로젝트에 맞는 프로젝트만. 고객사·도메인은 BE 참여 기록 값 (검색과 같은 값), 없으면 표준 목록."""
     f = query.get("filters") or {}
     period, status, now = f.get("period"), f.get("projectStatus"), _month(asked_at)
     clients, domains = project_links()
@@ -77,7 +77,8 @@ def evidence(c: dict, query: dict, asked_at: str) -> list[dict]:
         if status == "ended" and not ended or status == "ongoing" and not ongoing:
             continue
         pid = p.get("projectId")
-        out.append({**p, "clientIds": clients.get(pid, []), "domainIds": domains.get(pid, [])})
+        out.append({**p, "clientIds": p["clientIds"] if "clientIds" in p else clients.get(pid, []),
+                    "domainIds": p["domainIds"] if "domainIds" in p else domains.get(pid, [])})
     return out
 
 
@@ -144,6 +145,7 @@ def candidate(d: dict, asked_at: str) -> dict:
     """BE 사람별 상세(employee-detail) → 후보 모양. 투입 가능 = 진행 중 프로젝트 중 가장 늦은 종료월의 다음 달
     (없으면 기준월, 종료 미정이면 모름). 검색이 종료월을 포함([start, end])하므로 그다음 달부터 (BE 와 같은 기준)"""
     projects = [{"projectId": p.get("projectId"), "roleIds": p.get("roleIds") or [], "skillIds": p.get("skillIds") or [],
+                 **{k: p[k] or [] for k in ("clientIds", "domainIds") if k in p},       # BE 값 (없으면 evidence가 표준 목록으로)
                  "start": _ym(p.get("start")), "end": _ym(p.get("end"))} for p in d.get("projects") or []]
     now = asked_at[:7]
     busy = [p["end"] for p in projects if p["start"] and p["start"] <= now and (not p["end"] or p["end"] >= now)]

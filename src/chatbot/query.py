@@ -205,7 +205,8 @@ INTENT_LABEL = {"available_staff": "투입 가능한 사람 찾기", "short_term
                 "employee_search": "조건에 맞는 사람 찾기"}
 OTHER = {"label": "기타 (직접 입력)", "other": True}   # 되묻기 보기 마지막에 항상
 
-MONTH = re.compile(r"다음\s*달|담달|이번\s*달|(?:\d{4}\s*년\s*|내년\s*)?\d{1,2}\s*월")
+MONTH = re.compile(r"다음\s*달|담달|이번\s*달|(?:\d{4}\s*년\s*|내년\s*|작년\s*|올해\s*)?\d{1,2}\s*월")
+TIME_INTENTS = ("available_staff", "short_term_support")   # "N월"을 투입 시점(availability)으로 보는 목적
 PERIOD = re.compile(r"작년|올해|최근\s*\d+\s*년")
 ENDED = re.compile(r"끝난|끝나|끝났|종료|마친|완료된")
 # 이어지는 질문에서 목적을 바꾸는 말: LLM이 다른 목적을 골랐고 질문에 그 목적의 말이 있을 때만 바꾼다 (없으면 앞 목적)
@@ -222,8 +223,9 @@ def _ym(y: int, m: int) -> str:
     return f"{y:04d}-{m:02d}"
 
 
-def resolve_month(text: str | None, asked_at: str) -> dict | None:
-    """'다음 달' / '이번 달' / '2027년 5월' / '내년 5월' / '5월' → {from, to} (한 달). 못 풀면 None."""
+def resolve_month(text: str | None, asked_at: str, past: bool = False) -> dict | None:
+    """'다음 달' / '이번 달' / '2027년 5월' / '내년·올해·작년 5월' / '5월' → {from, to} (한 달). 못 풀거나 없는 달(13월)이면 None.
+    past: 지난 일(수행 시기)이면 연도 없는 '5월'을 가장 최근의 5월로. 아니면(투입 시점) 다가오는 5월"""
     if not text:
         return None
     y, m = int(asked_at[:4]), int(asked_at[5:7])
@@ -234,14 +236,19 @@ def resolve_month(text: str | None, asked_at: str) -> dict | None:
     if "이번달" in t:
         return {"from": _ym(y, m), "to": _ym(y, m)}
     full = re.search(r"(\d{4})년(\d{1,2})월", t)
-    if full:
-        return {"from": _ym(int(full[1]), int(full[2])), "to": _ym(int(full[1]), int(full[2]))}
     mo = re.search(r"(\d{1,2})월", t)
-    if mo and 1 <= int(mo[1]) <= 12:
-        want = int(mo[1])
-        year = y + 1 if "내년" in t or want < m else y          # 이미 지난 달이면 내년
-        return {"from": _ym(year, want), "to": _ym(year, want)}
-    return None
+    if not mo or not 1 <= int(mo[1]) <= 12:
+        return None
+    want = int(mo[1])
+    if full:
+        year = int(full[1])
+    elif "작년" in t or "올해" in t or "내년" in t:
+        year = y - 1 if "작년" in t else y + 1 if "내년" in t else y
+    elif past:
+        year = y if want <= m else y - 1
+    else:
+        year = y + 1 if want < m else y                        # 이미 지난 달이면 내년
+    return {"from": _ym(year, want), "to": _ym(year, want)}
 
 
 def resolve_period(text: str | None, asked_at: str) -> dict | None:
@@ -656,7 +663,8 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
 
     num = lambda pat: int(m[1]) if (m := re.search(pat, q)) else None
     month, period = MONTH.search(q), PERIOD.search(q)
-    if month and (avail := resolve_month(month[0], asked)):
+    avail = resolve_month(month[0], asked) if month else None
+    if avail:
         filters["availability"] = avail
     if period and (span := resolve_period(period[0], asked)):
         filters["period"] = span
@@ -679,6 +687,10 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         intent = p if p != base["intent"] and re.search(INTENT_WORDS.get(p, r"$^"), q) else base["intent"]
     else:
         intent = parsed["intent"]                              # 목적은 질문 해석(LLM) 그대로
+    # "N월"은 투입 시점. 지난 달이거나 투입과 관계없는 목적이면 수행 시기 ("2023년 5월에 진행한 프로젝트")
+    if avail and (avail["to"] < asked[:7] or (parsed.get("branch") == "QUERY" and intent not in TIME_INTENTS)):
+        filters.pop("availability", None)
+        filters["period"] = resolve_month(month[0], asked, past=True)
     current = {(r["field"], r["text"]) for r in resolved}       # 이전 턴의 연결 조건은 이어받고, 지운 칸·이번에 다시 나온 것은 뺀다
     kept = [r for r in base.get("resolved") or [] if r.get("status") == "linked" and r.get("field") not in removed
             and (r["field"], r["text"]) not in current]
