@@ -107,14 +107,20 @@ class QueryFollowupQATest(unittest.TestCase):
         self.assertEqual(q['filters']['skillsetIds'], ['SS10'])
         self.assertNotIn('skillIds', q['filters'])
 
-    def test_reference_to_previous_person_is_not_a_name(self):
-        for span in ('같은 사람', '그 사람', '해당 직원'):
-            with self.subTest(span=span):
-                self.assertIsNone(Q.person_name(span, f'이번에는 {span}의 Python 숙련도로 비교해줘.'))
+    def test_same_target_keeps_previous_person(self):
         old = {'intent': 'growth_check', 'filters': {'skillIds': ['S001']}, 'target': {'employeeName': '남연주'}}
-        q = self.respond('이번에는 같은 사람의 Python 숙련도로 비교해줘.', [condition('같은 사람', 'employeeName'), condition('Python')],
-                         previous=old, intent='growth_check')
-        self.assertEqual(q['target']['employeeName'], '남연주')
+        for span in ('같은 사람', '그분', '이 사람', '대상 그대로', '류유민'):
+            for source in ('history', 'pending'):
+                with self.subTest(span=span, source=source):
+                    req = {'question': f'{span} Python 숙련도로 비교해줘', 'askedAt': ASKED}
+                    req.update({'pending': old} if source == 'pending' else {'history': history(old)})
+                    answer = {'branch': 'QUERY', 'intent': 'growth_check', 'sameTarget': True,
+                              'replaceFields': ['employeeName'],
+                              'conditions': [condition(span, 'employeeName'), condition('Python')]}
+                    with mock.patch.object(Q, 'llm_json', return_value=answer):
+                        q = Q.respond(req)
+                    self.assertEqual(q['target'], old['target'])
+                    self.assertFalse(any(r['field'] == 'employeeName' for r in q['resolved']))
 
     def test_unlinked_followup_is_not_found_even_with_previous_resolved(self):
         """이전 턴 연결 조건(carried)으로 NOT_FOUND가 꺼지지 않는다 (#198). 실제 BE history query에는 resolved가 있다"""
