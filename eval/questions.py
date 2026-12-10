@@ -9,7 +9,7 @@
 Jev 답은 캐시를 쓴다 (out/cache/judge). 별칭은 끈다.
 intent는 그대로 비교한다. 단기 지원(short_term_support)은 내 팀원만(myTeam) 검색해 투입 가능(available_staff)과 범위가 달라
 같은 것으로 보지 않는다 (#165, 2026-12-08부터. 그 전 점수는 둘을 같게 채점한 값).
-출력: 응답 type 정답률(정답 → 예측 표), clarify about·pending, notice reason,
+출력: 응답 type 정답률(정답 → 예측 표), clarify about·pending, 되묻기 precision·recall, notice reason,
       query intent·완전 일치·칸별 정밀도/재현율, 시나리오·묶음별 완전 일치, 틀린 ID로 확정한 연결, 틀린 예시
 결과 한 줄씩: out/eval/questions_<set>.jsonl
 """
@@ -71,6 +71,13 @@ def score(gold: dict, pred: dict) -> dict:
     return s
 
 
+def clarify_pr(pairs) -> tuple[int, int, int]:
+    """(정답 type, 예측 type) 목록 → (맞게 되물음, 되물은 수, 되물어야 했던 수). precision = 앞/가운데, recall = 앞/뒤"""
+    pairs = list(pairs)
+    return (sum(g == p == "clarify" for g, p in pairs), sum(p == "clarify" for _, p in pairs),
+            sum(g == "clarify" for g, _ in pairs))
+
+
 TEMPLATE = False   # --template: LLM 말투 변형 전 틀 문장으로 (같은 정답, 다른 문장 → 개발용 문장에 맞췄는지 확인)
 
 
@@ -123,6 +130,9 @@ def main():
     no = [r for r in ok if gtype(r) == "notice"]
     print(f"clarify {len(cl)}개: about 정답 {pct(sum(r['about'] for r in cl), len(cl))}, pending 일치 {pct(sum(r['pending'] for r in cl), len(cl))}"
           f" · notice {len(no)}개: reason 정답 {pct(sum(r['exact'] for r in no), len(no))}")
+    tp, asked, should = clarify_pr((gtype(r), r["pred"]["type"]) for r in ok)
+    print(f"되묻기 precision {pct(tp, asked)} ({tp}/{asked}, 되물은 것 중 되물어야 했던 것)"
+          f" · recall {pct(tp, should)} ({tp}/{should}, 되물어야 했던 것 중 되물은 것)")
 
     qs = [r for r in ok if gtype(r) == "query"]
     nq = sum(gtype(r) == "query" for r in res)
