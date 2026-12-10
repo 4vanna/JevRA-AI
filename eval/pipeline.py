@@ -9,7 +9,7 @@
     python eval/pipeline.py --no-rules      # 단계 빼보기: 호출 전 규칙 끄기 (모든 표기를 후보와 함께 Jev로)
     python eval/pipeline.py --top-n 250     # 단계 빼보기: 큰 목록(프로젝트·기술·팀) 후보 수 (기본 10, 보기 상한 255라 250이 최대)
     python eval/pipeline.py --name base     # 핵심 숫자를 out/eval/pipeline_base.json으로 (단계 빼보기 표용)
-    python eval/pipeline.py --serial        # 순서 고정: 같은 표기 재사용은 먼저 끝난 행의 답을 실행 전체에 퍼뜨려 병렬이면 실행마다 달라짐
+    python eval/pipeline.py --serial        # 순서 고정: 재사용은 기준값 이상인 첫 답을 나눠 쓰므로 병렬이면 몇 건 달라질 수 있음 (완전히 같은 결과가 필요할 때)
 
 별칭(alias)은 끈다: 이전 실행에서 저장한 답을 다시 읽으면 점수가 부풀려진다.
 출력: 흐름 오류(예외·호출 실패) 수, 상태별 건수·정밀도, 위험 오류, 재질의 효과, HR 사유별 건수와 제안 정답률,
@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--top-n", type=int, help="큰 목록 후보 수 (기본 candidates.TOP_N=10, 최대 250)")
     ap.add_argument("--name", help="핵심 숫자를 out/eval/pipeline_<name>.json으로 저장")
     ap.add_argument("--serial", action="store_true",
-                    help="프로필·행을 차례로 (재사용 답이 먼저 끝난 행에 따라 바뀌지 않게: 단계 빼보기 비교용)")
+                    help="프로필·행을 차례로 (재사용 답이 먼저 끝난 행에 따라 바뀌지 않게: 완전히 같은 결과가 필요할 때)")
     args = ap.parse_args()
     if args.serial:
         args.workers, pipeline.WORKERS = 1, 1
