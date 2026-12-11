@@ -280,7 +280,7 @@ JevRA-AI/
 
 | API | 용도 | 환경 변수 |
 | --- | --- | --- |
-| [Jev (TypeSafe AI)](https://typesafe.ai) | 프로필 정규화 판정(표준 ID 결정) · 챗봇 후보 평가 | `TYPESAFE_API_KEY` |
+| [Jev (TypeSafe AI)](https://typesafe.ai) | 프로필 정규화 판정(표준 ID 결정) · 챗봇 조건의 뜻 후보 찾기 | `TYPESAFE_API_KEY` |
 | [OpenAI](https://platform.openai.com) | 챗봇 질문 해석(`gpt-4.1`) · 표준 ID 고르기(`gpt-4o`) · 되묻는 문장(`gpt-4o-mini`) | `CHATBOT_LLM_API_KEY` |
 | [OpenAI Decisions](https://platform.openai.com) | Jev 호출 실패 시 대신 판정 (`gpt-6-luna`) | `OPENAI_API_KEY` |
 
