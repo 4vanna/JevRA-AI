@@ -21,7 +21,6 @@ import json
 import os
 import threading
 
-import yaml
 
 from src.normalize.candidates import ROOT, _standard, clients_in_name, entity_types, key_of, make_key, row_client_ids, year_conflict
 from src.normalize.model_settings import auto_threshold

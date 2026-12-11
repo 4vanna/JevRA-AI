@@ -29,6 +29,7 @@ from src.normalize import decide
 from src.normalize.judge import judge_row, neighbors  # noqa: E402
 from src.preprocess.parser import load_parsed, parse_profile  # noqa: E402
 from src.preprocess.preprocess import preprocess_profile, standard_snapshot  # noqa: E402
+from src.preprocess.run import StageError  # noqa: E402  (단계 실패. main.py·테스트는 pipeline.StageError로 쓴다)
 
 WORKERS = 8         # 행 단위 Jev 요청 동시 수
 
@@ -102,13 +103,6 @@ def output(s: State) -> State:
     pre = s["pre"]
     return {"output": {"file_id": pre["file_id"], "member_id": pre.get("member_id"),
                        "summary": dict(collections.Counter(o["status"] for o in out)), "mentions": out}}
-
-
-class StageError(RuntimeError):
-    """파이프라인 단계 실패. stage = 노드 이름, __cause__ = 원래 오류"""
-    def __init__(self, stage: str, cause: Exception):
-        super().__init__(f"{stage}: {type(cause).__name__}: {cause}")
-        self.stage = stage
 
 
 def _staged(stage: str, fn):

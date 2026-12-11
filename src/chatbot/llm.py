@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import contextvars
+import functools
 import hashlib
 import json
 import os
@@ -29,17 +30,20 @@ class LLMError(RuntimeError):
     """키 없음, 재시도 후에도 실패, 답이 JSON이 아님"""
 
 
-def env(name: str) -> str | None:
-    """환경 변수 → .env 순서."""
-    if os.environ.get(name):
-        return os.environ[name]
+@functools.lru_cache(maxsize=None)
+def _dotenv() -> dict[str, str]:
+    """저장소 루트 .env (프로세스에서 한 번만 읽는다). 값이 빈 줄은 뺀다."""
     path = os.path.join(ROOT, ".env")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                if line.startswith(f"{name}=") and line.split("=", 1)[1].strip():
-                    return line.split("=", 1)[1].strip()
-    return None
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        pairs = (line.split("=", 1) for line in f if "=" in line)
+        return {k: v.strip() for k, v in pairs if v.strip()}
+
+
+def env(name: str) -> str | None:
+    """환경 변수 → .env 순서. 환경 변수는 매번 읽는다."""
+    return os.environ.get(name) or _dotenv().get(name)
 
 
 def config() -> tuple[str | None, str, str]:

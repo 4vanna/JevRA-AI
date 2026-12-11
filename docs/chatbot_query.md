@@ -27,7 +27,7 @@ python -m unittest tests/test_chatbot_query.py
 | 규칙 확정 | 일반 표현("금융" → 제1·제2금융), 꾸밈말 없는 직군("개발자" J05·"아키텍트" J03), 정규화 규칙(키 일치, 역할 핵심어 "개발 DA" → DA). LLM이 고른 종류 → 헷갈리기 쉬운 종류 → 프로젝트를 뺀 나머지 표 순 (표시 단어가 있으면 그 표만). "고객사 도메인 프로젝트"는 모든 낱말이 고객사·도메인이면 나눔 | `rule_ids` `link_conditions` |
 | ID 고르기 (LLM 2) | 규칙으로 못 끝낸 표기만, 한 번에. 모든 표에서 글자 비슷한 후보(표마다 상위 8개, 영문 힌트로도 찾음) → 같은 것 / 없음 / 애매함. 후보에 없는 ID는 버림. 여러 ID는 도메인 일반 표현만 확정, 나머지는 후보 되묻기. 호출이 실패하면 글자 비슷한 후보로 되묻기 | `pick_ids` |
 | 연결 확인 | 확정 못 했지만 후보가 있으면 후보 중 선택 되묻기 (`about: candidate`, 이미 조건에 든 후보는 빼고 최대 3개). 이번 질문의 조건이 하나도 연결되지 않으면 `NOT_FOUND`. 일부만 못 찾으면 나머지로 검색 | `linked_or_ask` |
-| 규칙 | 기간(askedAt 기준), 끝난 프로젝트, N년 차 이상, N명, 이전 조건 합치기, 보유기술 ID 채우기 | `build_query` |
+| 규칙 | 기간(askedAt 기준), 끝난 프로젝트, N년 차 이상, 이전 조건 합치기, 보유기술 ID 채우기 | `build_query` |
 | 필수 조건 (규칙) | 검색 직전 목적별 필수 칸 확인: 성장 점검인데 사람 없음 → 대상 되묻기, 투입 가능인데 시점 없음 → 시점 되묻기 (목적은 pending에 남김) | `missing` |
 | 되묻기 | 분기가 목적·대상 모호하거나 필수 칸이 비면 되묻기. 문장은 LLM (`CHATBOT_LLM_*`, 실패하면 정해 둔 문구), **보기는 정해 둔 것** (아래) + 끝에 기타. 2번을 넘으면 `TOO_MANY_CLARIFY` | `clarify` `options_for` `clarify_question` |
 | 보기 선택 | 요청에 `option`(고른 보기)이 있으면 LLM 없이 pending에 더해 바로 검색 (필수 칸이 아직 비면 다시 되묻기) | `choose` |
@@ -100,13 +100,13 @@ intent는 7개입니다 (채용 `hiring_needs`·교육 대상 `training_targets`
 | 단기 지원 (목적 `short_term_support` = 팀장의 팀원 범위) | 검색에 `filters.myTeam: true` (에이전트가 붙임, BE가 토큰으로 거름) | - |
 
 자격증·팀은 질문 해석(LLM①) 프롬프트에 칸을 더하지 않는다 (더하면 기존 해석이 흔들려 틀린 ID가 늘었음, 2026-12-07 두 번 측정). 다른 표에서 못 찾은 표기가 자격증·팀 이름과 **정확히 같을 때만** 연결한다 (`own_ids`, "자격증" 꼬리말은 뗌). 개발용·개발용2·검증용 점수 변화 없음. 검색이 그 조건을 거르지 못하면 답변에 "반영하지 못했어요"로 알린다 (#138).
-| "~와 비슷한" 기준 프로젝트 | `target.similarToProjectId` | PROJECT |
+| "~와 비슷한" 기준 프로젝트 (목적이 비슷한 경험일 때, 질문 해석 LLM) | `target.similarToProjectId` | PROJECT |
 | 사람 이름 | `target.employeeName` (연결 안 함, BE가 구성원 ID로 바꿈) | - |
 | 투입 가능 시점 ("5월", "다음 달") | `filters.availability {from, to}` | - |
 | 수행 시기 ("작년", "2022년") | `filters.period {from, to}` | - |
 | 끝난 프로젝트 | `filters.projectStatus: "ended"` | - |
 | "N년 차 이상" | `filters.minCareerYears` + `careerScope: "total"` | - |
-| "N명" | `limit` (없으면 20) | - |
+| "N명" (보여 줄 인원일 때만, 질문 해석 LLM. "N명"이 있는 질문에만 안내를 붙임) | `limit` (없으면 20) | - |
 
 ### 기간 (askedAt 기준)
 

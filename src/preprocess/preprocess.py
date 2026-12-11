@@ -37,55 +37,71 @@ STANDARD_PATH = os.environ.get(
 
 NAME_FIELDS = {"member_skill": "skill", "tech_category": "category"}   # 표 이름과 다른 이름 칸
 
-# 요청끼리는 함께 읽고, 갱신은 진행 중인 요청이 끝난 뒤 단독으로 적용한다.
-_standard_condition = threading.Condition()
-_standard_readers = 0
-_standard_writer: int | None = None
-_standard_waiting = 0
-_standard_local = threading.local()
+class _StandardLock:
+    """요청끼리는 함께 읽고, 갱신은 진행 중인 요청이 끝난 뒤 단독으로 적용한다.
+    갱신을 기다리는 동안 새 요청은 기다린다 (같은 스레드의 중첩 읽기는 통과). 같은 스레드의 중첩 갱신은 허용한다."""
+
+    def __init__(self):
+        self.condition = threading.Condition()
+        self.readers = 0
+        self.writer: int | None = None
+        self.waiting = 0
+        self.local = threading.local()
+
+    def depth(self) -> int:
+        return getattr(self.local, "depth", 0)
+
+    @contextlib.contextmanager
+    def read(self) -> Iterator[None]:
+        with self.condition:
+            nested = self.depth() > 0
+            while self.writer is not None or (self.waiting and not nested):
+                self.condition.wait()
+            self.readers += 1
+            self.local.depth = self.depth() + 1
+        try:
+            yield
+        finally:
+            with self.condition:
+                self.readers -= 1
+                self.local.depth -= 1
+                self.condition.notify_all()
+
+    @contextlib.contextmanager
+    def write(self) -> Iterator[None]:
+        owner = threading.get_ident()
+        with self.condition:
+            nested = self.writer == owner
+            if not nested:
+                if self.depth() > 0:   # 자기 읽기가 끝나기를 영원히 기다리게 된다
+                    raise RuntimeError("standard_snapshot 안에서는 표준을 갱신할 수 없음 (교착)")
+                self.waiting += 1
+                try:
+                    while self.writer is not None or self.readers:
+                        self.condition.wait()
+                    self.writer = owner
+                finally:
+                    self.waiting -= 1
+        try:
+            yield
+        finally:
+            if not nested:
+                with self.condition:
+                    self.writer = None
+                    self.condition.notify_all()
 
 
-@contextlib.contextmanager
-def standard_snapshot() -> Iterator[None]:
-    """한 요청/파이프라인이 같은 표준·별칭·캐시 버전을 끝까지 사용한다."""
-    global _standard_readers
-    with _standard_condition:
-        nested = getattr(_standard_local, "depth", 0) > 0
-        while _standard_writer is not None or (_standard_waiting and not nested):
-            _standard_condition.wait()
-        _standard_readers += 1
-        _standard_local.depth = getattr(_standard_local, "depth", 0) + 1
-    try:
-        yield
-    finally:
-        with _standard_condition:
-            _standard_readers -= 1
-            _standard_local.depth -= 1
-            _standard_condition.notify_all()
+_standard_lock = _StandardLock()
 
 
-@contextlib.contextmanager
-def standard_update() -> Iterator[None]:
-    """표준·BE 별칭 갱신 잠금. 같은 스레드의 중첩 갱신은 허용한다."""
-    global _standard_writer, _standard_waiting
-    owner = threading.get_ident()
-    with _standard_condition:
-        nested = _standard_writer == owner
-        if not nested:
-            _standard_waiting += 1
-            try:
-                while _standard_writer is not None or _standard_readers:
-                    _standard_condition.wait()
-                _standard_writer = owner
-            finally:
-                _standard_waiting -= 1
-    try:
-        yield
-    finally:
-        if not nested:
-            with _standard_condition:
-                _standard_writer = None
-                _standard_condition.notify_all()
+def standard_snapshot():
+    """한 요청/파이프라인이 같은 표준·별칭·캐시 버전을 끝까지 사용한다. with 또는 데코레이터로 쓴다."""
+    return _standard_lock.read()
+
+
+def standard_update():
+    """표준·BE 별칭 갱신 잠금. 같은 스레드의 중첩 갱신은 허용한다. with 또는 데코레이터로 쓴다."""
+    return _standard_lock.write()
 
 
 @functools.lru_cache(maxsize=None)
@@ -169,7 +185,8 @@ _SHOW = str.maketrans({"\0": "/", "\1": "&", "\2": ","})
 
 
 def hide_separators(text: str, keep: list[str]) -> str:
-    hide = lambda m: m.group(0).translate(_HIDE)
+    def hide(m):
+        return m.group(0).translate(_HIDE)
     for kw in sorted(keep, key=len, reverse=True):
         text = re.sub(rf"(?<![A-Za-z]){re.escape(kw)}(?![A-Za-z])", hide, text, flags=re.I)
     return re.sub(r"\([^)]*\)", hide, text)

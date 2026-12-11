@@ -158,7 +158,8 @@ def resolve(m: dict) -> dict:
 
     elif kind == "CLIENT":
         named = clients_in_name(ctx.get("project"))
-        conflict = lambda cid: bool(named) and cid not in named      # 프로젝트명 속 고객사와 다름
+        def conflict(cid):
+            return bool(named) and cid not in named      # 프로젝트명 속 고객사와 다름
         if exact == {OWN_CLIENT} and not conflict(OWN_CLIENT):
             return {"decision": "EXCLUDED", "rule": "자사", "candidates": []}
         if len(exact) == 1 and not conflict(next(iter(exact))):
@@ -174,7 +175,8 @@ def resolve(m: dict) -> dict:
 
     elif kind == "TEAM":             # 키가 같은 팀 여러 개 → 발령 시작 연도가 사용 연도 안인 것만
         year = int(ctx["start"][:4]) if ctx.get("start") else None
-        valid = lambda t: bool(year) and record(kind, t)["from_year"] <= year <= (record(kind, t)["to_year"] or 9999)
+        def valid(t):
+            return bool(year) and record(kind, t)["from_year"] <= year <= (record(kind, t)["to_year"] or 9999)
         hit = {t for t in exact if valid(t)}
         if len(hit) == 1:
             return _done(hit, "키+사용 연도 일치")
