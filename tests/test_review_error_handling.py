@@ -50,9 +50,11 @@ class LLMCacheTest(unittest.TestCase):
         self.assertEqual(list(Path(self.tmp.name).iterdir()), [])
 
     def test_atomic_replace_failure_leaves_no_partial_cache(self):
+        """캐시 쓰기가 실패해도 받은 답은 돌려주고, 반쯤 쓴 캐시 파일은 남지 않는다 (#215)"""
         with patch.object(llm.urllib.request, "urlopen", return_value=self.response('{"ok": true}')), \
-                patch.object(json_store.os, "replace", side_effect=OSError("disk full")), self.assertRaises(OSError):
-            llm.llm_json("s", "u", retries=0)
+                patch.object(json_store.os, "replace", side_effect=OSError("disk full")), \
+                self.assertLogs("jevra.llm", level="WARNING"):
+            self.assertEqual(llm.llm_json("s", "u", retries=0), {"ok": True})
         self.assertEqual(list(Path(self.tmp.name).iterdir()), [])
 
 

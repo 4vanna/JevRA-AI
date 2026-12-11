@@ -67,14 +67,22 @@ def _put(table: dict, e: dict) -> None:
         table[k] = e
 
 
+def _parsed(line: str) -> dict | None:
+    """별칭 파일 한 줄. 빈 줄·추가 쓰기 중 끊긴 줄은 None"""
+    try:
+        return json.loads(line) if line.strip() else None
+    except json.JSONDecodeError:
+        return None
+
+
 @functools.lru_cache(maxsize=None)
 def _table() -> dict:
     table = {}
     if os.path.exists(ALIAS_PATH):
         with open(ALIAS_PATH, encoding="utf-8") as f:
             for line in f:
-                if line.strip():
-                    _put(table, json.loads(line))
+                if e := _parsed(line):
+                    _put(table, e)
     if os.path.exists(BE_ALIAS_PATH):
         with open(BE_ALIAS_PATH, encoding="utf-8") as f:
             for r in json.load(f):
@@ -130,21 +138,39 @@ def _save(m: dict, decision: str, source: str, confidence: float, decided_by: st
          "raw": m["raw"], "mention_id": m["mention_id"]}
     if decided_by:
         e["decided_by"] = decided_by                     # HR 담당자 ID (감사 기록)
+    row = json.dumps(e, ensure_ascii=False) + "\n"
+    if source != "hr":                                   # 모델 판정은 자주 저장: 파일 전체를 다시 쓰지 않고 끝에 붙이고 캐시 표에 넣는다
+        _append(row)
+        _put(_table(), e)
+        return True
     content = ""
     if os.path.exists(ALIAS_PATH):
         with open(ALIAS_PATH, encoding="utf-8") as f:
             content = f.read()
-    if source == "hr":
-        previous = next((r for line in reversed(content.splitlines()) if line.strip()
-                         and (r := json.loads(line)).get("source") == "hr"
-                         and r.get("mention_id") == m["mention_id"]
-                         and (r.get("type"), r.get("key"), r.get("context")) == _k(m)), None)
-        if previous and all(previous.get(k) == e.get(k) for k in ("decision", "mention_id", "decided_by")):
-            return True
-    content = content.rstrip("\n") + ("\n" if content else "") + json.dumps(e, ensure_ascii=False) + "\n"
+    # HR: 같은 결정 재전송은 저장한 것으로 (중복 줄 없음)
+    previous = next((r for r in map(_parsed, reversed(content.splitlines())) if r and r.get("source") == "hr"
+                     and r.get("mention_id") == m["mention_id"]
+                     and (r.get("type"), r.get("key"), r.get("context")) == _k(m)), None)
+    if previous and all(previous.get(k) == e.get(k) for k in ("decision", "mention_id", "decided_by")):
+        return True
+    content = content.rstrip("\n") + ("\n" if content else "") + row
     write_bytes_files({ALIAS_PATH: content.encode("utf-8")})
     _table.cache_clear()
     return True
+
+
+def _append(line: str) -> None:
+    """별칭 파일 끝에 한 줄. 이전 쓰기가 줄 중간에 끊겼으면 줄을 바꾼 뒤 붙인다 (끊긴 줄은 읽을 때 건너뜀)."""
+    os.makedirs(os.path.dirname(os.path.abspath(ALIAS_PATH)), exist_ok=True)
+    with open(ALIAS_PATH, "a+b") as f:
+        f.seek(0, os.SEEK_END)
+        if f.tell():
+            f.seek(-1, os.SEEK_END)
+            if f.read(1) != b"\n":
+                f.write(b"\n")
+        f.write(line.encode("utf-8"))
+        f.flush()
+        os.fsync(f.fileno())
 
 
 def save_hr(m: dict, decision: str, decided_by: str | None = None) -> bool:
