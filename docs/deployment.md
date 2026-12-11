@@ -4,7 +4,7 @@
 
 배포 대상은 Dockerfile이 실행하는 `main.py`의 FastAPI 서버다 (`src`·`config` 포함). 열린 주소: `GET /health`(배포 검사, `{"status": "ok"}` 고정), `GET /api/v1/health`, `POST /api/v1/normalize`, `POST /api/v1/normalize/hr-decisions`, `POST /api/v1/standards/refresh`, `POST /api/v1/chat`. 형식은 정규화·챗봇 API 명세.
 
-컨테이너 환경 변수 (쿠버네티스 Secret, 이미지·저장소에 넣지 않음): `TYPESAFE_API_KEY`(Jev), `CHATBOT_LLM_API_KEY`·`CHATBOT_LLM_MODEL`·`CHATBOT_LLM_URL`(챗봇 되묻는 문장, 없으면 정해 둔 문구), `CHATBOT_PARSE_MODEL`(챗봇 질문 해석·표준 ID 고르기 모델, 기본 gpt-4o, 같은 키·주소, 실패하면 `TEMPORARY_ERROR`), `OPENAI_API_KEY`(대체 판정 모델 OpenAI Decisions, 없으면 Jev 실패 시 바로 HR 검토).
+컨테이너 환경 변수 (쿠버네티스 Secret, 이미지·저장소에 넣지 않음): `TYPESAFE_API_KEY`(Jev), `CHATBOT_LLM_API_KEY`·`CHATBOT_LLM_MODEL`·`CHATBOT_LLM_URL`(챗봇 되묻는 문장, 없으면 정해 둔 문구), `CHATBOT_PARSE_MODEL`(챗봇 질문 해석 모델, 기본 gpt-4.1)·`CHATBOT_PICK_MODEL`(표준 ID 고르기 모델, 기본 gpt-4o) (같은 키·주소, 실패하면 `TEMPORARY_ERROR`), `OPENAI_API_KEY`(대체 판정 모델 OpenAI Decisions, 없으면 Jev 실패 시 바로 HR 검토).
 
 챗봇 도구의 BE 데이터 (#141): `BE_BASE_URL`(BE 주소, `/api/v1` 앞까지. 예: 클러스터 안 BE 서비스 주소)이 있으면 사람 검색(`POST /api/v1/employees/search`)·원문 경력서(`GET /employees/{id}/profile`)·구성원 역량(`GET /employees/{id}`)·보유자(`GET /employees/holders`)를 BE에서 가져온다 (`src/chatbot/backend.py`). 없으면 가짜 데이터(개발·테스트). 토큰은 `/api/v1/chat` 요청의 `Authorization: Bearer <사용자 토큰>`을 그 요청의 BE 호출에 그대로 쓴다(저장하지 않음, 보이는 범위는 BE 권한). 사용자 토큰이 없으면 BE를 호출하지 않는다 (개발용 대체 토큰 없음, #214). 로컬에서 실제 BE로 시험할 때는 BE에 로그인해 받은 토큰을 `Authorization` 헤더로 보내고, `BE_BASE_URL`을 비우면 가짜 데이터로 동작한다. `BE_BASE_URL`은 `ai-secret`에 넣으면 `envFrom`으로 들어간다 (매니페스트 수정 없음).
 
