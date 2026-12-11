@@ -75,7 +75,7 @@ parse → preprocess → judge ─(확신도 0.5~자동 기준 사이)→ retry 
 | parse | 경력기술서 Markdown·폼 → 표 행 (원문 위치 기록) |
 | preprocess | 정리값 · 비교용 키 · 행 문맥(프로젝트·기간·역할) |
 | judge | **HR 별칭 → 호출 전 규칙 → 모델 별칭 → Jev** (앞에서 끝나면 Jev 호출 없음) |
-| retry | 애매한 확신도는 상위 후보로 좁혀 재질의 |
+| retry | 애매한 확신도 재질의 (기본 끔: 호출 13%에 자동 반영 13건뿐) → 끄면 HR 검토 + 1순위 제안 |
 | output | 기준값(0.7, 고객사 0.8) 이상 자동 확정 · EXCLUDED · HR 검토 (NEW · LOW_CONFIDENCE · UNDECIDABLE) |
 
 관련 구현: [판정](src/normalize/judge.py) · [규칙·후보](src/normalize/candidates.py) · [분기](src/normalize/decide.py) · [결과 형식](docs/normalize_output.md)
