@@ -121,15 +121,17 @@ def deviation(values):
     return round(math.sqrt(math.fsum((x - mean) ** 2 for x in values) / len(values)), 3)
 
 
-def available_from(person, asked):
-    busy = [p.get("end")[:7] if p.get("end") else None for p in person.get("projects") or []
-            if p.get("start") and p["start"][:7] <= asked[:7] and (not p.get("end") or p["end"][:7] >= asked[:7])]
-    if None in busy:
-        return None
-    if not busy:
-        return asked[:7]
-    year, month = map(int, max(busy).split("-"))
-    return f"{year + (month == 12):04d}-{1 if month == 12 else month + 1:02d}"
+def availability_busy(person, start, end):
+    """[start, end]에 참여하는 프로젝트 (시작 전 포함, 종료월 포함). 겹치면 True, 그 전에 시작해 종료 미정이면 None."""
+    known = unknown = False
+    for p in person.get("projects") or []:
+        if not p.get("start") or p["start"][:7] > end:
+            continue
+        if not p.get("end"):
+            unknown = True
+        elif p["end"][:7] >= start:
+            known = True
+    return True if known else None if unknown else False
 
 
 def calculate(people, conditions, query, asked, standard, policy=Policy()):
@@ -147,9 +149,10 @@ def calculate(people, conditions, query, asked, standard, policy=Policy()):
                 r["scores"][key] = career[r["employeeId"]]
             continue
         if cond["field"] == "availability":
+            want = query["filters"]["availability"]
             for r, p in zip(rows, people):
-                available = available_from(p, asked)
-                r["scores"][key] = None if available is None else float(available <= query["filters"]["availability"]["to"][:7])
+                busy = availability_busy(p, want["from"][:7], want["to"][:7])
+                r["scores"][key] = None if busy is None else float(not busy)
             continue
         reference = reference_project(cond["ids"][0], people, standard_links) if cond["field"] == "similarToProjectId" else {}
         triples = []

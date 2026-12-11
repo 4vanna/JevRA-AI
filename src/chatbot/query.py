@@ -49,7 +49,7 @@ NEAR = {"skillIds": ["skillIds", "roleIds"], "clientIds": ["clientIds", "domainI
         "skillsetIds": ["skillsetIds", "roleIds", "jobIds"], "projectIds": ["projectIds", "clientIds"],
         "certificationIds": ["certificationIds"], "teamIds": ["teamIds"]}
 MARKERS = {"스킬셋": "skillsetIds", "직무": "jobIds"}       # "○○ (도메인) 스킬셋·직무": 표시 단어가 종류를 정한다
-BARE_JOB = {"개발자": "J05", "아키텍트": "J03"}   # 꾸밈말 없이 직군만 쓴 말은 직무 (명세 규칙, 바로 확정)
+BARE_JOB = {"개발자": "Software Development", "아키텍트": "Architect"}   # 꾸밈말 없이 직군만 쓴 말은 직무 (명세 규칙, 바로 확정). ID는 표준 목록에서 이름으로
 # 조건이 아닌 일반어 (LLM이 뽑아도 버림)
 STOP = {"사람", "사람들", "팀원", "팀원들", "인력", "경험", "기술", "역할", "직무", "스킬셋", "도메인", "고객사", "분야", "프로젝트", "개발", "운영", "구축", "설계"}   # 개발·운영…: "Java 개발한"의 하는 일 (역할 이름은 "개발자", "운영 담당"처럼)
 CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
@@ -184,6 +184,11 @@ sameTarget: 이번 질문이 사람 이름 없이 앞 대화의 대상을 가리
 LIMIT = """
 질문 속 "N명"이 결과로 보여 줄 사람 수(추천·검색 인원)이면 limit에 그 수를 적는다. 참여 인원·팀 규모 등 다른 뜻이면 null.
 형식에 더할 칸: "limit": null"""
+# 사번 모양(V015) 표기가 있는 질문에만 붙인다 (없는 질문의 프롬프트 유지). 사번인지 제품명인지는 LLM이 정한다.
+# local: 목업 구성원 이름이 사번이라 붙임. ponytail: 실제 이름이 적재되면 삭제
+EMPLOYEE_HINT = """
+질문 속 "V"와 숫자로 된 표기(V015 등)가 구성원 사번이면 사람 이름처럼 employeeName에 적는다. 이때 대상 사람이 정해진 것이다 (branch는 CLARIFY_TARGET이 아님).
+제품·모델 이름(V100 GPU 등)이면 사람이 아니다 (해당하는 조건 칸에 적거나 적지 않는다)."""
 # 월 표현이 있는 질문에만 붙인다 (월 없는 질문의 프롬프트 유지).
 TIMES = """
 질문의 월 표현마다 역할을 정해 times에 적는다. text는 연도 말을 포함한 질문 속 월 표현 그대로 복사한다.
@@ -400,6 +405,8 @@ def parse(req: dict, base: dict) -> dict:
         system += TIMES
     if HEADCOUNT.search(q):
         system += LIMIT
+    if EMPLOYEE_ID.search(q):
+        system += EMPLOYEE_HINT
     a = llm_json(system, _user_message(req, base), model=PARSE_MODEL, timeout=PARSE_TIMEOUT, retries=PARSE_RETRIES)
     conds = []
     for c in a.get("conditions") or []:
@@ -418,15 +425,6 @@ def parse(req: dict, base: dict) -> dict:
         c["keywords"] = [k for k in c.get("keywords", []) if make_key(k) not in others]
     branch = a.get("branch") if a.get("branch") in BRANCH else "QUERY"
     intent = a.get("intent") if a.get("intent") in INTENTS else "employee_search"
-    # local: 목업 구성원 이름이 사번(V015)이라 LLM이 사람으로 못 봄 → 사번은 사람 이름으로. ponytail: 실제 이름이 적재되면 삭제
-    for c in conds:                                            # 사번 모양이면 어느 칸으로 나왔든 사람 (LLM이 고객사로 보기도 함)
-        if EMPLOYEE_ID.fullmatch(c["text"]):
-            c["field"] = "employeeName"
-    if (emp := EMPLOYEE_ID.search(q)) and not any(c["field"] == "employeeName" for c in conds):
-        conds.append({"field": "employeeName", "text": emp[0], "alias": "", "marked": False})
-        branch = "QUERY" if branch == "CLARIFY_TARGET" else branch
-        if re.search(INTENT_WORDS["growth_check"], q):
-            intent = "growth_check"
     expand = [e for e in dict.fromkeys(a.get("expand") or []) if e in EXPAND]   # 펼칠 정보 (LLM). 모르는 값은 버림
     status = a.get("projectStatus") if a.get("projectStatus") in ("ended", "ongoing") else None
     def num(v):
@@ -476,7 +474,7 @@ def rule_ids(field: str, text: str, question: str, only: bool = False) -> tuple[
     for f in [field] if only else dict.fromkeys(NEAR[field] + list(CROSS_FIELDS[:-1])):
         ids = generic_ids(FIELD_TYPE[f], text, question)
         if not ids and f == "jobIds" and text in BARE_JOB:
-            ids = [BARE_JOB[text]]
+            ids = [j["id"] for j in _standard().get("job") or [] if j.get("name") == BARE_JOB[text]][:1]
         if not ids:
             d = resolve(_mention(0, f, text, question))["decision"]
             ids = [d] if d and d != "EXCLUDED" else []
@@ -603,8 +601,16 @@ def jev_candidates(kind: str, text: str) -> dict[str, float]:
         ans = judge.call(f"찾는 것: {text}", qs, retries=0)["answers"] if qs else {}
     except judge.JevError:
         ans = {}
-    p_rel = {n: (ans.get(f"q{i}") or {}).get("probabilities", {}).get("관련", p) for i, (p, n) in enumerate(hits)}
+    p_rel = {n: _relevance(p, ans.get(f"q{i}")) for i, (p, n) in enumerate(hits)}
     return {i: round(p_rel[n], 3) for n in top for i in by_name[n]}   # 표준 ID → Jev 관련 확률
+
+
+def _relevance(first: float, answer: dict | None) -> float:
+    """Jev 2단계 답 → 관련 확률. 답이 없으면(호출 실패) 1단계 점수, 있으면 '관련' 확률 (없으면 1 - '무관', 둘 다 없으면 0)"""
+    if not answer:
+        return first
+    probs = answer.get("probabilities") or {}
+    return probs.get("관련", 1.0 - probs["무관"] if "무관" in probs else 0.0)
 
 
 def words(q: str) -> list[tuple[str, int, int]]:

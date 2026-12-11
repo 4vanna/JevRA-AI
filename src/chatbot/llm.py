@@ -10,7 +10,9 @@ from __future__ import annotations
 import contextvars
 import functools
 import hashlib
+import http.client
 import json
+import logging
 import os
 import re
 import time
@@ -18,6 +20,8 @@ import urllib.error
 import urllib.request
 
 from src.preprocess.json_store import write_json_files
+
+log = logging.getLogger("jevra.llm")         # main.py 의 jevra 로거 아래
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CACHE = os.path.join(ROOT, "out", "cache", "chatbot")
@@ -87,8 +91,8 @@ def llm_json(system: str, user: str, retries: int = 4, model: str | None = None,
             err = e
             if e.code not in (429, 500, 502, 503, 504):
                 raise LLMError(f"LLM HTTP {e.code}") from e
-        except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, AttributeError,
-                UnicodeDecodeError, json.JSONDecodeError) as e:
+        except (OSError, http.client.HTTPException, KeyError, IndexError, TypeError, AttributeError,
+                UnicodeDecodeError, json.JSONDecodeError) as e:   # 연결 끊김(RemoteDisconnected·IncompleteRead)도 재시도
             err = e
         if attempt < retries:
             time.sleep(2 ** attempt)
@@ -98,5 +102,8 @@ def llm_json(system: str, user: str, retries: int = 4, model: str | None = None,
         u = resp.get("usage") or {}
         trace.append({"model": model, "cached": False, "in": u.get("prompt_tokens", 0), "out": u.get("completion_tokens", 0),
                       "sec": round(time.perf_counter() - start, 3)})
-    write_json_files({path: data})
+    try:
+        write_json_files({path: data})
+    except OSError as e:                              # 캐시는 재사용용: 못 써도 받은 답은 쓴다
+        log.warning("LLM 캐시 저장 실패: %s", e)
     return data

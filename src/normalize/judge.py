@@ -16,7 +16,9 @@ from __future__ import annotations
 import collections
 import functools
 import hashlib
+import http.client
 import json
+import logging
 import math
 import os
 import re
@@ -31,6 +33,8 @@ from src.normalize.model_settings import auto_threshold, model_config, models
 from src.normalize import alias
 from src.normalize.candidates import ROOT, _standard, clients_in_name, entity_types, resolve, year_conflict
 from src.preprocess.json_store import write_json_files
+
+log = logging.getLogger("jevra.judge")       # main.py 의 jevra 로거 아래
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
 MAX_OPTIONS = 255
@@ -251,7 +255,10 @@ def _cached(name: str, state: str, questions: dict, retries: int) -> dict:
             return {**cached, "usage": {}}
     resp = _post(name, payload, retries)
     _validate_response(resp, check)
-    write_json_files({path: resp})
+    try:
+        write_json_files({path: resp})
+    except OSError as e:                              # 캐시는 재사용용: 못 써도 받은 답은 쓴다
+        log.warning("판정 캐시 저장 실패: %s", e)
     return resp
 
 
@@ -386,7 +393,7 @@ def _post(name: str, payload: dict, retries: int) -> dict:
                 time.sleep(min(float(hint[1]) + 1, 90) if hint else 2 ** attempt)
                 continue
             raise JevError(f"{name} HTTP {e.code}: {body[:300]}") from e
-        except (urllib.error.URLError, TimeoutError, UnicodeDecodeError, JevError, KeyError, ValueError) as e:   # 연결 실패·타임아웃·빈 응답·답 모양 틀림 (JSONDecodeError ⊂ ValueError)
+        except (OSError, http.client.HTTPException, UnicodeDecodeError, JevError, KeyError, ValueError) as e:   # 연결 실패·끊김·타임아웃·빈 응답·답 모양 틀림 (URLError·TimeoutError ⊂ OSError, IncompleteRead ⊂ HTTPException)
             if attempt < retries:
                 time.sleep(2 ** attempt)
                 continue

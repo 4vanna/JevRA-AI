@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import contextvars
 import copy
+import http.client
 import json
 import os
 from pathlib import Path
@@ -132,7 +133,7 @@ def _request_json(req: urllib.request.Request, label: str, *, read_error_code: b
             raise _http_error(e, label, _error_code(e) if read_error_code else None) from e
         finally:
             e.close()
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (OSError, http.client.HTTPException) as e:          # 연결 실패·끊김·타임아웃 (URLError·TimeoutError ⊂ OSError)
         raise BackendError("network", f"{label}을(를) 가져오지 못함: {e}") from e
     except ValueError as e:
         raise BackendError("network", f"{label} 응답이 JSON 이 아님: {e}") from e

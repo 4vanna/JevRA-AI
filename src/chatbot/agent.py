@@ -93,7 +93,7 @@ from src.chatbot import evaluate
 from src.chatbot import evidence
 from src.normalize import judge
 from src.chatbot import search
-from src.chatbot.score import candidate
+from src.chatbot.score import TOP, candidate   # TOP: 추천(카드·관계 그래프 강조) 최대 인원 (평가·근거와 같은 값)
 
 log = logging.getLogger("jevra.agent")       # main.py 의 jevra 로거 아래
 
@@ -127,7 +127,6 @@ ORDER = {"people": ["search_people", "evaluate_candidates", "get_career_evidence
          "aggregate": ["search_people", "aggregate_capabilities"],
          "growth": ["search_people", "compare_people"]}
 TOOL_STATUSES = ("ok", "error", "ask", "skipped")    # 도구 결과 상태 4종 고정
-TOP = 10    # 추천(카드·관계 그래프 강조) 최대 인원. 나머지는 산점도 회색 점
 ROOT = Path(__file__).resolve().parents[2]
 README_START = "<!-- TOOLS_TABLE:START -->"
 README_END = "<!-- TOOLS_TABLE:END -->"
@@ -493,6 +492,9 @@ def resume(req: dict) -> State:
     if not isinstance(r.get("query"), dict):
         return {"response": {"type": "notice", "reason": "INVALID_INPUT"}}
     q = copy.deepcopy(r["query"])
+    for k, empty in (("filters", {}), ("target", {}), ("resolved", [])):   # null 로 온 칸은 빈 값으로 (ChatContext 가 null 허용)
+        if not isinstance(q.get(k), type(empty)):
+            q[k] = empty
     if o.get("employeeId"):                     # 동명이인: 고른 사번으로 검색 (이름 대신)
         q.setdefault("target", {})["employeeName"] = o["employeeId"]
     elif o.get("field") and o.get("standardId"):
@@ -503,8 +505,8 @@ def resume(req: dict) -> State:
             q["comparisonBasis"] = "skillset" if o["field"] == "skillsetIds" else "memberSkill"
         bucket = q.setdefault("filters", {}).setdefault(o["field"], [])
         bucket += [o["standardId"]] if o["standardId"] not in bucket else []
-        q.setdefault("resolved", []).append({"text": o.get("label"), "field": o["field"], "standardIds": [o["standardId"]],
-                                             "status": "linked", "name": o.get("label")})
+        label = o.get("label") or names().get(o["standardId"], o["standardId"])     # 라벨 없는 보기는 표준 이름으로
+        q["resolved"].append({"text": label, "field": o["field"], "standardIds": [o["standardId"]], "status": "linked", "name": label})
     return {"query": q}
 
 
@@ -678,6 +680,7 @@ def ask_back(s: State) -> dict:
             "resolved": q.get("resolved") or [],
             "pending": {"intent": q.get("intent"), "filters": q.get("filters") or {}, "target": q.get("target") or {},
                         "limit": q.get("limit"), "clarify": ask["about"], "clarifyCount": count,
+                        **({"comparisonBasis": q["comparisonBasis"]} if q.get("comparisonBasis") else {}),   # '기타'로 다시 해석해도 비교 기준 유지 (query.clarify 와 같은 모양)
                         "resolved": [x for x in q.get("resolved") or [] if x.get("status") == "linked"],
                         "resume": {"step": i, "query": q}}}
 
@@ -776,8 +779,8 @@ def answer(s: State) -> State:
         else:
             message = f"{label} 단계를 완료하지 못했어요. 완료된 결과만 보여 드려요."
     elif found == []:
-        conds = [x.get("name") or x["text"] for x in s["query"].get("resolved") or [] if x.get("status") in ("linked", "name")
-                 and x.get("field") not in skip]
+        conds = [c for x in s["query"].get("resolved") or [] if x.get("status") in ("linked", "name")
+                 and x.get("field") not in skip and (c := x.get("name") or x.get("text"))]
         message = "조건에 맞는 사람이 없어요." + (f" 조건: {', '.join(conds)}" if conds else "")
     else:
         message = f"조건에 맞는 {len(found)}명을 찾았어요."

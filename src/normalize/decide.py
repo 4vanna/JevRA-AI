@@ -12,7 +12,7 @@
 from __future__ import annotations
 
 from src.normalize import judge
-from src.normalize.candidates import OWN_CLIENT
+from src.normalize.candidates import own_client
 from src.normalize.judge import LABELS, JevError, _by_id, call, item_question, state_text
 
 # 재질의 끔: 개발용 200건에서 호출 1,289번(전체의 13%)으로 자동 반영 13건뿐 (#70 비교). 다른 모델에서 다시 볼 때 True
@@ -108,8 +108,8 @@ def output(m: dict, r: dict, again: dict | None) -> dict:
     elif status == "HR":
         hr_reason = ("ERROR" if r["by"] == "error" else
                      decision.split(":")[1] if decision in HR_LABELS else "LOW_CONFIDENCE")
-    if status == "AUTO" and (decision == "EXCLUDED" or (m["type"] == "CLIENT" and decision == OWN_CLIENT)):
-        status = "EXCLUDED"                                 # Jev가 자사(C80)를 골라도 규칙과 같이 제외
+    if status == "AUTO" and (decision == "EXCLUDED" or (m["type"] == "CLIENT" and decision == own_client())):
+        status = "EXCLUDED"                                 # Jev가 자사를 골라도 규칙과 같이 제외
 
     hr = status == "HR"
     show = hr and r["by"] != "error" and r["confidence"] >= review     # review 미만은 제안 없이

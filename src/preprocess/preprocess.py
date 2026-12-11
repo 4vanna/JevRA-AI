@@ -17,6 +17,7 @@ from __future__ import annotations
 import contextlib
 import functools
 import html
+import json
 import os
 import re
 import threading
@@ -110,7 +111,10 @@ def _standard() -> dict:
     if not os.path.exists(STANDARD_PATH):
         raise FileNotFoundError(f"standard.yml 없음: {os.path.normpath(STANDARD_PATH)} (STANDARD_PATH로 지정)")
     with open(STANDARD_PATH, encoding="utf-8") as f:
-        std = yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+        if STANDARD_PATH.endswith(".json"):          # BE에서 받아 저장한 목록 (standards.py). YAML로 읽으면 제어문자에서 실패
+            std = json.load(f) or {}
+        else:
+            std = yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
     return prepare_standard(std)
 
 
@@ -449,7 +453,7 @@ ROLE_CORES = [  # 긴 것부터 검사. 영문 풀이는 약어로. standard.yml
 ]
 # 역할 칸에 들어온 사업 서술문: 연도·기간·규모 표현이 있거나 너무 길면
 # ponytail: 연도 패턴 + 25자 휴리스틱, 오탐이 보이면 기준 조정
-DESCRIPTION = r"(?:19|20)\d{2}\s*~|\d{2,4}\s*년|규모"
+DESCRIPTION = r"(?:19|20)\d{2}\s*~|\d{2,4}\s*년(?!\s*차)|규모"   # "10년차"는 연차 표기 (서술문 아님)
 # 직책·직급: 역할이 아니므로 떼어 title에 둔다
 TITLES = ["본부장", "실장", "팀장", "파트장", "그룹장", "수석", "책임", "선임", "부장", "차장", "과장", "대리", "사원"]
 
@@ -618,6 +622,7 @@ DATE_PATTERNS = [
     (r"(\d{4})", "year"),
 ]
 DURATION = r"(?:(\d+)\s*년)?\s*(?:(\d+)\s*개월)?"
+PRECISION_LEN = {"day": 10, "month": 7, "year": 4}   # YYYY-MM-DD 앞에서 정밀도만큼
 
 
 def preprocess_date(raw: str) -> dict:
@@ -655,8 +660,10 @@ def check_period(start: dict, end: dict) -> list[str]:
             errors.append(f"{label} {d['error']}")
     if start["value"] is None and not start["error"] and start["duration_months"] is None:
         errors.append("시작일 빈 값")
-    if start["value"] and end["value"] and start["value"] > end["value"]:
-        errors.append("시작일이 종료일보다 늦음")
+    if start["value"] and end["value"]:
+        cut = min(PRECISION_LEN[start["precision"]], PRECISION_LEN[end["precision"]])   # 덜 정밀한 쪽에 맞춰 비교 (2024-03-15 ~ 2024-03은 정상)
+        if start["value"][:cut] > end["value"][:cut]:
+            errors.append("시작일이 종료일보다 늦음")
     return errors
 
 
@@ -839,8 +846,10 @@ def preprocess_activity(file_id: str, a: dict) -> dict:
     scope = next((s for s in ("사내", "대외") if parts[0].startswith(s)), None)
     if "period" in a:
         period, kinds = a["period"], parts[1:] if scope else parts
-    else:
-        period, kinds = parts[2] if len(parts) > 2 else "", parts[1:]
+    else:                                    # 구분·유형이 빠질 수 있어 마지막 조각이 날짜면 기간으로 본다
+        rest = parts[1:] if scope else parts
+        dated = bool(rest) and preprocess_date(clean_text(rest[-1]).partition("~")[0])["value"] is not None
+        period, kinds = (rest[-1], rest[:-1]) if dated else ("", rest)
     start_raw, _, end_raw = clean_text(period).partition("~")
     start, end = preprocess_date(start_raw), preprocess_date(end_raw)
     return {"row_id": f"{file_id}:{a['line']}", "title": tidy(a["title"]), "scope": scope,
