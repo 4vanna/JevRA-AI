@@ -1,6 +1,11 @@
 # AI 서버 이미지 빌드와 자동 배포
 
-`develop` 반영 → Docker 이미지 빌드 → 컨테이너 `/health` 검사 → Harbor 업로드 → Infra의 AI 이미지 태그 갱신 → Argo CD 동기화 순서로 진행한다.
+| 워크플로 | 언제 | 하는 일 |
+|---|---|---|
+| `build.yaml` (AI Build and Health Check) | `develop`·`main` 대상 PR, `develop` push | linux/amd64 이미지 빌드 → 컨테이너 `/health` 검사 (이미지는 올리지 않음) |
+| `deploy.yml` (Deploy AI) | `main` push | AWS 역할(OIDC) → ECR 로그인 → linux/amd64 빌드 → ECR push (`teams/p3-4/app:ai-<커밋 SHA>`) → EKS `skala-pg`의 `p3-4` 네임스페이스에 `k8s/ai.yaml` apply (`__IMAGE__`를 이미지 주소로 치환) → rollout 확인 (5분) |
+
+배포는 `develop`을 `main`에 반영할 때 일어난다. 러너는 캠퍼스 배포용 self-hosted 러너(`campus-deploy`)다.
 
 배포 대상은 Dockerfile이 실행하는 `main.py`의 FastAPI 서버다 (`src`·`config` 포함). 열린 주소: `GET /health`(배포 검사, `{"status": "ok"}` 고정), `GET /api/v1/health`, `POST /api/v1/normalize`, `POST /api/v1/normalize/hr-decisions`, `POST /api/v1/standards/refresh`, `POST /api/v1/chat`. 형식은 정규화·챗봇 API 명세.
 
@@ -18,43 +23,35 @@
 
 ## GitHub Actions Secrets
 
-AI 저장소 Settings → Secrets and variables → Actions에 다음 이름이 필요하다. Server 저장소의 Secret은 AI 저장소로 자동 공유되지 않는다.
+배포(`deploy.yml`)는 GitHub OIDC로 AWS 역할(`gha-p3-4`)을 받아 쓰므로 배포용 Secret이 없다. ECR 이미지는 노드 IAM 권한으로 pull하므로 `imagePullSecrets`도 쓰지 않는다 (`k8s/ai.yaml`).
 
 | 이름 | 용도 |
 |---|---|
-| HARBOR_USERNAME | p3-4 프로젝트 이미지 push 계정 |
-| HARBOR_PASSWORD | 해당 Harbor 비밀번호 또는 로봇 토큰 |
-| MANIFEST_TOKEN | JevRA-Infra 저장소 Contents 읽기/쓰기 권한 토큰 |
+| JIRA_EMAIL · JIRA_API_TOKEN | 이슈 생성·종료 시 Jira 연동 (`jira-*.yml`) |
 
-값을 코드, 문서 또는 Actions 로그에 기록하지 않는다. PR 검사에서는 Secrets를 사용하지 않는다.
+API 키(`TYPESAFE_API_KEY`, `CHATBOT_LLM_*` 등)와 `BE_*` 값은 GitHub Secret이 아니라 쿠버네티스 Secret `ai-secret`에 넣는다. 값을 코드, 문서 또는 Actions 로그에 기록하지 않는다.
 
-## 첫 배포 순서
+## 배포 순서
 
-1. AI 빌드 워크플로 PR을 `develop`에 반영한다.
-2. Build and Push AI 성공과 Harbor의 `p3-4/ai:<커밋 SHA>` 생성을 확인한다.
-3. Infra `base/kustomization.yaml`의 `images`에 같은 AI SHA 태그가 추가됐는지 확인한다. 첫 실행은 AI 리소스 등록 전에 태그만 추가할 수 있다.
-4. Infra AI 배포 PR에 최신 `develop`을 반영한 뒤 렌더링 결과의 AI 이미지가 위 SHA와 같은지 확인하고 병합한다. AI 태그가 없는 상태에서 배포 PR을 병합하지 않는다.
-5. 기존 Argo CD 앱 `p3-4-nginx`가 `develop`의 `base/`를 읽고 Synced/Healthy가 되는지 확인한다.
-
-이후 AI `develop` 반영마다 검사를 통과한 이미지가 같은 경로로 배포된다. Actions → Build and Push AI → Run workflow에서 `develop`을 선택하면 같은 커밋을 다시 실행할 수 있다.
-
-Infra push 충돌 시 최신 `develop`을 읽고 AI 이미지 태그만 다시 변경해 최대 3번 push한다. 강제 push는 사용하지 않는다. 백엔드 Actions가 동시에 push하여 실패했다면 해당 백엔드 실행을 재실행한다.
+1. 기능 PR을 `develop`에 반영한다 (`build.yaml`이 이미지 빌드와 `/health`를 검사).
+2. `develop`을 `main`에 반영한다.
+3. Actions → Deploy AI가 성공했는지 확인한다 (ECR push → apply → rollout).
+4. 아래 확인 명령으로 파드 이미지가 `ai-<커밋 SHA>`인지, Ready인지, `/health`가 응답하는지 확인한다.
 
 ## 확인 명령
 
 ```bash
-kubectl kustomize base
-kubectl --context p3-4 -n p3-4 rollout status deployment/ai --timeout=120s
-kubectl --context p3-4 -n p3-4 get pods -l app=ai
-kubectl --context p3-4 -n p3-4 get deployment ai \
+kubectl -n p3-4 rollout status deployment/ai --timeout=120s
+kubectl -n p3-4 get pods -l app=ai
+kubectl -n p3-4 get deployment ai \
   -o jsonpath='{.spec.template.spec.containers[?(@.name=="ai")].image}{"\n"}'
-kubectl --context p3-4 -n p3-4 logs deployment/ai --tail=100
+kubectl -n p3-4 logs deployment/ai --tail=100
 ```
 
 Service를 통한 내부 통신 확인 (AI 이미지에 포함된 Python 사용):
 
 ```bash
-kubectl --context p3-4 -n p3-4 exec deployment/ai -- \
+kubectl -n p3-4 exec deployment/ai -- \
   python -c 'import json, urllib.request; r=urllib.request.urlopen("http://ai:8000/health", timeout=5); assert r.status == 200; body=json.load(r); assert body == {"status":"ok"}; print(body)'
 ```
 
@@ -62,7 +59,6 @@ AI는 ClusterIP로 노출하며 클러스터 내부 주소는 `http://ai:8000`�
 
 ## 검증 범위
 
-- PR 자동 검사: linux/amd64 이미지 빌드와 컨테이너 `/health` 응답.
-- develop 실행: Harbor 업로드 및 Infra 태그 갱신.
+- PR·`develop` 자동 검사: linux/amd64 이미지 빌드와 컨테이너 `/health` 응답.
+- `main` 배포: ECR push, EKS apply, rollout 완료.
 - EKS 확인: SHA 이미지 일치, Ready 상태, Service `/health` 응답.
-- 마지막 두 항목은 실행 결과를 확인한 뒤 이슈에 완료로 기록한다.

@@ -243,7 +243,7 @@ interpret ─(되묻기·안내)→ 끝
 | AI | Jev (TypeSafe AI) · OpenAI (gpt-4.1 · gpt-4o · gpt-4o-mini) · OpenAI Decisions (gpt-6-luna, 대체 판정) |
 | Data | YAML 표준 목록·설정 · JSONL 별칭·정답지·질문 세트 |
 | Quality | unittest (네트워크 없이) · 정답지 대조 평가 (`eval/`) |
-| Infra / Collaboration | Docker · Kubernetes · Harbor · Argo CD · GitHub Actions (빌드·health 검사·Jira 연동) |
+| Infra / Collaboration | Docker · AWS ECR · EKS (Kubernetes) · GitHub Actions (빌드·health 검사·배포·Jira 연동) |
 
 <br />
 
@@ -346,7 +346,8 @@ curl http://localhost:8001/health
 
 | 기타 | 내용 |
 | --- | --- |
-| 배포 | `develop` → 이미지 빌드 → `/health` 검사 → Harbor → Argo CD ([docs/deployment.md](docs/deployment.md)) |
+| 검사 (CI) | PR·`develop` push → 이미지 빌드 → 컨테이너 `/health` 검사 (`build.yaml`) |
+| 배포 (CD) | `main` push → ECR push (`teams/p3-4/app:ai-<SHA>`) → EKS에 `k8s/ai.yaml` apply → rollout 확인 (`deploy.yml`, [docs/deployment.md](docs/deployment.md)) |
 | 모듈 실행 | `python -m src.pipeline`처럼 패키지 모듈로 실행 ([import 규칙](docs/package_imports.md)) |
 
 <details>
