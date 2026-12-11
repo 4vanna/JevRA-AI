@@ -240,7 +240,7 @@ interpret ─(되묻기·안내)→ 끝
 | 구분 | 기술 |
 | --- | --- |
 | Core | Python 3.12 · FastAPI · Uvicorn · LangGraph |
-| AI | Jev (TypeSafe AI) · OpenAI 호환 LLM (gpt-4.1 · gpt-4o) · OpenAI Decisions (대체 판정) |
+| AI | Jev (TypeSafe AI) · OpenAI (gpt-4.1 · gpt-4o · gpt-4o-mini) · OpenAI Decisions (gpt-6-luna, 대체 판정) |
 | Data | YAML 표준 목록·설정 · JSONL 별칭·정답지·질문 세트 |
 | Quality | unittest (네트워크 없이) · 정답지 대조 평가 (`eval/`) |
 | Infra / Collaboration | Docker · Kubernetes · Harbor · Argo CD · GitHub Actions (빌드·health 검사·Jira 연동) |
@@ -276,40 +276,78 @@ JevRA-AI/
 
 ## Getting Started
 
-```bash
-# 1. 설치 (Python 3.12, 저장소 최상위에서)
-python3 -m venv .venv && source .venv/bin/activate
-python -m pip install -r requirements.txt
+### 외부 유료 AI API
 
-# 2. 환경 변수
+| API | 용도 | 환경 변수 |
+| --- | --- | --- |
+| [Jev (TypeSafe AI)](https://typesafe.ai) | 프로필 정규화 판정(표준 ID 결정) · 챗봇 후보 평가 | `TYPESAFE_API_KEY` |
+| [OpenAI](https://platform.openai.com) | 챗봇 질문 해석(`gpt-4.1`) · 표준 ID 고르기(`gpt-4o`) · 되묻는 문장(`gpt-4o-mini`) | `CHATBOT_LLM_API_KEY` |
+| [OpenAI Decisions](https://platform.openai.com) | Jev 호출 실패 시 대신 판정 (`gpt-6-luna`) | `OPENAI_API_KEY` |
+
+### 실행
+
+```bash
+# 1. 프로젝트 폴더로 이동
+cd JevRA-AI
+
+# 2. 가상환경 · 패키지 설치 (Python 3.12 이상)
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 3. 환경 변수 (아래 표의 값만 채움)
 cp .env.example .env
 
-# 3. 서버 실행
+# 4. 서버 실행 (BE_* 값은 환경 변수로만 읽으므로 .env를 먼저 올림)
 set -a && . ./.env && set +a
 python -m uvicorn main:app --host 0.0.0.0 --port 8000
-curl http://localhost:8000/health       # {"status":"ok"}
+
+# 5. 동작 확인 (API 문서: http://localhost:8000/docs)
+curl http://localhost:8000/health   # {"status":"ok"}
 ```
+
+### 환경 변수 (`.env`)
+
+| 변수 | 구분 | 값 |
+| --- | --- | --- |
+| `TYPESAFE_API_KEY` | 필수 | Jev 키 |
+| `CHATBOT_LLM_API_KEY` | 필수 | OpenAI 키 (챗봇) |
+| `BE_BASE_URL` | 필수 (챗봇) | BE 주소, `/api/v1` 앞까지 · 로컬 `http://localhost:8080` · 배포 `https://p3-4.skala-ai.com` |
+| `OPENAI_API_KEY` | 선택 | OpenAI 키 (없으면 Jev 실패 시 바로 HR 검토) |
+| `BE_STANDARDS_URL` | 선택 | `http://localhost:8080/internal/api/v1/standards/export` (비우면 `config/standard.yml`) · 로컬 BE에서만 됨 (배포 Ingress는 `/internal` 미개방) |
+| `BE_STANDARDS_TOKEN` | `BE_STANDARDS_URL` 사용 시 필수 | BE의 `BE_STANDARDS_TOKEN`과 같은 값 |
+
+| 주의 | 내용 |
+| --- | --- |
+| 나머지 칸 | `GEMINI_*` · `GENERATOR_LLM_*` 등은 비워 둠 |
+| 표준 토큰 | BE에 토큰이 없으면 내보내기가 503 → AI는 `config/standard.yml` 사용 (서버는 정상 실행) |
+| 주석 | 값 뒤에 주석 금지 (`KEY=abc  # 설명` ✕, 주석까지 값으로 읽힘) → 윗줄에 작성 |
+
+### 챗봇 호출
+
+BE에 로그인해 받은 **사용자 토큰** 필요 (토큰이 없으면 BE를 호출하지 않음)
 
 ```bash
-# Docker
-docker build -t jevra-ai:local .
-docker run -d --name jevra-ai-local --env-file .env -p 8001:8000 jevra-ai:local
+curl -X POST http://localhost:8000/api/v1/chat \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <BE 사용자 토큰>" \
+  -d '{"question": "Java 5년 이상 개발자 찾아줘", "askedAt": "2026-12-11"}'
 ```
 
-### 환경 변수
+### Docker로 실행 (4~5단계 대신)
 
-| 변수 | 용도 |
+```bash
+docker build -t jevra-ai:local .
+docker run -d --name jevra-ai-local --env-file .env -p 8001:8000 jevra-ai:local
+curl http://localhost:8001/health
+```
+
+- 컨테이너 안의 `localhost`는 컨테이너 자신 → 같은 PC의 BE는 `.env`의 `localhost:8080`을 모두 `host.docker.internal:8080`으로 변경
+
+| 기타 | 내용 |
 | --- | --- |
-| `TYPESAFE_API_KEY` | Jev 판정 |
-| `OPENAI_API_KEY` | 대체 판정 모델 (없으면 Jev 실패 시 HR 검토) |
-| `CHATBOT_LLM_API_KEY` · `_MODEL` · `_URL` | 챗봇 LLM 키·주소 · 되묻는 문장 모델 |
-| `CHATBOT_PARSE_MODEL` · `CHATBOT_PICK_MODEL` | 질문 해석 (기본 gpt-4.1) · ID 고르기 (기본 gpt-4o) |
-| `BE_BASE_URL` | 백엔드 주소 (없으면 가짜 데이터) |
-| `BE_STANDARDS_URL` · `BE_STANDARDS_TOKEN` | 표준 목록 내보내기 주소 · 토큰 |
-
-- `/health`만 볼 때는 필요 없음 · `.env`는 저장소·이미지에 넣지 않음
-- 배포: `develop` → 이미지 빌드 → `/health` 검사 → Harbor → Argo CD ([docs/deployment.md](docs/deployment.md))
-- 스크립트는 패키지 모듈로 실행 (`python -m src.pipeline`) · [import 규칙](docs/package_imports.md)
+| 배포 | `develop` → 이미지 빌드 → `/health` 검사 → Harbor → Argo CD ([docs/deployment.md](docs/deployment.md)) |
+| 모듈 실행 | `python -m src.pipeline`처럼 패키지 모듈로 실행 ([import 규칙](docs/package_imports.md)) |
 
 <details>
 <summary><b>정규화 · 평가 명령</b></summary>
