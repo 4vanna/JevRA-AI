@@ -698,10 +698,13 @@ def to_compare(c: dict, people: list[dict]) -> dict | None:
     if not isinstance(c.get("basis"), dict):
         return None
     who = {p.get("employeeId"): p.get("name") for p in people}
-    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
-    named = lambda x: {"id": x["employeeId"], "name": x.get("name") or who.get(x["employeeId"]),
-                       "years": round(x["years"], 1) if num(x.get("years")) else None, "level": x.get("level"), "grade": x.get("grade")}
-    anon = lambda x: {"years": round(x["years"]) if num(x.get("years")) else None, "level": x.get("level")}
+    def num(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    def named(x):
+        return {"id": x["employeeId"], "name": x.get("name") or who.get(x["employeeId"]),
+                "years": round(x["years"], 1) if num(x.get("years")) else None, "level": x.get("level"), "grade": x.get("grade")}
+    def anon(x):
+        return {"years": round(x["years"]) if num(x.get("years")) else None, "level": x.get("level")}
     b = c["basis"]
     me = next((x for x in c.get("points") or [] if x.get("self")), None)
     holders = [named(x) if x.get("employeeId") else anon(x) for x in c.get("points") or [] if not x.get("self")]

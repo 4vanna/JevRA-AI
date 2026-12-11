@@ -18,9 +18,9 @@ def R(text, field, ids=(), status=None, suggestions=()):
             "confidence": 1.0 if ids else 0.6, "suggestions": list(suggestions), "hrReason": None if ids else "LOW_CONFIDENCE"}
 
 
-def respond(question, branch="QUERY", resolved=(), intent="employee_search", name=None, history=None, pending=None, llm=None, career=None, status=None, times=(), sameTarget=False):
+def respond(question, branch="QUERY", resolved=(), intent="employee_search", name=None, history=None, pending=None, llm=None, career=None, status=None, times=(), sameTarget=False, **more):
     """질문 해석(분기·intent·경력·프로젝트 상태)과 조건 연결 결과를 정해 두고 respond. llm: 되묻는 문장 LLM 답 (None이면 호출 실패)"""
-    parsed = {"branch": branch, "intent": intent, "conditions": [], "career": career, "projectStatus": status, "times": list(times), "sameTarget": sameTarget}
+    parsed = {"branch": branch, "intent": intent, "conditions": [], "career": career, "projectStatus": status, "times": list(times), "sameTarget": sameTarget, **more}
     with mock.patch.object(Q, "parse", return_value=parsed) as ask, \
             mock.patch.object(Q, "link_conditions", return_value=([dict(r) for r in resolved], name)), \
             mock.patch.object(Q, "member_skill_ids", return_value={"S001": ["MS001"]}), \
@@ -145,7 +145,8 @@ class LinkRuleTest(unittest.TestCase):
 class BuildQueryTest(unittest.TestCase):
     """규칙으로 채우는 칸과 이전 조건 합치기"""
     def test_rules(self):
-        out, _ = respond("5월에 투입 가능한 자바 되는 사람 10명, 10년 차 이상", resolved=JAVA, intent="available_staff", career={"min": 10, "max": None})
+        out, _ = respond("5월에 투입 가능한 자바 되는 사람 10명, 10년 차 이상", resolved=JAVA, intent="available_staff", career={"min": 10, "max": None},
+                         limit=10)                                        # 보여 줄 인원: 질문 해석(LLM①)
         self.assertEqual(out["filters"], {"skillIds": ["S001"], "memberSkillIds": ["MS001"], "availability": {"from": "2027-05", "to": "2027-05"},
                                           "minCareerYears": 10, "careerScope": "total"})
         self.assertEqual((out["intent"], out["limit"]), ("available_staff", 10))
@@ -164,7 +165,7 @@ class BuildQueryTest(unittest.TestCase):
             self.assertEqual(out["intent"], intent)                       # 목적은 질문 해석(LLM①) 그대로
 
     def test_similar_and_client_in_project(self):
-        out, _ = respond("[가나물산] 물류 구축이랑 비슷한 거 해본 사람",
+        out, _ = respond("[가나물산] 물류 구축이랑 비슷한 거 해본 사람", intent="similar_experience",
                          resolved=[R("물류 구축", "projectIds", ["P0001"]), R("가나물산", "clientIds", ["C01"])])
         self.assertEqual(out["target"], {"similarToProjectId": "P0001"})
         self.assertEqual(out["filters"], {})                              # 프로젝트 이름 속 고객사는 조건 아님

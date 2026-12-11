@@ -149,7 +149,8 @@ def candidate(d: dict, asked_at: str) -> dict:
                  "start": _ym(p.get("start")), "end": _ym(p.get("end"))} for p in d.get("projects") or []]
     now = asked_at[:7]
     busy = [p["end"] for p in projects if project_status(p, now) == "ongoing"]
-    nxt = lambda ym: f"{int(ym[:4]) + int(ym[5:7]) // 12}-{int(ym[5:7]) % 12 + 1:02d}"
+    def nxt(ym):
+        return f"{int(ym[:4]) + int(ym[5:7]) // 12}-{int(ym[5:7]) % 12 + 1:02d}"
     avail = None if any(e is None for e in busy) else (nxt(max(busy)) if busy else now)
     return {"employeeId": d.get("employeeId"), "careerYears": d.get("careerYears"), "availableFrom": avail,
             "memberSkillIds": [s["skillId"] for s in d.get("skills") or [] if str(s.get("skillId", "")).startswith("MS")],
@@ -183,7 +184,7 @@ def base_conditions(q: dict) -> list[dict]:
         n = name(s)
         wa = "과" if "가" <= n[-1:] <= "힣" and (ord(n[-1]) - 0xAC00) % 28 else "와"
         out.append({"field": "similarToProjectId", "ids": [s], "label": f"{n}{wa} 비슷한 경험", "kind": "비슷한 경험"})
-    if (lo := f.get("minCareerYears")) is not None or f.get("maxCareerYears") is not None:
+    if f.get("minCareerYears") is not None or f.get("maxCareerYears") is not None:
         out.append({"field": "minCareerYears", "ids": [], "label": career_label(f), "kind": "경력"})
     if a := f.get("availability"):
         out.append({"field": "availability", "ids": [], "label": f"{a['to']}까지 투입 가능", "kind": "투입 가능"})

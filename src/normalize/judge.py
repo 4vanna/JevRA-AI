@@ -29,7 +29,7 @@ import yaml
 
 from src.normalize.model_settings import auto_threshold, model_config, models
 from src.normalize import alias
-from src.normalize.candidates import ROOT, _standard, clients_in_name, entity_types, index, resolve, year_conflict
+from src.normalize.candidates import ROOT, _standard, clients_in_name, entity_types, resolve, year_conflict
 from src.preprocess.json_store import write_json_files
 
 LABELS = ("EXCLUDED", "HR_REVIEW:UNDECIDABLE", "HR_REVIEW:NEW")
@@ -287,9 +287,11 @@ def _chat(cfg: dict, payload: dict) -> tuple[dict, dict]:
     use_enum = sum(len(spec["criteria"]) for spec in qs.values()) <= ENUM_MAX
     if not use_enum:
         CALLS["enum 생략"] += 1
-    obj = lambda props: {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
-    answer = lambda spec: obj({"choice": {"type": "string", **({"enum": list(spec["criteria"])} if use_enum else {})},
-                               "probabilities": {"type": "array", "items": obj({"key": {"type": "string"}, "p": {"type": "number"}})}})
+    def obj(props):
+        return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
+    def answer(spec):
+        return obj({"choice": {"type": "string", **({"enum": list(spec["criteria"])} if use_enum else {})},
+                    "probabilities": {"type": "array", "items": obj({"key": {"type": "string"}, "p": {"type": "number"}})}})
     schema = obj({"answers": obj({q: answer(spec) for q, spec in qs.items()})})
     body = {"model": cfg["model"],
             "response_format": {"type": "json_schema", "json_schema": {"name": "decisions", "strict": True, "schema": schema}},
@@ -394,7 +396,8 @@ def _post(name: str, payload: dict, retries: int) -> dict:
 
 def _result(m: dict, answer: dict, by: str, kind_answer: dict | None = None) -> dict:
     probs = sorted(answer["probabilities"].items(), key=lambda x: -x[1])[:3]
-    name = lambda c: _by_id().get(c, {}).get("name", c)
+    def name(c):
+        return _by_id().get(c, {}).get("name", c)
     reason = f"{name(answer['choice'])} 선택 (확률 {probs[0][1]:.2f}"
     if len(probs) > 1 and probs[1][1] > 0:
         reason += f", 2순위 {name(probs[1][0])} {probs[1][1]:.2f}"
@@ -444,9 +447,11 @@ def neighbors(profile_mentions: list[dict], row_id: str) -> list[str]:
     me = rows.get(row_id)
     if not me:
         return []
-    overlap = lambda a, b: bool(a.get("start") and b.get("start")) and \
-        a["start"][:7] <= (b.get("end") or "9999")[:7] and b["start"][:7] <= (a.get("end") or "9999")[:7]
-    same = lambda a, b: bool(set(a.get("clients") or []) & set(b.get("clients") or []))
+    def overlap(a, b):
+        return bool(a.get("start") and b.get("start")) and \
+            a["start"][:7] <= (b.get("end") or "9999")[:7] and b["start"][:7] <= (a.get("end") or "9999")[:7]
+    def same(a, b):
+        return bool(set(a.get("clients") or []) & set(b.get("clients") or []))
     return [c["project"] for r, c in rows.items() if r != row_id and (overlap(me, c) or same(me, c))][:NEIGHBOR_MAX]
 
 
