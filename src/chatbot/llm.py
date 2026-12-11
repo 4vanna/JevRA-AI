@@ -3,9 +3,11 @@
 키·모델·주소: CHATBOT_LLM_API_KEY / CHATBOT_LLM_MODEL / CHATBOT_LLM_URL (환경 변수 → 저장소 루트 .env)
               CHATBOT 키가 없으면 GENERATOR_LLM_* 세 값을 묶음으로 쓴다 (키와 주소가 섞이지 않게)
 같은 요청은 out/cache/chatbot에 저장해 다시 부르지 않는다 (평가 재현·비용).
+평가용: USE_CACHE = False 면 캐시를 읽지 않고 새로 부른다 (재현성·비용 측정). TRACE 에 목록을 넣으면 호출마다 모델·토큰·시간을 쌓는다.
 """
 from __future__ import annotations
 
+import contextvars
 import hashlib
 import json
 import os
@@ -19,6 +21,8 @@ from src.preprocess.json_store import write_json_files
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CACHE = os.path.join(ROOT, "out", "cache", "chatbot")
 DEFAULT_URL = "https://api.openai.com/v1/chat/completions"
+USE_CACHE = True        # 재현성·비용 실험(eval/chat_stages.py --no-cache)에서만 끈다. judge.USE_CACHE 와 같은 뜻
+TRACE: contextvars.ContextVar[list | None] = contextvars.ContextVar("llm_trace", default=None)   # 평가만 넣음. 기본은 기록 안 함
 
 
 class LLMError(RuntimeError):
@@ -52,22 +56,27 @@ def llm_json(system: str, user: str, retries: int = 4, model: str | None = None,
     if not key:
         raise LLMError("CHATBOT_LLM_API_KEY(또는 GENERATOR_LLM_API_KEY)가 없음")
     path = os.path.join(CACHE, hashlib.sha256(f"{model}\n{system}\n{user}".encode()).hexdigest()[:32] + ".json")
-    try:
-        with open(path, encoding="utf-8") as f:
-            cached = json.load(f)
-        if isinstance(cached, dict):
-            return cached
-    except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError):
-        pass  # 손상된 캐시는 재호출 후 원자적으로 교체한다.
+    trace = TRACE.get()
+    if USE_CACHE:
+        try:
+            with open(path, encoding="utf-8") as f:
+                cached = json.load(f)
+            if isinstance(cached, dict):
+                if trace is not None:
+                    trace.append({"model": model, "cached": True, "in": 0, "out": 0, "sec": 0.0})
+                return cached
+        except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError):
+            pass  # 손상된 캐시는 재호출 후 원자적으로 교체한다.
     body = json.dumps({"model": model, "temperature": 0, "response_format": {"type": "json_object"},
                        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}).encode()
     req = urllib.request.Request(url, data=body, method="POST",
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    err = None
+    err, start = None, time.perf_counter()
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                content = json.loads(r.read())["choices"][0]["message"]["content"]
+                resp = json.loads(r.read())
+            content = resp["choices"][0]["message"]["content"]
             data = json.loads(re.search(r"\{.*\}", content, re.S).group(0))
             break
         except urllib.error.HTTPError as e:
@@ -81,5 +90,9 @@ def llm_json(system: str, user: str, retries: int = 4, model: str | None = None,
             time.sleep(2 ** attempt)
     else:
         raise LLMError(f"LLM 실패: {err}")
+    if trace is not None:
+        u = resp.get("usage") or {}
+        trace.append({"model": model, "cached": False, "in": u.get("prompt_tokens", 0), "out": u.get("completion_tokens", 0),
+                      "sec": round(time.perf_counter() - start, 3)})
     write_json_files({path: data})
     return data
