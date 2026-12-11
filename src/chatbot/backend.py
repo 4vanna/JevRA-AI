@@ -7,7 +7,7 @@
     holders(member_skill_id | skillset_id)       보유자 목록      GET  /api/v1/employees/holders      (가짜 모드: FAKE_CAPABILITIES)
 
 실제 백엔드 (#141): BE_BASE_URL (BE 주소, /api/v1 앞까지)이 있으면 위 API를 부르고, 없으면 가짜 데이터 모드.
-    토큰  TOKEN(contextvar) = /chat 요청의 사용자 토큰 (main.py 가 넣음) → 없으면 BE_TOKEN (개발용). 보이는 범위는 BE 가 토큰 권한으로 정한다
+    토큰  TOKEN(contextvar) = /chat 요청의 사용자 토큰 (main.py 가 넣음). 없으면 BE 를 부르지 않는다 (개발용 대체 토큰 없음, #214). 보이는 범위는 BE 가 토큰 권한으로 정한다
     변환  BE 응답을 도구가 쓰는 모양으로 (agent.py 결과 모양). search 는 BE 가 거른 결과라 {filtered: True} 를 붙인다 (도구가 다시 거르지 않음)
 
 오류 분류 (BackendError.kind, #136 보정 규칙에서 그대로 사용):
@@ -113,8 +113,10 @@ def _base() -> str:
 def _call(path: str, label: str, *, body: dict | None = None, params: dict | None = None):
     """실제 BE API 호출 (GET, body 가 있으면 POST) → JSON. 오류는 BackendError (kind 는 _http_error 규칙)"""
     url = f"{_base()}/api/v1{path}" + (f"?{urllib.parse.urlencode(params)}" if params else "")
-    token = TOKEN.get() or os.environ.get("BE_TOKEN")
-    headers = {"Content-Type": "application/json", **({"Authorization": f"Bearer {token}"} if token else {})}
+    token = TOKEN.get()
+    if not token:   # 사용자 토큰 없이는 BE 를 부르지 않는다. 환경 변수 토큰으로 대신하면 그 토큰 권한으로 조회된다 (#214)
+        raise BackendError("request", f"{label}: 사용자 토큰 없음 (/api/v1/chat 에 Authorization: Bearer 필요)")
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {token}"}
     req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode("utf-8"), headers=headers,
                                  method="GET" if body is None else "POST")
     return _request_json(req, label)

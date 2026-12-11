@@ -318,12 +318,16 @@ class FakeBe:
 
 class BackendRealApiTest(unittest.TestCase):
     """BE_BASE_URL 이 있으면 실제 BE API 를 부르고 도구가 쓰는 모양으로 바꾼다 (#141)"""
-    def be(self, routes, **env):
+    def be(self, routes, token="user-token", **env):
+        """token: 로그인한 사용자의 /chat 요청처럼 BE 토큰을 넣어 둔다. None 이면 토큰 없는 요청 (#214)"""
         fake = FakeBe(routes)
         patches = [patch.dict(os.environ, {"BE_BASE_URL": "http://be.local/", **env}), patch("urllib.request.urlopen", fake)]
         for x in patches:
             x.start()
             self.addCleanup(x.stop)
+        if token is not None:
+            t = backend.TOKEN.set(token)
+            self.addCleanup(backend.TOKEN.reset, t)
         return fake
 
     def test_search_converts_detail_and_keeps_be_applied(self):
@@ -389,15 +393,18 @@ class BackendRealApiTest(unittest.TestCase):
                     call()
                 self.assertEqual(ctx.exception.kind, kind)
 
-    def test_token_from_request_then_dev_env(self):
+    def test_token_from_request(self):
         fake = self.be({"/employees/V001/profile": {"markdown": "md"}}, BE_TOKEN="dev-token")
         backend.profile_md("V001")
-        t = backend.TOKEN.set("user-token")
-        try:
+        self.assertEqual([c["auth"] for c in fake.calls], ["Bearer user-token"])                 # BE_TOKEN 은 쓰지 않음
+
+    def test_no_user_token_does_not_call_be(self):
+        """사용자 토큰이 없으면 BE_TOKEN 이 있어도 BE 를 부르지 않는다 (#214)"""
+        fake = self.be({"/employees/V001/profile": {"markdown": "md"}}, token=None, BE_TOKEN="dev-token")
+        with self.assertRaises(backend.BackendError) as ctx:
             backend.profile_md("V001")
-        finally:
-            backend.TOKEN.reset(t)
-        self.assertEqual([c["auth"] for c in fake.calls], ["Bearer dev-token", "Bearer user-token"])
+        self.assertEqual(ctx.exception.kind, "request")
+        self.assertEqual(fake.calls, [])
 
     def test_short_term_support_sends_my_team_and_no_team_notice(self):
         """단기 지원 = 내 팀원만 (myTeam). 질문한 사람에게 팀이 없으면 BE 400 NO_TEAM → NO_TEAM 안내 (#138)"""
@@ -414,7 +421,8 @@ class BackendRealApiTest(unittest.TestCase):
         import main
         from fastapi.testclient import TestClient
         fake = self.be({"/employees/search": lambda body: {"items": [BE_DETAIL], "applied": body, "unapplied": []},
-                        "/employees/V001": BE_DETAIL, "/employees/holders": {"items": [{"employeeId": "V002", "level": 2}]}})
+                        "/employees/V001": BE_DETAIL, "/employees/holders": {"items": [{"employeeId": "V002", "level": 2}]}},
+                       token=None)
         q = {"type": "query", "intent": "growth_check", "filters": {"skillIds": ["S001"]}, "target": {"employeeName": "V001"},
              "resolved": [], "expand": []}
         with patch.object(agent, "respond", return_value=q):
