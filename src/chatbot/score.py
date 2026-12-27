@@ -141,16 +141,29 @@ def career_label(f: dict) -> str:
     return f"경력 {lo:g}~{hi:g}년" if lo is not None and hi is not None else f"경력 {lo:g}년 이상" if lo is not None else f"경력 {hi:g}년 미만"
 
 
+def busy_in(projects: list[dict], start: str, end: str) -> bool | None:
+    """[start, end] 월 구간에 참여하는 프로젝트가 있나 (시작 전 프로젝트 포함, 종료월 포함: BE 사람 검색 availability 와 같은 기준).
+    겹치는 프로젝트가 있으면 True, 그 구간 전에 시작해 종료가 미정인 프로젝트가 있으면 모름(None). 시작월이 없는 프로젝트는 뺀다"""
+    dated = [p for p in projects if p.get("start") and p["start"] <= end]
+    if any(p.get("end") and p["end"] >= start for p in dated):
+        return True
+    return None if any(not p.get("end") for p in dated) else False
+
+
+def _next_month(ym: str) -> str:
+    return f"{int(ym[:4]) + int(ym[5:7]) // 12}-{int(ym[5:7]) % 12 + 1:02d}"
+
+
 def candidate(d: dict, asked_at: str) -> dict:
-    """BE 사람별 상세(employee-detail) → 후보 모양. 투입 가능 = 진행 중 프로젝트 중 가장 늦은 종료월의 다음 달
-    (없으면 기준월, 종료 미정이면 모름). 검색이 종료월을 포함([start, end])하므로 그다음 달부터 (BE 와 같은 기준)"""
+    """BE 사람별 상세(employee-detail) → 후보 모양. 투입 가능 = 기준월부터 참여 중인 프로젝트가 없는 첫 달
+    (이어지는 프로젝트·시작 전 프로젝트도 넘김. 종료 미정이면 모름). 검색이 종료월을 포함([start, end])하므로 그다음 달부터"""
     projects = [{"projectId": p.get("projectId"), "roleIds": p.get("roleIds") or [], "skillIds": p.get("skillIds") or [],
                  **{k: p[k] or [] for k in ("clientIds", "domainIds") if k in p},       # BE 값 (없으면 evidence가 표준 목록으로)
                  "start": _ym(p.get("start")), "end": _ym(p.get("end"))} for p in d.get("projects") or []]
-    now = asked_at[:7]
-    busy = [p["end"] for p in projects if project_status(p, now) == "ongoing"]
-    nxt = lambda ym: f"{int(ym[:4]) + int(ym[5:7]) // 12}-{int(ym[5:7]) % 12 + 1:02d}"
-    avail = None if any(e is None for e in busy) else (nxt(max(busy)) if busy else now)
+    avail = asked_at[:7]
+    while avail is not None and (cover := [p for p in projects if p["start"] and p["start"] <= avail <= (p["end"] or "9999-12")]):
+        ends = [p["end"] for p in cover]
+        avail = None if None in ends else _next_month(max(ends))
     return {"employeeId": d.get("employeeId"), "careerYears": d.get("careerYears"), "availableFrom": avail,
             "memberSkillIds": [s["skillId"] for s in d.get("skills") or [] if str(s.get("skillId", "")).startswith("MS")],
             "projects": projects}
@@ -183,7 +196,7 @@ def base_conditions(q: dict) -> list[dict]:
         n = name(s)
         wa = "과" if "가" <= n[-1:] <= "힣" and (ord(n[-1]) - 0xAC00) % 28 else "와"
         out.append({"field": "similarToProjectId", "ids": [s], "label": f"{n}{wa} 비슷한 경험", "kind": "비슷한 경험"})
-    if (lo := f.get("minCareerYears")) is not None or f.get("maxCareerYears") is not None:
+    if f.get("minCareerYears") is not None or f.get("maxCareerYears") is not None:
         out.append({"field": "minCareerYears", "ids": [], "label": career_label(f), "kind": "경력"})
     if a := f.get("availability"):
         out.append({"field": "availability", "ids": [], "label": f"{a['to']}까지 투입 가능", "kind": "투입 가능"})

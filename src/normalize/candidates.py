@@ -18,12 +18,18 @@ import yaml
 from src.preprocess.preprocess import _standard, make_key, preprocess_client, preprocess_skill  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-OWN_CLIENT = "C80"          # SK AX (자사)
+OWN_CLIENT_NAME = "SK AX"   # 자사 고객사 이름 (ID는 표준 목록에서 찾는다: BE가 ID를 다르게 매겨도 맞게)
 TOP_N = 10
 # 목록이 이보다 작으면 전체를 후보로 넘긴다 (직무등급 5·직무 8·도메인 10·역할 23·스킬셋 25·고객사 80·자격 103·보유기술 162).
 # 한영·약어 표기(파이썬 → Python, HRDK → 한국산업인력공단)는 글자 유사도로 못 찾아서 Jev가 전체에서 고르게 한다.
 # ponytail: 팀(209)·기술(530)·프로젝트(2,560)는 상위 N개만, 질문 길이가 문제되면 기준을 낮춘다
 FULL_LIST_MAX = 170
+
+@functools.lru_cache(maxsize=None)
+def own_client() -> str | None:
+    """자사 고객사 ID (표준 목록에서 이름으로). 표준 갱신 때 비운다 (standards.clear_caches)"""
+    return next((c["id"] for c in _standard().get("client") or [] if c.get("name") == OWN_CLIENT_NAME), None)
+
 
 # 유형별 키 함수 (mention.key와 같은 방식이어야 완전 일치를 볼 수 있다)
 KEY_FN = {
@@ -93,8 +99,13 @@ def index(kind: str) -> Index:
 
 
 @functools.lru_cache(maxsize=None)
+def _rows(kind: str) -> dict[str, dict]:
+    """유형별 표준 행 {ID: 행}. 유형마다 한 번만 만든다 (표준 갱신 때 비움)"""
+    return {x["id"]: x for x in _standard()[entity_types()[kind]["candidates"]]}
+
+
 def record(kind: str, cid: str) -> dict:
-    return {x["id"]: x for x in _standard()[entity_types()[kind]["candidates"]]}[cid]
+    return _rows(kind)[cid]
 
 
 @functools.lru_cache(maxsize=None)
@@ -158,8 +169,10 @@ def resolve(m: dict) -> dict:
 
     elif kind == "CLIENT":
         named = clients_in_name(ctx.get("project"))
-        conflict = lambda cid: bool(named) and cid not in named      # 프로젝트명 속 고객사와 다름
-        if exact == {OWN_CLIENT} and not conflict(OWN_CLIENT):
+        def conflict(cid):
+            return bool(named) and cid not in named      # 프로젝트명 속 고객사와 다름
+        own = own_client()
+        if own and exact == {own} and not conflict(own):
             return {"decision": "EXCLUDED", "rule": "자사", "candidates": []}
         if len(exact) == 1 and not conflict(next(iter(exact))):
             return _done(exact, "키 일치")
@@ -174,7 +187,9 @@ def resolve(m: dict) -> dict:
 
     elif kind == "TEAM":             # 키가 같은 팀 여러 개 → 발령 시작 연도가 사용 연도 안인 것만
         year = int(ctx["start"][:4]) if ctx.get("start") else None
-        valid = lambda t: bool(year) and record(kind, t)["from_year"] <= year <= (record(kind, t)["to_year"] or 9999)
+        def valid(t):                # 시작 연도가 비면 처음부터, 끝 연도가 비면 지금까지
+            r = record(kind, t)
+            return bool(year) and (r.get("from_year") or 0) <= year <= (r.get("to_year") or 9999)
         hit = {t for t in exact if valid(t)}
         if len(hit) == 1:
             return _done(hit, "키+사용 연도 일치")

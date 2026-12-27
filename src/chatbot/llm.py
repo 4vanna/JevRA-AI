@@ -8,8 +8,11 @@
 from __future__ import annotations
 
 import contextvars
+import functools
 import hashlib
+import http.client
 import json
+import logging
 import os
 import re
 import time
@@ -17,6 +20,8 @@ import urllib.error
 import urllib.request
 
 from src.preprocess.json_store import write_json_files
+
+log = logging.getLogger("jevra.llm")         # main.py 의 jevra 로거 아래
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CACHE = os.path.join(ROOT, "out", "cache", "chatbot")
@@ -29,17 +34,20 @@ class LLMError(RuntimeError):
     """키 없음, 재시도 후에도 실패, 답이 JSON이 아님"""
 
 
-def env(name: str) -> str | None:
-    """환경 변수 → .env 순서."""
-    if os.environ.get(name):
-        return os.environ[name]
+@functools.lru_cache(maxsize=None)
+def _dotenv() -> dict[str, str]:
+    """저장소 루트 .env (프로세스에서 한 번만 읽는다). 값이 빈 줄은 뺀다."""
     path = os.path.join(ROOT, ".env")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                if line.startswith(f"{name}=") and line.split("=", 1)[1].strip():
-                    return line.split("=", 1)[1].strip()
-    return None
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        pairs = (line.split("=", 1) for line in f if "=" in line)
+        return {k: v.strip() for k, v in pairs if v.strip()}
+
+
+def env(name: str) -> str | None:
+    """환경 변수 → .env 순서. 환경 변수는 매번 읽는다."""
+    return os.environ.get(name) or _dotenv().get(name)
 
 
 def config() -> tuple[str | None, str, str]:
@@ -83,8 +91,8 @@ def llm_json(system: str, user: str, retries: int = 4, model: str | None = None,
             err = e
             if e.code not in (429, 500, 502, 503, 504):
                 raise LLMError(f"LLM HTTP {e.code}") from e
-        except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, AttributeError,
-                UnicodeDecodeError, json.JSONDecodeError) as e:
+        except (OSError, http.client.HTTPException, KeyError, IndexError, TypeError, AttributeError,
+                UnicodeDecodeError, json.JSONDecodeError) as e:   # 연결 끊김(RemoteDisconnected·IncompleteRead)도 재시도
             err = e
         if attempt < retries:
             time.sleep(2 ** attempt)
@@ -94,5 +102,8 @@ def llm_json(system: str, user: str, retries: int = 4, model: str | None = None,
         u = resp.get("usage") or {}
         trace.append({"model": model, "cached": False, "in": u.get("prompt_tokens", 0), "out": u.get("completion_tokens", 0),
                       "sec": round(time.perf_counter() - start, 3)})
-    write_json_files({path: data})
+    try:
+        write_json_files({path: data})
+    except OSError as e:                              # 캐시는 재사용용: 못 써도 받은 답은 쓴다
+        log.warning("LLM 캐시 저장 실패: %s", e)
     return data

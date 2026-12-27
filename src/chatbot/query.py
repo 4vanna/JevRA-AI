@@ -49,7 +49,7 @@ NEAR = {"skillIds": ["skillIds", "roleIds"], "clientIds": ["clientIds", "domainI
         "skillsetIds": ["skillsetIds", "roleIds", "jobIds"], "projectIds": ["projectIds", "clientIds"],
         "certificationIds": ["certificationIds"], "teamIds": ["teamIds"]}
 MARKERS = {"스킬셋": "skillsetIds", "직무": "jobIds"}       # "○○ (도메인) 스킬셋·직무": 표시 단어가 종류를 정한다
-BARE_JOB = {"개발자": "J05", "아키텍트": "J03"}   # 꾸밈말 없이 직군만 쓴 말은 직무 (명세 규칙, 바로 확정)
+BARE_JOB = {"개발자": "Software Development", "아키텍트": "Architect"}   # 꾸밈말 없이 직군만 쓴 말은 직무 (명세 규칙, 바로 확정). ID는 표준 목록에서 이름으로
 # 조건이 아닌 일반어 (LLM이 뽑아도 버림)
 STOP = {"사람", "사람들", "팀원", "팀원들", "인력", "경험", "기술", "역할", "직무", "스킬셋", "도메인", "고객사", "분야", "프로젝트", "개발", "운영", "구축", "설계"}   # 개발·운영…: "Java 개발한"의 하는 일 (역할 이름은 "개발자", "운영 담당"처럼)
 CANDIDATE_TOP = 3                  # 후보 중 선택 보기 수
@@ -87,7 +87,10 @@ BRANCH = {
 # ---------------------------------------------------------------------------
 # LLM이 보는 글. 예시 이름은 지어낸 것 (평가셋 문장 아님). 고친 뒤에는 eval/compare.py로 세 세트를 함께 본다
 # ---------------------------------------------------------------------------
-_list = lambda d: "\n".join(f"- {k}: {v}" for k, v in d.items())
+def _list(d):
+    return "\n".join(f"- {k}: {v}" for k, v in d.items())
+
+
 PARSE = f"""너는 회사 인력·프로젝트 검색 챗봇의 질문에서 처리 방식·검색 목적·조건 이름을 정한다. JSON 객체 하나로 답한다.
 
 규칙 (가장 중요):
@@ -177,6 +180,15 @@ comparisonBasis (성장 비교만): 이번 질문이 비교 기준을 정하면 
 sameTarget: 이번 질문이 사람 이름 없이 앞 대화의 대상을 가리키면 true ("같은 사람", "그분", "이 사람" 등 표기와 관계없이 문맥으로).
   다른 사람 이름이 나오면 false이고, 그 이름을 conditions의 employeeName에 적는다.
 형식에 더할 칸: "replaceFields": [], "comparisonBasis": null, "sameTarget": false"""
+# "N명" 숫자 표현이 있는 질문에만 붙인다 (없는 질문의 프롬프트 유지). 뜻(보여 줄 인원인지)은 LLM이 정한다.
+LIMIT = """
+질문 속 "N명"이 결과로 보여 줄 사람 수(추천·검색 인원)이면 limit에 그 수를 적는다. 참여 인원·팀 규모 등 다른 뜻이면 null.
+형식에 더할 칸: "limit": null"""
+# 사번 모양(V015) 표기가 있는 질문에만 붙인다 (없는 질문의 프롬프트 유지). 사번인지 제품명인지는 LLM이 정한다.
+# local: 목업 구성원 이름이 사번이라 붙임. ponytail: 실제 이름이 적재되면 삭제
+EMPLOYEE_HINT = """
+질문 속 "V"와 숫자로 된 표기(V015 등)가 구성원 사번이면 사람 이름처럼 employeeName에 적는다. 이때 대상 사람이 정해진 것이다 (branch는 CLARIFY_TARGET이 아님).
+제품·모델 이름(V100 GPU 등)이면 사람이 아니다 (해당하는 조건 칸에 적거나 적지 않는다)."""
 # 월 표현이 있는 질문에만 붙인다 (월 없는 질문의 프롬프트 유지).
 TIMES = """
 질문의 월 표현마다 역할을 정해 times에 적는다. text는 연도 말을 포함한 질문 속 월 표현 그대로 복사한다.
@@ -196,6 +208,7 @@ PICK = """너는 회사 인력 검색 챗봇이다. 질문 속 조건 표기마�
 형식: {"links": [{"i": 0, "status": "same|related|none", "ids": ["..."]}]}"""
 
 DEFAULT_LIMIT = 20
+DEFAULT_ASKED_AT = "2026-11-25"    # askedAt 없이 build_query를 부를 때(평가·테스트)의 기준일. /chat은 askedAt 필수
 MAX_QUESTION = 500                 # 이보다 긴 질문은 INVALID_INPUT
 MIN_QUESTION = 2                   # 이보다 짧은 질문도 INVALID_INPUT (흐름도: 빈 입력·너무 짧은 입력)
 MAX_CLARIFY = 2                    # 되묻기 최대 횟수, 넘으면 TOO_MANY_CLARIFY
@@ -211,6 +224,7 @@ INTENT_LABEL = {"available_staff": "투입 가능한 사람 찾기", "short_term
                 "employee_search": "조건에 맞는 사람 찾기"}
 OTHER = {"label": "기타 (직접 입력)", "other": True}   # 되묻기 보기 마지막에 항상
 
+HEADCOUNT = re.compile(r"\d+\s*명")
 MONTH = re.compile(r"다음\s*달|담달|이번\s*달|(?:(?:\d{4}\s*년|내년|작년|올해)\s*(?:에\s*)?)?\d{1,2}\s*월")
 PERIOD = re.compile(r"작년|올해|최근\s*\d+\s*년")
 ENDED = re.compile(r"끝난|끝나|끝났|종료|마친|완료된")
@@ -299,7 +313,8 @@ def member_skill_ids() -> dict[str, list[str]]:
     """프로젝트 기술(S…) → 같은 이름의 보유기술(MS…). 이름 끝 Framework는 떼고 비교 (Spring Framework ↔ Spring).
     같은 이름이 두 분류에 있으면(Java·Oracle 등) 대표 ID 하나: 정규화가 분류 없는 입력을 대표 ID로 저장한다
     (normalize/candidates.py MEMBER_SKILL). 둘 다 넣으면 BE 검색이 AND라 대표 ID만 가진 사람이 빠진다."""
-    key = lambda n: re.sub(r"frameworks?$", "", make_key(n))
+    def key(n):
+        return re.sub(r"frameworks?$", "", make_key(n))
     by_key: dict[str, list[str]] = {}
     for m in _standard()["member_skill"]:
         by_key.setdefault(key(m["name"]), []).append(m["id"])
@@ -388,6 +403,10 @@ def parse(req: dict, base: dict) -> dict:
     system = PARSE + FOLLOWUP if base["intent"] or base["filters"] or base["target"] else PARSE
     if MONTH.search(q):
         system += TIMES
+    if HEADCOUNT.search(q):
+        system += LIMIT
+    if EMPLOYEE_ID.search(q):
+        system += EMPLOYEE_HINT
     a = llm_json(system, _user_message(req, base), model=PARSE_MODEL, timeout=PARSE_TIMEOUT, retries=PARSE_RETRIES)
     conds = []
     for c in a.get("conditions") or []:
@@ -406,18 +425,10 @@ def parse(req: dict, base: dict) -> dict:
         c["keywords"] = [k for k in c.get("keywords", []) if make_key(k) not in others]
     branch = a.get("branch") if a.get("branch") in BRANCH else "QUERY"
     intent = a.get("intent") if a.get("intent") in INTENTS else "employee_search"
-    # local: 목업 구성원 이름이 사번(V015)이라 LLM이 사람으로 못 봄 → 사번은 사람 이름으로. ponytail: 실제 이름이 적재되면 삭제
-    for c in conds:                                            # 사번 모양이면 어느 칸으로 나왔든 사람 (LLM이 고객사로 보기도 함)
-        if EMPLOYEE_ID.fullmatch(c["text"]):
-            c["field"] = "employeeName"
-    if (emp := EMPLOYEE_ID.search(q)) and not any(c["field"] == "employeeName" for c in conds):
-        conds.append({"field": "employeeName", "text": emp[0], "alias": "", "marked": False})
-        branch = "QUERY" if branch == "CLARIFY_TARGET" else branch
-        if re.search(INTENT_WORDS["growth_check"], q):
-            intent = "growth_check"
     expand = [e for e in dict.fromkeys(a.get("expand") or []) if e in EXPAND]   # 펼칠 정보 (LLM). 모르는 값은 버림
     status = a.get("projectStatus") if a.get("projectStatus") in ("ended", "ongoing") else None
-    num = lambda v: int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0 else None   # 서버 칸이 정수
+    def num(v):
+        return int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0 else None   # 서버 칸이 정수
     car = a.get("career") if isinstance(a.get("career"), dict) else {}
     career = {"min": num(car.get("min")), "max": num(car.get("max"))}
     raw_times = a.get("times") if isinstance(a.get("times"), list) else []
@@ -435,6 +446,7 @@ def parse(req: dict, base: dict) -> dict:
             "career": career if career["min"] is not None or career["max"] is not None else None,
             "sameProject": a.get("sameProject") if isinstance(a.get("sameProject"), bool) else None,
             "comparisonBasis": a.get("comparisonBasis") if a.get("comparisonBasis") in ("memberSkill", "skillset") else None,
+            "limit": num(a.get("limit")) or None,
             "replaceFields": [f for f in a.get("replaceFields") or [] if isinstance(f, str) and f in (*LINK_FIELDS, "employeeName")]}
 
 
@@ -462,7 +474,7 @@ def rule_ids(field: str, text: str, question: str, only: bool = False) -> tuple[
     for f in [field] if only else dict.fromkeys(NEAR[field] + list(CROSS_FIELDS[:-1])):
         ids = generic_ids(FIELD_TYPE[f], text, question)
         if not ids and f == "jobIds" and text in BARE_JOB:
-            ids = [BARE_JOB[text]]
+            ids = [j["id"] for j in _standard().get("job") or [] if j.get("name") == BARE_JOB[text]][:1]
         if not ids:
             d = resolve(_mention(0, f, text, question))["decision"]
             ids = [d] if d and d != "EXCLUDED" else []
@@ -589,8 +601,16 @@ def jev_candidates(kind: str, text: str) -> dict[str, float]:
         ans = judge.call(f"찾는 것: {text}", qs, retries=0)["answers"] if qs else {}
     except judge.JevError:
         ans = {}
-    p_rel = {n: (ans.get(f"q{i}") or {}).get("probabilities", {}).get("관련", p) for i, (p, n) in enumerate(hits)}
+    p_rel = {n: _relevance(p, ans.get(f"q{i}")) for i, (p, n) in enumerate(hits)}
     return {i: round(p_rel[n], 3) for n in top for i in by_name[n]}   # 표준 ID → Jev 관련 확률
+
+
+def _relevance(first: float, answer: dict | None) -> float:
+    """Jev 2단계 답 → 관련 확률. 답이 없으면(호출 실패) 1단계 점수, 있으면 '관련' 확률 (없으면 1 - '무관', 둘 다 없으면 0)"""
+    if not answer:
+        return first
+    probs = answer.get("probabilities") or {}
+    return probs.get("관련", 1.0 - probs["무관"] if "무관" in probs else 0.0)
 
 
 def words(q: str) -> list[tuple[str, int, int]]:
@@ -648,7 +668,7 @@ def clear_filters(filters: dict, fields) -> set[str]:
 def build_query(req: dict, parsed: dict | None = None) -> dict:
     """요청 {question, askedAt, history, pending} → query {type, intent, filters, target, resolved, limit}.
     parsed: 이미 받은 질문 해석 (respond가 분기와 함께 받음). 없으면 여기서 묻는다."""
-    q, asked = req["question"], req.get("askedAt") or "2026-11-25"
+    q, asked = req["question"], req.get("askedAt") or DEFAULT_ASKED_AT
     base = _base(req)
     parsed = parsed or parse(req, base)
     conds = [c for c in parsed["conditions"] if not (parsed.get("sameTarget") is True and c["field"] == "employeeName")]
@@ -679,7 +699,7 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         if r["field"] == "skillIds" and len(r["standardIds"]) > 1:   # 기술 여러 개 = 그중 하나 (로컬 서버 personSkills)
             filters.setdefault("personSkills", []).append(r["standardIds"])
             continue
-        if r["field"] == "projectIds" and "비슷" in q and not r.get("related"):   # 같은 것이면 여러 개(차수 등)여도 첫 번째가 기준
+        if r["field"] == "projectIds" and parsed["intent"] == "similar_experience" and not r.get("related"):   # 같은 것이면 여러 개(차수 등)여도 첫 번째가 기준
             target["similarToProjectId"] = r["standardIds"][0]                        # 비슷한 경험의 기준 프로젝트
             continue
         bucket = filters.setdefault(r["field"], [])
@@ -694,7 +714,6 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
     elif parsed.get("sameProject") is False:
         filters.pop("sameProject", None)                       # 같은 프로젝트 조건 해제
 
-    num = lambda pat: int(m[1]) if (m := re.search(pat, q)) else None
     filters.update(time_filters(q, asked, parsed.get("times") or []))
     if parsed.get("projectStatus"):                           # 프로젝트 상태: 질문 해석(LLM). 이어지는 질문은 앞 조건을 그대로 둠
         filters["projectStatus"] = parsed["projectStatus"]
@@ -711,6 +730,7 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
 
 
     if base["intent"]:                                         # 이어지는 질문은 앞 목적, 목적을 바꾸는 말이 있으면 바꿈
+        # ponytail: LLM 칸(intentChanged)이나 LLM 목적 그대로로 바꿔 보면 val이 한 문항 떨어진다 (#213, 2026-12-11). 그때까지 낱말 확인 유지
         p = parsed["intent"]
         intent = p if p != base["intent"] and re.search(INTENT_WORDS.get(p, r"$^"), q) else base["intent"]
     else:
@@ -729,7 +749,7 @@ def build_query(req: dict, parsed: dict | None = None) -> dict:
         else:
             basis = base.get("comparisonBasis")
     return {"type": "query", "intent": intent, "filters": filters, "target": target, "resolved": resolved,
-            "limit": num(r"(\d+)\s*명") or base.get("limit") or DEFAULT_LIMIT, "expand": parsed.get("expand", []),
+            "limit": parsed.get("limit") or base.get("limit") or DEFAULT_LIMIT, "expand": parsed.get("expand", []),
             **({"comparisonBasis": basis} if intent == "growth_check" and basis else {})}
 
 

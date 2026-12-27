@@ -19,7 +19,7 @@ import re
 import tempfile
 from datetime import date
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr, ValidationError
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr, ValidationError, field_validator, model_validator
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -119,14 +119,36 @@ def standards_refresh():
 # 정규화
 # ---------------------------------------------------------------------------
 
+class NormalizeRequest(BaseModel):
+    model_config = ConfigDict(extra="allow", strict=True)
+    fileId: StrictStr
+    markdown: StrictStr | None = None
+    form: dict | None = None
+
+    @field_validator("fileId")
+    @classmethod
+    def not_blank(cls, v):
+        if not v.strip():
+            raise ValueError("빈 fileId")
+        return v
+
+    @model_validator(mode="after")
+    def one_source(self):
+        if (self.markdown is None) == (self.form is None):
+            raise ValueError("markdown과 form 중 하나만")
+        return self
+
+
 @app.post("/api/v1/normalize")
 @standard_snapshot()
 def normalize(body: dict):
-    file_id, md, form = body.get("fileId"), body.get("markdown"), body.get("form")
-    if not isinstance(file_id, str) or not file_id.strip():
-        return error(400, "INVALID_INPUT", "fileId 없음")
-    if (md is None) == (form is None) or (md is not None and not isinstance(md, str)) or (form is not None and not isinstance(form, dict)):
+    try:
+        req = NormalizeRequest.model_validate(body)
+    except ValidationError as e:
+        if any(err["loc"][:1] == ("fileId",) for err in e.errors()):
+            return error(400, "INVALID_INPUT", "fileId 없음")
         return error(400, "INVALID_INPUT", "markdown과 form 중 하나만 보내야 함")
+    file_id, md, form = req.fileId, req.markdown, req.form
     member_id = body.get("memberId") or None
     try:
         if form is not None:
@@ -141,7 +163,7 @@ def normalize(body: dict):
         log.exception("normalize %s", file_id)
         if e.stage == "parse":
             return error(422, "PARSE_FAILED", str(e.__cause__), "parse")
-        return error(500, "STAGE_FAILED", str(e.__cause__), e.stage)
+        return error(500, "STAGE_FAILED", "정규화 처리 중 오류가 발생했습니다", e.stage)   # 상세는 로그에만 (경로·모델 응답이 섞일 수 있음)
     out = s["output"]
     return {"fileId": file_id, "memberId": out["member_id"], "standardVersion": standards.VERSION, "preprocessed": camel(s["pre"]),
             "normalized": {"summary": out["summary"], "mentions": camel(out["mentions"])}}

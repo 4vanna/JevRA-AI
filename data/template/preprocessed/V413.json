@@ -87,7 +87,7 @@
       "section": "프로젝트 수행이력",
       "subsection": null,
       "cells": {
-        "프로젝트": "2026년 26년 제조서비스 활동관리_개발",
+        "프로젝트": "2026년 26년 제조솔루션 사내운영활동_개발",
         "고객사": "SKAXCo",
         "도메인": "제조(대내) Process",
         "수행역할": "Data Engineer",
@@ -216,24 +216,25 @@
       "line": 33,
       "period_group": null,
       "project": {
-        "raw": "2026년 26년 제조서비스 활동관리_개발",
-        "clean": "2026년 26년 제조서비스 활동관리_개발",
-        "key": "2026년26년제조서비스활동관리개발",
-        "name": "2026년 26년 제조서비스 활동관리_개발",
+        "raw": "2026년 26년 제조솔루션 사내운영활동_개발",
+        "clean": "2026년 26년 제조솔루션 사내운영활동_개발",
+        "key": "2026년26년제조솔루션사내운영활동개발",
+        "name": "2026년 26년 제조솔루션 사내운영활동_개발",
         "year": 2026,
-        "name_without_year": "26년 제조서비스 활동관리_개발",
+        "name_without_year": "26년 제조솔루션 사내운영활동_개발",
         "stage": null,
         "stage_raw": null,
         "suffix": null,
         "project_types": [
+          "운영",
           "개발"
         ],
         "business_type": "구축",
-        "business_type_ambiguous": false,
+        "business_type_ambiguous": true,
         "project_code": null,
-        "key_without_year": "26년제조서비스활동관리개발",
-        "key_without_suffix": "2026년26년제조서비스활동관리개발",
-        "program_name_key": "제조서비스활동관리"
+        "key_without_year": "26년제조솔루션사내운영활동개발",
+        "key_without_suffix": "2026년26년제조솔루션사내운영활동개발",
+        "program_name_key": "제조솔루션사내활동"
       },
       "domains": [
         "제조(대내) Process"
@@ -282,7 +283,7 @@
       "is_internal": false,
       "flags": {
         "internal_unclear": false,
-        "business_type_ambiguous": false,
+        "business_type_ambiguous": true,
         "multi_client": false,
         "duration_only": false,
         "role_unresolved": false,
@@ -415,7 +416,7 @@
         "error": null
       },
       "awarded_by": "운영 팀",
-      "reason": "26년 제조서비스 활동관리 프로젝트에서의 우수한 성과에 대한 인정",
+      "reason": "26년 제조솔루션 사내운영활동 프로젝트에서의 우수한 성과에 대한 인정",
       "errors": []
     },
     {
@@ -472,28 +473,29 @@
       "row_id": "V413:33",
       "source_field": "project",
       "fragment_index": 0,
-      "raw": "2026년 26년 제조서비스 활동관리_개발",
-      "clean": "2026년 26년 제조서비스 활동관리_개발",
-      "key": "2026년26년제조서비스활동관리개발",
+      "raw": "2026년 26년 제조솔루션 사내운영활동_개발",
+      "clean": "2026년 26년 제조솔루션 사내운영활동_개발",
+      "key": "2026년26년제조솔루션사내운영활동개발",
       "attrs": {
-        "name": "2026년 26년 제조서비스 활동관리_개발",
+        "name": "2026년 26년 제조솔루션 사내운영활동_개발",
         "year": 2026,
-        "name_without_year": "26년 제조서비스 활동관리_개발",
+        "name_without_year": "26년 제조솔루션 사내운영활동_개발",
         "stage": null,
         "stage_raw": null,
         "suffix": null,
         "project_types": [
+          "운영",
           "개발"
         ],
         "business_type": "구축",
-        "business_type_ambiguous": false,
+        "business_type_ambiguous": true,
         "project_code": null,
-        "key_without_year": "26년제조서비스활동관리개발",
-        "key_without_suffix": "2026년26년제조서비스활동관리개발",
-        "program_name_key": "제조서비스활동관리"
+        "key_without_year": "26년제조솔루션사내운영활동개발",
+        "key_without_suffix": "2026년26년제조솔루션사내운영활동개발",
+        "program_name_key": "제조솔루션사내활동"
       },
       "context": {
-        "project": "2026년 26년 제조서비스 활동관리_개발",
+        "project": "2026년 26년 제조솔루션 사내운영활동_개발",
         "clients": [
           "SKAXCo"
         ],
@@ -522,7 +524,7 @@
         "admin_tags": []
       },
       "context": {
-        "project": "2026년 26년 제조서비스 활동관리_개발",
+        "project": "2026년 26년 제조솔루션 사내운영활동_개발",
         "clients": [
           "SKAXCo"
         ],
@@ -554,7 +556,7 @@
         "merged_raws": []
       },
       "context": {
-        "project": "2026년 26년 제조서비스 활동관리_개발",
+        "project": "2026년 26년 제조솔루션 사내운영활동_개발",
         "clients": [
           "SKAXCo"
         ],
@@ -579,7 +581,7 @@
       "key": "제조대내process",
       "attrs": {},
       "context": {
-        "project": "2026년 26년 제조서비스 활동관리_개발",
+        "project": "2026년 26년 제조솔루션 사내운영활동_개발",
         "clients": [
           "SKAXCo"
         ],

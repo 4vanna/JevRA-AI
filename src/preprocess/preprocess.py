@@ -17,6 +17,7 @@ from __future__ import annotations
 import contextlib
 import functools
 import html
+import json
 import os
 import re
 import threading
@@ -37,55 +38,71 @@ STANDARD_PATH = os.environ.get(
 
 NAME_FIELDS = {"member_skill": "skill", "tech_category": "category"}   # 표 이름과 다른 이름 칸
 
-# 요청끼리는 함께 읽고, 갱신은 진행 중인 요청이 끝난 뒤 단독으로 적용한다.
-_standard_condition = threading.Condition()
-_standard_readers = 0
-_standard_writer: int | None = None
-_standard_waiting = 0
-_standard_local = threading.local()
+class _StandardLock:
+    """요청끼리는 함께 읽고, 갱신은 진행 중인 요청이 끝난 뒤 단독으로 적용한다.
+    갱신을 기다리는 동안 새 요청은 기다린다 (같은 스레드의 중첩 읽기는 통과). 같은 스레드의 중첩 갱신은 허용한다."""
+
+    def __init__(self):
+        self.condition = threading.Condition()
+        self.readers = 0
+        self.writer: int | None = None
+        self.waiting = 0
+        self.local = threading.local()
+
+    def depth(self) -> int:
+        return getattr(self.local, "depth", 0)
+
+    @contextlib.contextmanager
+    def read(self) -> Iterator[None]:
+        with self.condition:
+            nested = self.depth() > 0
+            while self.writer is not None or (self.waiting and not nested):
+                self.condition.wait()
+            self.readers += 1
+            self.local.depth = self.depth() + 1
+        try:
+            yield
+        finally:
+            with self.condition:
+                self.readers -= 1
+                self.local.depth -= 1
+                self.condition.notify_all()
+
+    @contextlib.contextmanager
+    def write(self) -> Iterator[None]:
+        owner = threading.get_ident()
+        with self.condition:
+            nested = self.writer == owner
+            if not nested:
+                if self.depth() > 0:   # 자기 읽기가 끝나기를 영원히 기다리게 된다
+                    raise RuntimeError("standard_snapshot 안에서는 표준을 갱신할 수 없음 (교착)")
+                self.waiting += 1
+                try:
+                    while self.writer is not None or self.readers:
+                        self.condition.wait()
+                    self.writer = owner
+                finally:
+                    self.waiting -= 1
+        try:
+            yield
+        finally:
+            if not nested:
+                with self.condition:
+                    self.writer = None
+                    self.condition.notify_all()
 
 
-@contextlib.contextmanager
-def standard_snapshot() -> Iterator[None]:
-    """한 요청/파이프라인이 같은 표준·별칭·캐시 버전을 끝까지 사용한다."""
-    global _standard_readers
-    with _standard_condition:
-        nested = getattr(_standard_local, "depth", 0) > 0
-        while _standard_writer is not None or (_standard_waiting and not nested):
-            _standard_condition.wait()
-        _standard_readers += 1
-        _standard_local.depth = getattr(_standard_local, "depth", 0) + 1
-    try:
-        yield
-    finally:
-        with _standard_condition:
-            _standard_readers -= 1
-            _standard_local.depth -= 1
-            _standard_condition.notify_all()
+_standard_lock = _StandardLock()
 
 
-@contextlib.contextmanager
-def standard_update() -> Iterator[None]:
-    """표준·BE 별칭 갱신 잠금. 같은 스레드의 중첩 갱신은 허용한다."""
-    global _standard_writer, _standard_waiting
-    owner = threading.get_ident()
-    with _standard_condition:
-        nested = _standard_writer == owner
-        if not nested:
-            _standard_waiting += 1
-            try:
-                while _standard_writer is not None or _standard_readers:
-                    _standard_condition.wait()
-                _standard_writer = owner
-            finally:
-                _standard_waiting -= 1
-    try:
-        yield
-    finally:
-        if not nested:
-            with _standard_condition:
-                _standard_writer = None
-                _standard_condition.notify_all()
+def standard_snapshot():
+    """한 요청/파이프라인이 같은 표준·별칭·캐시 버전을 끝까지 사용한다. with 또는 데코레이터로 쓴다."""
+    return _standard_lock.read()
+
+
+def standard_update():
+    """표준·BE 별칭 갱신 잠금. 같은 스레드의 중첩 갱신은 허용한다. with 또는 데코레이터로 쓴다."""
+    return _standard_lock.write()
 
 
 @functools.lru_cache(maxsize=None)
@@ -94,7 +111,10 @@ def _standard() -> dict:
     if not os.path.exists(STANDARD_PATH):
         raise FileNotFoundError(f"standard.yml 없음: {os.path.normpath(STANDARD_PATH)} (STANDARD_PATH로 지정)")
     with open(STANDARD_PATH, encoding="utf-8") as f:
-        std = yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+        if STANDARD_PATH.endswith(".json"):          # BE에서 받아 저장한 목록 (standards.py). YAML로 읽으면 제어문자에서 실패
+            std = json.load(f) or {}
+        else:
+            std = yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
     return prepare_standard(std)
 
 
@@ -169,7 +189,8 @@ _SHOW = str.maketrans({"\0": "/", "\1": "&", "\2": ","})
 
 
 def hide_separators(text: str, keep: list[str]) -> str:
-    hide = lambda m: m.group(0).translate(_HIDE)
+    def hide(m):
+        return m.group(0).translate(_HIDE)
     for kw in sorted(keep, key=len, reverse=True):
         text = re.sub(rf"(?<![A-Za-z]){re.escape(kw)}(?![A-Za-z])", hide, text, flags=re.I)
     return re.sub(r"\([^)]*\)", hide, text)
@@ -432,7 +453,7 @@ ROLE_CORES = [  # 긴 것부터 검사. 영문 풀이는 약어로. standard.yml
 ]
 # 역할 칸에 들어온 사업 서술문: 연도·기간·규모 표현이 있거나 너무 길면
 # ponytail: 연도 패턴 + 25자 휴리스틱, 오탐이 보이면 기준 조정
-DESCRIPTION = r"(?:19|20)\d{2}\s*~|\d{2,4}\s*년|규모"
+DESCRIPTION = r"(?:19|20)\d{2}\s*~|\d{2,4}\s*년(?!\s*차)|규모"   # "10년차"는 연차 표기 (서술문 아님)
 # 직책·직급: 역할이 아니므로 떼어 title에 둔다
 TITLES = ["본부장", "실장", "팀장", "파트장", "그룹장", "수석", "책임", "선임", "부장", "차장", "과장", "대리", "사원"]
 
@@ -601,6 +622,7 @@ DATE_PATTERNS = [
     (r"(\d{4})", "year"),
 ]
 DURATION = r"(?:(\d+)\s*년)?\s*(?:(\d+)\s*개월)?"
+PRECISION_LEN = {"day": 10, "month": 7, "year": 4}   # YYYY-MM-DD 앞에서 정밀도만큼
 
 
 def preprocess_date(raw: str) -> dict:
@@ -638,8 +660,10 @@ def check_period(start: dict, end: dict) -> list[str]:
             errors.append(f"{label} {d['error']}")
     if start["value"] is None and not start["error"] and start["duration_months"] is None:
         errors.append("시작일 빈 값")
-    if start["value"] and end["value"] and start["value"] > end["value"]:
-        errors.append("시작일이 종료일보다 늦음")
+    if start["value"] and end["value"]:
+        cut = min(PRECISION_LEN[start["precision"]], PRECISION_LEN[end["precision"]])   # 덜 정밀한 쪽에 맞춰 비교 (2024-03-15 ~ 2024-03은 정상)
+        if start["value"][:cut] > end["value"][:cut]:
+            errors.append("시작일이 종료일보다 늦음")
     return errors
 
 
@@ -822,8 +846,10 @@ def preprocess_activity(file_id: str, a: dict) -> dict:
     scope = next((s for s in ("사내", "대외") if parts[0].startswith(s)), None)
     if "period" in a:
         period, kinds = a["period"], parts[1:] if scope else parts
-    else:
-        period, kinds = parts[2] if len(parts) > 2 else "", parts[1:]
+    else:                                    # 구분·유형이 빠질 수 있어 마지막 조각이 날짜면 기간으로 본다
+        rest = parts[1:] if scope else parts
+        dated = bool(rest) and preprocess_date(clean_text(rest[-1]).partition("~")[0])["value"] is not None
+        period, kinds = (rest[-1], rest[:-1]) if dated else ("", rest)
     start_raw, _, end_raw = clean_text(period).partition("~")
     start, end = preprocess_date(start_raw), preprocess_date(end_raw)
     return {"row_id": f"{file_id}:{a['line']}", "title": tidy(a["title"]), "scope": scope,

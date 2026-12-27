@@ -61,6 +61,10 @@ def from_erd(std: dict) -> dict:
     return std
 
 
+def _year(v) -> bool:
+    return v is None or (isinstance(v, int) and not isinstance(v, bool))
+
+
 def validate(std: dict) -> dict:
     """파일을 바꾸기 전에 표 구조와 실제 읽기 변환을 검사한다."""
     try:
@@ -75,6 +79,8 @@ def validate(std: dict) -> dict:
                 continue
             if any(not isinstance(r.get(k), str) or not r[k] for r in rows for k in fields):
                 raise ValueError(f"{table}: 필수 ID 없음")
+            if table == "team" and any(not _year(r.get(k)) for r in rows for k in ("from_year", "to_year")):
+                raise ValueError("team: from_year·to_year는 연도 정수 또는 빈 값")
         return preprocess.prepare_standard(std)
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         raise StandardsError("INVALID", f"표준 목록 형식 오류: {e}") from e

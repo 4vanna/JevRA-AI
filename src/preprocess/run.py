@@ -19,6 +19,13 @@ from src.preprocess.parser import load_parsed, parse_profile
 from src.preprocess.preprocess import preprocess_profile
 
 
+class StageError(RuntimeError):
+    """단계 실패. stage = 단계 이름, __cause__ = 원래 오류 (정규화 파이프라인 src/pipeline.py도 같이 쓴다)"""
+    def __init__(self, stage: str, cause: Exception):
+        super().__init__(f"{stage}: {type(cause).__name__}: {cause}")
+        self.stage = stage
+
+
 def save_json(data, out_dir: str, file_id: str) -> str:
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, f"{file_id}.json")
@@ -41,7 +48,7 @@ def save_failures(failures: list[dict], out_dir: str, ok: int) -> None:
 
 
 def process(path: str) -> tuple[object, dict]:
-    """파일 하나 → (파싱 결과, 전처리 결과). 실패하면 (단계, 오류)를 담은 예외."""
+    """파일 하나 → (파싱 결과, 전처리 결과). 실패하면 StageError."""
     stage = "parse"
     try:
         if path.endswith(".json"):              # 폼 입력
@@ -52,8 +59,7 @@ def process(path: str) -> tuple[object, dict]:
         stage = "preprocess"
         return parsed, preprocess_profile(parsed)
     except Exception as e:
-        e.stage = stage
-        raise
+        raise StageError(stage, e) from e
 
 
 def main():
@@ -67,8 +73,9 @@ def main():
     for path in sorted(args.files):
         try:
             parsed, result = process(path)
-        except Exception as e:
-            failures.append({"file": path, "stage": getattr(e, "stage", "parse"), "error": f"{type(e).__name__}: {e}"})
+        except StageError as e:
+            cause = e.__cause__
+            failures.append({"file": path, "stage": e.stage, "error": f"{type(cause).__name__}: {cause}"})
             print(f"{path}: 실패 ({failures[-1]['stage']}: {failures[-1]['error']})")
             continue
         parsed_path = save_json(dataclasses.asdict(parsed), os.path.join(args.out, "parsed"), parsed.file_id)

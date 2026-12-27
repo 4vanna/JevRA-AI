@@ -28,7 +28,7 @@ from datetime import date
 
 from src.chatbot.query import member_skill_ids
 from src.grade import PROFICIENCY, proficiency   # noqa: E402
-from src.chatbot.score import TOP, base_conditions, candidate, evidence, project_links, project_reference   # noqa: E402
+from src.chatbot.score import TOP, base_conditions, busy_in, candidate, evidence, project_links, project_reference   # noqa: E402
 
 K = len(PROFICIENCY)
 CAREER = {"key": "career", "label": "경력", "kind": "경력", "field": "careerYears", "ids": []}   # 조건 1개일 때 x 축
@@ -78,9 +78,10 @@ def fill(cond: dict, q: dict, asked: str, people: list[dict], cands: list[dict],
             r["scores"][key] = v
         return
     if cond["field"] == "availability":
-        to = (q.get("filters") or {})["availability"]["to"][:7]
-        for r, c in zip(rows, cands):
-            r["scores"][key] = None if c["availableFrom"] is None else float(c["availableFrom"] <= to)
+        want = (q.get("filters") or {})["availability"]
+        for r, c in zip(rows, cands):                     # 그 기간에 참여하는 프로젝트가 없어야 투입 가능 (BE 검색과 같은 기준)
+            busy = busy_in(c.get("projects") or [], want["from"][:7], want["to"][:7])
+            r["scores"][key] = None if busy is None else float(not busy)
         return
     triples = []
     records = [p for c in cands for p in c.get("projects") or []]

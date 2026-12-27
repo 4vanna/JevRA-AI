@@ -13,7 +13,8 @@ PROFICIENCY = "하중상"
 
 def _rank(years: float, rows: int, cuts: tuple[list, list]) -> int:
     """경력 단계와 관련 행 단계(각각 1부터)의 평균 내림 → 1부터의 등급"""
-    step = lambda v, cs: next(i for i, c in enumerate(cs, 1) if v < c)
+    def step(v, cs):
+        return next(i for i, c in enumerate(cs, 1) if v < c)
     return (step(years, cuts[0]) + step(rows, cuts[1])) // 2
 
 
