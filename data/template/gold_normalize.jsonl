@@ -14070,7 +14070,7 @@
 {"mention_id": "V111:40:client:0", "file_id": "V111", "line": 40, "field": "client", "raw": "카카오뱅크(주)", "gold": "C13", "rules": ["CL-LEGAL"], "level": "easy"}
 {"mention_id": "V111:40:role:0", "file_id": "V111", "line": 40, "field": "role", "raw": "서버 개발자", "gold": "R10", "rules": ["SEED"], "level": "hard"}
 {"mention_id": "V111:40:domain:0", "file_id": "V111", "line": 40, "field": "domain", "raw": "1금융", "gold": "D07", "rules": ["DM-SPACE"], "level": "easy"}
-{"mention_id": "V111:41:project:0", "file_id": "V111", "line": 41, "field": "project", "raw": "'25년 25년_AI Architect팀_활동관리", "gold": "P2156", "rules": ["PJ-YEAR-PREFIX"], "level": "medium"}
+{"mention_id": "V111:41:project:0", "file_id": "V111", "line": 41, "field": "project", "raw": "'25년 25년_AI아키텍처팀_사내운영활동", "gold": "P2156", "rules": ["PJ-YEAR-PREFIX"], "level": "medium"}
 {"mention_id": "V111:41:client:0", "file_id": "V111", "line": 41, "field": "client", "raw": "SKAXCo", "gold": "EXCLUDED", "rules": ["SEED", "ROW-INTERNAL"], "level": "hard"}
 {"mention_id": "V111:41:role:0", "file_id": "V111", "line": 41, "field": "role", "raw": "운영AA", "gold": "R06", "rules": ["RL-MODIFIER"], "level": "easy"}
 {"mention_id": "V111:41:domain:0", "file_id": "V111", "line": 41, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null}
@@ -23589,7 +23589,7 @@
 {"mention_id": "V194:33:member_skill:0", "file_id": "V194", "line": 33, "field": "member_skill", "raw": "css", "gold": "MS155", "rules": ["MK-CASE"], "level": "easy"}
 {"mention_id": "V194:34:member_skill:0", "file_id": "V194", "line": 34, "field": "member_skill", "raw": "SAP / CAP (Cloud Application Programming Model)", "gold": "MS135", "rules": [], "level": null}
 {"mention_id": "V194:63:cert_name:0", "file_id": "V194", "line": 63, "field": "cert_name", "raw": "Red Hat Certified Engineer", "gold": "CE089", "rules": ["CT-ABBR"], "level": "medium"}
-{"mention_id": "V195:34:project:0", "file_id": "V195", "line": 34, "field": "project", "raw": "26년_ICT/Cloud PM팀_활동관리-WF1팀", "gold": "P2163", "rules": ["PJ-TYPO", "PJ-SUFFIX"], "level": "hard"}
+{"mention_id": "V195:34:project:0", "file_id": "V195", "line": 34, "field": "project", "raw": "26년_클라우드/PM팀_사내운영활동-WF1팀", "gold": "P2163", "rules": ["PJ-TYPO", "PJ-SUFFIX"], "level": "hard"}
 {"mention_id": "V195:34:client:0", "file_id": "V195", "line": 34, "field": "client", "raw": "SK AX", "gold": "EXCLUDED", "rules": ["ROW-INTERNAL"], "level": null}
 {"mention_id": "V195:34:role:0", "file_id": "V195", "line": 34, "field": "role", "raw": "DevOps 엔지니어 역할", "gold": "R16", "rules": ["RL-SUFFIX"], "level": "easy"}
 {"mention_id": "V195:34:domain:0", "file_id": "V195", "line": 34, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null}
@@ -28517,7 +28517,7 @@
 {"mention_id": "V236:83:cert_name:0", "file_id": "V236", "line": 83, "field": "cert_name", "raw": "정보처리 산업기사", "gold": "CE022", "rules": ["CT-SPACE"], "level": "easy"}
 {"mention_id": "V236:84:cert_name:0", "file_id": "V236", "line": 84, "field": "cert_name", "raw": "AWS SOA", "gold": "CE058", "rules": ["CT-ABBR"], "level": "medium"}
 {"mention_id": "V236:85:cert_name:0", "file_id": "V236", "line": 85, "field": "cert_name", "raw": "PgMP", "gold": "CE041", "rules": [], "level": null}
-{"mention_id": "V237:32:project:0", "file_id": "V237", "line": 32, "field": "project", "raw": "2026년 26년 제조서비스 활동관리_개발", "gold": "P2165", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium"}
+{"mention_id": "V237:32:project:0", "file_id": "V237", "line": 32, "field": "project", "raw": "2026년 26년 제조솔루션 사내운영활동_개발", "gold": "P2165", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium"}
 {"mention_id": "V237:32:client:0", "file_id": "V237", "line": 32, "field": "client", "raw": "SKAXCo", "gold": "EXCLUDED", "rules": ["SEED", "ROW-INTERNAL"], "level": "hard"}
 {"mention_id": "V237:32:role:0", "file_id": "V237", "line": 32, "field": "role", "raw": "Data Engineer", "gold": "R13", "rules": ["RL-ENGLISH"], "level": "medium"}
 {"mention_id": "V237:32:domain:0", "file_id": "V237", "line": 32, "field": "domain", "raw": "제조_대내_Process", "gold": "D04", "rules": ["DM-PAREN"], "level": "medium"}
@@ -37223,7 +37223,7 @@
 {"mention_id": "V313:35:role:1", "file_id": "V313", "line": 35, "field": "role", "raw": "Tech Support", "gold": "R22", "rules": ["RL-ENGLISH", "RL-COMBO"], "level": "medium"}
 {"mention_id": "V313:35:role:2", "file_id": "V313", "line": 35, "field": "role", "raw": "인프라 PL", "gold": "R02", "rules": ["RL-MODIFIER", "RL-COMBO"], "level": "medium"}
 {"mention_id": "V313:35:domain:0", "file_id": "V313", "line": 35, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null}
-{"mention_id": "V313:36:project:0", "file_id": "V313", "line": 36, "field": "project", "raw": "26년_AI Architect팀_활동관리", "gold": "P2164", "rules": [], "level": null}
+{"mention_id": "V313:36:project:0", "file_id": "V313", "line": 36, "field": "project", "raw": "26년_AI아키텍처팀_사내운영활동", "gold": "P2164", "rules": [], "level": null}
 {"mention_id": "V313:36:client:0", "file_id": "V313", "line": 36, "field": "client", "raw": "SKAXCo", "gold": "EXCLUDED", "rules": ["SEED", "ROW-INTERNAL"], "level": "hard"}
 {"mention_id": "V313:36:role:0", "file_id": "V313", "line": 36, "field": "role", "raw": "인프라 PL", "gold": "R02", "rules": ["RL-MODIFIER"], "level": "easy"}
 {"mention_id": "V313:36:domain:0", "file_id": "V313", "line": 36, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null}
@@ -43601,7 +43601,7 @@
 {"mention_id": "V358:36:skills:2", "file_id": "V358", "line": 36, "field": "skills", "raw": "prometheus", "gold": "S410", "rules": ["SK-CASE"], "level": "easy"}
 {"mention_id": "V358:36:skills:3", "file_id": "V358", "line": 36, "field": "skills", "raw": "Nexcore", "gold": "S520", "rules": ["SKILL-NOISE-SYSTEM"], "level": null}
 {"mention_id": "V358:36:domain:0", "file_id": "V358", "line": 36, "field": "domain", "raw": "제조 대내 하이테크", "gold": "D02", "rules": ["DM-LANG"], "level": "medium"}
-{"mention_id": "V358:37:project:0", "file_id": "V358", "line": 37, "field": "project", "raw": "26년_ICT/Cloud PM팀_활동관리-WF1팀", "gold": "P2163", "rules": ["PJ-TYPO", "PJ-SUFFIX"], "level": "hard"}
+{"mention_id": "V358:37:project:0", "file_id": "V358", "line": 37, "field": "project", "raw": "26년_클라우드/PM팀_사내운영활동-WF1팀", "gold": "P2163", "rules": ["PJ-TYPO", "PJ-SUFFIX"], "level": "hard"}
 {"mention_id": "V358:37:client:0", "file_id": "V358", "line": 37, "field": "client", "raw": "SKAXCo", "gold": "EXCLUDED", "rules": ["SEED", "ROW-INTERNAL"], "level": "hard"}
 {"mention_id": "V358:37:role:0", "file_id": "V358", "line": 37, "field": "role", "raw": "PM담당", "gold": "R01", "rules": ["RL-SUFFIX"], "level": "easy"}
 {"mention_id": "V358:37:domain:0", "file_id": "V358", "line": 37, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null}
@@ -49613,7 +49613,7 @@
 {"mention_id": "V412:60:cert_name:0", "file_id": "V412", "line": 60, "field": "cert_name", "raw": "AWS Certified Security - Specialty", "gold": "CE055", "rules": [], "level": null}
 {"mention_id": "V412:61:cert_name:0", "file_id": "V412", "line": 61, "field": "cert_name", "raw": "CSA (certified systems administrator) HP-UX", "gold": "CE068", "rules": [], "level": null}
 {"mention_id": "V412:62:cert_name:0", "file_id": "V412", "line": 62, "field": "cert_name", "raw": "네트워크관리사 1급", "gold": "CE007", "rules": [], "level": null}
-{"mention_id": "V413:33:project:0", "file_id": "V413", "line": 33, "field": "project", "raw": "2026년 26년 제조서비스 활동관리_개발", "gold": "P2165", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium"}
+{"mention_id": "V413:33:project:0", "file_id": "V413", "line": 33, "field": "project", "raw": "2026년 26년 제조솔루션 사내운영활동_개발", "gold": "P2165", "rules": ["PJ-YEAR-PREFIX", "PJ-SUFFIX"], "level": "medium"}
 {"mention_id": "V413:33:client:0", "file_id": "V413", "line": 33, "field": "client", "raw": "SKAXCo", "gold": "EXCLUDED", "rules": ["SEED", "ROW-INTERNAL"], "level": "hard"}
 {"mention_id": "V413:33:role:0", "file_id": "V413", "line": 33, "field": "role", "raw": "Data Engineer", "gold": "R13", "rules": ["RL-ENGLISH"], "level": "medium"}
 {"mention_id": "V413:33:domain:0", "file_id": "V413", "line": 33, "field": "domain", "raw": "제조(대내) Process", "gold": "D04", "rules": ["DM-PAREN"], "level": "medium"}
@@ -53030,7 +53030,7 @@
 {"mention_id": "V447:34:member_skill:0", "file_id": "V447", "line": 34, "field": "member_skill", "raw": "Redis", "gold": "MS119", "rules": [], "level": null}
 {"mention_id": "V447:35:member_skill:0", "file_id": "V447", "line": 35, "field": "member_skill", "raw": "nginx", "gold": "MS049", "rules": ["MK-CASE"], "level": "easy"}
 {"mention_id": "V447:65:cert_name:0", "file_id": "V447", "line": 65, "field": "cert_name", "raw": "Project Management Professional", "gold": "CE040", "rules": ["CT-ABBR"], "level": "medium"}
-{"mention_id": "V448:33:project:0", "file_id": "V448", "line": 33, "field": "project", "raw": "26년_AI Architect팀_활동관리", "gold": "P2164", "rules": [], "level": null}
+{"mention_id": "V448:33:project:0", "file_id": "V448", "line": 33, "field": "project", "raw": "26년_AI아키텍처팀_사내운영활동", "gold": "P2164", "rules": [], "level": null}
 {"mention_id": "V448:33:client:0", "file_id": "V448", "line": 33, "field": "client", "raw": "SK AX", "gold": "EXCLUDED", "rules": ["ROW-INTERNAL"], "level": null}
 {"mention_id": "V448:33:role:0", "file_id": "V448", "line": 33, "field": "role", "raw": "모바일 개발자", "gold": "R12", "rules": [], "level": null}
 {"mention_id": "V448:33:domain:0", "file_id": "V448", "line": 33, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null}

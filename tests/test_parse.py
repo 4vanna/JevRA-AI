@@ -2,7 +2,7 @@
 
     python -m unittest tests/test_parse.py
 
-실제 샘플(저장소 밖)은 SAMPLE_DIR 환경 변수 또는 ../../Test/masked_profiles_10이 있을 때만 검사한다.
+실제 샘플(저장소 밖)은 SAMPLE_DIR 환경 변수가 설정된 경우에만 검사한다.
 """
 import collections
 import glob
@@ -16,7 +16,7 @@ from src.preprocess.parser import load_parsed, parse_profile  # noqa: E402
 from src.preprocess.preprocess import assignment_items, preprocess_profile, preprocess_roles, preprocess_skills  # noqa: E402
 from src.preprocess import run
 
-SAMPLE_DIR = os.environ.get("SAMPLE_DIR", os.path.join(ROOT, "..", "..", "Test", "masked_profiles_10"))
+SAMPLE_DIR = os.environ.get("SAMPLE_DIR", "")
 TABLES = ("projects", "assignments", "formal_skills", "job_skillsets", "career_summary", "profile_jobs", "certifications")
 
 

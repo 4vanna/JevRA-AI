@@ -768,7 +768,7 @@
 {"mention_id": "T007:36:member_skill:0", "file_id": "T007", "line": 36, "field": "member_skill", "raw": "Spring Boot", "gold": "MS128", "rules": [], "level": null, "unseen": true}
 {"mention_id": "T007:37:member_skill:0", "file_id": "T007", "line": 37, "field": "member_skill", "raw": "UI / UX 기획 및 화면설계", "gold": "MS105", "rules": ["MK-SPACE"], "level": "easy", "unseen": false}
 {"mention_id": "T007:74:cert_name:0", "file_id": "T007", "line": 74, "field": "cert_name", "raw": "HP-UX CSA", "gold": "CE068", "rules": ["CT-ABBR"], "level": "medium", "unseen": false}
-{"mention_id": "T008:39:project:0", "file_id": "T008", "line": 39, "field": "project", "raw": "2026년 26년_AI Architect팀_활동관리", "gold": "P2164", "rules": ["PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
+{"mention_id": "T008:39:project:0", "file_id": "T008", "line": 39, "field": "project", "raw": "2026년 26년_AI아키텍처팀_사내운영활동", "gold": "P2164", "rules": ["PJ-YEAR-PREFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T008:39:client:0", "file_id": "T008", "line": 39, "field": "client", "raw": "에스케이AX코", "gold": "EXCLUDED", "rules": ["SEED", "ROW-INTERNAL"], "level": "hard", "unseen": true}
 {"mention_id": "T008:39:role:0", "file_id": "T008", "line": 39, "field": "role", "raw": "수행 PM", "gold": "R01", "rules": ["RL-ENGLISH", "RL-MODIFIER"], "level": "medium", "unseen": true}
 {"mention_id": "T008:39:domain:0", "file_id": "T008", "line": 39, "field": "domain", "raw": "통신", "gold": "D01", "rules": [], "level": null, "unseen": false}
@@ -7678,7 +7678,7 @@
 {"mention_id": "T072:58:skills:0", "file_id": "T072", "line": 58, "field": "skills", "raw": "DBEAVER", "gold": "S484", "rules": ["SK-CASE"], "level": "easy", "unseen": false}
 {"mention_id": "T072:58:skills:1", "file_id": "T072", "line": 58, "field": "skills", "raw": "Panas", "gold": "S180", "rules": ["SK-CASE", "SK-TYPO"], "level": "hard", "unseen": true}
 {"mention_id": "T072:58:domain:0", "file_id": "T072", "line": 58, "field": "domain", "raw": "미디어·콘텐츠", "gold": "D09", "rules": ["DM-SYMBOL"], "level": "medium", "unseen": false}
-{"mention_id": "T072:59:project:0", "file_id": "T072", "line": 59, "field": "project", "raw": "25년_ICT Cloud PM팀_활동관리_개발", "gold": "P2155", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
+{"mention_id": "T072:59:project:0", "file_id": "T072", "line": 59, "field": "project", "raw": "25년_클라우드PM팀_사내운영활동_개발", "gold": "P2155", "rules": ["PJ-SUFFIX"], "level": "medium", "unseen": true}
 {"mention_id": "T072:59:client:0", "file_id": "T072", "line": 59, "field": "client", "raw": "SKAXCo", "gold": "EXCLUDED", "rules": ["SEED", "ROW-INTERNAL"], "level": "hard", "unseen": false}
 {"mention_id": "T072:59:role:0", "file_id": "T072", "line": 59, "field": "role", "raw": "DB관리자", "gold": "R09", "rules": ["SEED"], "level": "hard", "unseen": false}
 {"mention_id": "T072:59:domain:0", "file_id": "T072", "line": 59, "field": "domain", "raw": "텔레콤", "gold": "D01", "rules": ["SEED"], "level": "hard", "unseen": true}

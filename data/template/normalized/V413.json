@@ -46,7 +46,7 @@
       "type": "PROJECT",
       "source_field": "project",
       "fragment_index": 0,
-      "raw": "2026년 26년 제조서비스 활동관리_개발",
+      "raw": "2026년 26년 제조솔루션 사내운영활동_개발",
       "status": "HR",
       "standard_id": null,
       "standard_name": null,
@@ -54,14 +54,14 @@
       "suggestions": [
         {
           "standard_id": "P2165",
-          "name": "26년 제조서비스 활동관리",
+          "name": "26년 제조솔루션 사내운영활동",
           "probability": 0.13
         }
       ],
       "confidence": 0.78,
       "by": "jev",
       "model_version": "jev-1.13.0",
-      "reason": "HR_REVIEW:NEW 선택 (확률 0.80, 2순위 26년 제조서비스 활동관리 0.13)"
+      "reason": "HR_REVIEW:NEW 선택 (확률 0.80, 2순위 26년 제조솔루션 사내운영활동 0.13)"
     },
     {
       "mention_id": "V413:33:client:0",
