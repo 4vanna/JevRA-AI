@@ -202,7 +202,7 @@
       "section": "프로젝트 수행이력",
       "subsection": null,
       "cells": {
-        "프로젝트": "'25년 25년_AI Architect팀_활동관리",
+        "프로젝트": "'25년 25년_AI아키텍처팀_사내운영활동",
         "고객사": "SKAXCo",
         "도메인": "통신",
         "수행역할": "운영AA",
@@ -565,22 +565,24 @@
       "line": 41,
       "period_group": null,
       "project": {
-        "raw": "'25년 25년_AI Architect팀_활동관리",
-        "clean": "'25년 25년_AI Architect팀_활동관리",
-        "key": "25년25년aiarchitect팀활동관리",
-        "name": "'25년 25년_AI Architect팀_활동관리",
+        "raw": "'25년 25년_AI아키텍처팀_사내운영활동",
+        "clean": "'25년 25년_AI아키텍처팀_사내운영활동",
+        "key": "25년25년ai아키텍처팀사내운영활동",
+        "name": "'25년 25년_AI아키텍처팀_사내운영활동",
         "year": 2025,
-        "name_without_year": "25년_AI Architect팀_활동관리",
+        "name_without_year": "25년_AI아키텍처팀_사내운영활동",
         "stage": null,
         "stage_raw": null,
-        "suffix": "활동관리",
-        "project_types": [],
-        "business_type": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
         "business_type_ambiguous": false,
         "project_code": null,
-        "key_without_year": "25년aiarchitect팀활동관리",
-        "key_without_suffix": "25년25년aiarchitect팀",
-        "program_name_key": "aiarchitect팀활동관리"
+        "key_without_year": "25년ai아키텍처팀사내운영활동",
+        "key_without_suffix": "25년25년ai아키텍처팀사내운영활동",
+        "program_name_key": "ai아키텍처팀사내활동"
       },
       "domains": [
         "통신"
@@ -1016,26 +1018,28 @@
       "row_id": "V111:41",
       "source_field": "project",
       "fragment_index": 0,
-      "raw": "'25년 25년_AI Architect팀_활동관리",
-      "clean": "'25년 25년_AI Architect팀_활동관리",
-      "key": "25년25년aiarchitect팀활동관리",
+      "raw": "'25년 25년_AI아키텍처팀_사내운영활동",
+      "clean": "'25년 25년_AI아키텍처팀_사내운영활동",
+      "key": "25년25년ai아키텍처팀사내운영활동",
       "attrs": {
-        "name": "'25년 25년_AI Architect팀_활동관리",
+        "name": "'25년 25년_AI아키텍처팀_사내운영활동",
         "year": 2025,
-        "name_without_year": "25년_AI Architect팀_활동관리",
+        "name_without_year": "25년_AI아키텍처팀_사내운영활동",
         "stage": null,
         "stage_raw": null,
-        "suffix": "활동관리",
-        "project_types": [],
-        "business_type": null,
+        "suffix": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
         "business_type_ambiguous": false,
         "project_code": null,
-        "key_without_year": "25년aiarchitect팀활동관리",
-        "key_without_suffix": "25년25년aiarchitect팀",
-        "program_name_key": "aiarchitect팀활동관리"
+        "key_without_year": "25년ai아키텍처팀사내운영활동",
+        "key_without_suffix": "25년25년ai아키텍처팀사내운영활동",
+        "program_name_key": "ai아키텍처팀사내활동"
       },
       "context": {
-        "project": "'25년 25년_AI Architect팀_활동관리",
+        "project": "'25년 25년_AI아키텍처팀_사내운영활동",
         "clients": [
           "SKAXCo"
         ],
@@ -1064,7 +1068,7 @@
         "admin_tags": []
       },
       "context": {
-        "project": "'25년 25년_AI Architect팀_활동관리",
+        "project": "'25년 25년_AI아키텍처팀_사내운영활동",
         "clients": [
           "SKAXCo"
         ],
@@ -1096,7 +1100,7 @@
         "merged_raws": []
       },
       "context": {
-        "project": "'25년 25년_AI Architect팀_활동관리",
+        "project": "'25년 25년_AI아키텍처팀_사내운영활동",
         "clients": [
           "SKAXCo"
         ],
@@ -1121,7 +1125,7 @@
       "key": "통신",
       "attrs": {},
       "context": {
-        "project": "'25년 25년_AI Architect팀_활동관리",
+        "project": "'25년 25년_AI아키텍처팀_사내운영활동",
         "clients": [
           "SKAXCo"
         ],

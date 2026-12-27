@@ -3,9 +3,9 @@
 | 워크플로 | 언제 | 하는 일 |
 |---|---|---|
 | `build.yaml` (AI Build and Health Check) | `develop`·`main` 대상 PR, `develop` push | linux/amd64 이미지 빌드 → 컨테이너 `/health` 검사 (이미지는 올리지 않음) |
-| `deploy.yml` (Deploy AI) | `main` push | AWS 역할(OIDC) → ECR 로그인 → linux/amd64 빌드 → ECR push (`teams/p3-4/app:ai-<커밋 SHA>`) → EKS `skala-pg`의 `p3-4` 네임스페이스에 `k8s/ai.yaml` apply (`__IMAGE__`를 이미지 주소로 치환) → rollout 확인 (5분) |
+| `deploy.yml` (Deploy AI) | 수동 실행 (`workflow_dispatch`, 아카이브 전 `main` push 자동 배포) | AWS 역할(OIDC) → ECR 로그인 → linux/amd64 빌드 → ECR push (`<ECR_REPOSITORY>:ai-<커밋 SHA>`) → EKS 클러스터의 대상 네임스페이스에 `k8s/ai.yaml` apply (`__IMAGE__`를 이미지 주소로 치환) → rollout 확인 (5분) |
 
-배포는 `develop`을 `main`에 반영할 때 일어난다. 러너는 캠퍼스 배포용 self-hosted 러너(`campus-deploy`)다.
+운영 클러스터 종료 이후 `main` 머지 시 불필요한 실패를 막기 위해 현재 `deploy.yml`은 수동 실행(`workflow_dispatch`)으로 전환되어 있다. 재배포 시에는 저장소 Variables를 설정한 뒤 배포용 self-hosted 러너로 수동 실행한다.
 
 배포 대상은 Dockerfile이 실행하는 `main.py`의 FastAPI 서버다 (`src`·`config` 포함). 열린 주소: `GET /health`(배포 검사, `{"status": "ok"}` 고정), `GET /api/v1/health`, `POST /api/v1/normalize`, `POST /api/v1/normalize/hr-decisions`, `POST /api/v1/standards/refresh`, `POST /api/v1/chat`. 형식은 정규화·챗봇 API 명세.
 
@@ -21,37 +21,38 @@
 
 주의: HR 확정 별칭(`out/alias/aliases.jsonl`)과 호출 캐시(`out/cache`)는 컨테이너 안 파일이라 파드가 다시 뜨면 사라진다. 별칭 DB 저장(명세 '추가될 기능') 전까지는 볼륨을 붙이거나, 사라져도 되는 상태로 본다. 복제본을 늘리면 별칭이 파드마다 따로 쌓인다.
 
-## GitHub Actions Secrets
+## GitHub Actions Variables · Secrets
 
-배포(`deploy.yml`)는 GitHub OIDC로 AWS 역할(`gha-p3-4`)을 받아 쓰므로 배포용 Secret이 없다. ECR 이미지는 노드 IAM 권한으로 pull하므로 `imagePullSecrets`도 쓰지 않는다 (`k8s/ai.yaml`).
+배포(`deploy.yml`)는 GitHub OIDC로 AWS 역할(`${{ vars.AWS_DEPLOY_ROLE_ARN }}`)을 받아 쓰므로 배포용 장기 AWS Secret이 없다. ECR 이미지는 노드 IAM 권한으로 pull하므로 `imagePullSecrets`도 쓰지 않는다 (`k8s/ai.yaml`).
 
-| 이름 | 용도 |
+| 구분 · 이름 | 용도 |
 |---|---|
-| JIRA_EMAIL · JIRA_API_TOKEN | 이슈 생성·종료 시 Jira 연동 (`jira-*.yml`) |
+| Variable `AWS_DEPLOY_ROLE_ARN`, `ECR_REGISTRY`, `ECR_REPOSITORY`, `EKS_CLUSTER`, `K8S_NAMESPACE` | OIDC 배포 대상 AWS/EKS 설정 (`deploy.yml`) |
+| Variable `JIRA_BASE` / Secret `JIRA_EMAIL` · `JIRA_API_TOKEN` | 이슈 생성·종료 시 Jira 연동 (`jira-*.yml`) |
 
 API 키(`TYPESAFE_API_KEY`, `CHATBOT_LLM_*` 등)와 `BE_*` 값은 GitHub Secret이 아니라 쿠버네티스 Secret `ai-secret`에 넣는다. 값을 코드, 문서 또는 Actions 로그에 기록하지 않는다.
 
 ## 배포 순서
 
 1. 기능 PR을 `develop`에 반영한다 (`build.yaml`이 이미지 빌드와 `/health`를 검사).
-2. `develop`을 `main`에 반영한다.
-3. Actions → Deploy AI가 성공했는지 확인한다 (ECR push → apply → rollout).
+2. `develop`을 `main`에 반영하고, 필요 시 Actions → Deploy AI를 수동 실행한다 (`workflow_dispatch`).
+3. Deploy AI가 성공했는지 확인한다 (ECR push → apply → rollout).
 4. 아래 확인 명령으로 파드 이미지가 `ai-<커밋 SHA>`인지, Ready인지, `/health`가 응답하는지 확인한다.
 
 ## 확인 명령
 
 ```bash
-kubectl -n p3-4 rollout status deployment/ai --timeout=120s
-kubectl -n p3-4 get pods -l app=ai
-kubectl -n p3-4 get deployment ai \
+kubectl -n <namespace> rollout status deployment/ai --timeout=120s
+kubectl -n <namespace> get pods -l app=ai
+kubectl -n <namespace> get deployment ai \
   -o jsonpath='{.spec.template.spec.containers[?(@.name=="ai")].image}{"\n"}'
-kubectl -n p3-4 logs deployment/ai --tail=100
+kubectl -n <namespace> logs deployment/ai --tail=100
 ```
 
 Service를 통한 내부 통신 확인 (AI 이미지에 포함된 Python 사용):
 
 ```bash
-kubectl -n p3-4 exec deployment/ai -- \
+kubectl -n <namespace> exec deployment/ai -- \
   python -c 'import json, urllib.request; r=urllib.request.urlopen("http://ai:8000/health", timeout=5); assert r.status == 200; body=json.load(r); assert body == {"status":"ok"}; print(body)'
 ```
 

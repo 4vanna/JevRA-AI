@@ -11,7 +11,7 @@
 [![LangGraph](https://img.shields.io/badge/LangGraph-1.2-1C3C3C?logo=langchain&logoColor=white)](https://www.langchain.com/langgraph)
 [![Docker](https://img.shields.io/badge/Docker-Image-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-[📂 프론트엔드](https://github.com/4vanna/JevRA-Client) · [🧪 실험 기록](experiments/README.md) · [📘 정규화 기준](docs/normalization_policy.md) · [💬 챗봇 질의 명세](docs/chatbot_query.md)
+[⚙️ 백엔드](https://github.com/4vanna/JevRA-Server) · [📂 프론트엔드](https://github.com/4vanna/JevRA-Client) · [☸️ 인프라 · Cypher 시드](https://github.com/4vanna/JevRA-Infra-Public) · [🧪 실험 기록](experiments/README.md) · [📘 정규화 기준](docs/normalization_policy.md) · [💬 챗봇 질의 명세](docs/chatbot_query.md)
 
 </div>
 
@@ -31,8 +31,9 @@
 | 저장소 | 담당 |
 | --- | --- |
 | **JevRA AI (이 저장소)** | 정규화 · 챗봇 (FastAPI + LangGraph), 외부 노출 없음 (ClusterIP) |
-| 백엔드 | 데이터 저장 · 그래프(Neo4j) 조회 · 권한 |
+| [백엔드](https://github.com/4vanna/JevRA-Server) | 데이터 저장 · 그래프(Neo4j) 조회 · 권한 |
 | [프론트엔드](https://github.com/4vanna/JevRA-Client) | Electron 앱 화면 |
+| [인프라 · Cypher 시드](https://github.com/4vanna/JevRA-Infra-Public) | EKS 공용 리소스 · 풀스택 Compose · 단독 Neo4j Cypher 시드 |
 
 <br />
 
@@ -312,7 +313,7 @@ curl http://localhost:8000/health   # {"status":"ok"}
 | --- | --- | --- |
 | `TYPESAFE_API_KEY` | 필수 | Jev 키 |
 | `CHATBOT_LLM_API_KEY` | 필수 | OpenAI 키 (챗봇) |
-| `BE_BASE_URL` | 필수 (챗봇) | BE 주소, `/api/v1` 앞까지 · 로컬 `http://localhost:8080` · 배포 `https://p3-4.skala-ai.com` |
+| `BE_BASE_URL` | 필수 (챗봇) | BE 주소, `/api/v1` 앞까지 · 로컬 `http://localhost:8080` · 배포 예시 `https://api.example.com` |
 | `OPENAI_API_KEY` | 선택 | OpenAI 키 (없으면 Jev 실패 시 바로 HR 검토) |
 | `BE_STANDARDS_URL` | 선택 | `http://localhost:8080/internal/api/v1/standards/export` (비우면 `config/standard.yml`) · 로컬 BE에서만 됨 (배포 Ingress는 `/internal` 미개방) |
 | `BE_STANDARDS_TOKEN` | `BE_STANDARDS_URL` 사용 시 필수 | BE의 `BE_STANDARDS_TOKEN`과 같은 값 |
@@ -347,7 +348,7 @@ curl http://localhost:8001/health
 | 기타 | 내용 |
 | --- | --- |
 | 검사 (CI) | PR·`develop` push → 이미지 빌드 → 컨테이너 `/health` 검사 (`build.yaml`) |
-| 배포 (CD) | `main` push → ECR push (`teams/p3-4/app:ai-<SHA>`) → EKS에 `k8s/ai.yaml` apply → rollout 확인 (`deploy.yml`, [docs/deployment.md](docs/deployment.md)) |
+| 배포 (CD) | 수동 실행(`workflow_dispatch`, 과거 `main` push 자동 배포) → ECR push (`<ECR_REPOSITORY>:ai-<SHA>`) → EKS에 `k8s/ai.yaml` apply → rollout 확인 (`deploy.yml`, [docs/deployment.md](docs/deployment.md)) |
 | 모듈 실행 | `python -m src.pipeline`처럼 패키지 모듈로 실행 ([import 규칙](docs/package_imports.md)) |
 
 <details>
@@ -381,6 +382,12 @@ python -m unittest discover -s tests -t .
 | 정답지·질문 세트 | 평가에만 사용, 프롬프트에 넣지 않음 |
 | 캐시 | `out/cache/`에 저장, 같은 질문은 재호출 없음 (`out/`은 저장소 제외) |
 | Gemini 무료 키 | 학습에 쓰이므로 가상 프로필에만 |
+
+### 데이터 보안 및 외부 AI API 사용 주의사항 (PIPC 기준)
+
+- 본 저장소에 포함된 프로필·질문셋·정답지는 모두 **자체 생성한 가상·합성 데이터**이며 실제 개인정보나 사내 비공개 문서를 포함하지 않습니다.
+- 외부 AI API(Jev·OpenAI 등)를 연결해 실행할 때는 **개인 신상정보(실명·주민등록번호·연락처), 재무·인증 정보(비밀번호·API 키), 회사 내부 비공개 문서를 그대로 입력하지 마세요.**
+- 사용하는 외부 AI API 계정의 **모델 학습 활용 미사용(Opt-out / Zero Data Retention) 및 기록 저장 설정**을 반드시 사전에 확인하세요.
 
 </details>
 

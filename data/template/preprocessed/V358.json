@@ -142,7 +142,7 @@
       "section": "프로젝트 수행이력",
       "subsection": null,
       "cells": {
-        "프로젝트": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
+        "프로젝트": "26년_클라우드/PM팀_사내운영활동-WF1팀",
         "고객사": "SKAXCo",
         "도메인": "통신",
         "수행역할": "PM담당",
@@ -363,22 +363,24 @@
       "line": 37,
       "period_group": null,
       "project": {
-        "raw": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
-        "clean": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
-        "key": "26년ictcloudpm팀활동관리wf1팀",
-        "name": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
+        "raw": "26년_클라우드/PM팀_사내운영활동-WF1팀",
+        "clean": "26년_클라우드/PM팀_사내운영활동-WF1팀",
+        "key": "26년클라우드pm팀사내운영활동wf1팀",
+        "name": "26년_클라우드/PM팀_사내운영활동-WF1팀",
         "year": 2026,
-        "name_without_year": "ICT/Cloud PM팀_활동관리-WF1팀",
+        "name_without_year": "클라우드/PM팀_사내운영활동-WF1팀",
         "stage": null,
         "stage_raw": null,
         "suffix": "WF1팀",
-        "project_types": [],
-        "business_type": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
         "business_type_ambiguous": false,
         "project_code": null,
-        "key_without_year": "ictcloudpm팀활동관리wf1팀",
-        "key_without_suffix": "26년ictcloudpm팀활동관리",
-        "program_name_key": "ictcloudpm팀활동관리wf1팀"
+        "key_without_year": "클라우드pm팀사내운영활동wf1팀",
+        "key_without_suffix": "26년클라우드pm팀사내운영활동",
+        "program_name_key": "클라우드pm팀사내활동wf1팀"
       },
       "domains": [
         "통신"
@@ -812,26 +814,28 @@
       "row_id": "V358:37",
       "source_field": "project",
       "fragment_index": 0,
-      "raw": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
-      "clean": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
-      "key": "26년ictcloudpm팀활동관리wf1팀",
+      "raw": "26년_클라우드/PM팀_사내운영활동-WF1팀",
+      "clean": "26년_클라우드/PM팀_사내운영활동-WF1팀",
+      "key": "26년클라우드pm팀사내운영활동wf1팀",
       "attrs": {
-        "name": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
+        "name": "26년_클라우드/PM팀_사내운영활동-WF1팀",
         "year": 2026,
-        "name_without_year": "ICT/Cloud PM팀_활동관리-WF1팀",
+        "name_without_year": "클라우드/PM팀_사내운영활동-WF1팀",
         "stage": null,
         "stage_raw": null,
         "suffix": "WF1팀",
-        "project_types": [],
-        "business_type": null,
+        "project_types": [
+          "운영"
+        ],
+        "business_type": "운영",
         "business_type_ambiguous": false,
         "project_code": null,
-        "key_without_year": "ictcloudpm팀활동관리wf1팀",
-        "key_without_suffix": "26년ictcloudpm팀활동관리",
-        "program_name_key": "ictcloudpm팀활동관리wf1팀"
+        "key_without_year": "클라우드pm팀사내운영활동wf1팀",
+        "key_without_suffix": "26년클라우드pm팀사내운영활동",
+        "program_name_key": "클라우드pm팀사내활동wf1팀"
       },
       "context": {
-        "project": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
+        "project": "26년_클라우드/PM팀_사내운영활동-WF1팀",
         "clients": [
           "SKAXCo"
         ],
@@ -860,7 +864,7 @@
         "admin_tags": []
       },
       "context": {
-        "project": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
+        "project": "26년_클라우드/PM팀_사내운영활동-WF1팀",
         "clients": [
           "SKAXCo"
         ],
@@ -892,7 +896,7 @@
         "merged_raws": []
       },
       "context": {
-        "project": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
+        "project": "26년_클라우드/PM팀_사내운영활동-WF1팀",
         "clients": [
           "SKAXCo"
         ],
@@ -917,7 +921,7 @@
       "key": "통신",
       "attrs": {},
       "context": {
-        "project": "26년_ICT/Cloud PM팀_활동관리-WF1팀",
+        "project": "26년_클라우드/PM팀_사내운영활동-WF1팀",
         "clients": [
           "SKAXCo"
         ],
