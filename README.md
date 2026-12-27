@@ -11,7 +11,7 @@
 [![LangGraph](https://img.shields.io/badge/LangGraph-1.2-1C3C3C?logo=langchain&logoColor=white)](https://www.langchain.com/langgraph)
 [![Docker](https://img.shields.io/badge/Docker-Image-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-[📂 프론트엔드](https://github.com/4vanna/JevRA-Client) · [🧪 실험 기록](experiments/README.md) · [📘 정규화 기준](docs/normalization_policy.md) · [💬 챗봇 질의 명세](docs/chatbot_query.md)
+[⚙️ 백엔드](https://github.com/4vanna/JevRA-Server) · [📂 프론트엔드](https://github.com/4vanna/JevRA-Client) · [🧪 실험 기록](experiments/README.md) · [📘 정규화 기준](docs/normalization_policy.md) · [💬 챗봇 질의 명세](docs/chatbot_query.md)
 
 </div>
 
@@ -31,7 +31,7 @@
 | 저장소 | 담당 |
 | --- | --- |
 | **JevRA AI (이 저장소)** | 정규화 · 챗봇 (FastAPI + LangGraph), 외부 노출 없음 (ClusterIP) |
-| 백엔드 | 데이터 저장 · 그래프(Neo4j) 조회 · 권한 |
+| [백엔드](https://github.com/4vanna/JevRA-Server) | 데이터 저장 · 그래프(Neo4j) 조회 · 권한 |
 | [프론트엔드](https://github.com/4vanna/JevRA-Client) | Electron 앱 화면 |
 
 <br />
@@ -347,7 +347,7 @@ curl http://localhost:8001/health
 | 기타 | 내용 |
 | --- | --- |
 | 검사 (CI) | PR·`develop` push → 이미지 빌드 → 컨테이너 `/health` 검사 (`build.yaml`) |
-| 배포 (CD) | `main` push → ECR push (`<ECR_REPOSITORY>:ai-<SHA>`) → EKS에 `k8s/ai.yaml` apply → rollout 확인 (`deploy.yml`, [docs/deployment.md](docs/deployment.md)) |
+| 배포 (CD) | 수동 실행(`workflow_dispatch`, 과거 `main` push 자동 배포) → ECR push (`<ECR_REPOSITORY>:ai-<SHA>`) → EKS에 `k8s/ai.yaml` apply → rollout 확인 (`deploy.yml`, [docs/deployment.md](docs/deployment.md)) |
 | 모듈 실행 | `python -m src.pipeline`처럼 패키지 모듈로 실행 ([import 규칙](docs/package_imports.md)) |
 
 <details>

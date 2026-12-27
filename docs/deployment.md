@@ -3,9 +3,9 @@
 | 워크플로 | 언제 | 하는 일 |
 |---|---|---|
 | `build.yaml` (AI Build and Health Check) | `develop`·`main` 대상 PR, `develop` push | linux/amd64 이미지 빌드 → 컨테이너 `/health` 검사 (이미지는 올리지 않음) |
-| `deploy.yml` (Deploy AI) | `main` push | AWS 역할(OIDC) → ECR 로그인 → linux/amd64 빌드 → ECR push (`<ECR_REPOSITORY>:ai-<커밋 SHA>`) → EKS 클러스터의 대상 네임스페이스에 `k8s/ai.yaml` apply (`__IMAGE__`를 이미지 주소로 치환) → rollout 확인 (5분) |
+| `deploy.yml` (Deploy AI) | 수동 실행 (`workflow_dispatch`, 아카이브 전 `main` push 자동 배포) | AWS 역할(OIDC) → ECR 로그인 → linux/amd64 빌드 → ECR push (`<ECR_REPOSITORY>:ai-<커밋 SHA>`) → EKS 클러스터의 대상 네임스페이스에 `k8s/ai.yaml` apply (`__IMAGE__`를 이미지 주소로 치환) → rollout 확인 (5분) |
 
-배포는 `develop`을 `main`에 반영할 때 일어난다. 러너는 배포용 self-hosted 러너를 사용한다.
+운영 클러스터 종료 이후 `main` 머지 시 불필요한 실패를 막기 위해 현재 `deploy.yml`은 수동 실행(`workflow_dispatch`)으로 전환되어 있다. 재배포 시에는 저장소 Variables를 설정한 뒤 배포용 self-hosted 러너로 수동 실행한다.
 
 배포 대상은 Dockerfile이 실행하는 `main.py`의 FastAPI 서버다 (`src`·`config` 포함). 열린 주소: `GET /health`(배포 검사, `{"status": "ok"}` 고정), `GET /api/v1/health`, `POST /api/v1/normalize`, `POST /api/v1/normalize/hr-decisions`, `POST /api/v1/standards/refresh`, `POST /api/v1/chat`. 형식은 정규화·챗봇 API 명세.
 
@@ -35,8 +35,8 @@ API 키(`TYPESAFE_API_KEY`, `CHATBOT_LLM_*` 등)와 `BE_*` 값은 GitHub Secret�
 ## 배포 순서
 
 1. 기능 PR을 `develop`에 반영한다 (`build.yaml`이 이미지 빌드와 `/health`를 검사).
-2. `develop`을 `main`에 반영한다.
-3. Actions → Deploy AI가 성공했는지 확인한다 (ECR push → apply → rollout).
+2. `develop`을 `main`에 반영하고, 필요 시 Actions → Deploy AI를 수동 실행한다 (`workflow_dispatch`).
+3. Deploy AI가 성공했는지 확인한다 (ECR push → apply → rollout).
 4. 아래 확인 명령으로 파드 이미지가 `ai-<커밋 SHA>`인지, Ready인지, `/health`가 응답하는지 확인한다.
 
 ## 확인 명령
