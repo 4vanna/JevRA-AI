@@ -11,7 +11,7 @@
 [![LangGraph](https://img.shields.io/badge/LangGraph-1.2-1C3C3C?logo=langchain&logoColor=white)](https://www.langchain.com/langgraph)
 [![Docker](https://img.shields.io/badge/Docker-Image-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-[⚙️ 백엔드](https://github.com/4vanna/JevRA-Server) · [📂 프론트엔드](https://github.com/4vanna/JevRA-Client) · [🧪 실험 기록](experiments/README.md) · [📘 정규화 기준](docs/normalization_policy.md) · [💬 챗봇 질의 명세](docs/chatbot_query.md)
+[⚙️ 백엔드](https://github.com/4vanna/JevRA-Server) · [📂 프론트엔드](https://github.com/4vanna/JevRA-Client) · [☸️ 인프라 · Cypher 시드](https://github.com/4vanna/JevRA-Infra-Public) · [🧪 실험 기록](experiments/README.md) · [📘 정규화 기준](docs/normalization_policy.md) · [💬 챗봇 질의 명세](docs/chatbot_query.md)
 
 </div>
 
@@ -33,6 +33,7 @@
 | **JevRA AI (이 저장소)** | 정규화 · 챗봇 (FastAPI + LangGraph), 외부 노출 없음 (ClusterIP) |
 | [백엔드](https://github.com/4vanna/JevRA-Server) | 데이터 저장 · 그래프(Neo4j) 조회 · 권한 |
 | [프론트엔드](https://github.com/4vanna/JevRA-Client) | Electron 앱 화면 |
+| [인프라 · Cypher 시드](https://github.com/4vanna/JevRA-Infra-Public) | EKS 공용 리소스 · 풀스택 Compose · 단독 Neo4j Cypher 시드 |
 
 <br />
 
